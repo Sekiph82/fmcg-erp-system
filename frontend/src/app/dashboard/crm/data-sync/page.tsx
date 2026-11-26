@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Map = { target: string; source: string; transforms: string[] };
 type Sync = { id: string; name: string; direction: string; source_kind: string; target: string; key_field: string; mapping: Map[]; conflict_rule: string; delete_mode: string; version: number };
@@ -62,7 +63,7 @@ export default function DataSyncPage() {
           <select aria-label={tx("Conflict rule")} className={inp} value={form.conflict_rule} onChange={(e) => setForm({ ...form, conflict_rule: e.target.value })}><option value="source_wins">{tx("source wins")}</option><option value="target_wins">{tx("ERP wins (fill empty)")}</option><option value="skip">{tx("skip existing")}</option></select>
           <select aria-label={tx("Deletes")} className={inp} value={form.delete_mode} onChange={(e) => setForm({ ...form, delete_mode: e.target.value })}><option value="ignore">{tx("ignore deletes")}</option><option value="deactivate">{tx("deactivate deleted")}</option></select></div>
         <table className="text-xs"><thead><tr><th className="text-left">{tx("ERP field")}</th><th className="text-left">{tx("Source column")}</th><th className="text-left">{tx("Transformations")}</th></tr></thead>
-          <tbody>{maps.map((m, i) => <tr key={i}><td><select aria-label={tx("ERP field")} className={inp} value={m.target} onChange={(e) => setMap(i, { target: e.target.value })}>{fields.map((f) => <option key={f}>{f}</option>)}</select></td>
+          <tbody>{maps.map((m, i) => <tr key={i}><td><select aria-label={tx("ERP field")} className={inp} value={m.target} onChange={(e) => setMap(i, { target: e.target.value })}>{fields.map((f) => <option key={f} value={f}>{enumLabel(f)}</option>)}</select></td>
             <td><input aria-label={tx("Source column")} className={inp} value={m.source} onChange={(e) => setMap(i, { source: e.target.value })} /></td>
             <td><input aria-label={tx("Transformations")} className={`${inp} w-72`} placeholder={tx("trim, upper, phone_ke, default:KES")} value={m.transforms.join(", ")} onChange={(e) => setMap(i, { transforms: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} /></td></tr>)}</tbody></table>
         <p className="text-xs text-gray-500">{tx("Allowed:")} {o.transforms.join(", ")}{tx(". Required for")} {form.target}: {o.targets[form.target].required.join(", ")}{tx("; matched by")} {o.targets[form.target].key}.{tgt?.depends?.length ? tx(" Sync first: {depends}.", { depends: tgt.depends.join(", ") }) : ""}</p>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface Page { id: string; slug: string; name: string; status: string; lead_form_id: string; min_sample: number }
 interface Variant { id: string; key: string; headline: string; weight: number; active: boolean; views: number; conversions: number; rate_pct: number | null; ci95_pct: [number, number] | null; p_value?: number | null }
@@ -62,7 +63,7 @@ export default function LandingPages() {
           </table></div>
         </div>
         <div className="bg-white border rounded-xl p-3 grid gap-2 sm:grid-cols-6 text-sm">
-          <select aria-label={tx("Variant key")} value={v.key} onChange={(e) => setV({ ...v, key: e.target.value })} className={input}>{["A", "B", "C", "D", "E"].map((k) => <option key={k}>{k}</option>)}</select>
+          <select aria-label={tx("Variant key")} value={v.key} onChange={(e) => setV({ ...v, key: e.target.value })} className={input}>{["A", "B", "C", "D", "E"].map((k) => <option key={k} value={k}>{enumLabel(k)}</option>)}</select>
           <input aria-label={tx("Headline")} placeholder={tx("Headline")} value={v.headline} onChange={(e) => setV({ ...v, headline: e.target.value })} className={`${input} sm:col-span-2`} />
           <input aria-label={tx("Button text")} placeholder={tx("Button text")} value={v.cta_label} onChange={(e) => setV({ ...v, cta_label: e.target.value })} className={input} />
           <input aria-label={tx("Weight")} type="number" min={0} max={100} value={v.weight} onChange={(e) => setV({ ...v, weight: e.target.value })} className={input} />

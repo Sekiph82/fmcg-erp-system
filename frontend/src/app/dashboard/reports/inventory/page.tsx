@@ -41,7 +41,7 @@ function InventoryDashboard() {
             label={tx("Out of Stock")}
             value={data ? fmt(data.zero_stock_count) : "—"}
             color={data && data.zero_stock_count > 0 ? "red" : "green"}
-            sub={data && data.zero_stock_count > 0 ? "Stockouts" : "None"}
+            sub={data && data.zero_stock_count > 0 ? tx("Stockouts") : tx("None")}
             trend={data && data.zero_stock_count > 0 ? "down" : "neutral"}
           />
         </div>

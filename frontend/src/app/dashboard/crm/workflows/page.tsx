@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { EntityPicker } from "@/components/EntityPicker";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel, DAYS_LONG as DAYS } from "@/lib/enum-labels";
 
 type NodeType = "trigger" | "condition" | "delay" | "approval" | "action" | "end";
 interface WNode { id: string; type: NodeType; config?: Record<string, unknown> }
@@ -15,7 +16,6 @@ interface Run { id: string; crm_record_id: string; status: string; log: { at?: s
 const STARTER: Graph = { nodes: [{ id: "start", type: "trigger", config: { event: "created" } }, { id: "done", type: "end" }], edges: [{ from: "start", to: "done" }] };
 const EVENTS = ["created", "stage_changed", "won", "lost", "status_changed", "scheduled", "inbound_webhook", "web_event"];
 const DATE_PROPS = ["expected_close_date", "next_action_date", "qualified_date", "converted_date"];
-const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 interface Hook { path: string; token_hint: string; rotated_at: string; last_used_at: string | null }
 const FIELDS = ["temperature", "record_type", "source_type", "to_stage_code", "industry_segment", "expected_revenue", "assigned_rep_id"];
 const ACTIONS = ["create_task", "notify", "set_field", "assign_owner", "enroll_in_sequence"];
@@ -148,7 +148,7 @@ export default function WorkflowDesigner() {
         <div className="space-y-3">
           <div className="bg-white border rounded-xl p-3 space-y-2 text-sm">
             <p className="font-medium">{node ? tx("Step: {type}", { type: node.type }) : tx("Select a step to edit it")}</p>
-            {node?.type === "trigger" && <select aria-label={tx("Trigger event")} value={String(cfg.event ?? "")} onChange={(e) => update({ config: { event: e.target.value, schedule: e.target.value === "scheduled" ? { kind: "daily", time: "08:00" } : undefined, name: undefined } })} className="w-full border rounded px-2 py-1.5">{EVENTS.map((x) => <option key={x}>{x}</option>)}</select>}
+            {node?.type === "trigger" && <select aria-label={tx("Trigger event")} value={String(cfg.event ?? "")} onChange={(e) => update({ config: { event: e.target.value, schedule: e.target.value === "scheduled" ? { kind: "daily", time: "08:00" } : undefined, name: undefined } })} className="w-full border rounded px-2 py-1.5">{EVENTS.map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select>}
             {node?.type === "trigger" && cfg.event === "scheduled" && (() => {
               const sc = (cfg.schedule ?? {}) as Record<string, unknown>;
               const m = sc.match as Record<string, unknown> | undefined;
@@ -158,31 +158,31 @@ export default function WorkflowDesigner() {
                   <option value="daily">{tx("every day")}</option><option value="weekly">{tx("every week")}</option><option value="relative">{tx("relative to a date on the record")}</option></select>
                 {sc.kind === "weekly" && <select aria-label={tx("Weekday")} value={Number(sc.weekday ?? 0)} onChange={(e) => setS({ weekday: Number(e.target.value) })} className="w-full border rounded px-2 py-1.5">{DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}</select>}
                 {sc.kind === "relative" && (<>
-                  <select aria-label={tx("Date property")} value={String(sc.property ?? "")} onChange={(e) => setS({ property: e.target.value })} className="w-full border rounded px-2 py-1.5">{DATE_PROPS.map((d) => <option key={d}>{d}</option>)}</select>
+                  <select aria-label={tx("Date property")} value={String(sc.property ?? "")} onChange={(e) => setS({ property: e.target.value })} className="w-full border rounded px-2 py-1.5">{DATE_PROPS.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}</select>
                   <label className="block text-xs">{tx("Days (negative = before the date)")}<input aria-label={tx("Offset days")} type="number" min={-365} max={365} value={Number(sc.offset_days ?? 0)} onChange={(e) => setS({ offset_days: Number(e.target.value) })} className="w-full border rounded px-2 py-1.5" /></label></>)}
                 <label className="block text-xs">{tx("Time (")}{String(sc.tz ?? "Africa/Nairobi")})<input aria-label={tx("Schedule time")} type="time" value={String(sc.time ?? "08:00")} onChange={(e) => setS({ time: e.target.value })} className="w-full border rounded px-2 py-1.5" /></label>
                 <p className="text-[11px] text-gray-500">{tx("Open records only; each record runs once per occurrence. Optional filter:")}</p>
-                <select aria-label={tx("Schedule filter field")} value={String(m?.field ?? "")} onChange={(e) => setS({ match: e.target.value ? { field: e.target.value, operator: "eq", value: "" } : undefined })} className="w-full border rounded px-2 py-1.5"><option value="">{tx("all open records")}</option>{FIELDS.map((x) => <option key={x}>{x}</option>)}</select>
+                <select aria-label={tx("Schedule filter field")} value={String(m?.field ?? "")} onChange={(e) => setS({ match: e.target.value ? { field: e.target.value, operator: "eq", value: "" } : undefined })} className="w-full border rounded px-2 py-1.5"><option value="">{tx("all open records")}</option>{FIELDS.map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select>
                 {m && <input aria-label={tx("Schedule filter value")} placeholder={tx("equals")} value={String(m.value ?? "")} onChange={(e) => setS({ match: { ...m, value: e.target.value } })} className="w-full border rounded px-2 py-1.5" />}
               </div>);
             })()}
             {node?.type === "trigger" && cfg.event === "web_event" && <select aria-label={tx("Web event")} value={String(cfg.name ?? "")} onChange={(e) => update({ config: { name: e.target.value } })} className="w-full border rounded px-2 py-1.5">
-              <option value="">{tx("Choose a defined event")}</option>{eventNames.map((x) => <option key={x}>{x}</option>)}</select>}
+              <option value="">{tx("Choose a defined event")}</option>{eventNames.map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select>}
             {node?.type === "trigger" && cfg.event === "web_event" && eventNames.length === 0 && <p className="text-[11px] text-gray-500">{tx("Define events under Web analytics first.")}</p>}
             {node?.type === "condition" && (<>
-              <select aria-label={tx("Condition field")} value={String(cfg.field ?? "")} onChange={(e) => update({ config: { field: e.target.value } })} className="w-full border rounded px-2 py-1.5">{FIELDS.map((x) => <option key={x}>{x}</option>)}</select>
+              <select aria-label={tx("Condition field")} value={String(cfg.field ?? "")} onChange={(e) => update({ config: { field: e.target.value } })} className="w-full border rounded px-2 py-1.5">{FIELDS.map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select>
               <select aria-label={tx("Operator")} value={String(cfg.operator ?? "eq")} onChange={(e) => update({ config: { operator: e.target.value } })} className="w-full border rounded px-2 py-1.5"><option value="eq">{tx("equals")}</option><option value="in">{tx("is one of (comma list)")}</option><option value="gte">{tx("at least")}</option></select>
               <input aria-label={tx("Condition value")} value={String(cfg.value ?? "")} onChange={(e) => update({ config: { value: e.target.value } })} className="w-full border rounded px-2 py-1.5" /></>)}
             {node?.type === "delay" && <input aria-label={tx("Days")} type="number" min={0} max={365} value={Number(cfg.days ?? 0)} onChange={(e) => update({ config: { days: Number(e.target.value) } })} className="w-full border rounded px-2 py-1.5" />}
             {node?.type === "approval" && <input aria-label={tx("Approval title")} value={String(cfg.title ?? "")} onChange={(e) => update({ config: { title: e.target.value } })} className="w-full border rounded px-2 py-1.5" />}
             {node?.type === "action" && (<>
-              <select aria-label={tx("Action")} value={String(cfg.action_type ?? "")} onChange={(e) => update({ config: { action_type: e.target.value, payload: {} } })} className="w-full border rounded px-2 py-1.5">{ACTIONS.map((x) => <option key={x}>{x}</option>)}</select>
+              <select aria-label={tx("Action")} value={String(cfg.action_type ?? "")} onChange={(e) => update({ config: { action_type: e.target.value, payload: {} } })} className="w-full border rounded px-2 py-1.5">{ACTIONS.map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select>
               {cfg.action_type === "create_task" && <input aria-label={tx("Task subject")} placeholder={tx("Task subject")} value={String(payload.subject ?? "")} onChange={(e) => update({ config: { payload: { ...payload, subject: e.target.value, due_in_days: payload.due_in_days ?? 1 } } })} className="w-full border rounded px-2 py-1.5" />}
               {cfg.action_type === "notify" && (<>
                 <input aria-label={tx("Notify usernames")} placeholder={tx("usernames, comma separated")} value={((payload.usernames as string[]) ?? []).join(",")} onChange={(e) => update({ config: { payload: { ...payload, usernames: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) } } })} className="w-full border rounded px-2 py-1.5" />
                 <input aria-label={tx("Notification title")} placeholder={tx("Title")} value={String(payload.title ?? "")} onChange={(e) => update({ config: { payload: { ...payload, title: e.target.value } } })} className="w-full border rounded px-2 py-1.5" /></>)}
               {cfg.action_type === "set_field" && (<>
-                <select aria-label={tx("Field to set")} value={String(payload.field ?? "temperature")} onChange={(e) => update({ config: { payload: { ...payload, field: e.target.value } } })} className="w-full border rounded px-2 py-1.5"><option>temperature</option><option>next_action_days</option><option>probability_pct</option></select>
+                <select aria-label={tx("Field to set")} value={String(payload.field ?? "temperature")} onChange={(e) => update({ config: { payload: { ...payload, field: e.target.value } } })} className="w-full border rounded px-2 py-1.5"><option value="temperature">temperature</option><option value="next_action_days">next_action_days</option><option value="probability_pct">probability_pct</option></select>
                 <input aria-label={tx("Value")} value={String(payload.value ?? "")} onChange={(e) => update({ config: { payload: { ...payload, value: payload.field === "temperature" || !payload.field ? e.target.value : Number(e.target.value) } } })} className="w-full border rounded px-2 py-1.5" /></>)}
               {cfg.action_type === "enroll_in_sequence" && <input aria-label={tx("Sequence id")} placeholder={tx("Sequence id")} value={String(payload.sequence_id ?? "")} onChange={(e) => update({ config: { payload: { sequence_id: e.target.value } } })} className="w-full border rounded px-2 py-1.5" />}
               {cfg.action_type === "assign_owner" && <input aria-label={tx("Rep ids")} placeholder={tx("rep ids, comma separated")} value={((payload.rep_ids as string[]) ?? []).join(",")} onChange={(e) => update({ config: { payload: { rep_ids: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) } } })} className="w-full border rounded px-2 py-1.5" />}

@@ -188,7 +188,8 @@ export default function SecurityPage() {
         {user?.is_superuser && <div className="flex gap-4"><a className="text-sm text-indigo-600 underline" href="/dashboard/security/support-access">{tx("Support access & notification defaults")}</a>
           <a className="text-sm text-indigo-600 underline" href="/dashboard/security/sso">{tx("Single sign-on")}</a>
           <a className="text-sm text-indigo-600 underline" href="/dashboard/security/config-sandbox">{tx("Configuration sandbox")}</a>
-          <a className="text-sm text-indigo-600 underline" href="/dashboard/security/warehouse-exports">{tx("Warehouse exports")}</a></div>}
+          <a className="text-sm text-indigo-600 underline" href="/dashboard/security/warehouse-exports">{tx("Warehouse exports")}</a>
+          <a className="text-sm text-indigo-600 underline" href="/dashboard/security/reliability">{tx("Reliability console")}</a></div>}
       </div>
 
       {/* Current status */}

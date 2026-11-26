@@ -18,17 +18,9 @@ export function PermissionGuard({ permission, children, fallback = null }: Props
   return hasPermission(permission) ? <>{children}</> : <>{fallback}</>;
 }
 
-/**
- * Full-page 403 guard. Use in page components to block entire pages.
- * Renders a 403 message instead of the page content when permission is missing.
- */
-export function RequirePermission({ permission, children }: { permission: string; children: React.ReactNode }) {
-  const { hasPermission, loading } = useAuth();
-
-  if (loading) return null;
-
-  if (!hasPermission(permission)) {
-    return (
+/** The full-page 403 state shared by RequirePermission and RouteGuard. */
+export function AccessDenied({ permission }: { permission: string }) {
+  return (
       <div className="flex flex-col items-center justify-center h-64 gap-3 text-center" data-testid="access-denied">
         <div className="h-12 w-12 rounded-full bg-red-100 flex items-center justify-center">
           <svg className="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -41,8 +33,19 @@ export function RequirePermission({ permission, children }: { permission: string
           {tx("Required:")} <code className="bg-gray-100 px-1 rounded text-xs">{permission}</code>
         </p>
       </div>
-    );
-  }
+  );
+}
+
+/**
+ * Full-page 403 guard. Use in page components to block entire pages.
+ * Renders a 403 message instead of the page content when permission is missing.
+ */
+export function RequirePermission({ permission, children }: { permission: string; children: React.ReactNode }) {
+  const { hasPermission, loading } = useAuth();
+
+  if (loading) return null;
+
+  if (!hasPermission(permission)) return <AccessDenied permission={permission} />;
 
   return <>{children}</>;
 }

@@ -53,6 +53,16 @@ export default function FormBuilderPage() {
 
   const handleDragEnd = () => { dragIdx.current = null; };
 
+  // Keyboard/pointer alternative to dragging (WCAG 2.5.7).
+  const moveField = (idx: number, by: -1 | 1) => {
+    const to = idx + by;
+    if (to < 0 || to >= fields.length) return;
+    const updated = [...fields];
+    const [moved] = updated.splice(idx, 1);
+    updated.splice(to, 0, moved);
+    setFields(updated.map((f, i) => ({ ...f, display_order: i })));
+  };
+
   const openEdit = (f: CustomFieldDefinition) => {
     setEditingId(f.custom_field_id);
     setEditSection(f.section_label ?? "");
@@ -168,7 +178,11 @@ export default function FormBuilderPage() {
                 onDragEnd={handleDragEnd}
                 className={`flex items-center gap-3 bg-white border rounded-lg px-4 py-3 cursor-grab active:cursor-grabbing shadow-sm hover:shadow transition-shadow ${editingId === f.custom_field_id ? "ring-2 ring-blue-400" : ""}`}
               >
-                <span className="text-gray-300 text-lg select-none">⋮⋮</span>
+                <span className="text-gray-300 text-lg select-none" aria-hidden="true">⋮⋮</span>
+                <span className="flex flex-col">
+                  <button type="button" aria-label={`${tx("Move up")}: ${f.field_label}`} disabled={idx === 0} onClick={() => moveField(idx, -1)} className="px-1 min-w-[24px] min-h-[24px] text-xs text-gray-500 disabled:opacity-30">▲</button>
+                  <button type="button" aria-label={`${tx("Move down")}: ${f.field_label}`} disabled={idx === fields.length - 1} onClick={() => moveField(idx, 1)} className="px-1 min-w-[24px] min-h-[24px] text-xs text-gray-500 disabled:opacity-30">▼</button>
+                </span>
                 <span className="w-6 text-center text-xs text-gray-400 font-mono">{idx + 1}</span>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-800 truncate">

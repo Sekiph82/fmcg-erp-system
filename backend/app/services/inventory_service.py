@@ -152,7 +152,11 @@ async def stock_entry(
     req: StockEntryRequest,
     created_by_id: uuid.UUID,
 ) -> StockMovement:
-    """Receive stock into a warehouse (IN / RECEIPT)."""
+    """Receive stock into a warehouse (IN / RECEIPT). An idempotency key makes a retry return the original movement."""
+    if req.idempotency_key:
+        done = await entry_issue_replay(db, req, created_by_id, MovementType.RECEIPT)
+        if done is not None:
+            return done
     product = await _require_product(db, req.product_id)
     warehouse = await _require_warehouse(db, req.warehouse_id)
 
@@ -179,6 +183,7 @@ async def stock_entry(
         total_cost=total_cost,
         notes=req.notes,
         created_by_id=created_by_id,
+        idempotency_key=req.idempotency_key,
     )
     db.add(movement)
     await db.flush()
@@ -198,7 +203,11 @@ async def stock_issue(
     req: StockIssueRequest,
     created_by_id: uuid.UUID,
 ) -> StockMovement:
-    """Issue stock out of a warehouse (OUT / ISSUE). Validates available quantity."""
+    """Issue stock out of a warehouse (OUT / ISSUE). Validates available quantity. An idempotency key makes a retry return the original."""
+    if req.idempotency_key:
+        done = await entry_issue_replay(db, req, created_by_id, MovementType.ISSUE)
+        if done is not None:
+            return done
     product = await _require_product(db, req.product_id)
     warehouse = await _require_warehouse(db, req.warehouse_id)
 
@@ -232,6 +241,7 @@ async def stock_issue(
         quantity=req.quantity,
         notes=req.notes,
         created_by_id=created_by_id,
+        idempotency_key=req.idempotency_key,
     )
     db.add(movement)
 
@@ -332,6 +342,18 @@ async def stock_transfer(
     await db.flush()
     await db.refresh(movement)
     return movement
+
+
+async def entry_issue_replay(db: AsyncSession, req, created_by_id: uuid.UUID, kind) -> Optional[StockMovement]:
+    """Receipt / issue already made with this idempotency key, else None; reusing the key for anything else is a 409."""
+    done = (await db.execute(select(StockMovement).where(StockMovement.idempotency_key == req.idempotency_key))).scalar_one_or_none()
+    if done is None:
+        return None
+    wh = done.destination_warehouse_id if kind == MovementType.RECEIPT else done.source_warehouse_id
+    if not (done.movement_type == kind and done.created_by_id == created_by_id and done.product_id == req.product_id
+            and wh == req.warehouse_id and Decimal(done.quantity) == Decimal(req.quantity)):
+        raise HTTPException(status_code=409, detail="This idempotency key was already used for a different stock movement.")
+    return done
 
 
 async def transfer_replay(db: AsyncSession, req: StockTransferRequest, created_by_id: uuid.UUID) -> Optional[StockMovement]:
@@ -766,24 +788,22 @@ async def inventory_valuation_report(
     rows: list[ValuationRow] = []
     total_fifo = Decimal("0")
 
+    # M52.S01.T005: one grouped query per item kind instead of one query per stock row (was N+1: 3,200 round trips, ~10 s)
+    layers: dict = {}
+    for key_col, kind in ((CostLayer.product_id, "p"), (CostLayer.material_id, "m")):
+        for wid, item_id, val, qty_rem in (await db.execute(
+            select(CostLayer.warehouse_id, key_col, func.coalesce(func.sum(CostLayer.total_value), 0),
+                   func.coalesce(func.sum(CostLayer.qty_remaining), 0))
+            .where(CostLayer.is_exhausted.is_(False), key_col.is_not(None))
+            .group_by(CostLayer.warehouse_id, key_col)
+        )).all():
+            layers[(kind, wid, item_id)] = (val, qty_rem)
+
     for s in stocks:
         qty = Decimal(str(s.quantity_on_hand))
         is_product = s.stock_type == StockType.PRODUCT
 
-        # FIFO: sum active layers
-        layer_q = select(
-            func.coalesce(func.sum(CostLayer.total_value), 0),
-            func.coalesce(func.sum(CostLayer.qty_remaining), 0),
-        ).where(
-            CostLayer.is_exhausted.is_(False),
-            CostLayer.warehouse_id == s.warehouse_id,
-        )
-        if is_product and s.product_id:
-            layer_q = layer_q.where(CostLayer.product_id == s.product_id)
-        else:
-            layer_q = layer_q.where(CostLayer.material_id == s.material_id)
-
-        lr = (await db.execute(layer_q)).one()
+        lr = layers.get(("p", s.warehouse_id, s.product_id) if is_product and s.product_id else ("m", s.warehouse_id, s.material_id), (0, 0))
         fifo_value = Decimal(str(lr[0]))
         layer_qty = Decimal(str(lr[1]))
         fifo_unit = (fifo_value / layer_qty).quantize(Decimal("0.0001")) if layer_qty > 0 else None

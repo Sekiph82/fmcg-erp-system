@@ -8,10 +8,11 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import calendar_webhook_service as hooks
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("calendar_hook", 600))])
 MAX_BODY = 256 * 1024
 
 

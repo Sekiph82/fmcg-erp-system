@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { moApi, SkillCert, CertStatus, CERT_STATUS_COLORS } from "@/lib/machineOperator";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 export default function CertsPage() {
   const qc = useQueryClient();
@@ -147,7 +148,7 @@ export default function CertsPage() {
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Skill Level")}</label>
                 <select value={form.skill_level} onChange={(e) => setForm((p) => ({ ...p, skill_level: e.target.value }))} className="w-full border rounded px-3 py-2 text-sm">
-                  {["TRAINEE", "BASIC", "INTERMEDIATE", "ADVANCED", "EXPERT"].map((s) => <option key={s}>{s}</option>)}
+                  {["TRAINEE", "BASIC", "INTERMEDIATE", "ADVANCED", "EXPERT"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
                 </select>
               </div>
               <div className="flex items-center gap-2 mt-5">

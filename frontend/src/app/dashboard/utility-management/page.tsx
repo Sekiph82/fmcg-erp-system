@@ -54,7 +54,7 @@ export default function UtilityManagementPage() {
     <ModuleWorkspace
       title={tx("Utility Management")}
       description={tx("Electricity, water, solar, steam, IoT sensors, ESG, alarms, KPIs")}
-      permission="utility_management.view"
+      permission="utility_management.view&utilities.view"
       tabs={tabs}
       defaultTab="assets"
     />

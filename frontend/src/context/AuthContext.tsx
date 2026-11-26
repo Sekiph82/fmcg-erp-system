@@ -99,6 +99,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!user) return false;
     // "a.view|b.view": any of these rights (screens shared by several teams, e.g. customer support)
     if (code.includes("|")) return code.split("|").some((c) => hasPermission(c));
+    // "a.view&b.view": all of these rights (a workspace whose tabs need a second right)
+    if (code.includes("&")) return code.split("&").every((c) => hasPermission(c));
     // "self.<flag>": screens that follow who the user is (linked rep/driver, employee record), not a module permission
     if (code.startsWith("self.")) return !!user.feature_flags?.[code.slice(5)];
     if (user.is_superuser) return true;
@@ -126,7 +128,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // what a plain backend check (require_permission) accepts: the code itself or its "_all" grant
   const hasExactPermission = (code: string): boolean =>
-    !!user && (user.is_superuser || permissionSet.has(code) || permissionSet.has(`${code}_all`));
+    code.includes("&") ? code.split("&").every(hasExactPermission)
+      : !!user && (user.is_superuser || permissionSet.has(code) || permissionSet.has(`${code}_all`));
 
   const hasAnyPermission = (codes: string[]): boolean => codes.some((code) => hasPermission(code));
 

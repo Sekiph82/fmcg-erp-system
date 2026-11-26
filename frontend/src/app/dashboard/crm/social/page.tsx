@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface Channel { id: string; network: string; name: string; external_id: string; time_zone: string; listen_enabled: boolean; publishing: string; mode: string; tiktok_audited?: boolean; options: Record<string, string | boolean> }
 interface Post { id: string; channel_id: string; network: string; channel: string; text: string; media: { url: string; kind: string; alt_text?: string; thumbnail_url?: string }[]; format: string | null; flow_phase: string | null;
@@ -207,7 +208,7 @@ export default function SocialPage() {
       {tab === "channels" && <section className="border rounded p-3 bg-white space-y-2">
         <p className="text-xs text-gray-500">{tx("Publishing runs by API on Facebook, Instagram, LinkedIn, TikTok, YouTube and X only when the owner has enabled it and the token is set; everything else is exported and posted by hand. Listening stores comments only for channels you opt in, read through each network's official API (no scraping).")}</p>
         <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); run(() => apiClient.post("/api/v1/social/channels", nc), tx("Channel added.")); }}>
-          <select aria-label={tx("Network")} className={input} value={nc.network} onChange={(e) => setNc({ ...nc, network: e.target.value })}>{NETS.map((n) => <option key={n}>{n}</option>)}</select>
+          <select aria-label={tx("Network")} className={input} value={nc.network} onChange={(e) => setNc({ ...nc, network: e.target.value })}>{NETS.map((n) => <option key={n} value={n}>{enumLabel(n)}</option>)}</select>
           <input aria-label={tx("Channel id")} required placeholder={tx("Page / account id")} className={input} value={nc.external_id} onChange={(e) => setNc({ ...nc, external_id: e.target.value })} />
           <input aria-label={tx("Channel name")} required placeholder={tx("Name")} className={input} value={nc.name} onChange={(e) => setNc({ ...nc, name: e.target.value })} />
           <input aria-label={tx("Channel time zone")} className={input} value={nc.time_zone} onChange={(e) => setNc({ ...nc, time_zone: e.target.value })} />
@@ -246,7 +247,7 @@ export default function SocialPage() {
             {draft.media.map((m, i) => (
               <div key={i} className="flex flex-wrap gap-2">
                 <input aria-label={tx("Media {i} URL", { i: i + 1 })} placeholder={tx("https://… public media URL")} className={`${input} flex-1 min-w-0`} value={m.url} onChange={(e) => setMedia(i, { url: e.target.value })} />
-                <select aria-label={tx("Media {i} kind", { i: i + 1 })} className={input} value={m.kind} onChange={(e) => setMedia(i, { kind: e.target.value })}>{fmt.kinds.map((k) => <option key={k}>{k}</option>)}</select>
+                <select aria-label={tx("Media {i} kind", { i: i + 1 })} className={input} value={m.kind} onChange={(e) => setMedia(i, { kind: e.target.value })}>{fmt.kinds.map((k) => <option key={k} value={k}>{enumLabel(k)}</option>)}</select>
                 {fmt.alt_text && <input aria-label={tx("Media {i} alt text", { i: i + 1 })} placeholder={tx("Alt text (max 1000)")} maxLength={1000} className={`${input} flex-1 min-w-0`} value={m.alt_text} onChange={(e) => setMedia(i, { alt_text: e.target.value })} />}
                 {ch?.network === "linkedin" && m.kind === "video" && <input aria-label={tx("Media {i} thumbnail URL", { i: i + 1 })} placeholder={tx("Thumbnail URL")} className={`${input} flex-1 min-w-0`} value={m.thumbnail_url} onChange={(e) => setMedia(i, { thumbnail_url: e.target.value })} />}
                 <button type="button" className="underline" onClick={() => setDraft({ ...draft, media: draft.media.filter((_, j) => j !== i) })}>{tx("Remove")}</button>
@@ -309,7 +310,7 @@ export default function SocialPage() {
       {tab === "inbox" && <section className="space-y-2">
         <p className="text-xs text-gray-500">{note}</p>
         <div className="flex flex-wrap gap-2 items-center text-xs">
-          <select aria-label={tx("Filter network")} className={input} value={fNet} onChange={(e) => setFNet(e.target.value)}><option value="">{tx("All networks")}</option>{NETS.map((n) => <option key={n}>{n}</option>)}</select>
+          <select aria-label={tx("Filter network")} className={input} value={fNet} onChange={(e) => setFNet(e.target.value)}><option value="">{tx("All networks")}</option>{NETS.map((n) => <option key={n} value={n}>{enumLabel(n)}</option>)}</select>
           <input aria-label={tx("Filter assignee")} placeholder={tx("Assigned to")} className={input} value={fWho} onChange={(e) => setFWho(e.target.value)} />
           <button className="underline" onClick={() => run(async () => { const r = await apiClient.post("/api/v1/social/inbox/retention-sweep"); setMsg(tx("Erased personal content of {erased} item(s) older than {retention_days} days.", { erased: r.data.erased, retention_days: r.data.retention_days })); }, tx("Retention applied."))}>{tx("Apply retention now")}</button>
         </div>

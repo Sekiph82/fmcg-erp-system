@@ -596,6 +596,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="m51_visitor_verify_public", route_prefix="/public/visitor-verify", import_path="app.api.v1.endpoints.m51_visitor_verify_public", tags=('marketing',)),  # M51.S01.T009
     EndpointRouteDefinition(key="m51_media", route_prefix="/media-studio", import_path="app.api.v1.endpoints.m51_media", tags=('content',)),  # M51.S01.T006/T007/T010
     EndpointRouteDefinition(key="m51_media_public", route_prefix="/public/media-files", import_path="app.api.v1.endpoints.m51_media_public", tags=('content',)),  # M51.S01.T010
+    EndpointRouteDefinition(key="reliability", route_prefix="/reliability", import_path="app.api.v1.endpoints.reliability", tags=("admin",)),  # M52.S01.T004
     EndpointRouteDefinition(key="booking_pages", route_prefix="/booking-pages", import_path="app.api.v1.endpoints.booking_pages", tags=('meetings',)),
     EndpointRouteDefinition(key="booking_public", route_prefix="/public/book", import_path="app.api.v1.endpoints.booking_public", tags=('meetings',)),
     EndpointRouteDefinition(key="oauth_connections", route_prefix="/integrations/oauth", import_path="app.api.v1.endpoints.oauth_connections", tags=('integrations',)),

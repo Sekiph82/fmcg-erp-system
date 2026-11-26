@@ -11,7 +11,7 @@ import logging
 from datetime import datetime, timedelta
 from typing import Any
 
-from sqlalchemy import String, and_, cast, exists, func, or_, select
+from sqlalchemy import String, and_, cast, exists, func, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 logger = logging.getLogger(__name__)
@@ -252,6 +252,8 @@ async def notify_new(db: AsyncSession, days: int = 7) -> int:
         people = cache[perms]
         if not people:   # nobody may decide this type: nothing to send (and no query for its rows)
             continue
+        # M52.S01.T003: one worker per entry type, so the "already notified" check below cannot race (released at the commit)
+        await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"approval:{key}"})
         rows = await _rows(db, model, _waiting(key, model, col, values), 200, extra, newest=True, by=by)
         if not rows:
             continue

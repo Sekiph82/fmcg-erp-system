@@ -260,7 +260,7 @@ export default function IntegrationsDashboardPage() {
   const tabs = [
     { key: "overview",        label: tx("Overview"),        permission: "integrations.view", content: <IntegrationsDashboardTab /> },
     { key: "console",         label: tx("Console"),         permission: "integrations.view", content: <IntegrationConsolePage /> },
-    { key: "mpesa",           label: tx("M-Pesa"),          permission: "integrations.view", content: <IntegrationsMpesaPage /> },
+    { key: "mpesa",           label: tx("M-Pesa"),          permission: "integrations.view&mpesa.view_transactions", content: <IntegrationsMpesaPage /> },
     { key: "sync",            label: tx("Sync"),            permission: "integrations.view", content: <IntegrationsSyncPage /> },
     { key: "marketplace",     label: tx("Marketplace"),     permission: "integrations.view", content: <IntegrationsMarketplacePage /> },
     { key: "barcode",         label: tx("Barcode"),         permission: "integrations.view", content: <IntegrationsBarcodePage /> },

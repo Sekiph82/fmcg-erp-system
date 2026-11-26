@@ -83,8 +83,7 @@ function InventoryContent() {
     hasPermission("inventory.adjust_all") ||
     (hasPermission("inventory.adjust") && canPerformInScope("warehouse", stock.warehouse_id, "adjust"));
   const canDeleteStock = (stock: StockSummary) =>
-    hasPermission("inventory.delete_all") ||
-    (hasPermission("inventory.delete") && canPerformInScope("warehouse", stock.warehouse_id, "delete"));
+    hasPermission("inventory.delete") && canPerformInScope("warehouse", stock.warehouse_id, "delete");
 
   // ── Stock Entry ──────────────────────────────────────────────────────────────
   const [entry, setEntry] = useState<Partial<StockEntryRequest>>({ reference: `GR-${today}` });

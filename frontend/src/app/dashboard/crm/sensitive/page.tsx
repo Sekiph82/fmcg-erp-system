@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type F = { entity: string; field: string; sensitive: boolean; retention_days: number | null };
 const err = (e: unknown) => { const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail; return typeof d === "string" ? d : tx("Something went wrong."); };
@@ -25,7 +26,7 @@ function FieldPermissions() {
       {msg && <p role="status" className="text-xs">{msg}</p>}
       {fp && <form className="flex flex-wrap gap-2 text-xs" onSubmit={(e) => { e.preventDefault(); apiClient.put("/api/v1/platform-depth/field-permissions", f).then(() => { setMsg(tx("Saved.")); load(); }).catch((x) => setMsg(err(x))); }}>
         <select aria-label={tx("Record type")} className="border rounded px-1" value={f.entity} onChange={(e) => setF({ ...f, entity: e.target.value, field_key: "" })}>{fp.entities.map((e) => <option key={e.entity}>{e.entity}</option>)}</select>
-        <select aria-label={tx("Role")} className="border rounded px-1" required value={f.role_name} onChange={(e) => setF({ ...f, role_name: e.target.value })}><option value="">{tx("role…")}</option>{fp.roles.map((r) => <option key={r}>{r}</option>)}</select>
+        <select aria-label={tx("Role")} className="border rounded px-1" required value={f.role_name} onChange={(e) => setF({ ...f, role_name: e.target.value })}><option value="">{tx("role…")}</option>{fp.roles.map((r) => <option key={r} value={r}>{enumLabel(r)}</option>)}</select>
         <input aria-label={tx("Field key")} list="fp-fields" className="border rounded px-1 w-32" required placeholder={tx("field")} value={f.field_key} onChange={(e) => setF({ ...f, field_key: e.target.value })} />
         <datalist id="fp-fields">{fields.map((k) => <option key={k} value={k} />)}</datalist>
         <select aria-label={tx("Access")} className="border rounded px-1" value={f.access} onChange={(e) => setF({ ...f, access: e.target.value })}><option value="HIDDEN">{tx("Hidden")}</option><option value="READ_ONLY">{tx("Read-only")}</option></select>

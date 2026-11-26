@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import crm_engagement_service as engagement
 from app.services import crm_outbound_service as outbound
@@ -20,7 +21,7 @@ NO_STORE = {"Cache-Control": "no-store, private", "Referrer-Policy": "no-referre
 
 
 def _client(request: Request) -> tuple[str, str | None]:
-    return (request.headers.get("user-agent", "")[:300], ip_hash(request.client.host if request.client else None))
+    return (request.headers.get("user-agent", "")[:300], ip_hash(rl.client_ip(request)))
 
 
 @router.get("/o/{token}.gif")

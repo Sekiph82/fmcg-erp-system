@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Cap = { state: "SUPPORTED" | "UNSUPPORTED" | "UNVERIFIED"; reason: string | null };
 interface Caps { provider: string | null; matrix: Record<string, Cap> }
@@ -177,7 +178,7 @@ export function ContactCenterPanel() {
             </div>
           ))}
           <div className="flex gap-1 items-center text-xs border-t pt-2">
-            <select className="border rounded px-1" value={disp.code} onChange={(e) => setDisp({ ...disp, code: e.target.value })}>{DISPOSITIONS.map((d) => <option key={d}>{d}</option>)}</select>
+            <select className="border rounded px-1" value={disp.code} onChange={(e) => setDisp({ ...disp, code: e.target.value })}>{DISPOSITIONS.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}</select>
             <input className="border rounded px-1 flex-1" placeholder={tx("note")} maxLength={500} value={disp.note} onChange={(e) => setDisp({ ...disp, note: e.target.value })} />
             <button className={btn} disabled={!disp.call} onClick={() => run(() => apiClient.put(`/api/v1/calls/cc/calls/${disp.call}/disposition`, { code: disp.code, note: disp.note || null }), tx("Outcome saved."))}>{tx("Save outcome")}</button>
           </div>

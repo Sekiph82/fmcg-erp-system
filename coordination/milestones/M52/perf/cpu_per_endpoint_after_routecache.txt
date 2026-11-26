@@ -1,0 +1,23 @@
+200 w= 6 cpu=  119.1ms wall=  145.0ms weighted_cpu_share=21.9%  list      /sales/customers/
+200 w=10 cpu=   43.0ms wall=   70.4ms weighted_cpu_share=13.1%  list      /sales/orders/
+200 w= 6 cpu=   39.1ms wall=   59.6ms weighted_cpu_share= 7.2%  list      /sales/invoices/
+200 w= 2 cpu=   99.6ms wall=  122.1ms weighted_cpu_share= 6.1%  sync      /data-sync
+200 w= 8 cpu=   23.4ms wall=   42.1ms weighted_cpu_share= 5.7%  crm       /crm/records
+200 w= 6 cpu=   29.3ms wall=  117.0ms weighted_cpu_share= 5.4%  dashboard /dashboard/summary
+200 w= 5 cpu=   25.4ms wall=   40.5ms weighted_cpu_share= 3.9%  warehouse /inventory/stock
+200 w= 3 cpu=   37.1ms wall=  866.6ms weighted_cpu_share= 3.4%  dashboard /analytics/sales
+200 w= 6 cpu=   17.6ms wall=   41.6ms weighted_cpu_share= 3.2%  crm       /crm/activities
+200 w= 6 cpu=   17.6ms wall=   46.3ms weighted_cpu_share= 3.2%  search    /search/
+200 w= 3 cpu=   33.2ms wall=   75.9ms weighted_cpu_share= 3.0%  report    /sales/reports/summary
+200 w= 5 cpu=   19.5ms wall=   41.6ms weighted_cpu_share= 3.0%  warehouse /inventory/movements
+200 w= 4 cpu=   23.4ms wall=   44.4ms weighted_cpu_share= 2.9%  crm       /crm/leads
+200 w= 6 cpu=   15.6ms wall=   43.8ms weighted_cpu_share= 2.9%  crm       /crm-contacts
+200 w= 4 cpu=   23.4ms wall=   88.8ms weighted_cpu_share= 2.9%  search    /crm-contacts
+200 w= 3 cpu=   31.2ms wall=  126.7ms weighted_cpu_share= 2.9%  dashboard /crm/dashboard
+200 w= 3 cpu=   25.4ms wall=   51.6ms weighted_cpu_share= 2.3%  warehouse /inventory/stock/summary
+200 w= 1 cpu=   70.3ms wall=  450.3ms weighted_cpu_share= 2.2%  sync      /data-sync/reconcile/stock
+200 w= 2 cpu=   23.4ms wall=   47.9ms weighted_cpu_share= 1.4%  report    /crm/reports/pipeline
+200 w= 2 cpu=   19.5ms wall=   46.1ms weighted_cpu_share= 1.2%  dashboard /crm/forecast
+200 w= 2 cpu=   19.5ms wall=  304.6ms weighted_cpu_share= 1.2%  report    /web-analytics/summary
+200 w= 2 cpu=   17.6ms wall=   38.8ms weighted_cpu_share= 1.1%  warehouse /inventory/aging
+mix-weighted CPU per request: 34.4 ms -> single-core ceiling 29.1 req/s

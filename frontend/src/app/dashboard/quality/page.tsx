@@ -255,7 +255,7 @@ export default function QualityPage() {
     { key: "parameters",         label: tx("Parameters"),          permission: "quality.view", content: <QualityParamsPage /> },
     { key: "consumer-complaints",label: tx("Consumer Complaints"), permission: "consumer_complaints.view", content: <QualityComplaintsPage /> },
     { key: "reports",            label: tx("Reports"),             permission: "quality.view", content: <QualityReportsPage /> },
-    { key: "gates",              label: tx("Quality Gates"),       content: <QualityGateWorkspace /> },
+    { key: "gates",              label: tx("Quality Gates"),       permission: "quality.view", content: <QualityGateWorkspace /> },
     { key: "qms",                label: "QMS",                 permission: "quality.view", content: <QMSPage /> },
     { key: "qa-governance",      label: tx("QA Governance"),       permission: "quality.view", exact: true, content: <QAEnterpriseWorkspace /> },
     { key: "allergen",           label: tx("Allergen"),            permission: "quality.view", content: <AllergenPage /> },

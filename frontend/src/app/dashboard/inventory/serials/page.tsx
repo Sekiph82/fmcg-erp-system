@@ -7,6 +7,7 @@ import { serialApi, SerialNumber, SerialStatus, SerialMovement } from "@/lib/inv
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { tx } from "@/lib/i18n/core";
+import { MONTHS_SHORT as MONTHS } from "@/lib/enum-labels";
 
 const STATUS_COLORS: Record<SerialStatus, "green" | "blue" | "red" | "yellow" | "gray"> = {
   IN_STOCK: "green",
@@ -16,7 +17,6 @@ const STATUS_COLORS: Record<SerialStatus, "green" | "blue" | "red" | "yellow" | 
   RETURNED: "gray",
 };
 
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 function fmtDate(d?: string) {
   if (!d) return "—";

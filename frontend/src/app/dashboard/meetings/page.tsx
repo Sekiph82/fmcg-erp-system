@@ -411,7 +411,7 @@ export default function MeetingsPage() {
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Invitees (e-mails, comma separated)")}</label>
                   <input type="text" value={form.attendees}
                     onChange={e => setForm(f => ({ ...f, attendees: e.target.value }))}
-                    placeholder={tx("buyer@duka.co.ke, rep@povu.co.ke")}
+                    placeholder={tx("buyer@example.test, rep@povu-demo.test")}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
                   />
                 </div>

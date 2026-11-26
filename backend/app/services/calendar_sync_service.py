@@ -32,7 +32,7 @@ from typing import Optional
 from zoneinfo import ZoneInfo
 
 import httpx
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import clock
@@ -473,6 +473,11 @@ async def run_calendar_sync(interval: float = 300.0) -> None:
                     OAuthConnection.purpose == "calendar", OAuthConnection.status == "CONNECTED"))).scalars().all()
                 for conn in conns:
                     try:
+                        # M52.S01.T003: one worker per connection per pass (Google has no event idempotency key)
+                        got = (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext(:k))"), {"k": f"cal:{conn.id}"})).scalar()
+                        if not got:
+                            await db.rollback()
+                            continue
                         await sync_connection(db, conn)
                         await db.commit()
                     except Exception as e:

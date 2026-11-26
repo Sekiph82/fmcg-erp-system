@@ -550,13 +550,28 @@ async def _alert(db: AsyncSession, kind: str, cid: uuid.UUID, score: float, reas
     return True
 
 
-async def run_daily(db: AsyncSession, now: Optional[datetime] = None, limit: int = 2000) -> dict:
-    """Snapshot health for active customers and raise intent/health/churn alerts (idempotent per day)."""
+async def run_daily(db: AsyncSession, now: Optional[datetime] = None, limit: Optional[int] = None, batch: int = 500) -> dict:
+    """Snapshot health for ALL active customers and raise intent/health/churn alerts (idempotent per day).
+    M52.S01.T003: keyset-paginated (id > last) batches of ``batch`` customers, so nobody beyond the first N is ever skipped
+    and memory stays bounded; ``limit`` (optional) caps the total."""
     now = now or _now()
+    total, alerts, last = 0, 0, None
+    while limit is None or total < limit:
+        q = select(Customer.id).where(Customer.is_active.is_(True)).order_by(Customer.id).limit(min(batch, (limit - total) if limit else batch))
+        if last is not None:
+            q = q.where(Customer.id > last)
+        ids = list((await db.execute(q)).scalars())
+        if not ids:
+            break
+        alerts += await _run_batch(db, ids, now)
+        total += len(ids)
+        last = ids[-1]
+        await db.flush()
+    return {"customers": total, "alerts": alerts}
+
+
+async def _run_batch(db: AsyncSession, ids: list, now: datetime) -> int:
     today = now.date()
-    ids = list((await db.execute(select(Customer.id).where(Customer.is_active.is_(True)).limit(limit))).scalars())
-    if not ids:
-        return {"customers": 0, "alerts": 0}
     hcfg, icfg, ccfg = await settings_for(db, "health"), await settings_for(db, "intent"), await settings_for(db, "churn")
     hs, cs, own = await health(db, ids, today), await churn(db, ids, today), await owners(db, ids)
     emails = await customer_emails(db, ids)
@@ -579,5 +594,4 @@ async def run_daily(db: AsyncSession, now: Optional[datetime] = None, limit: int
         if total >= icfg["threshold"]:
             alerts += await _alert(db, "INTENT", cid, total, [f"{s.detail} (+{s.points})" for s in ranked[:5]],
                                    own.get(cid), icfg["cooldown_days"], now)
-    await db.flush()
-    return {"customers": len(ids), "alerts": alerts}
+    return alerts

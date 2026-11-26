@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Tag = { selector: string; event: string };
 
@@ -20,7 +21,7 @@ export default function EventTags({ events }: { events: string[] }) {
       {msg && <p role="status" className="text-xs">{msg}</p>}
       <div className="flex flex-wrap gap-2 text-xs my-2">
         <input aria-label={tx("CSS selector")} placeholder={tx("#order-now or a.btn-primary")} className="border rounded px-1 flex-1 min-w-[12rem]" value={f.selector} onChange={(e) => setF({ ...f, selector: e.target.value })} />
-        <select aria-label={tx("Event")} className="border rounded" value={f.event} onChange={(e) => setF({ ...f, event: e.target.value })}><option value="">{tx("event…")}</option>{events.map((n) => <option key={n}>{n}</option>)}</select>
+        <select aria-label={tx("Event")} className="border rounded" value={f.event} onChange={(e) => setF({ ...f, event: e.target.value })}><option value="">{tx("event…")}</option>{events.map((n) => <option key={n} value={n}>{enumLabel(n)}</option>)}</select>
         <button className="border rounded px-2" disabled={!f.selector || !f.event} onClick={() => { save([...tags, f]); setF({ selector: "", event: "" }); }}>{tx("Add tag")}</button>
       </div>
       <ul className="text-xs divide-y">{tags.map((t, i) => <li key={i} className="py-1 flex justify-between gap-2"><code className="break-all">{t.selector}</code><span>→ {t.event} <button className="text-red-600 ml-2" onClick={() => save(tags.filter((_, j) => j !== i))}>{tx("Remove")}</button></span></li>)}</ul>

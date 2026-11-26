@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const empty: SupplierCreate = { code: "", name: "", payment_terms_days: 30, is_active: true };
 
@@ -176,7 +177,7 @@ function SuppliersListTab() {
               {tx("Status")}
               <select className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2" value={qualificationStatus}
                 onChange={(e) => setQualificationStatus(e.target.value as SupplierQualificationStatus)}>
-                {["PENDING", "APPROVED", "CONDITIONAL", "SUSPENDED", "REJECTED"].map((value) => <option key={value}>{value}</option>)}
+                {["PENDING", "APPROVED", "CONDITIONAL", "SUSPENDED", "REJECTED"].map((value) => <option key={value} value={value}>{enumLabel(value)}</option>)}
               </select>
             </label>
             {qualificationStatus === "APPROVED" && <div className="grid grid-cols-2 gap-3">

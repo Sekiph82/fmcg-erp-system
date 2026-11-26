@@ -1,0 +1,90 @@
+200 cold=541ms warm=295ms 108726B list      /sales/orders/ {'limit': 50}
+200 cold=282ms warm=1171ms 53222B list      /sales/invoices/ {'limit': 50}
+200 cold=175ms warm=154ms 180443B list      /sales/customers/ {'limit': 50}
+200 cold=147ms warm=160ms 63761B crm       /crm/records {'limit': 50}
+200 cold=152ms warm=144ms 63681B crm       /crm/leads {'limit': 50, 'status': 'OPEN'}
+200 cold=180ms warm=171ms 22214B crm       /crm/activities {'limit': 50}
+200 cold=173ms warm=124ms 15383B crm       /crm-contacts {'limit': 50}
+200 cold=143ms warm=175ms 3681B search    /search/ {'q': 'Perf'}
+200 cold=291ms warm=341ms 15379B search    /crm-contacts {'q': 'Contact 4', 'limit': 50}
+200 cold=121ms warm=122ms 16951B warehouse /inventory/stock {'limit': 50}
+200 cold=182ms warm=115ms 37528B warehouse /inventory/movements {'limit': 50}
+200 cold=174ms warm=138ms 53874B warehouse /inventory/stock/summary {}
+200 cold=10096ms warm=9993ms 1347932B warehouse /inventory/valuation {}
+200 cold=88ms warm=113ms 2B warehouse /inventory/aging {}
+200 cold=432ms warm=387ms 1458B dashboard /dashboard/summary {}
+200 cold=1265ms warm=706ms 4521B dashboard /analytics/sales {}
+200 cold=385ms warm=384ms 431B dashboard /crm/dashboard {}
+200 cold=81ms warm=89ms 487B dashboard /crm/forecast {}
+200 cold=195ms warm=180ms 178B report    /sales/reports/summary {}
+200 cold=93ms warm=91ms 254B report    /crm/reports/pipeline {}
+200 cold=22572ms warm=23100ms 20832045B report    /finance/reports/receivables {}
+200 cold=829ms warm=1538ms 303B report    /web-analytics/summary {}
+200 cold=78ms warm=71ms 5092B sync      /data-sync {}
+200 cold=694ms warm=555ms 22576B sync      /data-sync/reconcile/stock {}
+Traceback (most recent call last):
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_backends\sync.py", line 126, in read
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\perf\sweep.py", line 14, in <module>
+    t0 = time.time(); r = cl.get(base + path, params=params); t.append(round((time.time() - t0) * 1000))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 1053, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out

@@ -30,9 +30,12 @@ export default function PipelineBoardPage() {
   for (const s of stages) stageMap[s.stage_id] = [];
   for (const p of pipeline) { if (stageMap[p.stage_id]) stageMap[p.stage_id].push(p); else stageMap[p.stage_id] = [p]; }
 
-  const handleDrop = async (targetStageId: string) => {
-    if (!dragging) return;
-    try { await recruitmentApi.moveStage(dragging, { stage_id: targetStageId }); await loadPipeline(); setMsg(tx("Moved")); setTimeout(() => setMsg(""), 1500); }
+  const handleDrop = (targetStageId: string) => moveTo(dragging, targetStageId);
+
+  // Shared by drag-and-drop and the keyboard "Move to stage" select (WCAG 2.5.7 dragging alternative).
+  const moveTo = async (pipelineId: string | null, targetStageId: string) => {
+    if (!pipelineId) return;
+    try { await recruitmentApi.moveStage(pipelineId, { stage_id: targetStageId }); await loadPipeline(); setMsg(tx("Moved")); setTimeout(() => setMsg(""), 1500); }
     catch (e: any) { setMsg(e.message); }
     setDragging(null);
   };
@@ -69,6 +72,10 @@ export default function PipelineBoardPage() {
                   <p className="text-xs font-medium text-slate-300">{p.candidate_id.slice(-8)}</p>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${PIPELINE_STATUS_COLOR[p.status]}`}>{p.status}</span>
                   <p className="text-[10px] text-slate-600">{p.application_date}</p>
+                  <select aria-label={`${tx("Move to stage")}: ${p.candidate_id.slice(-8)}`} value={p.stage_id} onChange={(e) => e.target.value !== p.stage_id && moveTo(p.pipeline_id, e.target.value)}
+                    className="w-full rounded bg-white/[0.06] border border-white/[0.1] text-[10px] text-slate-300 px-1 py-1">
+                    {stages.map((st) => <option key={st.stage_id} value={st.stage_id} className="text-gray-900">{st.stage_name}</option>)}
+                  </select>
                   <button onClick={() => recruitmentApi.rejectCandidate(p.pipeline_id, tx("Rejected from board")).then(loadPipeline)}
                     className="text-[10px] text-red-400 hover:text-red-300">{tx("Reject")}</button>
                 </div>

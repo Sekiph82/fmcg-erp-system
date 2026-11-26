@@ -1,0 +1,240 @@
+{
+ "format": 1,
+ "created_utc": "2026-11-26T22:25:10.598181+00:00",
+ "database": "m52_dr_src",
+ "tool": "backend/scripts/dr/dr.py",
+ "server_version": "16.14",
+ "wal": {
+  "wal_level": "replica",
+  "archive_mode": "off",
+  "archive_command": "(disabled)",
+  "max_wal_senders": "10",
+  "pitr_capable_now": false
+ },
+ "snapshot_lsn": "8/533CADF8",
+ "snapshot_clock_utc": "2026-11-26T22:25:11.647524",
+ "dump": {
+  "file": "db.dump",
+  "bytes": 168888609,
+  "sha256": "54c794baa4df2464b95b759fa5498f6cd256adbdc24095cd19d74179850efba6",
+  "seconds": 17.0
+ },
+ "tables": {
+  "access_scopes": {
+   "rows": 2,
+   "checksum": "1333345595809308262"
+  },
+  "accounting_periods": {
+   "rows": 4,
+   "checksum": "1180943700346803735"
+  },
+  "ai_agent_jobs": {
+   "rows": 10000,
+   "checksum": "5700369637071546752814"
+  },
+  "ai_agents": {
+   "rows": 1,
+   "checksum": "1070464501858845617"
+  },
+  "alembic_version": {
+   "rows": 1,
+   "checksum": "871589276087409347"
+  },
+  "audit_logs": {
+   "rows": 1,
+   "checksum": "1151236798878449193"
+  },
+  "auth_refresh_tokens": {
+   "rows": 20,
+   "checksum": "9081722759862703494"
+  },
+  "bpa_price_break_migration_ownership": {
+   "rows": 1,
+   "checksum": "627240737160839568"
+  },
+  "chart_of_accounts": {
+   "rows": 34,
+   "checksum": "15464274723774586392"
+  },
+  "ci_alerts": {
+   "rows": 570,
+   "checksum": "329371201060666365365"
+  },
+  "ci_health_snapshots": {
+   "rows": 2000,
+   "checksum": "1145161097517024917572"
+  },
+  "ci_settings": {
+   "rows": 1,
+   "checksum": "329185287047934136"
+  },
+  "cost_centers": {
+   "rows": 6,
+   "checksum": "5465516781038017749"
+  },
+  "crm_activities": {
+   "rows": 500000,
+   "checksum": "288260136301786313510095"
+  },
+  "crm_contacts": {
+   "rows": 100345,
+   "checksum": "58087680390615035439994"
+  },
+  "crm_lifecycle_history": {
+   "rows": 345,
+   "checksum": "201008756246160415271"
+  },
+  "crm_pipeline_stages": {
+   "rows": 2,
+   "checksum": "553158304238093773"
+  },
+  "crm_pipelines": {
+   "rows": 1,
+   "checksum": "1121143818101570325"
+  },
+  "crm_records": {
+   "rows": 50000,
+   "checksum": "28843691289042322821023"
+  },
+  "customers": {
+   "rows": 25002,
+   "checksum": "14361434554476750536888"
+  },
+  "dq_snapshots": {
+   "rows": 2,
+   "checksum": "2028447774627777581"
+  },
+  "exchange_rates": {
+   "rows": 3,
+   "checksum": "2014215830160641122"
+  },
+  "fiscal_years": {
+   "rows": 1,
+   "checksum": "1003487884866445737"
+  },
+  "invoices": {
+   "rows": 250000,
+   "checksum": "143908939356162258037745"
+  },
+  "m52_dr_heartbeat": {
+   "rows": 19,
+   "checksum": "11995257643772226097"
+  },
+  "maintenance_downtime_reason_codes": {
+   "rows": 23,
+   "checksum": "11423187062618105703"
+  },
+  "permissions": {
+   "rows": 483,
+   "checksum": "278510631236925616174"
+  },
+  "po_bpa_release_migration_ownership": {
+   "rows": 1,
+   "checksum": "649969097376117899"
+  },
+  "products": {
+   "rows": 401,
+   "checksum": "223150440450142283912"
+  },
+  "rfq_award_migration_ownership": {
+   "rows": 1,
+   "checksum": "857195972743891497"
+  },
+  "rfq_evaluation_migration_ownership": {
+   "rows": 1,
+   "checksum": "220193553772857407"
+  },
+  "role_permission": {
+   "rows": 1720,
+   "checksum": "979411562709358190723"
+  },
+  "roles": {
+   "rows": 42,
+   "checksum": "25072393780493894993"
+  },
+  "sales_orders": {
+   "rows": 250000,
+   "checksum": "144139605404411618114487"
+  },
+  "so_lines": {
+   "rows": 500000,
+   "checksum": "288531086530558227097287"
+  },
+  "stock_movements": {
+   "rows": 500000,
+   "checksum": "287882503312810635438699"
+  },
+  "stocks": {
+   "rows": 3200,
+   "checksum": "1818530306217198796991"
+  },
+  "two_fa_sessions": {
+   "rows": 1,
+   "checksum": "1122759650529482909"
+  },
+  "user_2fa_settings": {
+   "rows": 1,
+   "checksum": "560848899396061132"
+  },
+  "user_role": {
+   "rows": 1,
+   "checksum": "7634775951220451"
+  },
+  "users": {
+   "rows": 1,
+   "checksum": "237517696074175131"
+  },
+  "warehouses": {
+   "rows": 8,
+   "checksum": "4417618904639186762"
+  },
+  "web_events": {
+   "rows": 500000,
+   "checksum": "288413780429344131074083"
+  }
+ },
+ "files": {
+  "documents": {
+   "source": "<synthetic dir>",
+   "objects": 40,
+   "sample": {
+    "povu-synthetic-doc-000.txt": {
+     "sha256": "eb40a1c28dfa86eb41beaa657d310f70f8c19870a5a30543e949ec2fc9d6102e",
+     "bytes": 12800
+    },
+    "povu-synthetic-doc-001.txt": {
+     "sha256": "0995729e90a898f58a2660925318993c3153e00bc53177abc77bc37653dab48d",
+     "bytes": 12800
+    }
+   }
+  },
+  "media": {
+   "source": "<synthetic dir>",
+   "objects": 20,
+   "sample": {
+    "0733d053f8036417b8d3d738fa9ec49b": {
+     "sha256": "cdb28893839b2999279bd1a5f79c26fe912665ef5b40374acd91a51f79dfe103",
+     "bytes": 3000000
+    },
+    "113b5cdc5cc5da902960d19fea04d518": {
+     "sha256": "7c652cad4718320f44c38bceae4db7d48ecc365f95aa95cafd1c4b347373325f",
+     "bytes": 3000000
+    }
+   }
+  }
+ },
+ "config": {
+  "app.env": {
+   "sha256_redacted_copy": "2cb7d67bd845113af7c138f2bc16490ecd9160c6798772e418104df5705b444a",
+   "note": "secret-looking values replaced by <REDACTED>"
+  }
+ },
+ "keys": {
+  "webhook": {
+   "fingerprint_sha256_16": "3169a6ecc70aa3a4",
+   "stored_in_backup": false,
+   "restore_from": "owner-provided secure location (never from this backup or git)"
+  }
+ },
+ "backup_seconds": 22.95
+}

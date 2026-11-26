@@ -3,7 +3,8 @@ Login rate limiter + account lockout.
 
 Per-identifier (username/IP) brute-force protection:
   - After MAX_ATTEMPTS failures within WINDOW_SECONDS → lockout for LOCKOUT_SECONDS
-  - Uses Redis when available (REDIS_URL env var); falls back to in-memory.
+  - M52.S01.T002: atomic Lua in Redis (shared by all workers, keys HMAC-hashed). Redis down: production fails closed
+    (503), other environments use the in-memory fallback.
 
 Usage in auth endpoint:
     await check_login_allowed(identifier, db)
@@ -35,21 +36,38 @@ _failures: dict[str, list[float]] = defaultdict(list)
 _lockouts: dict[str, float] = {}
 _mem_lock = asyncio.Lock()
 
-# ── Redis client (lazy-init) ───────────────────────────────────────────────────
-_redis = None
-
-
+# ── Redis client: the shared limiter's per-loop client (tests patch this to None) ─────────────────────────────
 def _get_redis():
-    global _redis
-    if _redis is not None:
-        return _redis
-    try:
-        import redis.asyncio as aioredis
-        url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
-        _redis = aioredis.from_url(url, decode_responses=True)
-    except Exception:
-        pass
-    return _redis
+    from app.core import rate_limit
+    return rate_limit.get_redis()
+
+
+def _rk(kind: str, identifier: str) -> str:
+    """Redis key: the identifier (user name, e-mail, IP) is HMAC-hashed so no personal data is stored in Redis."""
+    from app.core import rate_limit
+    return f"ll:{kind}:{rate_limit.hashed(identifier)}"
+
+
+def _fail_closed_now() -> bool:
+    from app.core import rate_limit
+    return rate_limit.fail_closed()
+
+
+def _unavailable() -> HTTPException:
+    return HTTPException(503, "Sign-in is temporarily unavailable. Please try again shortly.", headers={"Retry-After": "5"})
+
+
+# Atomic: record one failure, trim the window, lock the identifier when the threshold is reached (one round trip, any worker).
+_FAIL_LUA = """
+local t = redis.call('TIME')
+local now = tonumber(t[1]) * 1000 + math.floor(tonumber(t[2]) / 1000)
+redis.call('ZADD', KEYS[1], now, now .. ':' .. ARGV[4])
+redis.call('ZREMRANGEBYSCORE', KEYS[1], '-inf', now - tonumber(ARGV[1]) * 1000)
+redis.call('EXPIRE', KEYS[1], ARGV[1])
+local n = redis.call('ZCARD', KEYS[1])
+if n >= tonumber(ARGV[2]) then redis.call('SETEX', KEYS[2], ARGV[3], '1') end
+return n
+"""
 
 
 def _now() -> float:
@@ -61,9 +79,9 @@ async def check_login_allowed(identifier: str) -> None:
     r = _get_redis()
     if r is not None:
         try:
-            ttl = await r.ttl(f"ll:lock:{identifier}")
+            ttl = await r.ttl(_rk("lock", identifier))
             if ttl > 0:
-                log.warning("Login blocked (lockout): %s — retry in %ds", identifier, ttl)
+                log.warning("Login blocked (lockout): %s — retry in %ds", _rk("id", identifier)[6:], ttl)
                 raise HTTPException(
                     status_code=429,
                     detail={
@@ -76,14 +94,20 @@ async def check_login_allowed(identifier: str) -> None:
         except HTTPException:
             raise
         except Exception:
-            log.debug("Redis unavailable in check_login_allowed, falling back to in-memory")
+            log.warning("Redis unavailable in check_login_allowed")
+            from app.core import rate_limit
+            rate_limit.mark_down()
+            if rate_limit.fail_closed():
+                raise _unavailable() from None      # critical endpoint: never "allow" without the shared state
+    elif _fail_closed_now():
+        raise _unavailable()
 
     async with _mem_lock:
         now = _now()
         lockout_exp = _lockouts.get(identifier)
         if lockout_exp and now < lockout_exp:
             retry_after = int(lockout_exp - now)
-            log.warning("Login blocked (lockout): %s — retry in %ds", identifier, retry_after)
+            log.warning("Login blocked (lockout): %s — retry in %ds", _rk("id", identifier)[6:], retry_after)
             raise HTTPException(
                 status_code=429,
                 detail={
@@ -101,16 +125,11 @@ async def record_login_failure(identifier: str) -> int:
     r = _get_redis()
     if r is not None:
         try:
+            import uuid
             now = _now()
             cutoff = now - WINDOW_SECONDS
-            fail_key = f"ll:fail:{identifier}"
-            async with r.pipeline() as pipe:
-                pipe.zadd(fail_key, {str(now): now})
-                pipe.zremrangebyscore(fail_key, "-inf", cutoff)
-                pipe.expire(fail_key, WINDOW_SECONDS)
-                pipe.zcard(fail_key)
-                results = await pipe.execute()
-            count = results[3]
+            count = int(await r.eval(_FAIL_LUA, 2, _rk("fail", identifier), _rk("lock", identifier),
+                                     WINDOW_SECONDS, MAX_ATTEMPTS, LOCKOUT_SECONDS, uuid.uuid4().hex))
             # Dual-write in-memory so sync is_locked() / get_failure_count() stay accurate
             # in single-worker deployments (and in unit tests).
             async with _mem_lock:
@@ -119,11 +138,12 @@ async def record_login_failure(identifier: str) -> int:
                 if count >= MAX_ATTEMPTS:
                     _lockouts[identifier] = now + LOCKOUT_SECONDS
             if count >= MAX_ATTEMPTS:
-                await r.setex(f"ll:lock:{identifier}", LOCKOUT_SECONDS, "1")
-                log.warning("Account locked (Redis): %s — %d failures", identifier, count)
+                log.warning("Account locked (Redis): %s — %d failures", _rk("id", identifier)[6:], count)
             return count
         except Exception:
-            log.debug("Redis unavailable in record_login_failure, falling back to in-memory")
+            from app.core import rate_limit
+            rate_limit.mark_down()
+            log.warning("Redis unavailable in record_login_failure; using the per-process counter")
 
     async with _mem_lock:
         now = _now()
@@ -135,7 +155,7 @@ async def record_login_failure(identifier: str) -> int:
             _lockouts[identifier] = now + LOCKOUT_SECONDS
             log.warning(
                 "Account locked (mem): %s — %d failures in %ds window",
-                identifier, count, WINDOW_SECONDS,
+                _rk("id", identifier)[6:], count, WINDOW_SECONDS,
             )
         return count
 
@@ -156,7 +176,7 @@ async def _redis_clear_failures(identifier: str) -> None:
     r = _get_redis()
     if r:
         try:
-            await r.delete(f"ll:fail:{identifier}", f"ll:lock:{identifier}")
+            await r.delete(_rk("fail", identifier), _rk("lock", identifier))
         except Exception:
             pass
 

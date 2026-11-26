@@ -1,0 +1,2713 @@
+{
+ "generated_by": "backend/scripts/persona_matrix.py",
+ "summary": {
+  "current_staff_roles": 42,
+  "historical_staff_roles": 42,
+  "unchanged": 42,
+  "renamed": 0,
+  "merged": 0,
+  "missing": 0,
+  "new_since_M40": [],
+  "external_and_operational_personas": 49,
+  "external_with_individual_login_seeded": 33,
+  "external_walkthrough_fixture_only": 16,
+  "roles_with_scope_variants": 15
+ },
+ "sources": [
+  "backend/app/db/seed.py ROLE_DEFINITIONS (42) and PERMISSIONS + MODULE_DEFINITIONS (483 codes)",
+  "coordination/milestones/M40/role_menus/summary.json (42 historical roles)",
+  "seeded test DB m52_persona_x (clone of m51_tmpl, head 20261201_0081, seed_admin run): 42 system roles, 483 permissions, per-role permission counts identical to ROLE_DEFINITIONS",
+  "frontend/src/components/nav-config.tsx, frontend/src/context/AuthContext.tsx, backend/app/api/v1/endpoints/auth.py:_work_links",
+  "coordination/milestones/M48/PERSONA_INVENTORY.md (50 identities outside the 42 + 5 partial variants)"
+ ],
+ "reconciliation_notes": [
+  "No role was renamed, merged or removed since the 42 were recorded: names and order are identical.",
+  "No new seeded role exists; the 42 are the complete current set. The inventory is not capped at 42: the 49 external personas below are additional.",
+  "Sidebar drift since the M40 sweep is additive only (My Approvals M40.S02.T001, Helpdesk, HR for admin after hr.cards_manage); no M40 menu entry disappeared.",
+  "Custom roles named m52_persona_<key> are created by seed_personas.py for the personas that need a few explicit rights (POS cashier, impersonating admin, API client, company members, add-in user); they are fixtures, not product roles."
+ ],
+ "staff_roles": [
+  {
+   "historical_index": 1,
+   "role": "owner",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T003",
+   "persona_id": "S.owner",
+   "username": "m52_owner",
+   "email": "owner@povu-demo.test",
+   "description": "Full system access — owner/executive",
+   "permission_count": 483,
+   "feature_flags_unlinked": {
+    "field_app": true,
+    "my_hr": false,
+    "my_jobs": true,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 37,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 2,
+   "role": "admin",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T004",
+   "persona_id": "S.admin",
+   "username": "m52_admin",
+   "email": "admin@povu-demo.test",
+   "description": "User and role lifecycle management — plus destructive ERP data operations",
+   "permission_count": 109,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": true,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 14,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "HR",
+     "Helpdesk",
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 3,
+   "role": "ceo",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T005",
+   "persona_id": "S.ceo",
+   "username": "m52_ceo",
+   "email": "ceo@povu-demo.test",
+   "description": "Chief Executive Officer — full cross-functional oversight and import authority",
+   "permission_count": 101,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 29,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Utilities"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 4,
+   "role": "coo",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T006",
+   "persona_id": "S.coo",
+   "username": "m52_coo",
+   "email": "coo@povu-demo.test",
+   "description": "Chief Operating Officer — broad operational oversight",
+   "permission_count": 137,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": true,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 28,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 5,
+   "role": "cfo",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T007",
+   "persona_id": "S.cfo",
+   "username": "m52_cfo",
+   "email": "cfo@povu-demo.test",
+   "description": "Chief Financial Officer — full financial and compliance oversight",
+   "permission_count": 69,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 16,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk",
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 6,
+   "role": "cto",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T008",
+   "persona_id": "S.cto",
+   "username": "m52_cto",
+   "email": "cto@povu-demo.test",
+   "description": "Chief Technology Officer — integrations, system config, AI, and full import authority",
+   "permission_count": 95,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 26,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 7,
+   "role": "cmo",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T009",
+   "persona_id": "S.cmo",
+   "username": "m52_cmo",
+   "email": "cmo@povu-demo.test",
+   "description": "Chief Marketing Officer — full marketing authority, cross-functional visibility, and full import authority",
+   "permission_count": 114,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 14,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk",
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 8,
+   "role": "data_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T010",
+   "persona_id": "S.data_manager",
+   "username": "m52_data_manager",
+   "email": "data_manager@povu-demo.test",
+   "description": "Data Manager — bulk import, AI analytics, and template authority across all enabled modules",
+   "permission_count": 59,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 24,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 9,
+   "role": "finance_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T011",
+   "persona_id": "S.finance_manager",
+   "username": "m52_finance_manager",
+   "email": "finance_manager@povu-demo.test",
+   "description": "Full finance and M-Pesa access",
+   "permission_count": 20,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 9,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk",
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 10,
+   "role": "sales_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T012",
+   "persona_id": "S.sales_manager",
+   "username": "m52_sales_manager",
+   "email": "sales_manager@povu-demo.test",
+   "description": "Sales operations and limited payment initiation",
+   "permission_count": 25,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_region"
+   ],
+   "sidebar_entries": 11,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk",
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 11,
+   "role": "procurement_officer",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T013",
+   "persona_id": "S.procurement_officer",
+   "username": "m52_procurement_officer",
+   "email": "procurement_officer@povu-demo.test",
+   "description": "Procurement and supplier payments",
+   "permission_count": 13,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 12,
+   "role": "warehouse_operator",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T014",
+   "persona_id": "S.warehouse_operator",
+   "username": "m52_warehouse_operator",
+   "email": "warehouse_operator@povu-demo.test",
+   "description": "Warehouse and inventory operations",
+   "permission_count": 21,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 7,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 13,
+   "role": "production_supervisor",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T015",
+   "persona_id": "S.production_supervisor",
+   "username": "m52_production_supervisor",
+   "email": "production_supervisor@povu-demo.test",
+   "description": "Production planning and execution",
+   "permission_count": 19,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 11,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 14,
+   "role": "quality_officer",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T016",
+   "persona_id": "S.quality_officer",
+   "username": "m52_quality_officer",
+   "email": "quality_officer@povu-demo.test",
+   "description": "Quality control and inspection management",
+   "permission_count": 15,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 11,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 15,
+   "role": "logistics_officer",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T017",
+   "persona_id": "S.logistics_officer",
+   "username": "m52_logistics_officer",
+   "email": "logistics_officer@povu-demo.test",
+   "description": "Logistics, shipments, and customs documentation",
+   "permission_count": 12,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 16,
+   "role": "maintenance_technician",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T018",
+   "persona_id": "S.maintenance_technician",
+   "username": "m52_maintenance_technician",
+   "email": "maintenance_technician@povu-demo.test",
+   "description": "Asset maintenance and work order execution",
+   "permission_count": 7,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": true,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 6,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 17,
+   "role": "hr_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T019",
+   "persona_id": "S.hr_manager",
+   "username": "m52_hr_manager",
+   "email": "hr_manager@povu-demo.test",
+   "description": "HR operations — employees, attendance, leave and payroll",
+   "permission_count": 17,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 18,
+   "role": "company_admin",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T020",
+   "persona_id": "S.company_admin",
+   "username": "m52_company_admin",
+   "email": "company_admin@povu-demo.test",
+   "description": "Company administrator with company-scoped administrative authority",
+   "permission_count": 19,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 17,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 19,
+   "role": "factory_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T021",
+   "persona_id": "S.factory_manager",
+   "username": "m52_factory_manager",
+   "email": "factory_manager@povu-demo.test",
+   "description": "Factory manager with broad operational visibility and scoped factory mutation",
+   "permission_count": 33,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 14,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 20,
+   "role": "warehouse_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T022",
+   "persona_id": "S.warehouse_manager",
+   "username": "m52_warehouse_manager",
+   "email": "warehouse_manager@povu-demo.test",
+   "description": "Warehouse manager with all-stock visibility and assigned-warehouse mutation",
+   "permission_count": 11,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 21,
+   "role": "production_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T023",
+   "persona_id": "S.production_manager",
+   "username": "m52_production_manager",
+   "email": "production_manager@povu-demo.test",
+   "description": "Production manager with all-order visibility and assigned factory/line control",
+   "permission_count": 47,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 9,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 22,
+   "role": "quality_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T024",
+   "persona_id": "S.quality_manager",
+   "username": "m52_quality_manager",
+   "email": "quality_manager@povu-demo.test",
+   "description": "Quality manager with broad QMS visibility and scoped release approval",
+   "permission_count": 27,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 23,
+   "role": "procurement_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T025",
+   "persona_id": "S.procurement_manager",
+   "username": "m52_procurement_manager",
+   "email": "procurement_manager@povu-demo.test",
+   "description": "Procurement manager with supplier visibility and scoped purchasing control",
+   "permission_count": 12,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": [
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 24,
+   "role": "regional_sales_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T026",
+   "persona_id": "S.regional_sales_manager",
+   "username": "m52_regional_sales_manager",
+   "email": "regional_sales_manager@povu-demo.test",
+   "description": "Sales manager with all-customer visibility and scoped regional mutation",
+   "permission_count": 15,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_region"
+   ],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk",
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 25,
+   "role": "scoped_finance_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T027",
+   "persona_id": "S.scoped_finance_manager",
+   "username": "m52_scoped_finance_manager",
+   "email": "scoped_finance_manager@povu-demo.test",
+   "description": "Finance manager with scoped company/branch posting authority",
+   "permission_count": 7,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 3,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 26,
+   "role": "scoped_hr_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T028",
+   "persona_id": "S.scoped_hr_manager",
+   "username": "m52_scoped_hr_manager",
+   "email": "scoped_hr_manager@povu-demo.test",
+   "description": "HR manager with scoped department and payroll authority",
+   "permission_count": 5,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 2,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 27,
+   "role": "read_only_auditor",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T029",
+   "persona_id": "S.read_only_auditor",
+   "username": "m52_read_only_auditor",
+   "email": "read_only_auditor@povu-demo.test",
+   "description": "Read-only auditor with assigned-scope visibility and optional export",
+   "permission_count": 17,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 17,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 28,
+   "role": "shop_floor_operator",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T030",
+   "persona_id": "S.shop_floor_operator",
+   "username": "m52_shop_floor_operator",
+   "email": "shop_floor_operator@povu-demo.test",
+   "description": "Operator with limited assigned-line execution authority",
+   "permission_count": 4,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_line",
+    "own_scope"
+   ],
+   "sidebar_entries": 5,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 29,
+   "role": "field_auditor",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T031",
+   "persona_id": "S.field_auditor",
+   "username": "m52_field_auditor",
+   "email": "field_auditor@povu-demo.test",
+   "description": "Field controller: outlet audits in the Field App",
+   "permission_count": 1,
+   "feature_flags_unlinked": {
+    "field_app": true,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 3,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 30,
+   "role": "field_supervisor",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T032",
+   "persona_id": "S.field_supervisor",
+   "username": "m52_field_supervisor",
+   "email": "field_supervisor@povu-demo.test",
+   "description": "Field supervisor: audits, team compliance, moto fraud alerts",
+   "permission_count": 2,
+   "feature_flags_unlinked": {
+    "field_app": true,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 3,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 31,
+   "role": "warehouse_picker",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T033",
+   "persona_id": "S.warehouse_picker",
+   "username": "m52_warehouse_picker",
+   "email": "warehouse_picker@povu-demo.test",
+   "description": "Warehouse floor: scan picking and putaway only",
+   "permission_count": 2,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 3,
+   "menu_drift_since_M40": {
+    "historical_only": [
+     "Communication"
+    ],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 32,
+   "role": "accountant",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T034",
+   "persona_id": "S.accountant",
+   "username": "m52_accountant",
+   "email": "accountant@povu-demo.test",
+   "description": "Accountant: prepares journals, follows receivables/payables, reconciles M-Pesa; the finance manager posts and approves",
+   "permission_count": 7,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 33,
+   "role": "payroll_officer",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T035",
+   "persona_id": "S.payroll_officer",
+   "username": "m52_payroll_officer",
+   "email": "payroll_officer@povu-demo.test",
+   "description": "Payroll officer: prepares and calculates payroll runs; finance approves them",
+   "permission_count": 4,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 5,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": []
+   }
+  },
+  {
+   "historical_index": 34,
+   "role": "planner",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T036",
+   "persona_id": "S.planner",
+   "username": "m52_planner",
+   "email": "planner@povu-demo.test",
+   "description": "Demand and supply planner: forecasts, MPS, MRP runs and suggestions (release/approval by managers)",
+   "permission_count": 15,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [
+    "own_scope"
+   ],
+   "sidebar_entries": 12,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 35,
+   "role": "sales_order_desk",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T037",
+   "persona_id": "S.sales_order_desk",
+   "username": "m52_sales_order_desk",
+   "email": "sales_order_desk@povu-demo.test",
+   "description": "Order desk: confirms incoming shop/distributor/field orders and follows them to delivery",
+   "permission_count": 5,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": true,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 10,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk",
+     "My Approvals"
+    ]
+   }
+  },
+  {
+   "historical_index": 36,
+   "role": "marketing_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T038",
+   "persona_id": "S.marketing_manager",
+   "username": "m52_marketing_manager",
+   "email": "marketing_manager@povu-demo.test",
+   "description": "Marketing Manager — campaigns, promotions and spend management",
+   "permission_count": 48,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": true,
+   "scope_variants": [],
+   "sidebar_entries": 12,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 37,
+   "role": "field_marketing_agent",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T039",
+   "persona_id": "S.field_marketing_agent",
+   "username": "m52_field_marketing_agent",
+   "email": "field_marketing_agent@povu-demo.test",
+   "description": "Field marketing agent — customer visits, surveys and CRM",
+   "permission_count": 14,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 9,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 38,
+   "role": "brand_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T040",
+   "persona_id": "S.brand_manager",
+   "username": "m52_brand_manager",
+   "email": "brand_manager@povu-demo.test",
+   "description": "Brand Manager — brand spend, campaigns, promotions and influencers",
+   "permission_count": 29,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 39,
+   "role": "trade_marketing_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T041",
+   "persona_id": "S.trade_marketing_manager",
+   "username": "m52_trade_marketing_manager",
+   "email": "trade_marketing_manager@povu-demo.test",
+   "description": "Trade Marketing Manager — trade spend and channel performance",
+   "permission_count": 25,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 11,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 40,
+   "role": "digital_marketing_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T042",
+   "persona_id": "S.digital_marketing_manager",
+   "username": "m52_digital_marketing_manager",
+   "email": "digital_marketing_manager@povu-demo.test",
+   "description": "Digital Marketing Manager — social media, ads, influencers and attribution",
+   "permission_count": 23,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 8,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 41,
+   "role": "ecommerce_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T043",
+   "persona_id": "S.ecommerce_manager",
+   "username": "m52_ecommerce_manager",
+   "email": "ecommerce_manager@povu-demo.test",
+   "description": "E-Commerce Manager — marketplace and channel performance",
+   "permission_count": 23,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 11,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  },
+  {
+   "historical_index": 42,
+   "role": "crm_manager",
+   "current": true,
+   "reconciliation": "UNCHANGED",
+   "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json",
+   "task": "M52.S02.T044",
+   "persona_id": "S.crm_manager",
+   "username": "m52_crm_manager",
+   "email": "crm_manager@povu-demo.test",
+   "description": "CRM Manager — customer relationships, interactions and loyalty",
+   "permission_count": 9,
+   "feature_flags_unlinked": {
+    "field_app": false,
+    "my_hr": false,
+    "my_jobs": false,
+    "my_approvals": false,
+    "superuser": false
+   },
+   "needs_2fa": false,
+   "scope_variants": [],
+   "sidebar_entries": 9,
+   "menu_drift_since_M40": {
+    "historical_only": [],
+    "current_only": [
+     "Helpdesk"
+    ]
+   }
+  }
+ ],
+ "scope_variants": {
+  "coo": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "sales_manager": {
+   "scope_types": [
+    "own_region"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "production_supervisor": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "company_admin": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "factory_manager": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "warehouse_manager": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "user-level AccessScope created by seed_personas.py"
+  },
+  "production_manager": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "quality_manager": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "procurement_manager": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "regional_sales_manager": {
+   "scope_types": [
+    "own_region"
+   ],
+   "fixture": "user-level AccessScope created by seed_personas.py"
+  },
+  "scoped_finance_manager": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "user-level AccessScope created by seed_personas.py"
+  },
+  "scoped_hr_manager": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "user-level AccessScope created by seed_personas.py"
+  },
+  "read_only_auditor": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  },
+  "shop_floor_operator": {
+   "scope_types": [
+    "own_line",
+    "own_scope"
+   ],
+   "fixture": "user-level AccessScope created by seed_personas.py"
+  },
+  "planner": {
+   "scope_types": [
+    "own_scope"
+   ],
+   "fixture": "none seeded (own_* grant without a seeded scope row: denies by default)"
+  }
+ },
+ "field_app_variants": {
+  "decided_by": "backend/app/api/v1/endpoints/field_app.py:/field/me (rep, van, is_driver, is_collector, can_audit, can_supervise)",
+  "tabs": {
+   "route": "linked active SalesRep (moto label when MOTORBIKE)",
+   "collect": "open dunning case assigned to the user",
+   "trips": "DeliveryTrip.driver_user_id within the last day",
+   "audits": "field.audit",
+   "supervisor": "field.supervise"
+  }
+ },
+ "m48_identities_covered_by_staff_role_tasks": {
+  "F07": {
+   "role": "field_auditor",
+   "task": "M52.S02.T031",
+   "how": "field.audit"
+  },
+  "F08": {
+   "role": "field_supervisor",
+   "task": "M52.S02.T032",
+   "how": "field.supervise"
+  },
+  "F10": {
+   "role": "maintenance_technician",
+   "task": "M52.S02.T018",
+   "how": "work orders by user id"
+  },
+  "F11": {
+   "role": "shop_floor_operator",
+   "task": "M52.S02.T030",
+   "how": "line-scoped operator session"
+  },
+  "F12": {
+   "role": "warehouse_picker",
+   "task": "M52.S02.T033",
+   "how": "inventory.dispatch_all"
+  },
+  "X06": {
+   "role": "shop_floor_operator",
+   "task": "M52.S02.T030",
+   "how": "production_line scope (4 residual M39 findings)"
+  },
+  "X07": {
+   "role": null,
+   "task": null,
+   "how": "approver in My Approvals: any role with a decide right; flag my_approvals per role is in role_inventory.json"
+  }
+ },
+ "external_personas_T045": [
+  {
+   "id": "M52.S02.T045.P01",
+   "key": "field_rep_foot",
+   "name": "Sales rep / pre-seller (on foot)",
+   "realm": "field",
+   "group": "field",
+   "username": "m52_field_rep_foot",
+   "email": "field-rep-foot@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "sales_rep",
+    "vehicle": "FOOT"
+   },
+   "caps": [
+    "offline",
+    "rep"
+   ],
+   "m48_refs": [
+    "F01"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/field_app.py:113",
+    "backend/app/models/field_sales.py:17"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P02",
+   "key": "field_moto_rider",
+   "name": "Moto rider (motorbike sales, M-Pesa STK)",
+   "realm": "field",
+   "group": "field",
+   "username": "m52_field_moto_rider",
+   "email": "field-moto-rider@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "sales_rep",
+    "vehicle": "MOTORBIKE"
+   },
+   "caps": [
+    "moto",
+    "offline",
+    "rep"
+   ],
+   "m48_refs": [
+    "F02"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/field_sales.py:14",
+    "backend/app/api/v1/endpoints/moto_sales.py:62"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P03",
+   "key": "field_van_seller",
+   "name": "Van seller (van stock, van sales)",
+   "realm": "field",
+   "group": "field",
+   "username": "m52_field_van_seller",
+   "email": "field-van-seller@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "sales_rep",
+    "vehicle": "VAN"
+   },
+   "caps": [
+    "offline",
+    "rep",
+    "van"
+   ],
+   "m48_refs": [
+    "F03"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/van_sales.py:98",
+    "backend/app/api/v1/endpoints/van_sales.py:35"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P04",
+   "key": "delivery_driver",
+   "name": "Delivery driver (my trip, proof of delivery)",
+   "realm": "field",
+   "group": "field",
+   "username": "m52_delivery_driver",
+   "email": "delivery-driver@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "driver_trip"
+   },
+   "caps": [
+    "driver",
+    "offline"
+   ],
+   "m48_refs": [
+    "F04"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/delivery.py:43",
+    "backend/app/api/v1/endpoints/field_app.py:220"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P05",
+   "key": "fleet_driver",
+   "name": "Fleet driver (fleet register record linked to a driver login)",
+   "realm": "field",
+   "group": "field",
+   "username": "m52_fleet_driver",
+   "email": "fleet-driver@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "driver_trip",
+    "fleet_record": true
+   },
+   "caps": [
+    "driver",
+    "offline"
+   ],
+   "m48_refs": [
+    "F05"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": "Same screens as delivery_driver once linked (field app Trips tab); the fleet record is what staff Logistics > Fleet shows. Kept as its own login so the fleet_drivers.employee_id -> login link is verified; its field-app click log may be shared with delivery_driver.",
+   "notes": null,
+   "evidence": [
+    "backend/app/models/fleet.py:102"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P06",
+   "key": "collector",
+   "name": "Collector (open balances: cash, M-Pesa, cheque)",
+   "realm": "field",
+   "group": "field",
+   "username": "m52_collector",
+   "email": "collector@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "dunning_collector"
+   },
+   "caps": [
+    "collector",
+    "offline"
+   ],
+   "m48_refs": [
+    "F06"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/field_app.py:405",
+    "backend/app/models/dunning.py:147"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P07",
+   "key": "merchandiser",
+   "name": "Merchandiser (shelf check after check-in)",
+   "realm": "field",
+   "group": "field",
+   "username": "m52_merchandiser",
+   "email": "merchandiser@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "sales_rep",
+    "vehicle": "FOOT",
+    "route_kind": "merchandising"
+   },
+   "caps": [
+    "offline",
+    "rep"
+   ],
+   "m48_refs": [
+    "F09"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": "Shelf check is a stop mode (Check in / Shelf / Order / Collect) of every rep, so the screens equal field_rep_foot. There is no merchandiser role (M48 inventory gap 3). Own login kept for a merchandising-only route fixture.",
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/field_app.py:824"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P08",
+   "key": "pos_cashier",
+   "name": "POS cashier (till session)",
+   "realm": "special",
+   "group": "field",
+   "username": "m52_pos_cashier",
+   "email": "pos-cashier@povu-demo.test",
+   "login": {
+    "kind": "staff_perms"
+   },
+   "caps": [
+    "pos"
+   ],
+   "m48_refs": [
+    "F13"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No seeded cashier role: the persona holds sales.view/sales.create only (least privilege). Whether a POS role must be added is a defect candidate for the gate.",
+   "evidence": [
+    "backend/app/api/v1/endpoints/pos.py:116"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P09",
+   "key": "ess_employee",
+   "name": "Employee self-service (My HR, payslips, leave, business card)",
+   "realm": "ess",
+   "group": "ess",
+   "username": "m52_ess_employee",
+   "email": "ess-employee@povu-demo.test",
+   "login": {
+    "kind": "staff_link",
+    "link": "employee"
+   },
+   "caps": [
+    "employee"
+   ],
+   "m48_refs": [
+    "F14"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/ess_self.py:99"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P10",
+   "key": "impersonating_admin",
+   "name": "Support admin impersonating another user (audited, time-boxed)",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_impersonating_admin",
+   "email": "impersonating-admin@povu-demo.test",
+   "login": {
+    "kind": "staff_perms"
+   },
+   "caps": [
+    "impersonate"
+   ],
+   "m48_refs": [
+    "X01"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/impersonation.py:29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P11",
+   "key": "sso_user",
+   "name": "SSO user (OIDC)",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_sso_user",
+   "email": "sso-user@povu-demo.test",
+   "login": {
+    "kind": "walkthrough_fixture",
+    "what": "OIDC provider simulator + identity row created by the SSO flow"
+   },
+   "caps": [
+    "sso"
+   ],
+   "m48_refs": [
+    "X02"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Needs the local OIDC simulator; not created by seed_personas.py.",
+   "evidence": [
+    "backend/app/api/v1/endpoints/sso.py:27"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P12",
+   "key": "api_client_pat",
+   "name": "API client (personal access token) and API portal user",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_api_client_pat",
+   "email": "api-client-pat@povu-demo.test",
+   "login": {
+    "kind": "staff_perms",
+    "then": "create the token in Integrations > Developer"
+   },
+   "caps": [
+    "pat"
+   ],
+   "m48_refs": [
+    "X03"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/access_tokens.py:31"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P13",
+   "key": "mcp_client",
+   "name": "MCP server client (AI agent)",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_mcp_client",
+   "email": "mcp-client@povu-demo.test",
+   "login": {
+    "kind": "walkthrough_fixture",
+    "what": "token created in the UI by a staff persona"
+   },
+   "caps": [
+    "mcp"
+   ],
+   "m48_refs": [
+    "X04"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/mcp_server.py:22"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P14",
+   "key": "company_member_admin",
+   "name": "Company membership ADMIN (narrows a staff role inside one company)",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_company_member_admin",
+   "email": "company-member-admin@povu-demo.test",
+   "login": {
+    "kind": "company_access",
+    "role": "ADMIN"
+   },
+   "caps": [
+    "company_admin"
+   ],
+   "m48_refs": [
+    "X05"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Narrowing only: same permission codes as a mid-level role; the membership decides write access per company.",
+   "evidence": [
+    "backend/app/models/company.py:14"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P15",
+   "key": "company_member_user",
+   "name": "Company membership USER (narrows a staff role inside one company)",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_company_member_user",
+   "email": "company-member-user@povu-demo.test",
+   "login": {
+    "kind": "company_access",
+    "role": "USER"
+   },
+   "caps": [
+    "company_user"
+   ],
+   "m48_refs": [
+    "X05"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Narrowing only: same permission codes as a mid-level role; the membership decides write access per company.",
+   "evidence": [
+    "backend/app/models/company.py:14"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P16",
+   "key": "company_member_viewer",
+   "name": "Company membership VIEWER (narrows a staff role inside one company)",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_company_member_viewer",
+   "email": "company-member-viewer@povu-demo.test",
+   "login": {
+    "kind": "company_access",
+    "role": "VIEWER"
+   },
+   "caps": [
+    "company_viewer"
+   ],
+   "m48_refs": [
+    "X05"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Narrowing only: same permission codes as a mid-level role; the membership decides write access per company.",
+   "evidence": [
+    "backend/app/models/company.py:14"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P17",
+   "key": "addin_user",
+   "name": "Outlook / Gmail CRM add-in user",
+   "realm": "special",
+   "group": "special",
+   "username": "m52_addin_user",
+   "email": "addin-user@povu-demo.test",
+   "login": {
+    "kind": "staff_perms"
+   },
+   "caps": [
+    "addin"
+   ],
+   "m48_refs": [
+    "X08"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/crm_addin.py"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P18",
+   "key": "portal_customer_owner",
+   "name": "Portal CUSTOMER account, user role OWNER",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_customer_owner",
+   "email": "portal-customer-owner@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "CUSTOMER",
+    "role": "OWNER"
+   },
+   "caps": [
+    "p_claim",
+    "p_order",
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P01",
+    "P07"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/portal.py:31",
+    "backend/app/api/v1/endpoints/portal_self.py:32-33"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P19",
+   "key": "portal_customer_buyer",
+   "name": "Portal CUSTOMER account, user role BUYER",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_customer_buyer",
+   "email": "portal-customer-buyer@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "CUSTOMER",
+    "role": "BUYER"
+   },
+   "caps": [
+    "p_claim",
+    "p_order",
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P03"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/portal.py:31",
+    "backend/app/api/v1/endpoints/portal_self.py:32-33"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P20",
+   "key": "portal_customer_finance",
+   "name": "Portal CUSTOMER account, user role FINANCE",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_customer_finance",
+   "email": "portal-customer-finance@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "CUSTOMER",
+    "role": "FINANCE"
+   },
+   "caps": [
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P02"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/portal.py:31",
+    "backend/app/api/v1/endpoints/portal_self.py:32-33"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P21",
+   "key": "portal_customer_logistics",
+   "name": "Portal CUSTOMER account, user role LOGISTICS",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_customer_logistics",
+   "email": "portal-customer-logistics@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "CUSTOMER",
+    "role": "LOGISTICS"
+   },
+   "caps": [
+    "p_claim"
+   ],
+   "m48_refs": [
+    "P04"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/portal.py:31",
+    "backend/app/api/v1/endpoints/portal_self.py:32-33"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P22",
+   "key": "portal_customer_viewer",
+   "name": "Portal CUSTOMER account, user role VIEWER",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_customer_viewer",
+   "email": "portal-customer-viewer@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "CUSTOMER",
+    "role": "VIEWER"
+   },
+   "caps": [],
+   "m48_refs": [
+    "P05"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/portal.py:31",
+    "backend/app/api/v1/endpoints/portal_self.py:32-33"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P23",
+   "key": "portal_customer_custom",
+   "name": "Portal CUSTOMER account, user role CUSTOM",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_customer_custom",
+   "email": "portal-customer-custom@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "CUSTOMER",
+    "role": "CUSTOM"
+   },
+   "caps": [],
+   "m48_refs": [
+    "P06"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": "No endpoint or screen branches on CUSTOM; it holds exactly the VIEWER rights (no order, claim or payment). Own login kept so the claim 'identical' is proven by its denied cells.",
+   "notes": null,
+   "evidence": [
+    "backend/app/models/portal.py:31",
+    "backend/app/api/v1/endpoints/portal_self.py:32-33"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P24",
+   "key": "portal_distributor_buyer",
+   "name": "Portal DISTRIBUTOR account, BUYER (distributor / dealer / retailer ordering)",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_distributor_buyer",
+   "email": "portal-distributor-buyer@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "DISTRIBUTOR",
+    "role": "BUYER"
+   },
+   "caps": [
+    "p_claim",
+    "p_order",
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P08"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Account type changes pricing (distributor price list), promotions flag and credit terms, not screens; the pairing is kept because those values are acceptance-checked.",
+   "evidence": [
+    "backend/app/models/portal.py:15",
+    "backend/app/services/customer_pricing.py"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P25",
+   "key": "portal_key_account_buyer",
+   "name": "Portal KEY_ACCOUNT account, BUYER (distributor / dealer / retailer ordering)",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_key_account_buyer",
+   "email": "portal-key-account-buyer@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "KEY_ACCOUNT",
+    "role": "BUYER"
+   },
+   "caps": [
+    "p_claim",
+    "p_order",
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P09"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Account type changes pricing (distributor price list), promotions flag and credit terms, not screens; the pairing is kept because those values are acceptance-checked.",
+   "evidence": [
+    "backend/app/models/portal.py:15",
+    "backend/app/services/customer_pricing.py"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P26",
+   "key": "portal_retailer_buyer",
+   "name": "Portal RETAILER account, BUYER (distributor / dealer / retailer ordering)",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_retailer_buyer",
+   "email": "portal-retailer-buyer@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "RETAILER",
+    "role": "BUYER"
+   },
+   "caps": [
+    "p_claim",
+    "p_order",
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P10"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Account type changes pricing (distributor price list), promotions flag and credit terms, not screens; the pairing is kept because those values are acceptance-checked.",
+   "evidence": [
+    "backend/app/models/portal.py:15",
+    "backend/app/services/customer_pricing.py"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P27",
+   "key": "portal_institutional_buyer",
+   "name": "Portal INSTITUTIONAL account, BUYER (distributor / dealer / retailer ordering)",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_institutional_buyer",
+   "email": "portal-institutional-buyer@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "INSTITUTIONAL",
+    "role": "BUYER"
+   },
+   "caps": [
+    "p_claim",
+    "p_order",
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P11"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Account type changes pricing (distributor price list), promotions flag and credit terms, not screens; the pairing is kept because those values are acceptance-checked.",
+   "evidence": [
+    "backend/app/models/portal.py:15",
+    "backend/app/services/customer_pricing.py"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P28",
+   "key": "portal_mixed_buyer",
+   "name": "Portal MIXED account, BUYER (distributor / dealer / retailer ordering)",
+   "realm": "portal",
+   "group": "portal",
+   "username": "m52_portal_mixed_buyer",
+   "email": "portal-mixed-buyer@povu-demo.test",
+   "login": {
+    "kind": "portal",
+    "account_type": "MIXED",
+    "role": "BUYER"
+   },
+   "caps": [
+    "p_claim",
+    "p_order",
+    "p_pay"
+   ],
+   "m48_refs": [
+    "P12"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "Account type changes pricing (distributor price list), promotions flag and credit terms, not screens; the pairing is kept because those values are acceptance-checked.",
+   "evidence": [
+    "backend/app/models/portal.py:15",
+    "backend/app/services/customer_pricing.py"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P29",
+   "key": "shop_signup_applicant",
+   "name": "Shop sign-up applicant (before approval)",
+   "realm": "public",
+   "group": "portal",
+   "username": "m52_shop_signup_applicant",
+   "email": "shop-signup-applicant@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "P13"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/api/v1/endpoints/portal_self.py:157"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P30",
+   "key": "supplier_owner",
+   "name": "Supplier portal user, role OWNER",
+   "realm": "supplier",
+   "group": "supplier",
+   "username": "m52_supplier_owner",
+   "email": "supplier-owner@povu-demo.test",
+   "login": {
+    "kind": "supplier",
+    "role": "OWNER"
+   },
+   "caps": [
+    "s_payments",
+    "s_respond",
+    "s_upload"
+   ],
+   "m48_refs": [
+    "U01"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/supplier_portal.py:22",
+    "backend/app/api/v1/endpoints/supplier_self.py:27-29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P31",
+   "key": "supplier_sales",
+   "name": "Supplier portal user, role SALES",
+   "realm": "supplier",
+   "group": "supplier",
+   "username": "m52_supplier_sales",
+   "email": "supplier-sales@povu-demo.test",
+   "login": {
+    "kind": "supplier",
+    "role": "SALES"
+   },
+   "caps": [
+    "s_respond",
+    "s_upload"
+   ],
+   "m48_refs": [
+    "U02"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/supplier_portal.py:22",
+    "backend/app/api/v1/endpoints/supplier_self.py:27-29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P32",
+   "key": "supplier_logistics",
+   "name": "Supplier portal user, role LOGISTICS",
+   "realm": "supplier",
+   "group": "supplier",
+   "username": "m52_supplier_logistics",
+   "email": "supplier-logistics@povu-demo.test",
+   "login": {
+    "kind": "supplier",
+    "role": "LOGISTICS"
+   },
+   "caps": [
+    "s_respond",
+    "s_upload"
+   ],
+   "m48_refs": [
+    "U03"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/supplier_portal.py:22",
+    "backend/app/api/v1/endpoints/supplier_self.py:27-29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P33",
+   "key": "supplier_finance",
+   "name": "Supplier portal user, role FINANCE",
+   "realm": "supplier",
+   "group": "supplier",
+   "username": "m52_supplier_finance",
+   "email": "supplier-finance@povu-demo.test",
+   "login": {
+    "kind": "supplier",
+    "role": "FINANCE"
+   },
+   "caps": [
+    "s_payments",
+    "s_upload"
+   ],
+   "m48_refs": [
+    "U04"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/supplier_portal.py:22",
+    "backend/app/api/v1/endpoints/supplier_self.py:27-29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P34",
+   "key": "supplier_quality",
+   "name": "Supplier portal user, role QUALITY",
+   "realm": "supplier",
+   "group": "supplier",
+   "username": "m52_supplier_quality",
+   "email": "supplier-quality@povu-demo.test",
+   "login": {
+    "kind": "supplier",
+    "role": "QUALITY"
+   },
+   "caps": [
+    "s_upload"
+   ],
+   "m48_refs": [
+    "U05"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/supplier_portal.py:22",
+    "backend/app/api/v1/endpoints/supplier_self.py:27-29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P35",
+   "key": "supplier_viewer",
+   "name": "Supplier portal user, role VIEWER",
+   "realm": "supplier",
+   "group": "supplier",
+   "username": "m52_supplier_viewer",
+   "email": "supplier-viewer@povu-demo.test",
+   "login": {
+    "kind": "supplier",
+    "role": "VIEWER"
+   },
+   "caps": [],
+   "m48_refs": [
+    "U06"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": null,
+   "evidence": [
+    "backend/app/models/supplier_portal.py:22",
+    "backend/app/api/v1/endpoints/supplier_self.py:27-29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P36",
+   "key": "supplier_custom",
+   "name": "Supplier portal user, role CUSTOM",
+   "realm": "supplier",
+   "group": "supplier",
+   "username": "m52_supplier_custom",
+   "email": "supplier-custom@povu-demo.test",
+   "login": {
+    "kind": "supplier",
+    "role": "CUSTOM"
+   },
+   "caps": [],
+   "m48_refs": [
+    "U07"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": "No endpoint branches on CUSTOM; rights equal VIEWER (no respond, upload or payments).",
+   "notes": null,
+   "evidence": [
+    "backend/app/models/supplier_portal.py:22",
+    "backend/app/api/v1/endpoints/supplier_self.py:27-29"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P37",
+   "key": "website_visitor",
+   "name": "Website visitor (analytics consent and collection)",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_website_visitor",
+   "email": "website-visitor@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V01"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/web_analytics_public.py:77"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P38",
+   "key": "known_web_identity",
+   "name": "Known web identity (verified portal visitor)",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_known_web_identity",
+   "email": "known-web-identity@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V02"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/portal_self.py:215"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P39",
+   "key": "chat_visitor",
+   "name": "Website chat visitor",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_chat_visitor",
+   "email": "chat-visitor@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V03"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/chat_public.py:47"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P40",
+   "key": "lead_form_submitter",
+   "name": "Lead-form submitter / landing-page visitor",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_lead_form_submitter",
+   "email": "lead-form-submitter@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V04"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/crm_lead_forms_public.py:32"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P41",
+   "key": "cms_reader_member",
+   "name": "CMS site reader and members-only member",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_cms_reader_member",
+   "email": "cms-reader-member@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V05"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/cms_public.py:64"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P42",
+   "key": "kb_reader",
+   "name": "Knowledge-base / help-centre reader",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_kb_reader",
+   "email": "kb-reader@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V06"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/kb_public.py:28"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P43",
+   "key": "document_signer",
+   "name": "Quote or document link recipient / customer signer",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_document_signer",
+   "email": "document-signer@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V07"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/documents_public.py:40"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P44",
+   "key": "deal_plan_buyer",
+   "name": "Deal-plan (mutual action plan) buyer",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_deal_plan_buyer",
+   "email": "deal-plan-buyer@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V08"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/deal_plans_public.py:21"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P45",
+   "key": "payer",
+   "name": "Payer (payment link or card checkout)",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_payer",
+   "email": "payer@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V09"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/payment_links_public.py"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P46",
+   "key": "survey_respondent",
+   "name": "NPS / survey respondent",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_survey_respondent",
+   "email": "survey-respondent@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V10"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/nps_public.py:21"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P47",
+   "key": "booking_guest",
+   "name": "Meeting invitee / booking-page guest",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_booking_guest",
+   "email": "booking-guest@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V11"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/booking_public.py:48"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P48",
+   "key": "email_recipient",
+   "name": "E-mail recipient (unsubscribe, preferences, consent confirm, verify e-mail)",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_email_recipient",
+   "email": "email-recipient@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V12"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/crm_unsubscribe_public.py:27"
+   ]
+  },
+  {
+   "id": "M52.S02.T045.P49",
+   "key": "pack_qr_consumer",
+   "name": "Consumer scanning a pack QR code / business-card viewer",
+   "realm": "public",
+   "group": "public",
+   "username": "m52_pack_qr_consumer",
+   "email": "pack-qr-consumer@povu-demo.test",
+   "login": {
+    "kind": "anonymous"
+   },
+   "caps": [
+    "anon"
+   ],
+   "m48_refs": [
+    "V13"
+   ],
+   "covered_by": null,
+   "dedupe_evidence": null,
+   "notes": "No password login: acceptance uses the token/link produced by the staff flow (seed_personas.py lists the flow).",
+   "evidence": [
+    "backend/app/api/v1/endpoints/traceability.py:529"
+   ]
+  }
+ ],
+ "external_persona_count_by_group": {
+  "field": 8,
+  "ess": 1,
+  "special": 8,
+  "portal": 12,
+  "supplier": 7,
+  "public": 13
+ }
+}

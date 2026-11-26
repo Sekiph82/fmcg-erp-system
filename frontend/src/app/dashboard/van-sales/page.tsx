@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { vanSalesApi, VAN_STATUS_COLORS, VISIT_STATUS_COLORS, PAYMENT_STATUS_COLORS } from "@/lib/van_sales";
 import Link from "next/link";
 import { tx } from "@/lib/i18n/core";
+import { useAuth } from "@/context/AuthContext";
 
 function KpiCard({ label, value, sub, color = "text-white" }: { label: string; value: string | number; sub?: string; color?: string }) {
   return (
@@ -16,6 +17,8 @@ function KpiCard({ label, value, sub, color = "text-white" }: { label: string; v
 
 export default function VanSalesDashboard() {
   const qc = useQueryClient();
+  const { hasPermission } = useAuth();
+  const canSeeAI = hasPermission("field.supervise") || hasPermission("logistics.edit"); // backend VAN_MANAGERS: others get 403
   const { data: vans = [] } = useQuery({
     queryKey: ["vans"],
     queryFn: () => vanSalesApi.listVans(),
@@ -23,6 +26,7 @@ export default function VanSalesDashboard() {
   const { data: aiRecs = [] } = useQuery({
     queryKey: ["vs-ai-recs"],
     queryFn: () => vanSalesApi.aiRecs({ status: "PENDING" }),
+    enabled: canSeeAI,
   });
 
   const aiMut = useMutation({

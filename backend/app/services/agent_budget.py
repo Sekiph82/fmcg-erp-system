@@ -54,6 +54,7 @@ class Reservation:
     denied_scope: Optional[str] = None
     contended: bool = False      # denied only because other runs hold reservations right now (may succeed shortly)
     reason: Optional[str] = None
+    settled: bool = False        # this attempt's key was already settled/expired: needs a NEW attempt (never run unmetered)
 
 
 def _scopes(agent_id, user_id, caps: dict) -> list[tuple[str, str, Decimal]]:
@@ -91,7 +92,9 @@ async def reserve(*, agent_id, user_id, est_cost: Decimal, est_tokens: int, caps
     async with _factory(factory)() as s:
         old = (await s.execute(text("SELECT id, reserved_cost, reserved_tokens, day, status FROM ai_budget_reservations WHERE idempotency_key=:k"), {"k": key})).first()
         if old:
-            return Reservation(str(old[0]), old[4] == "RESERVED", Decimal(old[1]), old[2], old[3])
+            if old[4] != "RESERVED":      # M52.S01.T003: settled/expired key of the same attempt: refuse WITH a reason, never "ok=False, no reason"
+                return Reservation(str(old[0]), False, Decimal(old[1]), old[2], old[3], reason="This attempt's budget reservation was already settled.", settled=True)
+            return Reservation(str(old[0]), True, Decimal(old[1]), old[2], old[3])
         denied = await _take(s, _scopes(agent_id, user_id, caps), day, est_cost, est_tokens)
         if denied:
             await s.rollback()

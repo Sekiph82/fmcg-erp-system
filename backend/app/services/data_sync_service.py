@@ -487,10 +487,17 @@ async def snapshot(db: AsyncSession, day: Optional[date] = None) -> None:
 
 async def tick(db: AsyncSession) -> int:
     n = 0
-    for s in (await db.execute(select(SyncDefinition).where(SyncDefinition.active.is_(True), SyncDefinition.every_minutes.is_not(None),
-                                                            SyncDefinition.source_kind == "HTTP_JSON",
-                                                            (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= _now()))
-                                 .limit(5))).scalars().all():
+    # M52.S01.T003: claim first (SKIP LOCKED + next_run_at moved forward and committed), run after: two workers never run
+    # the same sync, and an OUT sync is never POSTed twice. A crash mid-run skips that slot (at most once per interval).
+    due = (await db.execute(select(SyncDefinition).where(SyncDefinition.active.is_(True), SyncDefinition.every_minutes.is_not(None),
+                                                         SyncDefinition.source_kind == "HTTP_JSON",
+                                                         (SyncDefinition.next_run_at.is_(None)) | (SyncDefinition.next_run_at <= _now()))
+                              .order_by(SyncDefinition.next_run_at.asc().nullsfirst()).limit(5)
+                              .with_for_update(skip_locked=True, of=SyncDefinition))).scalars().all()
+    for s in due:
+        s.next_run_at = _now() + timedelta(minutes=s.every_minutes)
+    await db.commit()
+    for s in due:
         try:
             if s.direction == "IN":
                 await run_in(db, s, await pull(s), dry_run=False, user="scheduler", trigger="SCHEDULE")
@@ -499,7 +506,6 @@ async def tick(db: AsyncSession) -> int:
         except SyncError as e:
             db.add(SyncRun(sync_id=s.id, version=s.version, trigger="SCHEDULE", status="FAILED", errors=[{"error": str(e)}],
                            run_by="scheduler", finished_at=_now()))
-        s.next_run_at = _now() + timedelta(minutes=s.every_minutes)
         await db.commit()
         n += 1
     return n

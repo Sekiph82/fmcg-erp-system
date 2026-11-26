@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { allergenApi, presenceColor, riskColor, type MaterialAllergenProfile } from "@/lib/allergen";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 export default function MaterialProfilesPage() {
   const qc = useQueryClient();
@@ -58,7 +59,7 @@ export default function MaterialProfilesPage() {
             <div>
               <label className="text-xs text-gray-500">{tx("Cross-Contact Risk")}</label>
               <select className="mt-0.5 w-full border rounded px-2 py-1.5 text-sm" value={form.cross_contact_risk_level} onChange={(e) => setForm((p) => ({ ...p, cross_contact_risk_level: e.target.value }))}>
-                {["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"].map((r) => <option key={r}>{r}</option>)}
+                {["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"].map((r) => <option key={r} value={r}>{enumLabel(r)}</option>)}
               </select>
             </div>
             <div>
@@ -100,7 +101,7 @@ export default function MaterialProfilesPage() {
                     updated[i] = { ...updated[i], presence_type: e.target.value };
                     setForm((p) => ({ ...p, lines: updated }));
                   }}>
-                    {["CONTAINS", "MAY_CONTAIN", "PRODUCED_IN_SAME_FACILITY", "FREE_FROM", "UNKNOWN"].map((t) => <option key={t}>{t}</option>)}
+                    {["CONTAINS", "MAY_CONTAIN", "PRODUCED_IN_SAME_FACILITY", "FREE_FROM", "UNKNOWN"].map((t) => <option key={t} value={t}>{enumLabel(t)}</option>)}
                   </select>
                   <label className="flex items-center gap-1 text-xs">
                     <input type="checkbox" checked={line.declaration_required} onChange={(e) => {

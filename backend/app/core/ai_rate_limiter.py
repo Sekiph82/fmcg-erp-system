@@ -7,8 +7,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import os
-import uuid
 from collections import defaultdict
 from datetime import datetime, timezone
 
@@ -20,21 +18,24 @@ log = logging.getLogger(__name__)
 _store: dict[tuple[str, str], list[float]] = defaultdict(list)
 _mem_lock = asyncio.Lock()
 
-# ── Redis client (lazy-init) ───────────────────────────────────────────────────
-_redis = None
-
-
+# ── Redis client: the shared limiter's per-loop client (tests patch this to None) ─────────────────────────────
 def _get_redis():
-    global _redis
-    if _redis is not None:
-        return _redis
-    try:
-        import redis.asyncio as aioredis
-        url = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
-        _redis = aioredis.from_url(url, decode_responses=True)
-    except Exception:
-        pass
-    return _redis
+    from app.core import rate_limit
+    return rate_limit.get_redis()
+
+
+def _too_many(limit: int, window_seconds: int, retry: int) -> HTTPException:
+    reset_at = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() + retry, tz=timezone.utc)
+    return HTTPException(
+        status_code=429,
+        detail={
+            "detail": "AI rate limit exceeded. Please try again later.",
+            "limit": limit,
+            "window_hours": round(window_seconds / 3600, 1),
+            "reset_at": reset_at.isoformat(),
+        },
+        headers={"Retry-After": str(retry)},
+    )
 
 
 async def check_rate_limit(
@@ -44,39 +45,22 @@ async def check_rate_limit(
     window_seconds: int = 3600,
 ) -> None:
     """
-    Raise HTTP 429 if user has exceeded `limit` calls to `endpoint`
-    within the rolling `window_seconds` window (default: 1 hour).
+    Raise HTTP 429 if user has exceeded `limit` calls to `endpoint` within the rolling `window_seconds` window.
+    M52.S01.T002: atomic Redis Lua window shared by all workers; per-process fallback when Redis is down (LLM spend
+    is not a security-critical path, so it degrades instead of failing closed).
     """
     r = _get_redis()
+    from app.core import rate_limit
     if r is not None:
         try:
-            now = datetime.now(timezone.utc).timestamp()
-            cutoff = now - window_seconds
-            key = f"ai:rl:{user_id}:{endpoint}"
-            async with r.pipeline() as pipe:
-                pipe.zremrangebyscore(key, "-inf", cutoff)
-                pipe.zcard(key)
-                results = await pipe.execute()
-            current = results[1]
-            if current >= limit:
-                oldest_entries = await r.zrange(key, 0, 0, withscores=True)
-                oldest = oldest_entries[0][1] if oldest_entries else now
-                reset_at = datetime.fromtimestamp(oldest + window_seconds, tz=timezone.utc)
-                raise HTTPException(
-                    status_code=429,
-                    detail={
-                        "detail": "AI rate limit exceeded. Please try again later.",
-                        "limit": limit,
-                        "window_hours": round(window_seconds / 3600, 1),
-                        "reset_at": reset_at.isoformat(),
-                    },
-                )
-            await r.zadd(key, {str(uuid.uuid4()): now})
-            await r.expire(key, window_seconds)
+            ok, retry = await rate_limit.redis_hit(r, f"ai:rl:{rate_limit.hashed(str(user_id))}:{endpoint}", limit, window_seconds)
+            if not ok:
+                raise _too_many(limit, window_seconds, retry)
             return
         except HTTPException:
             raise
         except Exception:
+            rate_limit.mark_down()
             log.debug("Redis unavailable in check_rate_limit, falling back to in-memory")
 
     key = (str(user_id), endpoint)
@@ -87,17 +71,8 @@ async def check_rate_limit(
         _store[key] = [t for t in _store[key] if t > cutoff]
 
         if len(_store[key]) >= limit:
-            oldest = _store[key][0]
-            reset_at = datetime.fromtimestamp(oldest + window_seconds, tz=timezone.utc)
-            raise HTTPException(
-                status_code=429,
-                detail={
-                    "detail": "AI rate limit exceeded. Please try again later.",
-                    "limit": limit,
-                    "window_hours": round(window_seconds / 3600, 1),
-                    "reset_at": reset_at.isoformat(),
-                },
-            )
+            retry = max(1, int(_store[key][0] + window_seconds - now) + 1)
+            raise _too_many(limit, window_seconds, retry)
 
         _store[key].append(now)
 

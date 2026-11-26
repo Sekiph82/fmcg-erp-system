@@ -13,7 +13,7 @@ export function useQualityPermissions() {
     canView: hasAnyPermission(["quality.view", "quality.view_all"]),
     canCreate: hasAnyPermission(["quality.create", "quality.create_all"]),
     canEdit: hasAnyPermission(["quality.edit", "quality.edit_all"]),
-    canApprove: hasAnyPermission(["quality.approve", "quality.approve_all"]),
+    canApprove: hasAnyPermission(["quality.approve", "quality.approve_own_scope"]),
   };
 }
 

@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Target = { id: string; name: string; kind: string; config: Record<string, unknown>; configured: boolean; status: string | null; created_by: string | null; secret_set_by: string | null; hosts: string[] | null };
 type O = { datasets: string[]; formats: Record<string, string>; kinds: Record<string, string>;
@@ -69,7 +70,7 @@ export default function WarehouseExportsPage() {
       {msg && <p role="status" className="text-xs border rounded p-2 bg-gray-50 break-words">{msg}</p>}
       <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold text-xs">{tx("Add target")}</h3>
         <div className="flex flex-wrap gap-2"><input aria-label={tx("Target name")} className={inp} placeholder={tx("name")} value={t.name} onChange={(e) => setT({ ...t, name: e.target.value })} />
-          <select aria-label={tx("Target kind")} className={inp} value={t.kind} onChange={(e) => { setT({ ...t, kind: e.target.value, secret: "" }); setCloud({}); }}>{Object.keys(o.kinds).map((k) => <option key={k}>{k}</option>)}</select>
+          <select aria-label={tx("Target kind")} className={inp} value={t.kind} onChange={(e) => { setT({ ...t, kind: e.target.value, secret: "" }); setCloud({}); }}>{Object.keys(o.kinds).map((k) => <option key={k} value={k}>{enumLabel(k)}</option>)}</select>
           {t.kind === "S3" && <>{(["endpoint_url", "bucket", "prefix", "access_key"] as const).map((k) => <input key={k} aria-label={k} className={inp} placeholder={k} value={t[k]} onChange={(e) => setT({ ...t, [k]: e.target.value })} />)}</>}
           {t.kind === "LOCAL_DIR" && <input aria-label={tx("Folder")} className={inp} placeholder={tx("folder on the server")} value={t.dir} onChange={(e) => setT({ ...t, dir: e.target.value })} />}
           {t.kind === "POSTGRES" && <input aria-label={tx("Schema")} className={inp} value={t.schema} onChange={(e) => setT({ ...t, schema: e.target.value })} />}
@@ -100,7 +101,7 @@ export default function WarehouseExportsPage() {
           </li>; })}</ul></section>
       <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold text-xs">{tx("Jobs")}</h3>
         <div className="flex flex-wrap gap-2"><select aria-label={tx("Job target")} className={inp} value={j.target_id} onChange={(e) => setJ({ ...j, target_id: e.target.value })}><option value="">{tx("target…")}</option>{o.targets.map((x) => <option key={x.id} value={x.id}>{x.name} ({x.kind})</option>)}</select>
-          <select aria-label={tx("Dataset")} className={inp} value={j.dataset} onChange={(e) => setJ({ ...j, dataset: e.target.value })}>{o.datasets.map((d) => <option key={d}>{d}</option>)}</select>
+          <select aria-label={tx("Dataset")} className={inp} value={j.dataset} onChange={(e) => setJ({ ...j, dataset: e.target.value })}>{o.datasets.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}</select>
           <select aria-label={tx("Format")} className={inp} value={j.file_format} onChange={(e) => setJ({ ...j, file_format: e.target.value })}><option value="csv">{tx("csv")}</option><option value="jsonl">{tx("jsonl")}</option></select>
           <input aria-label={tx("Every minutes")} className={`${inp} w-24`} placeholder={tx("every min")} value={j.every_minutes} onChange={(e) => setJ({ ...j, every_minutes: e.target.value })} />
           <button className="border rounded px-2 disabled:opacity-50" disabled={!j.target_id} title={!j.target_id ? tx("Choose a target") : undefined} onClick={addJob}>{tx("Add job")}</button></div>

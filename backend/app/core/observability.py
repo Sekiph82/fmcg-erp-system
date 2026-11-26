@@ -25,13 +25,16 @@ _error_request_count = 0
 _error_tracking_ready = False
 
 
+from app.core.safe_log import redact_text  # noqa: E402
+
+
 class JsonFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
         payload: dict[str, Any] = {
             "timestamp": self.formatTime(record, self.datefmt),
             "level": record.levelname,
             "logger": record.name,
-            "message": record.getMessage(),
+            "message": redact_text(record.getMessage()),   # M52.S01.T004 secrets never reach the logs
         }
         for key in (
             "request_id", "method", "path", "status_code", "duration_ms",
@@ -42,7 +45,7 @@ class JsonFormatter(logging.Formatter):
             if value is not None:
                 payload[key] = value
         if record.exc_info:
-            payload["exception"] = self.formatException(record.exc_info)
+            payload["exception"] = redact_text(self.formatException(record.exc_info), 8000)
         return json.dumps(payload, default=str, ensure_ascii=False)
 
 

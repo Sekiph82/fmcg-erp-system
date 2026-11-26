@@ -109,8 +109,8 @@ export default function SPAccountDetail() {
                 [tx("Currency"), account.default_currency],
                 [tx("Language"), account.preferred_language],
                 [tx("Timezone"), account.timezone],
-                [tx("Can View Prices"), account.can_view_prices ? "Yes" : "No"],
-                [tx("Can View Payment"), account.can_view_payment ? "Yes" : "No"],
+                [tx("Can View Prices"), account.can_view_prices ? tx("Yes") : tx("No")],
+                [tx("Can View Payment"), account.can_view_payment ? tx("Yes") : tx("No")],
               ].map(([k, v]) => (
                 <div key={String(k)} className="flex justify-between">
                   <span className="text-gray-500">{k}</span>

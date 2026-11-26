@@ -275,7 +275,7 @@ export default function ForecastPage() {
                 {accuracy.map((r, i) => {
                   const mape = Number(r.avg_mape);
                   const tier = mape < 10 ? "text-green-600" : mape < 20 ? "text-yellow-600" : "text-red-600";
-                  const grade = mape < 10 ? "Excellent" : mape < 20 ? "Good" : mape < 30 ? "Fair" : "Poor";
+                  const grade = mape < 10 ? tx("Excellent") : mape < 20 ? tx("Good") : mape < 30 ? tx("Fair") : tx("Poor");
                   return (
                     <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-750">
                       <td className="px-4 py-3 font-mono text-xs">{r.product_sku ?? "—"}</td>

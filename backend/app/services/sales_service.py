@@ -240,6 +240,48 @@ async def _post_invoice_to_gl(db: AsyncSession, invoice: Invoice, user_id: uuid.
     )
 
 
+async def _post_cogs_to_gl(db: AsyncSession, shipment: Shipment, user_id: uuid.UUID) -> Optional[JournalEntry]:
+    """Cost of the goods invoiced from a shipment leaves finished-goods stock at FIFO cost (Dr COGS / Cr FG inventory),
+    booked with the invoice (the revenue point). Once per shipment; nothing without an active sales/SALES_COGS rule or without
+    cost layers. The unit cost is kept on the SO line (cost_price) so a later return restocks at the cost it left at."""
+    from app.models.inventory import StockType
+    from app.services.inventory_service import consume_fifo_layers
+
+    existing = (await db.execute(select(JournalEntry).where(
+        JournalEntry.source_event == "SALES_COGS", JournalEntry.source_id == shipment.id))).scalars().first()
+    if existing is not None:
+        return existing
+    rule = (await db.execute(select(AccountingPostingRule).where(
+        AccountingPostingRule.source_module == "sales", AccountingPostingRule.source_event == "SALES_COGS",
+        AccountingPostingRule.is_active.is_(True)).order_by(AccountingPostingRule.priority, AccountingPostingRule.id).limit(1))).scalar_one_or_none()
+    if rule is None:       # not refused even when finance approved an older rule set: invoicing must not stop for a missing COGS rule
+        return None
+    if not rule.debit_account_id or not rule.credit_account_id:
+        raise HTTPException(422, "COGS posting rule must configure the cost of goods sold debit and finished-goods credit accounts")
+    await _require_sales_account_types(db, [(rule.debit_account_id, AccountType.EXPENSE, "cost of goods sold"),
+                                            (rule.credit_account_id, AccountType.ASSET, "finished-goods inventory")])
+    total = Decimal("0")
+    lines = (await db.execute(select(ShipmentLine).where(ShipmentLine.shipment_id == shipment.id))).scalars().all()
+    for sl in lines:
+        unit = await consume_fifo_layers(db, stock_type=StockType.PRODUCT, product_id=sl.product_id, material_id=None,
+                                         warehouse_id=shipment.warehouse_id, qty_to_consume=sl.quantity)
+        if unit <= 0:
+            continue
+        total += (unit * sl.quantity).quantize(Decimal("0.01"))
+        if sl.so_line_id:
+            so_line = await db.get(SOLine, sl.so_line_id)
+            if so_line is not None:
+                so_line.cost_price = unit
+    if total <= 0:
+        return None
+    return await _post_sales_journal(
+        db, source_event="SALES_COGS", source_id=shipment.id, source_ref=shipment.shipment_no, entry_date=date.today(),
+        description=f"Cost of goods sold, shipment {shipment.shipment_no}", amount=total, currency="KES",
+        debit_lines=[(rule.debit_account_id, total, f"COGS {shipment.shipment_no}")],
+        credit_lines=[(rule.credit_account_id, total, f"Finished goods shipped {shipment.shipment_no}")],
+        user_id=user_id, entry_prefix="AUTO-COGS")
+
+
 async def _post_customer_payment_to_gl(
     db: AsyncSession, payment: Payment, invoice: Invoice, user_id: uuid.UUID
 ) -> JournalEntry:
@@ -718,7 +760,13 @@ async def invoice_from_shipment(
     notes: Optional[str] = None,
 ) -> Invoice:
     _assert_ship(shipment, ShipmentStatus.DISPATCHED)
-    if shipment.invoice:
+    # M52.S01.T003: serialise per shipment; a replay with the same invoice number returns the ORIGINAL invoice, any other
+    # attempt is refused (the DB also has a unique index on invoices.shipment_id)
+    await db.execute(select(Shipment.id).where(Shipment.id == shipment.id).with_for_update())
+    existing = (await db.execute(select(Invoice).where(Invoice.shipment_id == shipment.id).limit(1))).scalars().first()
+    if existing is not None:
+        if existing.invoice_no == invoice_no:
+            return existing
         raise HTTPException(422, "Shipment already has an invoice")
     if (await db.execute(select(Invoice.id).where(Invoice.so_id == shipment.so_id, Invoice.shipment_id.is_(None)).limit(1))).first():
         raise HTTPException(422, "The order was invoiced as a whole when it was paid (marketplace order)")
@@ -796,6 +844,7 @@ async def invoice_from_shipment(
         db.add(il)
 
     await _post_invoice_to_gl(db, invoice, user_id)
+    await _post_cogs_to_gl(db, shipment, user_id)
 
     # Mark SO as INVOICED if fully shipped
     so_result2 = await db.execute(select(SalesOrder).where(SalesOrder.id == so.id).with_for_update())
@@ -817,7 +866,12 @@ async def record_payment(
     notes: Optional[str],
     user_id: uuid.UUID,
     method: str = "cash",
+    idempotency_key: Optional[str] = None,
 ) -> Payment:
+    # M52.S01.T003: (invoice, reference) is the natural key; an Idempotency-Key header stands in for a missing reference.
+    # Under the invoice row lock below, a replay returns the ORIGINAL payment instead of booking a second one.
+    if idempotency_key and not reference:
+        reference = f"idem:{idempotency_key.strip()[:90]}"
     locked_result = await db.execute(
         select(Invoice)
         .where(Invoice.id == invoice.id)
@@ -827,6 +881,13 @@ async def record_payment(
     invoice = locked_result.scalar_one_or_none()
     if invoice is None:
         raise HTTPException(404, "Invoice not found")
+    if reference:
+        prior = (await db.execute(select(Payment).where(Payment.invoice_id == invoice.id, Payment.reference == reference)
+                                  .order_by(Payment.created_at).limit(1))).scalars().first()
+        if prior is not None:
+            if prior.amount != amount:
+                raise HTTPException(409, "This payment reference was already used on the invoice with a different amount")
+            return prior
     if invoice.status == InvoiceStatus.PAID:
         raise HTTPException(422, "Invoice already fully paid")
     if invoice.status == InvoiceStatus.CANCELLED:

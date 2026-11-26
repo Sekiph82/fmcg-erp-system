@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { moApi, Machine, MachineStatus, MachineFamily, MACHINE_STATUS_COLORS } from "@/lib/machineOperator";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const FAMILIES: MachineFamily[] = ["FILLING", "MIXING", "PACKAGING", "LABELING", "PALLETIZING", "CONVEYOR", "WEIGHING", "INSPECTION", "UTILITY", "OTHER"];
 
@@ -82,7 +83,7 @@ export default function MachinesPage() {
       <div className="bg-white rounded-lg border p-3 flex gap-3 flex-wrap">
         <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value as any)} className="border rounded px-3 py-1.5 text-sm">
           <option value="">{tx("All Statuses")}</option>
-          {["ACTIVE", "MAINTENANCE", "INACTIVE", "RETIRED"].map((s) => <option key={s}>{s}</option>)}
+          {["ACTIVE", "MAINTENANCE", "INACTIVE", "RETIRED"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
         </select>
       </div>
 
@@ -143,7 +144,7 @@ export default function MachinesPage() {
               { label: tx("Rated Capacity"), value: selected.rated_capacity_per_hour ? `${selected.rated_capacity_per_hour} ${selected.capacity_uom || ""}` : "—" },
               { label: tx("Hourly Cost"), value: selected.hourly_cost_rate ? `KES ${Number(selected.hourly_cost_rate).toLocaleString()}/hr` : "—" },
               { label: tx("Energy Cost"), value: selected.energy_cost_per_hour ? `KES ${Number(selected.energy_cost_per_hour).toLocaleString()}/hr` : "—" },
-              { label: tx("OEE Tracking"), value: selected.oee_tracking_enabled ? "Enabled" : "Disabled" },
+              { label: tx("OEE Tracking"), value: selected.oee_tracking_enabled ? tx("Enabled") : tx("Disabled") },
             ].map(({ label, value }) => (
               <div key={label}>
                 <p className="text-xs text-gray-500">{label}</p>
@@ -193,7 +194,7 @@ export default function MachinesPage() {
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Machine Family")}</label>
                 <select value={form.machine_family} onChange={(e) => setForm((p) => ({ ...p, machine_family: e.target.value as MachineFamily }))} className="w-full border rounded px-3 py-2 text-sm">
-                  {FAMILIES.map((f) => <option key={f}>{f}</option>)}
+                  {FAMILIES.map((f) => <option key={f} value={f}>{enumLabel(f)}</option>)}
                 </select>
               </div>
               <div>

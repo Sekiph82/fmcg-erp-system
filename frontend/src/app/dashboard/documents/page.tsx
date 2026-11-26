@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/Badge";
 import { PermissionGuard } from "@/components/PermissionGuard";
 import { PageHelpTooltip } from "@/components/help/PageHelpTooltip";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const STATUS_VARIANT: Record<DocumentStatus, "yellow" | "green" | "gray" | "red"> = {
   DRAFT: "yellow",
@@ -145,7 +146,7 @@ function DocumentsContent() {
         </select>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="border rounded px-3 py-2 text-sm">
           <option value="">{tx("All Statuses")}</option>
-          {["DRAFT", "APPROVED", "OBSOLETE", "ARCHIVED"].map((s) => <option key={s}>{s}</option>)}
+          {["DRAFT", "APPROVED", "OBSOLETE", "ARCHIVED"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
         </select>
         <select value={entityType} onChange={(e) => setEntityType(e.target.value)} className="border rounded px-3 py-2 text-sm">
           <option value="">{tx("All Entity Types")}</option>
@@ -236,7 +237,7 @@ export default function DocumentsPage() {
     { key: "compliance",     label: tx("Compliance"),     permission: "documents.view", content: <DocsCompliancePage /> },
     { key: "expiring",       label: tx("Expiring"),       permission: "documents.view", content: <DocsExpiringPage /> },
     { key: "knowledge-base", label: tx("Knowledge Base"), permission: "documents.view", content: <KnowledgeBasePage /> },
-    { key: "esign",          label: tx("E-Sign"),         permission: "documents.view", content: <ESignPage /> },
+    { key: "esign",          label: tx("E-Sign"),         permission: "documents.view&esign.view", content: <ESignPage /> },
   ];
   return (
     <ModuleWorkspace

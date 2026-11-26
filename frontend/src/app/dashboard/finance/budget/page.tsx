@@ -6,11 +6,11 @@ import { financeApi, Budget, BudgetStatus, BudgetType } from "@/lib/finance";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { tx } from "@/lib/i18n/core";
+import { MONTHS_SHORT as MONTHS } from "@/lib/enum-labels";
 
 const statusBadge = (s: BudgetStatus) =>
   s === "APPROVED" ? "green" : s === "LOCKED" ? "blue" : "yellow";
 
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 function fmtNum(n: number) {
   return n.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 });

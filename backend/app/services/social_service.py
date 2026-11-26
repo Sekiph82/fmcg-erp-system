@@ -512,15 +512,25 @@ async def publish_due(db: AsyncSession, now: Optional[datetime] = None) -> int:
         await publish(db, p)
         await db.commit()
         done += 1
-    for p in (await db.execute(select(SocialPost).where(
+    cand = (await db.execute(select(SocialPost.id).where(
             SocialPost.status == "APPROVED", SocialPost.format.isnot(None), SocialPost.approved_version == SocialPost.version,
             (SocialPost.scheduled_at.is_(None)) | (SocialPost.scheduled_at <= now + timedelta(days=30)))
-            .order_by(SocialPost.scheduled_at).with_for_update(skip_locked=True).limit(20))).scalars().all():
+            .order_by(SocialPost.scheduled_at).limit(20))).scalars().all()
+    for pid in cand:
+        # M52.S01.T003: publish() commits, which would release the locks of the rest of a batch fetched up front; claim one
+        # row at a time and re-check it is still APPROVED under its own lock (another worker may have taken it meanwhile).
+        p = (await db.execute(select(SocialPost).where(SocialPost.id == pid, SocialPost.status == "APPROVED",
+                                                       SocialPost.approved_version == SocialPost.version)
+                              .with_for_update(skip_locked=True).execution_options(populate_existing=True))).scalars().first()
+        if p is None:
+            continue
         fo = p.format_options or {}
         if (fo.get("native_schedule") and p.scheduled_at and p.scheduled_at > now) or (fo.get("publish_at") and p.format in ("video", "short")):
             await publish(db, p)         # handed to the network's own scheduler (Facebook scheduled_publish_time / YouTube publishAt)
             await db.commit()
             done += 1
+        else:
+            await db.rollback()          # not for the network scheduler: release the lock
     await reconcile_due(db, now)
     from app.services import social_listening
     await social_listening.retention_sweep(db, now)
@@ -538,6 +548,15 @@ async def reconcile_due(db: AsyncSession, now: Optional[datetime] = None) -> int
         _unknown(p, "Interrupted between claim and the provider's answer; it may have posted. "
                     "Check the channel — this post is never resubmitted automatically.")
     await db.commit()
+    if stale:
+        try:      # M52.S01.T004: an unknown outcome is listed for human reconciliation in the central dead-letter console
+            from app.services import reliability_service as rel
+            for p in stale:
+                await rel.record(db, "social_post", f"social-unknown:{p.id}", kind="UNKNOWN_OUTCOME", provider=str(getattr(p, "network", "") or "social"),
+                                 reference_type="social_post", reference_id=str(p.id), error=p.error, error_code="unknown_outcome")
+            await db.commit()
+        except Exception:
+            await db.rollback()
     n = 0
     for _ in range(20):
         p = (await db.execute(select(SocialPost).where(SocialPost.status.in_(IN_FLIGHT), SocialPost.provider_ref.isnot(None),

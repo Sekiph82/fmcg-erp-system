@@ -35,7 +35,7 @@ export function ModuleWorkspace({
 
   if (permission && !hasPermission(permission)) {
     return (
-      <div className="flex flex-col items-center justify-center h-full py-24 text-slate-500">
+      <div className="flex flex-col items-center justify-center h-full py-24 text-slate-500" data-testid="access-denied">
         <div className="rounded-full border border-red-500/20 bg-red-500/10 p-4 mb-4"
           style={{ boxShadow: "0 0 16px rgba(239,68,68,0.12)" }}>
           <svg className="h-10 w-10 text-red-400 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -131,7 +131,7 @@ async def test_workflow_hook_limit_counts_only_real_tokens(monkeypatch):
         r = await c.post(f"/api/v1/public/crm-workflow-hooks/{wid}", json={"event_id": "e1", "email": "a@povu-demo.test"},
                          headers={"Authorization": "Bearer wrong"})
     assert r.status_code == 401
-    assert f"wf:{wid}" not in hp._hits and any(k.startswith("ip:") for k in hp._hits)
+    assert not any(k.startswith("crm_hook_wf:") for k in hp._hits) and any(k.startswith("crm_hook_ip:") for k in hp._hits)   # M52: keys are namespaced + hashed
 
 
 @pytest.mark.asyncio

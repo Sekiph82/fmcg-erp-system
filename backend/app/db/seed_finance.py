@@ -281,6 +281,15 @@ async def seed_finance_data(db: AsyncSession) -> None:
         db, "5700", "Operating Expenses (Employee Claims)", AccountType.EXPENSE,
         parent_id=exp_ctrl.id,
     )
+    await _get_or_create_account(      # M52.S01.T003 fixed-asset depreciation (rule fixed_assets/DEPRECIATION_POSTED)
+        db, "5620", "Depreciation Expense", AccountType.EXPENSE,
+        parent_id=exp_ctrl.id,
+    )
+    await _get_or_create_account(
+        db, "1590", "Accumulated Depreciation", AccountType.ASSET,
+        parent_id=assets_ctrl.id,
+        notes="Contra-asset: credited by depreciation postings",
+    )
 
     logger.info("Chart of Accounts seed complete")
 

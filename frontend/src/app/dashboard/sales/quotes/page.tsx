@@ -11,6 +11,7 @@ import { salesApi, Customer } from "@/lib/sales";
 import { productsApi, Product } from "@/lib/products";
 import { Button } from "@/components/ui/Button";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 // ── KPI card ─────────────────────────────────────────────────────────────────
 
@@ -205,7 +206,7 @@ function CreateModal({ customers, products, onClose, editing }: {
             <label className="text-sm font-medium text-gray-700">{tx("Currency")}</label>
             <select className="w-full border rounded px-3 py-2 text-sm mt-1"
               value={form.currency} onChange={e => setForm({ ...form, currency: e.target.value })}>
-              {["KES", "USD", "EUR", "GBP"].map(c => <option key={c}>{c}</option>)}
+              {["KES", "USD", "EUR", "GBP"].map(c => <option key={c} value={c}>{enumLabel(c)}</option>)}
             </select>
           </div>
           <div>

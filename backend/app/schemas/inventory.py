@@ -111,6 +111,7 @@ class StockEntryRequest(BaseModel):
     unit_cost: Optional[Decimal] = None
     reference: str
     notes: Optional[str] = None
+    idempotency_key: Optional[str] = Field(None, min_length=8, max_length=64)   # same key = same receipt, applied once (M52.S01.T003)
 
 
 class StockIssueRequest(BaseModel):
@@ -121,6 +122,7 @@ class StockIssueRequest(BaseModel):
     lot_number: Optional[str] = None
     reference: str
     notes: Optional[str] = None
+    idempotency_key: Optional[str] = Field(None, min_length=8, max_length=64)   # same key = same issue, applied once (M52.S01.T003)
 
 
 class StockTransferRequest(BaseModel):

@@ -6,6 +6,7 @@ import { hrApi, ApprovalStatus, LeaveRequest } from "@/lib/hr";
 import { RequirePermission } from "@/components/PermissionGuard";
 import { Badge } from "@/components/ui/Badge";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const APPROVAL_VARIANT: Record<ApprovalStatus, "yellow" | "green" | "red" | "gray"> = {
   PENDING: "yellow",
@@ -39,7 +40,7 @@ function LeaveRequestForm({ employees, onSave, onCancel }: {
         <div>
           <label className="text-xs text-gray-500">{tx("Leave Type")}</label>
           <select className="w-full border rounded px-2 py-1.5 text-sm mt-1" {...f("leave_type")}>
-            {["ANNUAL", "SICK", "MATERNITY", "PATERNITY", "UNPAID", "COMPASSIONATE", "OTHER"].map((t) => <option key={t}>{t}</option>)}
+            {["ANNUAL", "SICK", "MATERNITY", "PATERNITY", "UNPAID", "COMPASSIONATE", "OTHER"].map((t) => <option key={t} value={t}>{enumLabel(t)}</option>)}
           </select>
         </div>
         <div><label className="text-xs text-gray-500">{tx("Start Date")}</label><input type="date" className="w-full border rounded px-2 py-1.5 text-sm mt-1" {...f("start_date")} /></div>
@@ -143,7 +144,7 @@ function LeaveContent() {
       <div className="flex gap-3">
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="border rounded px-3 py-2 text-sm">
           <option value="">{tx("All Statuses")}</option>
-          {["PENDING", "APPROVED", "REJECTED", "CANCELLED"].map((s) => <option key={s}>{s}</option>)}
+          {["PENDING", "APPROVED", "REJECTED", "CANCELLED"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
         </select>
       </div>
 

@@ -1,0 +1,62 @@
+{
+ "template": "m52_perf",
+ "tail_seconds": 20.0,
+ "clone_seconds": 3.8,
+ "backup_seconds": 23.06,
+ "backup_cli": {
+  "backup": "C:\\Users\\sekip\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b09d22e914\\scratchpad\\dr_work\\backup",
+  "dump_bytes": 168888609,
+  "tables": 1017,
+  "seconds": 22.95
+ },
+ "snapshot_clock_utc": "2026-11-26T22:25:11.647524",
+ "dump_bytes": 168888609,
+ "wal": {
+  "wal_level": "replica",
+  "archive_mode": "off",
+  "archive_command": "(disabled)",
+  "max_wal_senders": "10",
+  "pitr_capable_now": false
+ },
+ "tables": 1017,
+ "rows_total": 2694245,
+ "files_objects": {
+  "documents": 40,
+  "media": 20
+ },
+ "source_last_heartbeat": "2026-11-26 22:25:53.460456+00",
+ "source_heartbeat_rows": 202,
+ "restore_cli": {
+  "restored_db": "m52_dr_restore",
+  "restore_db_seconds": 34.54,
+  "restore_files_seconds": 0.04,
+  "verify_seconds": 4.98,
+  "total_rto_seconds": 40.24,
+  "verify_ok": true,
+  "checks": 1065,
+  "failed": []
+ },
+ "rto_seconds_wall": 40.33,
+ "restored_last_heartbeat": "2026-11-26 22:25:10.458198+00",
+ "restored_heartbeat_rows": 19,
+ "rpo_seconds_experienced": 43.002258,
+ "rpo_note": "data-loss window of this drill = time between the exported snapshot and the disaster; with a snapshot-only strategy the worst case is backup interval + backup duration, so RPO equals the schedule you choose (measured backup duration above)",
+ "verify": {
+  "ok": true,
+  "checks_total": 1065,
+  "checks_failed": [],
+  "rows_total": 2694245,
+  "check_kinds": {
+   "dump sha256": 1,
+   "row counts": 1017,
+   "content checksums": 43,
+   "file stores": [
+    "files documents (40 objects) identical",
+    "files media (20 objects) identical"
+   ],
+   "key fingerprint": [
+    "key 'webhook' from owner location matches backup-time fingerprint"
+   ]
+  }
+ }
+}

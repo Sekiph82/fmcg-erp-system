@@ -7,8 +7,9 @@ import {
 } from "@/lib/kanban";
 import { tx } from "@/lib/i18n/core";
 
-function CardChip({ card, onMove, onOpen }: {
+function CardChip({ card, columns, onMove, onOpen }: {
   card: KanbanCard;
+  columns: KanbanColumn[];
   onMove: (cardId: string, colId: string) => void;
   onOpen: (card: KanbanCard) => void;
 }) {
@@ -18,6 +19,8 @@ function CardChip({ card, onMove, onOpen }: {
       draggable
       onDragStart={(e) => e.dataTransfer.setData("cardId", card.card_id)}
       onClick={() => onOpen(card)}
+      role="button" tabIndex={0}
+      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onOpen(card); } }}
       className={`bg-white border-l-4 ${PRIORITY_BADGE[card.priority]} rounded shadow-sm p-2 cursor-pointer hover:shadow-md text-xs select-none`}
     >
       <div className="flex items-start justify-between gap-1">
@@ -40,6 +43,12 @@ function CardChip({ card, onMove, onOpen }: {
           <span key={t} className="bg-indigo-50 text-indigo-600 rounded px-1">{t.trim()}</span>
         ))}
       </div>
+      {/* Keyboard alternative to dragging (WCAG 2.5.7) */}
+      <select aria-label={`${tx("Move to column")}: ${card.title}`} value={card.column_id} onClick={(e) => e.stopPropagation()}
+        onChange={(e) => e.target.value !== card.column_id && onMove(card.card_id, e.target.value)}
+        className="mt-1 w-full border rounded px-1 py-1 bg-white">
+        {columns.map((c) => <option key={c.column_id} value={c.column_id}>{c.column_name}</option>)}
+      </select>
     </div>
   );
 }
@@ -177,7 +186,7 @@ export default function KanbanViewPage() {
                 </div>
                 <div className={`flex-1 overflow-y-auto p-2 space-y-2 min-h-[100px] ${draggingOver === col.column_id ? "bg-blue-50" : ""}`}>
                   {colCards.map(card => (
-                    <CardChip key={card.card_id} card={card}
+                    <CardChip key={card.card_id} card={card} columns={board.columns}
                       onMove={(cardId, colId) => kanbanApi.moveCard(cardId, { target_column_id: colId, position: 0 }).then(reload)}
                       onOpen={setSelected}
                     />

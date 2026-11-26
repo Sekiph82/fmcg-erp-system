@@ -15,7 +15,7 @@ const VIEWS = lx(() => [["all", tx("All open")], ["mine", "Mine"], ["unassigned"
 
 export default function CRMInboxPage() {
   const { user, hasAnyPermission } = useAuth();
-  const canEdit = hasAnyPermission(["crm.edit", "crm.edit_all", "crm.edit_own_scope", "crm.edit_own_region"]);
+  const canEdit = hasAnyPermission(["crm.edit", "crm.edit_all", "crm.edit_own_region"]);
   const [items, setItems] = useState<InboxItem[]>([]);
   const [counts, setCounts] = useState({ open: 0, unread: 0 });
   const [view, setView] = useState("all");
@@ -41,7 +41,7 @@ export default function CRMInboxPage() {
     setError(null);
     try { await fn(); await load(); } catch (e) { setError(errorText(e)); }
   }
-  const nameOf = (id: string | null) => (id ? people.find((p) => p.id === id)?.name ?? (id === user?.id ? "Me" : "Assigned") : "—");
+  const nameOf = (id: string | null) => (id ? people.find((p) => p.id === id)?.name ?? (id === user?.id ? tx("Me") : tx("Assigned")) : "—");
   const input = "text-sm border rounded-lg px-2 py-1.5";
 
   return (

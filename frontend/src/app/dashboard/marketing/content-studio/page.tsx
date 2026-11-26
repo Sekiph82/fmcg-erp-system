@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Evidence = { id: string; text: string; source: string };
 type Profile = { id: string; name: string; voice: string; banned_terms: string[]; terminology: Record<string, string>; claim_terms: string[]; evidence: Evidence[];
@@ -81,7 +82,7 @@ export default function ContentStudioPage() {
         <h3 className="font-semibold text-sm">{tx("New draft")}</h3>
         <div className="flex flex-wrap gap-2">
           <select aria-label={tx("Channel")} className="border rounded" value={g.channel} onChange={(e) => setG({ ...g, channel: e.target.value })}>{Object.entries(opts.channels).map(([c, n]) => <option key={c} value={c}>{c} (≤{n})</option>)}</select>
-          <select aria-label={tx("Template")} className="border rounded" value={g.template} onChange={(e) => setG({ ...g, template: e.target.value })}>{Object.keys(opts.templates).map((t) => <option key={t}>{t}</option>)}</select>
+          <select aria-label={tx("Template")} className="border rounded" value={g.template} onChange={(e) => setG({ ...g, template: e.target.value })}>{Object.keys(opts.templates).map((t) => <option key={t} value={t}>{enumLabel(t)}</option>)}</select>
         </div>
         <textarea aria-label={tx("Brief")} rows={2} placeholder={tx("Brief, e.g. Launch POVU AllClean 1 L (POVU-ALC-1L) for Nairobi shops")} className="border rounded px-1 w-full" value={g.brief} onChange={(e) => setG({ ...g, brief: e.target.value })} />
         <fieldset className="flex flex-wrap gap-2"><legend>{tx("Evidence to use")}</legend>{profile.evidence.map((e) => <label key={e.id} className="flex gap-1"><input type="checkbox" checked={g.evidence.includes(e.id)}
@@ -102,7 +103,7 @@ export default function ContentStudioPage() {
             {cur.status === "IN_REVIEW" && <><button className="border rounded px-2 py-1 bg-green-50" onClick={() => apiClient.post(`/api/v1/content-studio/drafts/${cur.id}/decide`, { ok: true }).then(after).catch((e) => say(err(e)))}>{tx("Approve")}</button>
               <button className="border rounded px-2 py-1" onClick={() => apiClient.post(`/api/v1/content-studio/drafts/${cur.id}/decide`, { ok: false, note: "Needs changes" }).then(after).catch((e) => say(err(e)))}>{tx("Reject")}</button></>}
             <select aria-label={tx("Repurpose channel")} className="border rounded" onChange={(e) => e.target.value && apiClient.post("/api/v1/content-studio/drafts", { profile_id: cur.profile_id, channel: e.target.value, template: cur.template, brief: "", source_id: cur.id }).then(after).catch((x) => say(err(x)))} value="">
-              <option value="">{tx("Repurpose for…")}</option>{Object.keys(opts.channels).filter((c) => c !== cur.channel).map((c) => <option key={c}>{c}</option>)}</select>
+              <option value="">{tx("Repurpose for…")}</option>{Object.keys(opts.channels).filter((c) => c !== cur.channel).map((c) => <option key={c} value={c}>{enumLabel(c)}</option>)}</select>
             <fieldset className="flex flex-wrap gap-1 items-center border rounded px-1"><legend>{tx("Remix to channels")}</legend>{Object.keys(opts.channels).filter((c) => c !== cur.channel).map((c) =>
               <label key={c} className="flex gap-1"><input type="checkbox" checked={remix.includes(c)} onChange={(e) => setRemix(e.target.checked ? [...remix, c] : remix.filter((x) => x !== c))} />{c}</label>)}
               <button className="border rounded px-2" disabled={remix.length === 0} onClick={() => apiClient.post(`/api/v1/content-studio/drafts/${cur.id}/remix`, { channels: remix }).then((r) => { say(tx("{length} drafts created ({data}); each needs its own approval.", { length: r.data.length, data: r.data.map((d: Draft) => `${d.channel}: ${d.engine}`).join(", ") })); setRemix([]); load(); }).catch((e) => say(err(e)))}>{tx("Remix")}</button></fieldset>

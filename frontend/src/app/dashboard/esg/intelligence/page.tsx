@@ -10,6 +10,7 @@ import {
   SupplierSustainabilityScore,
 } from "@/lib/esg";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const riskClasses: Record<SupplierSustainabilityRisk, string> = {
   LOW: "bg-green-100 text-green-700",
@@ -171,7 +172,7 @@ export default function ESGIntelligencePage() {
             <input required type="date" value={form.assessment_period_end} onChange={(e) => setForm({ ...form, assessment_period_end: e.target.value })} className="border rounded-lg px-3 py-2 text-sm" />
             <input required type="number" min="0" max="100" value={form.overall_score} onChange={(e) => setForm({ ...form, overall_score: e.target.value })} placeholder={tx("Overall score")} className="border rounded-lg px-3 py-2 text-sm" />
             <select value={form.risk_level} onChange={(e) => setForm({ ...form, risk_level: e.target.value as SupplierSustainabilityRisk })} className="border rounded-lg px-3 py-2 text-sm">
-              {(["LOW", "MEDIUM", "HIGH", "CRITICAL"] as SupplierSustainabilityRisk[]).map((risk) => <option key={risk}>{risk}</option>)}
+              {(["LOW", "MEDIUM", "HIGH", "CRITICAL"] as SupplierSustainabilityRisk[]).map((risk) => <option key={risk} value={risk}>{enumLabel(risk)}</option>)}
             </select>
           </div>
           <div className="grid grid-cols-2 gap-3">

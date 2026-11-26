@@ -1,0 +1,40 @@
+{
+ "source": "api.osv.dev querybatch on the pip-resolved set of backend/requirements.txt (2026-11-27)",
+ "packages": 116,
+ "vulnerable": [
+  {
+   "name": "graphql-core",
+   "version": "3.2.6",
+   "ids": [
+    "GHSA-r77w-qph3-7vf8",
+    "GHSA-vj8h-fx38-h3vc"
+   ]
+  }
+ ],
+ "details": {
+  "GHSA-r77w-qph3-7vf8": {
+   "pkg": "graphql-core==3.2.6",
+   "summary": "GraphQL-core: Denial of service via comment tokens bypassing the parser's max_tokens limit",
+   "fixed": [
+    "3.2.12",
+    "3.3.0rc1"
+   ],
+   "sev": "HIGH",
+   "cve": [
+    "CVE-2026-75508"
+   ]
+  },
+  "GHSA-vj8h-fx38-h3vc": {
+   "pkg": "graphql-core==3.2.6",
+   "summary": "GraphQL-core: Denial of service via quadratic complexity in the OverlappingFieldsCanBeMerged validation rule",
+   "fixed": [
+    "3.2.12",
+    "3.3.0rc1"
+   ],
+   "sev": "HIGH",
+   "cve": [
+    "CVE-2026-75507"
+   ]
+  }
+ }
+}

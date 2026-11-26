@@ -454,11 +454,11 @@ function ViewModal({ tx, onClose }: { tx: UtilityTransaction; onClose: () => voi
               <Row label={xlate("Utility Type")} value={<UtilityTypeBadge t={tx.utility_type} />} />
               <Row label={xlate("Source Method")} value={<SourceBadge s={tx.source_method} />} />
               <Row label={xlate("Quality")} value={<QualityBadge q={tx.quality} />} />
-              <Row label={xlate("Estimated?")} value={tx.estimated_or_actual ? "Yes" : "No"} />
+              <Row label={xlate("Estimated?")} value={tx.estimated_or_actual ? xlate("Yes") : xlate("No")} />
               <Row label={xlate("Anomaly?")} value={
                 tx.anomaly_flag
                   ? <span className="text-red-400 font-medium">{xlate("Yes")}{tx.anomaly_note ? ` — ${tx.anomaly_note}` : ""}</span>
-                  : "No"
+                  : xlate("No")
               } />
             </div>
           </div>

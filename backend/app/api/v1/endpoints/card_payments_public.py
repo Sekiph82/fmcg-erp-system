@@ -19,11 +19,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.core.deps import get_db
 from app.models.m48_payments import CardPayment
 from app.services import card_payment_service as cards
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("payment_cb", 300, critical=True))])
 
 
 async def _handle(db: AsyncSession, tracking_id: str, merchant_ref: str) -> CardPayment | None:

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Cond = { ref: string; op: string; value?: string | number; agg?: string };
 type Step = {
@@ -74,11 +75,11 @@ export default function AgentsPage() {
   const condEditor = (label: string, c: Cond | undefined, on: (c: Cond | undefined) => void) => <div className="flex flex-wrap gap-1 items-center">
     <span>{label}</span>
     <input aria-label={tx("{label} ref", { label })} className="border rounded w-24" placeholder={tx("s1.score")} value={c?.ref ?? ""} onChange={(e) => on({ op: "eq", ...c, ref: e.target.value })} />
-    <select aria-label={tx("{label} operator", { label })} className="border rounded" value={c?.op ?? "eq"} onChange={(e) => on({ ref: "", ...c, op: e.target.value })}>{(cat?.condition_ops ?? []).map((o) => <option key={o}>{o}</option>)}</select>
+    <select aria-label={tx("{label} operator", { label })} className="border rounded" value={c?.op ?? "eq"} onChange={(e) => on({ ref: "", ...c, op: e.target.value })}>{(cat?.condition_ops ?? []).map((o) => <option key={o} value={o}>{enumLabel(o)}</option>)}</select>
     <input aria-label={tx("{label} value", { label })} className="border rounded w-20" value={String(c?.value ?? "")} onChange={(e) => on({ ref: "", op: "eq", ...c, value: e.target.value })} />
     <label className="inline-flex gap-1"><input type="checkbox" checked={c?.agg === "count"} onChange={(e) => on({ ref: "", op: "eq", ...c, agg: e.target.checked ? "count" : undefined })} />{tx("count items")}</label></div>;
   const pick = (label: string, value: string | undefined, on: (v: string | undefined) => void) =>
-    <label>{label} <select aria-label={label} className="border rounded" value={value ?? ""} onChange={(e) => on(e.target.value || undefined)}><option value="">{tx("(end)")}</option>{stepIds.map((x) => <option key={x}>{x}</option>)}</select></label>;
+    <label>{label} <select aria-label={label} className="border rounded" value={value ?? ""} onChange={(e) => on(e.target.value || undefined)}><option value="">{tx("(end)")}</option>{stepIds.map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select></label>;
   const others = list.filter((a) => a.id !== cur?.id && a.current_version);
 
   return (
@@ -129,7 +130,7 @@ export default function AgentsPage() {
           <div className="flex flex-wrap gap-2 items-center">
             <b>{cur.name}</b>
             <select aria-label={tx("Agent status")} className="border rounded px-1 text-xs" value={cur.status} onChange={(e) => act(apiClient.patch(`/api/v1/ai-agents/${cur.id}`, { status: e.target.value }), tx("Status changed."))}>
-              {["DRAFT", "ACTIVE", "PAUSED"].map((s) => <option key={s}>{s}</option>)}</select>
+              {["DRAFT", "ACTIVE", "PAUSED"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}</select>
             <button className="text-xs border rounded px-2" onClick={() => act(apiClient.patch(`/api/v1/ai-agents/${cur.id}`, { stopped: !cur.stopped }), cur.stopped ? tx("Agent restarted.") : tx("Agent stopped."))}>{cur.stopped ? tx("Restart agent") : tx("Stop agent")}</button>
             <span className="text-xs text-gray-500">{tx("next run")} {cur.next_run_at ? new Date(cur.next_run_at).toLocaleString() : "—"}</span>
           </div>
@@ -151,7 +152,7 @@ export default function AgentsPage() {
             {def.steps.map((s, i) => <div key={i} className="border rounded p-2 space-y-1 text-xs">
               <div className="flex flex-wrap gap-2 items-center"><b>{s.id}</b>
                 <select aria-label={tx("Step type")} className="border rounded" value={s.type} onChange={(e) => setStep(i, { type: e.target.value as Step["type"] })}>{(cat?.step_types ?? Object.keys(STEP_FIELDS)).map((t) => <option key={t} value={t}>{STEP_FIELDS[t as Step["type"]] ?? t}</option>)}</select>
-                {s.type === "tool" && <select aria-label={tx("Tool")} className="border rounded" value={s.tool ?? ""} onChange={(e) => setStep(i, { tool: e.target.value })}>{def.tools.map((t) => <option key={t}>{t}</option>)}</select>}
+                {s.type === "tool" && <select aria-label={tx("Tool")} className="border rounded" value={s.tool ?? ""} onChange={(e) => setStep(i, { tool: e.target.value })}>{def.tools.map((t) => <option key={t} value={t}>{enumLabel(t)}</option>)}</select>}
                 {(s.type === "tool" || s.type === "llm" || s.type === "delegate") && <label>{tx("for each")} <input aria-label={tx("For each")} className="border rounded w-14" value={s.foreach ?? ""} onChange={(e) => setStep(i, { foreach: e.target.value || undefined })} /></label>}
                 {s.type !== "condition" && <label>{tx("next")} <input aria-label={tx("Next step")} className="border rounded w-14" value={s.next ?? ""} onChange={(e) => setStep(i, { next: e.target.value || undefined })} /></label>}
                 {s.type !== "approval" && <label>{tx("on error go to")} <input aria-label={tx("On error")} className="border rounded w-14" value={s.on_error ?? ""} onChange={(e) => setStep(i, { on_error: e.target.value || undefined })} /></label>}

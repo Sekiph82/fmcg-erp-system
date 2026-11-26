@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.models.crm import CRMLeadForm
 from app.services import crm_lead_capture_service as capture
@@ -37,7 +38,7 @@ async def submit_public_form(slug: str, body: capture.LeadSubmission, request: R
     FORWARDED_ALLOW_IPS set to that proxy only, so X-Forwarded-For is trusted from it and nobody else."""
     form = await _active_form(db, slug)
     try:
-        await capture.submit(db, form, body, request.client.host if request.client else None)
+        await capture.submit(db, form, body, rl.client_ip(request))
     except capture.RateLimited:
         raise HTTPException(429, "Too many submissions; please try again later.")
     except capture.ConsentRequired:
@@ -52,27 +53,17 @@ class KnownIn(BaseModel):
 
 
 KNOWN_LIMIT = (30, 600.0)            # lookups per client address per 10 minutes
-_known_hits: dict[str, list[float]] = {}
+_known_hits = rl.MEM        # degraded-mode store; the shared quota is in Redis (M52.S01.T002)
 
 
-def _known_limit(request: Request) -> None:
-    """ponytail: per-process memory window (like cms_public._limit); with several workers each keeps its own window."""
-    import time
-    key = capture.ip_hash(request.client.host if request.client else "unknown") or "unknown"
-    now = time.monotonic()
-    recent = [t for t in _known_hits.get(key, []) if t > now - KNOWN_LIMIT[1]]
-    if len(recent) >= KNOWN_LIMIT[0]:
-        raise HTTPException(429, "Too many requests; please try again later.")
-    recent.append(now)
-    _known_hits[key] = recent
-    if len(_known_hits) > 50_000:            # keep memory bounded
-        _known_hits.clear()
+async def _known_limit(request: Request) -> None:
+    await rl.hit("lead_known", rl.client_ip(request), KNOWN_LIMIT[0], KNOWN_LIMIT[1])
 
 
 @router.post("/{slug}/known")
 async def known_fields(slug: str, body: KnownIn, request: Request, db: AsyncSession = Depends(get_db)):
     """M47.S01.T010 form shortening: the names of the fields this form may leave out for this visitor (only names,
     never the stored values). The visitor id travels in the body, not the URL. Rate-limited per client address."""
-    _known_limit(request)
+    await _known_limit(request)
     form = await _active_form(db, slug)
     return {"omit": await capture.omitted(db, form, body.visitor)}

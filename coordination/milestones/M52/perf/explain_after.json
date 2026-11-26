@@ -1,0 +1,298 @@
+{
+ "crm list: records newest first (GET /crm/records)": {
+  "ms": 0.12,
+  "planning_ms": 0.07,
+  "shared_hit": 49,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_crm_records_created"
+  ],
+  "sort_disk": false,
+  "sql": "select * from crm_records order by created_at desc limit 50"
+ },
+ "crm list: open leads newest first (GET /crm/leads?status=OPEN)": {
+  "ms": 0.11,
+  "planning_ms": 0.1,
+  "shared_hit": 52,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_crm_records_type_status_created"
+  ],
+  "sort_disk": false,
+  "sql": "select * from crm_records where record_type='LEAD' and status='OPEN' order by created_at desc limit 50"
+ },
+ "crm activities: global list by due date (GET /crm/activities)": {
+  "ms": 0.09,
+  "planning_ms": 0.06,
+  "shared_hit": 7,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_crm_activities_due"
+  ],
+  "sort_disk": false,
+  "sql": "select * from crm_activities order by due_datetime asc limit 200"
+ },
+ "crm activities: one record (record 360 / timeline)": {
+  "ms": 0.26,
+  "planning_ms": 0.12,
+  "shared_hit": 188,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "crm_records_lead_code_key",
+   "ix_m52_crm_activities_record_due"
+  ],
+  "sort_disk": false,
+  "sql": "select * from crm_activities where crm_record_id=(select id from crm_records order by lead_code offset 777 limit 1) order by due_datetime asc limit 200"
+ },
+ "crm activities: overdue planned (CRM dashboard)": {
+  "ms": 0.06,
+  "planning_ms": 0.07,
+  "shared_hit": 3,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_crm_activities_result_due"
+  ],
+  "sort_disk": false,
+  "sql": "select count(id) from crm_activities where due_datetime < now() and result_status='PLANNED'"
+ },
+ "crm contacts: list by name (GET /crm-contacts)": {
+  "ms": 0.06,
+  "planning_ms": 0.05,
+  "shared_hit": 18,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_crm_contacts_name"
+  ],
+  "sort_disk": false,
+  "sql": "select * from crm_contacts order by full_name limit 50"
+ },
+ "crm contacts: search ilike (GET /crm-contacts?q=)": {
+  "ms": 46.04,
+  "planning_ms": 0.26,
+  "shared_hit": 7164,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_crm_contacts_name"
+  ],
+  "sort_disk": false,
+  "sql": "select * from crm_contacts where full_name ilike '%Contact 4%' or email ilike '%Contact 4%' or phone ilike '%Contact 4%' order by full_name limit 50"
+ },
+ "search: customers ilike (GET /search/)": {
+  "ms": 1.32,
+  "planning_ms": 0.12,
+  "shared_hit": 65,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_trgm_customers_name"
+  ],
+  "sort_disk": false,
+  "sql": "select id,name from customers where name ilike '%Outlet 1234%' limit 6"
+ },
+ "search: sales order no ilike": {
+  "ms": 0.51,
+  "planning_ms": 0.1,
+  "shared_hit": 24,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_trgm_so_order_no"
+  ],
+  "sort_disk": false,
+  "sql": "select id,order_no from sales_orders where order_no ilike '%0001234%' limit 6"
+ },
+ "search: invoice no ilike": {
+  "ms": 0.57,
+  "planning_ms": 0.09,
+  "shared_hit": 24,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_trgm_invoices_invoice_no"
+  ],
+  "sort_disk": false,
+  "sql": "select id,invoice_no from invoices where invoice_no ilike '%0001234%' limit 6"
+ },
+ "sales: orders newest first (GET /sales/orders/)": {
+  "ms": 0.06,
+  "planning_ms": 0.07,
+  "shared_hit": 52,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_so_date_created"
+  ],
+  "sort_disk": false,
+  "sql": "select * from sales_orders order by order_date desc, created_at desc limit 50"
+ },
+ "sales: invoices by due date (GET /sales/invoices/)": {
+  "ms": 0.07,
+  "planning_ms": 0.04,
+  "shared_hit": 49,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_invoices_due_date"
+  ],
+  "sort_disk": false,
+  "sql": "select * from invoices order by due_date, invoice_date desc limit 50"
+ },
+ "sales: invoices of one customer": {
+  "ms": 0.22,
+  "planning_ms": 0.07,
+  "shared_hit": 41,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_customers_code",
+   "ix_m52_invoices_customer"
+  ],
+  "sort_disk": false,
+  "sql": "select * from invoices where customer_id=(select id from customers order by code offset 1000 limit 1)"
+ },
+ "finance: open receivables (GET /finance/reports/receivables)": {
+  "ms": 116.76,
+  "planning_ms": 0.09,
+  "shared_hit": 232289,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_invoices_due_date"
+  ],
+  "sort_disk": false,
+  "sql": "select * from invoices where status in ('ISSUED','PARTIALLY_PAID','OVERDUE') order by due_date"
+ },
+ "finance: open receivables first page, limit 500 (after T005 pagination)": {
+  "ms": 0.84,
+  "planning_ms": 0.06,
+  "shared_hit": 1438,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_invoices_due_date"
+  ],
+  "sort_disk": false,
+  "sql": "select * from invoices where status in ('ISSUED','PARTIALLY_PAID','OVERDUE') order by due_date, id limit 500"
+ },
+ "warehouse: movements of one warehouse (GET /inventory/movements?warehouse_id=)": {
+  "ms": 0.2,
+  "planning_ms": 0.12,
+  "shared_hit": 210,
+  "shared_read": 0,
+  "seq_scans": [
+   "warehouses (rows=8x1)",
+   "warehouses (rows=8x1)"
+  ],
+  "index_scans": [
+   "ix_stock_movements_accounting_scan"
+  ],
+  "sort_disk": false,
+  "sql": "select * from stock_movements where source_warehouse_id=(select id from warehouses order by code limit 1) or destination_warehouse_id=(select id from warehouses order by code limit 1) order by movement_date desc limit 50"
+ },
+ "warehouse: movements newest first": {
+  "ms": 0.06,
+  "planning_ms": 0.05,
+  "shared_hit": 52,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_stock_movements_accounting_scan"
+  ],
+  "sort_disk": false,
+  "sql": "select * from stock_movements order by movement_date desc limit 50"
+ },
+ "warehouse: stock of one warehouse (GET /inventory/stock?warehouse_id=)": {
+  "ms": 0.05,
+  "planning_ms": 0.06,
+  "shared_hit": 2,
+  "shared_read": 0,
+  "seq_scans": [
+   "warehouses (rows=8x1)",
+   "stocks (rows=50x1)"
+  ],
+  "index_scans": [],
+  "sort_disk": false,
+  "sql": "select * from stocks where warehouse_id=(select id from warehouses order by code limit 1) limit 50"
+ },
+ "warehouse: stock of one product": {
+  "ms": 0.08,
+  "planning_ms": 0.06,
+  "shared_hit": 13,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_products_sku",
+   "ix_m52_stocks_product"
+  ],
+  "sort_disk": false,
+  "sql": "select * from stocks where product_id=(select id from products order by sku offset 10 limit 1)"
+ },
+ "sync: stock ledger by destination (data-sync/reconcile/stock)": {
+  "ms": 185.58,
+  "planning_ms": 0.19,
+  "shared_hit": 499,
+  "shared_read": 9780,
+  "seq_scans": [
+   "stock_movements (rows=166667x3)"
+  ],
+  "index_scans": [],
+  "sort_disk": true,
+  "sql": "select destination_warehouse_id, product_id, material_id, lot_id, sum(quantity) from stock_movements where destination_warehouse_id is not null group by 1,2,3,4"
+ },
+ "dashboard: CRM open pipeline rows (GET /crm/dashboard)": {
+  "ms": 8.47,
+  "planning_ms": 0.07,
+  "shared_hit": 2521,
+  "shared_read": 0,
+  "seq_scans": [
+   "crm_records (rows=30000x1)"
+  ],
+  "index_scans": [],
+  "sort_disk": false,
+  "sql": "select expected_revenue, probability_pct from crm_records where status='OPEN'"
+ },
+ "dashboard: CRM open pipeline sum (set-based replacement)": {
+  "ms": 15.58,
+  "planning_ms": 0.09,
+  "shared_hit": 2521,
+  "shared_read": 0,
+  "seq_scans": [
+   "crm_records (rows=30000x1)"
+  ],
+  "index_scans": [],
+  "sort_disk": false,
+  "sql": "select coalesce(sum(expected_revenue*probability_pct/100),0) from crm_records where status='OPEN'"
+ },
+ "dashboard: avg order value (GET /analytics/sales)": {
+  "ms": 105.53,
+  "planning_ms": 0.16,
+  "shared_hit": 102635,
+  "shared_read": 0,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_m52_so_date_created",
+   "uq_so_line"
+  ],
+  "sort_disk": false,
+  "sql": "select avg((select coalesce(sum(l.ordered_quantity*l.unit_price*(1-l.discount_pct)*(1+l.tax_rate)),0) from so_lines l where l.so_id=o.id)) from sales_orders o where o.order_date >= date '2026-10-28' and o.status not in ('CANCELLED','DRAFT')"
+ },
+ "report: web events last 30 days (GET /web-analytics/summary)": {
+  "ms": 72.66,
+  "planning_ms": 0.09,
+  "shared_hit": 16,
+  "shared_read": 16895,
+  "seq_scans": [],
+  "index_scans": [
+   "ix_web_events_time"
+  ],
+  "sort_disk": true,
+  "sql": "select * from web_events where occurred_at >= timestamptz '2026-10-27' order by occurred_at limit 200000"
+ }
+}

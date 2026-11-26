@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type FieldDef = { key: string; label: string; type: string; required: boolean; unique: boolean; options?: string[] };
 type OType = { key: string; label: string; label_plural: string; fields: FieldDef[]; display_field: string };
@@ -46,7 +47,7 @@ export default function CustomObjectsPage() {
           {def.fields.map((f, i) => <div key={i} className="flex flex-wrap gap-2 items-center text-xs">
             <input aria-label={tx("Field key")} className={inp} value={f.key} onChange={(e) => setField(i, { key: e.target.value })} />
             <input aria-label={tx("Field label")} className={inp} value={f.label} onChange={(e) => setField(i, { label: e.target.value })} />
-            <select aria-label={tx("Field type")} className={inp} value={f.type} onChange={(e) => setField(i, { type: e.target.value })}>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>
+            <select aria-label={tx("Field type")} className={inp} value={f.type} onChange={(e) => setField(i, { type: e.target.value })}>{TYPES.map((t) => <option key={t} value={t}>{enumLabel(t)}</option>)}</select>
             {f.type === "select" && <input aria-label={tx("Options")} className={inp} placeholder={tx("options, comma separated")} value={(f.options ?? []).join(",")} onChange={(e) => setField(i, { options: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} />}
             <label><input type="checkbox" checked={f.required} onChange={(e) => setField(i, { required: e.target.checked })} /> {tx("required")}</label>
             <label><input type="checkbox" checked={f.unique} onChange={(e) => setField(i, { unique: e.target.checked })} /> {tx("unique")}</label></div>)}
@@ -64,7 +65,7 @@ export default function CustomObjectsPage() {
           <tbody>{recs.map((r) => <tr key={r.id} className="border-t cursor-pointer hover:bg-gray-50" onClick={() => openRec(r)}>{cur.fields.slice(0, 5).map((f) => <td key={f.key} className="p-1">{String(r.data[f.key] ?? "")}</td>)}</tr>)}</tbody></table></div>
         <div className="border rounded p-3 bg-white space-y-2"><h4 className="font-semibold text-xs">{open ? tx("Edit {display}", { display: open.display }) : tx("New {label}", { label: cur.label })}</h4>
           <div className="grid sm:grid-cols-2 gap-2">{cur.fields.map((f) => <label key={f.key} className="text-xs">{f.label}{f.required ? " *" : ""}
-            {f.type === "select" ? <select aria-label={f.label} className={`${inp} w-full`} value={form[f.key] ?? ""} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}><option value=""></option>{(f.options ?? []).map((o) => <option key={o}>{o}</option>)}</select>
+            {f.type === "select" ? <select aria-label={f.label} className={`${inp} w-full`} value={form[f.key] ?? ""} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}><option value=""></option>{(f.options ?? []).map((o) => <option key={o} value={o}>{enumLabel(o)}</option>)}</select>
               : <input aria-label={f.label} type={f.type === "number" ? "number" : f.type === "date" ? "date" : "text"} className={`${inp} w-full`} value={form[f.key] ?? ""} onChange={(e) => setForm({ ...form, [f.key]: e.target.value })} />}</label>)}</div>
           <div className="flex gap-2"><button className="bg-indigo-600 text-white rounded px-3 py-1 text-xs" onClick={save}>{tx("Save")}</button>
             {open && <button className="text-red-600 underline text-xs" onClick={() => act(apiClient.delete(`/api/v1/custom-objects/${cur.key}/records/${open.id}`), "Deleted.", () => { setOpen(null); loadRecs(cur); })}>{tx("Delete")}</button>}</div>

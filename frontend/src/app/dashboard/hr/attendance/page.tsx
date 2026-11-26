@@ -6,6 +6,7 @@ import { hrApi, AttendanceStatus } from "@/lib/hr";
 import { RequirePermission } from "@/components/PermissionGuard";
 import { Badge } from "@/components/ui/Badge";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const STATUS_VARIANT: Record<AttendanceStatus, "green" | "red" | "yellow" | "blue" | "gray"> = {
   PRESENT: "green",
@@ -102,7 +103,7 @@ function AttendanceContent() {
               <select className="w-full border rounded px-2 py-1.5 text-sm mt-1"
                 value={recForm.status}
                 onChange={(e) => setRecForm((f) => ({ ...f, status: e.target.value }))}>
-                {["PRESENT", "ABSENT", "LATE", "LEAVE", "HALF_DAY"].map((s) => <option key={s}>{s}</option>)}
+                {["PRESENT", "ABSENT", "LATE", "LEAVE", "HALF_DAY"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
               </select>
             </div>
             <div>
@@ -135,11 +136,11 @@ function AttendanceContent() {
         </div>
         <select value={dept} onChange={(e) => setDept(e.target.value)} className="border rounded px-3 py-1.5 text-sm">
           <option value="">{tx("All Departments")}</option>
-          {departments.map((d) => <option key={d}>{d}</option>)}
+          {departments.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}
         </select>
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="border rounded px-3 py-1.5 text-sm">
           <option value="">{tx("All Statuses")}</option>
-          {["PRESENT", "ABSENT", "LATE", "LEAVE", "HALF_DAY"].map((s) => <option key={s}>{s}</option>)}
+          {["PRESENT", "ABSENT", "LATE", "LEAVE", "HALF_DAY"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
         </select>
       </div>
 

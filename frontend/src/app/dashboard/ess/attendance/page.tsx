@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import { essSelf, ESSAttendanceRecord, ATTENDANCE_STATUS_COLOR } from "@/lib/ess";
 import { tx } from "@/lib/i18n/core";
+import { MONTHS_SHORT as MONTHS } from "@/lib/enum-labels";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export default function AttendancePage() {
   const today = new Date();

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Token = { id: string; name: string; prefix: string; scopes: string[]; expires_at: string; revoked: boolean; last_used_at: string | null };
 type Req = { id: string; source: string; action: string; summary: string; status: string; created_at: string; decided_by: string | null; result: Record<string, unknown> | null };
@@ -51,7 +52,7 @@ export default function AIAccessPage() {
       <section className="border rounded p-3 bg-white space-y-2">
         <div className="flex justify-between items-center"><h3 className="font-semibold">{tx("AI requests")}</h3>
           <select aria-label={tx("Request status")} className="border rounded px-2 py-1 text-xs" value={status} onChange={(e) => setStatus(e.target.value)}>
-            {["PENDING", "DONE", "REJECTED", "FAILED"].map((s) => <option key={s}>{s}</option>)}</select></div>
+            {["PENDING", "DONE", "REJECTED", "FAILED"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}</select></div>
         <p className="text-xs text-gray-500">{tx("Changes proposed by AI clients and agents. Nothing happens until someone other than the requester approves.")}</p>
         {reqs.length === 0 ? <p className="text-xs text-gray-400">{tx("Nothing here.")}</p> : <ul className="text-xs divide-y">{reqs.map((r) => <li key={r.id} className="py-1 flex flex-wrap justify-between gap-2">
           <span><b>{r.source}</b> · {r.summary} · {new Date(r.created_at).toLocaleString()}{r.decided_by ? ` · ${r.status.toLowerCase()} by ${r.decided_by}` : ""}</span>

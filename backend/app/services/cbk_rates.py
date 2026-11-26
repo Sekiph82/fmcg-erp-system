@@ -13,6 +13,7 @@ import uuid
 from datetime import date, datetime
 from decimal import Decimal
 
+from app.core.provider_http import provider_client
 import httpx
 from sqlalchemy import select
 
@@ -69,7 +70,7 @@ async def store(db, posted: date, rates: dict[str, Decimal]) -> int:
 
 
 async def fetch_and_store(db) -> dict:
-    async with httpx.AsyncClient(timeout=30, follow_redirects=False) as client:
+    async with provider_client(timeout=30) as client:
         resp = await client.get(CBK_URL)
         resp.raise_for_status()
     posted, rates = parse(resp.text)

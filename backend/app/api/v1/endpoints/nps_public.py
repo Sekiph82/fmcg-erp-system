@@ -7,10 +7,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import customer_feedback_service as fb
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("nps", 60))])
 
 
 class AnswerIn(BaseModel):

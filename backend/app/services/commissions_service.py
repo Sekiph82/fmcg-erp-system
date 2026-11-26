@@ -6,7 +6,9 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Any, Dict, List, Optional
 
+from fastapi import HTTPException
 from sqlalchemy import select, and_, or_, func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -236,7 +238,7 @@ async def calculate_commission(
             select(CommissionTarget).where(
                 CommissionTarget.entity_id == entity_id,
                 CommissionTarget.period == period,
-            )
+            ).with_for_update()      # M52.S01.T003: actuals are read-modify-write
         )
         target = tgt_q.scalars().first()
         if target:
@@ -246,7 +248,11 @@ async def calculate_commission(
             if target.achievement_pct and target.achievement_pct >= 100:
                 target.bonus_earned = (_D(target.actual_value) - _D(target.target_value)) * Decimal("0.01")
 
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError:        # M52.S01.T003: uq_commission_txn_natural - a concurrent call booked it first
+        await db.rollback()
+        raise ValueError("Commission already calculated for this transaction") from None
     await db.refresh(txn)
     return txn
 
@@ -273,6 +279,8 @@ async def list_transactions(
 
 
 async def approve_txn(db: AsyncSession, txn: CommissionTxn, user_id: Optional[uuid.UUID], comments: Optional[str]) -> CommissionTxn:
+    if txn.status != TxnStatus.PENDING.value:        # M52.S01.T003: a paid / rejected / reversed txn is never re-opened
+        raise HTTPException(409, f"Only a PENDING commission can be approved (this one is {txn.status}).")
     txn.status = TxnStatus.APPROVED.value
     txn.approved_by = user_id
     txn.approved_at = datetime.utcnow()
@@ -284,6 +292,8 @@ async def approve_txn(db: AsyncSession, txn: CommissionTxn, user_id: Optional[uu
 
 
 async def reject_txn(db: AsyncSession, txn: CommissionTxn, reason: str, user_id: Optional[uuid.UUID]) -> CommissionTxn:
+    if txn.status != TxnStatus.PENDING.value:
+        raise HTTPException(409, f"Only a PENDING commission can be rejected (this one is {txn.status}).")
     txn.status = TxnStatus.REJECTED.value
     txn.rejection_reason = reason
     await db.commit()

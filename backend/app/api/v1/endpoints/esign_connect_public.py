@@ -16,10 +16,11 @@ from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.core.deps import get_db
 from app.services import esign_provider_service as esp
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("esign_cb", 300, critical=True))])
 
 
 @router.post("/docusign")

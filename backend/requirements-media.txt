@@ -1,4 +1,4 @@
-# M51.S01.T007 optional neural TTS (not installed by default; ffmpeg and espeak-ng come from the Docker image via apt).
+# M51.S01.T007 optional neural TTS (not installed by default). ffmpeg and espeak-ng come from the backend Dockerfiles apt line (separate CLI processes, Debian packages).
 # Install into the backend image only when owner wants piper voices: pip install -r requirements-media.txt
 # then download voice models (.onnx + .onnx.json) into PIPER_VOICES_DIR and set TTS_ENGINE=piper.
 #   python -m piper.download_voices en_US-lessac-low sw_CD-lanfrica-medium tr_TR-dfki-medium --data-dir /var/lib/fmcg-erp/voices

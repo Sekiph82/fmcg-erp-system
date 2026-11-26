@@ -9,6 +9,7 @@ import json
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status, Request
+from app.core import rate_limit as rl
 from app.core.callback_security import verify_mpesa_callback
 from sqlalchemy import Integer, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -325,7 +326,8 @@ async def check_mpesa_status(
     )
 
 
-@router.post("/mpesa/callback", status_code=200, dependencies=[Depends(verify_mpesa_callback)])
+@router.post("/mpesa/callback", status_code=200,
+             dependencies=[Depends(rl.limit_dep("mpesa_cb", 300, critical=True)), Depends(verify_mpesa_callback)])
 async def mpesa_callback(
     request: Request,
     db: AsyncSession = Depends(get_db),
@@ -1116,7 +1118,7 @@ async def transition_marketplace_connector(
 
 
 @router.post("/marketplace/{connector_code}/test",
-             dependencies=[Depends(require_permission("integrations", "view"))])
+             dependencies=[Depends(require_permission("integrations", "edit"))])
 async def test_connector(
     connector_code: str,
     tenant_key: str = "default",

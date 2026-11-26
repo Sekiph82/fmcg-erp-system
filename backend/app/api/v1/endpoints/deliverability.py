@@ -10,12 +10,13 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.core.access_control import require_any_permission
 from app.core.deps import get_db
 from app.models.crm import CRMContactConsent, MailFeedbackEvent
 from app.services import deliverability_service as dv
 
-public_router = APIRouter()
+public_router = APIRouter(dependencies=[Depends(rl.limit_dep("mail_events", 600))])
 router = APIRouter(dependencies=[Depends(require_any_permission(("marketing.view", "marketing.edit", "crm.view_all")))])
 
 

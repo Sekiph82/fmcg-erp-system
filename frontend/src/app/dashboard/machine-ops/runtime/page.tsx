@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { moApi, RuntimeLog, RuntimeActivity, Machine, ACTIVITY_COLORS } from "@/lib/machineOperator";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const ACTIVITIES: RuntimeActivity[] = ["SETUP", "RUNNING", "PAUSED", "IDLE", "DOWNTIME", "CLEANUP", "CHANGEOVER", "MAINTENANCE", "QC_WAIT"];
 
@@ -136,7 +137,7 @@ export default function RuntimePage() {
             <div>
               <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Activity *")}</label>
               <select value={form.activity_type} onChange={(e) => setForm((p) => ({ ...p, activity_type: e.target.value as RuntimeActivity }))} className="w-full border rounded px-3 py-2 text-sm">
-                {ACTIVITIES.map((a) => <option key={a}>{a}</option>)}
+                {ACTIVITIES.map((a) => <option key={a} value={a}>{enumLabel(a)}</option>)}
               </select>
             </div>
             <div className="grid grid-cols-2 gap-3">

@@ -36,6 +36,7 @@ import {
 } from "@/lib/steam";
 import { importApi, type ImportResult } from "@/lib/importApi";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 // ── Palette ────────────────────────────────────────────────────────────────────
 const CYAN   = "#22d3ee";
@@ -849,7 +850,7 @@ export default function SteamPage() {
                   onChange={e => fSet("status", e.target.value)}
                   className="w-full bg-slate-700 border border-slate-600 rounded px-3 py-2 text-sm text-white">
                   {(["RUNNING", "STANDBY", "SHUTDOWN", "FAULT"] as BoilerStatus[]).map(s => (
-                    <option key={s}>{s}</option>
+                    <option key={s} value={s}>{enumLabel(s)}</option>
                   ))}
                 </select>
               </div>
@@ -912,7 +913,7 @@ export default function SteamPage() {
                     className="w-full bg-slate-700 border border-slate-600 rounded px-2 py-1.5 text-sm text-white">
                     <option value="">—</option>
                     {["NATURAL_GAS", "LPG", "DIESEL", "HFO", "BIOMASS", "COAL"].map(f => (
-                      <option key={f}>{f}</option>
+                      <option key={f} value={f}>{enumLabel(f)}</option>
                     ))}
                   </select>
                 </div>

@@ -262,45 +262,66 @@ async def run_crm_automation(interval: float = 15.0) -> None:
     """Lifespan task: enqueue and process automation runs; errors are logged, the loop keeps going."""
     from app.db.session import AsyncSessionLocal
 
-    while True:
+    async def stage(name: str, fn) -> None:
+        """M52.S01.T003: every stage is isolated, so one failing job can no longer starve the ones after it."""
         try:
-            async with AsyncSessionLocal() as db:
-                await enqueue(db)
-                await process(db)
-            from app.services import crm_workflow_service as designer   # published visual workflows (M36.S03.T004)
-            async with AsyncSessionLocal() as db:
-                await designer.enqueue(db)
-                await designer.process(db)
-            from app.services.audience_sync_service import drain_removals   # M49 N1: retry pending ad-audience removals
-            await drain_removals()
+            await fn()
         except asyncio.CancelledError:
             raise
         except Exception:
-            logger.exception("CRM automation tick failed")
-        try:  # sequences and mail delivery run even when automation failed this tick
-            from app.services.crm_outbound_service import deliver_due
-            from app.services.crm_sequence_service import advance
+            logger.exception("CRM background stage %s failed", name)
 
-            from app.services.crm_campaign_service import expand_due
+    async def with_db(fn):
+        async with AsyncSessionLocal() as db:
+            await fn(db)
 
-            async with AsyncSessionLocal() as db:
-                await advance(db)
-            async with AsyncSessionLocal() as db:
-                await expand_due(db)
-            async with AsyncSessionLocal() as db:
-                await deliver_due(db)
-            from app.services.social_service import publish_due   # M44.S01.T006 approved, due social posts
-            async with AsyncSessionLocal() as db:
-                await publish_due(db)
-            from app.services.messaging_service import slack_tick   # M44.S01.T013 Slack notices
-            async with AsyncSessionLocal() as db:
-                await slack_tick(db)
-            from app.services.hub_tick import tick as hub_tick     # M45 jobs (intelligence, agents, SLAs, exports)
-            await hub_tick()
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            logger.exception("CRM e-mail delivery tick failed")
+    async def automation(db):
+        await enqueue(db)
+        await process(db)
+
+    async def designer_stage(db):
+        from app.services import crm_workflow_service as designer   # published visual workflows (M36.S03.T004)
+        await designer.enqueue(db)
+        await designer.process(db)
+
+    async def drain():
+        from app.services.audience_sync_service import drain_removals   # M49 N1: retry pending ad-audience removals
+        await drain_removals()
+
+    async def seq(db):
+        from app.services.crm_sequence_service import advance
+        await advance(db)
+
+    async def campaigns(db):
+        from app.services.crm_campaign_service import expand_due
+        await expand_due(db)
+
+    async def outbound(db):
+        from app.services.crm_outbound_service import deliver_due
+        await deliver_due(db)
+
+    async def social(db):
+        from app.services.social_service import publish_due   # M44.S01.T006 approved, due social posts
+        await publish_due(db)
+
+    async def slack(db):
+        from app.services.messaging_service import slack_tick   # M44.S01.T013 Slack notices
+        await slack_tick(db)
+
+    async def hub():
+        from app.services.hub_tick import tick as hub_tick     # M45 jobs (intelligence, agents, SLAs, exports)
+        await hub_tick()
+
+    while True:
+        await stage("automation", lambda: with_db(automation))
+        await stage("workflows", lambda: with_db(designer_stage))
+        await stage("audience_removals", drain)
+        await stage("sequences", lambda: with_db(seq))
+        await stage("campaigns", lambda: with_db(campaigns))
+        await stage("outbound_mail", lambda: with_db(outbound))
+        await stage("social", lambda: with_db(social))
+        await stage("slack", lambda: with_db(slack))
+        await stage("hub", hub)
         await asyncio.sleep(interval)
 
 

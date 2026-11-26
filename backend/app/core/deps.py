@@ -77,6 +77,10 @@ async def get_current_user(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authenticator-app 2FA enrollment is required. Sign in again to continue setup.",
         )
+    # M52.S01.T001/T005: end the auth read transaction so its pooled connection goes back to the pool now. Held for the whole
+    # request it starves get_db (every request needed 2 connections; with pool=15 the pool deadlocked at ~15 concurrent requests
+    # until pool_timeout). Loaded attributes survive (expire_on_commit=False); nothing is written here.
+    await db.commit()
     imp = request.cookies.get("erp_imp")
     if imp:   # M45.S01.T023 audited support session: act as the target user
         from app.services.impersonation_service import resolve

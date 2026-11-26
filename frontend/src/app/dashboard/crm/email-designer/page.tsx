@@ -5,6 +5,7 @@ import { apiClient } from "@/lib/api";
 import { SendApprovalsPanel } from "@/components/SendApprovalsPanel";
 import { sendApprovalsApi, type SendPolicy } from "@/lib/send_approvals";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Block = { type: string; [k: string]: unknown };
 interface Doc { theme: { brand_color: string; text_color: string; background: string; font: string }; blocks: Block[] }
@@ -108,7 +109,7 @@ export default function EmailDesignerPage() {
                 <option value="">{tx("any language")}</option><option value="en">{tx("English")}</option><option value="sw">{tx("Swahili")}</option></select></label>}
           </div>))}
         {!frozen && <select aria-label={tx("Add block")} className="border rounded px-2 py-1 text-xs" value="" onChange={(e) => { if (e.target.value) setDoc({ ...doc, blocks: [...doc.blocks, { ...NEW[e.target.value] }] }); }}>
-          <option value="">{tx("+ Add block…")}</option>{Object.keys(NEW).map((t) => <option key={t}>{t}</option>)}</select>}
+          <option value="">{tx("+ Add block…")}</option>{Object.keys(NEW).map((t) => <option key={t} value={t}>{enumLabel(t)}</option>)}</select>}
         <div className="flex flex-wrap gap-2">
           {!frozen && <button className="bg-indigo-600 text-white rounded px-3 py-1 text-xs" onClick={save}>{tx("Save draft")}</button>}
           {cur?.status === "DRAFT" && <button className="border rounded px-3 py-1 text-xs" onClick={() => act("publish", tx("Published; campaigns can use it now."))}>{tx("Publish")}</button>}

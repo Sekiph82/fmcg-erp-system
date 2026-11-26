@@ -402,6 +402,9 @@ async def run_auto_match(
     Returns summary of suggestions created and auto-applied.
     """
     stmt = await get_statement(db, stmt_id)
+    # M52.S01.T003: one auto-match run per statement at a time (two concurrent runs created two active matches per line)
+    await db.execute(select(BRStatement.id).where(BRStatement.id == stmt_id).with_for_update())
+    await db.refresh(stmt)
     if stmt.status == BRStatementStatus.LOCKED:
         raise ValueError("Cannot auto-match a locked statement.")
 
@@ -716,19 +719,24 @@ async def mark_line_ignored(db: AsyncSession, line_id: uuid.UUID, notes: Optiona
 
 
 async def confirm_suggestion(db: AsyncSession, match_id: uuid.UUID, approved_by: Optional[str] = None) -> BRMatch:
-    result = await db.execute(select(BRMatch).where(BRMatch.id == match_id))
+    # M52.S01.T003: lock the match and its line; a repeated confirm, or confirming a match auto-apply already booked, never
+    # adds the amount twice
+    result = await db.execute(select(BRMatch).where(BRMatch.id == match_id).with_for_update().execution_options(populate_existing=True))
     match = result.scalar_one_or_none()
     if not match:
         raise ValueError(f"Match {match_id} not found")
+    if match.approved_at is not None:
+        return match
     match.match_method = BRMatchMethod.AUTO
     match.approved_by  = approved_by
     match.approved_at  = _now()
 
     # Update line status
-    line_result = await db.execute(select(BRStatementLine).where(BRStatementLine.id == match.statement_line_id))
+    line_result = await db.execute(select(BRStatementLine).where(BRStatementLine.id == match.statement_line_id)
+                                   .with_for_update().execution_options(populate_existing=True))
     line = line_result.scalar_one_or_none()
-    if line:
-        line.matched_amount  = _D(line.matched_amount) + _D(match.matched_amount)
+    if line and line.match_status != BRLineMatchStatus.MATCHED:
+        line.matched_amount  = min(_D(line.matched_amount) + _D(match.matched_amount), _D(line.amount))
         remaining = _D(line.amount) - _D(line.matched_amount)
         line.unmatched_amount = max(remaining, Decimal("0"))
         line.match_status = BRLineMatchStatus.MATCHED if line.unmatched_amount == Decimal("0") else BRLineMatchStatus.PARTIALLY_MATCHED

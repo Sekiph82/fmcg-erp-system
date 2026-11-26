@@ -1,0 +1,474 @@
+#!/usr/bin/env python
+"""M52.S02.T001/T002 - idempotent synthetic persona seed (one login per staff role and per external persona).
+
+Environment (nothing is hard-coded, nothing secret is printed):
+  DATABASE_URL            target database (postgresql[+asyncpg]://...). Use a disposable DB.
+  M52_PERSONA_PASSWORD    password given to every persona (required, min 10 chars)
+  M52_PERSONA_TOTP_SEED   base32 TOTP secret for staff personas that must use 2FA (owner, admin, finance roles).
+                          Without it those logins hit the 2FA enrolment screen at first sign-in.
+
+Staff logins:   username m52_<role>, e-mail <role>@povu-demo.test  (roles from backend/app/db/seed.py ROLE_DEFINITIONS)
+External:       username m52_<persona key>, e-mail <key-with-dashes>@povu-demo.test
+                (persona list: persona_matrix.EXTERNAL_PERSONAS; ids M52.S02.T045.Pnn)
+Staff-linked personas get a role-less (or tiny custom-role) login plus the record that makes the screen appear:
+sales rep + route, driver trip, collector case, employee, van, company access.  Portal/supplier personas get their own realm
+account.  Public/token personas have no login: the walkthrough creates their link through the staff flow.
+
+Safe to re-run: every row is looked up by its unique key; passwords and links are re-applied.
+Refuses localhost:5432 (the dev database) unless M52_ALLOW_DEV_DB=1.
+All data is synthetic POVU data (home care, personal care, cleaning); addresses are povu-demo.test / example.com.
+
+    DATABASE_URL=postgresql://postgres:***@127.0.0.1:25432/m52_persona_x M52_PERSONA_PASSWORD=... python backend/scripts/seed_personas.py
+"""
+from __future__ import annotations
+
+import asyncio
+import os
+import re
+import sys
+import uuid
+from datetime import date, datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+from urllib.parse import urlparse
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))   # backend/  (app package)
+sys.path.insert(0, str(HERE))          # persona_matrix
+
+PASSWORD = os.environ.get("M52_PERSONA_PASSWORD", "")
+TOTP_SEED = os.environ.get("M52_PERSONA_TOTP_SEED", "")
+RAW_URL = os.environ.get("DATABASE_URL", "")
+
+
+def _fail(msg: str):
+    print("ERROR:", msg, file=sys.stderr)
+    sys.exit(2)
+
+
+if not RAW_URL:
+    _fail("DATABASE_URL is required")
+if len(PASSWORD) < 10:
+    _fail("M52_PERSONA_PASSWORD is required (10+ characters)")
+_u = urlparse(RAW_URL.replace("postgresql+asyncpg://", "postgresql://", 1))
+if (_u.hostname in ("localhost", "127.0.0.1", "::1")) and (_u.port or 5432) == 5432 and os.environ.get("M52_ALLOW_DEV_DB") != "1":
+    _fail("refusing the dev database on port 5432; point DATABASE_URL at a disposable DB")
+DB_URL = RAW_URL if "+asyncpg" in RAW_URL else RAW_URL.replace("postgresql://", "postgresql+asyncpg://", 1)
+os.environ["DATABASE_URL"] = DB_URL
+os.environ.setdefault("SEED_INITIAL_ADMIN", "false")     # we create our own logins; no default admin
+
+from sqlalchemy import delete, func, insert, select          # noqa: E402
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine  # noqa: E402
+
+import persona_matrix as pm                                    # noqa: E402
+from app.core.security import hash_password                    # noqa: E402
+from app.db.seed import ROLE_DEFINITIONS, seed_admin            # noqa: E402
+from app.models.company import Company, CompanyUserRole, UserCompanyAccess  # noqa: E402
+from app.models.delivery import DeliveryTrip, TripStatus       # noqa: E402
+from app.models.dunning import DunningCase                      # noqa: E402
+from app.models.field_sales import RouteStop, SalesRep, SalesRoute, VehicleType  # noqa: E402
+from app.models.fleet import FleetDriver                        # noqa: E402
+from app.models.hr import Employee, EmployeeStatus              # noqa: E402
+from app.models.master import Supplier, Warehouse, WarehouseType  # noqa: E402
+from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalOrderMode, PortalUser, PortalUserRole  # noqa: E402
+from app.models.role import AccessScope, Permission, Role, role_permission  # noqa: E402
+from app.models.sales import Customer, CustomerChannel          # noqa: E402
+from app.models.supplier_portal import SPAccount, SPAccountStatus, SPUser, SPUserRole  # noqa: E402
+from app.models.two_factor import TwoFAMethod, User2FASettings  # noqa: E402
+from app.models.user import User, user_role                     # noqa: E402
+from app.models.van_sales import Van                            # noqa: E402
+from app.models.knowledge_base import KBArticle                # noqa: E402
+from app.models.nps import NPSSurvey                           # noqa: E402
+from app.services import customer_feedback_service as fb       # noqa: E402
+import json                                                    # noqa: E402
+
+PW_HASH = hash_password(PASSWORD)
+TWOFA_ROLES = {"owner", "admin"}
+
+
+def title(s: str) -> str:
+    return s.replace("_", " ").title()
+
+
+async def one(db: AsyncSession, model, **where):
+    return (await db.execute(select(model).filter_by(**where))).scalars().first()
+
+
+async def get_or_create(db: AsyncSession, model, keys: dict, values: dict):
+    row = await one(db, model, **keys)
+    if row is None:
+        row = model(**keys, **values)
+        db.add(row)
+    else:
+        for k, v in values.items():
+            setattr(row, k, v)
+    await db.flush()
+    return row
+
+
+async def upsert_user(db: AsyncSession, key: str, email: str, full_name: str, role_names: list[str]) -> User:
+    u = await one(db, User, username=f"m52_{key}")
+    if u is None:
+        u = await one(db, User, email=email)
+    if u is None:
+        u = User(username=f"m52_{key}", email=email, full_name=full_name, hashed_password=PW_HASH)
+        db.add(u)
+    u.username, u.email, u.full_name = f"m52_{key}", email, full_name
+    u.hashed_password, u.is_active, u.is_superuser, u.must_change_password = PW_HASH, True, False, False
+    await db.flush()
+    await db.execute(delete(user_role).where(user_role.c.user_id == u.id))
+    if role_names:
+        ids = (await db.execute(select(Role.id).where(Role.name.in_(role_names)))).scalars().all()
+        if ids:
+            await db.execute(insert(user_role), [{"user_id": u.id, "role_id": rid} for rid in ids])
+    return u
+
+
+async def set_2fa(db: AsyncSession, user: User):
+    s = await one(db, User2FASettings, user_id=user.id)
+    if s is None:
+        s = User2FASettings(user_id=user.id, method=TwoFAMethod.TOTP)
+        db.add(s)
+    s.is_enabled, s.method, s.secret_key = True, TwoFAMethod.TOTP, TOTP_SEED
+    await db.flush()
+
+
+async def ensure_custom_role(db: AsyncSession, key: str, perms: list[str]) -> str | None:
+    if not perms:
+        return None
+    name = f"m52_persona_{key}"
+    role = await get_or_create(db, Role, {"name": name}, {"description": f"M52 synthetic least-privilege role for {key}", "is_system_role": False, "is_active": True})
+    pids = (await db.execute(select(Permission.id).where(Permission.code.in_(perms)))).scalars().all()
+    await db.execute(delete(role_permission).where(role_permission.c.role_id == role.id))
+    if pids:
+        await db.execute(insert(role_permission), [{"role_id": role.id, "permission_id": p} for p in pids])
+    return name
+
+
+async def fixtures(db: AsyncSession) -> dict:
+    """shared POVU demo records the links point at"""
+    company = await get_or_create(db, Company, {"short_code": "POVU-KE"}, {"name": "POVU Demo Kenya Ltd", "country": "Kenya", "base_currency": "KES", "is_active": True})
+    wh = await get_or_create(db, Warehouse, {"code": "M52-WH-1"}, {"name": "POVU Demo Main Warehouse", "warehouse_type": WarehouseType.FINISHED_GOODS,
+                                                                    "city": "Nairobi", "country": "Kenya", "company_id": company.id})
+    shops = []
+    for i, nm in enumerate(["Mama Njeri Duka", "Baraka Minimart", "Wanjiku Cleaning Supplies"], 1):
+        shops.append(await get_or_create(db, Customer, {"code": f"M52-SHOP-{i:02d}"}, {
+            "name": nm, "email": f"shop{i}@example.com", "phone": f"+2547000000{i:02d}", "city": "Nairobi", "country": "Kenya",
+            "channel": CustomerChannel.RETAIL, "currency": "KES", "payment_terms_days": 14, "is_active": True, "company_id": company.id}))
+    return {"company": company, "warehouse": wh, "shops": shops}
+
+
+SCOPES = {   # staff role -> user-level scope rows (scope_type, scope_id, name)
+    "regional_sales_manager": [("sales_region", "NAIROBI-WEST", "Nairobi West sales region")],
+    "scoped_finance_manager": [("company", "{company}", "POVU Demo Kenya Ltd")],
+    "scoped_hr_manager": [("department", "SALES", "Sales department")],
+    "shop_floor_operator": [("production_line", "M52-LINE-1", "Liquid detergent line 1")],
+    "warehouse_manager": [("warehouse", "{warehouse}", "POVU Demo Main Warehouse")],
+    "warehouse_operator": [("warehouse", "{warehouse}", "POVU Demo Main Warehouse")],
+    "warehouse_picker": [("warehouse", "{warehouse}", "POVU Demo Main Warehouse")],
+}
+
+
+async def seed_scopes(db: AsyncSession, user: User, role: str, fx: dict):
+    await db.execute(delete(AccessScope).where(AccessScope.user_id == user.id))
+    for st, sid, nm in SCOPES.get(role, []):
+        sid = sid.format(company=fx["company"].id, warehouse=fx["warehouse"].id)
+        db.add(AccessScope(user_id=user.id, scope_type=st, scope_id=sid, scope_name=nm, can_view=True, can_create=True, can_edit=True,
+                           can_receive=st == "warehouse", can_dispatch=st == "warehouse", is_active=True))
+    await db.flush()
+
+
+async def link_staff(db: AsyncSession, ep: dict, user: User, fx: dict):
+    login = ep["login"]
+    kind, link = login.get("kind"), login.get("link")
+    key = ep["key"]
+    if kind == "staff_link" and link == "sales_rep":
+        rep = await get_or_create(db, SalesRep, {"code": f"M52-REP-{key}"}, {"user_id": user.id, "name": user.full_name, "phone": "+254700100100",
+                                  "region": "Nairobi", "vehicle_type": VehicleType[login["vehicle"]], "is_active": True})
+        route = await get_or_create(db, SalesRoute, {"code": f"M52-RT-{key}"}, {"name": f"{title(key)} route", "region": "Nairobi", "assigned_rep_id": rep.id, "is_active": True})
+        for seq, shop in enumerate(fx["shops"], 1):
+            await get_or_create(db, RouteStop, {"route_id": route.id, "stop_sequence": seq}, {"customer_id": shop.id})
+        if login["vehicle"] == "VAN" or ep["key"] == "field_van_seller":
+            await get_or_create(db, Van, {"van_code": f"M52-VAN-{key}"}, {"plate_number": "KDD 052V", "driver_id": user.id, "route_id": route.id,
+                                                                             "warehouse_id": fx["warehouse"].id, "capacity_kg": Decimal("800")})
+    elif kind == "staff_link" and link == "driver_trip":
+        await get_or_create(db, DeliveryTrip, {"trip_no": f"M52-TRIP-{key}"}, {"trip_date": date.today(), "vehicle_plate": "KDD 052T", "vehicle_type": "3-TON TRUCK",
+                            "driver_name": user.full_name, "driver_phone": "+254700200200", "warehouse_id": fx["warehouse"].id,
+                            "driver_user_id": user.id, "status": TripStatus.PLANNED, "created_by_id": user.id})
+        if login.get("fleet_record"):
+            emp = await get_or_create(db, Employee, {"employee_code": f"M52-EMP-{key}"}, {"full_name": user.full_name, "department": "Logistics", "role": "Driver",
+                                      "hire_date": date(2025, 1, 6), "status": EmployeeStatus.ACTIVE, "user_id": user.id, "company_id": fx["company"].id})
+            await get_or_create(db, FleetDriver, {"driver_code": f"M52-DRV-{key}"}, {"full_name": user.full_name, "license_number": "M52-LIC-0001", "license_class": "CE",
+                                "employee_id": emp.id})
+    elif kind == "staff_link" and link == "dunning_collector":
+        await get_or_create(db, DunningCase, {"case_no": f"M52-CASE-{key}"}, {"customer_id": fx["shops"][0].id, "total_overdue_amount": Decimal("12500.00"),
+                            "assigned_collector_id": user.id, "next_action_date": date.today(), "collector_notes": "POVU dish-soap invoice 30 days overdue"})
+    elif kind == "staff_link" and link == "employee":
+        await get_or_create(db, Employee, {"employee_code": f"M52-EMP-{key}"}, {"full_name": user.full_name, "department": "Sales", "role": "Account Executive",
+                            "email": user.email, "hire_date": date(2025, 3, 3), "status": EmployeeStatus.ACTIVE, "user_id": user.id, "company_id": fx["company"].id})
+    elif kind == "company_access":
+        r = CompanyUserRole[login["role"]]
+        acc = await one(db, UserCompanyAccess, user_id=user.id, company_id=fx["company"].id)
+        if acc is None:
+            db.add(UserCompanyAccess(user_id=user.id, company_id=fx["company"].id, role=r, is_default=True))
+        else:
+            acc.role = r
+    await db.flush()
+
+
+async def seed_portal(db: AsyncSession, ep: dict, fx: dict):
+    login = ep["login"]
+    at = PortalAccountType[login["account_type"]]
+    cust = await get_or_create(db, Customer, {"code": f"M52-PC-{ep['key']}"[:50]}, {
+        "name": f"POVU Demo {title(login['account_type'])} {title(login['role'])}", "email": ep["email"], "phone": "+254700300300", "city": "Nairobi", "country": "Kenya",
+        "channel": CustomerChannel.DISTRIBUTOR if at == PortalAccountType.DISTRIBUTOR else CustomerChannel.RETAIL, "currency": "KES",
+        "payment_terms_days": 14, "credit_limit": Decimal("500000"), "is_active": True, "company_id": fx["company"].id})
+    acct = await get_or_create(db, PortalAccount, {"account_code": f"M52-{ep['key']}"[:50]}, {
+        "account_type": at, "linked_customer_id": str(cust.id), "portal_status": PortalAccountStatus.ACTIVE, "default_currency": "KES",
+        "preferred_language": "en", "order_mode": PortalOrderMode.DIRECT_SUBMIT, "primary_contact_name": ep["name"][:190],
+        "primary_contact_email": ep["email"], "primary_contact_phone": "+254700300300", "can_view_prices": True,
+        "can_view_promotions": at != PortalAccountType.RETAILER, "can_initiate_payment": True})
+    await get_or_create(db, PortalUser, {"email": ep["email"]}, {"portal_account_id": acct.id, "full_name": ep["name"][:190], "login_identifier": ep["email"],
+                        "password_hash": PW_HASH, "role_type": PortalUserRole[login["role"]], "is_active": True})
+
+
+async def seed_supplier(db: AsyncSession, ep: dict):
+    login = ep["login"]
+    sup = await get_or_create(db, Supplier, {"code": f"M52-SUP-{ep['key']}"[:50]}, {"name": f"POVU Demo Supplier ({login['role'].title()})", "email": ep["email"],
+                              "phone": "+254700400400", "city": "Nairobi", "country": "Kenya", "supplier_category": "Packaging", "is_active": True})
+    acct = await get_or_create(db, SPAccount, {"supplier_id": sup.id}, {"portal_status": SPAccountStatus.ACTIVE, "default_currency": "KES", "preferred_language": "en",
+                               "primary_contact_name": ep["name"][:190], "primary_contact_email": ep["email"], "can_view_prices": True, "can_view_payment": True})
+    await get_or_create(db, SPUser, {"email": ep["email"]}, {"account_id": acct.id, "full_name": ep["name"][:190], "login_identifier": ep["email"], "password_hash": PW_HASH,
+                        "role_type": SPUserRole[login["role"]], "is_active": True})
+
+
+async def seed_public(db: AsyncSession, fx: dict) -> dict:
+    """public fixtures for the token/slug personas; returns {route pattern: concrete path} for the matrix driver"""
+    art = await get_or_create(db, KBArticle, {"slug": "m52-povu-dish-soap-care"}, {
+        "title": "Caring for POVU dish soap bottles", "summary": "Synthetic help-centre article", "content_md": "# POVU dish soap\n\nStore upright, away from heat.",
+        "status": "PUBLISHED", "is_internal_only": False, "access_level": "all", "tags": ["povu", "home-care"]})
+    sv = await get_or_create(db, NPSSurvey, {"title": "M52 POVU delivery survey"}, {"target_type": "CUSTOMER", "trigger": "MANUAL", "is_active": True,
+                             "question_text": "How likely are you to recommend POVU cleaning products?"})
+    token = await fb.create_link(db, sv.id, fx["shops"][0].id, None, None)   # one fresh single-use link per seed run
+    return {"/kb/[slug]": f"/kb/{art.slug}", "/nps/[token]": f"/nps/{token}"}
+
+
+# ---------------------------------------------------------------- M52 data fixtures: no dynamic route may have an empty parent list
+def _all_models():
+    import importlib, pkgutil
+    import app.models as pkg
+    for m in pkgutil.iter_modules(pkg.__path__):
+        try:
+            importlib.import_module("app.models." + m.name)
+        except Exception:
+            pass
+    from app.db.base import Base
+    return {mp.class_.__name__: mp.class_ for mp in Base.registry.mappers}
+
+
+def _fill(model, given: dict) -> dict:
+    """values for every NOT NULL column without a default that the caller did not give (first enum member, today, 1, 'M52 <col>')"""
+    from datetime import datetime as _dt
+    from sqlalchemy import Boolean, Date, DateTime, Enum as SAE, Integer, Numeric, String, Text
+    out = {}
+    for col in model.__table__.columns:
+        if col.primary_key or col.name in given or col.nullable or col.default is not None or col.server_default is not None:
+            continue
+        t = col.type
+        if isinstance(t, SAE):
+            out[col.name] = list(t.enum_class)[0] if getattr(t, "enum_class", None) else list(t.enums)[0]
+        elif isinstance(t, Integer):
+            out[col.name] = 1
+        elif isinstance(t, Numeric):
+            out[col.name] = Decimal("1000.00")
+        elif isinstance(t, DateTime):
+            out[col.name] = _dt.now(timezone.utc)
+        elif isinstance(t, Date):
+            out[col.name] = date.today()
+        elif isinstance(t, Boolean):
+            out[col.name] = False
+        elif isinstance(t, (String, Text)):
+            out[col.name] = f"M52 {col.name}"[: getattr(t, "length", None) or 60]
+        else:
+            raise RuntimeError(f"{model.__name__}.{col.name}: give a value for {t}")
+    return out
+
+
+async def ensure(db: AsyncSession, model, marker: dict, values: dict | None = None):
+    row = (await db.execute(select(model).filter_by(**marker).limit(1))).scalars().first()
+    if row is None:
+        v = {**marker, **(values or {})}
+        row = model(**v, **_fill(model, v))
+        db.add(row)
+        await db.flush()
+    return row
+
+
+async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[dict, dict, dict]:
+    """returns (ids {route pattern: id}, tokens {public pattern: path}, report {fixture: ok|error})"""
+    M = _all_models()
+    ids, tokens, report = {}, {}, {}
+    admin = users.get("owner")
+    today = date.today()
+    next_year = date(today.year + 1, today.month, 1)
+
+    async def step(name, fn):
+        try:
+            async with db.begin_nested():
+                await fn()
+            report[name] = "ok"
+        except Exception as e:   # one fixture failing must not hide the others
+            report[name] = f"ERROR {type(e).__name__}: {str(e)[:200]}"
+
+    async def bom():
+        r = await ensure(db, M["AdvancedBOM"], {"bom_code": "M52-BOM-DISHSOAP"}, {"bom_name": "POVU lemon dish soap 750 ml"})
+        for sub in ("", "/compliance", "/costing", "/explode"):
+            ids[f"/dashboard/bom/[id]{sub}"] = str(r.id)
+
+    async def documents():
+        from app.models.documents import DocumentCategory
+        r = await ensure(db, M["Document"], {"title": "M52 POVU cleaning product safety sheet"}, {"category": list(DocumentCategory)[0]})
+        ids["/dashboard/documents/[id]"] = str(r.id)
+
+    async def npd():
+        r = await ensure(db, M["NPDProject"], {"project_code": "M52-NPD-01"}, {"name": "POVU lavender floor cleaner"})
+        ids["/dashboard/npd/[id]"] = str(r.id)
+
+    async def payroll():
+        r = await ensure(db, M["PayrollRun"], {"run_no": "M52-PR-2026-11"}, {"period_month": 11, "period_year": 2026, "period_start": date(2026, 11, 1), "period_end": date(2026, 11, 30)})
+        ids["/dashboard/payroll/runs/[id]"] = str(r.id)
+
+    async def marketing():
+        cols = lambda n: M[n].__table__.columns
+        note = lambda n, txt: {"notes": txt} if "notes" in cols(n) else ({"description": txt} if "description" in cols(n) else {})
+        spec = [("Campaign", {"campaign_code": "M52-CMP-01"}, {"campaign_name": "POVU spring clean", "start_date": today, "end_date": next_year}, "/dashboard/marketing/campaigns/[id]"),
+                ("Promotion", {"code": "M52-PRM-01"}, {"name": "POVU 2-for-1 dish soap", "start_date": today, "end_date": next_year}, "/dashboard/marketing/promotions/[id]"),
+                ("CustomerSegment", {"segment_name": "M52 Nairobi duka owners"}, {}, "/dashboard/marketing/segments/[id]"),
+                ("Influencer", {"influencer_name": "M52 Wanjiru Home Tips"}, {}, "/dashboard/marketing/influencers/[id]"),
+                ("TradeSpend", note("TradeSpend", "M52 POVU shelf display"), {}, "/dashboard/marketing/trade-spend/[id]"),
+                ("BrandSpend", note("BrandSpend", "M52 POVU radio spot"), {}, "/dashboard/marketing/brand-spend/[id]"),
+                ("CustomerVisit", note("CustomerVisit", "M52 duka merchandising visit"), {}, "/dashboard/marketing/visits/[id]"),
+                ("SocialMediaActivity", {}, {}, "/dashboard/marketing/social-media/[id]"),
+                ("AdPerformance", {}, {}, "/dashboard/marketing/ads/[id]")]
+        for model, marker, vals, route in spec:
+            mdl = M[model]
+            if not marker:   # no natural key: reuse any existing row, else create one
+                row = (await db.execute(select(mdl).limit(1))).scalars().first()
+                if row is None:
+                    row = mdl(**vals, **_fill(mdl, vals)); db.add(row); await db.flush()
+            else:
+                row = await ensure(db, mdl, marker, vals)
+            ids[route] = str(row.id)
+
+    async def recipe():
+        row = (await db.execute(select(M["Recipe"]).limit(1))).scalars().first()
+        if row is None:
+            prod = (await db.execute(select(M["Product"]).limit(1))).scalars().first()
+            if prod is None:
+                v = {"sku": "M52-DS-750", "name": "POVU lemon dish soap 750 ml"}
+                prod = M["Product"](**v, **_fill(M["Product"], v)); db.add(prod); await db.flush()
+            row = M["Recipe"](product_id=prod.id, version="1.0", name="POVU lemon dish soap base")
+            db.add(row); await db.flush()
+        ids["/dashboard/recipes/[id]"] = str(row.id)
+
+    async def lead_form():
+        r = await ensure(db, M["CRMLeadForm"], {"slug": "m52-povu-newsletter"}, {"name": "M52 POVU newsletter", "title": "Get POVU cleaning tips", "active_flag": True})
+        tokens["/forms/[slug]"] = f"/forms/{r.slug}"
+
+    async def booking():
+        r = await ensure(db, M["BookingPage"], {"slug": "m52-povu-demo"}, {"title": "POVU distributor intro call", "host_ids": [str(admin.id)] if admin else [],
+                                                                              "weekdays": [0, 1, 2, 3, 4], "min_notice_hours": 0, "max_days_ahead": 60, "is_active": True})
+        tokens["/book/[slug]"] = f"/book/{r.slug}"
+
+    async def cms():
+        site = await ensure(db, M["CmsSite"], {"key": "m52povu"}, {"name": "POVU demo site", "default_locale": "en", "locales": ["en", "sw", "tr"], "require_approval": False})
+        page = (await db.execute(select(M["CmsPage"]).filter_by(site_id=site.id, path="/", locale="en"))).scalars().first()
+        if page is None:
+            v0 = {"site_id": site.id, "slug": "home", "path": "/", "title": "POVU home care", "locale": "en", "status": "PUBLISHED"}
+            page = M["CmsPage"](**v0, **_fill(M["CmsPage"], v0)); db.add(page); await db.flush()
+            vv = {"page_id": page.id, "title": "POVU home care", "content": {"blocks": [{"type": "text", "text": "POVU makes dish soap, laundry detergent and floor cleaner for Kenyan homes."}]}}
+            ver = M["CmsPageVersion"](**vv, **_fill(M["CmsPageVersion"], vv)); db.add(ver); await db.flush()
+            page.live_version_id, page.live_path = ver.id, "/"
+            await db.flush()
+        tokens["/site/[key]"] = "/site/m52povu"
+        tokens["/site/[key]/[locale]"] = "/site/m52povu/en"
+        tokens["/site/[key]/[locale]/blog"] = "/site/m52povu/en/blog"
+
+    async def survey():
+        import hashlib as _h, secrets as _s
+        tok = _s.token_urlsafe(24)
+        from app.models.service_desk import Survey as SD   # two classes are called Survey
+        sv = SD(kind="CSAT", subject_id=uuid.uuid4(), customer_id=fx["shops"][0].id, token_hash=_h.sha256(tok.encode()).hexdigest())
+        db.add(sv); await db.flush()
+        tokens["/survey/[token]"] = f"/survey/{tok}"
+
+    async def media():
+        import tempfile
+        from app.services import m51_storage as st
+        png = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
+        d = Path(tempfile.mkdtemp()); f = d / "povu-dish-soap.png"; f.write_bytes(png)
+        obj = await st.store_file(db, f, "povu-dish-soap.png", admin, owner_type="CMS_MEDIA", owner_id="m52")
+        obj.approval, obj.scan_status, obj.status = "APPROVED", "CLEAN", "READY"
+        await db.flush()
+        tok, _exp = st.sign_access(obj, "member", 900, "m52")
+        tokens["media:signed"] = tok
+        tokens["media:object"] = str(obj.id)
+
+    for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
+                     ("lead_form", lead_form), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media)):
+        await step(name, fn)
+    return ids, tokens, report
+
+
+async def main():
+    engine = create_async_engine(DB_URL)
+    Session = async_sessionmaker(engine, expire_on_commit=False)
+    out = {"staff": 0, "external_login": 0, "external_walkthrough": 0, "twofa": 0, "twofa_missing_seed": 0}
+    async with Session() as db:
+        n_roles = (await db.execute(select(func.count()).select_from(Role).where(Role.name == "owner"))).scalar_one()
+        if n_roles == 0:
+            await seed_admin(db)          # permissions + the 42 system roles (SEED_INITIAL_ADMIN=false: no default admin)
+        fx = await fixtures(db)
+        for rname in ROLE_DEFINITIONS:
+            u = await upsert_user(db, rname, f"{rname}@povu-demo.test", f"M52 {title(rname)} (synthetic)", [rname])
+            await seed_scopes(db, u, rname, fx)
+            needs_2fa = rname in TWOFA_ROLES or any(p.startswith("finance.") for p in (ROLE_DEFINITIONS[rname]["permissions"] if ROLE_DEFINITIONS[rname]["permissions"] != "*" else ["finance.view"]))
+            if needs_2fa and TOTP_SEED:
+                await set_2fa(db, u)
+                out["twofa"] += 1
+            elif needs_2fa:
+                out["twofa_missing_seed"] += 1
+            out["staff"] += 1
+        for ep in pm.EXTERNAL_PERSONAS:
+            kind = ep["login"]["kind"]
+            if kind == "anonymous" or kind == "walkthrough_fixture":
+                out["external_walkthrough"] += 1
+                continue
+            if kind == "portal":
+                await seed_portal(db, ep, fx)
+            elif kind == "supplier":
+                await seed_supplier(db, ep)
+            else:   # staff shell personas
+                cr = await ensure_custom_role(db, ep["key"], (ep.get("staff") or {}).get("perms", []))
+                u = await upsert_user(db, ep["key"], ep["email"], f"M52 {ep['name']}"[:250], [cr] if cr else [])
+                await link_staff(db, ep, u, fx)
+            out["external_login"] += 1
+        tokens = await seed_public(db, fx)
+        owner_user = await one(db, User, username="m52_owner")
+        ids, more_tokens, report = await seed_data_fixtures(db, fx, {"owner": owner_user})
+        tokens.update(more_tokens)
+        await db.commit()
+    out_dir = Path(os.environ.get("M52_TOKENS_DIR", HERE.parent.parent / "coordination" / "milestones" / "M52" / "personas" / "results"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "_tokens.json").write_text(json.dumps(tokens))
+    (out_dir / "_ids.json").write_text(json.dumps(ids))     # the matrix driver prefers these over list discovery
+    for k, v in report.items():
+        print(f"fixture {k}: {v}")   # synthetic, single-use links of the disposable DB
+    await engine.dispose()
+    print("persona seed done:", out)
+    if out["twofa_missing_seed"]:
+        print(f"note: {out['twofa_missing_seed']} staff personas need 2FA but M52_PERSONA_TOTP_SEED is not set; they will be asked to enrol at first sign-in.")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

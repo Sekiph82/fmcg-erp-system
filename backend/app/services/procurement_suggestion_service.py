@@ -256,7 +256,8 @@ async def create_run(db: AsyncSession, payload: PSRunCreate, user_id: UUID) -> P
 
 async def execute_run(db: AsyncSession, run_id: UUID) -> ProcurementSuggestionRun:
     """Run the procurement suggestion engine for a given run record."""
-    run = await db.get(ProcurementSuggestionRun, run_id)
+    run = (await db.execute(select(ProcurementSuggestionRun).where(ProcurementSuggestionRun.id == run_id)
+                            .with_for_update().execution_options(populate_existing=True))).scalar_one_or_none()
     if not run:
         raise ValueError(f"Run {run_id} not found")
     if run.status not in (PSRunStatus.QUEUED, PSRunStatus.FAILED):
@@ -625,6 +626,8 @@ async def convert_group_to_pr(
             selectinload(ProcurementSuggestionGroup.lines).selectinload(ProcurementSuggestionLine.material),
         )
         .where(ProcurementSuggestionGroup.id == group_id)
+        # M52.S01.T003: lock the group (not its joined rows) and re-read it, so a double click / retry converts it once
+        .with_for_update(of=ProcurementSuggestionGroup).execution_options(populate_existing=True)
     )
     group = (await db.execute(group_q)).scalar_one_or_none()
     if not group:

@@ -651,24 +651,37 @@ async def reconcile_stock(db: AsyncSession) -> dict:
 
 async def reconcile_invoices(db: AsyncSession) -> dict:
     """Issued invoices against the general ledger: a posted entry for the invoice must balance and match the invoice total."""
+    from sqlalchemy import or_
     from app.models.finance import JournalEntry, JournalLine, JournalStatus
     from app.models.sales import Invoice, InvoiceStatus
-    problems, n = [], 0
-    for inv in (await db.execute(select(Invoice).where(Invoice.status != InvoiceStatus.DRAFT, Invoice.status != InvoiceStatus.CANCELLED))).scalars():
-        n += 1
-        if inv.total_amount != inv.subtotal + inv.tax_amount:
-            problems.append({"invoice_no": inv.invoice_no, "issue": "total is not subtotal + tax"})
-        je = (await db.execute(select(JournalEntry).where(JournalEntry.source_id == inv.id, JournalEntry.source_module == "sales",
-                                                          JournalEntry.status == JournalStatus.POSTED))).scalars().first()
-        if je is None:
-            problems.append({"invoice_no": inv.invoice_no, "issue": "no posted general-ledger entry"})
+    # M52.S01.T005: was N+1 (2 queries per invoice, ~250k invoices = minutes); now one count + one query returning only the
+    # invoices that have a problem (journal totals aggregated server-side, first posted entry per invoice kept like before).
+    live = (Invoice.status != InvoiceStatus.DRAFT, Invoice.status != InvoiceStatus.CANCELLED)
+    n = (await db.execute(select(func.count(Invoice.id)).where(*live))).scalar_one()
+    je = (select(JournalEntry.id.label("eid"), JournalEntry.source_id.label("sid"),
+                 func.coalesce(func.sum(JournalLine.debit), 0).label("debit"), func.coalesce(func.sum(JournalLine.credit), 0).label("credit"))
+          .select_from(JournalEntry).outerjoin(JournalLine, JournalLine.entry_id == JournalEntry.id)
+          .where(JournalEntry.source_module == "sales", JournalEntry.status == JournalStatus.POSTED)
+          .group_by(JournalEntry.id, JournalEntry.source_id).subquery())
+    bad_total = Invoice.total_amount != Invoice.subtotal + Invoice.tax_amount
+    rows = (await db.execute(
+        select(Invoice.id, Invoice.invoice_no, Invoice.total_amount, bad_total, je.c.eid, je.c.debit, je.c.credit)
+        .outerjoin(je, je.c.sid == Invoice.id).where(*live, or_(bad_total, je.c.eid.is_(None), je.c.debit != je.c.credit, je.c.debit != Invoice.total_amount))
+        .order_by(Invoice.id)
+    )).all()
+    problems, seen = [], set()
+    for iid, no, total, wrong_total, eid, debit, credit in rows:
+        if iid in seen:      # several posted entries for one invoice: judge the first, as before
             continue
-        debit, credit = (await db.execute(select(func.coalesce(func.sum(JournalLine.debit), 0), func.coalesce(func.sum(JournalLine.credit), 0))
-                                          .where(JournalLine.entry_id == je.id))).one()
-        if debit != credit:
-            problems.append({"invoice_no": inv.invoice_no, "issue": "journal entry does not balance"})
-        elif debit != inv.total_amount:
-            problems.append({"invoice_no": inv.invoice_no, "issue": f"journal total {debit} differs from invoice total {inv.total_amount}"})
+        seen.add(iid)
+        if wrong_total:
+            problems.append({"invoice_no": no, "issue": "total is not subtotal + tax"})
+        if eid is None:
+            problems.append({"invoice_no": no, "issue": "no posted general-ledger entry"})
+        elif debit != credit:
+            problems.append({"invoice_no": no, "issue": "journal entry does not balance"})
+        elif debit != total:
+            problems.append({"invoice_no": no, "issue": f"journal total {debit} differs from invoice total {total}"})
     return {"invoices_checked": n, "problems": problems[:200], "problem_count": len(problems), "balanced": not problems}
 
 

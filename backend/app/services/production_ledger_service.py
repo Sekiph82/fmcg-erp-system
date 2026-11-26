@@ -169,8 +169,30 @@ async def post_production_completion(db, order, user_id):
     await _require_sales_account_types(db, checks)
     debit_lines.append((fg_rule.debit_account_id, total, f"Finished goods {order.order_no}"))
     credit_lines.append((fg_rule.credit_account_id, total, "WIP to finished goods"))
-    return await _post_sales_journal(
+    entry = await _post_sales_journal(
         db, source_event="PRODUCTION_COMPLETED", source_id=order.id, source_ref=order.order_no, entry_date=date.today(),
         description=f"Production {order.order_no}: materials and conversion to finished goods", amount=total,
         currency="KES", debit_lines=debit_lines, credit_lines=credit_lines, user_id=user_id,
         source_module="production", entry_prefix="AUTO-PRD")
+    await _create_fg_cost_layer(db, order, total)       # FIFO cost of the finished goods, consumed by SALES_COGS on invoicing
+    return entry
+
+
+async def _create_fg_cost_layer(db, order, value):
+    """One FIFO cost layer per finished-goods receipt: the journal value of the order over the quantity received."""
+    from app.models.inventory import CostLayer, MovementType, StockMovement, StockType
+    from app.services.inventory_service import create_cost_layer
+
+    if getattr(order, "product_id", None) is None:
+        return None
+    mv = (await db.execute(select(StockMovement).where(
+        StockMovement.reference_number == order.order_no, StockMovement.movement_type == MovementType.RECEIPT,
+        StockMovement.product_id == order.product_id).order_by(StockMovement.created_at.desc()).limit(1))).scalar_one_or_none()
+    if mv is None or Decimal(mv.quantity or 0) <= 0:
+        return None
+    if (await db.execute(select(CostLayer.id).where(CostLayer.movement_id == mv.id))).first():
+        return None                                              # replay: already layered
+    return await create_cost_layer(
+        db, stock_type=StockType.PRODUCT, product_id=order.product_id, material_id=None, lot_id=mv.lot_id,
+        warehouse_id=mv.destination_warehouse_id, movement_id=mv.id, receipt_date=date.today(), qty=Decimal(mv.quantity),
+        unit_cost=(Decimal(value) / Decimal(mv.quantity)).quantize(Decimal("0.000001")))

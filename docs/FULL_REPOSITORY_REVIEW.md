@@ -1,5 +1,7 @@
 # Full Repository Review
 
+> **HISTORICAL SNAPSHOT (pre-M21 review).** Its findings and the "NOT production-ready" verdict describe the repository at that time, not today. Current facts: [ARCHITECTURE.md](ARCHITECTURE.md); open work: root `TASKS.md`.
+
 **Date:** 2026-05-17  
 **Reviewer:** Claude (senior architect, security auditor, backend/frontend/DevOps/DB/QA perspective)  
 **Scope:** Full repository — `fmcg-erp-system-main`  

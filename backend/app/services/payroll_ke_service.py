@@ -418,10 +418,15 @@ async def unpaid_leave_days(db: AsyncSession, year: int, month: int) -> tuple[di
     return out, _weekdays(first, last)
 
 
+async def _lock_run(db: AsyncSession, run: PayrollRun) -> None:
+    await db.execute(select(PayrollRun).where(PayrollRun.id == run.id).with_for_update().execution_options(populate_existing=True))
+
+
 async def calculate_payroll_run(
     db: AsyncSession, run: PayrollRun, tax_year: Optional[int] = None
 ) -> PayrollRun:
     """Calculate all employee lines for this payroll run."""
+    await _lock_run(db, run)     # M52.S01.T003: calculate and approve of one run are serialised
     if run.status not in (PayrollRunStatus.DRAFT, PayrollRunStatus.CALCULATED):
         raise HTTPException(422, f"Cannot recalculate run in status {run.status}")
 
@@ -482,6 +487,7 @@ async def calculate_payroll_run(
 async def approve_payroll_run(
     db: AsyncSession, run: PayrollRun, approver_id: uuid.UUID
 ) -> PayrollRun:
+    await _lock_run(db, run)
     if run.status != PayrollRunStatus.CALCULATED:
         raise HTTPException(422, "Only CALCULATED runs can be approved")
     run.status = PayrollRunStatus.APPROVED

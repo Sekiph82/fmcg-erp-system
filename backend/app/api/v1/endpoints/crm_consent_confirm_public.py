@@ -6,6 +6,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import crm_outbound_service as outbound
 from app.services.crm_lead_capture_service import ip_hash
@@ -40,7 +41,7 @@ async def check_confirmation(t: str = Query(..., max_length=700), db: AsyncSessi
 @router.post("")
 async def confirm_subscription(request: Request, t: str = Query(..., max_length=700), db: AsyncSession = Depends(get_db)):
     email = _email(t)
-    row = await outbound.confirm(db, email, ip_hash(request.client.host if request.client else None))
+    row = await outbound.confirm(db, email, ip_hash(rl.client_ip(request)))
     await db.commit()
     if row is None:
         raise HTTPException(404, "This confirmation link is not valid or has expired.")

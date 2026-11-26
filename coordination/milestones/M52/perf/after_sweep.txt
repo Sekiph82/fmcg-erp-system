@@ -1,0 +1,25 @@
+200 cold=1012ms warm=163ms 108615B list      /sales/orders/ {'limit': 50}
+200 cold=136ms warm=145ms 53222B list      /sales/invoices/ {'limit': 50}
+200 cold=138ms warm=98ms 180443B list      /sales/customers/ {'limit': 50}
+200 cold=88ms warm=88ms 63761B crm       /crm/records {'limit': 50}
+200 cold=94ms warm=89ms 63681B crm       /crm/leads {'limit': 50, 'status': 'OPEN'}
+200 cold=80ms warm=85ms 22214B crm       /crm/activities {'limit': 50}
+200 cold=80ms warm=71ms 15383B crm       /crm-contacts {'limit': 50}
+200 cold=104ms warm=84ms 3681B search    /search/ {'q': 'Perf'}
+200 cold=134ms warm=119ms 15379B search    /crm-contacts {'q': 'Contact 4', 'limit': 50}
+200 cold=79ms warm=80ms 16951B warehouse /inventory/stock {'limit': 50}
+200 cold=82ms warm=86ms 37528B warehouse /inventory/movements {'limit': 50}
+200 cold=105ms warm=103ms 53874B warehouse /inventory/stock/summary {}
+200 cold=72ms warm=75ms 2B warehouse /inventory/aging {}
+200 cold=330ms warm=238ms 1458B dashboard /dashboard/summary {}
+200 cold=1136ms warm=1006ms 4521B dashboard /analytics/sales {}
+200 cold=246ms warm=239ms 431B dashboard /crm/dashboard {}
+200 cold=84ms warm=75ms 487B dashboard /crm/forecast {}
+200 cold=113ms warm=134ms 178B report    /sales/reports/summary {}
+200 cold=79ms warm=78ms 254B report    /crm/reports/pipeline {}
+200 cold=537ms warm=494ms 413B report    /web-analytics/summary {}
+200 cold=70ms warm=75ms 5092B sync      /data-sync {}
+200 cold=533ms warm=529ms 22576B sync      /data-sync/reconcile/stock {}
+200 cold=395ms warm=375ms 1347932B warehouse /inventory/valuation {}
+200 cold=126ms warm=116ms 61066B report    /finance/reports/receivables {}
+200 cold=2783ms warm=2060ms 15080B sync      /data-sync/reconcile/invoices {}

@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { moApi, OperatorProductivity, OperatorProfile, SkillLevel } from "@/lib/machineOperator";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const SKILL_COLORS: Record<SkillLevel, string> = {
   TRAINEE: "bg-gray-100 text-gray-600",
@@ -168,7 +169,7 @@ export default function OperatorsPage() {
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Skill Level")}</label>
                 <select value={form.skill_level} onChange={(e) => setForm((p) => ({ ...p, skill_level: e.target.value as SkillLevel }))} className="w-full border rounded px-3 py-2 text-sm">
-                  {["TRAINEE", "BASIC", "INTERMEDIATE", "ADVANCED", "EXPERT"].map((s) => <option key={s}>{s}</option>)}
+                  {["TRAINEE", "BASIC", "INTERMEDIATE", "ADVANCED", "EXPERT"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
                 </select>
               </div>
             </div>

@@ -126,7 +126,8 @@ async def list_bookings(
 
 
 @router.post("/bookings", response_model=BookingOut)
-async def create_booking(data: BookingCreate, db: AsyncSession = Depends(get_db)):
+async def create_booking(data: BookingCreate, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    data = data.model_copy(update={"booked_by": current_user.username})   # M52.S01.T006: the booker comes from the session
     try:
         return await calendar_service.create_booking(db, data)
     except ValueError as e:
@@ -142,7 +143,11 @@ async def confirm_booking(booking_id: str, db: AsyncSession = Depends(get_db)):
 
 
 @router.delete("/bookings/{booking_id}")
-async def cancel_booking(booking_id: str, db: AsyncSession = Depends(get_db)):
+async def cancel_booking(booking_id: str, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    from app.models.calendar import ResourceBooking
+    b = (await db.execute(select(ResourceBooking).where(ResourceBooking.booking_id == booking_id))).scalar_one_or_none()
+    if b is not None and b.booked_by not in (current_user.username, str(current_user.id)) and not calendar_service.sees_all(current_user):
+        raise HTTPException(404, "Booking not found")   # only the booker or a calendar administrator cancels (M52.S01.T006)
     try:
         await calendar_service.cancel_booking(db, booking_id)
         return {"ok": True}

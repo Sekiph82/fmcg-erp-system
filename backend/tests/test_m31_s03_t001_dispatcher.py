@@ -67,6 +67,9 @@ async def test_pending_and_retry_claims_skip_rows_locked_by_another_worker():
         def all(self):
             return []
 
+        def scalar_one_or_none(self):
+            return None
+
     class _Database:
         def __init__(self):
             self.statements = []

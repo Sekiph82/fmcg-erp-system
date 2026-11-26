@@ -877,8 +877,8 @@ export default function ElectricityPage() {
                   [xlate("Asset"), modal.tx.asset_no ?? "—"],
                   [xlate("Source Method"), SOURCE_METHOD_LABELS[modal.tx.source_method]],
                   [xlate("Tariff"), modal.tx.tariff_code ?? "—"],
-                  [xlate("Estimated?"), modal.tx.estimated_or_actual ? "Yes" : "No"],
-                  [xlate("Anomaly?"), modal.tx.anomaly_flag ? xlate("Yes — {anomaly_note}", { anomaly_note: modal.tx.anomaly_note ?? "" }) : "No"],
+                  [xlate("Estimated?"), modal.tx.estimated_or_actual ? xlate("Yes") : xlate("No")],
+                  [xlate("Anomaly?"), modal.tx.anomaly_flag ? xlate("Yes — {anomaly_note}", { anomaly_note: modal.tx.anomaly_note ?? "" }) : xlate("No")],
                 ].map(([l, v]) => (
                   <div key={l} className="flex flex-col gap-0.5">
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider">{l}</span>

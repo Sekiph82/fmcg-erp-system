@@ -258,6 +258,20 @@ async def _audio_for(db: AsyncSession, job: TranscriptJob) -> tuple[bytes, str]:
         raise TxError("DOWNLOAD_FAILED", "The recording could not be downloaded.", 502) from None
 
 
+STALE_PENDING_MIN = 15
+
+
+async def sweep_stale(db: AsyncSession, now: Optional[datetime] = None) -> int:
+    """M52.S01.T003: a request-driven job left PENDING by a crash (no update for STALE_PENDING_MIN) becomes FAILED/STALLED, which makes it
+    retryable from the UI (the retry endpoint only accepts FAILED, and the duplicate guard used to block a restart forever)."""
+    from sqlalchemy import update
+    cut = (now or datetime.now(timezone.utc)) - timedelta(minutes=STALE_PENDING_MIN)
+    sub = select(TranscriptJob.id).where(TranscriptJob.status == "PENDING", TranscriptJob.updated_at < cut).with_for_update(skip_locked=True)
+    r = await db.execute(update(TranscriptJob).where(TranscriptJob.id.in_(sub)).values(
+        status="FAILED", error_code="STALLED", error="The worker stopped before this transcript finished; retry it."))
+    return r.rowcount or 0
+
+
 async def process(db: AsyncSession, job: TranscriptJob) -> TranscriptJob:
     """Run the job once (the provider adapter retries 429/5xx itself). On a retryable failure another available engine is tried."""
     try:

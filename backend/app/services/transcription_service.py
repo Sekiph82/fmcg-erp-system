@@ -150,10 +150,27 @@ async def run_pending(interval: float = 60.0) -> None:
     while True:
         try:
             async with AsyncSessionLocal() as db:
-                due = (await db.execute(select(CallLog).where(CallLog.transcription_status == "PENDING").limit(5)
-                                        .with_for_update(skip_locked=True))).scalars().all()
-                for call in due:
-                    await process(db, call)
+                from app.services import transcription_pipeline_service as tps
+                await tps.sweep_stale(db)            # M52.S01.T003: stranded request-driven jobs become retryable
+                await db.commit()
+                seen: list = []
+                for _ in range(5):
+                    # M52.S01.T003: claim ONE row per transaction (a commit releases the locks of rows fetched together), and
+                    # count any failure so a poison recording cannot be re-sent to a paid engine every minute forever
+                    call = (await db.execute(select(CallLog).where(CallLog.transcription_status == "PENDING", CallLog.id.notin_(seen))
+                                             .order_by(CallLog.id).limit(1).with_for_update(skip_locked=True))).scalars().first()
+                    if call is None:
+                        break
+                    seen.append(call.id)
+                    try:
+                        await process(db, call)
+                    except asyncio.CancelledError:
+                        raise
+                    except Exception as e:
+                        call.transcription_attempts = (call.transcription_attempts or 0) + 1
+                        call.transcription_error = e.__class__.__name__
+                        if call.transcription_attempts >= MAX_ATTEMPTS:
+                            call.transcription_status = "FAILED"
                     await db.commit()
         except asyncio.CancelledError:
             raise

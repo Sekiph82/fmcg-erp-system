@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import select, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.provider_http import provider_client
 from app.core.deps import get_current_user, get_db, require_permission
 from app.core.config import settings
 from app.core.ai_modes import MODULE_AI_MODES, MODE_LABELS, MODE_DESCRIPTIONS
@@ -838,7 +839,7 @@ async def execute_nl_command(
             auth_header = request.headers.get("Authorization", "")
             headers = {"Authorization": auth_header} if auth_header else {}
             try:
-                async with httpx.AsyncClient(timeout=30.0) as client:
+                async with provider_client(timeout=30.0, allow_endpoint=base_url, allow_plain_http=True) as client:   # M52.S01.T004: the one internal API origin
                     if method == "GET":
                         resp = await client.get(url, params=params or None, headers=headers)
                     else:

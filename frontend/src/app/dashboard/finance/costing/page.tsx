@@ -7,6 +7,7 @@ import { financeApi, ProductCost, CostType } from "@/lib/finance";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { tx } from "@/lib/i18n/core";
+import { MONTHS_SHORT } from "@/lib/enum-labels";
 
 const costTypeColors: Record<CostType, string> = {
   RAW_MATERIAL: "text-blue-700",
@@ -44,7 +45,7 @@ export default function CostingPage() {
   const displayPeriod = (ym: string) => {
     const y = ym.slice(0, 4);
     const m = parseInt(ym.slice(4, 6), 10);
-    return `${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${y}`;
+    return `${MONTHS_SHORT[m-1]} ${y}`;
   };
 
   const parsedPeriod = period.length === 6 ? `${period.slice(0, 4)}-${period.slice(4, 6)}` : "";

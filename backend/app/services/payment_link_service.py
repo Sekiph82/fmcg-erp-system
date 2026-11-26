@@ -140,7 +140,8 @@ async def on_mpesa_callback(db: AsyncSession, tx) -> Optional[PaymentLinkAttempt
     # second one see the first one's SETTLED status (never a stale identity-map copy), so it books nothing.
     a = (await db.execute(select(PaymentLinkAttempt).where(PaymentLinkAttempt.mpesa_tx_id == tx.id).with_for_update()
                           .execution_options(populate_existing=True))).scalar_one_or_none()
-    if a is None or a.status not in ("PENDING", "EXPIRED"):
+    from app.models.integrations import MpesaTxStatus as _S
+    if a is None or a.status not in (("PENDING", "EXPIRED", "FAILED") if tx.status == _S.SUCCESS else ("PENDING", "EXPIRED")):
         return a                                   # unknown or already settled: replays change nothing
                                                    # (a late success after expiry still settles: the money moved)
     link = await db.get(PaymentLink, a.link_id, with_for_update=True, populate_existing=True)

@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Field = { path: string; label: string; type: string };
 type Dataset = { id: string; name: string; columns: Field[]; row_count: number; join: { source: string; local: string; remote: string } | null; source_key: string };
@@ -35,7 +36,7 @@ export default function DatasetsPage() {
           <select aria-label={tx("Source")} className="border rounded" value={f.join_source} onChange={(e) => setF({ ...f, join_source: e.target.value, join_remote: "" })}>
             <option value="">{tx("(no blending)")}</option>{sources.map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select>
           {f.join_source && <>{tx("where dataset column")}
-            <select aria-label={tx("Dataset column")} className="border rounded" value={f.join_local} onChange={(e) => setF({ ...f, join_local: e.target.value })}><option value="">…</option>{head.map((h) => <option key={h}>{h}</option>)}</select>
+            <select aria-label={tx("Dataset column")} className="border rounded" value={f.join_local} onChange={(e) => setF({ ...f, join_local: e.target.value })}><option value="">…</option>{head.map((h) => <option key={h} value={h}>{enumLabel(h)}</option>)}</select>
             {tx("equals")}
             <select aria-label={tx("Source field")} className="border rounded" value={f.join_remote} onChange={(e) => setF({ ...f, join_remote: e.target.value })}><option value="">…</option>{(cat[f.join_source]?.fields ?? []).map((x) => <option key={x.path} value={x.path}>{x.label}</option>)}</select></>}
           <button className="bg-indigo-600 text-white rounded px-3 py-1" onClick={create} disabled={!f.name || !f.csv}>{tx("Create dataset")}</button></div>

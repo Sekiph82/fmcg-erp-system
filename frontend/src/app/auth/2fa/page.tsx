@@ -6,6 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import { loginVerify, useRecoveryCode, TwoFAMethod } from "@/lib/twoFactor";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import { tx, lx } from "@/lib/i18n/core";
 
 export default function TwoFAPage() {
   const router = useRouter();
@@ -35,17 +36,17 @@ export default function TwoFAPage() {
       await completeTwoFA(res.access_token);
     } catch (err: unknown) {
       const axiosErr = err as { response?: { data?: { detail?: string } } };
-      setError(axiosErr?.response?.data?.detail || "Verification failed. Check your code.");
+      setError(axiosErr?.response?.data?.detail || tx("Verification failed. Check your code."));
     } finally {
       setLoading(false);
     }
   };
 
-  const methodLabel: Record<TwoFAMethod, string> = {
-    totp: "your authenticator app",
-    sms: "your phone via SMS",
-    email: "your email",
-  };
+  const methodLabel: Record<TwoFAMethod, string> = lx(() => ({
+    totp: tx("your authenticator app"),
+    sms: tx("your phone via SMS"),
+    email: tx("your email"),
+  }));
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
@@ -54,11 +55,11 @@ export default function TwoFAPage() {
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white font-bold text-lg mb-3">
             2FA
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Verify your identity</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{tx("Verify your identity")}</h1>
           <p className="text-sm text-gray-500 mt-1">
             {showRecovery
-              ? "Enter a recovery code"
-              : `Enter the 6-digit code from ${methodLabel[method]}`}
+              ? tx("Enter a recovery code")
+              : tx("Enter the 6-digit code from {method}", { method: methodLabel[method] })}
           </p>
         </div>
 
@@ -66,7 +67,7 @@ export default function TwoFAPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <Input
               id="code"
-              label={showRecovery ? "Recovery Code" : "Verification Code"}
+              label={showRecovery ? tx("Recovery Code") : tx("Verification Code")}
               type="text"
               placeholder={showRecovery ? "XXXX-XXXX" : "000000"}
               value={code}
@@ -84,7 +85,7 @@ export default function TwoFAPage() {
             )}
 
             <Button type="submit" loading={loading} className="w-full">
-              {showRecovery ? "Use Recovery Code" : "Verify"}
+              {showRecovery ? tx("Use Recovery Code") : tx("Verify")}
             </Button>
 
             <button
@@ -92,7 +93,7 @@ export default function TwoFAPage() {
               onClick={() => { setShowRecovery(!showRecovery); setCode(""); setError(""); }}
               className="w-full text-center text-sm text-indigo-600 hover:text-indigo-800"
             >
-              {showRecovery ? "Use authenticator code instead" : "Use recovery code"}
+              {showRecovery ? tx("Use authenticator code instead") : tx("Use recovery code")}
             </button>
 
             <button
@@ -100,14 +101,14 @@ export default function TwoFAPage() {
               onClick={() => router.push("/login")}
               className="w-full text-center text-sm text-gray-500 hover:text-gray-700"
             >
-              Back to login
+              {tx("Back to login")}
             </button>
           </form>
         </div>
 
         {!showRecovery && method === "totp" && (
           <p className="mt-4 text-center text-xs text-gray-400">
-            Open Google Authenticator, Authy, or similar app to get your code.
+            {tx("Open Google Authenticator, Authy, or similar app to get your code.")}
           </p>
         )}
       </div>

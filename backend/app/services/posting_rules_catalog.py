@@ -21,6 +21,10 @@ PROPOSED_NOTE = "PROPOSED by the system - review the accounts, then approve the 
 CATALOG: list[tuple[str, str, str, Optional[str], Optional[str], Optional[str], Optional[str], str]] = [
     ("sales", "SALES_INVOICE_ISSUED", "Sales invoice", "1100", "4100", "2200", None,
      "Customer owes us: Dr receivables, Cr sales revenue and VAT output."),
+    ("sales", "SALES_COGS", "Cost of goods sold on invoice", "5100", "1220", None, None,
+     "Goods invoiced to the customer leave finished-goods stock at their FIFO cost: Dr cost of goods sold, Cr finished-goods stock."),
+    ("sales", "SALES_CREDIT_NOTE", "Sales return credit note", "4100", "1100", "2200", None,
+     "Approved customer return: Dr sales revenue and VAT output, Cr receivables; restocked goods come back Dr finished-goods stock, Cr cost of goods sold (reverse of SALES_COGS)."),
     ("sales", "CUSTOMER_PAYMENT_RECEIVED_CASH", "Customer payment - cash", None, "1100", None, "1020",
      "Cash received: Dr cash, Cr receivables."),
     ("sales", "CUSTOMER_PAYMENT_RECEIVED_BANK", "Customer payment - bank", None, "1100", None, "1010",
@@ -37,6 +41,8 @@ CATALOG: list[tuple[str, str, str, Optional[str], Optional[str], Optional[str], 
      "Approved payroll: Dr salaries (gross), Cr net pay payable and PAYE/SHIF/NSSF/housing levy payable."),
     ("payroll", "EMPLOYER_CONTRIBUTIONS", "Payroll (employer contributions)", "5610", "2330", None, None,
      "Employer's own NSSF, housing levy and NITA: Dr employer contributions expense, Cr contributions payable."),
+    ("fixed_assets", "DEPRECIATION_POSTED", "Fixed-asset depreciation", "5620", "1590", None, None,
+     "Posted depreciation line: Dr depreciation expense, Cr accumulated depreciation (once per schedule line)."),
     ("expenses", "EXPENSE_FINANCE_APPROVED", "Employee expense claim", "5700", "2320", None, None,
      "Approved claim: Dr operating expense, Cr owed to the employee."),
     ("inventory", "STOCK_ADJUSTMENT", "Stock count difference", "5410", "1220", None, None,
@@ -103,11 +109,24 @@ async def overview(db) -> dict:
                          for a in sorted(accounts.values(), key=lambda a: a.code) if not a.is_control]}
 
 
+async def _ensure_accounts(db, accounts: dict) -> None:
+    """Accounts introduced after a company's chart was seeded (fixed-asset depreciation) are created on first proposal."""
+    from app.db.seed_finance import _get_or_create_account
+    from app.models.finance import AccountType
+
+    for code, name, kind, parent in (("5620", "Depreciation Expense", AccountType.EXPENSE, "5000"),
+                                     ("1590", "Accumulated Depreciation", AccountType.ASSET, "1000")):
+        if code not in accounts:
+            p = accounts.get(parent)
+            accounts[code] = await _get_or_create_account(db, code, name, kind, parent_id=p.id if p else None)
+
+
 async def propose(db) -> int:
     """Write the catalog as inactive draft rules where no rule exists yet. Returns how many were proposed."""
     from app.models.finance import AccountingPostingRule
 
     accounts = await _accounts(db)
+    await _ensure_accounts(db, accounts)
     have = {(r.source_module, r.source_event) for r in (await db.execute(select(AccountingPostingRule))).scalars()}
     n = 0
     for module, event, name, debit, credit, tax, clearing, purpose in CATALOG:

@@ -157,15 +157,32 @@ async def poll_due(db: AsyncSession) -> int:
     """Worker tick: poll opted-in channels not polled for SOCIAL_LISTEN_POLL_MINUTES."""
     gap = timedelta(minutes=int(sf.cfg("SOCIAL_LISTEN_POLL_MINUTES", 15)))
     n = 0
-    for ch in (await db.execute(select(SocialChannel).where(SocialChannel.listen_enabled.is_(True)))).scalars().all():
+    ids = (await db.execute(select(SocialChannel.id).where(SocialChannel.listen_enabled.is_(True)))).scalars().all()
+    for cid in ids:
+        # M52.S01.T003: claim per channel (row lock, re-check, stamp last_polled_at and commit BEFORE the provider call), so with N
+        # workers each channel is polled once per interval and a worker that finds it locked or just stamped moves on
+        ch = (await db.execute(select(SocialChannel).where(SocialChannel.id == cid, SocialChannel.listen_enabled.is_(True))
+                               .with_for_update(skip_locked=True).execution_options(populate_existing=True))).scalar_one_or_none()
+        if ch is None:
+            continue
         last = _iso((ch.options or {}).get("last_polled_at") or "")
         if last and _now() - last < gap:
+            await db.rollback()
             continue
+        retry_at = _iso((ch.options or {}).get("poll_retry_at") or "")
+        if retry_at and _now() < retry_at:             # M52.S01.T003: exponential error backoff (cap 6 h), not every 15 s
+            await db.rollback()
+            continue
+        ch.options = {**(ch.options or {}), "last_polled_at": _now().isoformat()}
+        await db.commit()
         try:
             await poll_channel(db, ch)
+            ch.options = {k: v for k, v in (ch.options or {}).items() if k not in ("poll_failures", "poll_retry_at")}
             n += 1
         except (SocialError, httpx.HTTPError, EgressBlocked):
-            pass
+            fails = int((ch.options or {}).get("poll_failures") or 0) + 1
+            ch.options = {**(ch.options or {}), "poll_failures": fails,
+                          "poll_retry_at": (_now() + min(timedelta(hours=6), gap * (2 ** min(fails, 8)))).isoformat()}
         await db.commit()
     return n
 

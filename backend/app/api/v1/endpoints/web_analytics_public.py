@@ -6,19 +6,19 @@ simple fetch), so no CORS preflight is needed and no response is read by the sit
 from __future__ import annotations
 
 import json
-from collections import defaultdict, deque
 from typing import Optional, Union
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, ValidationError, field_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.endpoints.business_cards_public import _client, _count
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import web_analytics_service as wa
 
 router = APIRouter()
-_hits: dict[str, deque] = defaultdict(deque)
+_hits = rl.MEM
+_client = rl.client_ip
 ID = Field(min_length=16, max_length=64, pattern=r"^[A-Za-z0-9-]+$")
 UTM = Field(None, max_length=100)
 
@@ -64,7 +64,7 @@ class ForgetIn(BaseModel):
 
 
 async def _body(request: Request, model):
-    _count(_hits, _client(request), 120)
+    await rl.hit("web_analytics", _client(request), 120, 60)
     raw = await request.body()
     if len(raw) > 32_000:
         raise HTTPException(413, "Too large")

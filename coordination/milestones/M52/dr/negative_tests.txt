@@ -1,0 +1,39 @@
+== 1. restore into an existing DB must refuse
+target database m52_dr_restore already exists: refusing to overwrite (drop it yourself if it is disposable)
+== 2. restore with a name outside m52_dr_ must refuse
+refusing: database 'production_like' does not start with 'm52_dr_' (use --i-know to override)
+== 4. tampered restored file must fail verify
+ "verify_ok": false,
+   "check": "files documents (40 objects) identical",
+== 5. wrong key must fail verify
+ "verify_ok": false,
+   "check": "key 'webhook' from owner location matches backup-time fingerprint",
+== 6. correct key + untouched DB passes (files check skipped)
+ "verify_ok": true,
+ "rows_total": 2694245
+== 7. secrets are not in the backup
+0
+SECRET_KEY=<REDACTED>
+WEBHOOK_SECRET_ENCRYPTION_KEY=<REDACTED>
+DATABASE_URL=postgresql+asyncpg://postgres@127.0.0.1:25432/m52_dr_src
+config
+db.dump
+files
+manifest.json
+m52_dr_restore
+m52_dr_bad
+== 3. corrupted dump (1 byte flipped in a copy) must refuse
+dump checksum mismatch: backup is corrupt, refusing to restore
+(database m52_dr_bad exists afterwards? 0)
+== 8. config redaction scrubs password inside a URL value and secret-looking names
+DATABASE_URL=postgresql+asyncpg://erp:<REDACTED>@db:5432/x
+REDIS_URL=redis://:pw@r:6379/0
+SECRET_KEY=<REDACTED>
+PROJECT_NAME=FMCG
+
+(after regex fix for empty user)
+DATABASE_URL=postgresql+asyncpg://erp:<REDACTED>@db:5432/x
+REDIS_URL=redis://:<REDACTED>@r:6379/0
+SECRET_KEY=<REDACTED>
+PROJECT_NAME=FMCG
+

@@ -200,7 +200,7 @@ export default function FinanceDashboardPage() {
     { key: "cashbook",       label: tx("Cashbook"),        permission: "finance.view", exact: true, content: <FinanceCashbookPage /> },
     { key: "receivables",    label: tx("Receivables"),     permission: "finance.view", exact: true, content: <FinanceReceivablesPage /> },
     { key: "budget",         label: tx("Budget"),          permission: "finance.view", exact: true, content: <FinanceBudgetPage /> },
-    { key: "mpesa",          label: tx("M-Pesa"),          permission: "finance.view", exact: true, content: <FinanceMpesaPage /> },
+    { key: "mpesa",          label: tx("M-Pesa"),          permission: "finance.view&mpesa.view_transactions", exact: true, content: <FinanceMpesaPage /> },
     { key: "costing",        label: tx("Costing"),         permission: "finance.view", exact: true, content: <FinanceCostingPage /> },
     { key: "exchange-rates", label: tx("Exchange Rates"),  permission: "finance.view", exact: true, content: <FinanceExchangeRatesPage /> },
     { key: "posting-rules", label: tx("Posting Rules"),   permission: "finance.view", exact: true, content: <FinancePostingRulesPage /> },

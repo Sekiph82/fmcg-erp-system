@@ -34,6 +34,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.provider_http import provider_client
 from app.core.config import settings
 from app.models.integrations import (
     IntegrationMpesaTransaction, MpesaTxStatus,
@@ -84,7 +85,7 @@ async def _get_access_token() -> Optional[str]:
 
     t0 = time.monotonic()
     try:
-        async with httpx.AsyncClient(timeout=15.0) as client:
+        async with provider_client(timeout=15.0) as client:
             resp = await client.get(url, headers={"Authorization": f"Basic {credentials}"})
         resp.raise_for_status()
         data = resp.json()
@@ -145,7 +146,7 @@ async def _stk_push_request(
     url = f"{settings.MPESA_BASE_URL}/mpesa/stkpush/v1/processrequest"
     t0 = time.monotonic()
     try:
-        async with httpx.AsyncClient(timeout=30.0) as client:
+        async with provider_client(timeout=30.0) as client:
             resp = await client.post(
                 url,
                 json=payload,
@@ -187,7 +188,7 @@ async def _query_stk_status(checkout_request_id: str) -> Dict[str, Any]:
     }
     url = f"{settings.MPESA_BASE_URL}/mpesa/stkpushquery/v1/query"
     try:
-        async with httpx.AsyncClient(timeout=20.0) as client:
+        async with provider_client(timeout=20.0) as client:
             resp = await client.post(
                 url,
                 json=payload,
@@ -233,12 +234,21 @@ async def initiate_payment(
     amount_int = int(amount)           # Daraja requires integer amounts
 
     t0 = time.monotonic()
-    checkout_id, merchant_req_id, raw_resp = await _stk_push_request(
-        phone=formatted_phone,
-        amount=amount_int,
-        reference=merchant_reference,
-        description=f"Payment {merchant_reference}"[:13],
-    )
+    try:
+        checkout_id, merchant_req_id, raw_resp = await _stk_push_request(
+            phone=formatted_phone,
+            amount=amount_int,
+            reference=merchant_reference,
+            description=f"Payment {merchant_reference}"[:13],
+        )
+    except Exception as exc:
+        if not isinstance(exc, HTTPException) or exc.status_code >= 500:
+            # M52.S01.T004: an STK push whose answer we never saw may have prompted the customer: reconcile-only (no replayer)
+            from app.services import reliability_service as rel
+            await rel.record_isolated("mpesa_stk_push", f"mpesa-push:{merchant_reference}", kind="UNKNOWN_OUTCOME", provider="mpesa",
+                                      reference_type="merchant_reference", reference_id=merchant_reference, error=exc,
+                                      error_code="stk_push_failed", payload={"amount": amount_int})
+        raise
     duration_ms = int((time.monotonic() - t0) * 1000)
 
     tx = IntegrationMpesaTransaction(
@@ -315,6 +325,11 @@ async def handle_callback(
 
     if not tx:
         logger.warning("Callback for unknown checkout_request_id=%s", checkout_id)
+        from app.services import reliability_service as rel      # M52.S01.T004: money may have moved with nothing to settle: reconcile-only
+        await rel.record_isolated("mpesa_callback", f"mpesa-cb:{checkout_id}", kind="UNKNOWN_OUTCOME", provider="mpesa",
+                                  reference_type="checkout_request", reference_id=checkout_id,
+                                  error="Callback for an unknown checkout request", error_code="unknown_checkout",
+                                  payload={"result_code": result_code})
         await log_svc.log_call(
             db,
             provider=IntegrationProvider.MPESA,
@@ -328,8 +343,10 @@ async def handle_callback(
         await db.flush()
         return None
 
+    # M52.S01.T003: a real SUCCESS that arrives after a status query cancelled/failed the push is honoured (the money moved)
+    late_success = tx.status in (MpesaTxStatus.CANCELLED, MpesaTxStatus.FAILED) and result_code == 0
     # Idempotency: already processed
-    if tx.status != MpesaTxStatus.PENDING:
+    if tx.status != MpesaTxStatus.PENDING and not late_success:
         logger.info("Duplicate callback for %s (status=%s) — ignored", checkout_id, tx.status)
         return tx
 

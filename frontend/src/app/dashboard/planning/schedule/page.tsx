@@ -222,7 +222,7 @@ export default function SchedulePage() {
                 [tx("Sched Start"), viewOp.scheduled_start ? new Date(viewOp.scheduled_start).toLocaleString() : "—"],
                 [tx("Sched End"), viewOp.scheduled_end ? new Date(viewOp.scheduled_end).toLocaleString() : "—"],
                 [tx("Priority"), String(viewOp.priority)],
-                [tx("Critical Path"), viewOp.is_critical_path ? "Yes" : "No"],
+                [tx("Critical Path"), viewOp.is_critical_path ? tx("Yes") : tx("No")],
               ].map(([k, v]) => (
                 <div key={k}>
                   <p className="text-xs text-gray-400">{k}</p>

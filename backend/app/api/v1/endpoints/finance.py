@@ -5,7 +5,7 @@ from decimal import Decimal
 from typing import List, Optional
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import get_current_user, get_db, require_permission
@@ -638,9 +638,11 @@ async def report_payment_channels(
 @router.get("/reports/receivables", response_model=List[ReceivableRow],
             dependencies=[Depends(require_permission("finance", "view"))])
 async def report_receivables(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(500, ge=1, le=5000),
     db: AsyncSession = Depends(get_db),
 ):
-    return await svc.outstanding_receivables(db)
+    return await svc.outstanding_receivables(db, skip=skip, limit=limit)
 
 
 @router.get("/reports/reconciliation-exceptions", response_model=List[ReconciliationExceptionRow],
@@ -1577,6 +1579,7 @@ async def create_customer_payment(
     body: CustomerPaymentCreate,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(require_permission("finance", "create")),
+    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=100),
 ):
     q = select(Invoice).where(Invoice.id == invoice_id).options(selectinload(Invoice.customer))
     inv = (await db.execute(q)).scalar_one_or_none()
@@ -1592,6 +1595,7 @@ async def create_customer_payment(
         notes=body.notes,
         user_id=current_user.id,
         method=body.method,
+        idempotency_key=idempotency_key if isinstance(idempotency_key, str) else None,
     )
     await db.commit()
     await db.refresh(payment)
@@ -1752,6 +1756,7 @@ async def create_purchase_payment(
     body: PurchasePaymentCreate,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(require_permission("finance", "create")),
+    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=100),
 ):
     inv = (await db.execute(
         select(PurchaseInvoice)
@@ -1764,6 +1769,16 @@ async def create_purchase_payment(
 
     _require_finance_action(current_user, inv.po or inv, "create")
 
+    # M52.S01.T003: replay of the same (invoice, reference | Idempotency-Key) returns the original payment (invoice row is locked)
+    idem = idempotency_key if isinstance(idempotency_key, str) else None     # direct calls leave the Header() default object
+    ref = body.reference or (f"idem:{idem.strip()[:90]}" if idem else None)
+    if ref:
+        prior = (await db.execute(select(PurchasePayment).where(PurchasePayment.invoice_id == invoice_id, PurchasePayment.reference == ref)
+                                  .order_by(PurchasePayment.created_at).limit(1))).scalars().first()
+        if prior is not None:
+            if prior.amount != body.amount:
+                raise HTTPException(409, "This payment reference was already used on the invoice with a different amount")
+            return PurchasePaymentRead.model_validate(prior)
     if inv.status not in {
         PurchaseInvoiceStatus.RECEIVED,
         PurchaseInvoiceStatus.PARTIALLY_PAID,
@@ -1794,11 +1809,16 @@ async def create_purchase_payment(
         payment_date=body.payment_date,
         amount=body.amount,
         method=body.method,
-        reference=body.reference,
+        reference=ref,
         notes=body.notes,
         created_by_id=current_user.id,
     )
     db.add(payment)
+    if inv.po is not None:      # Dr accounts payable / Cr bank, through procurement/SUPPLIER_PAYMENT_MADE; once per payment
+        from app.crud.procurement import post_supplier_payment_to_gl
+
+        await db.flush()
+        await post_supplier_payment_to_gl(db, payment, inv.po, current_user.id)
 
     inv.paid_amount = (inv.paid_amount or 0) + body.amount
     if inv.paid_amount >= inv.total_amount:

@@ -86,7 +86,7 @@ export default function NPDProjectDetailPage() {
   };
 
   if (loading) return <div className="p-6 text-gray-400 text-sm">{tx("Loading…")}</div>;
-  if (!proj) return <div className="p-6 text-red-500 text-sm">{tx("Project not found.")}</div>;
+  if (!proj || !Array.isArray(proj.stage_gates)) return <div className="p-6 text-red-500 text-sm">{tx("Project not found.")}</div>;
 
   const currentGates = proj.stage_gates.filter((g) => g.stage === proj.stage);
   const allGatesApproved = currentGates.length > 0 && currentGates.every((g) => g.approved_flag);

@@ -10,6 +10,7 @@ from typing import Optional
 
 import httpx
 
+from app.core.provider_http import provider_client
 from app.core.config import settings
 
 log = logging.getLogger(__name__)
@@ -24,7 +25,7 @@ def channel() -> Optional[str]:
 
 
 async def send_sms(to: str, body: str) -> None:
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with provider_client(timeout=10) as client:
         if settings.SMS_PROVIDER == "africastalking":
             sandbox = settings.SMS_ACCOUNT_SID == "sandbox"
             url = f"https://api.{'sandbox.' if sandbox else ''}africastalking.com/version1/messaging"

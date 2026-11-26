@@ -7,9 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import secrets
-import time
 import uuid
-from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 
@@ -18,13 +16,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core import rate_limit as rl
 from app.core.deps import get_db
 from app.models.ai_hub import AIActionRequest, PersonalAccessToken
 
 SCOPES = {"crm.addin": "Outlook/Gmail add-in: look up contacts, log e-mails, notes and tasks",
           "mcp.read": "AI client: read customers, orders, stock and invoices you may see",
           "mcp.write": "AI client: propose changes; a person approves each one"}
-_hits: dict = defaultdict(deque)   # ponytail: per-process rate window; use Redis when running several workers
+_hits = rl.MEM   # degraded-mode store; the shared per-token window lives in Redis (M52.S01.T002)
 
 
 def digest(token: str) -> str:
@@ -51,13 +50,8 @@ def out(t: PersonalAccessToken) -> dict:
             "revoked": t.revoked_at is not None, "last_used_at": t.last_used_at.isoformat() if t.last_used_at else None}
 
 
-def _rate(t: PersonalAccessToken) -> None:
-    q, cut = _hits[t.id], time.monotonic() - 60
-    while q and q[0] < cut:
-        q.popleft()
-    if len(q) >= t.rate_limit_per_min:
-        raise HTTPException(429, "Rate limit reached for this token; try again in a minute.", headers={"Retry-After": "60"})
-    q.append(time.monotonic())
+async def _rate(t: PersonalAccessToken) -> None:
+    await rl.hit("pat", str(t.id), t.rate_limit_per_min, 60, message="Rate limit reached for this token; try again in a minute.")
 
 
 async def authenticate(db: AsyncSession, authorization: str, scope: str):
@@ -75,7 +69,7 @@ async def authenticate(db: AsyncSession, authorization: str, scope: str):
                              .options(selectinload(User.access_scopes)).where(User.id == t.user_id))).scalar_one_or_none()
     if user is None or not user.is_active:
         raise HTTPException(401, "The token's user is disabled.", headers={"WWW-Authenticate": "Bearer"})
-    _rate(t)
+    await _rate(t)
     t.last_used_at = now()
     return user, t
 

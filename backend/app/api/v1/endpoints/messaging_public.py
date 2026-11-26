@@ -12,10 +12,11 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.core.deps import get_db
 from app.services import messaging_service as ms
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("messaging_pub", 300))])
 
 
 async def _channel(key: str, authorization: str, db: AsyncSession):

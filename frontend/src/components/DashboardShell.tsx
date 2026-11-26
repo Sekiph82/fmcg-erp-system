@@ -15,6 +15,7 @@ import { useUnsavedChangesContext } from "@/context/UnsavedChangesContext";
 import { PostingRulesFirstLogin } from "./PostingRulesFirstLogin";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useI18n, enableTx } from "@/lib/i18n";
+import { tx } from "@/lib/i18n/core";
 
 interface DashboardShellProps {
   children: React.ReactNode;
@@ -92,6 +93,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
         />
       )}
 
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-gray-900">{tx("Skip to main content")}</a>
       <PostingRulesFirstLogin />
       <Sidebar mobileOpen={mobileOpen} onMobileClose={closeMobile} onOpenSearch={openPalette} />
 
@@ -132,7 +134,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
         </header>
 
         {/* Main scrollable content */}
-        <main className="min-w-0 flex-1 overflow-y-auto" data-testid="dashboard-main">
+        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto focus:outline-none" data-testid="dashboard-main">
           {showModuleAIBanner && <AIModeBanner />}
           <div className="p-6 lg:p-8">{children}</div>
         </main>

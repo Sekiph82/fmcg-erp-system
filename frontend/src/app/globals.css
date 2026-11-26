@@ -336,9 +336,12 @@
 [data-theme="dark"] .text-gray-900     { color: #def0ff !important; }
 [data-theme="dark"] .text-gray-800     { color: #c8e3f7 !important; }
 [data-theme="dark"] .text-gray-700     { color: #9fc8e8 !important; }
-[data-theme="dark"] .text-gray-600     { color: #6aaad0 !important; }
-[data-theme="dark"] .text-gray-500     { color: #4a8ab0 !important; }
-[data-theme="dark"] .text-gray-400     { color: #336a8a !important; }
+/* M52.S01.T008 WCAG 1.4.3: secondary text >= 4.5:1 on every dark surface (was 2.6-3.3:1 for gray-400, 4.0 for gray-500) */
+[data-theme="dark"] .text-gray-600     { color: #7bb6dc !important; }
+[data-theme="dark"] .text-gray-500     { color: #66a5cc !important; }
+[data-theme="dark"] .text-gray-400     { color: #5a9cc4 !important; }
+[data-theme="dark"] .text-slate-500    { color: #8aa0b8 !important; }
+[data-theme="dark"] .text-slate-600    { color: #7f93ab !important; }
 
 [data-theme="dark"] h1 {
   color: var(--text-main);
@@ -598,3 +601,13 @@
 
 /* Phones: a card that clips its children (overflow-hidden) scrolls a wide table sideways instead of cutting it off */
 div.overflow-hidden:has(> table) { overflow-x: auto; }
+
+/* M52.S01.T008 WCAG 1.4.3: Tailwind gray-400 (#9ca3af) is 2.5:1 on white; light (public/portal) screens use gray-500 (4.8:1).
+   The dark-theme rule above has !important and a higher specificity, so staff screens are unaffected. */
+.text-gray-400 { color: #6b7280; }
+
+/* WCAG 2.4.7 / 2.4.11: a visible focus ring for keyboard users on controls that remove the default outline */
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}

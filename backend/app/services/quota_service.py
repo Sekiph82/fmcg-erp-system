@@ -21,7 +21,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Optional
 
-from sqlalchemy import String, and_, cast, func, select
+from sqlalchemy import String, and_, cast, func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.crm import CRMRecord, CRMStatus, SalesQuota, SalesQuotaSnapshot
@@ -105,6 +105,8 @@ async def snapshot(db: AsyncSession, q: SalesQuota, assumptions: Optional[dict] 
 
 async def snapshot_open_quotas(db: AsyncSession) -> int:
     today = date.today()
+    # M52.S01.T003: one worker at a time (released at the caller's commit); the second one then sees the fresh snapshot
+    await db.execute(text("SELECT pg_advisory_xact_lock(hashtext('quota-snapshots'))"))
     quotas = (await db.execute(select(SalesQuota).where(SalesQuota.period_start <= today,
                                                         SalesQuota.period_end >= today - timedelta(days=7)))).scalars().all()
     for q in quotas:

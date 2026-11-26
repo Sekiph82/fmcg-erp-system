@@ -4,6 +4,7 @@ from sqlalchemy import delete, insert, select
 from typing import List, Optional
 import uuid
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.core.deps import get_current_user, require_permission
 from app.crud import role as crud
@@ -20,10 +21,7 @@ router = APIRouter()
 
 
 def _ip(request: Request) -> Optional[str]:
-    forwarded = request.headers.get("X-Forwarded-For")
-    return forwarded.split(",")[0].strip() if forwarded else (
-        request.client.host if request.client else None
-    )
+    return rl.client_ip(request) if request.client else None   # M52.S01.T002: XFF only from TRUSTED_PROXIES
 
 
 # ── Permissions ────────────────────────────────────────────────────────────────

@@ -743,8 +743,14 @@ export const financeApi = {
     return res.data;
   },
   async receivables(): Promise<ReceivableRow[]> {
-    const res = await apiClient.get<ReceivableRow[]>("/api/v1/finance/reports/receivables");
-    return res.data;
+    // The API pages this report (skip/limit, max 5000 per call; unpaged = 500). The screens total the whole list, so read every page (capped at 20 pages).
+    const out: ReceivableRow[] = [];
+    for (let page = 0; page < 20; page++) {
+      const res = await apiClient.get<ReceivableRow[]>("/api/v1/finance/reports/receivables", { params: { skip: page * 5000, limit: 5000 } });
+      out.push(...res.data);
+      if (res.data.length < 5000) break;
+    }
+    return out;
   },
   async reconciliationExceptions(): Promise<ReconciliationExceptionRow[]> {
     const res = await apiClient.get<ReconciliationExceptionRow[]>("/api/v1/finance/reports/reconciliation-exceptions");

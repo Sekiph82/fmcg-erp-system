@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Provider = "meta" | "google" | "linkedin" | "tiktok";
 const LABEL: Record<Provider, string> = lx(() => ({ meta: tx("Meta"), google: tx("Google Ads"), linkedin: tx("LinkedIn"), tiktok: tx("TikTok") }));
@@ -126,7 +127,7 @@ function Wizard({ r, wiz, busy, run, done }: { r: Row; wiz: Wizard; busy: boolea
       <div className="flex flex-wrap gap-2 items-end">
         <label className="text-xs">{tx("Name")}<input className={`${input} block w-56`} value={name} onChange={(e) => setName(e.target.value)} required maxLength={150} /></label>
         <label className="text-xs">{tx("Type")}<select className={`${input} block`} value={objective} onChange={(e) => setObjective(e.target.value)}>
-          {wiz.objectives.map((o) => <option key={o}>{o}</option>)}</select></label>
+          {wiz.objectives.map((o) => <option key={o} value={o}>{enumLabel(o)}</option>)}</select></label>
         <label className="text-xs">{tx("Daily budget (")}{r.account.currency})<input className={`${input} block w-28`} type="number" min="0.01" step="0.01" value={budget}
           onChange={(e) => setBudget(e.target.value)} required /></label>
       </div>

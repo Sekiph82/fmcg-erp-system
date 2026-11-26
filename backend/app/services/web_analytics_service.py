@@ -15,12 +15,12 @@ import hashlib
 import hmac
 import re
 import uuid
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from urllib.parse import urlsplit
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import case, delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -154,16 +154,24 @@ async def _events(db: AsyncSession, since: datetime, limit: int = 200_000) -> li
 
 
 async def summary(db: AsyncSession, days: int) -> dict:
-    evs = await _events(db, datetime.now(timezone.utc) - timedelta(days=days))
-    pages = [e for e in evs if e.kind == "PAGE"]
-    first_touch: dict[str, str] = {}
-    for e in evs:
-        first_touch.setdefault(e.visitor_hash, e.utm_source or (f"referral:{e.referrer_host}" if e.referrer_host else "direct"))
-    return {"visitors": len({e.visitor_hash for e in evs}), "sessions": len({e.session_id for e in evs}),
-            "page_views": len(pages),
-            "top_pages": Counter(e.path for e in pages).most_common(10),
-            "sources": Counter(first_touch.values()).most_common(10),
-            "events": Counter(f"{e.kind}:{e.name}" for e in evs if e.kind != "PAGE").most_common(10),
+    # M52.S01.T005: SQL aggregates (was: load up to 200k events and count in Python, 1.5 s at 45k events and silently capped at 200k)
+    W = WebEvent
+    inp = W.occurred_at >= datetime.now(timezone.utc) - timedelta(days=days)
+    visitors, sessions, page_views = (await db.execute(
+        select(func.count(func.distinct(W.visitor_hash)), func.count(func.distinct(W.session_id)),
+               func.count().filter(W.kind == "PAGE")).where(inp))).one()
+    n = func.count().label("n")
+    top_pages = [(p, c) for p, c in (await db.execute(select(W.path, n).where(inp, W.kind == "PAGE").group_by(W.path)
+                                                      .order_by(n.desc(), W.path).limit(10))).all()]
+    events = [(f"{k}:{nm}", c) for k, nm, c in (await db.execute(select(W.kind, W.name, n).where(inp, W.kind != "PAGE")
+                                                                  .group_by(W.kind, W.name).order_by(n.desc(), W.kind, W.name).limit(10))).all()]
+    first = (select(W.visitor_hash, func.coalesce(func.nullif(W.utm_source, ""), case(
+                 (func.coalesce(W.referrer_host, "") != "", func.concat("referral:", W.referrer_host)), else_="direct")).label("src"))
+             .where(inp).distinct(W.visitor_hash).order_by(W.visitor_hash, W.occurred_at).subquery())
+    sources = [(s, c) for s, c in (await db.execute(select(first.c.src, func.count().label("n")).group_by(first.c.src)
+                                                    .order_by(func.count().desc(), first.c.src).limit(10))).all()]
+    return {"visitors": visitors, "sessions": sessions, "page_views": page_views,
+            "top_pages": top_pages, "sources": sources, "events": events,
             "identified_visitors": (await db.execute(select(func.count()).select_from(WebIdentity))).scalar_one(),
             "note": "Consented visitors only; bots dropped. Sources are first touch in the period."}
 

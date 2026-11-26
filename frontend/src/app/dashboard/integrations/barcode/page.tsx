@@ -259,7 +259,7 @@ export default function BarcodePage() {
                   [tx("Created"), new Date(genResult.label.created_at).toLocaleDateString()],
                   [tx("Last printed"), genResult.label.last_printed_at
                     ? new Date(genResult.label.last_printed_at).toLocaleDateString()
-                    : "Never"],
+                    : tx("Never")],
                 ].map(([k, v]) => (
                   <div key={k} className="bg-gray-50 rounded-lg p-2">
                     <p className="text-gray-500">{k}</p>

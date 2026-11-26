@@ -15,6 +15,7 @@ import os
 import struct
 import time
 import uuid
+from app.core.provider_http import provider_client
 from typing import Iterable, Optional
 from urllib.parse import urlsplit
 
@@ -123,7 +124,7 @@ async def send_to_users(db: AsyncSession, user_ids: Iterable[str], message: dict
     key, _ = await vapid_keys(db)
     payload = json.dumps({k: message.get(k) for k in ("title", "body", "url", "tag")}, ensure_ascii=False).encode()[:3500]
     own = client is None
-    client = client or httpx.AsyncClient(timeout=10)
+    client = client or provider_client(timeout=10)
     sent = failed = 0
     gone: list = []
     try:

@@ -125,6 +125,7 @@ const BYPASS_PREFIX_REDIRECT = new Set([
   "/dashboard/security/sso",
   "/dashboard/security/config-sandbox",
   "/dashboard/security/warehouse-exports",
+  "/dashboard/security/reliability",
   // Calibration instrument register is now a real standalone QMS page.
   "/dashboard/qms/calibration",
   // MPS real standalone pages (restored Round 13)

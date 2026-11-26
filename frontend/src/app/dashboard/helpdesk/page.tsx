@@ -12,6 +12,7 @@ import { salesApi } from "@/lib/sales";
 import { Button } from "@/components/ui/Button";
 import { apiClient, API_ORIGIN } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface TicketFile { id: string; file_name: string; size: number; from_customer: boolean; customer_visible: boolean; downloadable: boolean; scan_status: string }
 
@@ -125,21 +126,21 @@ function CreateModal({ onClose }: { onClose: () => void }) {
             <label className="text-sm font-medium text-gray-700">{tx("Source")}</label>
             <select className="w-full border rounded px-3 py-2 text-sm mt-1"
               value={form.source} onChange={e => setForm({ ...form, source: e.target.value as TicketCreate["source"] })}>
-              {["PHONE", "EMAIL", "PORTAL", "WHATSAPP", "MANUAL"].map(s => <option key={s}>{s}</option>)}
+              {["PHONE", "EMAIL", "PORTAL", "WHATSAPP", "MANUAL"].map(s => <option key={s} value={s}>{enumLabel(s)}</option>)}
             </select>
           </div>
           <div>
             <label className="text-sm font-medium text-gray-700">{tx("Category *")}</label>
             <select className="w-full border rounded px-3 py-2 text-sm mt-1"
               value={form.category} onChange={e => setForm({ ...form, category: e.target.value as TicketCategory })}>
-              {categories.map(c => <option key={c}>{c}</option>)}
+              {categories.map(c => <option key={c} value={c}>{enumLabel(c)}</option>)}
             </select>
           </div>
           <div>
             <label className="text-sm font-medium text-gray-700">{tx("Priority *")}</label>
             <select className="w-full border rounded px-3 py-2 text-sm mt-1"
               value={form.priority} onChange={e => setForm({ ...form, priority: e.target.value as TicketPriority })}>
-              {priorities.map(p => <option key={p}>{p}</option>)}
+              {priorities.map(p => <option key={p} value={p}>{enumLabel(p)}</option>)}
             </select>
           </div>
         </div>
@@ -259,7 +260,7 @@ function TicketDetail({ ticket, onClose }: { ticket: Ticket; onClose: () => void
                 <span className="text-xs text-gray-500">{tx("CSAT (1-5):")}</span>
                 <select className="border rounded px-2 py-1 text-xs" value={satScore}
                   onChange={e => setSatScore(Number(e.target.value))}>
-                  {[1, 2, 3, 4, 5].map(n => <option key={n}>{n}</option>)}
+                  {[1, 2, 3, 4, 5].map(n => <option key={n} value={n}>{enumLabel(n)}</option>)}
                 </select>
                 <button disabled={busy} onClick={() => closeM.mutate()}
                   className="text-xs px-3 py-1.5 rounded bg-gray-200 text-gray-800 hover:bg-gray-300">
@@ -492,7 +493,7 @@ export default function HelpdeskPage() {
     { key: "sla",       label: "SLA",         permission: "crm.view|sales.view|quality.view|consumer_complaints.view", content: <HelpdeskSLAPage /> },
     { key: "tickets",   label: tx("Tickets"),     permission: "crm.view|sales.view|quality.view|consumer_complaints.view", content: <HelpdeskTicketsPage /> },
     { key: "service",   label: tx("Service desk"), permission: "crm.view|sales.view|quality.view|consumer_complaints.view", content: <ServiceDeskPage /> },
-    { key: "pipelines", label: tx("Pipelines"),    permission: "crm.view|sales.view|quality.view|consumer_complaints.view", content: <HelpdeskPipelinesPage /> },
+    { key: "pipelines", label: tx("Pipelines"),    permission: "crm.view|quality.view|consumer_complaints.view", content: <HelpdeskPipelinesPage /> },
     { key: "service-agent", label: tx("AI service agent"), permission: "crm.view|sales.view|quality.view|consumer_complaints.view", content: <ServiceAgentPage /> },
   ];
   return (

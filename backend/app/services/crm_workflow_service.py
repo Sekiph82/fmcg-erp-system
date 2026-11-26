@@ -41,6 +41,7 @@ from app.services import crm_automation_service as auto
 NODE_TYPES = ("trigger", "condition", "delay", "approval", "action", "end")
 MAX_NODES = 60
 MAX_STEPS_PER_TICK = 25
+DEFER_HORIZON = timedelta(hours=24)   # a run over the cap waits at most this long, beyond it the event is dropped
 MAX_RUNS_PER_RECORD_HOUR = 10   # runaway protection: a record flipping stages does not fire endlessly
 EXTRA_TRIGGERS = ("scheduled", "inbound_webhook", "web_event")   # M47.S01.T008 (designer only, not the rule store)
 WORKFLOW_TRIGGERS = (*auto.TRIGGERS, *EXTRA_TRIGGERS)
@@ -295,15 +296,22 @@ async def enqueue(db: AsyncSession, now: Optional[datetime] = None) -> int:
 async def start_run(db: AsyncSession, ver: CRMWorkflowVersion, record_id: uuid.UUID, event_key: str,
                     now: datetime) -> Optional[uuid.UUID]:
     """Insert a run unless this (version, event key) already ran or the record hit the hourly cap. Returns the new id."""
-    recent = (await db.execute(select(func.count()).select_from(CRMWorkflowRun).where(
+    # M52.S01.T003: a record over the hourly cap is DEFERRED, not dropped. The run is stored with created_at = resume_at = the first
+    # moment the rolling hour has room again (the cap-th most recent run + 1 h), so deferred runs are spaced, never a burst; the
+    # same event key stays idempotent. Beyond DEFER_HORIZON the event is dropped (runaway protection stays).
+    latest = list((await db.execute(select(CRMWorkflowRun.created_at).where(
         CRMWorkflowRun.version_id == ver.id, CRMWorkflowRun.crm_record_id == record_id,
-        CRMWorkflowRun.created_at >= now - timedelta(hours=1)))).scalar_one()
-    if recent >= MAX_RUNS_PER_RECORD_HOUR:
-        return None
+        CRMWorkflowRun.created_at >= now - timedelta(hours=1)).order_by(CRMWorkflowRun.created_at.desc())
+        .limit(MAX_RUNS_PER_RECORD_HOUR))).scalars())
+    when = now
+    if len(latest) >= MAX_RUNS_PER_RECORD_HOUR:
+        when = max(now, latest[MAX_RUNS_PER_RECORD_HOUR - 1] + timedelta(hours=1))
+        if when > now + DEFER_HORIZON:
+            return None
     trig = next(n for n in ver.graph["nodes"] if n["type"] == "trigger")
     res = await db.execute(insert(CRMWorkflowRun).values(
         id=uuid.uuid4(), version_id=ver.id, crm_record_id=record_id, event_key=event_key[:120],
-        current_node=_next(ver.graph, trig["id"]), status="RUNNING", resume_at=now, log=[], created_at=now
+        current_node=_next(ver.graph, trig["id"]), status="RUNNING", resume_at=when, log=[], created_at=when
     ).on_conflict_do_nothing(constraint="uq_crm_workflow_run_event").returning(CRMWorkflowRun.id))
     return res.scalar_one_or_none()
 

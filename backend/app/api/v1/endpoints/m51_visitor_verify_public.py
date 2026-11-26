@@ -8,19 +8,19 @@ JSON bodies up to 32 KB; per-connection limit 60/min; responses never reveal whe
 from __future__ import annotations
 
 import json
-from collections import defaultdict, deque
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.endpoints.business_cards_public import _client, _count
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import m51_visitor_verify_service as vv
 
 router = APIRouter()
-_hits: dict[str, deque] = defaultdict(deque)
+_hits = rl.MEM        # degraded-mode store; the shared quota is in Redis
+_client = rl.client_ip
 ID = Field(min_length=16, max_length=64, pattern=r"^[A-Za-z0-9-]+$")
 NOINDEX = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex"}
 
@@ -46,7 +46,7 @@ class VisitorIn(BaseModel):
 
 
 async def _body(request: Request, model):
-    _count(_hits, _client(request), 60)
+    await rl.hit("visitor_verify", _client(request), 60, 60, critical=True)   # verification: fail closed
     raw = await request.body()
     if len(raw) > 32_000:
         raise HTTPException(413, "Too large")

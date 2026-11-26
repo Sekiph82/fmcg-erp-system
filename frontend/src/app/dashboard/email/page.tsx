@@ -445,7 +445,7 @@ function AddAccountModal({ onClose, onSave }: { onClose: () => void; onSave: () 
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Email Address")}</label>
-            <input className={FIELD} value={form.email_address} onChange={(e) => set("email_address", e.target.value)} placeholder="sales@povu.co.ke" />
+            <input className={FIELD} value={form.email_address} onChange={(e) => set("email_address", e.target.value)} placeholder="sales@povu-demo.test" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Display Name (optional)")}</label>

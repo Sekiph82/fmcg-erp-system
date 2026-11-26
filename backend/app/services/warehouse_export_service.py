@@ -213,13 +213,19 @@ async def run_job(db: AsyncSession, job: ExportJob, fail_after_batches: Optional
     """One incremental run. `fail_after_batches` simulates an outage (tests)."""
     from app.services import sensitive_service as sens
     await db.refresh(job)                     # callers may hold an expired instance
-    got = (await db.execute(text("SELECT pg_try_advisory_lock(hashtext(:k))"), {"k": f"dw:{job.id}"})).scalar()
-    if not got:                               # another worker is exporting this job right now
-        return ExportRun(job_id=job.id, status="SKIPPED", error="Another run of this job is in progress.")
-    try:
-        return await _run_job_locked(db, job, fail_after_batches)
-    finally:
-        await db.execute(text("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": f"dw:{job.id}"})
+    # M52.S01.T003: the session-level lock lives on its OWN connection. The work session commits several times, and each commit
+    # hands its connection back to the pool, so locking and unlocking through it could hit two different backends (lock leak).
+    from app.db.session import engine
+    async with engine.connect() as lock_conn:
+        got = (await lock_conn.execute(text("SELECT pg_try_advisory_lock(hashtext(:k))"), {"k": f"dw:{job.id}"})).scalar()
+        if not got:                           # another worker is exporting this job right now
+            await lock_conn.rollback()
+            return ExportRun(job_id=job.id, status="SKIPPED", error="Another run of this job is in progress.")
+        try:
+            return await _run_job_locked(db, job, fail_after_batches)
+        finally:
+            await lock_conn.execute(text("SELECT pg_advisory_unlock(hashtext(:k))"), {"k": f"dw:{job.id}"})
+            await lock_conn.rollback()
 
 
 async def _run_job_locked(db: AsyncSession, job: ExportJob, fail_after_batches: Optional[int]) -> ExportRun:

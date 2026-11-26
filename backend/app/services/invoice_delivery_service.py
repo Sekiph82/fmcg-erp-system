@@ -65,6 +65,8 @@ async def invoice_on_delivery(db, shipment_id: uuid.UUID, user_id) -> Optional[o
                                  .where(Shipment.id == shipment_id))).scalar_one_or_none()
     if shipment is None or shipment.invoice is not None:
         return None
+    if (await db.execute(select(Invoice.id).where(Invoice.shipment_id == shipment_id).limit(1))).first():
+        return None        # M52.S01.T003: invoice_from_shipment now returns the original on replay; here "once only" means no second mail either
     so = await db.get(SalesOrder, shipment.so_id)
     if so is None or so.source == OrderSource.ECOMMERCE:      # marketplace orders are invoiced on payment
         return None

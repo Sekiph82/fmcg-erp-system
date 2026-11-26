@@ -17,8 +17,6 @@ import base64
 import hashlib
 import re
 import secrets
-import time
-from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from urllib.parse import urlsplit
@@ -27,6 +25,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.core.config import settings
 from app.models.m50_data_sso import AddinGrant
 
@@ -35,7 +34,7 @@ SCOPES = ("addin.read", "addin.write")
 CODE_TTL, ACCESS_TTL, REFRESH_TTL = timedelta(seconds=60), timedelta(minutes=15), timedelta(hours=8)
 RATE_PER_MIN = 120
 REUSE_GRACE = timedelta(seconds=10)    # a parallel refresh with the just-rotated token is a race, not theft
-_hits: dict = defaultdict(deque)
+_hits = rl.MEM
 CHALLENGE_RE = re.compile(r"^[A-Za-z0-9_-]{43}$")
 VERIFIER_RE = re.compile(r"^[A-Za-z0-9\-._~]{43,128}$")
 GMAIL_ORIGIN = "gmail-addon"          # Apps Script calls the API server to server: no browser origin exists
@@ -153,13 +152,8 @@ async def revoke(db: AsyncSession, g: AddinGrant, reason: str) -> None:
     g.access_hash = g.refresh_hash = g.code_hash = None          # prev_refresh_hash stays: it still identifies a replayed token
 
 
-def _rate(g: AddinGrant) -> None:
-    q, cut = _hits[g.id], time.monotonic() - 60
-    while q and q[0] < cut:
-        q.popleft()
-    if len(q) >= RATE_PER_MIN:
-        raise HTTPException(429, "Rate limit reached for this add-in session; try again in a minute.", headers={"Retry-After": "60"})
-    q.append(time.monotonic())
+async def _rate(g: AddinGrant) -> None:
+    await rl.hit("addin", str(g.id), RATE_PER_MIN, 60, message="Rate limit reached for this add-in session; try again in a minute.")
 
 
 async def authenticate(db: AsyncSession, raw: str, scope: str, host: Optional[str], origin: Optional[str]):
@@ -187,6 +181,6 @@ async def authenticate(db: AsyncSession, raw: str, scope: str, host: Optional[st
                              .options(selectinload(User.access_scopes)).where(User.id == g.user_id))).scalar_one_or_none()
     if user is None or not user.is_active:
         raise HTTPException(401, "The user is disabled.", headers=www)
-    _rate(g)
+    await _rate(g)
     g.last_used_at = _now()
     return user, g

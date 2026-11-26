@@ -34,13 +34,24 @@ def _404(label: str = "Record"):
 VAN_MANAGERS = ("field.supervise", "logistics.edit")  # supervisors / logistics officers act for any van
 
 
-async def _van_actor_or_403(db: AsyncSession, user, van) -> None:
-    """Van actions (check-in, photo, POS sale/payment, sync): the van's driver, the rep assigned to the van's route,
-    or a supervisor / logistics manager. Everyone else gets 403 (M48.S01.T024)."""
+def _is_van_manager(user) -> bool:
     from app.core.access_control import has_any_permission
+    return has_any_permission(user, VAN_MANAGERS)
+
+
+def _van_manager_or_403(user) -> None:
+    """Van administration (create/edit a van, load stock, approve a reconciliation, fleet-wide reports and AI)."""
+    if not _is_van_manager(user):
+        raise HTTPException(status_code=403, detail="Only a supervisor or logistics manager can do this")
+
+
+async def _van_actor_or_403(db: AsyncSession, user, van) -> None:
+    """Van actions and van data (check-in, photo, POS sale/payment, sync, stock, visits, sales, reports): the van's
+    driver, the rep assigned to the van's route, or a supervisor / logistics manager. Everyone else gets 403
+    (M48.S01.T024; M52.S01.T006 for the admin, report and AI routes)."""
     from app.models.field_sales import SalesRep, SalesRoute
 
-    if van.driver_id == user.id or has_any_permission(user, VAN_MANAGERS):
+    if van.driver_id == user.id or _is_van_manager(user):
         return
     if van.route_id is not None:
         rep_user = (await db.execute(select(SalesRep.user_id).join(SalesRoute, SalesRoute.assigned_rep_id == SalesRep.id)
@@ -48,6 +59,29 @@ async def _van_actor_or_403(db: AsyncSession, user, van) -> None:
         if rep_user == user.id:
             return
     raise HTTPException(status_code=403, detail="Only this van's driver or rep, or a supervisor, can do this")
+
+
+async def _van_for_actor(db: AsyncSession, user, van_id: UUID):
+    v = await svc.get_van(db, van_id)
+    if not v:
+        raise _404("Van")
+    await _van_actor_or_403(db, user, v)
+    return v
+
+
+async def _audit(user, event: str, van=None, target_type: str = "van", target_id=None, **details) -> None:
+    """Van-sales audit trail (M52.S01.T006), written in its own transaction: the service calls commit and roll back
+    on their own, and the entry must survive that. Called only after the caller passed the per-van check."""
+    from app.crud.audit import log_event
+    from app.db.session import AsyncSessionLocal
+    tid = target_id or getattr(van, "id", None)
+    async with AsyncSessionLocal() as audit_db:
+        await log_event(
+            audit_db, event_type=event, module="van_sales", actor_id=getattr(user, "id", None),
+            actor_email=getattr(user, "email", None), actor_name=getattr(user, "full_name", None),
+            target_type=target_type, target_id=str(tid) if tid else None,
+            target_name=getattr(van, "van_code", None), details=details or None)
+        await audit_db.commit()
 
 
 async def _visit_for_actor(db: AsyncSession, user, visit_id: UUID):
@@ -64,48 +98,59 @@ async def _visit_for_actor(db: AsyncSession, user, visit_id: UUID):
 @router.get("/vans", response_model=List[VanOut])
 async def list_vans(
     status: Optional[str] = None, skip: int = 0, limit: int = 50,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db), user=Depends(get_current_user),
 ):
-    return await svc.list_vans(db, status=status, skip=skip, limit=limit)
+    if _is_van_manager(user):
+        return await svc.list_vans(db, status=status, skip=skip, limit=limit)
+    mine = []   # everyone else sees only the vans they drive or whose route they are assigned to
+    for v in await svc.list_vans(db, status=status, skip=0, limit=1000):
+        try:
+            await _van_actor_or_403(db, user, v)
+            mine.append(v)
+        except HTTPException:
+            continue
+    return mine[skip:skip + limit]
 
 
 @router.post("/vans", response_model=VanOut, status_code=201)
-async def create_van(payload: VanCreate, db: AsyncSession = Depends(get_db)):
+async def create_van(payload: VanCreate, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    _van_manager_or_403(user)
+    await _audit(user, "VAN_CREATED", van_code=getattr(payload, "van_code", None))
     return await svc.create_van(db, payload)
 
 
 @router.get("/vans/{van_id}", response_model=VanOut)
-async def get_van(van_id: UUID, db: AsyncSession = Depends(get_db)):
-    v = await svc.get_van(db, van_id)
-    if not v:
-        raise _404("Van")
-    return v
+async def get_van(van_id: UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    return await _van_for_actor(db, user, van_id)
 
 
 @router.patch("/vans/{van_id}", response_model=VanOut)
-async def update_van(van_id: UUID, payload: VanUpdate, db: AsyncSession = Depends(get_db)):
+async def update_van(van_id: UUID, payload: VanUpdate, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    _van_manager_or_403(user)
     v = await svc.get_van(db, van_id)
     if not v:
         raise _404("Van")
+    await _audit(user, "VAN_UPDATED", v, fields=sorted(payload.model_dump(exclude_unset=True)))
     return await svc.update_van(db, v, payload)
 
 
 # ── Van Stock ─────────────────────────────────────────────────────────────────
 
 @router.get("/vans/{van_id}/stock", response_model=List[VanStockOut])
-async def get_stock(van_id: UUID, db: AsyncSession = Depends(get_db)):
-    v = await svc.get_van(db, van_id)
-    if not v:
-        raise _404("Van")
+async def get_stock(van_id: UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    await _van_for_actor(db, user, van_id)
     return await svc.get_van_stock(db, van_id)
 
 
 @router.post("/vans/{van_id}/stock/load", response_model=List[VanStockOut], status_code=201)
-async def load_stock(van_id: UUID, payload: StockLoadRequest, db: AsyncSession = Depends(get_db)):
+async def load_stock(van_id: UUID, payload: StockLoadRequest, db: AsyncSession = Depends(get_db),
+                     user=Depends(get_current_user)):
+    _van_manager_or_403(user)
     v = await svc.get_van(db, van_id)
     if not v:
         raise _404("Van")
-    return await svc.load_stock(db, v, payload, user_id=None)
+    await _audit(user, "VAN_STOCK_LOADED", v)
+    return await svc.load_stock(db, v, payload, user_id=user.id)
 
 
 # ── Visits ────────────────────────────────────────────────────────────────────
@@ -114,19 +159,17 @@ async def load_stock(van_id: UUID, payload: StockLoadRequest, db: AsyncSession =
 async def list_visits(
     van_id: UUID,
     route_date: Optional[date] = None,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db), user=Depends(get_current_user),
 ):
-    v = await svc.get_van(db, van_id)
-    if not v:
-        raise _404("Van")
+    await _van_for_actor(db, user, van_id)
     return await svc.list_visits(db, van_id, route_date=route_date)
 
 
 @router.post("/vans/{van_id}/visits", response_model=VisitOut, status_code=201)
-async def create_visit(van_id: UUID, payload: VisitCreate, db: AsyncSession = Depends(get_db)):
-    v = await svc.get_van(db, van_id)
-    if not v:
-        raise _404("Van")
+async def create_visit(van_id: UUID, payload: VisitCreate, db: AsyncSession = Depends(get_db),
+                       user=Depends(get_current_user)):
+    v = await _van_for_actor(db, user, van_id)
+    await _audit(user, "VAN_VISIT_CREATED", v)
     try:
         return await svc.create_visit(db, v, payload)
     except ValueError as e:
@@ -137,6 +180,7 @@ async def create_visit(van_id: UUID, payload: VisitCreate, db: AsyncSession = De
 async def check_in(visit_id: UUID, payload: VisitCheckIn, db: AsyncSession = Depends(get_db),
                    user=Depends(get_current_user)):
     visit = await _visit_for_actor(db, user, visit_id)
+    await _audit(user, "VAN_VISIT_CHECK_IN", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
     try:
         return await svc.check_in_visit(db, visit, payload)
     except ValueError as e:
@@ -147,6 +191,7 @@ async def check_in(visit_id: UUID, payload: VisitCheckIn, db: AsyncSession = Dep
 async def check_out(visit_id: UUID, notes: Optional[str] = None, db: AsyncSession = Depends(get_db),
                     user=Depends(get_current_user)):
     visit = await _visit_for_actor(db, user, visit_id)
+    await _audit(user, "VAN_VISIT_CHECK_OUT", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
     return await svc.check_out_visit(db, visit, notes)
 
 
@@ -154,6 +199,7 @@ async def check_out(visit_id: UUID, notes: Optional[str] = None, db: AsyncSessio
 async def missed(visit_id: UUID, reason: Optional[str] = None, db: AsyncSession = Depends(get_db),
                  user=Depends(get_current_user)):
     visit = await _visit_for_actor(db, user, visit_id)
+    await _audit(user, "VAN_VISIT_MISSED", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
     return await svc.mark_missed_visit(db, visit, reason)
 
 
@@ -164,11 +210,9 @@ async def list_transactions(
     van_id: UUID,
     route_date: Optional[date] = None,
     skip: int = 0, limit: int = 100,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db), user=Depends(get_current_user),
 ):
-    v = await svc.get_van(db, van_id)
-    if not v:
-        raise _404("Van")
+    await _van_for_actor(db, user, van_id)
     return await svc.list_transactions(db, van_id, route_date=route_date, skip=skip, limit=limit)
 
 
@@ -180,6 +224,7 @@ async def create_transaction(
     if not v:
         raise _404("Van")
     await _van_actor_or_403(db, user, v)
+    await _audit(user, "VAN_SALE_CREATED", v, offline_id=getattr(payload, "offline_id", None))
     try:
         txn = await svc.create_transaction(db, v, payload, user_id=user.id)
     except ValueError as e:
@@ -188,10 +233,11 @@ async def create_transaction(
 
 
 @router.get("/transactions/{txn_id}", response_model=TxnOut)
-async def get_transaction(txn_id: UUID, db: AsyncSession = Depends(get_db)):
+async def get_transaction(txn_id: UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     t = await svc.get_transaction(db, txn_id)
     if not t:
         raise _404("Transaction")
+    await _van_actor_or_403(db, user, await svc.get_van(db, t.van_id))
     return t
 
 
@@ -204,7 +250,9 @@ async def add_payment(
     t = await svc.get_transaction(db, txn_id)
     if not t:
         raise _404("Transaction")
-    await _van_actor_or_403(db, user, await svc.get_van(db, t.van_id))
+    van = await svc.get_van(db, t.van_id)
+    await _van_actor_or_403(db, user, van)
+    await _audit(user, "VAN_PAYMENT_ADDED", van, txn_id=str(txn_id))
     try:
         return await svc.add_payment(db, t, payload, user_id=user.id)
     except ValueError as e:
@@ -215,28 +263,31 @@ async def add_payment(
 
 @router.get("/vans/{van_id}/reconciliations", response_model=List[ReconciliationOut])
 async def list_reconciliations(
-    van_id: UUID, skip: int = 0, limit: int = 30, db: AsyncSession = Depends(get_db)
+    van_id: UUID, skip: int = 0, limit: int = 30, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)
 ):
+    await _van_for_actor(db, user, van_id)
     return await svc.list_reconciliations(db, van_id, skip=skip, limit=limit)
 
 
 @router.post("/vans/{van_id}/reconciliations", response_model=ReconciliationOut, status_code=201)
 async def create_reconciliation(
-    van_id: UUID, payload: ReconciliationCreate, db: AsyncSession = Depends(get_db)
+    van_id: UUID, payload: ReconciliationCreate, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)
 ):
-    v = await svc.get_van(db, van_id)
-    if not v:
-        raise _404("Van")
-    return await svc.create_reconciliation(db, v, payload, user_id=None)
+    v = await _van_for_actor(db, user, van_id)
+    await _audit(user, "VAN_RECONCILIATION_CREATED", v)
+    return await svc.create_reconciliation(db, v, payload, user_id=user.id)
 
 
 @router.post("/reconciliations/{recon_id}/approve", response_model=ReconciliationOut)
-async def approve_reconciliation(recon_id: UUID, db: AsyncSession = Depends(get_db)):
+async def approve_reconciliation(recon_id: UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     from app.models.van_sales import VanReconciliation
+    _van_manager_or_403(user)
     recon = await db.get(VanReconciliation, recon_id)
     if not recon:
         raise _404("Reconciliation")
-    return await svc.approve_reconciliation(db, recon, user_id=None)
+    await _audit(user, "VAN_RECONCILIATION_APPROVED", target_type="van_reconciliation", target_id=recon_id,
+                 van_id=str(recon.van_id))
+    return await svc.approve_reconciliation(db, recon, user_id=user.id)
 
 
 # ── Offline Sync ──────────────────────────────────────────────────────────────
@@ -247,30 +298,37 @@ async def sync(van_id: UUID, payload: SyncPayload, db: AsyncSession = Depends(ge
     if not v:
         raise _404("Van")
     await _van_actor_or_403(db, user, v)
+    await _audit(user, "VAN_SYNC", v)
     return await svc.process_sync(db, v, payload, user_id=user.id)
 
 
 # ── Reports ───────────────────────────────────────────────────────────────────
 
 @router.get("/reports/van/{van_id}/summary", response_model=Dict[str, Any])
-async def report_van_summary(van_id: UUID, days: int = 30, db: AsyncSession = Depends(get_db)):
+async def report_van_summary(van_id: UUID, days: int = 30, db: AsyncSession = Depends(get_db),
+                             user=Depends(get_current_user)):
+    await _van_for_actor(db, user, van_id)
     return await svc.report_van_summary(db, van_id, days=days)
 
 
 @router.get("/reports/route-performance", response_model=List[Dict])
-async def report_route_performance(days: int = 30, db: AsyncSession = Depends(get_db)):
+async def report_route_performance(days: int = 30, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    _van_manager_or_403(user)
     return await svc.report_route_performance(db, days=days)
 
 
 @router.get("/reports/driver-performance", response_model=List[Dict])
-async def report_driver_performance(days: int = 30, db: AsyncSession = Depends(get_db)):
+async def report_driver_performance(days: int = 30, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    _van_manager_or_403(user)
     return await svc.report_driver_performance(db, days=days)
 
 
 # ── AI ────────────────────────────────────────────────────────────────────────
 
 @router.post("/ai/run", response_model=List[VSAIRecOut], status_code=201)
-async def run_ai(db: AsyncSession = Depends(get_db)):
+async def run_ai(db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    _van_manager_or_403(user)
+    await _audit(user, "VAN_AI_RUN")
     return await svc.run_ai_agents(db)
 
 
@@ -278,13 +336,16 @@ async def run_ai(db: AsyncSession = Depends(get_db)):
 async def ai_recs(
     agent_type: Optional[str] = None,
     status: Optional[str] = None,
-    db: AsyncSession = Depends(get_db),
+    db: AsyncSession = Depends(get_db), user=Depends(get_current_user),
 ):
+    _van_manager_or_403(user)
     return await svc.list_ai_recs(db, agent_type=agent_type, status=status)
 
 
 @router.patch("/ai/recommendations/{rec_id}", response_model=VSAIRecOut)
-async def ack_rec(rec_id: UUID, payload: VSAIRecAck, db: AsyncSession = Depends(get_db)):
+async def ack_rec(rec_id: UUID, payload: VSAIRecAck, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    _van_manager_or_403(user)
+    await _audit(user, "VAN_AI_REC_ACK", target_type="van_ai_recommendation", target_id=rec_id)
     rec = await svc.ack_ai_rec(db, rec_id, payload)
     if not rec:
         raise _404("Recommendation")
@@ -306,6 +367,7 @@ async def set_visit_photo(
 ):
     """Record an outlet photo URL against a visit."""
     visit = await _visit_for_actor(db, user, visit_id)
+    await _audit(user, "VAN_VISIT_PHOTO", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
     visit.outlet_photo_url = payload.photo_url
     await db.commit()
     return {"visit_id": str(visit_id), "outlet_photo_url": payload.photo_url}
@@ -322,6 +384,7 @@ async def upload_visit_photo(visit_id: UUID, file: UploadFile = File(...), db: A
     if visit.status not in (VisitStatus.CHECKED_IN.value, VisitStatus.COMPLETED.value):
         raise HTTPException(status_code=409, detail="Check in before adding the outlet photo")
     old = visit.outlet_photo_url
+    await _audit(user, "VAN_VISIT_PHOTO", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
     visit.outlet_photo_url = "doc:" + await _store(file)
     await db.commit()
     if old and old.startswith("doc:"):
@@ -370,6 +433,8 @@ async def create_rep_day_log(
         payload.rep_user_id = user.id
         payload.rep_name = payload.rep_name or user.full_name or user.username
     _day_log_writer_or_403(user, payload.rep_user_id)
+    await _audit(user, "VAN_DAY_LOG_WRITTEN", target_type="rep_day_log", target_id=payload.rep_user_id,
+                 log_date=str(payload.log_date))
 
     existing_r = await db.execute(
         select(VanRepDayLog).where(
@@ -440,7 +505,8 @@ async def list_rep_day_logs(
 ):
     """List field rep daily logs (``mine=true``: only the signed-in user's)."""
     from app.models.van_sales import VanRepDayLog
-    if mine:
+    from app.core.access_control import has_permission
+    if mine or not has_permission(user, "field.supervise"):   # GPS trails of other reps: supervisors only
         rep_user_id = str(user.id)
     q = select(VanRepDayLog)
     if rep_user_id:

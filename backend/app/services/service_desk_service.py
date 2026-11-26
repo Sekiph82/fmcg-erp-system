@@ -165,7 +165,8 @@ async def tick(db: AsyncSession, now: Optional[datetime] = None) -> int:
     n = 0
     rows = (await db.execute(select(TicketSLA, HelpdeskTicket).join(HelpdeskTicket, HelpdeskTicket.id == TicketSLA.ticket_id).where(
         TicketSLA.paused_at.is_(None), HelpdeskTicket.status.notin_([TicketStatus.RESOLVED, TicketStatus.CLOSED]),
-        or_(TicketSLA.breached_first.is_(False), TicketSLA.breached_resolution.is_(False))))).all()
+        or_(TicketSLA.breached_first.is_(False), TicketSLA.breached_resolution.is_(False)))
+        .order_by(TicketSLA.resolution_due).limit(500).with_for_update(skip_locked=True, of=TicketSLA))).all()   # M52.S01.T003: one worker per row
     for s, t in rows:
         hit = []
         if not s.breached_first and t.first_response_at is None and now > s.first_response_due:

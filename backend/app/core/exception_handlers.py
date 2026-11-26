@@ -16,6 +16,7 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy.exc import IntegrityError
 
+from app.core import correlation
 from app.core.observability import capture_exception
 
 log = logging.getLogger(__name__)
@@ -34,6 +35,7 @@ def register_handlers(app: FastAPI) -> None:
                 "code": _error_code(exc.detail, exc.status_code),  # M51.S01.T008 stable machine code for localization
                 "detail": exc.detail,
                 "path": request.url.path,
+                "correlation_id": correlation.get_id(),
             },
         )
 
@@ -52,6 +54,7 @@ def register_handlers(app: FastAPI) -> None:
                 "detail": "Request validation failed.",
                 "fields": errors,
                 "path": request.url.path,
+                "correlation_id": correlation.get_id(),
             },
         )
 
@@ -64,6 +67,7 @@ def register_handlers(app: FastAPI) -> None:
                 "request_id": getattr(request.state, "request_id", None),
                 "method": request.method,
                 "path": request.url.path,
+                "correlation_id": correlation.get_id(),
             },
         )
         log.exception(
@@ -78,6 +82,7 @@ def register_handlers(app: FastAPI) -> None:
                 "code": "internal_server_error",
                 "detail": "An unexpected error occurred. Please try again later.",
                 "path": request.url.path,
+                "correlation_id": correlation.get_id(),
             },
         )
 
@@ -96,6 +101,7 @@ def register_handlers(app: FastAPI) -> None:
                         "message": "Inactive master records cannot be selected for new records.",
                     },
                     "path": request.url.path,
+                    "correlation_id": correlation.get_id(),
                 },
             )
         if constraint == "fk_warehouses_branch_company":
@@ -109,6 +115,7 @@ def register_handlers(app: FastAPI) -> None:
                         "message": "The selected branch does not belong to the selected company.",
                     },
                     "path": request.url.path,
+                    "correlation_id": correlation.get_id(),
                 },
             )
         if (_constraint_name(exc, "sqlstate") or _constraint_name(exc, "pgcode")) == "23503":
@@ -120,6 +127,7 @@ def register_handlers(app: FastAPI) -> None:
                     "error": "validation_error",
                     "detail": "A referenced record does not exist, or the record is still used by other records.",
                     "path": request.url.path,
+                    "correlation_id": correlation.get_id(),
                 },
             )
         return await unhandled_exception_handler(request, exc)

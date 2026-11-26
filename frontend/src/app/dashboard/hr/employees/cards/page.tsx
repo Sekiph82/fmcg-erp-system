@@ -11,6 +11,7 @@ import { BusinessCardPanel } from "@/components/BusinessCardPanel";
 import { cardsApi, download, type CardRow } from "@/lib/businessCards";
 import { extractApiError } from "@/lib/sales";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 function chunk<T>(a: T[], n: number): T[][] {
   const out: T[][] = [];
@@ -94,7 +95,7 @@ function CardsContent() {
         <input aria-label={tx("Search name or code")} placeholder={tx("Search name or code...")} value={search} onChange={(e) => setSearch(e.target.value)} className="border rounded px-3 py-2 text-sm w-56" />
         <select aria-label={tx("Department")} value={department} onChange={(e) => setDepartment(e.target.value)} className="border rounded px-3 py-2 text-sm">
           <option value="">{tx("All departments")}</option>
-          {departments.map((d) => <option key={d}>{d}</option>)}
+          {departments.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}
         </select>
         <select aria-label={tx("Card status")} value={status} onChange={(e) => setStatus(e.target.value)} className="border rounded px-3 py-2 text-sm">
           <option value="">{tx("All cards")}</option>

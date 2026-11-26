@@ -24,6 +24,7 @@ from typing import Any, List, Literal, Optional, Tuple
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from app.core.provider_http import provider_client
 from app.core.callback_security import verify_meta_signature
 from sqlalchemy import select, or_
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -60,7 +61,7 @@ async def _meta_send_text(
         "text": {"body": body},
     }
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with provider_client(timeout=10.0) as client:
             resp = await client.post(
                 url, json=payload,
                 headers={"Authorization": f"Bearer {api_token}"},
@@ -93,7 +94,7 @@ async def _meta_send_template(
         "template": template,
     }
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with provider_client(timeout=10.0) as client:
             resp = await client.post(
                 url, json=payload,
                 headers={"Authorization": f"Bearer {api_token}"},

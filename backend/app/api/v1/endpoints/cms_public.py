@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.models.cms import CmsCta, CmsMedia, CmsPage, CmsPageVersion, CmsRedirect, CmsSite
 from app.services import cms_media_service as media
@@ -26,23 +27,12 @@ router = APIRouter()
 WRITE_LIMIT = 300            # public write calls (views, conversions, clicks) per client address per hour
 
 
-_hits: dict[str, list[float]] = {}
+_hits = rl.MEM        # degraded-mode store; the shared quota is in Redis (M52.S01.T002)
 
 
 async def _limit(request: Request) -> None:
-    """M47.S01.T006: bound the writes an anonymous client can cause, per client address per hour.
-    ponytail: per-process memory window; with several workers each enforces its own window — move to Redis if needed."""
-    import time
-    from app.services.crm_lead_capture_service import ip_hash
-    key = ip_hash(request.client.host if request.client else "unknown") or "unknown"
-    now = time.monotonic()
-    recent = [t for t in _hits.get(key, []) if t > now - 3600]
-    if len(recent) >= WRITE_LIMIT:
-        raise HTTPException(429, "Too many requests; please try again later.")
-    recent.append(now)
-    _hits[key] = recent
-    if len(_hits) > 50_000:                 # keep memory bounded
-        _hits.clear()
+    """M47.S01.T006: bound the writes an anonymous client can cause, per client address per hour (shared across workers)."""
+    await rl.hit("cms_write", rl.client_ip(request), WRITE_LIMIT, 3600)
 
 
 async def _site(db: AsyncSession, key: str) -> CmsSite:

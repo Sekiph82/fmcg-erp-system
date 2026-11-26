@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status, Request
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.crud.user import authenticate, get_user_by_username
 from app.crud import audit as audit_crud
@@ -41,14 +42,13 @@ router = APIRouter()
 
 
 def _ip(request: Request) -> str | None:
-    forwarded = request.headers.get("X-Forwarded-For")
-    return forwarded.split(",")[0].strip() if forwarded else (
-        request.client.host if request.client else None
-    )
+    """M52.S01.T002: X-Forwarded-For is believed only from TRUSTED_PROXIES (it used to be taken from any caller)."""
+    return rl.client_ip(request) if request.client else None
 
 
 @router.post(
     "/login",
+    dependencies=[Depends(rl.limit_dep("login_ip", 120, critical=True))],
     response_model=LoginResponse,
     summary="Authenticate user",
     description=(
@@ -214,6 +214,9 @@ async def login(
             method=tfa_settings.method,
         )
 
+    # lock the user row (FOR UPDATE) before the audit insert: its foreign key takes a shared lock on the same row, and two
+    # simultaneous logins of one account (two devices) used to deadlock when each held that lock and asked for the update lock
+    token_pair = await issue_auth_token_pair(db, user.id)
     await audit_crud.log_event(
         db,
         event_type=AuditEvent.LOGIN_SUCCESS,
@@ -224,7 +227,6 @@ async def login(
         target_name=user.email,
         ip_address=ip,
     )
-    token_pair = await issue_auth_token_pair(db, user.id)
     await db.commit()
     set_auth_cookie(response, token_pair.access_token)
     set_refresh_cookie(response, token_pair.refresh_token)
@@ -346,16 +348,19 @@ async def get_me(current_user=Depends(get_current_user), db: AsyncSession = Depe
 
 async def _work_links(db: AsyncSession, user) -> dict[str, bool]:
     """Screens that follow who the user IS rather than a module permission: the Field App (a linked sales rep or
-    moto rider, a trip driver, a field controller/supervisor) and My HR (a linked employee record)."""
+    moto rider, a trip driver, a collector with an open case, a field controller/supervisor) and My HR (a linked employee record)."""
     from sqlalchemy import exists, select
     from app.core.access_control import has_permission
     from app.models.delivery import DeliveryTrip
+    from app.models.dunning import DunningCase, DunningCaseStatus
     from app.models.field_sales import SalesRep
     from app.models.hr import Employee
 
+    open_case = [DunningCaseStatus(x) for x in ("OPEN", "ON_HOLD", "DISPUTED", "PROMISE_TO_PAY", "ESCALATED")]  # as field_app.OPEN_CASE
     field = has_permission(user, "field.audit") or has_permission(user, "field.supervise") or bool((await db.execute(select(
         exists().where(SalesRep.user_id == user.id, SalesRep.is_active.is_(True))
-        | exists().where(DeliveryTrip.driver_user_id == user.id)))).scalar())
+        | exists().where(DeliveryTrip.driver_user_id == user.id)
+        | exists().where(DunningCase.assigned_collector_id == user.id, DunningCase.case_status.in_(open_case))))).scalar())
     employee = bool((await db.execute(select(exists().where(Employee.user_id == user.id)))).scalar())
     from app.models.maintenance import BreakdownRecord, PMWorkOrder
     my_jobs = has_permission(user, "maintenance.edit") or bool((await db.execute(select(

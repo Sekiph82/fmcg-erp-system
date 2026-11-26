@@ -11,10 +11,11 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import crm_chat_service as chat
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("chat", 120))])
 
 
 class StartIn(BaseModel):
@@ -48,7 +49,7 @@ async def _portal_user(request: Request, db: AsyncSession):
 async def start_chat(body: StartIn, request: Request, db: AsyncSession = Depends(get_db)):
     portal_user = await _portal_user(request, db)
     try:
-        sess, token = await chat.start(db, ip=request.client.host if request.client else None, name=body.name,
+        sess, token = await chat.start(db, ip=rl.client_ip(request), name=body.name,
                                        email=str(body.email) if body.email else None, consent=body.consent,
                                        page_url=body.page_url, honeypot=body.website, portal_user=portal_user)
     except chat.ChatRefused as e:

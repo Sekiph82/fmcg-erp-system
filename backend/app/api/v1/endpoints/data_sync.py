@@ -34,6 +34,12 @@ def _admin(u):
         raise HTTPException(403, "Only CRM administrators define data syncs.")
 
 
+def _reader(u):
+    """M52.S01.T006: sync definitions (source URLs, mappings, run history) and data-quality trends are CRM administration."""
+    if not (u.is_superuser or has_any_permission(u, ("crm.view_all", "crm.edit_all"))):
+        raise HTTPException(403, "Only CRM administrators see data syncs.")
+
+
 def _may_run(u, sync: SyncDefinition):
     spec = dss.TARGETS[sync.target]
     if getattr(sync, "direction", "IN") == "OUT":
@@ -62,6 +68,7 @@ def _run(r: SyncRun) -> dict:
 
 @router.get("")
 async def overview(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    _reader(current_user)
     syncs = (await db.execute(select(SyncDefinition).order_by(SyncDefinition.name))).scalars().all()
     runs = (await db.execute(select(SyncRun).order_by(SyncRun.started_at.desc()).limit(30))).scalars().all()
     return {"targets": {k: {"key": v["key"], "fields": v["fields"], "required": v["required"], "mode": v.get("mode", "write"),
@@ -203,6 +210,7 @@ async def replay(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_use
 
 @router.get("/quality")
 async def quality(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    _reader(current_user)
     trend = (await db.execute(select(DataQualitySnapshot).order_by(DataQualitySnapshot.day.desc()).limit(60))).scalars().all()
     return {"now": await dss.quality(db),
             "trend": [{"day": t.day.isoformat(), "entity": t.entity, "score": t.metrics.get("score")} for t in reversed(trend)]}

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface Att { target: number; actual: number; commit: number; best_case: number; pipeline: number; omitted: number;
   weighted: number; projected: number; attainment_pct: number | null; projected_pct: number | null; gap: number;
@@ -62,9 +63,9 @@ export default function CRMQuotasPage() {
           <label className="text-xs">{tx("From")}<input type="date" required className={input} value={form.period_start} onChange={(e) => setForm({ ...form, period_start: e.target.value })} /></label>
           <label className="text-xs">{tx("To")}<input type="date" required className={input} value={form.period_end} onChange={(e) => setForm({ ...form, period_end: e.target.value })} /></label>
           <label className="text-xs">{tx("Period")}<select className={input} value={form.period_type} onChange={(e) => setForm({ ...form, period_type: e.target.value })}>
-            {["MONTH", "QUARTER", "YEAR", "CUSTOM"].map((p) => <option key={p}>{p}</option>)}</select></label>
+            {["MONTH", "QUARTER", "YEAR", "CUSTOM"].map((p) => <option key={p} value={p}>{enumLabel(p)}</option>)}</select></label>
           <label className="text-xs">{tx("Currency")}<select className={input} value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value })}>
-            {["KES", "USD", "EUR", "GBP", "UGX", "TZS"].map((c) => <option key={c}>{c}</option>)}</select></label>
+            {["KES", "USD", "EUR", "GBP", "UGX", "TZS"].map((c) => <option key={c} value={c}>{enumLabel(c)}</option>)}</select></label>
           <label className="text-xs">{tx("Target")}<input type="number" min={1} required className={input} value={form.target_amount || ""} onChange={(e) => setForm({ ...form, target_amount: +e.target.value })} /></label>
           {err && <p role="alert" className="text-xs text-red-600 sm:col-span-3">{err}</p>}
           <div className="sm:col-span-3 flex gap-2"><button className="bg-indigo-600 text-white rounded px-3 py-1 text-sm">{tx("Save")}</button>

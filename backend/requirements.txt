@@ -32,7 +32,7 @@ statsmodels>=0.14
 # ── Testing ───────────────────────────────────────────────────────────────────
 pytest>=8.0.0
 pytest-asyncio>=0.23.0
-graphql-core==3.2.6
+graphql-core==3.2.12
 paho-mqtt==2.1.0
 # ── M50.S01.T010 SAML sign-in, typed Parquet, business-card OCR (exact pins; licences/SBOM: docs/INSTALL_M50_LIBRARIES.md) ──
 python3-saml==1.16.0          # MIT. SAML 2.0 service provider (OneLogin toolkit)

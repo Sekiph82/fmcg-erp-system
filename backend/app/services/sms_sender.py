@@ -2,6 +2,7 @@
 from __future__ import annotations
 import logging
 
+from app.core.provider_http import provider_client
 from app.core.config import settings
 
 logger = logging.getLogger(__name__)
@@ -32,7 +33,7 @@ async def _send_twilio(to_number: str, otp: str) -> None:
     )
     body = f"Your {settings.PROJECT_NAME} code: {otp}. Expires in 5 minutes."
 
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with provider_client(timeout=10) as client:
         resp = await client.post(
             url,
             data={"From": settings.SMS_SENDER_ID, "To": to_number, "Body": body},

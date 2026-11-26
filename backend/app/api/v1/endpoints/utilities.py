@@ -229,7 +229,7 @@ async def delete_series(
 async def get_next_number(
     module: str,
     db: AsyncSession = Depends(get_db),
-    current_user=Depends(require_permission("utilities", "view")),
+    current_user=Depends(require_permission("utilities", "manage")),
 ):
     """
     Atomically fetch and increment the sequence number for the given module.

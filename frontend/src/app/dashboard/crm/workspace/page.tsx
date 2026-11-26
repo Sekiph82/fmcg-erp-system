@@ -6,6 +6,7 @@ import { apiClient } from "@/lib/api";
 import { ContractImport, QuoteDraftFromDeal } from "@/components/sales/CPQPanel";
 import { DealWin, TaskCalendarSync, VideoMessages } from "@/components/sales/SalesDepth";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface Task { id: string; record_id: string; subject: string; queue: string | null; type: string; due: string | null; overdue: boolean; repeats: string | null }
 interface Today { queues: string[]; tasks: Task[]; deals_without_next_step: { id: string; company_name: string }[] }
@@ -42,7 +43,7 @@ export default function CRMWorkspacePage() {
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-semibold">{tx("My work today")}</h2>
           <select aria-label={tx("Queue")} className="border rounded px-2 py-1 text-xs" value={queue} onChange={(e) => setQueue(e.target.value)}>
-            <option value="">{tx("All queues")}</option>{today?.queues.map((q) => <option key={q}>{q}</option>)}</select>
+            <option value="">{tx("All queues")}</option>{today?.queues.map((q) => <option key={q} value={q}>{enumLabel(q)}</option>)}</select>
         </div>
         <ul className="border rounded bg-white divide-y">
           {today?.tasks.map((t) => (

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { spApi, type SPUser, type SPUserRole } from "@/lib/supplier_portal";
 import { AccessLinkNotice } from "@/components/AccessLinkNotice";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const ROLES: SPUserRole[] = ["OWNER", "SALES", "LOGISTICS", "FINANCE", "QUALITY", "VIEWER"];
 // spApi errors carry the raw response body; show the server's message
@@ -34,7 +35,7 @@ export function SupplierUsersPanel({ accountId }: { accountId: string }) {
         <input aria-label={tx("Full name")} required placeholder={tx("Full name")} value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className={input} />
         <input aria-label={tx("E-mail")} required type="email" placeholder={tx("E-mail")} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={input} />
         <select aria-label={tx("Portal role")} value={form.role_type} onChange={(e) => setForm({ ...form, role_type: e.target.value as SPUserRole })} className={input}>
-          {ROLES.map((r) => <option key={r}>{r}</option>)}
+          {ROLES.map((r) => <option key={r} value={r}>{enumLabel(r)}</option>)}
         </select>
         <button className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg">{tx("Invite")}</button>
       </form>

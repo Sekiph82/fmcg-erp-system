@@ -13,13 +13,14 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.models.meetings import BookingPage
 from app.services import booking_service as bk
 from app.services import meeting_service as mtg
 from app.services.crm_lead_capture_service import ip_hash
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("booking", 60))])
 
 
 class BookIn(BaseModel):
@@ -103,7 +104,7 @@ async def page_book(slug: str, body: BookIn, request: Request, db: AsyncSession 
         raise HTTPException(422, "That time is not bookable on this page.")
     try:
         b, token = await bk.book(db, p, start_utc=body.start_utc, name=body.name.strip(), email=str(body.email),
-                                 consent=body.consent, ip_hash=ip_hash(request.client.host if request.client else None))
+                                 consent=body.consent, ip_hash=ip_hash(rl.client_ip(request)))
     except bk.BookingError as e:
         await db.rollback()
         raise _fail(e) from None

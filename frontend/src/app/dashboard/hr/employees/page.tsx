@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { BusinessCardPanel } from "@/components/BusinessCardPanel";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const STATUS_VARIANT: Record<EmployeeStatus, "green" | "gray" | "yellow" | "red"> = {
   ACTIVE: "green",
@@ -79,7 +80,7 @@ function EmployeeForm({
           <label className="block text-xs text-gray-500 mb-1">{tx("Status")}</label>
           <select className="w-full border rounded px-3 py-2 text-sm" {...field("status")}>
             {["ACTIVE", "INACTIVE", "ON_LEAVE", "TERMINATED"].map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>{enumLabel(s)}</option>
             ))}
           </select>
         </div>
@@ -88,7 +89,7 @@ function EmployeeForm({
           <select className="w-full border rounded px-3 py-2 text-sm" {...field("payment_method")}>
             <option value="">{tx("— none —")}</option>
             {["MPESA", "BANK", "CASH"].map((m) => (
-              <option key={m}>{m}</option>
+              <option key={m} value={m}>{enumLabel(m)}</option>
             ))}
           </select>
         </div>
@@ -188,11 +189,11 @@ function EmployeesContent() {
         />
         <select value={dept} onChange={(e) => setDept(e.target.value)} className="border rounded px-3 py-2 text-sm">
           <option value="">{tx("All Departments")}</option>
-          {departments.map((d) => <option key={d}>{d}</option>)}
+          {departments.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}
         </select>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="border rounded px-3 py-2 text-sm">
           <option value="">{tx("All Statuses")}</option>
-          {["ACTIVE", "INACTIVE", "ON_LEAVE", "TERMINATED"].map((s) => <option key={s}>{s}</option>)}
+          {["ACTIVE", "INACTIVE", "ON_LEAVE", "TERMINATED"].map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}
         </select>
       </div>
 

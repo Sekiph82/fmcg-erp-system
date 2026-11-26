@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { EntityPicker } from "@/components/EntityPicker";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface Q { key: string; text: string; type: "text" | "yesno" | "number" | "choice"; required: boolean; choices: string[];
   maps_to: string | null; show_if: { key: string; equals: unknown } | null; help: string | null }
@@ -61,7 +62,7 @@ export default function CRMPlaybooksPage() {
             <div className="font-semibold">{tx("New playbook (CRM managers)")}</div>
             <input className="border rounded px-2 py-1 w-full" required placeholder={tx("Name")} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             <select className="border rounded px-2 py-1" value={draft.purpose} onChange={(e) => setDraft({ ...draft, purpose: e.target.value })}>
-              {["CALL", "VISIT", "QUALIFICATION", "STAGE"].map((x) => <option key={x}>{x}</option>)}</select>
+              {["CALL", "VISIT", "QUALIFICATION", "STAGE"].map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select>
             {draft.purpose === "STAGE" && <>
               <input className="border rounded px-2 py-1 w-full" placeholder={tx("Pipeline stage id")} value={draft.stage_id} onChange={(e) => setDraft({ ...draft, stage_id: e.target.value })} />
               <label className="flex gap-1 items-center"><input type="checkbox" checked={draft.blocks_stage_exit} onChange={(e) => setDraft({ ...draft, blocks_stage_exit: e.target.checked })} /> {tx("Must be completed before the deal leaves this stage")}</label></>}
@@ -118,7 +119,7 @@ function Guide({ recordId, onMsg }: { recordId: string; onMsg: (m: string) => vo
                   <label key={String(v)} className="flex gap-1 items-center"><input type="radio" name={q.key} checked={answers[q.key] === v} onChange={() => setAnswers({ ...answers, [q.key]: v })} />{v ? tx("Yes") : tx("No")}</label>))}</span>
               ) : q.type === "choice" ? (
                 <select className="border rounded px-2 py-1 w-full mt-1" value={String(answers[q.key] ?? "")} onChange={(e) => setAnswers({ ...answers, [q.key]: e.target.value })}>
-                  <option value="">—</option>{q.choices.map((c) => <option key={c}>{c}</option>)}</select>
+                  <option value="">—</option>{q.choices.map((c) => <option key={c} value={c}>{enumLabel(c)}</option>)}</select>
               ) : (
                 <input className="border rounded px-2 py-1 w-full mt-1" type={q.type === "number" ? "number" : "text"} value={String(answers[q.key] ?? "")}
                        onChange={(e) => setAnswers({ ...answers, [q.key]: q.type === "number" ? (e.target.value === "" ? "" : +e.target.value) : e.target.value })} />

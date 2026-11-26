@@ -73,7 +73,6 @@ def check_egress(url: str) -> None:
         host = parts.hostname or ""
         if not _is_local_host(host):
             raise EgressBlocked(f"Only local provider simulators are allowed here; refused {host}.")
-            raise EgressBlocked(f"{host} does not resolve to a loopback/private address; plain http refused.")   # *.test / *.localhost names
         return
     if parts.scheme != "https":
         raise EgressBlocked("Live provider calls must use https.")
@@ -123,11 +122,19 @@ def _make_guard(allowed: tuple[str, str, int], plain_http_ok: bool):
                     raise EgressBlocked("The allowed private endpoint must use https (set the explicit allow-private flag for plain http).")
                 import ipaddress
                 ips = {ipaddress.ip_address(a) for a in await _resolver(allowed[1], allowed[2])}
-                if not ips or any(ip.is_global for ip in ips):     # plain http only to a genuinely private (LAN/docker) host
+                if not ips or any(ip.is_global or ip.is_link_local for ip in ips):     # plain http only to a genuinely private (LAN/docker) host; never link-local (metadata)
                     raise EgressBlocked("Plain http is allowed only to a private (LAN/docker) storage host; use https.")
             return
         await _guard(request)
     return guard
+
+
+async def _stamp_correlation(request: httpx.Request) -> None:
+    """M52.S01.T004: the request's correlation id travels to the provider as X-Request-ID (a caller-set header wins)."""
+    from app.core import correlation
+    cid = correlation.get_id()
+    if cid and correlation.HEADER not in request.headers:
+        request.headers[correlation.HEADER] = cid
 
 
 _resolver = _getaddrinfo      # tests replace this through set_resolver()
@@ -143,10 +150,12 @@ class PinnedBackend(httpcore.AsyncNetworkBackend):
     """Resolve once, validate EVERY address, connect to a validated address. Because the TCP target is an IP that was
     checked, a hostname that answers differently the second time (DNS rebinding) cannot redirect the request inwards."""
 
-    def __init__(self, inner: Optional[httpcore.AsyncNetworkBackend] = None, allow_host: Optional[str] = None, private_only: bool = False):
+    def __init__(self, inner: Optional[httpcore.AsyncNetworkBackend] = None, allow_host: Optional[str] = None, private_only: bool = False,
+                 allow_port: Optional[int] = None):
         self._inner = inner or httpcore.AnyIOBackend()
         self._private_only = private_only                        # allow_host is reached over plain http: only private addresses, ever
         self._allow_host = (allow_host or "").lower() or None     # the one host that may resolve to a private address
+        self._allow_port = allow_port                              # ... on this port only (None = any port, legacy callers)
 
     async def connect_tcp(self, host, port, timeout=None, local_address=None, socket_options=None):
         try:
@@ -154,11 +163,13 @@ class PinnedBackend(httpcore.AsyncNetworkBackend):
         except OSError:
             raise EgressBlocked(f"Cannot resolve {host}.") from None
         addrs = [ipaddress.ip_address(i) for i in ips]
-        allowed_host = bool(self._allow_host) and str(host).lower() == self._allow_host
+        allowed_host = bool(self._allow_host) and str(host).lower() == self._allow_host             and (self._allow_port is None or int(port) == self._allow_port)
         if not addrs or not (all(_public(a) for a in addrs) or allowed_host):
             raise EgressBlocked(f"{host} resolves to an internal address; refused.")
         if allowed_host and self._private_only and any(a.is_global for a in addrs):    # a DNS flip must not reach a public IP over http
             raise EgressBlocked(f"{host} resolves to a public address; plain http is private-only.")
+        if allowed_host and self._private_only and any(a.is_link_local for a in addrs):   # 169.254.0.0/16, fe80::/10 (cloud metadata)
+            raise EgressBlocked(f"{host} resolves to a link-local address; refused.")
         last: Optional[Exception] = None
         for a in addrs:
             try:
@@ -183,12 +194,12 @@ def _is_ip(host: str) -> bool:
         return False
 
 
-def pinned_transport(allow_host: Optional[str] = None, private_only: bool = False) -> httpx.AsyncHTTPTransport:
+def pinned_transport(allow_host: Optional[str] = None, private_only: bool = False, allow_port: Optional[int] = None) -> httpx.AsyncHTTPTransport:
     t = httpx.AsyncHTTPTransport()
     pool = getattr(t, "_pool", None)
     if pool is None or not hasattr(pool, "_network_backend"):   # M50 re-review N2: fail closed if httpcore internals change
         raise RuntimeError("httpcore pool has no _network_backend: DNS pinning unavailable, refusing live egress")
-    pool._network_backend = PinnedBackend(allow_host=allow_host, private_only=private_only)      # httpx exposes no public hook for the network backend
+    pool._network_backend = PinnedBackend(allow_host=allow_host, private_only=private_only, allow_port=allow_port)      # httpx exposes no public hook for the network backend
     assert isinstance(pool._network_backend, PinnedBackend)
     return t
 
@@ -205,11 +216,15 @@ def provider_client(timeout: float = 20.0, allow_endpoint: Optional[str] = None,
     scheme+host+port and still DNS-pinned. https is required for it unless the host is loopback or allow_plain_http is set. In local
     mode the normal local-only rule applies and the argument has no effect. The generic rule for every other URL is untouched."""
     live = egress_mode() == "live"
+    if kwargs.get("transport", 1) is None:
+        kwargs.pop("transport")                              # transport=None means "no custom wire": keep the pinned one
+    explicit_transport = kwargs.get("transport") is not None   # the caller supplied its own wire (in-process fake): nothing leaves the process
     allowed = _origin_key(allow_endpoint) if (allow_endpoint and live) else None
     if _test_transport is not None:
         kwargs.setdefault("transport", _test_transport)
     elif "transport" not in kwargs and live:
-        kwargs["transport"] = pinned_transport(allowed[1] if allowed else None, bool(allowed and allowed[0] == "http"))
+        kwargs["transport"] = pinned_transport(allowed[1] if allowed else None, bool(allowed and allowed[0] == "http"), allowed[2] if allowed else None)
     hooks = kwargs.pop("event_hooks", {}) or {}
-    hooks = {**hooks, "request": [_make_guard(allowed, allow_plain_http) if allowed else _guard, *hooks.get("request", [])]}
+    guard = [] if explicit_transport else [_make_guard(allowed, allow_plain_http) if allowed else _guard]
+    hooks = {**hooks, "request": [*guard, _stamp_correlation, *hooks.get("request", [])]}
     return httpx.AsyncClient(timeout=timeout, follow_redirects=False, event_hooks=hooks, **kwargs)

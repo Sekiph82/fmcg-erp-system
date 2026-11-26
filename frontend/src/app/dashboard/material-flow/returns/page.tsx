@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { mfApi, FlowTransaction, FLOW_STATUS_COLORS } from "@/lib/materialFlow";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 export default function ReturnsPage() {
   const qc = useQueryClient();
@@ -111,7 +112,7 @@ export default function ReturnsPage() {
               <div className="flex gap-1">
                 <input type="number" value={form.quantity} onChange={(e) => setForm((p) => ({ ...p, quantity: e.target.value }))} className="flex-1 border rounded px-3 py-2 text-sm" placeholder="0" />
                 <select value={form.uom} onChange={(e) => setForm((p) => ({ ...p, uom: e.target.value }))} className="border rounded px-2 py-2 text-sm">
-                  {["KG", "L", "PCS", "CTN"].map((u) => <option key={u}>{u}</option>)}
+                  {["KG", "L", "PCS", "CTN"].map((u) => <option key={u} value={u}>{enumLabel(u)}</option>)}
                 </select>
               </div>
             </div>

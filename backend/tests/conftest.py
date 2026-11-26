@@ -12,3 +12,17 @@ def _login_limiter_in_memory(monkeypatch):
     from app.core import login_limiter
 
     monkeypatch.setattr(login_limiter, "_get_redis", lambda: None)
+
+
+@pytest.fixture(autouse=True)
+def _shared_rate_limiter_in_process(request, monkeypatch):
+    """M52.S01.T002: the shared limiter talks to Redis; unit/DB tests stay on its in-process degraded store so a Redis that
+    happens to run locally is never touched. Files that need the real thing set the REDIS_URL env flag M52_REDIS_URL and
+    mark their tests @pytest.mark.rl_redis."""
+    from app.core import rate_limit
+
+    rate_limit.reset()
+    if request.node.get_closest_marker("rl_redis") is None:
+        monkeypatch.setattr(rate_limit, "get_redis", lambda: None)
+    yield
+    rate_limit.reset()

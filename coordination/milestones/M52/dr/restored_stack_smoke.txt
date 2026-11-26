@@ -1,0 +1,11 @@
+health {'status': 'ok', 'database': 'connected'}
+200 sales order: /sales/orders/ -> 100 item(s); first: {"id": "5345bec1-c5a5-4199-9f62-c5f1afacb247", "order_no": "PERF-SO-0000345", "customer_id": "456c0faa-44f9-485d-a390-7ea367dfa79e", "custom
+200 invoice: /sales/invoices/ -> 100 item(s); first: {"id": "d05b834c-d3e6-4a1a-853c-a9e6e511045b", "invoice_no": "PERF-INV-0000453", "so_id": "98e96171-eb39-44cf-b334-dba14b45f766", "so_no": "
+200 stock: /inventory/stock -> 2 item(s); first: {"id": "80f27891-a3c6-4956-88e9-a18433e5eb49", "stock_type": "PRODUCT", "warehouse_id": "c8e2d597-9e7f-438c-9e06-cdf241aff1f3", "product_id"
+200 CRM record: /crm/records -> 1 item(s); first: {"id": "fd748074-3038-4dff-be56-56375a318c26", "record_type": "LEAD", "lead_code": "PERF-L-345", "opportunity_code": null, "account_type": "
+200 CRM activities: /crm/activities -> 2 item(s); first: {"id": "a90d951e-4e5b-4eed-9327-0ba218c913bf", "crm_record_id": "bafde4f2-e9cd-4ca7-81e2-9127eee0582f", "activity_type": "EMAIL", "subject":
+200 CRM contacts: /crm-contacts -> 1 item(s); first: {"id": "50d3e15b-8ead-437c-9436-a30ef4417486", "full_name": "Perf Contact 1", "email": "contact1@example.com", "phone": "+254710000000", "jo
+404 AI agents/settings: {"error":"not_found","code":"not_found","detail":"Not Found","path":"/api/v1/ai/agents","correlation_id":"000d9882-67f9-4079-ae6a-7104e61df87c"}
+ai_agents|1
+invoices|250000
+orders|250000

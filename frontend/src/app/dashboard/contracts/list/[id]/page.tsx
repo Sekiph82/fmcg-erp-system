@@ -69,7 +69,7 @@ export default function ContractDetailPage() {
           { label: tx("Currency"), value: c.currency },
           { label: tx("Terms"), value: String(c.terms.length) },
           { label: tx("Rebates"), value: String(c.rebates.length) },
-          { label: tx("Auto Renew"), value: c.auto_renew ? "Yes" : "No" },
+          { label: tx("Auto Renew"), value: c.auto_renew ? tx("Yes") : tx("No") },
           { label: tx("Notice Days"), value: String(c.renewal_notice_days) },
         ].map((item) => (
           <div key={item.label} className="glow-card p-3">

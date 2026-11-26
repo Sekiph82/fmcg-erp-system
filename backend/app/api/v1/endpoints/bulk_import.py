@@ -161,7 +161,7 @@ class SupplierAdapter(BaseImportAdapter):
     }
     example_row  = {
         "code": "SUP001", "name": "ABC Suppliers Ltd",
-        "contact_person": "John Doe", "email": "john@abc.com",
+        "contact_person": "John Doe", "email": "john@example.com",
         "phone": "+254700000000", "city": "Nairobi", "country": "Kenya",
         "payment_terms_days": "30", "preferred_payment_method": "MPESA",
     }
@@ -285,8 +285,17 @@ class InventoryStockAdapter(BaseImportAdapter):
 
         return row, errors
 
+    @staticmethod
+    def _idem_key(row: dict) -> str:
+        """M52.S01.T003: the row key (SKU, warehouse, reference) is the idempotency key of the receipt movement, so a
+        re-uploaded file (or a retried request) never adds the same stock twice."""
+        import hashlib
+        raw = "|".join(str(row.get(k) if row.get(k) is not None else "").strip().lower()
+                       for k in ("product_sku", "warehouse_code", "reference"))
+        return "import-stock:" + hashlib.sha256(raw.encode()).hexdigest()[:48]
+
     async def exists_in_db(self, row: dict, db: AsyncSession) -> bool:
-        return False  # stock entries are always additive
+        return (await db.execute(select(StockMovement.id).where(StockMovement.idempotency_key == self._idem_key(row)))).first() is not None
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
         from sqlalchemy import and_
@@ -330,6 +339,7 @@ class InventoryStockAdapter(BaseImportAdapter):
         # Record movement
         mv = StockMovement(
             reference_number=data.get("reference", "IMPORT"),
+            idempotency_key=self._idem_key(data),
             movement_type=MovementType.RECEIPT,
             stock_type=StockType.PRODUCT,
             movement_date=date.today(),
@@ -3740,7 +3750,7 @@ class UtilityAlarmRuleAdapter(BaseImportAdapter):
         "severity": "WARNING",
         "cooldown_minutes": "30",
         "is_active": "true",
-        "notification_emails": "utilities@plant.com,manager@plant.com",
+        "notification_emails": "utilities@example.test,manager@example.test",
         "notification_channel": "slack_utilities",
         "description": "Alert when main power exceeds 500kW",
         "notes": "",

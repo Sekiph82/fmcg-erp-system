@@ -11,6 +11,7 @@ from datetime import datetime
 
 from app.db.session import get_db
 from app.core.deps import require_permission
+from app.core.access_control import require_any_permission
 from app.crud import audit as crud
 from app.schemas.audit import AuditLogRead
 from app.models.audit_log import AuditLog, AuditRetentionPolicy
@@ -129,7 +130,7 @@ async def audit_stats(
 
 # ── Export ────────────────────────────────────────────────────────────────────
 
-@router.get("/export", dependencies=[Depends(require_permission("audit", "view"))])
+@router.get("/export", dependencies=[Depends(require_any_permission(("audit.export", "auditor.export")))])   # M52.S01.T006: exporting needs the export right, not just view
 async def export_audit_logs(
     event_type: Optional[str] = Query(None),
     target_type: Optional[str] = Query(None),

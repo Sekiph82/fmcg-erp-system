@@ -22,6 +22,7 @@ import hashlib
 from decimal import Decimal
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from app.core.provider_http import provider_client
 from typing import Any, Protocol, runtime_checkable
 
 
@@ -305,7 +306,7 @@ class HttpETIMSConnector:
         # (e.g., Bearer token, HMAC signature, mutual TLS — provider-dependent)
 
         try:
-            async with httpx.AsyncClient(timeout=15.0) as client:
+            async with provider_client(timeout=15.0) as client:
                 resp = await client.post(url, json=payload, headers=headers)
             data = resp.json() if resp.content else {}
             if resp.is_success:

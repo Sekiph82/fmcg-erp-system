@@ -7,6 +7,7 @@ import BlockEditor from "@/components/site/BlockEditor";
 import LibraryPanel from "@/components/site/LibraryPanel";
 import { SiteBlocks, type Block, type Theme } from "@/components/site/SiteBlocks";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Site = { id: string; key: string; name: string; locales: string[]; default_locale: string; domain: string | null; domain_status: string; theme: Theme; nav: { label: string; path: string }[]; require_approval: boolean; local_url: string };
 type Page = { id: string; title: string; path: string; slug: string; kind: string; locale: string; status: string; access: string; access_list_id: string | null; live_version: number | null;
@@ -32,7 +33,7 @@ function SiteSettings({ site, onSaved, say }: { site: Site; onSaved: () => void;
       <p className="self-end">{tx("Status:")} <b>{site.domain_status === "LOCAL_ONLY" ? tx("served locally") : tx("DNS pending (activation)")}</b> · <a className="underline" href={site.local_url} target="_blank" rel="noreferrer">{site.local_url}</a></p>
       <fieldset className="flex gap-2 items-center"><legend>{tx("Languages")}</legend>{LOC.map((l) => <label key={l} className="flex gap-1"><input type="checkbox" checked={f.locales.includes(l)}
         onChange={(e) => setF({ ...f, locales: e.target.checked ? [...f.locales, l] : f.locales.filter((x) => x !== l) })} />{l}</label>)}</fieldset>
-      <label>{tx("Default")}<select aria-label={tx("Default language")} className="border rounded block" value={f.default_locale} onChange={(e) => setF({ ...f, default_locale: e.target.value })}>{f.locales.map((l) => <option key={l}>{l}</option>)}</select></label>
+      <label>{tx("Default")}<select aria-label={tx("Default language")} className="border rounded block" value={f.default_locale} onChange={(e) => setF({ ...f, default_locale: e.target.value })}>{f.locales.map((l) => <option key={l} value={l}>{enumLabel(l)}</option>)}</select></label>
       <label className="flex items-center gap-1"><input type="checkbox" checked={f.require_approval} onChange={(e) => setF({ ...f, require_approval: e.target.checked })} />{tx("Second-person review before publishing")}</label>
       {(["brand_color", "text_color", "background", "accent"] as const).map((k) => <label key={k}>{k.replace("_", " ")}<input type="color" aria-label={k} className="block" value={f.theme[k]} onChange={(e) => setF({ ...f, theme: { ...f.theme, [k]: e.target.value } })} /></label>)}
       <label className="sm:col-span-3">{tx("Navigation (one per line: Label | /path)")}<textarea aria-label={tx("Navigation")} rows={3} className="border rounded px-1 block w-full" value={f.nav} onChange={(e) => setF({ ...f, nav: e.target.value })} /></label>
@@ -241,7 +242,7 @@ export default function WebsitePage() {
             <input aria-label={tx("New page title")} placeholder={tx("New page title")} className="border rounded px-1 w-full" value={nf.title} onChange={(e) => setNf({ ...nf, title: e.target.value })} />
             <div className="flex gap-1">
               <select aria-label={tx("Page kind")} className="border rounded" value={nf.kind} onChange={(e) => setNf({ ...nf, kind: e.target.value })}><option value="PAGE">{tx("Page")}</option><option value="POST">{tx("Blog post")}</option><option value="DYNAMIC">{tx("Dynamic (table)")}</option></select>
-              <select aria-label={tx("Page language")} className="border rounded" value={nf.locale} onChange={(e) => setNf({ ...nf, locale: e.target.value })}>{site.locales.map((l) => <option key={l}>{l}</option>)}</select>
+              <select aria-label={tx("Page language")} className="border rounded" value={nf.locale} onChange={(e) => setNf({ ...nf, locale: e.target.value })}>{site.locales.map((l) => <option key={l} value={l}>{enumLabel(l)}</option>)}</select>
               {nf.kind === "DYNAMIC" && <select aria-label={tx("Data table")} className="border rounded" value={nf.table_id} onChange={(e) => setNf({ ...nf, table_id: e.target.value })}><option value="">{tx("table…")}</option>{tables.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>}
               <button className="bg-indigo-600 text-white rounded px-2" onClick={create}>{tx("Add")}</button></div>
             {nf.kind === "PAGE" && tpls.length > 0 && <select aria-label={tx("Start from template")} className="border rounded w-full" value={tpl} onChange={(e) => setTpl(e.target.value)}><option value="">{tx("blank page")}</option>{tpls.map((t) => <option key={t.key} value={t.key}>{tx("Template:")} {t.name}</option>)}</select>}

@@ -37,6 +37,7 @@ from typing import Any, Optional
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.ai_hub import AIAgent, AIAgentJob, AIAgentVersion
@@ -851,6 +852,10 @@ async def execute_job(db: AsyncSession, job: AIAgentJob) -> AIAgentJob:
         res = await bud.reserve(agent_id=agent.id, user_id=uid, est_cost=est, est_tokens=tok, caps=caps,
                                 key=f"job:{job.id}:{job.attempts + 1}", job_id=job.id)
         if not res.ok:
+            if getattr(res, "settled", False) and job.attempts + 1 < MAX_ATTEMPTS:   # stale key: retry as the next attempt (new key), never unmetered
+                job.status, job.attempts, job.error = "QUEUED", job.attempts + 1, "Previous budget reservation was settled; retrying."
+                job.next_attempt_at = _now()
+                return job
             if res.contended and job.attempts + 1 < MAX_ATTEMPTS:   # only other in-flight runs hold the budget: try again soon
                 job.status, job.attempts, job.error = "QUEUED", job.attempts + 1, "Waiting for budget held by runs in progress."
                 job.next_attempt_at = _now() + timedelta(seconds=30)
@@ -871,7 +876,17 @@ async def execute_job(db: AsyncSession, job: AIAgentJob) -> AIAgentJob:
     prior_tokens, prior_cost = (0, Decimal(0)) if resume else (job.tokens or 0, Decimal(job.cost or 0))
     job.status, job.attempts = "RUNNING", job.attempts + 1
     if not simulate:
-        await db.commit()
+        try:
+            await db.commit()
+        except IntegrityError:
+            # M52.S01.T003 uq_ai_agent_one_running: another worker's run of THIS agent is already RUNNING. Give the budget back and
+            # try again shortly: nothing ran, nothing was spent.
+            await db.rollback()
+            if res is not None and res.id:
+                await bud.settle(res.id, "RELEASED", "another run of this agent is in progress")
+            await db.refresh(job)
+            job.status, job.error, job.next_attempt_at = "QUEUED", "Another run of this agent is in progress.", _now() + timedelta(seconds=5)
+            return job
     beat = asyncio.create_task(_heartbeat(res.id)) if res is not None and res.id else None
     try:
         out = await run(db, agent, ver.definition, user, job.input or {}, simulate=simulate, job_ref=str(job.id), cfg=cfg,
@@ -998,10 +1013,42 @@ async def tick(db: AsyncSession, now: Optional[datetime] = None, limit: int = 5)
                                 .order_by(AIAgentJob.created_at).limit(1).with_for_update(skip_locked=True))).scalar_one_or_none()
         if job is None:
             break
-        await execute_job(db, job)
-        await db.commit()
+        jid, aid, attempts = job.id, job.agent_id, job.attempts
+        try:
+            await execute_job(db, job)
+            await db.commit()
+        except IntegrityError:
+            # M52.S01.T003: uq_ai_agent_one_running (partial unique index): another worker flipped a job of this agent to RUNNING first
+            await db.rollback()
+            continue
+        except Exception as exc:
+            await db.rollback()
+            await _poison(db, jid, aid, attempts, exc)
+            continue
         done += 1
     return {"queued": queued, "processed": done}
+
+
+async def _poison(db: AsyncSession, job_id, agent_id, attempts: int, exc: BaseException) -> None:
+    """A job whose run keeps blowing up outside the normal outcomes (e.g. its agent version is gone) must not sit at the head of the
+    queue forever: count the attempt, back off, and past MAX_ATTEMPTS fail it and park it in the dead letters. Not replayable: the
+    run may have partly happened, so a person decides (reconcile-only)."""
+    from app.core.safe_log import safe_exc
+    from app.services import reliability_service as rel
+    n = attempts + 1
+    j = (await db.execute(select(AIAgentJob).where(AIAgentJob.id == job_id).with_for_update())).scalar_one_or_none()
+    if j is None or j.status in ("DONE", "CANCELLED"):
+        await db.rollback()
+        return
+    j.attempts, j.error = n, safe_exc(exc)[:500]
+    if n >= MAX_ATTEMPTS:
+        j.status, j.finished_at = "FAILED", _now()
+    else:
+        j.status, j.next_attempt_at = "QUEUED", _now() + timedelta(seconds=60 * n)
+    await db.commit()
+    if n >= MAX_ATTEMPTS:
+        await rel.record_isolated("agent_job", f"agent-job:{job_id}", kind="UNKNOWN_OUTCOME", provider="ai-agent", reference_type="agent_job",
+                                  reference_id=str(job_id), error=exc, error_code="job_poisoned", payload={"agent_id": str(agent_id), "attempts": n})
 
 
 async def fire(db: AsyncSession, name: str, payload: dict, user_id=None) -> int:

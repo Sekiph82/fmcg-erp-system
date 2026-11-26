@@ -24,6 +24,7 @@ from sqlalchemy import case, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.provider_http import provider_client
 from app.core.config import settings
 from app.crud import sales as sales_crud
 from app.models.integrations import CrmCustomerMapping, EcommerceOrderMapping, EcommerceProductMapping, SyncStatus
@@ -57,9 +58,9 @@ class ShopifyClient:
         if not re.fullmatch(r"\d{4}-\d{2}", api_version or ""):
             raise ShopifyError("SHOPIFY_API_VERSION must look like 2024-10.")
         self._base = f"https://{domain}/admin/api/{api_version}"
-        self._client = httpx.AsyncClient(
+        self._client = provider_client(
             headers={"X-Shopify-Access-Token": access_token, "Accept": "application/json"},
-            timeout=httpx.Timeout(20.0), transport=transport, follow_redirects=False,
+            timeout=httpx.Timeout(20.0), transport=transport,
         )
 
     @classmethod

@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { NavProgressBar } from "@/components/NavProgressBar";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PwaRegister } from "@/components/PwaRegister";
+import { A11yEnhancer } from "@/components/A11yEnhancer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className}>
         <Providers>
           <PwaRegister />
+          <A11yEnhancer />
           <ErrorBoundary>
             {/* NavProgressBar uses useSearchParams — must be in Suspense per Next.js */}
             <Suspense>

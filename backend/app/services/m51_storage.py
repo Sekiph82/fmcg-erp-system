@@ -37,7 +37,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import AsyncIterator, Optional
 
-from sqlalchemy import func, select, update
+from sqlalchemy import event, func, select, update
+from sqlalchemy.orm import Session
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -477,9 +478,36 @@ async def detach_cms(db: AsyncSession, obj: M51StorageObject) -> int:
     alone and know nothing of M51 approval/status, so the row's storage_path becomes a non-key marker (file_path() 404s), public is
     cleared and the poster dropped. Views and sales video messages hang off the row and survive; re-approve and register again."""
     from app.models.cms import CmsMedia
+    posters = {p for p in (await db.execute(select(CmsMedia.poster_path).where(CmsMedia.storage_path == obj.key,
+                                                                              CmsMedia.poster_path.isnot(None)))).scalars()}
     res = await db.execute(update(CmsMedia).where(CmsMedia.storage_path == obj.key)
                            .values(storage_path=REVOKED_PREFIX + obj.key, public=False, access_list_id=None, poster_path=None))
+    if posters:      # M52.S01.T004: the poster file goes with the revocation, but only AFTER the transaction commits (a rollback keeps it)
+        db.sync_session.info.setdefault(_POSTER_KEY, set()).update(posters)
     return res.rowcount or 0
+
+
+_POSTER_KEY = "m52_poster_cleanup"
+
+
+@event.listens_for(Session, "after_commit")
+def _poster_cleanup_after_commit(sess) -> None:
+    keys = sess.info.pop(_POSTER_KEY, None)
+    if keys:
+        _delete_posters(keys)
+
+
+@event.listens_for(Session, "after_soft_rollback")
+def _poster_cleanup_cancel(sess, previous_transaction) -> None:
+    sess.info.pop(_POSTER_KEY, None)         # rolled back: the row still points at the file, so keep it
+
+
+def _delete_posters(keys: set) -> None:
+    import re
+    from app.services import cms_media_service as media
+    for k in keys:
+        if isinstance(k, str) and re.fullmatch(r"[a-f0-9]{32}", k):
+            (media.root() / k).unlink(missing_ok=True)
 
 
 async def revoke_object(db: AsyncSession, obj: M51StorageObject) -> int:

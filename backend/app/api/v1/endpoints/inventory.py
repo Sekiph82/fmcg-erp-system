@@ -1,5 +1,5 @@
 import logging
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -306,20 +306,34 @@ async def delete_movement(
 
 # ── Business operation endpoints ───────────────────────────────────────────────
 
+def _idem(req, header_key) -> None:
+    """M52.S01.T003: the Idempotency-Key header fills the body field (direct calls leave the Header default object: ignored)."""
+    if not req.idempotency_key and isinstance(header_key, str) and header_key:
+        req.idempotency_key = header_key
+
+
 @router.post("/stock/entry", response_model=StockMovementRead, status_code=201,
              summary="Receive stock into warehouse (IN)")
 async def stock_entry(
     req: StockEntryRequest,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
+    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", min_length=8, max_length=64),
 ):
     """
     Receive goods into a warehouse. Creates a RECEIPT movement and increases
     on-hand stock. Optionally tracks by lot_number and expiry_date.
     """
     _require_warehouse_action(current_user, "receive", req.warehouse_id)
-    movement = await svc.stock_entry(db, req, current_user.id)
-    await db.commit()
+    _idem(req, idempotency_key)
+    try:
+        movement = await svc.stock_entry(db, req, current_user.id)
+        await db.commit()
+    except IntegrityError:         # a concurrent request with the same key won the unique index: answer with its movement
+        await db.rollback()
+        movement = await svc.entry_issue_replay(db, req, current_user.id, MovementType.RECEIPT) if req.idempotency_key else None
+        if movement is None:
+            raise
     return movement
 
 
@@ -329,6 +343,7 @@ async def stock_issue(
     req: StockIssueRequest,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
+    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", min_length=8, max_length=64),
 ):
     """
     Issue goods out of a warehouse. Validates that sufficient stock is available
@@ -336,8 +351,15 @@ async def stock_issue(
     insufficient.
     """
     _require_warehouse_action(current_user, "dispatch", req.warehouse_id)
-    movement = await svc.stock_issue(db, req, current_user.id)
-    await db.commit()
+    _idem(req, idempotency_key)
+    try:
+        movement = await svc.stock_issue(db, req, current_user.id)
+        await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        movement = await svc.entry_issue_replay(db, req, current_user.id, MovementType.ISSUE) if req.idempotency_key else None
+        if movement is None:
+            raise
     return movement
 
 

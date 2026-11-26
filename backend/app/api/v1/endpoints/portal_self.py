@@ -19,6 +19,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.core import external_auth as ext
 from app.db.session import get_db
 from app.models.portal import PortalActivityType, PortalUser, PortalUserRole
@@ -162,7 +163,7 @@ async def signup_request(body: SignupIn, request: Request, db: AsyncSession = De
     from app.core.login_limiter import check_login_allowed, record_login_failure
     from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType
 
-    key = f"portal-signup:{request.client.host if request.client else '-'}"
+    key = f"portal-signup:{rl.client_ip(request)}"
     await check_login_allowed(key)
     await record_login_failure(key)  # every request counts: at most a few per address per window
     email = body.email.strip().lower()

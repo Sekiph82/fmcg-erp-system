@@ -3,12 +3,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { useAuth } from "@/context/AuthContext";
 
 interface Custom { id: string; key: string; name: string; active: boolean; created_by: string; token?: string }
 const err = (e: unknown) => { const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail; return typeof d === "string" ? d : tx("Request failed."); };
 
 export default function MessagingChannelsPage() {
   const [st, setSt] = useState<{ meta: string; slack: string } | null>(null);
+  const { hasExactPermission } = useAuth();
+  const canConfigure = hasExactPermission("crm.edit_all"); // the custom-channel API takes crm.edit_all only
   const [list, setList] = useState<Custom[] | null>(null);
   const [key, setKey] = useState("");
   const [name, setName] = useState("");
@@ -16,8 +19,8 @@ export default function MessagingChannelsPage() {
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
     apiClient.get("/api/v1/crm-channels/status").then((r) => setSt(r.data)).catch(() => undefined);
-    apiClient.get<Custom[]>("/api/v1/crm-channels/custom-channels").then((r) => setList(r.data)).catch(() => setList(null));
-  }, []);
+    if (canConfigure) apiClient.get<Custom[]>("/api/v1/crm-channels/custom-channels").then((r) => setList(r.data)).catch(() => setList(null));
+  }, [canConfigure]);
   useEffect(() => { load(); }, [load]);
 
   async function act(fn: () => Promise<{ data: Custom }>) {

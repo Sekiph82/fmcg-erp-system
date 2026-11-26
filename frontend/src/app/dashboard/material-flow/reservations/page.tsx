@@ -6,6 +6,7 @@ import { useState } from "react";
 import { mfApi, MaterialPickList, Reservation, ReservationStatus } from "@/lib/materialFlow";
 import { wmsApi } from "@/lib/wms";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const STATUS_COLORS: Record<ReservationStatus, string> = {
   ACTIVE: "bg-green-100 text-green-700",
@@ -243,7 +244,7 @@ export default function ReservationsPage() {
                   </select>
                   <input type="number" value={ln.quantity_required} onChange={(e) => setLines((p) => p.map((l, idx) => idx === i ? { ...l, quantity_required: e.target.value } : l))} className="border rounded px-2 py-1.5 text-xs" placeholder={tx("Qty")} />
                   <select value={ln.uom} onChange={(e) => setLines((p) => p.map((l, idx) => idx === i ? { ...l, uom: e.target.value } : l))} className="border rounded px-2 py-1.5 text-xs">
-                    {["KG", "L", "PCS", "CTN"].map((u) => <option key={u}>{u}</option>)}
+                    {["KG", "L", "PCS", "CTN"].map((u) => <option key={u} value={u}>{enumLabel(u)}</option>)}
                   </select>
                 </div>
               ))}

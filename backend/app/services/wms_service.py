@@ -498,6 +498,9 @@ async def submit_count(db: AsyncSession, count: StockCount) -> StockCount:
 async def approve_count(
     db: AsyncSession, count: StockCount, approver_id: uuid.UUID
 ) -> StockCount:
+    # M52.S01.T003: lock the count and re-read its status, so a double click / retry cannot apply the variance twice
+    await db.execute(select(StockCount.id).where(StockCount.id == count.id).with_for_update().execution_options(populate_existing=True))
+    await db.refresh(count, attribute_names=["status"])
     if count.status != StockCountStatus.PENDING_APPROVAL:
         raise HTTPException(422, "Count must be PENDING_APPROVAL to approve")
 

@@ -181,7 +181,7 @@ export default function BrandAssetsPage() {
               { label: tx("Product Name"), key: "product_name", ph: "e.g. POVU AllClean Multi-Purpose Cleaner 1 L Bottle" },
               { label: tx("Product SKU"), key: "product_sku", ph: "e.g. MJ-500" },
               { label: tx("BOM Version"), key: "bom_version", ph: "e.g. v2.1" },
-              { label: tx("File URL"), key: "file_url", ph: "https://files.company.com/…" },
+              { label: tx("File URL"), key: "file_url", ph: "https://files.povu-demo.test/…" },
               { label: tx("Thumbnail URL"), key: "thumbnail_url", ph: "https://…/thumb.png" },
               { label: tx("File Format"), key: "file_format", ph: "PDF | AI | PSD | PNG" },
             ].map(({ label, key, ph }) => (

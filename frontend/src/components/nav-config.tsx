@@ -322,7 +322,7 @@ export const NAV_CONFIG: NavEntry[] = lx(() => [
 
   ws("utility-management", "Utilities","/dashboard/utility-management",
     md("M13 10V3L4 14h7v7l9-11h-7z"),
-    { permission: "utility_management.view", searchHints: [
+    { permission: "utility_management.view&utilities.view", searchHints: [
       { label: tx("Electricity"),         tab: "electricity" },
       { label: tx("Water"),               tab: "water" },
       { label: "ESG",                 tab: "esg" },
@@ -372,7 +372,8 @@ export const NAV_CONFIG: NavEntry[] = lx(() => [
 
   ws("communication","Communication",  "/dashboard/communication",
     md("M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"),
-    { searchHints: [
+    // visible only when one of its tabs is: the same rights as the tabs in app/dashboard/communication/page.tsx
+    { permission: "hr.view|integrations.view|sales.view|notifications.view", searchHints: [
       { label: tx("Chatter"),             tab: "chatter" },
       { label: tx("Calendar"),            tab: "calendar" },
       { label: tx("Notifications"),       tab: "notifications" },

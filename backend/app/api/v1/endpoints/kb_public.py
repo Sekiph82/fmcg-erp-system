@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.models.knowledge_base import KBArticle, KBArticleFeedback
 from app.services.crm_lead_capture_service import ip_hash
@@ -64,7 +65,7 @@ class PublicFeedback(BaseModel):
 async def public_feedback(slug: str, body: PublicFeedback, request: Request, db: AsyncSession = Depends(get_db)):
     a = await _article(db, slug)
     # per-IP limit uses the connection address: behind a reverse proxy set FORWARDED_ALLOW_IPS to that proxy
-    hashed = ip_hash(request.client.host if request.client else "unknown")
+    hashed = ip_hash(rl.client_ip(request))
     now = datetime.now(timezone.utc)
     if hashed:
         recent = (await db.execute(select(func.count()).where(

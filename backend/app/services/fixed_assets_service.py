@@ -199,6 +199,39 @@ def post_depreciation_line(
     return line, event
 
 
+async def post_depreciation_to_gl(db, line: FADepreciationSchedule, posting_date: date, user_id):
+    """M52.S01.T003 Dr depreciation expense / Cr accumulated depreciation through rule fixed_assets/DEPRECIATION_POSTED, once per
+    schedule line (the journal's source id is the line id, so a replay returns the same journal). Without an active rule nothing is
+    booked: refused (422) once finance approved the rule set, logged before that - like every other rule."""
+    from sqlalchemy import select
+    from app.models.finance import AccountingPostingRule, AccountType
+    from app.services.posting_rules_catalog import missing_rule
+    from app.services.sales_service import _post_sales_journal, _require_sales_account_types
+
+    asset = line.asset
+    rule = (await db.execute(select(AccountingPostingRule).where(
+        AccountingPostingRule.source_module == "fixed_assets", AccountingPostingRule.source_event == "DEPRECIATION_POSTED",
+        AccountingPostingRule.is_active.is_(True)).order_by(AccountingPostingRule.priority).limit(1))).scalar_one_or_none()
+    if rule is None:
+        await missing_rule(db, "fixed_assets", "DEPRECIATION_POSTED", f"depreciation of {asset.asset_code}")
+        return None
+    amount = Decimal(line.scheduled_amount or 0)
+    if amount <= 0:
+        return None
+    if not rule.debit_account_id or not rule.credit_account_id:
+        from fastapi import HTTPException
+        raise HTTPException(422, "The depreciation posting rule needs the depreciation expense and accumulated depreciation accounts.")
+    await _require_sales_account_types(db, [(rule.debit_account_id, AccountType.EXPENSE, "depreciation expense"),
+                                            (rule.credit_account_id, AccountType.ASSET, "accumulated depreciation")])
+    return await _post_sales_journal(
+        db, source_event="DEPRECIATION_POSTED", source_id=line.id, source_ref=f"{asset.asset_code} {line.period_start}",
+        entry_date=posting_date, description=f"Depreciation {asset.asset_code} {line.period_start} - {line.period_end}",
+        amount=amount, currency=getattr(asset, "currency", None) or "KES",
+        debit_lines=[(rule.debit_account_id, amount, "Depreciation expense")],
+        credit_lines=[(rule.credit_account_id, amount, "Accumulated depreciation")],
+        user_id=user_id, source_module="fixed_assets", entry_prefix="AUTO-DEP")
+
+
 # ── Capitalization ─────────────────────────────────────────────────────────────
 
 def capitalize_asset(

@@ -20,7 +20,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import Optional
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import clock
@@ -216,12 +216,21 @@ async def send_due_reminders(db: AsyncSession) -> int:
                             .where(Booking.reminder_sent_at.is_(None), MeetingRecord.status == "SCHEDULED",
                                    MeetingRecord.scheduled_at > now.replace(tzinfo=None),
                                    MeetingRecord.scheduled_at <= (now + timedelta(hours=24)).replace(tzinfo=None))
-                            .limit(100))).all()
+                            .order_by(MeetingRecord.scheduled_at).limit(100))).all()
     sent = 0
     for b, m in due:
+        # M52.S01.T003: claim the reminder (flag set + committed) BEFORE sending, so two workers or a crash after a send
+        # never e-mail the visitor twice; a failed send releases the claim for the next tick.
+        got = (await db.execute(update(Booking).where(Booking.id == b.id, Booking.reminder_sent_at.is_(None))
+                                .values(reminder_sent_at=now).returning(Booking.id))).first()
+        if got is None:
+            continue
+        await db.commit()
         accounts = (await db.execute(select(EmailAccount).where(EmailAccount.created_by_id == m.host_id))).scalars().all()
         acc = next((a for a in accounts if mbx.is_connected(a)), None)
         if acc is None:
+            await db.execute(update(Booking).where(Booking.id == b.id).values(reminder_sent_at=None))
+            await db.commit()
             continue
         when = mtg.local(m.scheduled_at, m.time_zone)
         try:
@@ -229,9 +238,13 @@ async def send_due_reminders(db: AsyncSession) -> int:
                            body=f"Hello {b.visitor_name},\n\nThis is a reminder of your meeting on "
                                 f"{when:%A %d %B %Y at %H:%M} ({m.time_zone}).\n{m.meeting_url or ''}\n",
                            thread=None, sent_by=None, link={"linked_module": "meeting", "linked_object_id": m.id})
-        except mbx.MailboxError:
+        except Exception:
+            await db.rollback()
+            await db.execute(update(Booking).where(Booking.id == b.id).values(reminder_sent_at=None))
+            await db.commit()
             continue
-        b.reminder_sent_at, sent = now, sent + 1
+        await db.commit()
+        sent += 1
     return sent
 
 

@@ -1,0 +1,113 @@
+# Background jobs audit (M52.S01.T003)
+
+Scope: every loop started in `backend/app/main.py` (lifespan task names in code font), everything chained from
+`crm-automation` and `hub_tick.py`, and the durable-state handlers that can be hit twice (retry, double click, two workers).
+All workers run all loops (there is no leader), so each job must be safe when N copies tick at the same moment and must
+survive a crash/restart at any point. Verdicts are after the fixes made in this task; "Fixed" lists what changed.
+
+Legend. Claim: how one unit of work is owned. Idempotency: what stops a second side effect. Recovery: what happens to a unit
+left half-done by a crash.
+
+## Lifespan loops
+
+| Loop (task name) | Claim | Idempotency key | Recovery | Batch / fairness | Verdict |
+|---|---|---|---|---|---|
+| `webhook-dispatcher` (`webhook_service.process_pending/retry_deliveries`) | `FOR UPDATE SKIP LOCKED limit 1` per attempt, **one attempt per transaction** | `X-Webhook-Event-Id`; retry lineage `uq_webhook_delivery_attempts_replay_of` | Row stays PENDING/RETRYING, re-sent at least once; exhausted -> DEAD_LETTER -> central dead letter | 50 per tick, oldest first | **Fixed**: was one transaction around N HTTP calls (a NUL in a subscriber response rolled back and re-sent the whole batch). Now commit per attempt, NUL stripped, dead letters recorded. SAFE |
+| `crm-automation` (chain, see below) | each stage isolated | per stage | per stage | per stage | **Fixed**: one failing stage used to starve every stage after it (slack, hub). Stages now run in isolation. SAFE |
+| `mqtt-bridge` | MQTT shared subscription `$share/fmcg-erp` + unique partial index on accepted messages | device+topic+message id | QoS1 acked at buffer time (documented at-most-once) | 10k queue / 64 MiB | SAFE with the default shared group (an empty `MQTT_SHARED_GROUP` makes every worker store every message: do not do that) |
+| `provider-credentials` | none needed (per-process read of DB into settings) | n/a | next 60 s tick | n/a | SAFE |
+| `cbk-rates` | unique `(currency, rate_date)` + `ON CONFLICT DO NOTHING`, 20 % sanity guard | the unique row | rerun | n/a | SAFE (N workers fetch the same page: redundant only). Now goes through `provider_client` (egress guard) |
+| `mailbox-sync` | `pg_advisory_xact_lock` per account / shared mailbox | RFC Message-ID checked inside the lock | cursor advances with the stored messages | all accounts / 5 min | SAFE |
+| `calendar-sync` | **Fixed**: `pg_try_advisory_xact_lock('cal:'||connection)` per pass | Graph `transactionId`; Google has none | link row committed with the connection; failed push retried | all connections / 5 min | Was UNSAFE (no claim; two workers could create two Google events). Now one worker per connection. Residual: no unique constraint on the link tables (lock only) |
+| `booking-reminders` | **Fixed**: atomic `UPDATE ... WHERE reminder_sent_at IS NULL RETURNING`, committed **before** the e-mail; failed send releases the claim | the flag | a crash between claim and send loses one reminder (never duplicates) | 100 per tick, by meeting time | Was UNSAFE (duplicate e-mails, whole batch repeated on any error) -> SAFE |
+| `quota-snapshots` | **Fixed**: `pg_advisory_xact_lock('quota-snapshots')` | latest `taken_at` | rerun | all open quotas / 6 h | Was UNSAFE-minor (duplicate snapshot rows) -> SAFE |
+| `call-transcription` | **Fixed**: `FOR UPDATE SKIP LOCKED limit 1` per row, committed per row; any exception counts an attempt (FAILED at 3) | status + attempts | stays PENDING | 5 per tick | Was UNSAFE (a commit released the locks of the other 4 rows so two workers paid for the same recordings; unexpected errors retried forever) -> SAFE. Residual: request-driven `transcripts.py` job that crashes after its PENDING commit needs a sweeper (open, see below) |
+| `chat-purge` | none needed | idempotent deletes | rerun | daily | SAFE |
+| `approval-notifier` | **Fixed**: `pg_advisory_xact_lock('approval:'||entry)` around check+insert | `reference_id = id@updated_at` | commit per entry | 200 rows / entry | Was UNSAFE-minor (duplicate bell items) -> SAFE |
+
+## Chained from `crm-automation` (every 15 s, each stage now isolated)
+
+| Job | Claim | Idempotency key | Recovery | Verdict |
+|---|---|---|---|---|
+| `crm_automation_service.enqueue` | `ON CONFLICT DO NOTHING` on `uq_crm_automation_rule_event` | `rule:event:history` | single txn | SAFE |
+| `crm_automation_service.process` | `SKIP LOCKED limit 50`, action + DONE in one txn | same | atomic | SAFE (DB-only actions) |
+| `crm_workflow_service.enqueue/process/advance` | `ON CONFLICT` on `uq_crm_workflow_run_event`; `SKIP LOCKED limit 50` | `event_key` | WAITING/RUNNING re-picked by `resume_at` | SAFE (a record over its hourly cap is dropped, not deferred: noted) |
+| `audience_sync_service.drain_removals` | per-sync session advisory lock on a dedicated connection | provider add/remove is idempotent | member stays PENDING_REMOVE | SAFE. UNKNOWN syncs need a human (`reconcile`) |
+| `crm_sequence_service.advance` | `SKIP LOCKED` `PER_TICK=100` | outbound dedupe key `seq:<enrolment>:<step>` | atomic | SAFE |
+| `crm_campaign_service.expand_due` | `SKIP LOCKED limit 1` per campaign | `camp:<id>:<email>` | rollback keeps SCHEDULED | SAFE |
+| `crm_outbound_service.deliver_due` | QUEUED->SENDING flip under `SKIP LOCKED`, committed before SMTP | queue dedupe key | SENDING > 15 min -> FAILED (never auto re-sent: SMTP has no key) | SAFE |
+| `social_service.publish_due` loop 1 | `SKIP LOCKED limit 1` per post; SUBMITTING committed before the provider call | `idempotency_key` | stale SUBMITTING -> UNKNOWN (never resubmitted) | SAFE |
+| `social_service.publish_due` loop 2 (native schedule / video) | **Fixed**: ids first, then one locked, re-checked row at a time | same | same | Was UNSAFE (publish() commits, releasing the locks of the rest of the batch: duplicate Facebook/YouTube post) -> SAFE |
+| `social_service.reconcile_due` | `SKIP LOCKED limit 1` | provider ref | stale -> UNKNOWN, now also listed in the dead-letter console | SAFE |
+| `social_listening.poll_due` | none (all workers poll) | `ON CONFLICT DO NOTHING` on network+external id | next tick | SAFE for data; wasteful (N polls) and no error backoff: noted |
+| `messaging_service.slack_tick` | **Fixed**: `SKIP LOCKED limit 1` per delivery, commit per delivery, NUL stripped | `uq_crm_slack_delivery` | at-least-once | Was UNSAFE-lite (HTTP inside one txn; flush error re-sent the batch) -> SAFE. No per-row backoff (attempt cap 5) |
+| `hub_tick._daily` steps | `pg_try_advisory_xact_lock('daily:<step>')` + per-day ledger | ledger + each step's own unique rows | rolled back, retried next tick | SAFE (steps must not commit internally; the stale-ledger note in the audit is harmless because every step is idempotent). `customer_intel.run_daily` only handles the first 2000 customers: fairness gap noted |
+| `hub_tick._payment_attempts` -> `card_payment_service.poll_open` | row lock `FOR UPDATE` per payment; `settlement != NONE` is the claim | `client_ref = card:<tracking>` unique | re-queried next tick | SAFE (N workers re-query the provider: redundant) |
+| `hub_tick._agents` -> `agent_service.tick` | `SKIP LOCKED` + schedule key `sched:{id}:{slot}`; QUEUED->RUNNING committed first; budget lease 900 s with heartbeat | `idempotency_key`, budget key `job:{id}:{attempt}` | `recover()` settles expired leases, requeues or DEAD | SAFE. Open edge: budget `reserve` returns ok=False with no reason on a settled key for the same attempt (job then runs unmetered and is rolled back); see Open items |
+| `hub_tick._warehouse_exports` -> `warehouse_export_service.tick/run_job` | **Fixed**: session advisory lock on its **own** connection | upsert `ON CONFLICT (id)`, watermark per batch | crash drops the connection and so the lock | Was UNSAFE (lock/unlock through a session that commits and swaps pooled connections: lock leak, export stalled up to 30 min) -> SAFE |
+| `hub_tick._sla` -> `service_desk_service.tick` | **Fixed**: `SKIP LOCKED` on the SLA rows, limit 500 | `breached_*` flags | idempotent flag flip | Was UNSAFE-minor (duplicate SLA notices) -> SAFE |
+| `hub_tick._data_sync` -> `data_sync_service.tick` | **Fixed**: claim (`SKIP LOCKED`, `next_run_at` moved and committed) **before** the run | OUT: watermark; IN: `SyncState` hash | a crash skips that slot (at most once per interval) | Was UNSAFE (every worker ran every due sync: duplicate external POSTs, duplicate creates) -> SAFE |
+
+## Durable handlers reachable twice (manual runs, retries, callbacks)
+
+| Handler | Claim / key | Verdict |
+|---|---|---|
+| `inventory_service.stock_entry/issue/transfer/adjust` | advisory lock + `FOR UPDATE`; transfers carry a unique `idempotency_key`; adjust is absolute | SAFE (entry/issue have no client key: a client retry books twice, noted) |
+| `procurement_service.post_grn` and valuation | row locks + GRN status guard + unique posting-event key | SAFE |
+| `sales_service.dispatch_shipment`, finance posting backbone | row locks + unique posting-event / journal keys | SAFE |
+| `material_flow_service` | advisory lock on a mandatory idempotency key + payload-mismatch 409 | SAFE |
+| M-Pesa callback (`integrations.py` -> `mpesa_daraja_service` -> `payment_link_service`) | unique `checkout_request_id`; collection `client_ref` unique; status guard | SAFE for duplicates (recovery gap below) |
+| Card IPN (`card_payment_service`) | row locks, `settlement` claim, status re-queried from provider | SAFE |
+| e-Sign webhooks / send | envelope lock, unique event key, CLAIMED row before the call | SAFE |
+| `wms_service.approve_count` | **Fixed**: count row locked and status re-read | Was UNSAFE (double click applied the variance twice) |
+| `fixed_assets` depreciation post | **Fixed**: planned lines locked (`FOR UPDATE`, re-read) | Was UNSAFE (duplicate events, lost update on accumulated depreciation). Still creates no GL journal (open) |
+| `commissions_service.approve_txn/reject_txn` | **Fixed**: only PENDING can be approved/rejected | Was UNSAFE (a PAID txn could be flipped back) |
+
+## Follow-up fixes (second pass, migration `20261202_0086_m52_job_safety`)
+
+| Item | Fix | Verdict now |
+|---|---|---|
+| Commission creation | partial unique index `uq_commission_txn_natural` (order, invoice, rep, distributor, reversal flag; legacy duplicates voided as `VOID_DUPLICATE`, kept as evidence) + `IntegrityError` -> "already calculated"; target actuals row-locked | SAFE |
+| Procurement suggestion convert / execute | group and run rows locked (`FOR UPDATE`, `populate_existing`) and status re-checked | SAFE |
+| Bulk stock import | row key (SKU, warehouse, reference) hashed into `StockMovement.idempotency_key`; `exists_in_db` skips a re-uploaded row | SAFE |
+| Customer / purchase payments | `Idempotency-Key` header or `(invoice, reference)`: under the invoice row lock a replay returns the original payment (409 if the amount differs) | SAFE |
+| `invoice_from_shipment` | shipment row lock; same invoice number returns the original invoice; unique index `uq_invoices_shipment` (created when no legacy duplicates exist) | SAFE |
+| Bank reconciliation | `confirm_suggestion` locks match + line, is idempotent and never double counts an auto-applied match; `run_auto_match` serialised per statement | SAFE |
+| Journal reversal | entry row locked and re-read: one reversal draft | SAFE |
+| Payroll calculate vs approve | run row locked in both; a second approve gets a clean 422 | SAFE |
+| Subscription generation | per-template lock; a FAILED day log is reused on retry (no more unique-violation loop); GENERATED day returns the original; one bad template no longer aborts the run | SAFE |
+| M-Pesa pending pushes | hub tick `m52_reconcile.mpesa_pending_tick` queries Daraja (simulator in local mode), settles through the payment-link path; a late SUCCESS after CANCELLED/FAILED is honoured | SAFE |
+| e-Sign stuck envelopes | hub tick `esign_open_tick` reconciles OPEN envelopes older than 5 min | SAFE |
+| Media jobs | `recover_stale` + `run_pending` scheduled from the hub tick | SAFE |
+| Social listening | exponential error backoff per channel (cap 6 h) | SAFE for data; every worker still polls each channel (quota, not correctness) |
+| Webhook fairness | `WEBHOOK_PER_SUBSCRIBER_TICK_CAP` (default 10) deliveries per subscriber per dispatcher tick | SAFE |
+| Dead letters | M-Pesa status-query and e-sign reconcile failures are recorded with replayers (both are reads); an unknown M-Pesa callback and a failed STK push are recorded `UNKNOWN_OUTCOME` and are reconcile-only (replay could prompt/charge twice) | SAFE |
+| Poster file on revoke | deleted in an `after_commit` hook, cancelled on rollback | SAFE |
+| Agent budget settled key | refused with a reason (`settled`) and the job is requeued as the next attempt, never run unmetered | SAFE |
+
+## Close-out fixes (third pass, same migration `20261202_0086`)
+
+| Item | Fix | Verdict now |
+|---|---|---|
+| Request-driven transcript jobs stranded PENDING | `transcription_pipeline_service.sweep_stale` runs in the existing transcription tick: PENDING with no update for 15 min becomes FAILED/STALLED (retryable) under `SKIP LOCKED` | SAFE |
+| Poison agent job | an exception escaping `execute_job` counts an attempt, backs off (60 s x n) and past `MAX_ATTEMPTS` fails the job and records it in the dead letters as UNKNOWN_OUTCOME (reconcile-only: the run may have partly happened) | SAFE |
+| One RUNNING job per agent | partial unique index `uq_ai_agent_one_running`; the tick treats the `IntegrityError` as "another worker got it" (skipped with a notice if legacy data already violates it) | SAFE |
+| `customer_intel.run_daily` | keyset batches (`id > last`, 500 per page, optional total `limit`), every active customer covered | SAFE |
+| `poll_due` claims | per channel: row lock + re-check + `last_polled_at` stamped and committed before the provider call, so N workers poll each channel once per interval | SAFE |
+| Fixed-asset depreciation | `fixed_assets/DEPRECIATION_POSTED` catalog rule (Dr 5620 depreciation expense, Cr 1590 accumulated depreciation; accounts added to the seed and created on first proposal); journal keyed on the schedule line id (once per line); no active rule = nothing booked (refused 422 once finance approved the rule set, logged before); ledger posts first in a savepoint so a refusal leaves the line PLANNED | SAFE |
+| `stock_entry` / `stock_issue` | optional `idempotency_key` (body field or `Idempotency-Key` header) stored on `StockMovement.idempotency_key`; replay returns the original, a different movement under the same key is 409, a concurrent loser of the unique index answers with the winner | SAFE |
+| Workflow hourly cap | a run over the cap is stored with `created_at = resume_at` = the first moment the rolling hour has room (cap-th latest run + 1 h), so deferred runs are spaced; beyond 24 h the event is dropped | SAFE |
+
+## Open items
+
+None confirmed. Design notes, not defects: bulk import is idempotent per row key (SKU, warehouse, reference), not per file checksum, so a
+changed reference is a new receipt by design; transfers, receipts and issues accept an optional key but do not require one.
+
+## How it is tested
+
+`backend/tests/test_m52_s01_t003_job_claims.py`: two concurrent workers on the same DB deliver each webhook attempt exactly once; a
+failing attempt does not roll back the ones already sent; two workers never run the same scheduled data sync; structural guards
+(claim-one-row loops, isolated stages) and a guard that every lifespan task name appears in this document.
+`backend/tests/test_m52_s01_t003_followups_db.py`: idempotent payment / shipment-invoice replays, stock-import row key, commission uniqueness under 3 concurrent calls, a worker process killed mid-claim (its lock lapses and the row is delivered exactly once), media-job heartbeat lease expiry, M-Pesa and e-sign reconcile ticks, poster deletion only after commit, `check_login_allowed` Retry-After, agent budget settled key.
+`backend/tests/test_m52_s01_t003_closeout_db.py`: transcript sweeper, poison agent job + one-RUNNING index, keyset customer intel, three concurrent workers polling each channel once, depreciation through the rule (none without a rule, once per line, accounts 5620/1590), stock entry/issue replay, deferred workflow runs.
+Rate limiting is covered in `test_m52_s01_t002_rate_limit.py` (shared quota across OS processes and a restart).

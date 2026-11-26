@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 const B = "/api/v1/media-studio";
 type Finding = { level: string; code: string; message: string };
@@ -131,7 +132,7 @@ export default function MediaStudioPage() {
     <section className="border rounded p-3 bg-white space-y-2 text-xs" aria-label={tx("Media jobs")}>
       <h2 className="font-semibold text-sm">{tx("Narration, captions and video tools")}</h2>
       <div className="grid gap-2 sm:grid-cols-4">
-        <select aria-label={tx("Job kind")} className="border rounded px-1" value={job.kind} onChange={(e) => setJob({ ...job, kind: e.target.value })}>{["NARRATION", "CAPTIONS", "POSTER", "TRIM", "TRANSCODE"].map((k) => <option key={k}>{k}</option>)}</select>
+        <select aria-label={tx("Job kind")} className="border rounded px-1" value={job.kind} onChange={(e) => setJob({ ...job, kind: e.target.value })}>{["NARRATION", "CAPTIONS", "POSTER", "TRIM", "TRANSCODE"].map((k) => <option key={k} value={k}>{enumLabel(k)}</option>)}</select>
         {job.kind !== "NARRATION" && <select aria-label={tx("Source media")} className="border rounded px-1 sm:col-span-2" value={job.source} onChange={(e) => setJob({ ...job, source: e.target.value })}><option value="">{tx("Pick a ready media file")}</option>
           {objs.filter((o) => o.status === "READY" && (o.mime.startsWith("video/") || o.mime.startsWith("audio/"))).map((o) => <option key={o.id} value={o.id}>{o.file_name} ({mb(o.size)})</option>)}</select>}
         {(job.kind === "NARRATION" || job.kind === "CAPTIONS") && <select aria-label={tx("Language")} className="border rounded px-1" value={job.locale} onChange={(e) => setJob({ ...job, locale: e.target.value })}>

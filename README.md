@@ -7,7 +7,7 @@ Enterprise ERP/MES platform for FMCG factory operations, inventory, production, 
 | Layer | Technology |
 | --- | --- |
 | Backend | FastAPI, async SQLAlchemy, asyncpg |
-| Frontend | Next.js 14, TypeScript, Tailwind |
+| Frontend | Next.js 16, TypeScript, Tailwind |
 | Database | PostgreSQL 16 |
 | Cache | Redis |
 | Container | Docker Compose |
@@ -132,3 +132,11 @@ docker-compose.prod.yml  Production Compose file
 .env.development.example Development environment template
 .env.production.example  Production environment template
 ```
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): modules, route prefixes, provider egress, simulators, i18n, storage, jobs
+- [docs/api/openapi.json](docs/api/openapi.json): OpenAPI export of the running app
+- [docs/ROLE_MATRIX.md](docs/ROLE_MATRIX.md): seeded roles and permission modules
+- [docs/CONNECTORS.md](docs/CONNECTORS.md): connector contract index, activation runbook, troubleshooting
+- [docs/DEPENDENCIES_SBOM.md](docs/DEPENDENCIES_SBOM.md): dependency inventory, SBOM, vulnerability and licence review

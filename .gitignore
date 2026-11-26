@@ -74,3 +74,4 @@ scripts/graphify-out/
 
 # per-run Next build/dev output dirs (NEXT_DIST_DIR=.next-<tag>)
 frontend/.next-*/
+coordination/milestones/M52/personas/results/shots/

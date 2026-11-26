@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.core.auth_cookies import set_auth_cookie, set_refresh_cookie
 from app.core.config import settings
@@ -40,10 +41,7 @@ MAX_ATTEMPTS = 5
 
 
 def _ip(request: Request) -> Optional[str]:
-    forwarded = request.headers.get("X-Forwarded-For")
-    return forwarded.split(",")[0].strip() if forwarded else (
-        request.client.host if request.client else None
-    )
+    return rl.client_ip(request) if request.client else None   # M52.S01.T002: XFF only from TRUSTED_PROXIES
 
 
 async def _required_enrollment_context(db: AsyncSession, token: str):
@@ -370,7 +368,7 @@ async def disable_2fa(
 
 # ── POST /auth/2fa/login-verify ───────────────────────────────────────────────
 
-@router.post("/login-verify")
+@router.post("/login-verify", dependencies=[Depends(rl.limit_dep("otp_ip", 60, critical=True))])
 async def login_verify_2fa(
     body: TwoFALoginVerifyRequest,
     request: Request,
@@ -498,7 +496,7 @@ async def regenerate_recovery_codes(
 
 # ── POST /auth/2fa/use-recovery-code ─────────────────────────────────────────
 
-@router.post("/use-recovery-code")
+@router.post("/use-recovery-code", dependencies=[Depends(rl.limit_dep("otp_ip", 60, critical=True))])
 async def use_recovery_code(
     body: UseRecoveryCodeRequest,
     request: Request,
@@ -562,7 +560,8 @@ async def use_recovery_code(
 
 # ── POST /auth/2fa/resend-otp ────────────────────────────────────────────────
 
-@router.post("/resend-otp", response_model=OTPResendResponse)
+@router.post("/resend-otp", response_model=OTPResendResponse,
+             dependencies=[Depends(rl.limit_dep("otp_ip", 60, critical=True))])
 async def resend_otp(
     body: OTPResendRequest,
     request: Request,

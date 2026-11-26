@@ -10,10 +10,11 @@ import json
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import social_service as ss
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(rl.limit_dep("tiktok_hook", 600))])
 
 
 @router.post("")

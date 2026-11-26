@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Stage = { id: string; name: string; status: string; pauses_sla: boolean; tickets?: { id: string; ticket_no: string; priority: string }[] };
 type Pipeline = { id: string; name: string; is_default: boolean; stages: Stage[] };
@@ -53,7 +54,7 @@ export default function HelpdeskPipelinesPage() {
         {stages.map((s, i) => (
           <div key={s.id} className="flex gap-2 text-xs">
             <input aria-label={tx("Stage {i} name", { i: i + 1 })} className="border rounded px-1" required maxLength={100} value={s.name} onChange={(e) => setStages(stages.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} />
-            <select aria-label={tx("Stage {i} status", { i: i + 1 })} className="border rounded px-1" value={s.status} onChange={(e) => setStages(stages.map((x, j) => j === i ? { ...x, status: e.target.value } : x))}>{STATUSES.map((st) => <option key={st}>{st}</option>)}</select>
+            <select aria-label={tx("Stage {i} status", { i: i + 1 })} className="border rounded px-1" value={s.status} onChange={(e) => setStages(stages.map((x, j) => j === i ? { ...x, status: e.target.value } : x))}>{STATUSES.map((st) => <option key={st} value={st}>{enumLabel(st)}</option>)}</select>
             <label className="flex items-center gap-1"><input type="checkbox" checked={s.pauses_sla} onChange={(e) => setStages(stages.map((x, j) => j === i ? { ...x, pauses_sla: e.target.checked } : x))} />{tx("pauses SLA")}</label>
           </div>))}
         <div className="flex gap-2 text-xs">

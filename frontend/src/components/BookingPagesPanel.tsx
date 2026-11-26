@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api";
 import { EntityPicker } from "@/components/EntityPicker";
 import { tx } from "@/lib/i18n/core";
+import { DAYS_SHORT as DAYS } from "@/lib/enum-labels";
 
 interface BookingPage {
   id: string; slug: string; title: string; description: string | null; duration_minutes: number; buffer_before: number;
@@ -12,7 +13,6 @@ interface BookingPage {
   close_time: string; weekdays: number[]; host_ids: string[]; routing: string; platform: string;
   consent_text: string | null; is_active: boolean; public_url: string;
 }
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const BLANK = { slug: "", title: "", description: "", duration_minutes: 30, buffer_before: 0, buffer_after: 10,
   min_notice_hours: 4, max_days_ahead: 30, time_zone: "Africa/Nairobi", open_time: "08:00", close_time: "17:00",
   weekdays: [0, 1, 2, 3, 4], host_ids: [] as string[], routing: "round_robin", platform: "jitsi",

@@ -448,7 +448,7 @@ class eTIMSSubmitIn(_BM):
 
 
 @router.post("/etims/submit", status_code=201,
-             dependencies=[Depends(get_current_user)])
+             dependencies=[Depends(require_permission("payroll_ke", "create"))])
 async def etims_submit(payload: eTIMSSubmitIn, db: AsyncSession = Depends(get_db)):
     """
     Stub: submit invoice to KRA eTIMS.
@@ -516,7 +516,7 @@ class SHIFTierIn(_BM):
 
 
 @router.post("/shif-tiers", status_code=201,
-             dependencies=[Depends(get_current_user)])
+             dependencies=[Depends(require_permission("payroll_ke", "create"))])
 async def create_shif_tier(payload: SHIFTierIn, db: AsyncSession = Depends(get_db)):
     from app.models.payroll_ke import SHIFTier
     tier = SHIFTier(**payload.model_dump())
@@ -547,7 +547,7 @@ async def list_shif_tiers(
 
 
 @router.post("/shif-tiers/seed-defaults",
-             dependencies=[Depends(get_current_user)])
+             dependencies=[Depends(require_permission("payroll_ke", "create"))])
 async def seed_shif_defaults(db: AsyncSession = Depends(get_db)):
     """Seed SHIF 2.75% flat-rate tiers per Kenya Finance Act 2023."""
     from app.models.payroll_ke import SHIFTier

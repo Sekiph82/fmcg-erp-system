@@ -126,7 +126,18 @@ async def _data_sync(db) -> None:
     await data_sync_service.tick(db)
 
 
-JOBS = [_daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync]
+async def _reconcile(db) -> None:
+    """M52.S01.T003: scheduled reconcile of M-Pesa pushes, e-sign envelopes and stale media jobs (each isolated)."""
+    from app.services import m52_reconcile as rc
+    for name, fn in (("mpesa", rc.mpesa_pending_tick), ("esign", rc.esign_open_tick), ("media", rc.media_recovery_tick)):
+        try:
+            await fn(db)
+        except Exception:
+            await db.rollback()
+            logger.exception("reconcile %s failed", name)
+
+
+JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync]
 
 
 async def tick() -> None:

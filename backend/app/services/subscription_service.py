@@ -337,19 +337,24 @@ async def generate_order(
     user_id: Optional[uuid.UUID],
     system_initiated: bool = True,
 ) -> SubscriptionGenerationLog:
+    # M52.S01.T003: serialise per template; a day that already generated is returned as is (idempotent), and a day whose log is
+    # FAILED is retried by REUSING that row (uq_sub_gen_template_date used to make it fail on every later run, forever)
+    await db.execute(select(SubscriptionTemplate.id).where(SubscriptionTemplate.id == template.id).with_for_update())
+    prior = (await db.execute(select(SubscriptionGenerationLog).where(
+        SubscriptionGenerationLog.template_id == template.id, SubscriptionGenerationLog.scheduled_date == target_date))).scalars().first()
+    if prior is not None and prior.generation_status != GenerationStatus.FAILED.value:
+        await db.rollback()
+        return prior
     ok, errors, warnings = await _validate_before_generation(db, template, target_date)
 
     if not ok and not (req and req.force):
-        log = SubscriptionGenerationLog(
-            template_id=template.id,
-            scheduled_date=target_date,
-            actual_generation_date=datetime.utcnow(),
-            generation_status=GenerationStatus.FAILED.value,
-            failure_reason="; ".join(errors),
-            validation_warnings=warnings or None,
-            generated_by_system=system_initiated,
-            generated_by_user_id=user_id,
-        )
+        log = prior or SubscriptionGenerationLog(template_id=template.id, scheduled_date=target_date)
+        log.actual_generation_date = datetime.utcnow()
+        log.generation_status = GenerationStatus.FAILED.value
+        log.failure_reason = "; ".join(errors)
+        log.validation_warnings = warnings or None
+        log.generated_by_system = system_initiated
+        log.generated_by_user_id = user_id
         db.add(log)
         await db.commit()
         await db.refresh(log)
@@ -387,17 +392,15 @@ async def generate_order(
         else GenerationStatus.GENERATED.value
     )
 
-    log = SubscriptionGenerationLog(
-        template_id=template.id,
-        generated_so_id=so.id,
-        scheduled_date=target_date,
-        actual_generation_date=datetime.utcnow(),
-        generation_status=gen_status,
-        validation_warnings=warnings or None,
-        generated_by_system=system_initiated,
-        generated_by_user_id=user_id,
-        notes=req.notes if req else None,
-    )
+    log = prior or SubscriptionGenerationLog(template_id=template.id, scheduled_date=target_date)
+    log.generated_so_id = so.id
+    log.actual_generation_date = datetime.utcnow()
+    log.generation_status = gen_status
+    log.failure_reason = None
+    log.validation_warnings = warnings or None
+    log.generated_by_system = system_initiated
+    log.generated_by_user_id = user_id
+    log.notes = req.notes if req else None
     db.add(log)
 
     next_date = _calculate_next_generation_date(template, target_date)
@@ -440,7 +443,12 @@ async def run_scheduled_generation(db: AsyncSession) -> Dict[str, Any]:
     results = {"generated": 0, "skipped": 0, "failed": 0}
     for tmpl in templates:
         target = tmpl.next_generation_date or today
-        log = await generate_order(db, tmpl, target, None, None, system_initiated=True)
+        try:
+            log = await generate_order(db, tmpl, target, None, None, system_initiated=True)
+        except Exception:      # one bad template must not stop the others
+            await db.rollback()
+            results["failed"] += 1
+            continue
         if log.generation_status == GenerationStatus.GENERATED.value:
             results["generated"] += 1
         elif log.generation_status == GenerationStatus.FAILED.value:

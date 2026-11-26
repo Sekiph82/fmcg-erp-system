@@ -1,0 +1,53 @@
+{
+ "scale": 1.0,
+ "requested": {
+  "contacts": 100000,
+  "customers": 25000,
+  "orders": 250000,
+  "stock_movements": 500000,
+  "web_events": 500000,
+  "crm_records": 50000,
+  "crm_activities": 500000,
+  "jobs": 10000,
+  "products": 400,
+  "warehouses": 8
+ },
+ "counts": {
+  "products": 401,
+  "warehouses": 8,
+  "stocks": 3200,
+  "customers": 25002,
+  "crm_contacts": 100000,
+  "sales_orders": 250000,
+  "so_lines": 500000,
+  "invoices": 250000,
+  "stock_movements": 500000,
+  "web_events": 500000,
+  "crm_records": 50000,
+  "crm_activities": 500000,
+  "ai_agent_jobs": 10000
+ },
+ "sums": {
+  "invoice_total": "1013550000.0000",
+  "invoice_paid": "506050000.0000",
+  "stock_on_hand": "3200000.000",
+  "movement_qty": "12249776.000",
+  "so_line_qty": "2750000.000"
+ },
+ "step_seconds": {
+  "products": 0.0,
+  "warehouses": 0.0,
+  "stocks": 0.4,
+  "customers": 0.8,
+  "crm_contacts": 1.5,
+  "sales_orders": 22.5,
+  "so_lines": 62.1,
+  "invoices": 14.8,
+  "stock_movements": 125.1,
+  "web_events": 8.1,
+  "crm_records": 2.3,
+  "crm_activities": 13.6,
+  "ai_agent_jobs": 0.2
+ },
+ "total_seconds": 254.6
+}

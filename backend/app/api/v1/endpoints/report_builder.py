@@ -241,7 +241,7 @@ async def list_ai_recs(status: Optional[str] = None, db: AsyncSession = Depends(
 
 
 @router.patch("/ai/recommendations/{rec_id}", response_model=RBAIRecOut,
-              dependencies=[Depends(require_permission("reports", "view"))])
+              dependencies=[Depends(require_permission("reports", "edit"))])
 async def ack_ai_rec(rec_id: UUID, data: RBAIRecAck, db: AsyncSession = Depends(get_db)):
     obj = await svc.ack_ai_rec(db, rec_id, data)
     if not obj:

@@ -385,7 +385,9 @@ async def post_depreciation(
     )
     if payload.asset_ids:
         q = q.where(FADepreciationSchedule.asset_id.in_(payload.asset_ids))
-    result = await db.execute(q)
+    # M52.S01.T003: lock the planned lines and re-read them, so two concurrent posts cannot book the same line twice
+    result = await db.execute(q.order_by(FADepreciationSchedule.id).with_for_update(of=FADepreciationSchedule)
+                              .execution_options(populate_existing=True))
     lines = result.scalars().all()
 
     total_amount = Decimal("0")
@@ -395,13 +397,16 @@ async def post_depreciation(
 
     for line in lines:
         try:
-            updated_line, event = svc.post_depreciation_line(line, posting_date)
+            async with db.begin_nested():
+                if not payload.dry_run:        # ledger first: a refused posting leaves the schedule line PLANNED
+                    await svc.post_depreciation_to_gl(db, line, posting_date, current_user.id)
+                updated_line, event = svc.post_depreciation_line(line, posting_date)
             total_amount += updated_line.posted_amount or Decimal("0")
             posted_count += 1
             if not payload.dry_run:
                 db.add(event)
         except Exception as e:
-            failed.append(f"{line.asset_id}: {e}")
+            failed.append(f"{line.asset_id}: {getattr(e, 'detail', e)}")
 
     if not payload.dry_run:
         await db.commit()

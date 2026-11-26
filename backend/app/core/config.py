@@ -1,6 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import field_validator, model_validator
-from typing import List
+from typing import List, Optional
 import json
 import math
 
@@ -61,6 +61,10 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://erp_user:changeme@localhost:5432/fmcg_erp"
     REDIS_URL: str = "redis://localhost:6379/0"
     REDIS_PASSWORD: str = ""  # required in production; empty = no auth (dev only)
+    # M52.S01.T002 shared rate limiter. TRUSTED_PROXIES: comma-separated CIDRs whose X-Forwarded-For is believed.
+    # RATE_LIMIT_FAIL_CLOSED: None = on in production only; critical endpoints answer 503 (never allow) when Redis is down.
+    TRUSTED_PROXIES: str = ""
+    RATE_LIMIT_FAIL_CLOSED: Optional[bool] = None
 
     # Request timeout
     REQUEST_TIMEOUT_SECONDS: int = 120  # recommended: 60 in production
@@ -75,6 +79,7 @@ class Settings(BaseSettings):
     # Every API worker polls; delivery rows use SKIP LOCKED for safe sharing.
     WEBHOOK_DISPATCH_INTERVAL_SECONDS: float = 5.0
     WEBHOOK_DISPATCH_BATCH_SIZE: int = 50
+    WEBHOOK_PER_SUBSCRIBER_TICK_CAP: int = 10   # M52.S01.T003 fairness: deliveries per subscriber per dispatcher tick
 
     # Document binaries use a persistent local volume by default. Downloads
     # remain quarantined until a configured malware scanner reports CLEAN.

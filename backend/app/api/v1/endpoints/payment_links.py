@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.core.access_control import require_any_permission
 from app.core.config import settings
 from app.core.deps import get_current_user, get_db
@@ -26,7 +27,7 @@ from app.services import card_payment_service as cards
 from app.services import payment_link_service as pls
 
 router = APIRouter(dependencies=[Depends(require_any_permission(("sales.create", "finance.create", "sales.view", "finance.view")))])
-public = APIRouter()
+public = APIRouter(dependencies=[Depends(rl.limit_dep("payment_link_pub", 120, critical=True))])
 WRITE = ("sales.create", "finance.create")
 REFUND_REQ = ("finance.create", "finance.edit")
 FIN_APPROVE = ("finance.approve",)

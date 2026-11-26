@@ -29,9 +29,13 @@ export default function PipelineBoardPage() {
 
   useEffect(() => { if (pipelineId) load(); }, [pipelineId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const handleDrop = async (e: React.DragEvent, targetStageId: string) => {
+  const handleDrop = (e: React.DragEvent, targetStageId: string) => {
     e.preventDefault();
-    const recordId = e.dataTransfer.getData("recordId");
+    return moveRecord(e.dataTransfer.getData("recordId"), targetStageId);
+  };
+
+  // Shared by drag-and-drop and the keyboard "Move to stage" select (WCAG 2.5.7 dragging alternative).
+  const moveRecord = async (recordId: string, targetStageId: string) => {
     if (!recordId || movingId) return;
     const record = records.find(r => r.id === recordId);
     if (record?.access?.can_edit === false) return;
@@ -130,6 +134,14 @@ export default function PipelineBoardPage() {
                         <div className="text-xs text-gray-400">{rec.expected_close_date}</div>
                       )}
                     </div>
+                    {rec.access?.can_edit !== false && (
+                      <select aria-label={`${tx("Move to stage")}: ${rec.company_name}`} value={rec.stage_id ?? ""} disabled={!!movingId}
+                        onChange={(e) => e.target.value && e.target.value !== rec.stage_id && moveRecord(rec.id, e.target.value)}
+                        className="mt-2 w-full border rounded px-1 py-1 text-xs bg-white">
+                        {!rec.stage_id && <option value="">{tx("Move to stage")}…</option>}
+                        {stages.filter(st => st.stage_type !== "TERMINAL").map(st => <option key={st.id} value={st.id}>{st.stage_name}</option>)}
+                      </select>
+                    )}
                     <Link href={`/dashboard/crm/records/${rec.id}`}
                       className="block text-center text-xs text-blue-600 hover:underline mt-2 pt-1 border-t">
                       {tx("View")}

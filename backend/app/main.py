@@ -28,6 +28,7 @@ from app.core.observability import (
     metrics_snapshot,
     record_request,
 )
+from app.core import correlation
 from app.core.security_headers import SecurityHeadersMiddleware
 from app.db.seed import seed_admin, seed_management_users
 from app.db.session import AsyncSessionLocal
@@ -37,6 +38,7 @@ from app.services.crm_automation_service import run_crm_automation
 import app.models  # noqa: F401 - ensure all models are registered
 
 configure_logging(settings.ENVIRONMENT)
+correlation.install_log_filter()
 init_error_tracking(settings.ERROR_TRACKING_DSN, settings.ENVIRONMENT)
 logger = logging.getLogger(__name__)
 
@@ -152,7 +154,7 @@ app = FastAPI(
 
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(InputSanitizerMiddleware)
-app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)  # M52: level 9 (default) cost 3.3 ms vs 1.1 ms per 85 KB body for +0.8% size
 
 app.add_middleware(
     CORSMiddleware,
@@ -171,7 +173,7 @@ _NO_TIMEOUT_PATHS = {"/live", "/ready", "/health", "/metrics"}
 @app.middleware("http")
 async def add_process_time_header(request: Request, call_next):
     t0 = time.monotonic()
-    request_id = request.headers.get(REQUEST_ID_HEADER) or str(uuid.uuid4())
+    request_id = correlation.set_id(request.headers.get(REQUEST_ID_HEADER))   # M52.S01.T004 validated, ContextVar-carried
     request.state.request_id = request_id
 
     timeout = (
@@ -204,6 +206,7 @@ async def add_process_time_header(request: Request, call_next):
                 "error": "request_timeout",
                 "detail": f"Request exceeded the {timeout}s timeout limit.",
                 "path": request.url.path,
+                "correlation_id": request_id,
             },
             headers={REQUEST_ID_HEADER: request_id},
         )
@@ -235,6 +238,7 @@ async def add_process_time_header(request: Request, call_next):
                 "error": "internal_server_error",
                 "detail": "An unexpected error occurred.",
                 "path": request.url.path,
+                "correlation_id": request_id,
             },
             headers={REQUEST_ID_HEADER: request_id},
         )
@@ -260,6 +264,8 @@ async def add_process_time_header(request: Request, call_next):
 
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
+from app.core.route_cache import install as _install_route_cache  # M52: memoise FastAPI included-router matching (3k routes)
+_install_route_cache()
 register_handlers(app)
 from app.core.log_redaction import install as _install_log_redaction  # noqa: E402
 _install_log_redaction()   # voice callback ?token= never reaches the access log (M44.S01.T014)

@@ -9,6 +9,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import crm_document_service as docs
 
@@ -63,7 +64,7 @@ async def shared_document_viewed(token: str, request: Request, db: AsyncSession 
     except docs.LinkGone:
         raise HTTPException(404, GONE)
     await _unlock(link, request)
-    client = request.client.host if request.client else ""
+    client = rl.client_ip(request)
     counted = await docs.record_view(db, link, docs.viewer_hash(link.id, client, request.headers.get("user-agent", "")))
     await db.commit()
     return {"recorded": counted}
@@ -130,7 +131,7 @@ async def shared_document_decision(token: str, body: DecisionIn, request: Reques
     try:
         link = await docs.resolve(db, token, for_update=True)
         await _unlock(link, request)
-        client = request.client.host if request.client else ""
+        client = rl.client_ip(request)
         rec = await docs.decide(db, link, decision=body.decision, signer_name=body.signer_name.strip(),
                                 signer_email=str(body.signer_email), seen_hash=body.document_hash, reason=body.reason,
                                 code=body.code,

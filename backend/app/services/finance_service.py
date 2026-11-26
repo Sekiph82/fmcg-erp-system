@@ -170,6 +170,8 @@ async def create_reversal_journal(
     user_id: uuid.UUID,
     description: Optional[str] = None,
 ) -> JournalEntry:
+    # M52.S01.T003: lock the entry and re-read it, so two concurrent reversals cannot both create a draft
+    await db.refresh(entry, ["reversed_by_entry_id", "is_posted"], with_for_update=True)
     if not entry.is_posted:
         raise ValueError("Only posted journal entries can be reversed")
     if entry.reversed_by_entry_id:
@@ -1253,15 +1255,16 @@ async def payment_channel_breakdown(
     ]
 
 
-async def outstanding_receivables(db: AsyncSession) -> List[ReceivableRow]:
+async def outstanding_receivables(db: AsyncSession, skip: int = 0, limit: int = 500) -> List[ReceivableRow]:
     from app.models.sales import InvoiceStatus, Customer
     from datetime import date as date_cls
     today = date_cls.today()
     result = await db.execute(
         select(Invoice)
-        .options(selectinload(Invoice.customer), selectinload(Invoice.so))
+        .options(selectinload(Invoice.customer))
         .where(Invoice.status.in_([InvoiceStatus.ISSUED, InvoiceStatus.PARTIALLY_PAID, InvoiceStatus.OVERDUE]))
-        .order_by(Invoice.due_date)
+        .order_by(Invoice.due_date, Invoice.id)
+        .offset(skip).limit(limit)      # M52.S01.T005: was unbounded (250k invoices = 20 MB, 20 s)
     )
     invoices = list(result.scalars().all())
     rows = []

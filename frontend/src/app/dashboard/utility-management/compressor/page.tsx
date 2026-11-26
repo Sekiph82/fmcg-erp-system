@@ -36,6 +36,7 @@ import {
 } from "@/lib/compressor";
 import { importApi, type ImportResult } from "@/lib/importApi";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 // ── Palette ─────────────────────────────────────────────────────────────────
 const SKY    = "#38bdf8";
@@ -790,7 +791,7 @@ export default function CompressorPage() {
                   onChange={e => fSet("status", e.target.value)}
                   className="w-full bg-slate-700 border border-slate-600 rounded px-3 py-2 text-sm text-white">
                   {(["RUNNING","STANDBY","FAULT","MAINTENANCE"] as CompressorStatus[]).map(s => (
-                    <option key={s}>{s}</option>
+                    <option key={s} value={s}>{enumLabel(s)}</option>
                   ))}
                 </select>
               </div>
@@ -855,7 +856,7 @@ export default function CompressorPage() {
                     onChange={e => fSet("dryer_status", e.target.value || undefined)}
                     className="w-full bg-slate-700 border border-slate-600 rounded px-2 py-1.5 text-sm text-white">
                     <option value="">—</option>
-                    {["ON","OFF","FAULT","BYPASS"].map(s => <option key={s}>{s}</option>)}
+                    {["ON","OFF","FAULT","BYPASS"].map(s => <option key={s} value={s}>{enumLabel(s)}</option>)}
                   </select>
                 </div>
                 {[

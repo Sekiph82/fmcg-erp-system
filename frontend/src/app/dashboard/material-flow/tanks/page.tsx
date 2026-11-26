@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { mfApi, TankOccupancy, TankStatus, QualityStatus, TANK_STATUS_COLORS, QUALITY_STATUS_COLORS } from "@/lib/materialFlow";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 function TankCard({ tank, onUpdate }: { tank: TankOccupancy; onUpdate: (id: string, d: object) => void }) {
   const fillPct = tank.fill_pct ?? (tank.capacity_max ? (tank.quantity_current / tank.capacity_max) * 100 : 0);
@@ -154,7 +155,7 @@ export default function TanksPage() {
             <div>
               <label className="block text-xs font-medium text-gray-600 mb-1">UOM</label>
               <select value={form.uom} onChange={(e) => setForm((p) => ({ ...p, uom: e.target.value }))} className="w-full border rounded px-3 py-2 text-sm">
-                {["KG", "L", "MT", "PCS"].map((u) => <option key={u}>{u}</option>)}
+                {["KG", "L", "MT", "PCS"].map((u) => <option key={u} value={u}>{enumLabel(u)}</option>)}
               </select>
             </div>
             <div className="flex gap-2 justify-end pt-2">

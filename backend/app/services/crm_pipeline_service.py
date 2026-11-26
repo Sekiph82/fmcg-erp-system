@@ -3,7 +3,6 @@ import uuid
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Optional, List
-from collections import defaultdict
 
 from sqlalchemy import select, func, and_, or_
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -486,13 +485,11 @@ async def get_dashboard(db: AsyncSession) -> dict:
         select(func.coalesce(func.sum(CRMRecord.expected_revenue), 0)).where(CRMRecord.status == CRMStatus.OPEN)
     )).scalar() or Decimal("0")
 
-    weighted_rows = (await db.execute(
-        select(CRMRecord.expected_revenue, CRMRecord.probability_pct).where(CRMRecord.status == CRMStatus.OPEN)
-    )).all()
-    weighted = sum(
-        (Decimal(str(r[0] or 0))) * (Decimal(str(r[1] or 0))) / 100
-        for r in weighted_rows
-    )
+    # M52.S01.T005: aggregate in SQL; was fetching every open record (30k+ rows) just to multiply in Python
+    weighted = (await db.execute(
+        select(func.coalesce(func.sum(func.coalesce(CRMRecord.expected_revenue, 0) * func.coalesce(CRMRecord.probability_pct, 0) / 100), 0))
+        .where(CRMRecord.status == CRMStatus.OPEN)
+    )).scalar() or Decimal("0")
 
     overdue_act = (await db.execute(
         select(func.count(CRMActivity.id)).where(
@@ -555,21 +552,14 @@ async def get_dashboard(db: AsyncSession) -> dict:
 # ── Forecast ──────────────────────────────────────────────────────────────────
 
 async def get_forecast(db: AsyncSession, months_ahead: int = 6, pipeline_id: Optional[str] = None) -> List[dict]:
-    q = (select(CRMRecord.expected_close_date, CRMRecord.expected_revenue, CRMRecord.probability_pct)
-         .where(and_(CRMRecord.status == CRMStatus.OPEN, CRMRecord.expected_close_date.isnot(None))))
+    # M52.S01.T005: bucket by month in SQL instead of loading every open record
+    month = func.to_char(CRMRecord.expected_close_date, "YYYY-MM")
+    rev = func.coalesce(CRMRecord.expected_revenue, 0)
+    q = (select(month, func.sum(rev), func.sum(rev * func.coalesce(CRMRecord.probability_pct, 0) / 100), func.count())
+         .where(and_(CRMRecord.status == CRMStatus.OPEN, CRMRecord.expected_close_date.isnot(None))).group_by(month))
     if pipeline_id:
         q = q.where(CRMRecord.pipeline_id == pipeline_id)
-    rows = (await db.execute(q)).all()
-
-    buckets: dict = defaultdict(lambda: {"expected": Decimal("0"), "weighted": Decimal("0"), "count": 0})
-    for r in rows:
-        if r[0]:
-            key = r[0].strftime("%Y-%m")
-            rev = Decimal(str(r[1] or 0))
-            prob = Decimal(str(r[2] or 0))
-            buckets[key]["expected"] += rev
-            buckets[key]["weighted"] += rev * prob / 100
-            buckets[key]["count"] += 1
+    buckets: dict = {k: {"expected": Decimal(str(e)), "weighted": Decimal(str(w)), "count": c} for k, e, w, c in (await db.execute(q)).all()}
 
     today = date.today()
     result = []

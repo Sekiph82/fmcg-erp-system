@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { tpmApi, TPMPromotion, PROMOTION_TYPE_LABEL, PROMOTION_STATUS_BADGE } from "@/lib/tpm";
 import Link from "next/link";
 import { tx } from "@/lib/i18n/core";
+import { MONTHS_SHORT as MONTHS } from "@/lib/enum-labels";
 
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const TYPE_COLORS: Record<string, string> = {
   DISCOUNT:    "bg-blue-500/30 border-blue-500/50",
   FREE_GOODS:  "bg-purple-500/30 border-purple-500/50",

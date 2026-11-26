@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.models.crm import CRMLeadForm
 from app.services import crm_landing_service as lp
@@ -36,7 +37,7 @@ async def show(slug: str, request: Request, visitor: str = Query(..., min_length
                db: AsyncSession = Depends(get_db)):
     page, v = await _resolve(db, slug, visitor)
     v = await lp.seen_variant(db, page, visitor) or v          # a returning visitor keeps the variant first shown
-    await lp.record(db, page, v, visitor, "VIEW", request.client.host if request.client else None)
+    await lp.record(db, page, v, visitor, "VIEW", rl.client_ip(request))
     await db.commit()
     form = await db.get(CRMLeadForm, page.lead_form_id)
     return {"slug": page.slug, "variant": v.key, "headline": v.headline, "body": v.body, "cta_label": v.cta_label,
@@ -53,7 +54,7 @@ async def convert(slug: str, body: ConvertIn, request: Request, db: AsyncSession
     key = v.key if v else "-"
     lead = body.lead.model_copy(update={"landing_page": f"lp:{page.slug}:{key}", "utm_content": body.lead.utm_content or f"variant-{key}"})
     try:
-        sub = await capture.submit(db, form, lead, request.client.host if request.client else None)
+        sub = await capture.submit(db, form, lead, rl.client_ip(request))
     except capture.RateLimited:
         raise HTTPException(429, "Too many submissions; please try again later.")
     except capture.ConsentRequired:

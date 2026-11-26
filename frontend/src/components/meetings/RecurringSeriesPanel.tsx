@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface Attendee { email: string; name?: string; response?: string }
 interface Series {
@@ -155,7 +156,7 @@ export function RecurringSeriesPanel() {
           <div className="grid sm:grid-cols-2 gap-2">
             <label className="text-xs">{tx("Title")}<input className="w-full border rounded px-2 py-1" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tx("POVU AllClean 1 L range review")} /></label>
             <label className="text-xs">{tx("First occurrence (local time)")}<input type="datetime-local" className="w-full border rounded px-2 py-1" value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} /></label>
-            <label className="text-xs">{tx("Time zone")}<select className="w-full border rounded px-2 py-1" value={form.time_zone} onChange={(e) => setForm({ ...form, time_zone: e.target.value })}>{ZONES.map((z) => <option key={z}>{z}</option>)}</select></label>
+            <label className="text-xs">{tx("Time zone")}<select className="w-full border rounded px-2 py-1" value={form.time_zone} onChange={(e) => setForm({ ...form, time_zone: e.target.value })}>{ZONES.map((z) => <option key={z} value={z}>{enumLabel(z)}</option>)}</select></label>
             <label className="text-xs">{tx("Duration (minutes)")}<input type="number" min={5} max={480} className="w-full border rounded px-2 py-1" value={form.duration} onChange={(e) => setForm({ ...form, duration: e.target.value })} /></label>
             <label className="text-xs">{tx("Repeats")}<select className="w-full border rounded px-2 py-1" value={form.freq} onChange={(e) => setForm({ ...form, freq: e.target.value })}>
               <option value="DAILY">{tx("Daily")}</option><option value="WEEKLY">{tx("Weekly")}</option><option value="MONTHLY">{tx("Monthly (same day)")}</option><option value="YEARLY">{tx("Yearly")}</option></select></label>

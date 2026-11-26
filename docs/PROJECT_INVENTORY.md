@@ -1,5 +1,7 @@
 # Project Inventory
 
+> **HISTORICAL SNAPSHOT (generated 2026-05-17).** Counts and versions below are out of date (for example the frontend is Next.js 16 and auth uses PyJWT, not python-jose). Current facts: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Generated: 2026-05-17
 
 ---
@@ -120,7 +122,7 @@ Per-module Pydantic v2 schemas in `backend/app/schemas/`. Key schemas: user (Use
 ## B. Frontend (`frontend/`)
 
 ### Framework
-- Next.js 14 with App Router
+- Next.js 14 with App Router (historical; now 16)
 - TypeScript (strict mode — passes clean)
 - Tailwind CSS
 - Axios for API calls

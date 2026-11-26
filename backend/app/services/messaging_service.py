@@ -292,23 +292,32 @@ async def slack_tick(db: AsyncSession, now: Optional[datetime] = None) -> dict:
             continue                       # no destination for this event type
         await db.execute(insert(SlackDelivery).values(kind=kind, ref=ref, text=text[:1000])
                          .on_conflict_do_nothing(constraint="uq_crm_slack_delivery"))
-    due = list((await db.execute(select(SlackDelivery).where(SlackDelivery.status != "SENT", SlackDelivery.attempts < 5)
-                                 .order_by(SlackDelivery.created_at).limit(50).with_for_update(skip_locked=True))).scalars())
+    await db.commit()        # the queued notices are durable before any network call
+    seen: list = []
     sent = 0
     async with provider_client(timeout=10.0) as c:
-        for d in due:
+        for _ in range(50):
+            # M52.S01.T003: one delivery per transaction (claim, post, commit): a flush error or crash can no longer
+            # roll back / re-send the notices already posted earlier in the batch
+            d = (await db.execute(select(SlackDelivery).where(SlackDelivery.status != "SENT", SlackDelivery.attempts < 5,
+                                                              SlackDelivery.id.notin_(seen))
+                                  .order_by(SlackDelivery.created_at).limit(1).with_for_update(skip_locked=True))).scalars().first()
+            if d is None:
+                break
+            seen.append(d.id)
             url = routes.get(d.kind) or settings.SLACK_WEBHOOK_URL
             if not url:
+                await db.rollback()
                 continue
             d.attempts += 1
             blocks = _blocks(d)
             try:
                 r = await c.post(url, json={"text": d.text, **({"blocks": blocks} if blocks else {})})
                 ok = r.status_code == 200
-                d.error = None if ok else f"HTTP {r.status_code}: {r.text[:200]}"
+                d.error = None if ok else f"HTTP {r.status_code}: {r.text[:200]}".replace(chr(0), "")
             except Exception as e:   # network / egress refusal: keep for retry
-                ok, d.error = False, str(e)[:300]
+                ok, d.error = False, str(e)[:300].replace(chr(0), "")
             d.status = "SENT" if ok else "FAILED"
             sent += ok
-    await db.commit()
-    return {"status": "OK", "sent": sent, "pending": len(due) - sent}
+            await db.commit()
+    return {"status": "OK", "sent": sent, "pending": len(seen) - sent}

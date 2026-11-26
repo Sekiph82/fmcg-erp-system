@@ -9,19 +9,18 @@ from __future__ import annotations
 
 import json
 import uuid
-from collections import defaultdict, deque
 from typing import Optional
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, Field, ValidationError, model_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.endpoints.business_cards_public import _client, _count
+from app.core import rate_limit as rl
 from app.db.session import get_db
 from app.services import crm_workflow_service as wfs
 
 router = APIRouter()
-_hits: dict[str, deque] = defaultdict(deque)
+_hits = rl.MEM        # degraded-mode store; the shared quota is in Redis
 
 
 class HookIn(BaseModel):
@@ -39,11 +38,11 @@ class HookIn(BaseModel):
 @router.post("/{workflow_id}")
 async def enrol(workflow_id: uuid.UUID, request: Request, authorization: str = Header(""),
                 db: AsyncSession = Depends(get_db)):
-    _count(_hits, f"ip:{_client(request)}", 60)
+    await rl.hit("crm_hook_ip", rl.client_ip(request), 60, 60)
     token = authorization[7:].strip() if authorization.lower().startswith("bearer ") else ""
     if await wfs.hook_token_ok(db, workflow_id, token) is None:
         raise HTTPException(401, "Invalid workflow or token.")
-    _count(_hits, f"wf:{workflow_id}", 120)    # counted only for the real token: strangers cannot exhaust it (M47 review)
+    await rl.hit("crm_hook_wf", str(workflow_id), 120, 60)    # counted only for the real token: strangers cannot exhaust it (M47 review)
     raw = await request.body()
     if len(raw) > 8_000:
         raise HTTPException(413, "Too large")

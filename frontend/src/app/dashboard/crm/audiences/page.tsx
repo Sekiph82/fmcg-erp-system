@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 type Cond = { field: string; op: string; value: string; days?: number };
 interface Audience { id: string; name: string; rules: { all: Cond[]; exclude: Cond[] }; require_consent: boolean;
@@ -28,7 +29,7 @@ function Rows({ label, rows, set }: { label: string; rows: Cond[]; set: (r: Cond
     <fieldset className="space-y-1"><legend className="text-xs font-semibold">{label}</legend>
       {rows.map((c, i) => (
         <div key={i} className="flex flex-wrap gap-1">
-          <select aria-label={tx("Field")} className={cls} value={c.field} onChange={(e) => patch(i, { field: e.target.value, op: Object.keys(opsFor(e.target.value))[0], days: isWeb(e.target.value) ? 30 : undefined })}>{FIELDS.map((f) => <option key={f}>{f}</option>)}</select>
+          <select aria-label={tx("Field")} className={cls} value={c.field} onChange={(e) => patch(i, { field: e.target.value, op: Object.keys(opsFor(e.target.value))[0], days: isWeb(e.target.value) ? 30 : undefined })}>{FIELDS.map((f) => <option key={f} value={f}>{enumLabel(f)}</option>)}</select>
           <select aria-label={tx("Operator")} className={cls} value={c.op} onChange={(e) => patch(i, { op: e.target.value })}>{Object.entries(opsFor(c.field)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
           {c.op !== "empty" && c.op !== "not_empty" && <input aria-label={tx("Value")} className={`${cls} flex-1 min-w-0`} placeholder={c.field === "visited_path" ? "/pricing" : c.field === "web_event" ? tx("event name") : c.op.includes("in") ? "comma-separated" : tx("value")} value={c.value} onChange={(e) => patch(i, { value: e.target.value })} />}
           {isWeb(c.field) && <label className="text-xs flex items-center gap-1">{tx("within")}<input aria-label={tx("Within days")} type="number" min={1} max={400} className={`${cls} w-16`} value={c.days ?? 30} onChange={(e) => patch(i, { days: Number(e.target.value) })} />{tx("days")}</label>}

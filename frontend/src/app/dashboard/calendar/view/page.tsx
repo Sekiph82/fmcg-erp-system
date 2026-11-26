@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { calendarApi, CalendarEvent, EVENT_COLOR } from "@/lib/calendar";
 import { tx } from "@/lib/i18n/core";
+import { DAYS_SHORT as DAYS } from "@/lib/enum-labels";
 
 type ViewMode = "week" | "month" | "day";
 
@@ -9,7 +10,6 @@ const HOUR_HEIGHT = 48;
 const DAY_START = 8;
 const DAY_END = 20;
 const HOURS = Array.from({ length: DAY_END - DAY_START }, (_, i) => i + DAY_START);
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function getMondayOfWeek(d: Date): Date {
   const day = d.getDay();

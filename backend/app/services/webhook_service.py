@@ -23,6 +23,7 @@ from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
+from app.core.provider_http import provider_client
 from app.models.webhook import (
     AuthType, DeliveryAttempt, DeliveryStatus, EventDefinition, EventDefinitionVersion,
     EventLog, HttpMethod, InboundEndpoint, Subscription,
@@ -790,11 +791,11 @@ async def _deliver_attempt(
                     headers["X-Webhook-Previous-Key-Version"] = str(max(1, sub.secret_version or 1) - 1)
 
             attempt.request_payload = payload
-            async with httpx.AsyncClient(timeout=sub.timeout_seconds) as client:
+            async with provider_client(timeout=sub.timeout_seconds) as client:
                 method = sub.http_method.value
                 resp = await client.request(method, sub.endpoint_url, content=body_bytes, headers=headers)
             attempt.response_status = resp.status_code
-            attempt.response_body = _redact_auth_values(resp.text, headers, sub.headers)[:MAX_RESPONSE_BODY]
+            attempt.response_body = _redact_auth_values(resp.text, headers, sub.headers)[:MAX_RESPONSE_BODY].replace("\x00", "")   # NUL would make the flush fail (M52.S01.T003)
             attempt.duration_ms = int((time.monotonic() - start) * 1000)
 
             if 200 <= resp.status_code < 300:
@@ -877,78 +878,95 @@ def _schedule_retry(attempt: DeliveryAttempt, sub: Subscription) -> None:
 
 # ── Deliver pending events ────────────────────────────────────────────────────
 
+async def _note_dead_letter(db: AsyncSession, attempt: DeliveryAttempt) -> None:
+    """M52.S01.T004: an exhausted delivery lands in the central dead-letter store (idempotent per attempt), where staff can
+    inspect it, replay it safely or discard it. Never lets diagnostics break delivery."""
+    if attempt.status != DeliveryStatus.DEAD_LETTER:
+        return
+    try:
+        from app.services import reliability_service as rel
+        await rel.record(db, "webhook_delivery", f"webhook:{attempt.id}", provider="webhook-subscriber", reference_type="delivery_attempt",
+                         reference_id=str(attempt.id), error=attempt.error_message or f"HTTP {attempt.response_status}",
+                         error_code=str(attempt.response_status) if attempt.response_status else "delivery_failed",
+                         payload={"event_log_id": str(attempt.event_log_id), "subscription_id": str(attempt.subscription_id),
+                                  "attempt_no": attempt.attempt_no})
+        await db.commit()
+    except Exception:
+        await db.rollback()
+        logger.warning("could not record the webhook dead letter", exc_info=True)
+
+
 async def process_pending_deliveries(db: AsyncSession, limit: int = 50) -> int:
-    """Process PENDING delivery attempts. Called by background endpoint or cron."""
-    result = await db.execute(
-        select(DeliveryAttempt)
-        .where(DeliveryAttempt.status == DeliveryStatus.PENDING)
-        .order_by(DeliveryAttempt.created_at)
-        .limit(limit)
-        .with_for_update(skip_locked=True)
-    )
-    attempts = list(result.scalars().all())
-    if not attempts:
-        return 0
-
-    for attempt in attempts:
-        event_log_r = await db.execute(select(EventLog).where(EventLog.id == attempt.event_log_id))
-        event_log = event_log_r.scalar_one_or_none()
-        sub_r = await db.execute(select(Subscription).where(Subscription.id == attempt.subscription_id))
-        sub = sub_r.scalar_one_or_none()
-        if not event_log or not sub:
-            attempt.status = DeliveryStatus.FAILED
-            attempt.error_message = "Event log or subscription not found"
-            continue
-        await _deliver_attempt(db, attempt, event_log, sub)
-
-    await db.commit()
-    return len(attempts)
+    """Process PENDING delivery attempts. M52.S01.T003: one attempt per transaction (claim with SKIP LOCKED, deliver,
+    commit), so locks are short, a crash re-sends at most the attempt in flight and a bad row cannot roll back the rest."""
+    done = 0
+    per_sub: dict = {}
+    cap = max(1, int(getattr(settings, "WEBHOOK_PER_SUBSCRIBER_TICK_CAP", 10)))
+    for _ in range(limit):
+        capped = [s for s, n in per_sub.items() if n >= cap]      # M52.S01.T003 fairness: one slow subscriber cannot eat the tick
+        attempt = (await db.execute(
+            select(DeliveryAttempt).where(DeliveryAttempt.status == DeliveryStatus.PENDING, DeliveryAttempt.subscription_id.notin_(capped))
+            .order_by(DeliveryAttempt.created_at).limit(1).with_for_update(skip_locked=True))).scalar_one_or_none()
+        if attempt is None:
+            break
+        per_sub[attempt.subscription_id] = per_sub.get(attempt.subscription_id, 0) + 1
+        attempt_id = attempt.id
+        try:
+            event_log = (await db.execute(select(EventLog).where(EventLog.id == attempt.event_log_id))).scalar_one_or_none()
+            sub = (await db.execute(select(Subscription).where(Subscription.id == attempt.subscription_id))).scalar_one_or_none()
+            if not event_log or not sub:
+                attempt.status = DeliveryStatus.FAILED
+                attempt.error_message = "Event log or subscription not found"
+            else:
+                await _deliver_attempt(db, attempt, event_log, sub)
+            await db.commit()
+            await _note_dead_letter(db, attempt)
+        except Exception:
+            await db.rollback()
+            logger.exception("webhook delivery %s could not be recorded", attempt_id)
+            break
+        done += 1
+    return done
 
 
 async def process_retry_deliveries(db: AsyncSession, limit: int = 50) -> int:
-    """Process RETRYING deliveries whose next_retry_at has passed."""
-    now = datetime.now(timezone.utc)
-    result = await db.execute(
-        select(DeliveryAttempt)
-        .where(
-            and_(
-                DeliveryAttempt.status == DeliveryStatus.RETRYING,
-                DeliveryAttempt.next_retry_at <= now,
-            )
-        )
-        .order_by(DeliveryAttempt.next_retry_at)
-        .limit(limit)
-        .with_for_update(skip_locked=True)
-    )
-    attempts = list(result.scalars().all())
-    if not attempts:
-        return 0
-
-    for attempt in attempts:
-        # Create a new attempt record (increment attempt_no)
-        event_log_r = await db.execute(select(EventLog).where(EventLog.id == attempt.event_log_id))
-        event_log = event_log_r.scalar_one_or_none()
-        sub_r = await db.execute(select(Subscription).where(Subscription.id == attempt.subscription_id))
-        sub = sub_r.scalar_one_or_none()
-        if not event_log or not sub:
-            attempt.status = DeliveryStatus.FAILED
-            continue
-        new_attempt = DeliveryAttempt(
-            event_log_id=attempt.event_log_id,
-            subscription_id=attempt.subscription_id,
-            attempt_no=attempt.attempt_no + 1,
-            replay_of_id=attempt.id,
-            status=DeliveryStatus.PENDING,
-        )
-        db.add(new_attempt)
-        # Mark old attempt as failed (superseded by new)
-        attempt.status = DeliveryStatus.FAILED
-        attempt.error_message = (attempt.error_message or "") + " [retry spawned]"
-        await db.flush()
-        await _deliver_attempt(db, new_attempt, event_log, sub)
-
-    await db.commit()
-    return len(attempts)
+    """Process RETRYING deliveries whose next_retry_at has passed (one attempt per transaction, see above)."""
+    done = 0
+    per_sub: dict = {}
+    cap = max(1, int(getattr(settings, "WEBHOOK_PER_SUBSCRIBER_TICK_CAP", 10)))
+    for _ in range(limit):
+        now = datetime.now(timezone.utc)
+        capped = [s for s, n in per_sub.items() if n >= cap]
+        attempt = (await db.execute(
+            select(DeliveryAttempt).where(and_(DeliveryAttempt.status == DeliveryStatus.RETRYING, DeliveryAttempt.next_retry_at <= now,
+                                               DeliveryAttempt.subscription_id.notin_(capped)))
+            .order_by(DeliveryAttempt.next_retry_at).limit(1).with_for_update(skip_locked=True))).scalar_one_or_none()
+        if attempt is None:
+            break
+        per_sub[attempt.subscription_id] = per_sub.get(attempt.subscription_id, 0) + 1
+        attempt_id = attempt.id
+        try:
+            event_log = (await db.execute(select(EventLog).where(EventLog.id == attempt.event_log_id))).scalar_one_or_none()
+            sub = (await db.execute(select(Subscription).where(Subscription.id == attempt.subscription_id))).scalar_one_or_none()
+            if not event_log or not sub:
+                attempt.status = DeliveryStatus.FAILED
+            else:
+                new_attempt = DeliveryAttempt(
+                    event_log_id=attempt.event_log_id, subscription_id=attempt.subscription_id,
+                    attempt_no=attempt.attempt_no + 1, replay_of_id=attempt.id, status=DeliveryStatus.PENDING)
+                db.add(new_attempt)
+                attempt.status = DeliveryStatus.FAILED       # superseded by the new attempt
+                attempt.error_message = (attempt.error_message or "") + " [retry spawned]"
+                await db.flush()
+                await _deliver_attempt(db, new_attempt, event_log, sub)
+            await db.commit()
+            await _note_dead_letter(db, new_attempt if event_log and sub else attempt)
+        except Exception:
+            await db.rollback()
+            logger.exception("webhook retry %s could not be recorded", attempt_id)
+            break
+        done += 1
+    return done
 
 
 # ── Replay ────────────────────────────────────────────────────────────────────
@@ -1301,7 +1319,7 @@ async def test_subscription(db: AsyncSession, sub_id: UUID) -> Dict[str, Any]:
             headers["X-Webhook-Previous-Key-Version"] = str(max(1, sub.secret_version or 1) - 1)
 
     try:
-        async with httpx.AsyncClient(timeout=10) as client:
+        async with provider_client(timeout=10) as client:
             resp = await client.post(sub.endpoint_url, content=body_bytes, headers=headers)
         return {
             "success": 200 <= resp.status_code < 300,

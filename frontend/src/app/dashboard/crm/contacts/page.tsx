@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { EntityPicker } from "@/components/EntityPicker";
 import { tx } from "@/lib/i18n/core";
+import { enumLabel } from "@/lib/enum-labels";
 
 interface Contact { id: string; full_name: string; email: string | null; phone: string | null; job_title: string | null;
   lifecycle_stage: string | null }
@@ -70,7 +71,7 @@ export default function CRMContactsPage() {
               const reason = back ? prompt(tx("Why move this contact back?")) : null;
               if (back && !reason) return;
               try { await apiClient.put(`/api/v1/crm-contacts/${open.id}/lifecycle`, { stage, reason }); show(open.id); load(); } catch (x) { setMsg(err(x, tx("Not allowed."))); }
-            }}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select></label>
+            }}>{STAGES.map((s) => <option key={s} value={s}>{enumLabel(s)}</option>)}</select></label>
           <div>
             <div className="text-xs font-semibold mb-1">{tx("Linked to")}</div>
             {open.associations.map((a) => (
@@ -82,7 +83,7 @@ export default function CRMContactsPage() {
                 {[["customer", tx("customer")], ["crm_record", "crm_record"], ["sales_order", "sales_order"]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
               <div className="min-w-[12rem] flex-1"><EntityPicker kind={assoc.object_type as "customer"} value={assoc.object_id} onChange={(id) => setAssoc({ ...assoc, object_id: id })} /></div>
               <select className="border rounded px-1 py-1" value={assoc.label} onChange={(e) => setAssoc({ ...assoc, label: e.target.value })}>
-                {LABELS.map((l) => <option key={l}>{l}</option>)}</select>
+                {LABELS.map((l) => <option key={l} value={l}>{enumLabel(l)}</option>)}</select>
               <button className="border rounded px-2 py-1" disabled={!assoc.object_id} onClick={async () => {
                 try { await apiClient.post(`/api/v1/crm-contacts/${open.id}/associations`, assoc); show(open.id); } catch (x) { setMsg(err(x, tx("Could not link."))); }
               }}>{tx("Link")}</button>
