@@ -36,3 +36,4 @@ app/services/tenancy_audit.py::cross_company_references::f'SELECT c.id FROM "{ch
 app/services/tenancy_audit.py::cross_company_references::f'SELECT count(*) FROM "{child}" c JOIN "{parent}" p ON p.id = c."{col}" WHERE c.company_i
 app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT id::text FROM "{spec['table']}"'''
 app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT {', '.join((chr(34) + c + chr(34) for c in cols))} FROM "{spec['table']}" {wher
+app/db/tenancy.py::revoke_app_role_writes::f'REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {q(t)} FROM {q(role)}'

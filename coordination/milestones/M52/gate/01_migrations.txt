@@ -1,0 +1,21 @@
+# M52 gate migrations, candidate 013f9d7, 2026-11-27T19:08:36+03:00
+## empty -> head (template m52_tmpl)
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0090 -> 20261202_0091, M52.S01.T018 gate remediation (final review of 23f8c00).
+ 20261202_0091
+
+tables: 1018
+rls tables: 975
+## populated round trip: m51_tmpl (0081, seeded) -> head -> 0087 -> head
+NOTICE:  database "m52_mig" does not exist, skipping
+before (customers/products/users): 2/1/0
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0090 -> 20261202_0091, M52.S01.T018 gate remediation (final review of 23f8c00).
+upgrade head -> 20261202_0091 counts 2/1/0
+INFO  [alembic.runtime.migration] Running downgrade 20261202_0088 -> 20261202_0087, M52.S01.T017: multi-company row-level tenancy.
+downgrade 20261202_0087 -> 20261202_0087 counts 2/1/0
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0090 -> 20261202_0091, M52.S01.T018 gate remediation (final review of 23f8c00).
+upgrade head -> 20261202_0091 counts 2/1/0
+INFO  [alembic.runtime.migration] Running downgrade 20261202_0088 -> 20261202_0087, M52.S01.T017: multi-company row-level tenancy.
+downgrade 20261202_0087 -> 20261202_0087 counts 2/1/0
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0090 -> 20261202_0091, M52.S01.T018 gate remediation (final review of 23f8c00).
+upgrade head -> 20261202_0091 counts 2/1/0
+null company_id rows in customers: 0

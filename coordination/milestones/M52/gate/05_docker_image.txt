@@ -6,3 +6,12 @@ time="2026-11-27T19:01:41+03:00" level=warning msg="The \"REDIS_PASSWORD\" varia
 error while interpolating services.backend.environment.DATABASE_URL: required variable APP_DB_PASSWORD is missing a value: set APP_DB_PASSWORD
 error while interpolating services.migrate.environment.APP_DB_PASSWORD: required variable APP_DB_PASSWORD is missing a value: set APP_DB_PASSWORD
 error while interpolating services.migrate.environment.DATABASE_URL: required variable APP_DB_PASSWORD is missing a value: set APP_DB_PASSWORD
+sha256:7301d70c594489b45ef6f3dc19c1d6704a7defac6ea1e7c3fef109e6617fe609
+build exit 0
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data
+fastapi 0.165.0 cryptography 50.0.2
+image size 3.84GB
+image removed
+build cache pruned
+compose prod config valid with placeholder secrets

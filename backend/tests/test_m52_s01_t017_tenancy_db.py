@@ -194,6 +194,9 @@ async def _world(url):
                 await c.execute(text("INSERT INTO user_role (user_id, role_id, company_id) VALUES (:u, :r, :c)"),
                                 {"u": uid, "r": role, "c": w["A"] if name == "ux" else w["B"] if name == "ubonly" else None})   # ux: role in A only; ubonly: in B only
             w[name] = uid
+            if name == "usup":   # privileged accounts must have an authenticator app (M50 S4 policy)
+                await c.execute(text("INSERT INTO user_2fa_settings (id, user_id, is_enabled, method, secret_key) "
+                                     "VALUES (gen_random_uuid(), :u, true, 'TOTP', 'JBSWY3DPEHPK3PXP')"), {"u": uid})
         for u, comp, dflt, crole in (("ua", "A", True, "USER"), ("ub", "B", True, "USER"), ("udual", "A", True, "USER"), ("udual", "B", False, "USER"),
                                      ("uadmin", "A", True, "ADMIN"), ("uview", "A", True, "VIEWER"), ("ux", "A", True, "USER"), ("ux", "B", False, "USER"),
                                      ("uweak", "A", True, "ADMIN"), ("ubonly", "A", True, "USER")):
@@ -1139,6 +1142,7 @@ def test_migration_from_a_populated_0087_backfills_to_the_default_company_and_lo
     assert asyncio.run(_scalar("SELECT count(*) FROM information_schema.columns WHERE table_name = 'customers' AND column_name = 'company_id'")) == 1   # pre-existing column kept
     assert asyncio.run(_scalar("SELECT count(*) FROM information_schema.columns WHERE table_name = 'invoices' AND column_name = 'company_id'")) == 0     # added column removed
     assert asyncio.run(_scalar("SELECT count(*) FROM pg_policies WHERE policyname = 'tenant_isolation'")) == 0
+    no_access = asyncio.run(_scalar("SELECT count(*) FROM users u WHERE NOT EXISTS (SELECT 1 FROM user_company_access a WHERE a.user_id = u.id)"))
     _alembic("upgrade", "head")
     after = asyncio.run(_counts(SUPER_URL))
     grants = after["user_company_access"] - at_0087["user_company_access"]
@@ -1146,7 +1150,7 @@ def test_migration_from_a_populated_0087_backfills_to_the_default_company_and_lo
         if t in ("user_company_access", "companies", "user_role", "system_configs"):   # roles merge, other companies' configs are archived
             continue
         assert after[t] == n, (t, n, after[t])                                   # zero rows lost, per table
-    assert grants == 0                                                           # no migration step adds or removes company access
+    assert grants == no_access                                                   # 0088 grants the default company exactly to users without any access
     assert asyncio.run(_scalar("SELECT count(*) FROM customers WHERE company_id IS NULL")) == 0
     default = asyncio.run(_scalar("SELECT id FROM companies ORDER BY is_default DESC, created_at LIMIT 1"))
     assert asyncio.run(_scalar(f"SELECT count(DISTINCT company_id) FROM invoices")) == 1
