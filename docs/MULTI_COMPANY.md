@@ -190,6 +190,27 @@ public-site mapping nothing else. Single-company installations are unchanged.
 * Public pages rendered by Next.js on the server forward the visitor's site host (`X-Forwarded-Host`) so a multi-company API resolves the site.
 * A VIEWER may still sign out, change their own password, set their default company and mark their own notifications; nothing else.
 
+## Gate remediation (M52.S01.T018, migration 0091)
+
+* R1 The application role may only READ `m52_resolver_keys`, `m52_tenancy_log` and `alembic_version` (`REVOKE INSERT, UPDATE, DELETE, TRUNCATE`,
+  applied by `scripts/ensure_app_role.py` and by migration 0091 for `APP_DB_USER`, default `erp_app`). `app_resolve_company` no longer reads
+  `m52_resolver_keys`: the allow-list (`app.db.tenancy.RESOLVER_KEYS`) is hard-coded in the function, so a table edit cannot widen it. A new key
+  needs a new migration that re-creates the function.
+* R2 `app_resolve_company` compares in the column's native type (`atttypid::regtype`, `$1` cast to it) so the existing indexes are used; only
+  uuid / text / varchar / integer / bigint columns are supported, anything else resolves nothing, and a value that is not a valid uuid / integer
+  resolves nothing instead of raising.
+* R3 `auth_impersonations.company_id` stores the company active when the session started; while the session runs, a request that selects any other
+  company is refused (403 `no_company_access`). The privilege ceiling compares the target's roles in EVERY company they have access to (plus
+  all-company assignments) with the actor's rights, not only the active company.
+* R4 `REVOKE CREATE ON SCHEMA public FROM PUBLIC`; every SECURITY DEFINER function now runs with `search_path = pg_catalog, pg_temp` and
+  schema-qualified tables (`public.<table>`).
+* R5 The VAPID key is read and written only on the platform row (`company_id IS NULL`). `web_push.vapid` is reserved in the generic config CRUD
+  (`POST /utilities/configs` answers 409, and the key is hidden from list / get).
+* R6 `public_resolver._by_secret` treats the default company's `.env` `MPESA_CALLBACK_SECRET` / `VOICE_CALLBACK_SECRET` as its overlay entry
+  (a company with its own stored secret overrides it).
+* R7 `mpesa_service.query_status` reads the transaction without a lock, commits (no row lock or open transaction across the Daraja call), then
+  re-locks and re-checks `status == PENDING` before settling, so a callback that arrived meanwhile settles exactly once.
+
 ## Known limits (deliberate, to be revisited)
 
 * Global tables (users, roles, auth, reference data) are shared by all companies. Role *assignment* is per company (below); role

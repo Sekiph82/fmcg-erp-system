@@ -102,8 +102,13 @@ async def make_user(db, perms: tuple, tag: str) -> str:
     u.roles.append(role)
     db.add_all([role, u])
     from app.models.company import Company as _Co, CompanyUserRole as _Role, UserCompanyAccess as _Uca   # M52.S01.T017: explicit company grant
-    db.add(_Uca(user=u, company_id=(await db.execute(select(_Co.id).order_by(_Co.is_default.desc(), _Co.created_at).limit(1))).scalar(),
-                role=_Role.USER, is_default=True))
+    cid = (await db.execute(select(_Co.id).order_by(_Co.is_default.desc(), _Co.created_at).limit(1))).scalar()
+    db.add(_Uca(user=u, company_id=cid, role=_Role.USER, is_default=True))
+    await db.flush()
+    # R9: the ORM stamps user_role.company_id with the task's ACTIVE company; a test that earlier switched company (seeding a second one)
+    # would otherwise give the user a role in a company they do not act in, and every permission check would fail with 403
+    from sqlalchemy import text as _text
+    await db.execute(_text("UPDATE user_role SET company_id = :c WHERE user_id = :u"), {"c": cid, "u": u.id})
     return u.username
 
 

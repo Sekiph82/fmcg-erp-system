@@ -15,6 +15,7 @@ class ImpersonationSession(Base):
     actor_id     = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     target_id    = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     reason       = Column(String(500), nullable=False)
+    company_id   = Column(UUID(as_uuid=True), ForeignKey("companies.id", ondelete="CASCADE"), nullable=True)   # M52 R3: pinned company
     started_at   = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     expires_at   = Column(DateTime(timezone=True), nullable=False)
     ended_at     = Column(DateTime(timezone=True), nullable=True)

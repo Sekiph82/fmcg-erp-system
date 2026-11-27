@@ -88,6 +88,19 @@ RESOLVER_KEYS = (
     ("portal_users", "email"), ("portal_users", "id"), ("sp_users", "email"), ("sp_users", "id"), ("iot_devices", "device_code"),
 )
 
+# Tables the application role may only READ (M52.S01.T018 R1): it must not extend the resolver allow-list or touch the schema version / audit log.
+APP_ROLE_READONLY = ("m52_resolver_keys", "m52_tenancy_log", "alembic_version")
+
+
+def revoke_app_role_writes(bind, role: str) -> None:
+    """REVOKE INSERT/UPDATE/DELETE/TRUNCATE on APP_ROLE_READONLY from `role` (migration 0091, tests); a missing role or table is skipped."""
+    if not bind.execute(sa.text("SELECT 1 FROM pg_roles WHERE rolname = :r"), {"r": role}).first():
+        return
+    for t in APP_ROLE_READONLY:
+        if bind.execute(sa.text("SELECT to_regclass(:t)"), {"t": q(t)}).scalar():
+            bind.exec_driver_sql(f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {q(t)} FROM {q(role)}")
+
+
 POLICY = "tenant_isolation"
 _SETTING = "nullif(current_setting('app.company_id', true), '')::uuid"
 _PREDICATE = f"company_id = {_SETTING}"   # no bypass term: the application role cannot step outside its company (migration 0090)

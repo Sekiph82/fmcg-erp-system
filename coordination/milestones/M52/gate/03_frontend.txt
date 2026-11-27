@@ -1,0 +1,15 @@
+# candidate 23f8c00
+tsc exit 0
+eslint(errors only) exit 0
+  "missing_in_catalog": [],
+      "would_wrap": 0,
+        "would_wrap": 0,
+        "would_wrap": 0,
+        "would_wrap": 0,
+[]
+ℹ pass 5
+ℹ fail 0
+next build exit 0
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

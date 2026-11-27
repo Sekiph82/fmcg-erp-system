@@ -69,21 +69,23 @@ async def start(db: AsyncSession, actor, target_id: uuid.UUID, reason: str, minu
         from sqlalchemy.orm import selectinload as _sl
         from app.core.access_control import get_effective_permission_codes
         from app.models.role import Role
-        from app.services.company_users import active_company, ensure_manageable
+        from app.services.company_users import ensure_manageable
         try:   # M52.S01.T017: only people whose EVERY company is one the actor administers (404 otherwise)
             await ensure_manageable(db, actor, target.id)
         except HTTPException:
             raise ImpersonationError(404, "User not found or inactive.")
         full = (await db.execute(select(User).options(_sl(User.roles).selectinload(Role.permissions)).where(User.id == target.id))).scalar_one()
-        cid = await active_company(db)   # compare with the target's roles IN THE ACTIVE COMPANY (all-company assignments included)
-        allowed = {r[0] for r in (await db.execute(text("SELECT role_id FROM user_role WHERE user_id = :u AND (company_id IS NULL OR company_id = :c)"),
-                                                   {"u": target.id, "c": cid})).all()}
+        # R3: the target's roles in EVERY company they have access to count (all-company assignments included), not only the active one
+        allowed = {r[0] for r in (await db.execute(text(
+            "SELECT role_id FROM user_role WHERE user_id = :u AND (company_id IS NULL OR company_id IN "
+            "(SELECT company_id FROM user_company_access WHERE user_id = :u))"), {"u": target.id})).all()}
         from sqlalchemy.orm.attributes import set_committed_value
         set_committed_value(full, "roles", [r for r in full.roles if r.id in allowed])
         extra = set(get_effective_permission_codes(full)) - set(get_effective_permission_codes(actor))
         if extra:
             raise ImpersonationError(403, f"This user has rights you do not have ({', '.join(sorted(extra)[:5])}); ask an administrator.")
-    s = ImpersonationSession(actor_id=actor.id, target_id=target.id, reason=reason.strip()[:500],
+    from app.services.company_users import active_company
+    s = ImpersonationSession(actor_id=actor.id, target_id=target.id, reason=reason.strip()[:500], company_id=await active_company(db),
                              expires_at=_now() + timedelta(minutes=max(1, min(MAX_MINUTES, minutes))))
     db.add(s)
     await db.flush()
@@ -129,6 +131,10 @@ async def resolve(db: AsyncSession, request, actor, raw: str):
                                .where(User.id == s.target_id))).scalar_one_or_none()
     if target is None or not target.is_active or target.is_superuser:
         return actor
+    if s.company_id is not None:   # R3: the session is pinned to the company it started in; no switching to another one
+        from app.core.deps import _resolve
+        if (await _resolve(db, request, target))[0] != s.company_id:
+            raise HTTPException(403, detail={"code": "no_company_access", "message": "An impersonation session is limited to the company it started in"})
     if request.method != "GET" and request.url.path.startswith(BLOCKED_PREFIXES):
         raise HTTPException(403, "Not allowed while acting as another user (passwords, 2FA, tokens and impersonation are the user's own).")
     info = {"session_id": str(s.id), "actor_id": str(actor.id), "actor": actor.username, "target": target.username,

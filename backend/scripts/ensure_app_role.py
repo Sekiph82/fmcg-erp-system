@@ -42,6 +42,11 @@ async def main() -> int:
                     "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO {u}"):
             ident = (await c.execute(text("SELECT quote_ident(CAST(:u AS text))"), {"u": user})).scalar()
             await c.exec_driver_sql(sql.format(u=ident))
+        # M52.S01.T018: the role only READS the resolver allow-list, the tenancy log and the schema version; nobody may create objects in public
+        await c.exec_driver_sql("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
+        for t in ("m52_resolver_keys", "m52_tenancy_log", "alembic_version"):
+            if (await c.execute(text("SELECT to_regclass(:t)"), {"t": t})).scalar():   # absent before the first migration (0091 revokes then)
+                await c.exec_driver_sql(f"REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {t} FROM {ident}")
     await eng.dispose()
     print(f"role {user} ready (owner: {owner})")
     return 0

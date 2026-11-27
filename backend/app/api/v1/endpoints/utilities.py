@@ -58,7 +58,7 @@ async def create_config(
     current_user=Depends(require_permission("utilities", "manage")),
 ):
     existing = await crud.get_config_by_key(db, data.key)
-    if existing:
+    if existing or data.key in crud.RESERVED_KEYS:
         raise HTTPException(status_code=409, detail=f"Config key '{data.key}' already exists")
     obj = await crud.create_config(db, data, user_id=current_user.id)
     await db.commit()

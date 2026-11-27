@@ -1,0 +1,8 @@
+# candidate 23f8c00 2026-11-27T19:01:41+03:00
+time="2026-11-27T19:01:41+03:00" level=warning msg="The \"REDIS_PASSWORD\" variable is not set. Defaulting to a blank string."
+time="2026-11-27T19:01:41+03:00" level=warning msg="The \"REDIS_PASSWORD\" variable is not set. Defaulting to a blank string."
+time="2026-11-27T19:01:41+03:00" level=warning msg="The \"REDIS_PASSWORD\" variable is not set. Defaulting to a blank string."
+time="2026-11-27T19:01:41+03:00" level=warning msg="The \"REDIS_PASSWORD\" variable is not set. Defaulting to a blank string."
+error while interpolating services.backend.environment.DATABASE_URL: required variable APP_DB_PASSWORD is missing a value: set APP_DB_PASSWORD
+error while interpolating services.migrate.environment.APP_DB_PASSWORD: required variable APP_DB_PASSWORD is missing a value: set APP_DB_PASSWORD
+error while interpolating services.migrate.environment.DATABASE_URL: required variable APP_DB_PASSWORD is missing a value: set APP_DB_PASSWORD

@@ -184,13 +184,20 @@ async def query_status(db: AsyncSession, tx_id: uuid.UUID) -> MpesaTransaction:
     """M52.S01.T016 reconcile one sales-order STK push through the official Daraja STK Push Query
     (POST /mpesa/stkpushquery/v1/query, via provider_client). Same settlement path as the callback, so a callback arriving before,
     after or during the query changes nothing twice. A push that is still being processed (Daraja answers 500.001.1001) stays PENDING."""
-    tx = (await db.execute(select(MpesaTransaction).where(MpesaTransaction.id == tx_id).with_for_update()
+    tx = (await db.execute(select(MpesaTransaction).where(MpesaTransaction.id == tx_id)
                            .execution_options(populate_existing=True))).scalar_one_or_none()
     if tx is None:
         raise HTTPException(404, "Transaction not found")
     if tx.status != MpesaTxStatus.PENDING or not tx.mpesa_request_id:
         return tx
-    resp = await _daraja._query_stk_status(tx.mpesa_request_id)
+    request_id = tx.mpesa_request_id
+    await db.commit()   # L4: no row lock and no open transaction across the Daraja HTTP call
+    resp = await _daraja._query_stk_status(request_id)
+    # re-lock and settle idempotently: a callback that arrived meanwhile has already moved the status
+    tx = (await db.execute(select(MpesaTransaction).where(MpesaTransaction.id == tx_id).with_for_update()
+                           .execution_options(populate_existing=True))).scalar_one()
+    if tx.status != MpesaTxStatus.PENDING:
+        return tx
     try:
         code = int(resp.get("ResultCode", -1))
     except (TypeError, ValueError):

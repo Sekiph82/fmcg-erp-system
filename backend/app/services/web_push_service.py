@@ -87,7 +87,7 @@ async def vapid_keys(db: AsyncSession) -> tuple[ec.EllipticCurvePrivateKey, str]
     from app.models.utilities import ConfigCategory, SystemConfig
     from app.services.provider_credentials import _cipher
 
-    row = (await db.execute(select(SystemConfig).where(SystemConfig.key == CONFIG_KEY))).scalar_one_or_none()
+    row = (await db.execute(select(SystemConfig).where(SystemConfig.key == CONFIG_KEY, SystemConfig.company_id.is_(None)))).scalar_one_or_none()
     if row is None:
         key = ec.generate_private_key(ec.SECP256R1())
         pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
@@ -96,7 +96,7 @@ async def vapid_keys(db: AsyncSession) -> tuple[ec.EllipticCurvePrivateKey, str]
         await db.execute(text("SELECT app_platform_config_put(:k, :v, 'SYSTEM', 'Web Push VAPID key (encrypted)')"),
                          {"k": CONFIG_KEY, "v": _cipher().encrypt(pem).decode()})
         await db.commit()   # ON CONFLICT DO NOTHING: when another worker created it first, ITS key is the one to load
-        row = (await db.execute(select(SystemConfig).where(SystemConfig.key == CONFIG_KEY))).scalar_one()
+        row = (await db.execute(select(SystemConfig).where(SystemConfig.key == CONFIG_KEY, SystemConfig.company_id.is_(None)))).scalar_one()
     if row is not None:
         key = serialization.load_pem_private_key(_cipher().decrypt(row.value.encode()), password=None)
     _vapid_cache = (key, b64u(_raw_public(key.public_key())))

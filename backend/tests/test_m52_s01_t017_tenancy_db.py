@@ -221,6 +221,8 @@ async def _ensure_role():
                              f"CREATE ROLE {ROLE} LOGIN PASSWORD '{ROLE_PW}' NOSUPERUSER NOBYPASSRLS; END IF; END $$"))
         for g in GRANTS:
             await c.execute(text(g))
+        from app.db import tenancy as _T
+        await c.run_sync(lambda b: _T.revoke_app_role_writes(b, ROLE))   # T018 R1: same revokes as migration 0091 / ensure_app_role.py
     await eng.dispose()
 
 
@@ -523,8 +525,16 @@ async def test_a_new_company_gets_its_own_chart_of_accounts(world):
         dup = (await c.execute(text("SELECT count(*) FROM (SELECT company_id, code FROM chart_of_accounts GROUP BY 1, 2 HAVING count(*) > 1) d"))).scalar()
     await sup.dispose()
     assert mine > 20 and other == 0 and dup == 0
+    b_code = f"ZB{world['suffix']}"[:20]
+    sup = create_async_engine(SUPER_URL)
+    async with sup.begin() as c:
+        await make_row(c, "chart_of_accounts", world["B"], {"code": b_code, "name": f"POVU B only {world['suffix']}"})
+    await sup.dispose()
     async with client(world["ua"]) as c:
-        assert (await c.get("/api/v1/finance/accounts/")).status_code in (200, 404)   # A's own chart is readable; B's is not visible
+        r = await c.get("/api/v1/finance/coa/")
+        assert r.status_code == 200, r.text[:300]                      # A's own chart is readable ...
+        codes = [a["code"] for a in r.json()]
+        assert len(codes) > 20 and b_code not in codes                 # ... and company B's account is not in it
 
 
 @DB
@@ -1020,6 +1030,94 @@ async def _counts(url):
 
 
 @DB
+@pytest.mark.asyncio
+async def test_t018_app_role_cannot_write_the_resolver_keys_or_use_other_platform_keys(world):
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from sqlalchemy.exc import DBAPIError
+    with company_context(world["A"]):
+        for sql in ("INSERT INTO m52_resolver_keys VALUES ('customers', 'code')", "DELETE FROM m52_resolver_keys",
+                    "UPDATE m52_resolver_keys SET column_name = column_name", "DELETE FROM m52_tenancy_log", "DELETE FROM alembic_version"):
+            async with AsyncSessionLocal() as db:
+                with pytest.raises(DBAPIError, match="permission denied"):
+                    await db.execute(text(sql))
+        for key in ("t018.other", "web_push.vapid2", "provider_credentials.mpesa"):
+            async with AsyncSessionLocal() as db:
+                with pytest.raises(DBAPIError, match="not a platform key"):
+                    await db.execute(text("SELECT app_platform_config_put(:k, 'x', 'SYSTEM', 'x')"), {"k": key})
+        async with AsyncSessionLocal() as db:   # the allow-list is inside the function: a non-listed pair resolves nothing
+            assert (await db.execute(text("SELECT app_resolve_company('customers', 'code', 'x')"))).scalar() == []
+
+
+@DB
+@pytest.mark.asyncio
+async def test_t018_resolver_looks_up_in_the_native_column_type(world):
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    doc_id = world["rows"][("documents", "B")]                                # documents.id is a uuid: an allow-listed key
+    with company_context(world["A"]):
+        async with AsyncSessionLocal() as db:
+            got = (await db.execute(text("SELECT app_resolve_company('documents', 'id', :v)"), {"v": str(doc_id)})).scalar()
+            assert [str(x) for x in got] == [str(world["B"])]                   # typed lookup finds B's row from A's session
+            assert (await db.execute(text("SELECT app_resolve_company('documents', 'id', 'not-a-uuid')"))).scalar() == []   # bad value: no match, no error
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        src, cfg = (await c.execute(text("SELECT prosrc, proconfig FROM pg_proc WHERE proname = 'app_resolve_company'"))).one()
+    await sup.dispose()
+    assert "::text = $1" not in src and "atttypid" in src                    # no `col::text` comparison any more
+    assert any(x.replace(" ", "") == "search_path=pg_catalog,pg_temp" for x in cfg)   # R4: fixed, qualified search_path
+
+
+@DB
+@pytest.mark.asyncio
+async def test_t018_impersonation_session_is_pinned_to_its_company(world):
+    h = {"Origin": "http://localhost:3000"}
+    body = {"user_id": str(world["udual"]), "reason": "T018 support ticket 5120", "minutes": 5}
+    async with client(world["usup"], company=world["A"]) as c:                    # superuser acting in company A
+        r = await c.post("/api/v1/impersonation/start", json=body, headers=h)
+        assert r.status_code == 200, r.text[:300]
+        tok, sid = r.cookies.get("erp_imp"), r.json()["session_id"]
+        c.cookies.set("erp_imp", tok)
+        sup = create_async_engine(SUPER_URL)
+        async with sup.connect() as s:
+            pinned = (await s.execute(text("SELECT company_id FROM auth_impersonations WHERE id = :i"), {"i": sid})).scalar()
+        await sup.dispose()
+        assert str(pinned) == str(world["A"])
+        assert (await c.get("/api/v1/impersonation/status", headers={"X-Company-Id": str(world["A"])})).json()["active"] is True
+        r = await c.get("/api/v1/impersonation/status", headers={"X-Company-Id": str(world["B"])})   # udual may enter B, the session may not
+        assert r.status_code == 403, r.text[:300]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_t018_company_configs_cannot_create_or_see_the_platform_vapid_key(world):
+    h = {"Origin": "http://localhost:3000"}
+    async with client(world["ua"], company=world["A"]) as c:
+        r = await c.post("/api/v1/utilities/configs", json={"key": "web_push.vapid", "value": "x"}, headers=h)
+        assert r.status_code == 409, r.text[:300]                                # reserved: a company cannot shadow the platform key
+        assert "web_push.vapid" not in (await c.get("/api/v1/utilities/configs?limit=500")).text
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import web_push_service as wp
+    sup = create_async_engine(SUPER_URL)
+    async with sup.begin() as c:   # a company row with that key (planted by the owner) must never be taken as the platform key
+        await c.execute(text("DELETE FROM system_configs WHERE key = 'web_push.vapid' AND company_id = :c"), {"c": world["A"]})
+        await c.execute(text("INSERT INTO system_configs (id, key, value, category, description, is_editable, company_id, created_at, updated_at) "
+                             "VALUES (gen_random_uuid(), 'web_push.vapid', 'not-a-key', 'SYSTEM', 't018', true, :c, now(), now())"), {"c": world["A"]})
+    wp._vapid_cache = None
+    try:
+        with company_context(world["A"]):
+            async with AsyncSessionLocal() as db:
+                _key, pub = await wp.vapid_keys(db)                             # reads the platform (NULL) row, never A's planted one
+        assert pub
+    finally:
+        wp._vapid_cache = None
+        async with sup.begin() as c:
+            await c.execute(text("DELETE FROM system_configs WHERE key = 'web_push.vapid' AND company_id = :c"), {"c": world["A"]})
+        await sup.dispose()
+
+
+@DB
 def test_migration_from_a_populated_0087_backfills_to_the_default_company_and_loses_nothing(world):
     asyncio.run(_dispose_app_engine())
     # M6: the same business key now exists in two companies: the downgrade refuses BEFORE changing anything
@@ -1048,7 +1146,7 @@ def test_migration_from_a_populated_0087_backfills_to_the_default_company_and_lo
         if t in ("user_company_access", "companies", "user_role", "system_configs"):   # roles merge, other companies' configs are archived
             continue
         assert after[t] == n, (t, n, after[t])                                   # zero rows lost, per table
-    assert grants >= 0
+    assert grants == 0                                                           # no migration step adds or removes company access
     assert asyncio.run(_scalar("SELECT count(*) FROM customers WHERE company_id IS NULL")) == 0
     default = asyncio.run(_scalar("SELECT id FROM companies ORDER BY is_default DESC, created_at LIMIT 1"))
     assert asyncio.run(_scalar(f"SELECT count(DISTINCT company_id) FROM invoices")) == 1

@@ -262,8 +262,15 @@ async def _checkout(request, m, db):
 
 def _by_secret(attr: str, token: str) -> Optional[uuid.UUID]:
     """The company whose stored credential `attr` equals the secret in the URL (provider-credentials overlays)."""
-    from app.core.config import COMPANY_OVERLAYS
-    hits = [c for c, ov in COMPANY_OVERLAYS.items() if token and ov.get(attr) and hmac.compare_digest(str(ov[attr]), token)]
+    from app.core import tenant_context as tc
+    from app.core.config import COMPANY_OVERLAYS, settings
+    if not token:
+        return None
+    secrets = {c: ov.get(attr) for c, ov in COMPANY_OVERLAYS.items()}
+    default = tc._default_cache["id"]
+    if default is not None and not secrets.get(default):   # R6: the default company's overlay entry is its .env secret
+        secrets[default] = settings.__dict__.get(attr)   # raw .env value, no per-company overlay indirection
+    hits = [c for c, v in secrets.items() if v and hmac.compare_digest(str(v), token)]
     return hits[0] if len(hits) == 1 else None
 
 
