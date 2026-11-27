@@ -194,6 +194,7 @@ async def _ready_invoice(db, suffix: str, *, price: str = "25"):
         ))
         await db.flush()
 
+    await db.commit()   # M52.S01.T017: the fixture's company exists for every session before the receipt is posted
     await procurement_service.post_grn(db, grn, user.id)
     match = await invoice_match_service.run_match(db, invoice.id)
     assert match.is_payable is True

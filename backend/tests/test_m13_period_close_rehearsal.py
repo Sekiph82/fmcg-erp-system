@@ -318,6 +318,8 @@ async def test_closed_period_rejects_journal_post_without_changing_balanced_hist
     app = _app(actor)
     suffix = uuid4().hex
     company_id = await _create_company(suffix, user_id)
+    from app.core.tenant_context import current_company_id   # M52.S01.T017: the rehearsal acts as a user of that company
+    current_company_id.set(company_id)
     account_ids = (uuid4(), uuid4())
     try:
         async with AsyncSessionLocal() as db:

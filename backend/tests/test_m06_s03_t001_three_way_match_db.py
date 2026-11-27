@@ -83,6 +83,8 @@ async def _dispose_engine_after_test():
 
 
 async def _seed_chain(db, suffix: str, accepted: str = "10"):
+    from tenancy_fixture import reset_company
+    await reset_company(db)   # M52.S01.T017: every chain starts in the default company, then adopts its own
     user = User(
         email=f"m06-t001-{suffix}@example.invalid", username=f"m06t001{suffix}",
         full_name=f"Synthetic M06 T001 actor {suffix}",
@@ -110,6 +112,8 @@ async def _seed_chain(db, suffix: str, accepted: str = "10"):
     )
     db.add_all([user, supplier, other_supplier, material, warehouse, company, inventory_account, grni_account])
     await db.flush()
+    from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+    await adopt_this_transaction(db, company.id)
     warehouse.company_id = company.id
     db.add(InventoryAccountMapping(
         material_id=material.id, stock_type="MATERIAL", valuation_method="FIFO",

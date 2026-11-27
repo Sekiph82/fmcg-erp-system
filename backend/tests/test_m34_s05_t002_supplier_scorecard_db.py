@@ -174,6 +174,8 @@ async def test_supplier_dashboard_rolls_up_linked_sources_and_hides_out_of_scope
         branch_a_id = branch_a.id
         branch_b_id = branch_b.id
         role_id = scope_role.id
+        from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: the suppliers and the rest of the test belong to this company
+        await adopt_this_transaction(db, company_id)
         # M52.S01.T017: with two companies in the database a user needs an explicit company grant (the default company here)
         from app.models.company import CompanyUserRole, UserCompanyAccess
         default_company = (await db.execute(select(Company.id).where(Company.id != company_id)
@@ -477,6 +479,6 @@ async def test_supplier_dashboard_rolls_up_linked_sources_and_hides_out_of_scope
             if permission_id is not None:
                 await db.execute(delete(Permission).where(Permission.id == permission_id))
             await db.execute(delete(Branch).where(Branch.id.in_([branch_a_id, branch_b_id])))
+            await db.execute(delete(Supplier).where(Supplier.id.in_([target_id, unrelated_id])))   # before the company they now belong to
             await db.execute(delete(Company).where(Company.id == company_id))
-            await db.execute(delete(Supplier).where(Supplier.id.in_([target_id, unrelated_id])))
             await db.commit()

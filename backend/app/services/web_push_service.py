@@ -91,8 +91,12 @@ async def vapid_keys(db: AsyncSession) -> tuple[ec.EllipticCurvePrivateKey, str]
     if row is None:
         key = ec.generate_private_key(ec.SECP256R1())
         pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
-        db.add(SystemConfig(key=CONFIG_KEY, value=_cipher().encrypt(pem).decode(), category=ConfigCategory.SYSTEM,
-                            description="Web Push VAPID key (encrypted)", is_editable=False))
+        import uuid
+        from sqlalchemy import insert, text
+        await db.execute(text("SELECT set_config('app.bypass_rls', 'on', true)"))   # platform row (company_id NULL): system work only
+        await db.execute(insert(SystemConfig.__table__).values(
+            id=uuid.uuid4(), key=CONFIG_KEY, value=_cipher().encrypt(pem).decode(), category=ConfigCategory.SYSTEM,
+            description="Web Push VAPID key (encrypted)", is_editable=False, company_id=None))
         try:
             await db.commit()
         except Exception:  # another worker created it first

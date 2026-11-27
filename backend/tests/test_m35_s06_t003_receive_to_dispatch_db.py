@@ -151,6 +151,8 @@ async def test_receive_produce_release_dispatch_quality_gates_end_to_end():
         grni_acc = ChartOfAccount(code=f"M35G{s[:8].upper()}", name="Synthetic GRNI", account_type=AccountType.LIABILITY)
         db.add_all([company, inv_acc, grni_acc])
         await db.flush()
+        from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+        await adopt_this_transaction(db, company.id)
         raw_wh.company_id = company.id
         db.add(InventoryAccountMapping(material_id=material.id, stock_type="MATERIAL", valuation_method="FIFO",
                                        inventory_account_id=inv_acc.id, grni_account_id=grni_acc.id, is_active=True))

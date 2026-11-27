@@ -1,4 +1,5 @@
 import logging
+import re
 from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -86,65 +87,93 @@ async def get_current_user(
         from app.services.impersonation_service import resolve
         user = await resolve(db, request, user, imp)
     await activate_company(db, request, user)
+    _viewer_may(request, user)
     await db.commit()   # the company lookup is another read on the auth session: release its connection again
     return user
+
+
+async def _resolve(db: AsyncSession, request, user):
+    """-> (company_id, company role or None). The role is the UserCompanyAccess role (ADMIN/USER/VIEWER); None for superusers and for
+    the single-company fallback of a user without access rows."""
+    from app.models.company import Company, UserCompanyAccess
+    headers = getattr(request, "headers", None) or {}
+    cookies = getattr(request, "cookies", None) or {}
+    raw = headers.get("x-company-id") or cookies.get("erp_company")
+    rows = (await db.execute(
+        select(UserCompanyAccess.company_id, UserCompanyAccess.is_default, Company.is_active, UserCompanyAccess.role)
+        .join(Company, Company.id == UserCompanyAccess.company_id)
+        .where(UserCompanyAccess.user_id == user.id)
+        .order_by(UserCompanyAccess.is_default.desc(), UserCompanyAccess.created_at))).all()
+    allowed = {r[0]: (r[2], r[3]) for r in rows}
+    if raw:
+        try:
+            wanted = uuid.UUID(str(raw))
+        except ValueError:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, detail={"code": "no_company_access", "message": "Invalid company selection"})
+        role = None
+        if user.is_superuser:
+            active = (await db.execute(select(Company.is_active).where(Company.id == wanted))).scalar_one_or_none()
+        elif wanted in allowed:
+            active, role = allowed[wanted]
+        else:
+            active = None
+            if not allowed:   # no access rows at all: only the single company of a single-company install
+                only = (await db.execute(select(Company.id).where(Company.is_active.is_(True)).limit(2))).scalars().all()
+                if only == [wanted]:
+                    return wanted, None
+        if not active:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, detail={"code": "no_company_access", "message": "No access to the selected company"})
+        return wanted, role
+    for cid, is_default, active, role in rows:
+        if active:
+            return cid, (None if user.is_superuser else role)
+    companies = (await db.execute(select(Company.id).where(Company.is_active.is_(True))
+                                  .order_by(Company.is_default.desc(), Company.created_at, Company.id).limit(2))).scalars().all()
+    if user.is_superuser and companies:
+        return companies[0], None
+    if not rows and len(companies) == 1:
+        return companies[0], None
+    raise HTTPException(status.HTTP_403_FORBIDDEN, detail={"code": "no_company_access", "message": "No company access has been granted to this user"})
 
 
 async def resolve_company_id(db: AsyncSession, request, user) -> uuid.UUID:
     """M52.S01.T017: the company this request acts for. X-Company-Id header, else the erp_company cookie, else the user's default
     UserCompanyAccess. Validated against UserCompanyAccess (a superuser may pick any active company); an invalid choice is 403.
     companies / user_company_access are global tables, so this runs on the auth session before any tenant context exists."""
-    from app.models.company import Company, UserCompanyAccess
-    headers = getattr(request, "headers", None) or {}
-    cookies = getattr(request, "cookies", None) or {}
-    raw = headers.get("x-company-id") or cookies.get("erp_company")
-    rows = (await db.execute(
-        select(UserCompanyAccess.company_id, UserCompanyAccess.is_default, Company.is_active)
-        .join(Company, Company.id == UserCompanyAccess.company_id)
-        .where(UserCompanyAccess.user_id == user.id)
-        .order_by(UserCompanyAccess.is_default.desc(), UserCompanyAccess.created_at))).all()
-    allowed = {r[0]: r[2] for r in rows}
-    if raw:
-        try:
-            wanted = uuid.UUID(str(raw))
-        except ValueError:
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "Invalid company selection")
-        if user.is_superuser:
-            active = (await db.execute(select(Company.is_active).where(Company.id == wanted))).scalar_one_or_none()
-        elif wanted in allowed:
-            active = allowed[wanted]
-        else:
-            active = None
-            if not allowed:   # no access rows at all: only the single company of a single-company install
-                only = (await db.execute(select(Company.id).where(Company.is_active.is_(True)).limit(2))).scalars().all()
-                if only == [wanted]:
-                    return wanted
-        if not active:
-            raise HTTPException(status.HTTP_403_FORBIDDEN, "No access to the selected company")
-        return wanted
-    for cid, is_default, active in rows:
-        if active:
-            return cid
-    companies = (await db.execute(select(Company.id).where(Company.is_active.is_(True))
-                                  .order_by(Company.is_default.desc(), Company.created_at, Company.id).limit(2))).scalars().all()
-    if user.is_superuser and companies:
-        return companies[0]
-    if not rows and len(companies) == 1:
-        return companies[0]
-    raise HTTPException(status.HTTP_403_FORBIDDEN, "No company access has been granted to this user")
+    return (await _resolve(db, request, user))[0]
 
 
 async def activate_company(db: AsyncSession, request, user) -> uuid.UUID:
-    from app.core.tenant_context import current_company_id, bypass_rls, pin_pending
-    was_bypass = bypass_rls.get()
-    cid = await resolve_company_id(db, request, user)
-    if was_bypass and db.in_transaction():   # public-scope token auth: the open transaction began in bypass mode: close it now
-        from sqlalchemy import text
+    """Resolve the company, put it (and the user's company role) on the request, restamp any open transaction, and narrow the user's
+    roles to the ones assigned for this company (user_role.company_id NULL = all companies)."""
+    from sqlalchemy import text
+    from sqlalchemy.orm.attributes import set_committed_value
+    from app.core.tenant_context import current_company_id, bypass_rls
+    cid, role = await _resolve(db, request, user)
+    if db.in_transaction():   # the transaction that read the access rows (or a public-scope bypass one) is restamped now
         await db.execute(text("SELECT set_config('app.company_id', :c, true), set_config('app.bypass_rls', 'off', true)"), {"c": str(cid)})
     current_company_id.set(cid)   # visible to the endpoint and every later transaction of this request (same task context)
     bypass_rls.set(False)
-    pin_pending.set(False)
+    try:
+        user._company_role = getattr(role, "value", role)
+        if not getattr(user, "is_superuser", False) and getattr(user, "roles", None) is not None:
+            rows = (await db.execute(text("SELECT role_id, company_id FROM user_role WHERE user_id = :u"), {"u": user.id})).all()
+            allowed = {r[0] for r in rows if r[1] is None or r[1] == cid}
+            set_committed_value(user, "roles", [r for r in user.roles if r.id in allowed])   # no history, no backref, nothing to flush
+    except AttributeError:   # a stand-in user object without mapped state (unit tests)
+        pass
     return cid
+
+
+_VIEWER_OWN = re.compile(r"/api/v1/(?:auth/|users/me|companies/[^/]+/set-default|search|notifications/)")   # a person's own session / preferences
+
+
+def _viewer_may(request, user) -> None:
+    """A company VIEWER may read only (own sign-in state and preferences excepted)."""
+    path = getattr(getattr(request, "url", None), "path", "") or ""
+    if (getattr(user, "_company_role", None) == "VIEWER" and getattr(request, "method", "GET") not in ("GET", "HEAD", "OPTIONS")
+            and not _VIEWER_OWN.match(path)):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail={"code": "company_read_only", "message": "Your access to this company is read-only"})
 
 
 async def get_current_active_superuser(current_user=Depends(get_current_user)):

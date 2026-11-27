@@ -61,18 +61,26 @@ async def seed(tag: str) -> dict:
         co_a, co_b = Company(name=f"POVU A {tag}", short_code=f"A{tag}"[:20]), Company(name=f"POVU B {tag}", short_code=f"B{tag}"[:20])
         prod = Product(sku=f"POVU-ALC-1L-{tag}", name="POVU AllClean 1 L", category=ProductCategory.OTHER, uom=UnitOfMeasure.PCS)
         cust = Customer(code=f"T12-{tag}", name=f"Duka {tag}")
+        cust_b = Customer(code=f"T12B-{tag}", name=f"Duka B {tag}")   # M52.S01.T017: each company sells to its own customers
+        prod_b = Product(sku=f"POVU-ALC-1L-B-{tag}", name="POVU AllClean 1 L", category=ProductCategory.OTHER, uom=UnitOfMeasure.PCS)
         form = CRMLeadForm(slug=f"povu-{tag}", name="POVU enquiry", title="POVU enquiry")
-        db.add_all([c, doc, design, aud, seg, co_a, co_b, prod, cust, form])
+        db.add_all([c, doc, design, aud, seg, co_a, co_b, prod, cust, cust_b, prod_b, form])
         await db.flush()
+        from tenancy_fixture import adopt, use_company
+        await adopt(db, co_a.id, cust, prod)
+        await adopt(db, co_b.id, cust_b, prod_b)
         db.add(CRMEmailCampaign(name=f"AllClean mail {tag}", subject="POVU AllClean", body="Hello", segment_id=seg.id,
                                 marketing_campaign_id=c.id, design_id=design.id, approval_status="APPROVED", status="QUEUED"))
         for n, (co, status) in enumerate([(co_a, SOStatus.CONFIRMED), (co_a, SOStatus.CANCELLED), (co_b, SOStatus.CONFIRMED)]):
-            so = SalesOrder(order_no=f"T12-{tag}-{n}", customer_id=cust.id, order_date=date(2026, 12, 5),
+            await use_company(db, co.id)
+            so = SalesOrder(order_no=f"T12-{tag}-{n}", customer_id=(cust if co is co_a else cust_b).id, order_date=date(2026, 12, 5),
                             requested_delivery_date=date(2026, 12, 6), status=status, company_id=co.id, campaign_id=c.id, currency="KES")
             db.add(so)
             await db.flush()
-            db.add(SOLine(so_id=so.id, line_no=1, product_id=prod.id, ordered_quantity=Decimal("10"), unit_price=Decimal("250"),
-                          discount_pct=Decimal("0.1")))               # 10 x 250 x 0.9 = 2250.00
+            db.add(SOLine(so_id=so.id, line_no=1, product_id=(prod if co is co_a else prod_b).id, ordered_quantity=Decimal("10"),
+                          unit_price=Decimal("250"), discount_pct=Decimal("0.1")))               # 10 x 250 x 0.9 = 2250.00
+            await db.flush()
+        await use_company(db, co_a.id)
         db.add(CRMLeadSubmission(form_id=form.id, received_at=datetime.now(timezone.utc), status="NEW", consent_given=True,
                                  utm_source="Facebook", utm_campaign=c.campaign_code.lower()))
         await db.commit()

@@ -150,6 +150,8 @@ async def _seed_receipt(
             ),
         ])
         await db.flush()
+        from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+        await adopt_this_transaction(db, company_id)
         supplier = (await db.execute(select(Supplier).where(Supplier.code == f"LCS{suffix[:10].upper()}"))).scalar_one()
         warehouse = Warehouse(
             code=f"LCW{suffix[:10].upper()}",

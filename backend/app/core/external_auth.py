@@ -101,13 +101,20 @@ async def _claims(request: Request, realm: str) -> dict:
     return claims
 
 
+async def _enter_company(table: str, user_id) -> None:
+    from app.core.public_resolver import resolve_company_by_row
+    from app.core.tenant_context import bypass_rls, current_company_id
+    cid = await resolve_company_by_row(table, "id", user_id)
+    current_company_id.set(cid)
+    bypass_rls.set(False)
+
+
 async def get_portal_user(request: Request, db: AsyncSession = Depends(get_db)):
     """The signed-in distributor/customer portal user, with an ACTIVE account."""
     from app.models.portal import PortalAccountStatus, PortalUser
 
-    from app.core.tenant_context import enter_public_scope
-    enter_public_scope()   # M52.S01.T017: the signed realm cookie identifies the person; their account row pins the company
     claims = await _claims(request, "portal")
+    await _enter_company("portal_users", claims["uid"])   # M52.S01.T017: the signed cookie names the person; their own row names the company
     user = (await db.execute(select(PortalUser).options(selectinload(PortalUser.account))
                              .where(PortalUser.id == claims["uid"]))).scalar_one_or_none()
     if (user is None or not user.is_active or user.account.portal_status != PortalAccountStatus.ACTIVE
@@ -120,9 +127,8 @@ async def get_supplier_user(request: Request, db: AsyncSession = Depends(get_db)
     """The signed-in supplier portal user, with an ACTIVE account."""
     from app.models.supplier_portal import SPAccount, SPAccountStatus, SPUser
 
-    from app.core.tenant_context import enter_public_scope
-    enter_public_scope()
     claims = await _claims(request, "supplier")
+    await _enter_company("sp_users", claims["uid"])
     user = (await db.execute(select(SPUser).where(SPUser.id == claims["uid"]))).scalar_one_or_none()
     account = await db.get(SPAccount, user.account_id) if user else None
     if (user is None or not user.is_active or account is None or account.portal_status != SPAccountStatus.ACTIVE

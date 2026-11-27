@@ -1,6 +1,6 @@
 """M45.S01.T020 incremental export of CRM/ERP datasets to object storage and a PostgreSQL warehouse.
 
-Targets: LOCAL_DIR (files), S3 (any S3-compatible store, e.g. MinIO, through boto3), POSTGRES (upsert into a
+Targets: LOCAL_DIR (files), S3 (any S3-compatible store, e.g. MinIO, through the signed m51_s3 client), POSTGRES (upsert into a
 warehouse schema), SNOWFLAKE (SQL API v2) and BIGQUERY (REST v2) through warehouse_cloud_writers (M48.S01.T007/T008);
 those two are NOT_CONFIGURED only while their credential is missing.
 Formats: CSV, JSON Lines and typed Parquet (pyarrow, M50.S01.T010; see parquet_service).
@@ -131,19 +131,20 @@ class LocalDirWriter(Writer):
 
 
 class S3Writer(Writer):
+    """M52 remediation M5: our own signed S3 client (no boto3): every request goes through provider_client, which enforces the egress rules."""
+
     def _client(self):
-        import boto3
+        from app.core.config import settings
+        from app.services.m51_s3 import S3Client
         check_host(self.t.config["endpoint_url"])
-        from botocore.config import Config
-        return boto3.client("s3", endpoint_url=self.t.config["endpoint_url"], region_name=self.t.config.get("region") or "us-east-1",
-                            aws_access_key_id=self.t.config.get("access_key"), aws_secret_access_key=decrypt(self.t.secret),
-                            config=Config(s3={"addressing_style": "path"}, retries={"max_attempts": 2}))
+        return S3Client(self.t.config["endpoint_url"], self.t.config["bucket"], self.t.config.get("access_key"), decrypt(self.t.secret),
+                        region=self.t.config.get("region") or "us-east-1", retries=2,
+                        allow_private=bool(getattr(settings, "M51_S3_ALLOW_PRIVATE", False)))
 
     async def put(self, key, data):
-        import asyncio
         prefix = (self.t.config.get("prefix") or "").strip("/")
         full = f"{prefix}/{key}" if prefix else key
-        await asyncio.to_thread(self._client().put_object, Bucket=self.t.config["bucket"], Key=full, Body=data)
+        await self._client().put(full, data)
         return f"s3://{self.t.config['bucket']}/{full}"
 
 

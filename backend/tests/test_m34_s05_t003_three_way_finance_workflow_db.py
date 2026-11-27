@@ -150,6 +150,7 @@ async def test_grn_match_and_finance_posting_are_one_authenticated_workflow(monk
         }
         expected_total = invoice.total_amount
         grn_no = grn.grn_no
+        company_header = {"X-Company-Id": str(po.company_id)}   # M52.S01.T017: the superuser works in the company the documents belong to
         await db.commit()
 
     cookies = _auth_cookies(user)
@@ -157,6 +158,7 @@ async def test_grn_match_and_finance_posting_are_one_authenticated_workflow(monk
         transport=client_transport,
         base_url="http://m34-s05-t003.test",
         cookies=cookies,
+        headers=company_header,
     ) as client:
         # A draft receipt cannot clear the invoice hold or create a ledger event.
         blocked_match = await client.post(

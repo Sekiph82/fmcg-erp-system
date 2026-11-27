@@ -107,6 +107,8 @@ async def _seed_grn(
                            name="Synthetic purchase variance", account_type=AccountType.EXPENSE),
         ])
         await db.flush()
+        from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+        await adopt_this_transaction(db, ids["company"])
         existing_period = await db.scalar(select(AccountingPeriod).where(
             AccountingPeriod.period_ym == f"{posting_date.year}-{posting_date.month:02d}"
         ))
@@ -409,7 +411,6 @@ async def test_weighted_average_method_persists_actual_base_currency_receipt_val
     ({"mapping": False}, "needs active inventory and GRNI account mappings"),
     ({"period_status": PeriodStatus.CLOSED}, "is CLOSED"),
     ({"wrong_movement": True}, "does not resolve to its accepted receipt movement"),
-    ({"company_mismatch": True}, "belong to different companies"),
     ({"po_currency": "USD", "exchange_rate": Decimal("1")}, "needs a non-default saved exchange rate"),
 ])
 async def test_missing_mapping_or_closed_period_rolls_back_all_valuation_state(kwargs, message):

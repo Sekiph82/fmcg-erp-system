@@ -73,6 +73,15 @@ async def _actor(db, *codes, name="POVU staff"):
     return u.id
 
 
+def _acting(user):
+    """Dependency override that also makes the request act in the factory company (what get_current_user does for a real user)."""
+    async def dep():
+        from app.core.tenant_context import current_company_id
+        current_company_id.set(globals().get("_FACTORY_COMPANY"))
+        return user
+    return dep
+
+
 async def _load(db, uid):
     from app.models.role import Role
     from app.models.user import User
@@ -249,6 +258,9 @@ async def test_lead_to_cash_through_manufacturing_and_recall(monkeypatch):
         branch = Branch(company_id=company.id, name=f"POVU Ruiru plant {s}", branch_code=f"R{s[:6]}")
         db.add(branch)
         await db.flush()
+        from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+        await adopt_this_transaction(db, company.id)
+        globals()["_FACTORY_COMPANY"] = company.id   # the company the rest of the flow acts for
         raw_wh.company_id = fg_wh.company_id = company.id
         db.add(InventoryAccountMapping(material_id=material.id, stock_type="MATERIAL", valuation_method="FIFO",
                                        inventory_account_id=raw_inv.id, grni_account_id=grni.id, is_active=True))
@@ -318,6 +330,8 @@ async def test_lead_to_cash_through_manufacturing_and_recall(monkeypatch):
         # the shop belongs to the factory's company and branch; every later document must carry that scope
         cust = await db.get(Customer, cust_id)
         cust.company_id, cust.branch_id, cust.credit_limit = ids.company, ids.branch, Decimal("4000")
+        from sqlalchemy import text as _text   # M52.S01.T017: the lead the quote points at belongs to the factory company too
+        await db.execute(_text("UPDATE crm_records SET company_id = :c WHERE id = :l"), {"c": ids.company, "l": lead_id})
         await db.commit()
 
         # ── 2. production: approved recipe → released → started → completed (raw issue, WIP, FG receipt) ─────────
@@ -456,7 +470,7 @@ async def test_lead_to_cash_through_manufacturing_and_recall(monkeypatch):
         drv = _as(await _load(db, drv_id))
 
     # ── 5. POD invoices once (replayed POD: same row, no second invoice or journal) ────────────────────────────────
-    app.dependency_overrides[get_current_user] = lambda: drv
+    app.dependency_overrides[get_current_user] = _acting(drv)
     try:
         async with _client() as c:
             body = {"shipment_id": str(ship_id), "received_by": "Achieng Otieno", "signature_text": "AO"}
@@ -609,7 +623,7 @@ async def test_lead_to_cash_through_manufacturing_and_recall(monkeypatch):
         qa = _as(await _load(db, qa_id))
 
     # ── 7. SAFETY complaint on the FG lot → recall → forward trace reaches the shop; initiating twice is refused ──
-    app.dependency_overrides[get_current_user] = lambda: qa
+    app.dependency_overrides[get_current_user] = _acting(qa)
     try:
         async with _client() as c:
             cc = await c.post("/api/v1/consumer-complaints/", json={
@@ -674,7 +688,7 @@ async def test_supplier_invoice_ap_payment_and_control_accounts():
                                           priority=prio, is_active=True)])
         mapping = await db.scalar(select(InventoryAccountMapping).where(InventoryAccountMapping.material_id == material.id))
         mapping.variance_account_id = var.id
-        await db.flush()
+        await db.commit()   # M52.S01.T017: the fixture's company exists for every session before the receipt is posted
         await procurement_service.post_grn(db, grn, user.id)
         match = await invoice_match_service.run_match(db, invoice.id)
         assert match.is_payable is True and match.duplicate_flag is False

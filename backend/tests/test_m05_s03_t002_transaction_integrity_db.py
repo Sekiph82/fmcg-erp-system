@@ -146,6 +146,8 @@ async def _seed_grn(db, suffix: str):
     )
     db.add_all([company, inventory_account, grni_account])
     await db.flush()
+    from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: the masters belong to the company the documents are for
+    await adopt_this_transaction(db, company.id)
     raw_wh.company_id = company.id
     db.add(InventoryAccountMapping(
         material_id=material.id, stock_type="MATERIAL", valuation_method="FIFO",

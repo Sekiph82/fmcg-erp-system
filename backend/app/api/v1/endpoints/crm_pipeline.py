@@ -740,7 +740,13 @@ async def _check_form_refs(db: AsyncSession, data: dict) -> None:
     for key, model in (("territory_id", CRMTerritory), ("company_id", Company), ("branch_id", Branch)):
         if data.get(key):
             data[key] = _uuid(data[key])
-            if await db.get(model, data[key]) is None:
+            obj = await db.get(model, data[key])
+            if obj is None:
+                raise HTTPException(422, f"{key} does not exist.")
+            from app.core.tenant_context import current_company_id   # M52.S01.T017: a form can only point at its own company's records
+            active = current_company_id.get()
+            owner = obj.id if model is Company else getattr(obj, "company_id", None)
+            if active is not None and owner is not None and owner != active:
                 raise HTTPException(422, f"{key} does not exist.")
         else:
             data[key] = None

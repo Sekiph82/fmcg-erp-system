@@ -6,7 +6,7 @@ import uuid
 
 from app.core import rate_limit as rl
 from app.db.session import get_db
-from app.core.deps import get_current_user, require_permission
+from app.core.deps import get_current_active_superuser, get_current_user, require_permission
 from app.crud import role as crud
 from app.crud import audit as audit_crud
 from app.schemas.access_control import AccessScopeAssignList, AccessScopeRead
@@ -42,7 +42,7 @@ async def list_permissions(
     "/permissions",
     response_model=PermissionRead,
     status_code=201,
-    dependencies=[Depends(require_permission("roles", "create"))],
+    dependencies=[Depends(require_permission("roles", "create")), Depends(get_current_active_superuser)]   # M52.S01.T017: role definitions are global: superusers only,
 )
 async def create_permission(data: PermissionCreate, db: AsyncSession = Depends(get_db)):
     existing = await crud.get_permission_by_code(db, data.code)
@@ -73,7 +73,7 @@ async def list_roles(
     "/",
     response_model=RoleRead,
     status_code=201,
-    dependencies=[Depends(require_permission("roles", "create"))],
+    dependencies=[Depends(require_permission("roles", "create")), Depends(get_current_active_superuser)]   # M52.S01.T017: role definitions are global: superusers only,
 )
 async def create_role(
     data: RoleCreate,
@@ -114,7 +114,7 @@ async def get_role(role_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
 @router.patch(
     "/{role_id}",
     response_model=RoleRead,
-    dependencies=[Depends(require_permission("roles", "edit"))],
+    dependencies=[Depends(require_permission("roles", "edit")), Depends(get_current_active_superuser)]   # M52.S01.T017: role definitions are global: superusers only,
 )
 async def update_role(
     role_id: uuid.UUID,
@@ -144,7 +144,7 @@ async def update_role(
 @router.post(
     "/{role_id}/activate",
     response_model=RoleRead,
-    dependencies=[Depends(require_permission("roles", "edit"))],
+    dependencies=[Depends(require_permission("roles", "edit")), Depends(get_current_active_superuser)]   # M52.S01.T017: role definitions are global: superusers only,
 )
 async def activate_role(
     role_id: uuid.UUID,
@@ -173,7 +173,7 @@ async def activate_role(
 @router.post(
     "/{role_id}/deactivate",
     response_model=RoleRead,
-    dependencies=[Depends(require_permission("roles", "edit"))],
+    dependencies=[Depends(require_permission("roles", "edit")), Depends(get_current_active_superuser)]   # M52.S01.T017: role definitions are global: superusers only,
 )
 async def deactivate_role(
     role_id: uuid.UUID,
@@ -204,7 +204,7 @@ async def deactivate_role(
 @router.put(
     "/{role_id}/permissions",
     response_model=RoleRead,
-    dependencies=[Depends(require_permission("roles", "edit"))],
+    dependencies=[Depends(require_permission("roles", "edit")), Depends(get_current_active_superuser)]   # M52.S01.T017: role definitions are global: superusers only,
 )
 async def assign_permissions(
     role_id: uuid.UUID,
@@ -257,7 +257,7 @@ async def list_role_scopes(role_id: uuid.UUID, db: AsyncSession = Depends(get_db
 @router.put(
     "/{role_id}/scopes",
     response_model=List[AccessScopeRead],
-    dependencies=[Depends(require_permission("roles", "manage"))],
+    dependencies=[Depends(require_permission("roles", "manage")), Depends(get_current_active_superuser)]   # M52.S01.T017: role definitions are global: superusers only,
 )
 async def assign_role_scopes(
     role_id: uuid.UUID,

@@ -1,4 +1,4 @@
-import { apiClient } from "./api";
+import { apiClient, setActiveCompanyId } from "./api";
 
 export interface LoginResponse {
   access_token?: string;
@@ -69,6 +69,7 @@ export async function login(username: string, password: string): Promise<LoginRe
   const params = new URLSearchParams();
   params.append("username", username);
   params.append("password", password);
+  setActiveCompanyId(null);   // a new sign-in starts in the user's default company, never in the previous person's choice
 
   const res = await apiClient.post<LoginResponse>(
     "/api/v1/auth/login",
@@ -89,6 +90,7 @@ export async function getMe(): Promise<User> {
 }
 
 export async function logout(): Promise<void> {
+  setActiveCompanyId(null);
   await apiClient.post("/api/v1/auth/logout");
 }
 

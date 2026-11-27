@@ -105,15 +105,23 @@ def _coerce(attr: str, value: str):
 
 
 async def apply(db) -> None:
-    """Put stored credentials onto the live settings (startup, refresh loop, after a save)."""
+    """Make the stored credentials of the ACTIVE company (the default company outside a company context) the values that
+    `settings.X` returns for that company (startup, refresh loop per company, after a save). Another company never sees them."""
+    from app.core.config import COMPANY_OVERLAYS
+    from app.core.tenant_context import current_company_id
+    from sqlalchemy import text
+    cid = current_company_id.get() or (await db.execute(text("SELECT app_default_company_id()"))).scalar()
     stored = await _load(db)
+    overlay: dict[str, Any] = {}
     for name, values in stored.items():
         for field, attr, _, _ in PROVIDERS.get(name, {}).get("fields", []):
             if values.get(field) not in (None, ""):
                 try:
-                    setattr(settings, attr, _coerce(attr, values[field]))
+                    overlay[attr] = _coerce(attr, values[field])
                 except ValueError:
                     log.warning("provider %s: bad value for %s", name, field)
+    if cid is not None:
+        COMPANY_OVERLAYS[cid] = overlay
 
 
 async def status(db) -> list[dict]:

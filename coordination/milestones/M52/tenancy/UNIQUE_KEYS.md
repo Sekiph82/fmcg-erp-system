@@ -1,7 +1,7 @@
 # Unique keys per company (M52.S01.T017)
 
 495 unique constraints / indexes became unique per `(company_id, key)` under the **same name** (so `ON CONFLICT ON CONSTRAINT <name>` keeps working; column-list `ON CONFLICT (cols)` targets were updated to include `company_id`).
-8 natural primary keys became `(company_id, key)`. Surrogate uuid primary keys are unchanged. 0 keys already included `company_id`. 67 stay global, with the reason shown.
+9 natural primary keys became `(company_id, key)`. Surrogate uuid primary keys are unchanged. 0 keys already included `company_id`. 67 stay global, with the reason shown.
 
 ## Stay global
 
@@ -570,6 +570,7 @@
 | `water_treatment_chemicals` | `ix_water_treatment_chemicals_chemical_code` | unique_index | `CREATE UNIQUE INDEX ix_water_treatment_chemicals_chemical_code ON public.water_treatment_chemicals USING btree (chemical_code)` |
 | `water_treatment_chemicals` | `ix_wtc_chemical_code` | unique_index | `CREATE UNIQUE INDEX ix_wtc_chemical_code ON public.water_treatment_chemicals USING btree (chemical_code)` |
 | `web_event_definitions` | `web_event_definitions_name_key` | unique_constraint | `UNIQUE (name)` |
+| `web_identities` | `web_identities_pkey` | primary_key | `PRIMARY KEY (visitor_hash)` |
 | `webhook_delivery_attempts` | `uq_webhook_delivery_attempts_replay_of` | unique_constraint | `UNIQUE (replay_of_id)` |
 | `whatsapp_consents` | `ix_whatsapp_consents_phone` | unique_index | `CREATE UNIQUE INDEX ix_whatsapp_consents_phone ON public.whatsapp_consents USING btree (phone)` |
 | `whatsapp_templates` | `ix_whatsapp_templates_template_name` | unique_index | `CREATE UNIQUE INDEX ix_whatsapp_templates_template_name ON public.whatsapp_templates USING btree (template_name)` |

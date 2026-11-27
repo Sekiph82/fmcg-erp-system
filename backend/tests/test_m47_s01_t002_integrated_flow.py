@@ -70,6 +70,15 @@ async def _actor(db, *codes, name="POVU staff"):
     return u.id
 
 
+def _acting(user):
+    """Dependency override that also makes the request act in the factory company (what get_current_user does for a real user)."""
+    async def dep():
+        from app.core.tenant_context import current_company_id
+        current_company_id.set(globals().get("_FACTORY_COMPANY"))
+        return user
+    return dep
+
+
 async def _load(db, uid):
     from app.models.role import Role
     from app.models.user import User
@@ -230,6 +239,9 @@ async def test_integrated_povu_flow(monkeypatch):
                           uom=UnitOfMeasure.PCS, selling_price=Decimal("200"), standard_cost=Decimal("120"))
         db.add_all([company, supplier, raw_wh, fg_wh, material, product])
         await db.flush()
+        from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+        await adopt_this_transaction(db, company.id)
+        globals()["_FACTORY_COMPANY"] = company.id   # the company the rest of the flow acts for
         raw_wh.company_id = company.id
         db.add(InventoryAccountMapping(material_id=material.id, stock_type="MATERIAL", valuation_method="FIFO",
                                        inventory_account_id=inv_acc.id, grni_account_id=grni.id, is_active=True))
@@ -330,6 +342,11 @@ async def test_integrated_povu_flow(monkeypatch):
         cust_id = uuid.UUID(out["customer_id"])
         cust = await db.get(Customer, cust_id)
         assert cust.email == email and cust.currency == "KES"
+        from tenancy_fixture import adopt   # M52.S01.T017: the quote, its customer and its lead belong to the factory company
+        await adopt(db, company.id, cust, lead)
+        await db.commit()
+        await db.refresh(cust)
+        await db.refresh(lead)
         assert (await db.get(CRMRecord, lead_id)).assigned_customer_id == cust_id
 
         # ── 5. production run: approved recipe → released → started → completed → FG QC → quarantine release ──
@@ -460,7 +477,7 @@ async def test_integrated_povu_flow(monkeypatch):
         drv = _as(await _load(db, drv_id))
 
     # ── 10. proof of delivery on the office route invoices (FIX 5), idempotent ─────────────────────────────────────
-    app.dependency_overrides[get_current_user] = lambda: drv
+    app.dependency_overrides[get_current_user] = _acting(drv)
     try:
         async with _client() as c:
             body = {"shipment_id": str(ship_id), "received_by": "Achieng Otieno", "signature_text": "AO"}
@@ -548,7 +565,7 @@ async def test_integrated_povu_flow(monkeypatch):
                                                                  "lines": [{"product_id": str(ids.product), "quantity": "10"}]})
         assert po_r.status_code == 201, po_r.text
         portal_so = uuid.UUID(po_r.json()["id"])
-    app.dependency_overrides[get_current_user] = lambda: fld
+    app.dependency_overrides[get_current_user] = _acting(fld)
     try:
         async with _client() as c:
             v = await c.post("/api/v1/field/visits", json={"client_ref": f"visit-{s}", "customer_id": str(cust_id),
@@ -570,7 +587,7 @@ async def test_integrated_povu_flow(monkeypatch):
             assert (await sales_api.confirm_order(oid, db, await _load(db, rep_id))).status == SOStatus.CONFIRMED
 
     # ── 16. SAFETY complaint on the FG lot → recall (FIX 4) → trace reaches the customer ──────────────────────────
-    app.dependency_overrides[get_current_user] = lambda: qa
+    app.dependency_overrides[get_current_user] = _acting(qa)
     try:
         async with _client() as c:
             cc = await c.post("/api/v1/consumer-complaints/", json={

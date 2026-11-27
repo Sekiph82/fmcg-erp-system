@@ -36,10 +36,63 @@ of another company. A single-company installation keeps working unchanged.
    row is allowed the default company only on a single-company installation (otherwise 403). New users get the creator's company; the
    migration granted every existing user the default company.
 2. portal / supplier realm, public pages, webhooks, provider callbacks, signed URLs, MQTT messages: the company is **never taken from the
-   client**. These requests start in *public scope* (RLS bypassed for the lookup of the token / slug / signature row). The first tenant
-   row the handler loads through the ORM pins the request, and the open transaction, to that row's `company_id` and ends the bypass.
-   A handler that looks up its row with a column-only `select` (no ORM instance) or never looks one up stays in default-company
-   context with bypass on: see "Known limits".
+   client** and never guessed after the fact. `app/core/public_resolver.py` works it out BEFORE any handler query, from what the request
+   proves (a globally unique token / slug row, the provider's own record id, the site's domain, the signed realm cookie), in a short
+   private session with RLS bypassed. The handler then runs with bypass **off** in that company. If nothing is found, a single-company
+   installation uses its only company (behaviour unchanged); a multi-company installation gets the empty ("nil") company: the route sees
+   no data and writes nothing. Every public router and its method (first match wins):
+
+| route (after /api/v1) | company is resolved from |
+|---|---|
+| `^/(health\|metrics\|auth/\|sso/\|public/mcp\|public/crm-addin/)` | global: sign-in, SSO, token APIs (company chosen after authentication) |
+| `^/portal-self/auth/` | portal sign-in: the person's e-mail (unique across companies) |
+| `^/supplier-self/auth/` | supplier sign-in: the person's e-mail (unique across companies) |
+| `^/public/lead-forms/([^/]+)` | lead form slug (globally unique) |
+| `^/public/kb/articles/([^/]+)` | KB article slug (globally unique) |
+| `^/public/kb/members/articles/([^/]+)` | KB article slug (globally unique) |
+| `^/public/kb/(search\|members/articles)$` | site domain (Host / Origin vs cms_sites.domain) or the portal cookie's company |
+| `^/public/cms/site/([^/]+)` | site domain, else the site key when unique across companies |
+| `^/public/cms/media/([^/]+)` | CMS media id |
+| `^/public/book/manage/([^/]+)` | booking manage token (SHA-256) |
+| `^/public/book/([^/]+)` | booking page slug (globally unique) |
+| `^/public/calendar/([^/]+?)(?:\.ics)?$` | calendar feed token (SHA-256) |
+| `^/public/nps/([^/]+)` | survey link token (SHA-256) |
+| `^/public/documents/([^/]+)` | shared quotation token (SHA-256) |
+| `^/public/deal-plans/([^/]+)` | deal plan share token (SHA-256) |
+| `^/public/cards/([^/]+?)(?:\.vcf)?(?:/photo)?$` | business card slug (globally unique) |
+| `^/public/lp/([^/]+)` | landing page slug (globally unique) |
+| `^/public/video/([^/]+)` | video message token (SHA-256) |
+| `^/public/docs/([^/]+)` | shared document token (SHA-256) |
+| `^/public/pay/([^/]+)` | payment link token (SHA-256) |
+| `^/public/assets/([^/]+)/` | DAM document id (the URL signature is checked by the handler) |
+| `^/public/survey/([^/]+)` | service survey token (SHA-256) |
+| `^/public/chat/sessions/([^/]+)` | chat session id |
+| `^/public/crm-workflow-hooks/([^/]+)` | workflow id |
+| `^/public/data-sync/([^/]+)` | data sync id |
+| `^/public/media-files/member/([^/]+)` | CMS media id |
+| `^/webhooks/inbound/(.+)$` | inbound endpoint path (globally unique) |
+| `^/traceability/blockchain/public/([^/]+)` | QR token (globally unique) |
+| `^/public/card-ipn/` | Pesapal tracking id (globally unique) |
+| `^/integrations/oauth/callback` | OAuth state (globally unique) |
+| `^/public/t/[oc]/([^/]+?)(?:\.gif)?$` | signed tracking token carries the outbound message id |
+| `^/public/(unsubscribe\|consent-confirm)$` | company id inside the signed unsubscribe / confirmation token |
+| `^/public/channels/([^/]+)` | channel bearer token (SHA-256), else the channel key when unique |
+| `^/public/mail-events/` | provider message id in the event body |
+| `^/public/esign/` | envelope id in the provider body |
+| `^/public/calendar-hooks/google` | Google channel token (SHA-256) |
+| `^/public/calendar-hooks/microsoft` | Microsoft clientState (SHA-256) |
+| `^/public/social/(meta\|tiktok)` | page / account id in the webhook body (social_channels.external_id) |
+| `^/(integrations\|sales\|moto-sales)/mpesa/callback` | CheckoutRequestID in the body, else the company holding that callback secret |
+| `^/whatsapp/webhook` | phone_number_id in the body / verify token (whatsapp_configs) |
+| `^/calls/cc/twilio/webhook` | CallSid (call_logs) |
+| `^/calls/provider/callback` | the company holding that voice callback secret |
+| `^/public/` | site domain (Host / Origin vs cms_sites.domain) |
+
+
+   Site-bound routes (`/public/web/*`, KB search, CMS, chat start, visitor verification, media files) need the site's domain in
+   `cms_sites.domain` to be attributed in a multi-company installation (Host / Origin header); two companies may use the same site key
+   because the domain decides. HMAC-signed unsubscribe / confirmation links now carry the sending company inside the signed token
+   (older links without it fall back to the domain / single-company rule).
 3. jobs: `for_each_company(fn)` runs `fn` once per active company with that company's context (one failing company never stops the others).
 
 ## Production: the database role must not be a superuser
@@ -75,18 +128,54 @@ global. Natural primary keys (monthly budget counters, provider settings, quotas
 keys are unchanged. The full list with original definitions: `coordination/milestones/M52/tenancy/UNIQUE_KEYS.md`.
 Code using `ON CONFLICT (cols)` names `company_id` too; `ON CONFLICT ON CONSTRAINT <name>` needed no change.
 
+## Users, roles and company access (review fixes H1, H4)
+
+* **Who may manage whom.** A non-superuser (a company ADMIN holding `users.*` rights) sees and may change only users whose EVERY company
+  access is in a company where the actor is ADMIN, never a superuser; anyone else is answered 404 (list, get, update, activate,
+  deactivate, reset password, roles, scopes).
+* **Roles are per company.** `user_role.company_id` (NULL = all companies: superusers, users without company access, legacy rows). The
+  migration copied each existing assignment of a user with company access to every one of their companies. Assigning roles through the API
+  writes the active company's rows only; permission resolution (`activate_company`) narrows the user's roles to those of the active company.
+* **Defining roles / permissions** (`roles.create`, `roles.edit`, `roles.manage`) is superuser-only because role definitions are global.
+* **VIEWER** (`UserCompanyAccess.role`) is read-only in that company: `get_current_user` refuses non-GET requests with 403
+  `company_read_only`, and `has_permission` grants such a user only view/export/read/list/report/search actions.
+
+## system_configs: platform default + company override (H2)
+
+`system_configs.company_id`: NULL = platform default (readable by all, writable only under bypass), a company row is visible to that
+company only and overrides the default. Every key is a company key except the shared web-push VAPID pair (`web_push.vapid`, platform).
+Company keys: `production.*_warehouse_id` (warehouse links), `finance.posting_rules_mandatory` (MANDATORY posting rules),
+`sales.discount_approval_limit_pct`, `crm.deal_score_weights`, every `provider_credentials.<provider>` (M-Pesa, voice, SMS, WhatsApp, e-mail,
+Google, Microsoft) and any other key (the migration moved all existing rows to the default company). Provider credentials: `settings.X`
+returns the ACTIVE company's value (`COMPANY_OVERLAYS`, filled per company by the provider-credentials job and by `save`); a company without
+its own values sees the `.env` defaults, never another company's. Unique key per `(company, key)`.
+
+## Other review fixes
+
+* M2 frontend: the stored company is cleared at sign-in and sign-out, not sent to `/auth/login|logout|refresh|2fa` or `/companies/mine`, and a 403
+  `no_company_access` clears it and reloads.
+* M3: sign-in audit (see "Known limits"); dead letters: `record_isolated` writes in the caller's resolved company (nothing is stored for the nil company).
+* M4: a savepoint rollback re-asserts the company (`after_soft_rollback`).
+* M5: the warehouse export S3 target uses `app.services.m51_s3.S3Client` through `provider_client` (no boto3).
+* M6: the 0088 downgrade first proves every original global key can be restored; if the same business key exists in several companies it
+  stops with a message listing them and changes nothing.
+* Production start-up refuses a superuser database role (`ENVIRONMENT=production`).
+
 ## Known limits (deliberate, to be revisited)
 
-* Global tables (users, roles, auth, `system_configs`, reference data) are shared by all companies. Provider credentials are therefore
-  platform-wide, not per company.
-* Foreign-key existence checks are not subject to RLS: an API client that sends the id of another company's row may create a reference
-  to it, but can never read it back.
-* Public list endpoints without a token (public KB search, CMS listings) run in public scope and list published public content of all
-  companies; per-company public sites need a host -> company mapping (not built).
-* The public website chat widget creates its session in the default company (no row identifies the company before the session exists).
+* Global tables (users, roles, auth, reference data) are shared by all companies. Role *assignment* is per company (below); role
+  *definitions* are global and editable by superusers only.
+* Foreign-key existence checks are not subject to RLS. On the main business tables (customers, suppliers, products, warehouses,
+  accounts, invoices, sales and purchase orders and lines, shipments, payments, journals, receipts, stock, quotations, returns) the trigger
+  `tr_company_refs` refuses a reference to a row of another company; elsewhere the audit `python scripts/tenancy_audit.py` finds them.
+* The company of an MQTT message with an unknown device (multi-company) is the nil company: the message is not stored.
+* `app.bypass_rls` is an ordinary session setting: anyone who can run arbitrary SQL as the application role (SQL injection) can switch it
+  on. Row level security protects against application-logic leaks and cross-company mistakes, not against a compromised role.
+* A public chat session is created in the company of the site domain (single-company installs: their company).
 * The dev / docker-compose stack runs as a superuser: no isolation there (see above).
-* A public handler that reads aggregates (`count(*)`, column-only selects) before it has loaded any ORM row runs with RLS bypassed and sees
-  every company; all existing public handlers load their token / slug row first. Sign-in audit rows are written in the default company.
+* Sign-in audit rows of a known user are written in that user's default company (audit_logs stays a tenant table: each company's
+  administrators see their own people's sign-ins; a global audit table would have needed a company filter in every reader). Unknown
+  user names, 2FA and refresh events use the default company.
 * Code that treated `company_id IS NULL` as "shared by all" (public KB articles, chat leads) was changed: every row has a company now.
 
 ## Downgrade

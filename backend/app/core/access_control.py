@@ -150,9 +150,16 @@ def get_effective_modules(user: Any) -> list[str]:
     return sorted(modules)
 
 
+_READ_ACTIONS = ("view", "export", "read", "list", "report", "search")
+
+
 def has_permission(user: Any, permission: str) -> bool:
     if getattr(user, "is_superuser", False):
         return True
+    if getattr(user, "_company_role", None) == "VIEWER":   # M52.S01.T017: a company VIEWER holds read rights only
+        action = permission.partition(".")[2]
+        if not action.startswith(_READ_ACTIONS):
+            return False
     permissions = set(get_effective_permission_codes(user))
     # "<module>.<action>_all" is the unscoped grant, so it covers the plain "<module>.<action>" check too
     return "*" in permissions or permission in permissions or f"{permission}_all" in permissions

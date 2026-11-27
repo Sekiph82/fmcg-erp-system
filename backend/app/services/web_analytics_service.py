@@ -107,7 +107,7 @@ async def identify(db: AsyncSession, visitor: str, email: str, verified: bool = 
     e, now = email.strip().lower()[:254], datetime.now(timezone.utc)
     keep = now if verified else case((WebIdentity.email == e, WebIdentity.verified_at), else_=None)
     await db.execute(insert(WebIdentity).values(visitor_hash=vh, email=e, linked_at=now, verified_at=now if verified else None)
-                     .on_conflict_do_update(index_elements=["visitor_hash"],
+                     .on_conflict_do_update(index_elements=["company_id", "visitor_hash"],
                                             set_={"email": e, "linked_at": now, "verified_at": keep}))
     return True
 

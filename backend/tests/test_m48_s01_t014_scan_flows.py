@@ -62,11 +62,11 @@ async def _person(db, *codes):
     return {settings.AUTH_COOKIE_NAME: create_access_token(str(u.id), session_version=u.auth_session_version or 0)}, u.id
 
 
-def _client(cookies=None):
+def _client(cookies=None, company=None):
     from app.main import app
     ip = f"10.{random.randint(0, 255)}.{random.randint(0, 255)}.{random.randint(1, 254)}"
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app, client=(ip, 50000)), base_url="http://erp.test",
-                             cookies=cookies)
+                             cookies=cookies, headers={"X-Company-Id": str(company)} if company else None)
 
 
 async def _scan(c, kind, code):
@@ -111,7 +111,9 @@ async def test_goods_receipt_scan():
         grni = ChartOfAccount(code=f"M48GR{s}", name="POVU GRNI", account_type=AccountType.LIABILITY)
         db.add_all([co, sup, wh, labsa, sles, inv, grni])
         await db.flush()
-        wh.company_id = co.id   # M52.S01.T017: a warehouse always belongs to a company now; the receipt must land in the PO's company
+        from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: the masters and the receipt belong to the PO's company
+        await adopt_this_transaction(db, co.id)
+        wh.company_id = co.id
         await db.flush()
         for m in (labsa, sles):
             db.add(InventoryAccountMapping(material_id=m.id, stock_type="MATERIAL", valuation_method="FIFO",
@@ -127,6 +129,8 @@ async def test_goods_receipt_scan():
         pol = POLine(po_id=po.id, line_no=1, material_id=labsa.id, ordered_quantity=Decimal("100"), unit="KG",
                      unit_price=Decimal("180"))
         db.add(pol)
+        from app.models.company import CompanyUserRole, UserCompanyAccess   # M52.S01.T017: the store keeper works in the factory company
+        db.add(UserCompanyAccess(user_id=sid, company_id=co.id, role=CompanyUserRole.USER, is_default=False))
         await db.commit()
         ids = dict(co=co.id, po=po.id, pol=pol.id, wh=wh.id, labsa=labsa.id, sles=sles.id)
 
@@ -143,7 +147,7 @@ async def test_goods_receipt_scan():
     async with _client(viewer) as c:                                       # may look, may not receive
         assert (await c.post("/api/v1/procurement/grn/", json=grn(f"M48-GRN-V-{s}", ids["labsa"]))).status_code == 403
 
-    async with _client(store) as c:
+    async with _client(store, ids["co"]) as c:
         assert await _scan(c, "material", "UNKNOWN-POVU-CODE") == []                  # unknown barcode
         assert await _scan(c, "material", "RM-LABSA") == []                           # partial code is not a match
         assert await _scan(c, "material", f"rm-labsa-{s}") == [str(ids["labsa"])]     # exact, case-insensitive

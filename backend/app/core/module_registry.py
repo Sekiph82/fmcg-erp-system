@@ -861,7 +861,7 @@ def _register_routes(
     *,
     environment: str,
 ) -> list[dict[str, str]]:
-    from app.core.tenant_context import public_scope_dependency
+    from app.core.public_resolver import public_scope_dependency
     diagnostics: list[dict[str, str]] = []
     fail_fast = environment.lower() == "production"
 

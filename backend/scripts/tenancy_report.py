@@ -38,6 +38,7 @@ async def main() -> None:
 
     tenant = [t for t in tables if T.is_tenant(t)]
     glob = [t for t in tables if T.is_global(t)]
+    hybrid = [t for t in tables if T.is_hybrid(t)]
     meta = set(Base.metadata.tables)
     added = [r[1] for r in log if r[0] == "added_column"]
     nullable = [r[1] for r in log if r[0] == "was_nullable"]
@@ -50,7 +51,7 @@ async def main() -> None:
           "as GLOBAL there; tenant tables carry `company_id NOT NULL` (default: the transaction's company, else the default company) and FORCE ROW LEVEL SECURITY",
           "with policy `tenant_isolation`.", "",
           "| | count |", "|---|---|",
-          f"| tables in the database | {len(tables)} |", f"| TENANT | {len(tenant)} |", f"| GLOBAL | {len(glob)} |",
+          f"| tables in the database | {len(tables)} |", f"| TENANT | {len(tenant)} |", f"| GLOBAL | {len(glob)} |", f"| HYBRID (platform rows + company rows) | {len(hybrid)} |",
           f"| tenant: `company_id` added by migration 0088 | {len(added)} |",
           f"| tenant: `company_id` existed (nullable, backfilled, now NOT NULL) | {len(nullable)} |",
           f"| tenant: existed and already NOT NULL | {len(tenant) - len(added) - len(nullable)} |",
@@ -59,11 +60,12 @@ async def main() -> None:
           "## GLOBAL tables and why", ""]
     for reason, names in by_reason.items():
         md += [f"### {reason}", "", ", ".join(f"`{n}`" for n in sorted(names)), ""]
+    md += ["## HYBRID tables (platform default rows + per-company rows)", ""] + [f"- `{t}`: {T.HYBRID_TABLES[t]}" for t in hybrid] + [""]
     md += ["## TENANT tables", "", "Everything else (" + str(len(tenant)) + " tables): products, customers, suppliers, warehouses, chart of accounts / "
            "journals, posting rules, number series, CRM, marketing, HR / payroll, finance, inventory, production, quality and every document.", "",
            "<details><summary>all tenant tables</summary>", "", ", ".join(f"`{n}`" for n in tenant), "", "</details>", ""]
     md += ["## Accepted limits of this classification", "",
-           "- **Global tables are not isolated.** Provider credentials live in `system_configs` (global), so they are platform-wide.",
+           "- **Global tables are not isolated** (users, roles, auth, reference data). `system_configs` is hybrid: business configuration and provider credentials are company rows.",
            "- `exchange_rates` is tenant (each company keeps its own rate table; the CBK job runs once per company).",
            "- Foreign-key existence checks are not subject to row level security: a request may *reference* the id of another company's row"
            " (it can never read it).", ""]

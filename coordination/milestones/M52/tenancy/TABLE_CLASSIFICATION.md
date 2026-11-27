@@ -8,7 +8,8 @@ with policy `tenant_isolation`.
 |---|---|
 | tables in the database | 1017 |
 | TENANT | 974 |
-| GLOBAL | 43 |
+| GLOBAL | 42 |
+| HYBRID (platform rows + company rows) | 1 |
 | tenant: `company_id` added by migration 0088 | 930 |
 | tenant: `company_id` existed (nullable, backfilled, now NOT NULL) | 44 |
 | tenant: existed and already NOT NULL | 0 |
@@ -23,7 +24,7 @@ with policy `tenant_isolation`.
 
 ### system: schema version, process-wide configuration and code-owned registries
 
-`ai_decision_type_registry`, `ai_provider_configs`, `alembic_version`, `integration_connector_registry`, `m52_tenancy_log`, `system_configs`, `webhook_event_definition_versions`, `webhook_event_definitions`
+`ai_decision_type_registry`, `ai_provider_configs`, `alembic_version`, `integration_connector_registry`, `m52_tenancy_log`, `webhook_event_definition_versions`, `webhook_event_definitions`
 
 ### authentication and session state (login, refresh, 2FA, impersonation, SSO/SAML, API keys): resolved before a company is known
 
@@ -41,6 +42,10 @@ with policy `tenant_isolation`.
 
 `mobile_app_sessions`, `mobile_push_tokens`, `web_push_subscriptions`
 
+## HYBRID tables (platform default rows + per-company rows)
+
+- `system_configs`: key/value configuration: company business config and credentials are company rows (override); only genuinely shared platform keys (web push VAPID pair) are platform rows
+
 ## TENANT tables
 
 Everything else (974 tables): products, customers, suppliers, warehouses, chart of accounts / journals, posting rules, number series, CRM, marketing, HR / payroll, finance, inventory, production, quality and every document.
@@ -53,6 +58,6 @@ Everything else (974 tables): products, customers, suppliers, warehouses, chart 
 
 ## Accepted limits of this classification
 
-- **Global tables are not isolated.** Provider credentials live in `system_configs` (global), so they are platform-wide.
+- **Global tables are not isolated** (users, roles, auth, reference data). `system_configs` is hybrid: business configuration and provider credentials are company rows.
 - `exchange_rates` is tenant (each company keeps its own rate table; the CBK job runs once per company).
 - Foreign-key existence checks are not subject to row level security: a request may *reference* the id of another company's row (it can never read it).

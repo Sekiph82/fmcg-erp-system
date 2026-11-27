@@ -105,6 +105,17 @@ async def _audit(db: AsyncSession, status: IoTIngestStatus, digest: str, error: 
     await db.commit()
 
 
+async def _company_of_message(topic: str, payload: bytes):
+    """The company of the registered device named in the message (single-company installs: their company; unknown device in a
+    multi-company install: the empty context, so nothing is stored for it)."""
+    from app.core.public_resolver import NIL, resolve_company_by_row
+    try:
+        device_code = parse_message(topic, payload)[3]
+    except ValueError:
+        device_code = None
+    return await resolve_company_by_row("iot_devices", "device_code", device_code)
+
+
 async def handle_message(db: AsyncSession, topic: str, payload: bytes) -> IoTIngestStatus:
     """Store one MQTT message through the native ingest path and audit it. Commits."""
     digest = hashlib.sha256(payload).hexdigest()
@@ -210,7 +221,7 @@ async def run_mqtt_bridge() -> None:
         logger.error("MQTT bridge not started: %s", exc)
         return
     from app.db.session import AsyncSessionLocal
-    from app.core.tenant_context import public_scope
+    from app.core.tenant_context import company_context
 
     topics = [t.strip() for t in settings.MQTT_TOPICS.split(",") if t.strip()]
     loop = asyncio.get_running_loop()
@@ -232,8 +243,8 @@ async def run_mqtt_bridge() -> None:
             STATUS["received"] += 1
             STATUS["last_message_at"] = datetime.now(timezone.utc).isoformat()
             try:
-                # M52.S01.T017: the device row decides the company (public scope: bypass for the lookup, then pinned to it)
-                with public_scope():
+                # M52.S01.T017: the device row decides the company, looked up before anything is read or stored
+                with company_context(await _company_of_message(topic, payload)):
                     async with AsyncSessionLocal() as db:
                         outcome = await handle_message(db, topic, payload)
                 STATUS[{IoTIngestStatus.ACCEPTED: "accepted", IoTIngestStatus.DUPLICATE: "duplicates"}.get(

@@ -8,7 +8,7 @@ from uuid import uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy import delete, select
+from sqlalchemy import text, delete, select
 
 from app.core import token_blocklist
 from app.core.config import settings
@@ -77,10 +77,15 @@ async def test_company_summary_counts_only_requested_company(monkeypatch):
         allowed = Company(name=f"Synthetic allowed {suffix}", short_code=f"A{suffix[:10]}")
         denied = Company(name=f"Synthetic denied {suffix}", short_code=f"D{suffix[:10]}")
         supplier = Supplier(code=f"M19S{suffix[:10]}", name="Synthetic supplier")
+        supplier_a = Supplier(code=f"M19SA{suffix[:9]}", name="Synthetic supplier A")   # M52.S01.T017: each company buys from its own supplier
+        supplier_b = Supplier(code=f"M19SB{suffix[:9]}", name="Synthetic supplier B")
         customer_a = Customer(code=f"M19A{suffix[:10]}", name="Synthetic customer A", company=allowed)
         customer_b = Customer(code=f"M19B{suffix[:10]}", name="Synthetic customer B", company=denied)
-        db.add_all([user, allowed, denied, supplier, customer_a, customer_b])
+        db.add_all([user, allowed, denied, supplier, supplier_a, supplier_b, customer_a, customer_b])
         await db.flush()
+        from tenancy_fixture import adopt
+        await adopt(db, allowed.id, supplier_a, customer_a)
+        await adopt(db, denied.id, supplier_b, customer_b)
 
         warehouse_a = Warehouse(
             code=f"M19A{suffix[:10]}", name="Synthetic warehouse A",
@@ -96,11 +101,11 @@ async def test_company_summary_counts_only_requested_company(monkeypatch):
         )
         today = date.today()
         po_a = PurchaseOrder(
-            po_no=f"M19A{suffix[:10]}", supplier_id=supplier.id, company_id=allowed.id,
+            po_no=f"M19A{suffix[:10]}", supplier_id=supplier_a.id, company_id=allowed.id,
             order_date=today, expected_delivery_date=today + timedelta(days=7), status=POStatus.APPROVED,
         )
         po_b = PurchaseOrder(
-            po_no=f"M19B{suffix[:10]}", supplier_id=supplier.id, company_id=denied.id,
+            po_no=f"M19B{suffix[:10]}", supplier_id=supplier_b.id, company_id=denied.id,
             order_date=today, expected_delivery_date=today + timedelta(days=7), status=POStatus.APPROVED,
         )
         po_unassigned = PurchaseOrder(
@@ -150,6 +155,7 @@ async def test_company_summary_counts_only_requested_company(monkeypatch):
             if supplier_id is not None:
                 await cleanup.execute(delete(Supplier).where(Supplier.id == supplier_id))
             if company_ids:
+                await cleanup.execute(text("DELETE FROM suppliers WHERE company_id = ANY(:c)"), {"c": list(company_ids)})   # M52.S01.T017: per-company suppliers
                 await cleanup.execute(delete(Company).where(Company.id.in_(company_ids)))
             if role_id is not None:
                 await cleanup.execute(delete(Role).where(Role.id == role_id))

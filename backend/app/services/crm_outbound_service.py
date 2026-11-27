@@ -69,18 +69,29 @@ def _sig(key: bytes, msg: bytes) -> str:
     return _enc(hmac.new(key, msg, hashlib.sha256).digest()[:16])
 
 
+def _company_part() -> str:
+    """M52.S01.T017: link tokens name the company that sent the mail (signed), so the public page can find the right consent list."""
+    from app.core.tenant_context import current_company_id
+    cid = current_company_id.get()
+    return cid.hex if cid else ""
+
+
 def unsubscribe_token(email: str) -> str:
     raw = norm(email).encode()
-    return f"{_enc(raw)}.{_sig(_keys()[0], b'unsub:' + raw)}"
+    co = _company_part()
+    return f"{_enc(raw)}.{_sig(_keys()[0], b'unsub:' + raw + co.encode())}" + (f".{co}" if co else "")
 
 
 def email_from_token(token: str) -> Optional[str]:
     try:
         part, sig = token.split(".", 1)
+        co = ""
+        if "." in sig:
+            sig, co = sig.split(".", 1)
         email = _dec(part).decode()
     except (ValueError, UnicodeDecodeError):
         return None
-    msg = b"unsub:" + norm(email).encode()
+    msg = b"unsub:" + norm(email).encode() + co.encode()
     ok = any(hmac.compare_digest(_sig(k, msg).encode(), sig.encode("utf-8", "replace")) for k in _keys())
     return email if ok and email == norm(email) else None
 
@@ -88,22 +99,39 @@ def email_from_token(token: str) -> Optional[str]:
 def confirm_token(email: str, now: Optional[float] = None) -> str:
     """Signed double opt-in link token: e-mail, expiry (unix seconds), signature."""
     raw = norm(email).encode()
+    co = _company_part()
     exp = int((now or time.time()) + 3600 * int(getattr(settings, "CRM_CONSENT_CONFIRM_TTL_HOURS", 72)))
-    return f"{_enc(raw)}.{exp}.{_sig(_keys()[0], b'confirm:' + raw + b':' + str(exp).encode())}"
+    return f"{_enc(raw)}.{exp}.{_sig(_keys()[0], b'confirm:' + raw + b':' + str(exp).encode() + co.encode())}" + (f".{co}" if co else "")
 
 
 def email_from_confirm_token(token: str) -> Optional[str]:
     """The e-mail of a valid, unexpired confirmation token, else None."""
     try:
         part, exp, sig = token.split(".", 2)
+        co = ""
+        if "." in sig:
+            sig, co = sig.split(".", 1)
         email, exp_i = _dec(part).decode(), int(exp)
     except (ValueError, UnicodeDecodeError):
         return None
     if exp_i < time.time() or email != norm(email):
         return None
-    msg = b"confirm:" + email.encode() + b":" + str(exp_i).encode()
+    msg = b"confirm:" + email.encode() + b":" + str(exp_i).encode() + co.encode()
     ok = any(hmac.compare_digest(_sig(k, msg).encode(), sig.encode("utf-8", "replace")) for k in _keys())
     return email if ok else None
+
+
+def company_from_token(token: str) -> Optional["uuid.UUID"]:
+    """The company named inside a VALID unsubscribe / confirmation token (None for old tokens without one)."""
+    import uuid as _uuid
+    token = (token or "")[:700]
+    if email_from_token(token) is None and email_from_confirm_token(token) is None:
+        return None
+    last = token.rsplit(".", 1)[-1]
+    try:
+        return _uuid.UUID(hex=last) if len(last) == 32 else None
+    except ValueError:
+        return None
 
 
 def erased_email(email: str) -> str:

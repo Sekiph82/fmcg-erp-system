@@ -70,8 +70,11 @@ async def login(
         await check_login_allowed(ip)
 
     user = await authenticate(db, form_data.username, form_data.password)
+    from app.services.company_users import stamp_sign_in
+    await stamp_sign_in(db, user)   # M52.S01.T017 M3: the sign-in audit rows belong to the user's default company
     if not user:
         existing = await get_user_by_username(db, form_data.username)
+        await stamp_sign_in(db, existing)
         failure_count = await record_login_failure(form_data.username)
         if ip:
             await record_login_failure(ip)

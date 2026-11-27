@@ -5,8 +5,22 @@ import json
 import math
 
 
+# M52.S01.T017: provider credentials are per company. company id -> {settings attribute: value}, filled by
+# app.services.provider_credentials.apply for the company a request / job acts for (see docs/MULTI_COMPANY.md). A read of
+# `settings.X` inside a company context sees that company's value; outside any context the default company's; no overlay = .env.
+COMPANY_OVERLAYS: dict = {}
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(".env", ".env.development"), extra="ignore")
+
+    def __getattribute__(self, name):
+        if COMPANY_OVERLAYS and name[:1] != "_":
+            from app.core import tenant_context as _tc
+            ov = COMPANY_OVERLAYS.get(_tc.current_company_id.get() or _tc._default_cache["id"])
+            if ov is not None and name in ov:
+                return ov[name]
+        return super().__getattribute__(name)
 
     # App
     PROJECT_NAME: str = "FMCG ERP"

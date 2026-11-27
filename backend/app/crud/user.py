@@ -29,6 +29,12 @@ async def get_user_by_username(db: AsyncSession, username: str) -> Optional[User
     return result.scalar_one_or_none()
 
 
+def _restrict(q, actor):
+    from app.services.company_users import manageable_clause
+    cond = manageable_clause(actor) if actor is not None else None
+    return q if cond is None else q.where(cond)
+
+
 async def list_users(
     db: AsyncSession,
     *,
@@ -37,6 +43,7 @@ async def list_users(
     search: Optional[str] = None,
     is_active: Optional[bool] = None,
     role_id: Optional[uuid.UUID] = None,
+    actor=None,
 ) -> List[User]:
     q = (
         select(User)
@@ -56,7 +63,8 @@ async def list_users(
         q = q.where(User.is_active == is_active)
     if role_id:
         q = q.join(User.roles).where(Role.id == role_id)
-    result = await db.execute(q.offset(skip).limit(limit))
+    q = _restrict(q, actor)
+    result = await db.execute(q.order_by(User.username).offset(skip).limit(limit))
     return list(result.scalars().all())
 
 
@@ -66,6 +74,7 @@ async def count_users(
     search: Optional[str] = None,
     is_active: Optional[bool] = None,
     role_id: Optional[uuid.UUID] = None,
+    actor=None,
 ) -> int:
     q = select(func.count(User.id.distinct()))
     if search:
@@ -81,6 +90,7 @@ async def count_users(
         q = q.where(User.is_active == is_active)
     if role_id:
         q = q.select_from(User).join(User.roles).where(Role.id == role_id)
+    q = _restrict(q, actor)
     result = await db.execute(q)
     return result.scalar_one()
 
@@ -114,8 +124,8 @@ async def update_user(db: AsyncSession, user: User, data: UserUpdate) -> User:
         user.hashed_password = hash_password(update_data.pop("password"))
     if "role_ids" in update_data:
         role_ids = update_data.pop("role_ids")
-        roles_result = await db.execute(select(Role).where(Role.id.in_(role_ids)))
-        user.roles = list(roles_result.scalars().all())
+        from app.services.company_users import set_company_roles
+        await set_company_roles(db, user.id, role_ids)   # per company: the active one
     for key, value in update_data.items():
         setattr(user, key, value)
     await db.flush()
@@ -124,10 +134,10 @@ async def update_user(db: AsyncSession, user: User, data: UserUpdate) -> User:
 
 
 async def set_user_roles(db: AsyncSession, user: User, role_ids: List[uuid.UUID]) -> User:
-    roles_result = await db.execute(select(Role).where(Role.id.in_(role_ids)))
-    user.roles = list(roles_result.scalars().all())
+    from app.services.company_users import set_company_roles
+    await set_company_roles(db, user.id, role_ids)   # M52.S01.T017: roles are per company: the active one
     await db.flush()
-    await db.refresh(user)
+    await db.refresh(user, attribute_names=["roles"])
     return user
 
 

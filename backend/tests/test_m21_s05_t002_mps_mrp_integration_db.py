@@ -63,6 +63,8 @@ async def test_completed_mrp_generates_linked_mps_line_and_yield_adjusted_materi
             company = Company(name=f"M21 T002 synthetic company {suffix}", short_code=f"M21{suffix}")
             db.add(company)
             await db.flush()
+            from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+            await adopt_this_transaction(db, company.id)
             warehouse = Warehouse(
                 code=f"M21-T002-WH-{suffix}", name="M21 T002 synthetic warehouse",
                 warehouse_type=WarehouseType.RAW_MATERIAL, company_id=company.id,

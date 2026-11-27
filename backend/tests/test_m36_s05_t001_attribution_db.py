@@ -113,20 +113,30 @@ async def test_attribution_models_and_reconciliation():
     async with AsyncSessionLocal() as db:
         ca, cb = Company(short_code=f"A{s}", name=f"POVU A {s}"), Company(short_code=f"B{s}", name=f"POVU B {s}")
         cx = Customer(code=f"AX-{s}", name="Duka X", channel=CustomerChannel.RETAIL, currency="KES")
-        db.add_all([ca, cb, cx])
+        cy = Customer(code=f"BY-{s}", name="Duka Y", channel=CustomerChannel.RETAIL, currency="KES")
+        db.add_all([ca, cb, cx, cy])
         await db.flush()
+        # M52.S01.T017: a customer belongs to one company, so company B's order is for B's own customer (never credited to A's lead)
+        from tenancy_fixture import adopt, use_company
+        await adopt(db, ca.id, cx)
+        await adopt(db, cb.id, cy)
+        await adopt(db, ca.id, (await db.execute(select(Product).where(Product.sku == f"POVU-ALC-1L-{s}"))).scalar_one())
         rx = CRMRecord(record_type=CRMRecordType.LEAD, company_name="Duka X", source_type=CRMSourceType.CAMPAIGN,
                        assigned_customer_id=cx.id, lead_code=f"LX-{s}", company_id=ca.id)
         db.add(rx)
         await db.flush()
         rx.created_at = datetime(2032, 1, 2, 9, 0, tzinfo=timezone.utc)
         for comp, qty in ((ca, 1), (cb, 50)):
-            so = SalesOrder(order_no=f"SO-AX-{s}-{comp.short_code}", customer_id=cx.id, order_date=date(2032, 1, 5),
+            await use_company(db, comp.id)
+            so = SalesOrder(order_no=f"SO-AX-{s}-{comp.short_code}", customer_id=(cx.id if comp is ca else cy.id), order_date=date(2032, 1, 5),
                             requested_delivery_date=date(2032, 1, 5), currency="KES", status=SOStatus.CONFIRMED, company_id=comp.id)
             db.add(so)
             await db.flush()
+            if comp is cb:
+                continue
             db.add(SOLine(so_id=so.id, line_no=1, product_id=(await db.execute(select(Product.id).where(Product.sku == f"POVU-ALC-1L-{s}"))).scalar_one(),
                           ordered_quantity=Decimal(qty), unit_price=Decimal("100"), discount_pct=Decimal("0")))
+            await db.flush()
         await db.commit()
         rep_a = await attribution.report(db, date(2032, 1, 1), date(2032, 1, 31), "first", str(ca.id))
         assert rep_a["totals"]["revenue"] == {"KES": "100.00"} and rep_a["reconciled"] is True

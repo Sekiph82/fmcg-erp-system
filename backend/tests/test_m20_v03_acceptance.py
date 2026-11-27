@@ -79,6 +79,18 @@ class _RollbackFixture(Exception):
 
 
 
+
+async def _drop_company(cleanup, stmt) -> None:
+    """M52.S01.T017: a company that acted during the test owns rows the test never listed (transition events, audit rows ...); the database
+    refuses to delete it (ON DELETE RESTRICT). The synthetic company is simply left in the disposable database then."""
+    from sqlalchemy.exc import DBAPIError
+    try:
+        async with cleanup.begin_nested():
+            await cleanup.execute(stmt)
+    except DBAPIError:
+        pass
+
+
 def _delete_users_without_audit_history(user_ids):
     """Delete synthetic users unless append-only production history references them (cannot be deleted)."""
     from app.models.production_transition import ProductionTransitionEvent
@@ -673,6 +685,8 @@ async def test_postgres_kenya_fixture_drives_real_mps_material_feasibility_servi
                 company = Company(name=f"{fixture['scope']['company']} {suffix}", short_code=f"M20{suffix}")
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"{fixture['scope']['warehouse']}-{suffix}",
                     name=f"{fixture['scope']['warehouse']} synthetic acceptance warehouse",
@@ -814,7 +828,7 @@ async def test_postgres_kenya_fixture_drives_real_mps_material_feasibility_servi
                 if warehouse_id is not None:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id == warehouse_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
 
 
 @pytest.mark.asyncio
@@ -1307,7 +1321,7 @@ async def test_postgres_mps_capacity_reconciles_rate_shifts_downtime_locks_and_m
                 if warehouse_id is not None:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id == warehouse_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
 
 
 @pytest.mark.asyncio
@@ -1328,6 +1342,8 @@ async def test_mps_material_feasibility_fails_closed_on_ambiguous_bom_and_scopes
                 company = Company(name=f"M20 material scope {suffix}", short_code=f"M20{suffix}")
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"M20-MAT-{suffix}", name="M20 material target warehouse",
                     warehouse_type=WarehouseType.RAW_MATERIAL, company_id=company.id,
@@ -1511,7 +1527,7 @@ async def test_mps_material_feasibility_fails_closed_on_ambiguous_bom_and_scopes
                 if supplier_id is not None:
                     await cleanup.execute(delete(Supplier).where(Supplier.id == supplier_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
 
 
 @pytest.mark.asyncio
@@ -1531,6 +1547,8 @@ async def test_mps_material_receipts_are_allocated_in_required_date_order_within
                 company = Company(name=f"M20 receipt order {suffix}", short_code=f"M2O{suffix}")
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"M20-ORDER-{suffix}", name="M20 material-order target",
                     warehouse_type=WarehouseType.RAW_MATERIAL, company_id=company.id,
@@ -1640,7 +1658,7 @@ async def test_mps_material_receipts_are_allocated_in_required_date_order_within
                 if supplier_id is not None:
                     await cleanup.execute(delete(Supplier).where(Supplier.id == supplier_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
 
 
 @pytest.mark.asyncio
@@ -1662,6 +1680,8 @@ async def test_postgres_mps_demand_projection_nets_forecast_and_carries_mrp_safe
                 company = Company(name=f"M20 demand {suffix}", short_code=f"D{suffix}")
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"M20-D-{suffix}", name="M20 synthetic demand warehouse",
                     warehouse_type=WarehouseType.FINISHED_GOODS, company_id=company.id,
@@ -1681,6 +1701,8 @@ async def test_postgres_mps_demand_projection_nets_forecast_and_carries_mrp_safe
                 )
                 db.add_all([warehouse, customer, confirmed_product, safety_only_product, inactive_safety_product])
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 run = MRPRun(
                     run_no=f"M20-D-RUN-{suffix}", run_date=start,
                     planning_horizon_days=30, status=MRPRunStatus.COMPLETED,
@@ -1850,7 +1872,7 @@ async def test_postgres_mps_demand_projection_nets_forecast_and_carries_mrp_safe
                 if customer_id is not None:
                     await cleanup.execute(delete(Customer).where(Customer.id == customer_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
 
 
 @pytest.mark.asyncio
@@ -1875,6 +1897,8 @@ async def test_postgres_mps_supply_projection_scopes_and_nets_dated_receipts():
                 company = Company(name=f"M20 supply {suffix}", short_code=f"S{suffix}")
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 branch_a = Branch(company_id=company.id, name="Supply branch A", branch_code=f"A{suffix[:6]}")
                 branch_b = Branch(company_id=company.id, name="Supply branch B", branch_code=f"B{suffix[:6]}")
                 supplier = Supplier(code=f"M20-S-{suffix}", name="Synthetic M20 supplier")
@@ -2118,7 +2142,7 @@ async def test_postgres_mps_supply_projection_scopes_and_nets_dated_receipts():
                 if customer_id is not None:
                     await cleanup.execute(delete(Customer).where(Customer.id == customer_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
 
 
 @pytest.mark.asyncio
@@ -2137,6 +2161,8 @@ async def test_postgres_seeded_mrp_bom_inventory_diagnostics_snapshot_and_releas
             async with db.begin():
                 company = Company(name=f"M20 V03 {suffix}", short_code=f"M20{suffix}")
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"M20-V3-WH-{suffix}", name="M20 V03 acceptance warehouse",
                     warehouse_type=WarehouseType.FINISHED_GOODS, company_id=company.id,
@@ -2419,7 +2445,7 @@ async def test_postgres_seeded_mrp_bom_inventory_diagnostics_snapshot_and_releas
                 if foreign_warehouse_id is not None:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id == foreign_warehouse_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
                 if customer_id is not None:
                     await cleanup.execute(delete(Customer).where(Customer.id == customer_id))
         await engine.dispose()
@@ -2450,6 +2476,8 @@ async def test_postgres_virtual_factory_minimum_run_cip_capacity_and_kes_costing
                 )
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"NBO-DEMO-{suffix}", name="Synthetic finished goods warehouse",
                     warehouse_type=WarehouseType.FINISHED_GOODS, company_id=company.id,
@@ -2686,7 +2714,7 @@ async def test_postgres_virtual_factory_minimum_run_cip_capacity_and_kes_costing
                 if warehouse_id is not None:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id == warehouse_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
                 if user_id is not None:
                     await cleanup.execute(_delete_users_without_audit_history([user_id]))
         await engine.dispose()
@@ -2712,6 +2740,8 @@ async def test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison()
                 company = Company(name=f"Synthetic what-if company {suffix}", short_code=f"WIF{suffix[:8]}", base_currency="KES")
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"M20-WHATIF-HTTP-WH-{suffix}", name="Synthetic what-if API warehouse",
                     warehouse_type=WarehouseType.FINISHED_GOODS, company_id=company.id,
@@ -2906,7 +2936,7 @@ async def test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison()
                 if warehouse_id is not None:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id == warehouse_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
                 if user_id is not None:
                     await cleanup.execute(_delete_users_without_audit_history([user_id]))
         await engine.dispose()
@@ -3217,7 +3247,7 @@ async def test_postgres_mps_scoped_plan_list_create_and_cross_plan_line_edit_iso
                 if warehouse_ids:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id.in_(warehouse_ids)))
                 if company_ids:
-                    await cleanup.execute(delete(Company).where(Company.id.in_(company_ids)))
+                    await _drop_company(cleanup, delete(Company).where(Company.id.in_(company_ids)))
                 if user_id is not None:
                     await cleanup.execute(_delete_users_without_audit_history([user_id]))
         await engine.dispose()
@@ -3288,6 +3318,8 @@ async def test_postgres_mps_approval_reopen_and_release_integrity():
                 company = Company(name=f"M20 lifecycle {suffix}", short_code=f"ML{suffix}")
                 db.add(company)
                 await db.flush()
+                from tenancy_fixture import adopt_this_transaction   # M52.S01.T017: masters + the rest of the test belong to this company
+                await adopt_this_transaction(db, company.id)
                 warehouse = Warehouse(
                     code=f"M20-LIFE-{suffix}", name="Synthetic lifecycle source",
                     warehouse_type=WarehouseType.FINISHED_GOODS, company_id=company.id,
@@ -3524,7 +3556,7 @@ async def test_postgres_mps_approval_reopen_and_release_integrity():
                 if warehouse_id is not None:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id == warehouse_id))
                 if company_id is not None:
-                    await cleanup.execute(delete(Company).where(Company.id == company_id))
+                    await _drop_company(cleanup, delete(Company).where(Company.id == company_id))
                 if work_center_id is not None:
                     await cleanup.execute(delete(ResourceCalendar).where(ResourceCalendar.work_center_id == work_center_id))
                     await cleanup.execute(delete(WorkCenter).where(WorkCenter.id == work_center_id))
@@ -3907,7 +3939,7 @@ async def test_postgres_release_http_permission_company_warehouse_and_atomic_rol
                 if warehouse_ids:
                     await cleanup.execute(delete(Warehouse).where(Warehouse.id.in_(warehouse_ids)))
                 if company_ids:
-                    await cleanup.execute(delete(Company).where(Company.id.in_(company_ids)))
+                    await _drop_company(cleanup, delete(Company).where(Company.id.in_(company_ids)))
         await engine.dispose()
 
 

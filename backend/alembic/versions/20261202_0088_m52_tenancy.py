@@ -35,6 +35,7 @@ def upgrade() -> None:
     # ~1000 tables with ~5 relations each: one transaction would hold more locks than max_locks_per_transaction allows (and starve
     # any later migration in the same run). Every statement below is idempotent, so it runs in autocommit; a failure is simply re-run.
     with op.get_context().autocommit_block():
+        bind.exec_driver_sql("SELECT set_config('app.bypass_rls', 'on', false)")   # SET LOCAL would end with each autocommit statement
         for table in T.tenant_tables(bind):
             state = T.apply_tenant_table(bind, table, default_id)
             if state == "added":
@@ -58,10 +59,12 @@ def downgrade() -> None:
     bind = op.get_bind()
     bind.exec_driver_sql("SELECT set_config('app.bypass_rls', 'on', true)")
     with op.get_context().autocommit_block():   # see upgrade(): too many relations for one transaction's lock table
+        bind.exec_driver_sql("SELECT set_config('app.bypass_rls', 'on', false)")
         _downgrade(bind)
 
 
 def _downgrade(bind) -> None:
+    T.downgrade_preflight(bind)
     for (table,) in bind.execute(sa.text(
             "SELECT tablename FROM pg_policies WHERE schemaname = current_schema() AND policyname = :p"),
             {"p": T.POLICY}).all():
@@ -73,17 +76,13 @@ def _downgrade(bind) -> None:
         t = T.q(table)
         if kind == "unique_constraint":
             bind.exec_driver_sql(f"ALTER TABLE {t} DROP CONSTRAINT IF EXISTS {T.q(name)}")
-            if not _try(bind, f"ALTER TABLE {t} ADD CONSTRAINT {T.q(name)} {definition}"):
-                bind.exec_driver_sql(f"ALTER TABLE {t} ADD CONSTRAINT {T.q(name)} UNIQUE (company_id, "
-                                     f"{T._column_list(definition)})")
+            bind.exec_driver_sql(f"ALTER TABLE {t} ADD CONSTRAINT {T.q(name)} {definition}")   # preflight proved this holds
         elif kind == "primary_key":
             bind.exec_driver_sql(f"ALTER TABLE {t} DROP CONSTRAINT IF EXISTS {T.q(name)}")
-            if not _try(bind, f"ALTER TABLE {t} ADD CONSTRAINT {T.q(name)} {definition}"):
-                bind.exec_driver_sql(f"ALTER TABLE {t} ADD CONSTRAINT {T.q(name)} " + definition.replace("(", "(company_id, ", 1))
+            bind.exec_driver_sql(f"ALTER TABLE {t} ADD CONSTRAINT {T.q(name)} {definition}")
         elif kind == "unique_index":
             bind.exec_driver_sql(f"DROP INDEX IF EXISTS {T.q(name)}")
-            if not _try(bind, definition):
-                bind.exec_driver_sql(definition.replace("(", "(company_id, ", 1))
+            bind.exec_driver_sql(definition)
     default_id = bind.execute(sa.text("SELECT id FROM companies ORDER BY is_default DESC, is_active DESC, created_at, id LIMIT 1")).scalar()
     bind.exec_driver_sql(f"CREATE TABLE IF NOT EXISTS {ARCHIVE} (table_name text NOT NULL, row_key jsonb NOT NULL, company_id uuid NOT NULL)")
     for kind, table, name, definition in log:

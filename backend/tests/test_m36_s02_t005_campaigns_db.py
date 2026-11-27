@@ -96,8 +96,8 @@ async def test_segment_campaign_consent_company_dedupe_cancel_and_attribution(mo
                        status=SOStatus.CONFIRMED, order_date=date.today(), requested_delivery_date=date.today()),
             SalesOrder(order_no=f"SO-D-{s}", customer_id=a_id, company_id=ours.id, status=SOStatus.DRAFT,
                        order_date=date.today(), requested_delivery_date=date.today()),
-            SalesOrder(order_no=f"SO-T-{s}", customer_id=a_id, company_id=theirs.id, status=SOStatus.CONFIRMED,
-                       order_date=date.today(), requested_delivery_date=date.today()),
+            # M52.S01.T017: "an order of recipient A booked under another company" cannot exist any more (the database refuses a
+            # reference across companies); another company's order of ITS OWN customer (SO-X) is still not counted
             SalesOrder(order_no=f"SO-X-{s}", customer_id=people["other"].id, company_id=theirs.id,
                        status=SOStatus.CONFIRMED, order_date=date.today(), requested_delivery_date=date.today()),
         ])

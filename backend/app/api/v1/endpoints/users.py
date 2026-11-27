@@ -9,6 +9,7 @@ from app.db.session import get_db
 from app.core.deps import get_current_user, require_permission
 from app.core.password_policy import validate_password, PasswordPolicyError
 from app.crud import user as crud
+from app.services.company_users import ensure_manageable
 from app.crud import audit as audit_crud
 from app.schemas.access_control import AccessScopeAssignList, AccessScopeRead
 from app.schemas.user import UserCreate, UserUpdate, UserRead, UserReadShort, PasswordReset, RoleAssign
@@ -40,10 +41,11 @@ async def list_users(
     is_active: Optional[bool] = Query(None),
     role_id: Optional[uuid.UUID] = Query(None),
     db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
     users = await crud.list_users(db, skip=skip, limit=limit,
-                                   search=search, is_active=is_active, role_id=role_id)
-    total = await crud.count_users(db, search=search, is_active=is_active, role_id=role_id)
+                                   search=search, is_active=is_active, role_id=role_id, actor=current_user)
+    total = await crud.count_users(db, search=search, is_active=is_active, role_id=role_id, actor=current_user)
     return PaginatedResponse(total=total, page=skip // limit + 1, page_size=limit, items=users)
 
 
@@ -87,7 +89,8 @@ async def create_user(
     response_model=UserRead,
     dependencies=[Depends(require_permission("users", "view"))],
 )
-async def get_user(user_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+async def get_user(user_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -106,6 +109,7 @@ async def update_user(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -135,6 +139,7 @@ async def activate_user(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -164,6 +169,7 @@ async def deactivate_user(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -196,6 +202,7 @@ async def reset_password(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -229,6 +236,7 @@ async def assign_roles(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -271,7 +279,8 @@ async def assign_roles(
     response_model=List[AccessScopeRead],
     dependencies=[Depends(require_permission("users", "view"))],
 )
-async def list_user_scopes(user_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+async def list_user_scopes(user_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -295,6 +304,7 @@ async def assign_user_scopes(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    await ensure_manageable(db, current_user, user_id)
     user = await crud.get_user(db, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

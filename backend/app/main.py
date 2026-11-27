@@ -47,12 +47,14 @@ async def run_provider_credentials_refresh(interval: int = 60) -> None:
     """Keys entered in Integrations → Provider keys reach every worker within a minute."""
     from app.services.provider_credentials import apply
 
+    from app.core.tenant_context import each_company   # M52.S01.T017: credentials are per company
     while True:
-        try:
-            async with AsyncSessionLocal() as db:
-                await apply(db)
-        except Exception:
-            logger.exception("provider credentials refresh failed")
+        async for _company in each_company():
+            try:
+                async with AsyncSessionLocal() as db:
+                    await apply(db)
+            except Exception:
+                logger.exception("provider credentials refresh failed")
         await asyncio.sleep(interval)
 
 
@@ -67,6 +69,8 @@ async def lifespan(app: FastAPI):
         from app.core.tenant_context import warn_if_superuser
         async with _engine.connect() as _c:
             await _c.run_sync(warn_if_superuser)
+    except RuntimeError:
+        raise   # production on a superuser database role: refuse to start
     except Exception:
         logger.warning("tenancy startup check skipped", exc_info=True)
 

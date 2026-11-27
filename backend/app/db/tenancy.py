@@ -31,11 +31,18 @@ _g("authentication and session state (login, refresh, 2FA, impersonation, SSO/SA
    "dev_api_key_usage_logs", "m50_saml_configs", "m50_saml_requests", "m50_saml_assertions", "m50_addin_grants")
 _g("per-user device registrations (a person's phone/browser receives pushes for every company they work in)",
    "mobile_push_tokens", "mobile_app_sessions", "web_push_subscriptions")
-_g("system: schema version, process-wide configuration and code-owned registries", "alembic_version", "system_configs",
+_g("system: schema version, process-wide configuration and code-owned registries", "alembic_version",
    "integration_connector_registry", "ai_decision_type_registry", "ai_provider_configs", "webhook_event_definitions",
    "webhook_event_definition_versions", "m52_tenancy_log")
 _g("shared reference data that a group shares: currency codes, units of measure, country tax profiles, Kenyan statutory tables",
    "currencies", "uom_conversions", "country_tax_configs", "ke_nhif_tiers", "ke_shif_tiers", "ke_statutory_rates", "ke_tax_bands")
+
+# Tables with BOTH platform rows (company_id NULL, readable by every company, writable only under bypass) and company rows (own policy
+# set from migration 0089, not the standard tenant_isolation policy).
+HYBRID_TABLES: dict[str, str] = {
+    "system_configs": "key/value configuration: company business config and credentials are company rows (override); only genuinely "
+                      "shared platform keys (web push VAPID pair) are platform rows",
+}
 
 ARCHIVE_PATTERN = re.compile(r"_archived_")   # downgrade archives of earlier migrations (downgrade_archive.py): unmapped evidence
 
@@ -44,8 +51,12 @@ def is_global(table: str) -> bool:
     return table in GLOBAL_TABLES or bool(ARCHIVE_PATTERN.search(table))
 
 
+def is_hybrid(table: str) -> bool:
+    return table in HYBRID_TABLES
+
+
 def is_tenant(table: str) -> bool:
-    return not is_global(table)
+    return not is_global(table) and not is_hybrid(table)
 
 
 # Unique indexes on tenant tables stay global when the key is looked up WITHOUT a company (public tokens, slugs, hosts, provider
@@ -258,3 +269,26 @@ def install_orm_defaults(metadata) -> int:
         col.default._set_parent(col)
         n += 1
     return n
+
+
+def downgrade_preflight(bind) -> None:
+    """Refuse to start a downgrade through 0088 when an original global key can no longer be restored (the same business key exists in
+    several companies): nothing has been changed yet, and no table is ever left without its uniqueness. Called by 0089 and 0088."""
+    bad = []
+    if not bind.execute(sa.text("SELECT to_regclass('m52_tenancy_log') IS NOT NULL")).scalar():
+        return
+    for kind, table, name, definition in bind.execute(sa.text(
+            "SELECT kind, table_name, name, definition FROM m52_tenancy_log WHERE kind IN ('unique_constraint','unique_index','primary_key')")).all():
+        if kind == "unique_index":
+            sql = re.sub(r"CREATE UNIQUE INDEX \S+ ON", "CREATE UNIQUE INDEX m52_preflight_tmp ON", definition, count=1)
+        else:
+            sql = f"CREATE UNIQUE INDEX m52_preflight_tmp ON {q(table)} ({_column_list(definition)})"
+        try:
+            bind.exec_driver_sql(sql)
+            bind.exec_driver_sql("DROP INDEX IF EXISTS m52_preflight_tmp")
+        except Exception:   # noqa: BLE001
+            bad.append(f"{table}.{name}")
+    if bad:
+        raise RuntimeError("Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original "
+                           "global uniqueness cannot be restored. Merge or rename the duplicates (or keep the per-company keys by not "
+                           "downgrading) and run again. Nothing was changed. Keys: " + ", ".join(bad))

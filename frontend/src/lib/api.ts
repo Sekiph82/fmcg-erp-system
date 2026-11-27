@@ -35,9 +35,11 @@ export function setActiveCompanyId(id: string | null): void {
     document.cookie = `${COMPANY_KEY}=${id ?? ""}; path=/; SameSite=Lax${id ? "; max-age=31536000" : "; max-age=0"}`;
   } catch { /* storage blocked: the API falls back to the user's default company */ }
 }
+// Never sent on the credential endpoints (a stale id must not be able to break sign-in) nor on the list that feeds the switcher.
+const NO_COMPANY_HEADER = /\/api\/v1\/(?:auth\/(?:login|logout|refresh|2fa)|companies\/mine)(?:[/?]|$)/;
 const withCompany = (config: InternalAxiosRequestConfig) => {
   const id = getActiveCompanyId();
-  if (id) config.headers.set("X-Company-Id", id);
+  if (id && !NO_COMPANY_HEADER.test(`${config.baseURL ?? ""}${config.url ?? ""}`)) config.headers.set("X-Company-Id", id);
   return config;
 };
 
@@ -85,7 +87,7 @@ export async function apiFetch(input: string, init: RequestInit = {}): Promise<R
   const url = input.startsWith("/") ? `${API_ORIGIN}${input}` : input;
   const company = getActiveCompanyId();
   const headers = new Headers(init.headers);
-  if (company) headers.set("X-Company-Id", company);
+  if (company && !NO_COMPANY_HEADER.test(url)) headers.set("X-Company-Id", company);
   const options: RequestInit = { ...init, headers, credentials: "include" };
   const res = await fetch(url, options);
   if (res.status !== 401 || AUTH_ENDPOINT.test(url)) return res;
@@ -121,6 +123,12 @@ function localizeApiError(error: AxiosError) {
 }
 
 const handleResponseError = async (error: AxiosError) => {
+    // 403 no_company_access: the stored company is not (or no longer) the user's: forget it and reload with the default
+    const body = error.response?.data as { code?: string } | undefined;
+    if (error.response?.status === 403 && body?.code === "no_company_access" && getActiveCompanyId() && typeof window !== "undefined") {
+      setActiveCompanyId(null);
+      window.location.reload();
+    }
     localizeApiError(error);
     if (error.response?.status === 401) {
       const original = error.config as RetryableConfig | undefined;
