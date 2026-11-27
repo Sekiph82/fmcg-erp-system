@@ -304,7 +304,7 @@ export default function PredictiveMaintenancePage() {
                   {prediction.status === "REVIEWED" && !prediction.work_order_id && (
                     <PermissionGuard permission="maintenance.review_prediction">
                       <PermissionGuard permission="maintenance.create">
-                        <button
+                        <button data-testid="m52-maintenance-create"
                           onClick={() => {
                             setActionPrediction(prediction);
                             setActionPlanId("");

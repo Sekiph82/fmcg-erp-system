@@ -138,3 +138,80 @@ async def test_cancelled_sales_order_push_is_marked_cancelled_and_the_order_paym
         assert (await db.get(MpesaTransaction, tx_id, populate_existing=True)).status == MpesaTxStatus.CANCELLED
         assert (await db.get(SalesOrder, so_id, populate_existing=True)).payment_status == SOPaymentStatus.FAILED
         await db.execute(text("RESET session_replication_role"))
+
+
+# ── N1 and follow-ups ────────────────────────────────────────────────────────
+
+@pytest.mark.asyncio
+async def test_token_outage_with_credentials_is_not_a_cancel_but_an_unconfigured_push_is_a_simulation(monkeypatch):
+    from app.core.config import settings
+    from app.services import mpesa_daraja_service as mp
+
+    async def no_token():
+        return None
+    monkeypatch.setattr(mp, "_get_access_token", no_token)
+    monkeypatch.setattr(settings, "MPESA_CONSUMER_KEY", "k")
+    monkeypatch.setattr(settings, "MPESA_CONSUMER_SECRET", "s")
+    monkeypatch.setattr(settings, "MPESA_SHORTCODE", "174379")
+    monkeypatch.setattr(settings, "MPESA_PASSKEY", "p")
+    assert await mp._query_stk_status("ws_CO_1") == {"error": "token unavailable"}          # configured: "could not ask", stays PENDING
+    monkeypatch.setattr(settings, "MPESA_CONSUMER_KEY", "")
+    assert (await mp._query_stk_status("ws_CO_1"))["ResultCode"] == "17"                     # unconfigured offline simulation only
+
+
+@DB
+@pytest.mark.asyncio
+async def test_an_oauth_outage_leaves_sales_and_integration_pushes_pending_and_references_are_never_blanked(monkeypatch):
+    from app.core.config import settings
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationMpesaTransaction as IT, MpesaTxStatus as IStatus
+    from app.models.sales import MpesaTransaction, MpesaTxStatus, PaymentMethod, SalesOrder
+    from app.services import m52_reconcile as rc, mpesa_daraja_service as mp, mpesa_service as ms
+    sim_client = _wire(monkeypatch)
+    async with AsyncSessionLocal() as db:
+        await db.execute(text("SET session_replication_role = replica"))
+        so = SalesOrder(order_no=f"SO-POVU-{uuid.uuid4().hex[:8]}", customer_id=uuid.uuid4(), order_date=date.today(),
+                        requested_delivery_date=date.today(), payment_method=PaymentMethod.MPESA, currency="KES", mpesa_reference="EXISTING1")
+        db.add(so)
+        await db.flush()
+        tx = await ms.initiate_payment(db, so, "254700000005", Decimal("100"), uuid.uuid4())
+        tx.created_at = datetime.now(timezone.utc) - timedelta(minutes=10)
+        itx = IT(phone_number="254700000006", amount=Decimal("10"), merchant_reference=f"POVU-{uuid.uuid4().hex[:6]}", checkout_request_id=f"ws_CO_{uuid.uuid4().hex[:18]}",
+                 status=IStatus.PENDING, created_at=datetime.now(timezone.utc) - timedelta(minutes=10))
+        db.add(itx)
+        await db.commit()
+        tx_id, so_id, cid, itx_id = tx.id, so.id, tx.mpesa_request_id, itx.id
+    monkeypatch.setattr(settings, "MPESA_CONSUMER_SECRET", "wrong-secret")                    # the OAuth call now fails: no token
+    async with AsyncSessionLocal() as db:
+        await rc.mpesa_pending_tick(db)
+    async with AsyncSessionLocal() as db:
+        assert (await db.get(MpesaTransaction, tx_id, populate_existing=True)).status == MpesaTxStatus.PENDING        # not cancelled
+        assert (await db.get(IT, itx_id, populate_existing=True)).status == IStatus.PENDING
+    monkeypatch.setattr(settings, "MPESA_CONSUMER_SECRET", daraja_app.CONSUMER_SECRET)          # outage over, push succeeded meanwhile
+    await sim_client.post("/_control/outcome", json={"checkout_id": cid, "code": "0"})
+    async with AsyncSessionLocal() as db:
+        await rc.mpesa_pending_tick(db)
+    async with AsyncSessionLocal() as db:
+        assert (await db.get(MpesaTransaction, tx_id, populate_existing=True)).status == MpesaTxStatus.COMPLETED
+        assert (await db.get(SalesOrder, so_id, populate_existing=True)).mpesa_reference == "EXISTING1"               # query carries no receipt: kept
+        await db.execute(text("RESET session_replication_role"))
+
+
+@pytest.mark.asyncio
+async def test_a_failing_van_audit_write_does_not_turn_a_successful_action_into_a_500(monkeypatch):
+    from types import SimpleNamespace
+    from app.api.v1.endpoints import van_sales as vs
+
+    async def broken(*a, **k):
+        raise RuntimeError("audit db down")
+    monkeypatch.setattr(vs, "_audit", broken)
+    async with vs._audited(SimpleNamespace(id=uuid.uuid4()), "VAN_X", None):
+        pass                                                                    # no exception escapes
+    with pytest.raises(ValueError):
+        async with vs._audited(SimpleNamespace(id=uuid.uuid4()), "VAN_Y", None):
+            raise ValueError("the real error is still the one raised")
+
+
+def test_so_status_query_dead_letters_need_finance_create():
+    from app.api.v1.endpoints import reliability as r
+    assert r.SOURCE_PERMISSION["mpesa_so_status_query"] == "finance.create"

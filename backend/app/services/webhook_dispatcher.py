@@ -60,7 +60,10 @@ async def run_webhook_dispatcher(
     )
     while True:
         try:
-            pending_count, retry_count = await _process_cycle(session_factory, limit)
+            from app.core.tenant_context import for_each_company   # M52.S01.T017: deliveries are tenant rows
+            per_company = await for_each_company(_process_cycle, session_factory, limit)
+            pending_count = sum(r[0] for r in per_company.values() if isinstance(r, tuple))
+            retry_count = sum(r[1] for r in per_company.values() if isinstance(r, tuple))
             if pending_count or retry_count:
                 logger.info(
                     "Webhook dispatcher processed pending=%s due_retries=%s",

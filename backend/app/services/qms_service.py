@@ -1389,7 +1389,7 @@ async def get_or_create_lot_quality_status(db: AsyncSession, lot_id: uuid.UUID) 
     await db.execute(
         pg_insert(LotQualityStatus)
         .values(lot_id=lot_id)
-        .on_conflict_do_nothing(index_elements=[LotQualityStatus.lot_id])
+        .on_conflict_do_nothing(index_elements=["company_id", LotQualityStatus.lot_id])
     )
     result = await db.execute(
         select(LotQualityStatus)

@@ -25,7 +25,7 @@ READ = Depends(require_permission("audit", "view"))
 # M52.S01.T016: replay / reconcile / discard are authorised per SOURCE, never wider than the action they stand in for: replaying a webhook
 # delivery is a superuser action (as its own retry endpoint); the others need the write right of the module the work belongs to.
 SOURCE_PERMISSION = {"social_post": "marketing.edit", "mpesa_status_query": "finance.create", "mpesa_callback": "finance.create",
-                     "mpesa_stk_push": "finance.create", "esign_reconcile": "sales.edit", "agent_job": "ai.edit"}
+                     "mpesa_stk_push": "finance.create", "mpesa_so_status_query": "finance.create", "esign_reconcile": "sales.edit", "agent_job": "ai.edit"}
 DEFAULT_PERMISSION = "integrations.edit"
 # coarse gate (any write right a source may need; superusers pass): the exact per-source right is checked in the handler
 ACT_ANY = Depends(require_any_permission(("integrations.edit", "marketing.edit", "finance.create", "sales.edit", "ai.edit")))

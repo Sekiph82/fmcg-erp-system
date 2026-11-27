@@ -28,8 +28,18 @@ _op_counter = 0
 _redis = None
 
 
+_down_until = 0.0  # M52: circuit breaker, so a dead Redis costs one connect timeout per 30 s, not one per call
+
+
+def _mark_down() -> None:
+    global _down_until
+    _down_until = time.time() + 30
+
+
 def _get_redis():
     global _redis
+    if time.time() < _down_until:
+        return None
     if _redis is not None:
         return _redis
     try:
@@ -66,6 +76,7 @@ async def add(token: str, expire_at: float) -> None:
             await r.setex(f"bl:{h}", ttl, "1")
             return
         except Exception:
+            _mark_down()
             log.debug("Redis unavailable in blocklist.add, falling back to in-memory")
 
     async with _mem_lock:
@@ -84,6 +95,7 @@ async def is_blocked(token: str) -> bool:
         try:
             return bool(await r.exists(f"bl:{h}"))
         except Exception:
+            _mark_down()
             log.debug("Redis unavailable in is_blocked, falling back to in-memory")
 
     async with _mem_lock:
@@ -114,6 +126,7 @@ async def revoke_all_for_user(user_id: str, expiry: float) -> None:
             log.info("All tokens revoked for user=%s until ts=%s (Redis)", user_id, expiry)
             return
         except Exception:
+            _mark_down()
             log.debug("Redis unavailable in revoke_all_for_user, falling back to in-memory")
 
     async with _mem_lock:
@@ -127,6 +140,7 @@ async def store_size() -> int:
         try:
             return await r.dbsize()
         except Exception:
+            _mark_down()
             pass
     async with _mem_lock:
         return len(_store)

@@ -86,7 +86,7 @@ export default function CRMInboxPage() {
                   </td>
                   <td>
                     {canEdit ? (
-                      <select aria-label={tx("Assignee for {subject}", { subject: c.subject })} value={c.assignee_id ?? ""} className={input}
+                      <select data-testid="m52-crm-edit-crm-edit-all-crm-edit-own-region" aria-label={tx("Assignee for {subject}", { subject: c.subject })} value={c.assignee_id ?? ""} className={input}
                         onChange={(e) => act(() => crmApi.updateInbox(c.id, { assignee_id: e.target.value }))}>
                         <option value="">{tx("Unassigned")}</option>
                         {people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}

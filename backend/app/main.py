@@ -62,6 +62,13 @@ async def lifespan(app: FastAPI):
     logger.info("Automatic table creation disabled; use Alembic migrations for schema changes")
     from app.core.deploy_warnings import warn_on_startup   # M48.S01.T023 F10 proxy / rate-limit warning
     warn_on_startup()
+    try:   # M52.S01.T017: a superuser connection silently disables row level security
+        from app.db.session import engine as _engine
+        from app.core.tenant_context import warn_if_superuser
+        async with _engine.connect() as _c:
+            await _c.run_sync(warn_if_superuser)
+    except Exception:
+        logger.warning("tenancy startup check skipped", exc_info=True)
 
     try:
         async with AsyncSessionLocal() as db:
@@ -165,6 +172,8 @@ app.add_middleware(
 )
 app.add_middleware(CSRFOriginMiddleware, allowed_origins=settings.BACKEND_CORS_ORIGINS)
 app.add_middleware(DocumentUploadBodyLimitMiddleware)
+from app.core.tenant_context import TenantContextMiddleware  # noqa: E402  M52.S01.T017: outermost, so no company leaks between requests
+app.add_middleware(TenantContextMiddleware)
 
 
 _NO_TIMEOUT_PATHS = {"/live", "/ready", "/health", "/metrics"}

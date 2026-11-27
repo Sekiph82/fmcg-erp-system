@@ -155,7 +155,8 @@ async def fixtures(db: AsyncSession) -> dict:
         shops.append(await get_or_create(db, Customer, {"code": f"M52-SHOP-{i:02d}"}, {
             "name": nm, "email": f"shop{i}@example.com", "phone": f"+2547000000{i:02d}", "city": "Nairobi", "country": "Kenya",
             "channel": CustomerChannel.RETAIL, "currency": "KES", "payment_terms_days": 14, "is_active": True, "company_id": company.id}))
-    return {"company": company, "warehouse": wh, "shops": shops}
+    company_b = await get_or_create(db, Company, {"short_code": "POVU-TZ"}, {"name": "POVU Demo Tanzania Ltd", "country": "Tanzania", "base_currency": "TZS", "is_active": True})  # nobody is a member
+    return {"company": company, "company_b": company_b, "warehouse": wh, "shops": shops}
 
 
 SCOPES = {   # staff role -> user-level scope rows (scope_type, scope_id, name)
@@ -304,6 +305,28 @@ async def ensure(db: AsyncSession, model, marker: dict, values: dict | None = No
     return row
 
 
+async def seed_saml(db: AsyncSession) -> str:
+    """SSO config for the standalone M50 simulator IdP (python -m uvicorn tests.provider_sim.saml_idp_m50_app:app --port 9440).
+    The simulator makes a new key at every start, so start it BEFORE seeding and re-seed after restarting it."""
+    import json as _j, urllib.request as _u
+    from app.models.m50_data_sso import SamlConfig
+    from app.services import saml_service as saml
+    base = os.environ.get("M52_SAML_IDP_URL", "http://localhost:9440").rstrip("/")
+    try:
+        meta = _j.load(_u.urlopen(base + "/metadata", timeout=5))
+    except Exception as e:
+        return f"skipped (IdP not reachable at {base}: {type(e).__name__})"
+    cfg = (await db.execute(select(SamlConfig).filter_by(name="M52 simulator IdP"))).scalars().first()
+    if cfg is None:
+        cfg = SamlConfig(name="M52 simulator IdP", idp_entity_id=meta["entity_id"], idp_sso_url=meta["sso_url"], idp_x509_cert=meta["x509_cert"],
+                         sp_entity_id=saml.default_sp_entity_id())
+        db.add(cfg)
+    cfg.idp_entity_id, cfg.idp_sso_url, cfg.idp_x509_cert = meta["entity_id"], meta["sso_url"], meta["x509_cert"]
+    cfg.sp_entity_id, cfg.role_mapping, cfg.active = saml.default_sp_entity_id(), {"erp-crm": "crm_manager"}, True
+    await db.flush()
+    return "ok"
+
+
 async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[dict, dict, dict]:
     """returns (ids {route pattern: id}, tokens {public pattern: path}, report {fixture: ok|error})"""
     M = _all_models()
@@ -420,6 +443,72 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         tokens["media:signed"] = tok
         tokens["media:object"] = str(obj.id)
 
+    import hashlib as _hh, secrets as _ss
+    from datetime import datetime as _dt, timedelta as _td
+    sha = lambda t: _hh.sha256(t.encode()).hexdigest()
+    now = _dt.now(timezone.utc)
+
+    async def quote_link():
+        q = await ensure(db, M["Quotation"], {"quote_no": "M52-Q-0001"}, {"customer_id": fx["shops"][0].id, "quote_date": today})
+        tok = _ss.token_urlsafe(24)
+        db.add(M["CRMDocumentLink"](quotation_id=q.id, token_hash=sha(tok), label="M52 walkthrough", created_at=now, expires_at=now + _td(days=14)))
+        await db.flush()
+        tokens["/d/[token]"] = f"/d/{tok}"
+        tokens["/docs/[token]"] = f"/docs/{tok}"
+
+    async def deal_plan():
+        rec = await ensure(db, M["CRMRecord"], {"company_name": "M52 Baraka Supermarkets"})
+        tok = _ss.token_urlsafe(24)
+        plan = (await db.execute(select(M["CRMDealPlan"]).filter_by(crm_record_id=rec.id))).scalars().first()
+        if plan is None:
+            plan = M["CRMDealPlan"](crm_record_id=rec.id, title="POVU shelf listing plan", **_fill(M["CRMDealPlan"], {"crm_record_id": 1, "title": 1}))
+            db.add(plan)
+        plan.steps = [{"id": "s1", "title": "Confirm the shelf space", "owner": "customer", "due_date": None, "done": False},
+                      {"id": "s2", "title": "Deliver the first POVU pallet", "owner": "us", "due_date": None, "done": False}]
+        plan.shared, plan.share_token_hash = True, sha(tok)
+        await db.flush()
+        tokens["/plan/[token]"] = f"/plan/{tok}"
+
+    async def landing_page():
+        form = await ensure(db, M["CRMLeadForm"], {"slug": "m52-povu-newsletter"})
+        page = await ensure(db, M["CRMLandingPage"], {"slug": "m52-povu-spring"}, {"name": "POVU spring clean", "lead_form_id": form.id, "status": "LIVE"})
+        page.status = "LIVE"
+        v = (await db.execute(select(M["CRMLandingVariant"]).filter_by(page_id=page.id))).scalars().first()
+        if v is None:
+            vv = {"page_id": page.id, "key": "A", "headline": "Cleaner homes with POVU"}
+            v = M["CRMLandingVariant"](**vv, **_fill(M["CRMLandingVariant"], vv)); db.add(v)
+        await db.flush()
+        tokens["/lp/[slug]"] = f"/lp/{page.slug}"
+
+    async def business_card():
+        emp = (await db.execute(select(M["Employee"]).filter_by(employee_code="M52-EMP-ess_employee"))).scalars().first()
+        card = (await db.execute(select(M["EmployeeBusinessCard"]).filter_by(employee_id=emp.id))).scalars().first()   # one card per employee; the slug never changes
+        if card is None:
+            card = await ensure(db, M["EmployeeBusinessCard"], {"slug": "m52-amina-mwangi"}, {"employee_id": emp.id})
+        card.status = "PUBLISHED"
+        await db.flush()
+        tokens["/kartvizit/[slug]"] = f"/kartvizit/{card.slug}"
+
+    async def pack_qr():
+        qr = "m52-povu-pack-qr-0001"
+        a = (await db.execute(select(M["BlockchainAnchor"]).filter_by(public_qr_token=qr))).scalars().first()
+        if a is None:
+            v = {"payload_hash": sha("m52 pack"), "public_qr_token": qr}
+            a = M["BlockchainAnchor"](**v, **_fill(M["BlockchainAnchor"], v)); db.add(a); await db.flush()
+        tokens["/verify/[token]"] = f"/verify/{qr}"
+
+    async def pay_link():
+        so = await ensure(db, M["SalesOrder"], {"order_no": "M52-SO-0001"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
+        inv = await ensure(db, M["Invoice"], {"invoice_no": "M52-INV-0001"}, {"so_id": so.id, "customer_id": fx["shops"][0].id, "invoice_date": today, "due_date": today})
+        tok = _ss.token_urlsafe(24)
+        v = {"token_hash": sha(tok), "invoice_id": inv.id, "currency": "KES", "expires_at": now + _td(days=14)}
+        db.add(M["PaymentLink"](**v, **_fill(M["PaymentLink"], v))); await db.flush()
+        tokens["/pay/[token]"] = f"/pay/{tok}"
+
+    tokens["company:a"], tokens["company:b"] = str(fx["company"].id), str(fx["company_b"].id)
+    for name, fn in (("quote_link", quote_link), ("deal_plan", deal_plan), ("landing_page", landing_page), ("business_card", business_card),
+                     ("pack_qr", pack_qr), ("payment_link", pay_link)):
+        await step(name, fn)
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
                      ("lead_form", lead_form), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media)):
         await step(name, fn)
@@ -462,15 +551,29 @@ async def main():
                 await seed_supplier(db, ep)
             else:   # staff shell personas
                 cr = await ensure_custom_role(db, ep["key"], (ep.get("staff") or {}).get("perms", []))
-                u = await upsert_user(db, ep["key"], ep["email"], f"M52 {ep['name']}"[:250], [cr] if cr else [])
+                roles_for = [cr] if cr else ([ep["login"]["role"]] if ep["login"].get("role") else [])
+                u = await upsert_user(db, ep["key"], ep["email"], f"M52 {ep['name']}"[:250], roles_for)
                 await link_staff(db, ep, u, fx)
                 if TOTP_SEED and any(c.startswith("finance.") for c in (ep.get("staff") or {}).get("perms", [])):
                     await set_2fa(db, u)   # a finance right makes 2FA mandatory at sign-in
             out["external_login"] += 1
+        # the advertising admin: account caps, members and LIVE activation are superuser-only in the app (ads.py _admin)
+        adm = await upsert_user(db, "ads_admin", "ads-admin@povu-demo.example.com", "M52 Ads admin (synthetic superuser)", [])
+        adm.is_superuser = True
+        if TOTP_SEED:
+            await set_2fa(db, adm)
+        # company resolution refuses a user without any UserCompanyAccess once a second company exists: every persona belongs to the default company
+        # (company-member personas keep the role link_staff gave them)
+        have = set((await db.execute(select(UserCompanyAccess.user_id))).scalars().all())
+        for u in (await db.execute(select(User).where(User.username.startswith("m52_", autoescape=True)))).scalars():
+            if u.id not in have:
+                db.add(UserCompanyAccess(user_id=u.id, company_id=fx["company"].id, role=CompanyUserRole.ADMIN if u.is_superuser else CompanyUserRole.USER, is_default=True))
+        await db.flush()
         tokens = await seed_public(db, fx)
         owner_user = await one(db, User, username="m52_owner")
         ids, more_tokens, report = await seed_data_fixtures(db, fx, {"owner": owner_user})
         tokens.update(more_tokens)
+        report["saml_config"] = await seed_saml(db)
         await db.commit()
     out_dir = Path(os.environ.get("M52_TOKENS_DIR", HERE.parent.parent / "coordination" / "milestones" / "M52" / "personas" / "results"))
     out_dir.mkdir(parents=True, exist_ok=True)

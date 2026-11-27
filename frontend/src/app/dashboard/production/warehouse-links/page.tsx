@@ -44,7 +44,7 @@ export default function ProductionWarehouseLinksPage() {
         <label key={l.key} className="block border rounded-lg p-3 bg-white">
           <span className="text-sm font-medium">{l.label}</span>
           <span className="block text-xs text-gray-500 mb-2">{l.help}</span>
-          <select
+          <select data-testid="m52-production-approve"
             className="w-full border rounded-lg px-3 py-2 text-sm"
             value={form[l.key] ?? ""}
             disabled={!canEdit}

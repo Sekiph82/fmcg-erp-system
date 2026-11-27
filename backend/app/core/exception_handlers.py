@@ -14,7 +14,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from app.core import correlation
 from app.core.observability import capture_exception
@@ -86,6 +86,19 @@ def register_handlers(app: FastAPI) -> None:
             },
         )
 
+    @app.exception_handler(DBAPIError)
+    async def row_security_handler(request: Request, exc: DBAPIError):
+        """M52.S01.T017: a write into another company's data is refused by row level security: 403, not a 500."""
+        if "row-level security" in str(getattr(exc, "orig", exc)):
+            log.warning("Row level security refused a write on %s %s", request.method, request.url.path)
+            return JSONResponse(
+                status_code=status.HTTP_403_FORBIDDEN,
+                content={"error": "forbidden", "code": "wrong_company",
+                         "detail": "This record belongs to another company. Switch company to work on it.",
+                         "path": request.url.path, "correlation_id": correlation.get_id()},
+            )
+        return await unhandled_exception_handler(request, exc)
+
     @app.exception_handler(IntegrityError)
     async def integrity_error_handler(request: Request, exc: IntegrityError):
         """Expose known master-reference conflicts without leaking database details."""
@@ -130,6 +143,8 @@ def register_handlers(app: FastAPI) -> None:
                     "correlation_id": correlation.get_id(),
                 },
             )
+        if "row-level security" in str(getattr(exc, "orig", exc)):
+            return await row_security_handler(request, exc)
         return await unhandled_exception_handler(request, exc)
 
 

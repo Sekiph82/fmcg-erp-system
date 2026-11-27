@@ -1135,6 +1135,8 @@ async def seed_utilities(session: AsyncSession, reset: bool = False) -> None:
 async def main() -> None:
     reset = "--reset" in sys.argv
     engine = create_async_engine(settings.DATABASE_URL, echo=False)
+    from app.core.tenant_context import install_engine_hooks   # M52.S01.T017: stamp each transaction with the default company
+    install_engine_hooks(engine)
     async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
     print(f"Utilities seed — target: {settings.DATABASE_URL[:40]}…")

@@ -70,7 +70,7 @@ function loginSpec(pid) {
   const k = d.login.kind;
   if (k === "portal") return { kind: "portal", email: d.email };
   if (k === "supplier") return { kind: "supplier", email: d.email };
-  if (k === "staff_link" || k === "staff_perms" || k === "company_access") return { kind: "staff", username: d.username, twofa: false };
+  if (k === "staff_link" || k === "staff_perms" || k === "company_access" || k === "staff_role") return { kind: "staff", username: d.username, twofa: false };
   if (d.key === "mcp_client") return { kind: "staff", username: "m52_api_client_pat", twofa: false };   // the MCP token is minted by a staff login
   return { kind: "none" };
 }
@@ -564,8 +564,23 @@ async function tokenRow(page, spec, r, ctx) {
     }
     if (sid === "deny:impersonate_superuser") { const me = await (await call("GET", "/api/v1/auth/me", {})).json(); const x = await call("POST", "/api/v1/impersonation/start", { Origin: BASE }, { user_id: me.id, reason: "M52 self-impersonation must be refused", minutes: 5 }); return out([400, 403, 409, 422].includes(x.status()), `impersonating yourself answered ${x.status()} (no superuser exists in the seed to test that exact case)`); }
   }
-  if (key === "sso_user") return { status: "BLOCKED", why: ["needs the SAML/OIDC fixture IdP (in-process simulator in tests/provider_sim); not reachable from a separate server"], ms: 0 };
-  if (key.startsWith("company_member")) return { status: "BLOCKED", why: ["membership only narrows write access per company, but the seeded persona holds no company.edit, so the permission refuses before membership matters; needs a mid-level role plus two companies to tell them apart"], ms: 0 };
+  if (key === "sso_user") {
+    const br = page.context().browser();
+    if (sid === "act:sso_login") { const r = await samlSignIn(br, ctx.vp, ctx.locale, "sso-user@povu-demo.example.com", ["erp-crm"]); if (r.blocked) return { status: "BLOCKED", why: [r.blocked], ms: 0 }; return out(!!r.signedIn && r.username === "m52_sso_user", r.error || `signed in=${r.signedIn} as ${r.username}`); }
+    if (sid === "deny:privileged_via_sso") { const r = await samlSignIn(br, ctx.vp, ctx.locale, "finance_manager@povu-demo.example.com", []); if (r.blocked) return { status: "BLOCKED", why: [r.blocked], ms: 0 }; return out(!r.signedIn && !r.session && /password|authenticator|break-glass|privileged/i.test(r.err || ""), r.error || `err="${(r.err || "").slice(0, 100)}" session=${r.session}`); }
+    if (sid === "deny:password_when_enforced") return { status: "BLOCKED", why: ["needs the enforced-SSO switch (OIDC SsoConfig.enforced) and a break-glass list; the seed does not turn enforcement on because it would lock every password persona out"], ms: 0 };
+    if (sid === "act:privileged_password_2fa") { const c2 = await br.newContext(); const p2 = await c2.newPage(); const lg2 = await login(p2, { kind: "staff", username: "m52_finance_manager" }); await c2.close(); return out(lg2.ok && lg2.twofa === true, `password sign-in ok=${lg2.ok}, TOTP challenge=${lg2.twofa}`); }
+  }
+  if (key.startsWith("company_member")) {
+    const A = TOKENS["company:a"], B = TOKENS["company:b"];
+    if (!A || !B) return { status: "BLOCKED", why: ["no company fixture ids (re-run seed_personas.py)"], ms: 0 };
+    const hdr = { Origin: BASE };
+    if (sid === "act:view_in_company") { const x = await call("GET", `/api/v1/companies/${A}`, {}); return out(x.status() === 200, `read own company answered ${x.status()}`); }
+    if (sid === "act:write_in_company" || sid === "deny:write_in_company") { const x = await call("PATCH", `/api/v1/companies/${A}`, hdr, { website: "https://povu-demo.example.com" }); return out(sid.startsWith("act") ? x.status() === 200 : x.status() === 403, `write answered ${x.status()} for role ${extDefs[ctx.pid].login.role}`); }
+    if (sid === "act:manage_company_access" || sid === "deny:manage_company_access") { const x = await call("GET", `/api/v1/companies/${A}/users`, {}); return out(sid.startsWith("act") ? x.status() === 200 : x.status() === 403, `access list answered ${x.status()} for role ${extDefs[ctx.pid].login.role}`); }
+    if (sid === "deny:other_company") { const x = await call("GET", `/api/v1/companies/${B}`, {}); const y = await call("PATCH", `/api/v1/companies/${B}`, hdr, { website: "https://povu-demo.example.com" }); return out(x.status() === 403 && y.status() === 403, `other company: read ${x.status()}, write ${y.status()}`); }
+  }
+
   if (key === "pos_cashier") {
     if (sid === "route:pos") return await checkAllow(page, ctx.pid, r, "/dashboard/pos", ctx, { sweep: true });
     if (sid === "deny:finance") return await checkDeny(page, ctx.pid, r, "/dashboard/finance", null);
@@ -582,7 +597,7 @@ async function runJob(browser, pid, locale, vpName, results) {
   const GLOBAL_OK = ["global:login", "global:home", "global:menu", "global:two_factor", "global:locale_switch", "global:logout_session", "global:offline"];
   let wantRows = persona.rows.filter((r) => r.expect !== "NOT_APPLICABLE").filter((r) => !SCREEN || r.id.includes(SCREEN))
     .filter((r) => !r.id.includes("|global:") || GLOBAL_OK.some((g) => r.id.endsWith(g)));
-  if (extDefs[pid]?.key === "mcp_client") wantRows = wantRows.filter((r) => /\|special:/.test(r.id));   // it signs in as api_client_pat only to mint a token: the staff shell rows are not its own
+  if (["mcp_client", "sso_user"].includes(extDefs[pid]?.key)) wantRows = wantRows.filter((r) => /\|special:/.test(r.id));   // it signs in as api_client_pat only to mint a token: the staff shell rows are not its own
   const order = (r) => (r.id.endsWith("global:logout_session") ? 3 : r.id.endsWith("global:locale_switch") ? 2 : r.id.endsWith("global:offline") ? 1 : 0);
   wantRows = wantRows.map((r, i) => [r, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map((x) => x[0]);
   const todo = wantRows.filter((r) => { const prev = store.cells[`${r.id}|${cellKey}`]; if (flag("force") || !prev) return true; if (flag("retry") && prev.status !== "PASS" && prev.status !== "ACTION_VISIBLE_ONLY") return true; return false; });
@@ -605,7 +620,7 @@ async function runJob(browser, pid, locale, vpName, results) {
     let cx = null, res = null, shot = null; const rid = r.id.split("|").slice(1).join("|");
     if (spec.kind === "none" && !/\|pub:/.test(r.id)) { save(r, { status: "BLOCKED", why: ["no login: this persona has none (its link or session is created by the flow it describes)"], ms: 0 }); continue; }
     for (let attempt = 0; attempt < 2; attempt++) {
-    cx = { pid, locale, sweepEnabled: !flag("no-sweep") && r.expect === "ALLOW", sweepInfo: null };
+    cx = { pid, locale, vp: vpName, sweepEnabled: !flag("no-sweep") && r.expect === "ALLOW", sweepInfo: null };
     res = null; shot = null;
     try {
       if (rid === "global:login") res = { status: "PASS", why: [], ms: 0 };
@@ -665,6 +680,34 @@ async function runJob(browser, pid, locale, vpName, results) {
 }
 
 // ---------------------------------------------------------------- public flows (run with --flows): real pages and endpoints, synthetic data, local mode
+
+const IDP = (process.env.M52_SAML_IDP_URL || "http://localhost:9440").replace(/\/$/, "");
+
+/** SP-initiated SAML sign-in in a fresh browser context: set who the simulator IdP asserts, click the SAML button, let the IdP post the signed assertion. */
+async function samlSignIn(browser, vpName, locale, email, groups) {
+  const ctl = await fetch(IDP + "/_control", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, groups, tamper: "none" }) }).catch(() => null);
+  if (!ctl || !ctl.ok) return { blocked: `simulator IdP not reachable at ${IDP} (start: python -m uvicorn tests.provider_sim.saml_idp_m50_app:app --port 9440, then re-seed)` };
+  const c = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile" });
+  await c.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); } catch (e) {} }, locale);
+  const page = await c.newPage(); page.setDefaultTimeout(30000);
+  try {
+    await page.goto(`${BASE}/login`, { waitUntil: "load", timeout: 120000 }); await settle(page);
+    const btn = page.getByTestId("login-saml");
+    await btn.waitFor({ state: "visible", timeout: 20000 });
+    await btn.click();
+    await page.waitForURL((u) => /\/dashboard|\/login\?/.test(u.toString()) && u.toString().startsWith(BASE), { timeout: 90000 });
+    const url = page.url();   // read at once: the login page removes ?sso_error from the address after showing it
+    if (/\/dashboard/.test(url)) await page.getByTestId("sidebar").waitFor({ timeout: 25000 }).catch(() => {});
+    const signedIn = /\/dashboard/.test(url) && (await page.getByTestId("sidebar").count()) > 0;
+    const me = signedIn ? await (await page.request.get(API + "/api/v1/auth/me")).json().catch(() => ({})) : {};
+    const err = /sso_error=/.test(url) ? decodeURIComponent(url.split("sso_error=")[1] || "") : "";
+    // a refused sign-in must leave no session behind
+    let session = signedIn;
+    if (!signedIn) { await page.goto(`${BASE}/dashboard`, { waitUntil: "domcontentloaded" }); await settle(page); session = !/\/login/.test(page.url()); }
+    await c.close();
+    return { signedIn, username: me.username, err, session, url };
+  } catch (e) { await c.close(); return { error: String(e.message).slice(0, 200) }; }
+}
 
 async function runFlows(browser, locale, vpName) {
   const out = shared.read("_flows.json", {});
@@ -788,7 +831,16 @@ async function runFlows(browser, locale, vpName) {
     const verified = (j2.status || j2.verified) && !/ERROR|INVALID|REFUSED/i.test(JSON.stringify(j2));
     return { ok: r2.status() === 200 && !!verified, note: `request 200; wrong code ${wrong.status()}; right code ${r2.status()} ${JSON.stringify(j2).slice(0, 80)}; replay ${replay.status()} ${JSON.stringify(j3).slice(0, 60)}` };
   });
-  await flow("saml_sso", async () => ({ status: "BLOCKED", note: "SAML/OIDC fixture IdPs (tests/provider_sim) are in-process ASGI simulators wired in through provider_http.set_test_transport; they cannot be reached from a separate uvicorn without mounting a simulator and creating the SSO configuration rows" }));
+  await flow("saml_sso_login", async () => {
+    const r = await samlSignIn(browser, vpName, locale, "sso-user@povu-demo.example.com", ["erp-crm"]);
+    if (r.blocked) return { status: "BLOCKED", note: r.blocked };
+    return { ok: !!r.signedIn && r.username === "m52_sso_user", note: r.error || `signed in=${r.signedIn} as ${r.username}; ${r.url}` };
+  });
+  await flow("saml_sso_privileged_refused", async () => {
+    const r = await samlSignIn(browser, vpName, locale, "finance_manager@povu-demo.example.com", []);
+    if (r.blocked) return { status: "BLOCKED", note: r.blocked };
+    return { ok: !r.signedIn && !r.session && /password|authenticator|break-glass|privileged/i.test(r.err || ""), note: r.error || `refused with "${(r.err || "").slice(0, 110)}"; session left=${r.session}` };
+  });
 }
 
 async function main() {

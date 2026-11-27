@@ -861,6 +861,7 @@ def _register_routes(
     *,
     environment: str,
 ) -> list[dict[str, str]]:
+    from app.core.tenant_context import public_scope_dependency
     diagnostics: list[dict[str, str]] = []
     fail_fast = environment.lower() == "production"
 
@@ -873,15 +874,17 @@ def _register_routes(
             router = getattr(endpoint_module, "router")
             tags = getattr(definition, "tags", (definition.key,))
             if getattr(definition, "external_realm", False):
-                api_router.include_router(endpoint_module.public, prefix=definition.route_prefix, tags=list(tags))
+                api_router.include_router(endpoint_module.public, prefix=definition.route_prefix, tags=list(tags),
+                                          dependencies=[Depends(public_scope_dependency)])
                 api_router.include_router(router, prefix=definition.route_prefix, tags=list(tags))
                 diagnostics.append({"module": definition.key, "status": "registered"})
                 continue
             from app.core.deps import get_current_user  # local import: deps imports settings only at call time
 
             public, protected = _split_public_routes(router, definition.route_prefix)
-            if public.routes:
-                api_router.include_router(public, prefix=definition.route_prefix, tags=list(tags))
+            if public.routes:   # M52.S01.T017: no staff session: bypass for the token/slug lookup, then pinned to the found row's company
+                api_router.include_router(public, prefix=definition.route_prefix, tags=list(tags),
+                                          dependencies=[Depends(public_scope_dependency)])
             from app.core.route_guard import MODULE_GUARDS, READ_EXTRA, has_own_check, has_record_check, module_guard
             mods = MODULE_GUARDS.get(definition.route_prefix)
             if mods:  # routes without their own permission check get the module baseline; order is kept

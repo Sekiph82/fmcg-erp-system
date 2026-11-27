@@ -9,8 +9,8 @@
   "missing": 0,
   "new_since_M40": [],
   "external_and_operational_personas": 49,
-  "external_with_individual_login_seeded": 33,
-  "external_walkthrough_fixture_only": 16,
+  "external_with_individual_login_seeded": 34,
+  "external_walkthrough_fixture_only": 15,
   "roles_with_scope_variants": 15
  },
  "sources": [
@@ -1166,10 +1166,11 @@
    },
    "needs_2fa": false,
    "scope_variants": [],
-   "sidebar_entries": 8,
+   "sidebar_entries": 9,
    "menu_drift_since_M40": {
     "historical_only": [],
     "current_only": [
+     "CRM",
      "Helpdesk"
     ]
    }
@@ -1224,10 +1225,11 @@
    },
    "needs_2fa": false,
    "scope_variants": [],
-   "sidebar_entries": 8,
+   "sidebar_entries": 9,
    "menu_drift_since_M40": {
     "historical_only": [],
     "current_only": [
+     "CRM",
      "Helpdesk"
     ]
    }
@@ -1703,14 +1705,14 @@
   {
    "id": "M52.S02.T045.P11",
    "key": "sso_user",
-   "name": "SSO user (OIDC)",
+   "name": "SSO user (SAML against the M50 simulator IdP)",
    "realm": "special",
    "group": "special",
    "username": "m52_sso_user",
    "email": "sso-user@povu-demo.example.com",
    "login": {
-    "kind": "walkthrough_fixture",
-    "what": "OIDC provider simulator + identity row created by the SSO flow"
+    "kind": "staff_role",
+    "role": "crm_manager"
    },
    "caps": [
     "sso"
@@ -1720,9 +1722,10 @@
    ],
    "covered_by": null,
    "dedupe_evidence": null,
-   "notes": "Needs the local OIDC simulator; not created by seed_personas.py.",
+   "notes": "Non-privileged CRM user whose e-mail the IdP asserts. Start the simulator IdP before seeding (the seed copies its certificate into the SAML config).",
    "evidence": [
-    "backend/app/api/v1/endpoints/sso.py:27"
+    "backend/app/api/v1/endpoints/sso.py:27",
+    "backend/tests/provider_sim/saml_idp_m50_app.py"
    ]
   },
   {
@@ -1795,7 +1798,7 @@
    ],
    "covered_by": null,
    "dedupe_evidence": null,
-   "notes": "Narrowing only: same permission codes as a mid-level role; the membership decides write access per company.",
+   "notes": "Identical permission codes for all three; only the membership role differs (ADMIN manages access, USER writes, VIEWER reads). A second company has no members.",
    "evidence": [
     "backend/app/models/company.py:14"
    ]
@@ -1820,7 +1823,7 @@
    ],
    "covered_by": null,
    "dedupe_evidence": null,
-   "notes": "Narrowing only: same permission codes as a mid-level role; the membership decides write access per company.",
+   "notes": "Identical permission codes for all three; only the membership role differs (ADMIN manages access, USER writes, VIEWER reads). A second company has no members.",
    "evidence": [
     "backend/app/models/company.py:14"
    ]
@@ -1845,7 +1848,7 @@
    ],
    "covered_by": null,
    "dedupe_evidence": null,
-   "notes": "Narrowing only: same permission codes as a mid-level role; the membership decides write access per company.",
+   "notes": "Identical permission codes for all three; only the membership role differs (ADMIN manages access, USER writes, VIEWER reads). A second company has no members.",
    "evidence": [
     "backend/app/models/company.py:14"
    ]

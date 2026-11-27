@@ -174,6 +174,11 @@ async def test_get_current_user_accepts_cookie_token(monkeypatch):
 
     monkeypatch.setattr("app.services.auth_2fa_policy.requires_privileged_2fa", not_privileged)
 
+    async def no_company_lookup(_db, _request, _user):   # M52.S01.T017: the company rules are tested in test_m52_s01_t017_tenancy_db.py
+        return None
+
+    monkeypatch.setattr("app.core.deps.activate_company", no_company_lookup)
+
     current = await get_current_user(
         request=_cookie_request("cookie-token"),
         db=FakeDb(user),

@@ -457,45 +457,47 @@ async def push_tasks_safely(db: AsyncSession, user_id) -> dict:
 
 async def run_calendar_sync(interval: float = 300.0) -> None:
     """Lifespan task: every 5 minutes, two-way sync for each connected calendar."""
+    from app.core.tenant_context import each_company
     from app.db.session import AsyncSessionLocal
 
     while True:
-        try:
-            async with AsyncSessionLocal() as db:
-                from app.services import calendar_webhook_service as hooks
-                try:                                   # M49.S01.T002: renew expiring channels / subscriptions first
-                    await hooks.renew_due(db)
-                    await db.commit()
-                except Exception:
-                    await db.rollback()
-                    log.warning("calendar subscription renewal failed", exc_info=True)
-                # M52.S01.T016: ids only; each connection is re-read for its turn (a rollback expires every loaded object)
-                conn_ids = list((await db.execute(select(OAuthConnection.id).where(
-                    OAuthConnection.purpose == "calendar", OAuthConnection.status == "CONNECTED"))).scalars())
-                for cid in conn_ids:
-                    try:
-                        conn = await db.get(OAuthConnection, cid, populate_existing=True)
-                        if conn is None:
-                            continue
-                        # M52.S01.T003: one worker per connection per pass (Google has no event idempotency key)
-                        got = (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext(:k))"), {"k": f"cal:{cid}"})).scalar()
-                        if not got:
-                            await db.rollback()
-                            continue
-                        await sync_connection(db, conn)
+        async for _company in each_company():   # M52.S01.T017: one pass per active company
+            try:
+                async with AsyncSessionLocal() as db:
+                    from app.services import calendar_webhook_service as hooks
+                    try:                                   # M49.S01.T002: renew expiring channels / subscriptions first
+                        await hooks.renew_due(db)
                         await db.commit()
-                    except Exception as e:
+                    except Exception:
                         await db.rollback()
-                        log.warning("calendar sync failed for connection %s", cid, exc_info=True)
+                        log.warning("calendar subscription renewal failed", exc_info=True)
+                    # M52.S01.T016: ids only; each connection is re-read for its turn (a rollback expires every loaded object)
+                    conn_ids = list((await db.execute(select(OAuthConnection.id).where(
+                        OAuthConnection.purpose == "calendar", OAuthConnection.status == "CONNECTED"))).scalars())
+                    for cid in conn_ids:
                         try:
-                            fresh = await db.get(OAuthConnection, cid)
-                            fresh.last_error = (str(e) if isinstance(e, (oauth.OAuthError, CalendarApiError))
-                                                else "Calendar sync failed.")[:500]
+                            conn = await db.get(OAuthConnection, cid, populate_existing=True)
+                            if conn is None:
+                                continue
+                            # M52.S01.T003: one worker per connection per pass (Google has no event idempotency key)
+                            got = (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext(:k))"), {"k": f"cal:{cid}"})).scalar()
+                            if not got:
+                                await db.rollback()
+                                continue
+                            await sync_connection(db, conn)
                             await db.commit()
-                        except Exception:
+                        except Exception as e:
                             await db.rollback()
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            log.exception("calendar sync tick failed")
+                            log.warning("calendar sync failed for connection %s", cid, exc_info=True)
+                            try:
+                                fresh = await db.get(OAuthConnection, cid)
+                                fresh.last_error = (str(e) if isinstance(e, (oauth.OAuthError, CalendarApiError))
+                                                    else "Calendar sync failed.")[:500]
+                                await db.commit()
+                            except Exception:
+                                await db.rollback()
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                log.exception("calendar sync tick failed")
         await asyncio.sleep(interval)

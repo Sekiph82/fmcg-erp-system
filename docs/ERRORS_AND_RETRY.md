@@ -71,13 +71,14 @@ through `provider_client`) for every push still PENDING after 2 minutes:
   `mpesa_service.query_status`: ResultCode 0 completes the transaction and re-evaluates the order's PAID/PARTIALLY_PAID status; 1032/1037/17
   cancel it; Daraja's "500.001.1001 being processed" leaves it PENDING. These are queried only when Daraja credentials are configured
   (an unconfigured push is an offline simulation, nothing to ask).
-Settlement is idempotent with the callback: a COMPLETED sales transaction never changes again (a replayed or late failing callback is ignored; a
+If Daraja credentials exist but the OAuth token call fails (a transient outage), the query answers "token unavailable" and the push stays
+PENDING for the next tick; the simulated "cancelled" answer exists only for the unconfigured offline case. Settlement is idempotent with the callback: a COMPLETED sales transaction never changes again (a replayed or late failing callback is ignored; a
 replayed success may only add the receipt number), and a late success after a cancel/failure is still honoured. `MPESA_BASE_URL_OVERRIDE`
 points the adapter at the local Daraja simulator (`backend/tests/provider_sim/daraja_app.py`, still subject to `PROVIDER_EGRESS`).
 Failures land in the dead letters as `mpesa_status_query` / `mpesa_so_status_query` (replayable: both are reads).
 
-**Payments.** Only an explicit `Idempotency-Key` header dedupes a customer or purchase payment (stored in `idempotency_key`, unique per
-invoice + user). A free-text `reference` never does. Repeated shipment invoicing is deduped on the shipment itself.
+**Payments.** Only an explicit `Idempotency-Key` header dedupes a customer or purchase payment (stored in `idempotency_key`; the key is scoped
+**per user and per invoice**: the same key sent by another user, or on another invoice, is a different request). A free-text `reference` never does. Repeated shipment invoicing is deduped on the shipment itself.
 
 **Dead-letter authorization.** Replay / reconcile / discard are per source: `webhook_delivery` is superuser-only; `social_post`
 needs `marketing.edit`, M-Pesa sources `finance.create`, `esign_reconcile` `sales.edit`, `agent_job` `ai.edit`, anything else

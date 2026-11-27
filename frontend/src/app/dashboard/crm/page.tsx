@@ -253,7 +253,7 @@ export default function CRMPage() {
     <ModuleWorkspace
       title="CRM"
       description={tx("Pipeline, leads, opportunities, forecast, loyalty, NPS")}
-      permission="crm.view"
+      permission="crm.view|marketing.view"   // marketing-only roles (digital marketing manager) reach the Social, Ads, Audiences and Campaigns tabs
       tabs={tabs}
       defaultTab="overview"
     />

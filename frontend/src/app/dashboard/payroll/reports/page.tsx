@@ -139,7 +139,7 @@ function PayrollReportsContent() {
       <div className="bg-white rounded-lg border overflow-hidden">
         <div className="flex justify-end px-4 py-2 border-b">
           {canExportPayroll ? (
-            <button onClick={exportCSV} className="text-xs text-blue-600 hover:underline">{tx("Export CSV")}</button>
+            <button data-testid="m52-payroll-ke-export" onClick={exportCSV} className="text-xs text-blue-600 hover:underline">{tx("Export CSV")}</button>
           ) : (
             <span className="text-xs text-gray-400">{tx("Export restricted")}</span>
           )}

@@ -264,8 +264,9 @@ async def run_crm_automation(interval: float = 15.0) -> None:
 
     async def stage(name: str, fn) -> None:
         """M52.S01.T003: every stage is isolated, so one failing job can no longer starve the ones after it."""
+        from app.core.tenant_context import for_each_company   # M52.S01.T017: every stage runs once per active company
         try:
-            await fn()
+            await for_each_company(fn)
         except asyncio.CancelledError:
             raise
         except Exception:

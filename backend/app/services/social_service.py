@@ -624,7 +624,11 @@ async def conflicts(db: AsyncSession, post: SocialPost) -> list[str]:
         SocialPost.channel_id == post.channel_id, SocialPost.id != post.id,
         SocialPost.status.notin_(["CANCELLED", "FAILED"]),
         SocialPost.scheduled_at.between(post.scheduled_at - w, post.scheduled_at + w)))).scalars().all()
-    return [f"Another post on this channel at {p.scheduled_at.isoformat()} (within {CONFLICT_MINUTES} minutes)." for p in rows]
+    slots: dict[str, int] = {}
+    for p in rows:        # one warning per conflicting slot, not one per post (a busy slot used to repeat the same line 100 times)
+        slots[p.scheduled_at.isoformat()] = slots.get(p.scheduled_at.isoformat(), 0) + 1
+    return [f"Another post on this channel at {t} (within {CONFLICT_MINUTES} minutes)." if n == 1
+            else f"{n} other posts on this channel at {t} (within {CONFLICT_MINUTES} minutes)." for t, n in slots.items()]
 
 
 # ── listening ──────────────────────────────────────────────────────────

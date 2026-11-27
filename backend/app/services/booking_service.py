@@ -256,15 +256,17 @@ async def send_due_reminders(db: AsyncSession) -> int:
 
 
 async def run_reminders(interval: float = 600.0) -> None:
+    from app.core.tenant_context import each_company
     from app.db.session import AsyncSessionLocal
 
     while True:
-        try:
-            async with AsyncSessionLocal() as db:
-                await send_due_reminders(db)
-                await db.commit()
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            log.exception("booking reminder tick failed")
+        async for _company in each_company():   # M52.S01.T017: one pass per active company
+            try:
+                async with AsyncSessionLocal() as db:
+                    await send_due_reminders(db)
+                    await db.commit()
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                log.exception("booking reminder tick failed")
         await asyncio.sleep(interval)

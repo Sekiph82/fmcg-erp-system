@@ -89,6 +89,14 @@ node e2e/persona-matrix.mjs --persona all --locale en,sw,tr --viewport desktop,m
 
 Timing, measured here (sales_manager, 100 `nav:` rows, tr, desktop, 1 worker, warm servers, backend and Postgres local): `next dev` 298 s, `next build` + `next start` 274 s (258 s with the idle wait capped at 2.5 s). `next build` itself took 101 s. So production mode is only about 10% faster per row: the time is in the driver (route load, 6-button sweep, screenshot, login), not in compiling. About 2.6 s per row per worker; with 4 workers sharing one machine it degraded to about 4.7 s per row per worker on dev. The full matrix is about 60,000 cells: at 2.6 s and 6 workers that is **about 7 hours if workers scale linearly, 10-12 hours if they contend as they did on dev**. To cut it: run `--no-sweep` for sw and tr (the sweep is the largest cost and is language independent), keep the sweep for en, and shard personas across two machines.
 
+## 3c. SAML, company members, link fixtures
+
+- **SAML**: no test routes were added to the app. Start the M50 simulator IdP on its own port before seeding: `cd backend && python -m uvicorn tests.provider_sim.saml_idp_m50_app:app --port 9440`. It makes a new key at every start, so re-run `seed_personas.py` after restarting it (the seed copies its entity id and certificate into the SAML config). The backend needs `PUBLIC_API_URL=http://localhost:8262 PUBLIC_APP_URL=http://localhost:3252` (SP entity id and ACS URL derive from them; run the seed with the same variables). The SP never calls the IdP: the browser is redirected to the IdP, which posts a signed assertion to `/api/v1/sso/saml/acs`. The simulator holds one global "who to sign in" state, so run SSO flows one at a time.
+- **SSO rows**: `sso_user` (CRM manager, non-privileged) signs in; a finance e-mail is refused ("Privileged accounts sign in with password and authenticator app"), leaves no session, and the same account signs in with password + TOTP. Not covered: enforced SSO (`deny:password_when_enforced`), because turning enforcement on would lock out every password persona.
+- **Company members**: three personas hold identical rights (`company.view/edit/manage`), differ only in membership role (ADMIN, USER, VIEWER) of company POVU-KE; company POVU-TZ has no members. `company.py` now checks the membership role (it used to store it and never look at it): VIEWER reads only, USER writes, only ADMIN manages access.
+- **Link fixtures** created by the seed: quote link (`/d`, `/docs`), shared deal plan (`/plan`), invoice with payment link (`/pay`), landing page (`/lp`), business card (`/kartvizit`), pack QR anchor (`/verify`). `/v/[token]` is the single-use e-mail verification link and has no fixture.
+- **Test ids**: 22 `data-testid="m52-<permission>"` attributes were added to controls that gate on a permission flag (inventory, CRM, quality, HR and others). The matrix uses them as action hints. The guards that remain unlabeled in MATRIX.md are data-fetch gates (`enabled:`), permission-hook properties, or flags that gate several elements.
+
 ## 4. Tear down
 
 ```bash
@@ -96,3 +104,15 @@ docker rm -f m52walk-redis
 # stop uvicorn and next dev/start; rm -rf frontend/.next-m52walk frontend/.next-m52prod
 # the DB: docker exec m49-gate-pg dropdb -U postgres m52_walk   (kept after the proof run so the gate can reuse it)
 ```
+
+## Social, advertising and audience acceptance (M52.S02.T046)
+
+Matrix: `SOCIAL_ADS_MATRIX.md/.json` (built by `backend/scripts/m52_social_ads_matrix.py`; `--merge` copies `results/social_ads/*.json` in, a targeted re-run of one network replaces broad runs). Driver: `frontend/e2e/social-ads-matrix.mjs`
+(`--domain social|ads|audience|studio|ads-tier`, `--network a,b`, `--format x,y`, `--locale en|tr`, `--viewport desktop|mobile`, `--no-ops`, `--ops-only`, `--caps-only`, `--no-reset`).
+Simulators and a backend wired to them: `backend/scripts/m52_walk_sims.py` (`sims` on 8765, `https-media` on 8766 TLS, `backend social|ads|audience`; the backend needs `SSL_CERT_FILE=<%TEMP%/m52_sim_cert/cert.pem>` and, for LinkedIn Development tier, `M52_LINKEDIN_TIER=development`).
+Run serially per combination (the ads and social simulators have shared one-shot fault queues). Persona users need a `user_company_access` row once two companies exist (deps.py now refuses otherwise).
+Also: `--domain audience|studio|ads-tier|dmm`, `--mod-only` (comment moderation on comments seeded through the simulator control endpoint), `--caps-only`.
+`--domain audience` builds its people through the real endpoints (CRM contact + SUBSCRIBED consent + a retail customer with the same e-mail, because audiences are built from customers) and needs backend phase `audience`.
+`--domain ads-tier` needs the backend started with `M52_LINKEDIN_TIER=development`.
+Schema: the tenancy migration (alembic 20261202_0088, M52.S01.T017) must be applied to the walk database (`alembic upgrade head` with DATABASE_URL pointing at it); without it every CRM write answers 500 ("column company_id does not exist"). T046 ran it on a throw-away clone `m52_walk2` so `m52_walk` stays as it was.
+The one remaining BLOCKED cell group is TikTok metrics on private posts, by design (a SELF_ONLY TikTok post has no public id, so the UI offers no metrics read).

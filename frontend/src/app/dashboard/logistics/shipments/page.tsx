@@ -135,7 +135,7 @@ export default function ShipmentsPage() {
                   <td className="px-5 py-3"><Badge label={s.status.replace(/_/g, " ")} variant={statusBadge(s.status)} /></td>
                   <td className="px-5 py-3">
                     <div className="flex flex-col items-start gap-1">
-                      {canEditShipment && <button className="text-xs text-indigo-600 hover:underline" onClick={() => setEditing(s)}>{tx("Edit")}</button>}
+                      {canEditShipment && <button data-testid="m52-logistics-edit" className="text-xs text-indigo-600 hover:underline" onClick={() => setEditing(s)}>{tx("Edit")}</button>}
                       <button className="text-xs text-indigo-600 hover:underline" onClick={() => setManagingLinks(s)}>{tx("View POs & containers")}</button>
                     </div>
                   </td>
@@ -265,7 +265,7 @@ function ShipmentLinkageModal({ shipment, onClose }: { shipment: IntlShipment; o
               ))}
             </ul>
           )}
-          {canCreate && <div className="flex flex-wrap gap-2">
+          {canCreate && <div data-testid="m52-logistics-create" className="flex flex-wrap gap-2">
             <label htmlFor="shipment-po-select" className="sr-only">{tx("Purchase order")}</label>
             <select id="shipment-po-select" className="min-w-64 flex-1 rounded border px-3 py-2 text-sm" value={selectedPoId} onChange={(event) => setSelectedPoId(event.target.value)} disabled={ordersQuery.isLoading || addPo.isPending}>
               <option value="">{tx("Select an approved or open purchase order…")}</option>

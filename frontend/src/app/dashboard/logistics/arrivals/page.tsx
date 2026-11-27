@@ -245,7 +245,7 @@ export default function ArrivalsPage() {
 
           {/* Local Costs tab */}
           {tab === "local_costs" && (
-            <div className="bg-white rounded-lg border">
+            <div data-testid="m52-logistics-view" className="bg-white rounded-lg border">
               <div className="px-5 py-3 border-b flex items-center justify-between">
                 <div>
                   <h2 className="font-semibold text-gray-800">{tx("Local Logistics Costs —")} {selectedShipment?.shipment_no}</h2>
@@ -297,7 +297,7 @@ export default function ArrivalsPage() {
       )}
 
       {!selectedId && (
-        <div className="bg-white rounded-lg border p-12 text-center text-gray-400">{tx("Select a shipment to manage arrival and customs clearance")}</div>
+        <div data-testid="m52-logistics-create" className="bg-white rounded-lg border p-12 text-center text-gray-400">{tx("Select a shipment to manage arrival and customs clearance")}</div>
       )}
 
       {showNewClearance && selectedId && (

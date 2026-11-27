@@ -22,6 +22,25 @@ export function setAppRouter(router: RouterLike): void {
   _router = router;
 }
 
+// M52.S01.T017: the company the user works in. Sent as X-Company-Id on every call (and mirrored in the erp_company cookie for
+// plain browser requests such as downloads); the API validates it against the user's company access and answers 403 otherwise.
+const COMPANY_KEY = "erp_company";
+export function getActiveCompanyId(): string | null {
+  try { return typeof window === "undefined" ? null : window.localStorage.getItem(COMPANY_KEY); } catch { return null; }
+}
+export function setActiveCompanyId(id: string | null): void {
+  try {
+    if (typeof window === "undefined") return;
+    if (id) window.localStorage.setItem(COMPANY_KEY, id); else window.localStorage.removeItem(COMPANY_KEY);
+    document.cookie = `${COMPANY_KEY}=${id ?? ""}; path=/; SameSite=Lax${id ? "; max-age=31536000" : "; max-age=0"}`;
+  } catch { /* storage blocked: the API falls back to the user's default company */ }
+}
+const withCompany = (config: InternalAxiosRequestConfig) => {
+  const id = getActiveCompanyId();
+  if (id) config.headers.set("X-Company-Id", id);
+  return config;
+};
+
 export const apiClient = axios.create({
   baseURL: API_ORIGIN,
   headers: { "Content-Type": "application/json" },
@@ -64,7 +83,10 @@ function redirectToLogin(): void {
  */
 export async function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
   const url = input.startsWith("/") ? `${API_ORIGIN}${input}` : input;
-  const options: RequestInit = { ...init, credentials: "include" };
+  const company = getActiveCompanyId();
+  const headers = new Headers(init.headers);
+  if (company) headers.set("X-Company-Id", company);
+  const options: RequestInit = { ...init, headers, credentials: "include" };
   const res = await fetch(url, options);
   if (res.status !== 401 || AUTH_ENDPOINT.test(url)) return res;
   try {
@@ -83,6 +105,8 @@ const formDataContentType = (config: InternalAxiosRequestConfig) => {
 };
 apiClient.interceptors.request.use(formDataContentType);
 apiV1Client.interceptors.request.use(formDataContentType);
+apiClient.interceptors.request.use(withCompany);
+apiV1Client.interceptors.request.use(withCompany);
 
 // M51.S01.T008: system messages from the API (exact backend_messages.json matches) are shown in the user's language.
 // The localizer is registered by the app providers (keeps this module free of the i18n catalogs for node tests).

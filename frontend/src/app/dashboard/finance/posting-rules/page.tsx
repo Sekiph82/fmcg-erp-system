@@ -52,11 +52,11 @@ export default function PostingRulesPage() {
       </div>
       <div className="flex flex-wrap gap-2">
         {canEdit && missing > 0 && (
-          <button type="button" onClick={() => propose.mutate()} disabled={propose.isPending}
+          <button data-testid="m52-finance-configure" type="button" onClick={() => propose.mutate()} disabled={propose.isPending}
             className="px-3 py-2 text-sm border rounded-lg disabled:opacity-50">{tx("Propose the missing")} {missing} {tx("rules")}</button>
         )}
         {canApprove && proposed > 0 && (
-          <button type="button" disabled={approve.isPending}
+          <button data-testid="m52-finance-approve" type="button" disabled={approve.isPending}
             onClick={() => { if (confirm(tx("Approve {proposed} proposed rules? From now on events without a rule are refused.", { proposed }))) approve.mutate(); }}
             className="px-3 py-2 text-sm bg-green-600 text-white rounded-lg disabled:opacity-50">{tx("Approve the rule set (")}{proposed})</button>
         )}

@@ -56,7 +56,7 @@ async def store(db, posted: date, rates: dict[str, Decimal]) -> int:
         inserted = await db.execute(insert(ExchangeRate).values(
             id=uuid.uuid4(), currency=cur, rate_date=posted, rate_to_kes=value, source=RateSource.CBK,
             notes="Fetched automatically from centralbank.go.ke").on_conflict_do_nothing(
-            index_elements=["currency", "rate_date"]))
+            index_elements=["company_id", "currency", "rate_date"]))
         if inserted.rowcount:
             n += 1
             continue
@@ -80,14 +80,16 @@ async def fetch_and_store(db) -> dict:
 
 async def run_cbk_rates(interval: int = 6 * 3600) -> None:
     """Background job: CBK posts once a working day; checking every 6 hours catches it the same day."""
+    from app.core.tenant_context import each_company
     from app.db.session import AsyncSessionLocal
 
     while True:
-        try:
-            async with AsyncSessionLocal() as db:
-                result = await fetch_and_store(db)
-                await db.commit()
-            log.info("CBK rates %s", result)
-        except Exception:
-            log.warning("CBK rate fetch failed; the last stored rate stays in use", exc_info=True)
+        async for _company in each_company():   # M52.S01.T017: one pass per active company
+            try:
+                async with AsyncSessionLocal() as db:
+                    result = await fetch_and_store(db)
+                    await db.commit()
+                log.info("CBK rates %s", result)
+            except Exception:
+                log.warning("CBK rate fetch failed; the last stored rate stays in use", exc_info=True)
         await asyncio.sleep(interval)

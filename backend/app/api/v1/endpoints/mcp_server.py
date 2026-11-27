@@ -164,7 +164,7 @@ async def _handle(db: AsyncSession, msg: dict, user, token) -> dict | None:
 
 @router.post("")
 async def mcp(request: Request, authorization: str = Header(""), db: AsyncSession = Depends(get_db)):
-    user, token = await pats.authenticate(db, authorization, "mcp.read")
+    user, token = await pats.authenticate(db, authorization, "mcp.read", request)
     try:
         body = await request.json()
     except ValueError:

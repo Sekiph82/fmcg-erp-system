@@ -1,0 +1,105 @@
+#!/usr/bin/env python
+"""M52.S02.T046 walkthrough launcher: the M48-M49 provider simulators and a backend wired to them (synthetic, local only).
+
+    python backend/scripts/m52_walk_sims.py sims                 provider simulators on 127.0.0.1:8765
+    python backend/scripts/m52_walk_sims.py https-media         the same simulators over TLS on :8766 (media files the app downloads); backend needs SSL_CERT_FILE=<cert>
+    python backend/scripts/m52_walk_sims.py backend <phase>      ERP backend on :8262; phase = ads | audience | social
+Env: DATABASE_URL (postgresql+asyncpg, disposable DB), M52_BACKEND_PORT (8262), M52_FRONTEND_ORIGIN (http://localhost:3252),
+     M52_SIM_BASE (http://127.0.0.1:8765).
+The provider URL settings are shared between simulators (Meta/Google/LinkedIn/TikTok ads vs. audience sync), so the backend is
+restarted per phase, exactly like the M49 gate walk. PROVIDER_EGRESS=local: nothing can reach a real provider.
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BACKEND = os.path.dirname(HERE)
+sys.path.insert(0, BACKEND)
+os.chdir(BACKEND)
+SIM = os.environ.get("M52_SIM_BASE", "http://127.0.0.1:8765")
+PORT = int(os.environ.get("M52_BACKEND_PORT", "8262"))
+ORIGIN = os.environ.get("M52_FRONTEND_ORIGIN", "http://localhost:3252")
+import uvicorn  # noqa: E402
+
+
+def prefixed(prefix, sub):
+    """Mounted simulators build absolute URLs (upload URLs, Location) from request.base_url, which ignores the mount prefix."""
+    async def asgi(scope, receive, send):
+        if scope["type"] in ("http", "websocket"):
+            scope = {**scope, "app_root_path": prefix}
+        await sub(scope, receive, send)
+    return asgi
+
+if sys.argv[1] == "sims":
+    from tests.provider_sim.app import create_app
+    from tests.provider_sim.ads_app import create_ads_app
+    from tests.provider_sim.social_app import create_social_app
+    from tests.provider_sim.audience_sync_app import create_audience_sync_app
+    # TikTok PULL_FROM_URL ownership: the simulator verifies this prefix; the walk serves its clip files from the https-media simulator
+    from tests.provider_sim import social_app as _sa, social_m49_app as _sm
+    _sa.VERIFIED_PREFIX = _sm.VERIFIED = os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/"
+    app = create_app()
+    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app())):
+        app.mount(prefix, prefixed(prefix, sub))
+    uvicorn.run(app, host="127.0.0.1", port=int(SIM.rsplit(":", 1)[1]))
+    sys.exit()
+
+if sys.argv[1] == "https-media":
+    # The simulators speak http, but the app only accepts https media URLs and downloads video/image bytes itself. Serve the same
+    # simulator app over TLS with a throwaway self-signed certificate for localhost; the backend trusts it through SSL_CERT_FILE.
+    import datetime as dt, ipaddress
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.x509.oid import NameOID
+    cdir = os.environ.get("M52_CERT_DIR") or os.path.join(os.environ.get("TEMP", "/tmp"), "m52_sim_cert")
+    os.makedirs(cdir, exist_ok=True)
+    crt, key = os.path.join(cdir, "cert.pem"), os.path.join(cdir, "key.pem")
+    if not os.path.exists(crt):
+        k = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "localhost")])
+        now = dt.datetime.now(dt.timezone.utc)
+        c = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(k.public_key()).serial_number(x509.random_serial_number())
+             .not_valid_before(now - dt.timedelta(minutes=5)).not_valid_after(now + dt.timedelta(days=30))
+             .add_extension(x509.SubjectAlternativeName([x509.DNSName("localhost"), x509.IPAddress(ipaddress.ip_address("127.0.0.1"))]), critical=False)
+             .sign(k, hashes.SHA256()))
+        open(crt, "wb").write(c.public_bytes(serialization.Encoding.PEM))
+        open(key, "wb").write(k.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    print("cert", crt, flush=True)
+    from tests.provider_sim.app import create_app
+    from tests.provider_sim.social_app import create_social_app
+    app = create_app()
+    app.mount("/social", prefixed("/social", create_social_app()))
+    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("M52_MEDIA_PORT", "8766")), ssl_keyfile=key, ssl_certfile=crt)
+    sys.exit()
+
+phase = sys.argv[2]
+os.environ.update({"BACKEND_CORS_ORIGINS": f'["{ORIGIN}"]', "PUBLIC_APP_URL": ORIGIN, "PUBLIC_API_URL": f"http://localhost:{PORT}",
+                   "SEED_INITIAL_ADMIN": "false", "SEED_DEMO_DATA": "false", "PROVIDER_EGRESS": "local",
+                   "TRUSTED_PROXIES": "127.0.0.1/32"})
+from app.core.config import settings  # noqa: E402
+from tests.provider_sim.ads_app import ads_sim_settings  # noqa: E402
+from tests.provider_sim.social_app import social_sim_settings, m49_sim_settings  # noqa: E402
+
+vals = {}
+if phase == "ads":
+    vals.update(ads_sim_settings(f"{SIM}/ads"), LINKEDIN_ADS_ACCESS_TIER=os.environ.get("M52_LINKEDIN_TIER", "standard"))   # "development" shows the read-only tier
+elif phase == "audience":
+    vals.update(ads_sim_settings(f"{SIM}/aud"), LINKEDIN_ADS_ACCESS_TIER="standard", AUDIENCE_EXPORT_ENABLED=True,
+                GOOGLE_DATA_MANAGER_API_URL=f"{SIM}/aud/datamanager", GOOGLE_CUSTOMER_MATCH_TOS_ACCEPTED=True)
+    from app.services import audience_sync_adapters as ad
+    ad.MINIMUMS["meta"] = (3, False, "Meta simulator minimum (documented 100)")
+    ad.MINIMUMS["tiktok"] = (3, True, "TikTok simulator minimum (documented 1,000)")
+elif phase == "social":
+    vals.update(social_sim_settings(f"{SIM}/social"), **m49_sim_settings(f"{SIM}/social"),
+                TIKTOK_VERIFIED_URL_PREFIXES=os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/",
+                SOCIAL_PUBLISHING_ENABLED=True, SOCIAL_STATUS_BACKOFF_SECONDS=0.0, SOCIAL_STATUS_POLL_SECONDS=0)
+else:
+    sys.exit("phase must be ads, audience or social")
+for k, v in vals.items():
+    if k in type(settings).model_fields:
+        setattr(settings, k, v)
+    else:
+        settings.__dict__[k] = v
+from app.main import app  # noqa: E402
+uvicorn.run(app, host="127.0.0.1", port=PORT)

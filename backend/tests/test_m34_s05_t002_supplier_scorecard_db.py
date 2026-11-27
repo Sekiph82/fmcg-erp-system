@@ -174,6 +174,11 @@ async def test_supplier_dashboard_rolls_up_linked_sources_and_hides_out_of_scope
         branch_a_id = branch_a.id
         branch_b_id = branch_b.id
         role_id = scope_role.id
+        # M52.S01.T017: with two companies in the database a user needs an explicit company grant (the default company here)
+        from app.models.company import CompanyUserRole, UserCompanyAccess
+        default_company = (await db.execute(select(Company.id).where(Company.id != company_id)
+                                            .order_by(Company.is_default.desc(), Company.created_at).limit(1))).scalar()
+        db.add(UserCompanyAccess(user_id=scoped_user_id, company_id=default_company, role=CompanyUserRole.USER, is_default=True))
         warehouse_a = Warehouse(
             code=f"S05A{suffix[:8]}",
             name="Synthetic authorized warehouse",

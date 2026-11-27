@@ -105,6 +105,8 @@ async def get_portal_user(request: Request, db: AsyncSession = Depends(get_db)):
     """The signed-in distributor/customer portal user, with an ACTIVE account."""
     from app.models.portal import PortalAccountStatus, PortalUser
 
+    from app.core.tenant_context import enter_public_scope
+    enter_public_scope()   # M52.S01.T017: the signed realm cookie identifies the person; their account row pins the company
     claims = await _claims(request, "portal")
     user = (await db.execute(select(PortalUser).options(selectinload(PortalUser.account))
                              .where(PortalUser.id == claims["uid"]))).scalar_one_or_none()
@@ -118,6 +120,8 @@ async def get_supplier_user(request: Request, db: AsyncSession = Depends(get_db)
     """The signed-in supplier portal user, with an ACTIVE account."""
     from app.models.supplier_portal import SPAccount, SPAccountStatus, SPUser
 
+    from app.core.tenant_context import enter_public_scope
+    enter_public_scope()
     claims = await _claims(request, "supplier")
     user = (await db.execute(select(SPUser).where(SPUser.id == claims["uid"]))).scalar_one_or_none()
     account = await db.get(SPAccount, user.account_id) if user else None

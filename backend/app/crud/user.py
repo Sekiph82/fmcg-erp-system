@@ -97,6 +97,14 @@ async def create_user(db: AsyncSession, data: UserCreate) -> User:
     db.add(user)
     await db.flush()
     await db.refresh(user)
+    # M52.S01.T017: a new user may work in the company of the person who created them (more grants: Companies > Users)
+    from sqlalchemy import text
+    from app.core.tenant_context import current_company_id
+    from app.models.company import CompanyUserRole, UserCompanyAccess
+    cid = current_company_id.get() or (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+    if cid:
+        db.add(UserCompanyAccess(user_id=user.id, company_id=cid, role=CompanyUserRole.USER, is_default=True))
+        await db.flush()
     return user
 
 

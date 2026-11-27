@@ -14,6 +14,7 @@ import { useCommandPalette } from "@/hooks/useCommandPalette";
 import { useUnsavedChangesContext } from "@/context/UnsavedChangesContext";
 import { PostingRulesFirstLogin } from "./PostingRulesFirstLogin";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { CompanySwitcher } from "./CompanySwitcher";
 import { useI18n, enableTx } from "@/lib/i18n";
 import { tx } from "@/lib/i18n/core";
 
@@ -116,6 +117,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
             </div>
             <span className="text-[13px] font-semibold text-white tracking-tight truncate">POVU ERP</span>
           </div>
+          <CompanySwitcher className="shrink-0" />
           <LanguageSwitcher className="shrink-0" />
           {/* Mobile notification bell */}
           <NotificationBell />
@@ -132,6 +134,12 @@ export function DashboardShell({ children }: DashboardShellProps) {
             </svg>
           </button>
         </header>
+
+        {/* Desktop strip: the company this session works in (M52.S01.T017) */}
+        <div className="hidden h-9 shrink-0 items-center justify-end gap-2 border-b border-cyan-500/[0.15] bg-[#020c18] px-4 lg:flex">
+          <span className="text-[11px] uppercase tracking-wide text-slate-500">{tx("Company")}</span>
+          <CompanySwitcher />
+        </div>
 
         {/* Main scrollable content */}
         <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto focus:outline-none" data-testid="dashboard-main">

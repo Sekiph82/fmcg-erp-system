@@ -591,7 +591,7 @@ async def test_company_and_branch_writes_record_actor_and_changes_before_commit(
         branch.id, BranchCreate(name="After Branch", branch_code="BR-1"), db, actor
     )
     assert branch_read.name == "After Branch"
-    company_endpoint._check_company_access.assert_awaited_with(db, actor, company.id)
+    company_endpoint._check_company_access.assert_awaited_with(db, actor, company.id, "write")   # M52: a company VIEWER membership may not write
     assert events.index("audit") < events.index("commit")
 
 

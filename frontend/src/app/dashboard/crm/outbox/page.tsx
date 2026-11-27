@@ -86,7 +86,7 @@ export default function CRMOutboxPage() {
         )}
       </div>
 
-      {canConfig && <div className="bg-white rounded-xl border shadow-sm p-4 overflow-x-auto">
+      {canConfig && <div data-testid="m52-crm-edit-all" className="bg-white rounded-xl border shadow-sm p-4 overflow-x-auto">
         <h2 className="font-semibold text-gray-800 mb-2">{tx("Consent register")}</h2>
         <form aria-label={tx("Record consent")} className="flex flex-wrap gap-2 mb-3"
           onSubmit={(e) => { e.preventDefault(); act(() => crmApi.setConsent(block), tx("Consent recorded.")); setBlock({ ...block, email: "" }); }}>

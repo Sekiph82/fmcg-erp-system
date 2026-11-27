@@ -342,7 +342,7 @@ function InventoryContent() {
               onChange={(e) => setE("reference", e.target.value)} required />
             <Input label={tx("Notes")} onChange={(e) => setE("notes", e.target.value || undefined)} />
             <div className="flex gap-3 pt-2">
-              <Button
+              <Button data-testid="m52-inventory-receive-all"
                 type="submit"
                 loading={entryMut.isPending}
                 disabled={!canReceiveTarget}
@@ -387,7 +387,7 @@ function InventoryContent() {
               {tx("The system will reject this if available stock is insufficient.")}
             </div>
             <div className="flex gap-3 pt-2">
-              <Button
+              <Button data-testid="m52-inventory-dispatch-all"
                 type="submit"
                 loading={issueMut.isPending}
                 disabled={!canDispatchTarget}

@@ -131,7 +131,7 @@ async def record_consent(db: AsyncSession, email: str, status: str, source: str,
     # first event for an address: insert-or-skip, so two concurrent requests never collide on the unique email
     inserted = (await db.execute(insert(CRMContactConsent).values(
         id=uuid4(), email=norm(email), status=status, source=source[:100], consent_text=text, updated_at=now,
-    ).on_conflict_do_nothing(index_elements=["email"]))).rowcount == 1
+    ).on_conflict_do_nothing(index_elements=["company_id", "email"]))).rowcount == 1
     row = await consent_for(db, email)
     blocked = status == "PENDING" or (status == "SUBSCRIBED" and (
         row.status in ("BOUNCED", "COMPLAINED") or (row.status == "UNSUBSCRIBED" and not may_lift_unsubscribe)))

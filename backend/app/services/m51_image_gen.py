@@ -130,7 +130,7 @@ def _month() -> str:
 
 
 async def reserve(db: AsyncSession, est: float, budget: float) -> bool:
-    await db.execute(text("INSERT INTO m51_image_usage (month, spent, calls) VALUES (:m, 0, 0) ON CONFLICT (month) DO NOTHING"), {"m": _month()})
+    await db.execute(text("INSERT INTO m51_image_usage (month, spent, calls) VALUES (:m, 0, 0) ON CONFLICT (company_id, month) DO NOTHING"), {"m": _month()})
     got = (await db.execute(text("UPDATE m51_image_usage SET spent = spent + :e, calls = calls + 1 WHERE month = :m AND spent + :e <= :b RETURNING month"),
                             {"e": est, "m": _month(), "b": budget})).first()
     return got is not None

@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Optional
 
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import and_, func, or_, select, true
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.crm import CRMAccountContact, CRMAccountGroup, CRMAccountGroupMember
@@ -129,7 +129,7 @@ async def run_campaign(db: AsyncSession, group: CRMAccountGroup, subject: str, b
                              .join(CRMAccountGroupMember, and_(CRMAccountGroupMember.customer_id == CRMAccountContact.customer_id,
                                                                CRMAccountGroupMember.group_id == group.id))
                              .where(CRMAccountContact.email.is_not(None),
-                                    Customer.company_id.is_(None) if company_id is None else Customer.company_id == company_id))).all()
+                                    (Customer.company_id == company_id) if company_id is not None else true()))).all()
     targets, seen = [], set()
     for contact, customer in rows:
         if roles and contact.committee_role not in roles:

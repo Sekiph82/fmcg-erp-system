@@ -63,7 +63,7 @@ export default function CRMEmailCampaignsPage() {
       {error && <p role="alert" className="rounded-lg p-3 text-sm bg-red-50 border border-red-200 text-red-700">{error}</p>}
       {info && !error && <p role="status" className="rounded-lg p-3 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800">{info}</p>}
 
-      {canAuthor && <form aria-label={tx("New campaign")} className="bg-white rounded-xl border shadow-sm p-4 grid md:grid-cols-2 gap-2"
+      {canAuthor && <form data-testid="m52-crm-edit-all" aria-label={tx("New campaign")} className="bg-white rounded-xl border shadow-sm p-4 grid md:grid-cols-2 gap-2"
         onSubmit={(e) => { e.preventDefault(); act(() => crmApi.createEmailCampaign({ ...draft, design_id: draft.design_id || undefined, variant_b_subject: draft.variant_b_subject || undefined }), tx("Draft campaign created.")); setDraft({ ...EMPTY, company_id: draft.company_id }); }}>
         <h2 className="font-semibold text-gray-800 md:col-span-2">{tx("New campaign")}</h2>
         <div className="md:col-span-2 flex flex-wrap gap-2 items-center">

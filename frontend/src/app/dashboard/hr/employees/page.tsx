@@ -154,7 +154,7 @@ function EmployeesContent() {
         </div>
         <div className="flex items-center gap-2">
           {canCards && (
-            <Link href="/dashboard/hr/employees/cards" className="px-4 py-2 border rounded text-sm hover:bg-gray-50">{tx("Business cards")}</Link>
+            <Link data-testid="m52-hr-cards-manage" href="/dashboard/hr/employees/cards" className="px-4 py-2 border rounded text-sm hover:bg-gray-50">{tx("Business cards")}</Link>
           )}
           <ImportModal module="employees" onSuccess={() => qc.invalidateQueries({ queryKey: ["hr-employees"] })} />
           <button

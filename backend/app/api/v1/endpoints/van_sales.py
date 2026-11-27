@@ -1,6 +1,8 @@
 """Van Sales / Mobile POS API endpoints."""
 from __future__ import annotations
 
+import logging
+
 from datetime import date
 from typing import Any, Dict, List, Optional
 from uuid import UUID
@@ -88,7 +90,11 @@ class _audited:
         det = {**self.details, "outcome": "SUCCESS" if et is None else "FAILED"}
         if et is not None:
             det["error"] = str(getattr(ev, "status_code", None) or et.__name__)
-        await _audit(*self.args, **det)
+        try:
+            await _audit(*self.args, **det)
+        except Exception:
+            # the action already ran (or already failed with its own error): a broken audit write must not turn it into a 500 / hide it
+            logging.getLogger(__name__).error("van audit write failed for %s", self.args[1], exc_info=True)
         return False
 
 

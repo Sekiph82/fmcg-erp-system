@@ -1530,7 +1530,7 @@ async def customer_quick_note(customer_id: str, body: QuickNoteIn, db: AsyncSess
     if done is not None:
         return done
     await db.execute(pg_insert(CRMProfile).values(id=_uuid_new(), customer_id=customer.id)
-                     .on_conflict_do_nothing(index_elements=["customer_id"]))
+                     .on_conflict_do_nothing(index_elements=["company_id", "customer_id"]))   # unique per company (M52.S01.T017)
     profile_id = (await db.execute(select(CRMProfile.id).where(CRMProfile.customer_id == customer.id))).scalar_one()
     from datetime import datetime as _dt
     from zoneinfo import ZoneInfo

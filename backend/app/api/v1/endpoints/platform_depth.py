@@ -162,7 +162,8 @@ async def put_route(body: RouteIn, db: AsyncSession = Depends(get_db), current_u
         raise HTTPException(422, "Use a Slack incoming-webhook URL (https://hooks.slack.com/services/...).")
     await db.execute(insert(SlackRoute.__table__).values(id=uuid.uuid4(), event_type=body.event_type, channel_label=body.channel_label,
                                                webhook_url=seal_webhook(body.webhook_url), active=body.active, created_by=current_user.username)
-                     .on_conflict_do_update(index_elements=["event_type"], set_={
+                     .on_conflict_do_update(index_elements=["company_id", "event_type"],   # unique per company (M52.S01.T017)
+                                     set_={
                          "channel_label": body.channel_label, "webhook_url": seal_webhook(body.webhook_url), "active": body.active}))
     pats.audit(db, current_user, "SLACK_ROUTE_SET", "slack_route", body.event_type, {"channel": body.channel_label, "active": body.active})
     await db.commit()

@@ -213,7 +213,7 @@ def do_run_migrations(connection: Connection) -> None:
     is_postgres = connection.dialect.name == "postgresql"
     if is_postgres:
         connection.execute(
-            sa.text("SELECT pg_advisory_lock(:lock_key)"),
+            sa.text("SELECT pg_advisory_lock(:lock_key), set_config('app.bypass_rls', 'on', false)"),   # M52.S01.T017: migrations are audited system work: they see every company even under FORCE RLS
             {"lock_key": MIGRATION_ADVISORY_LOCK_KEY},
         )
         # The lock SELECT autobegins a SQLAlchemy transaction. Commit that

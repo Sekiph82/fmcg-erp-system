@@ -84,7 +84,7 @@ function BriefCard({ s, say, reload }: { s: Studio; say: (m: string) => void; re
   const t = (k: "summary" | "key_message" | "audience_notes" | "kpi", label: string, rows = 2) => <label className="text-xs block">{label}
     <textarea aria-label={label} rows={rows} className="border rounded px-1 w-full block" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></label>;
   return <div className="space-y-2">
-    <div className="grid gap-2 sm:grid-cols-2">{t("summary", "Summary", 3)}{t("key_message", tx("Key message"), 3)}{t("audience_notes", tx("Audience notes"))}{t("kpi", "KPI")}</div>
+    <div className="grid gap-2 sm:grid-cols-2">{t("summary", tx("Summary"), 3)}{t("key_message", tx("Key message"), 3)}{t("audience_notes", tx("Audience notes"))}{t("kpi", "KPI")}</div>
     <label className="text-xs block">{tx("Product SKUs (comma separated, e.g. POVU-ALC-1L)")}
       <input aria-label={tx("Product SKUs")} className="border rounded px-1 w-full block" value={f.skus} onChange={(e) => setF({ ...f, skus: e.target.value })} /></label>
     <div className="flex flex-wrap gap-3 text-xs" role="group" aria-label={tx("Channels")}>{tx("Channels:")}

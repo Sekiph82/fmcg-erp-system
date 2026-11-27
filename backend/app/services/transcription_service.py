@@ -145,38 +145,40 @@ def recap(insight_findings: list[dict]) -> dict:
 
 
 async def run_pending(interval: float = 60.0) -> None:
+    from app.core.tenant_context import each_company
     from app.db.session import AsyncSessionLocal
 
     while True:
-        try:
-            async with AsyncSessionLocal() as db:
-                from app.services import transcription_pipeline_service as tps
-                await tps.sweep_stale(db)            # M52.S01.T003: stranded request-driven jobs become retryable
-                await db.commit()
-                seen: list = []
-                for _ in range(5):
-                    # M52.S01.T003: claim ONE row per transaction (a commit releases the locks of rows fetched together), and
-                    # count any failure so a poison recording cannot be re-sent to a paid engine every minute forever
-                    call = (await db.execute(select(CallLog).where(CallLog.transcription_status == "PENDING", CallLog.id.notin_(seen))
-                                             .order_by(CallLog.id).limit(1).with_for_update(skip_locked=True))).scalars().first()
-                    if call is None:
-                        break
-                    cid = call.id
-                    seen.append(cid)
-                    try:
-                        await process(db, call)
-                    except asyncio.CancelledError:
-                        raise
-                    except Exception as e:
-                        await db.rollback()                       # M52.S01.T016: a failed statement poisons the txn; expire, then re-read by id
-                        call = await db.get(CallLog, cid, populate_existing=True)
-                        call.transcription_attempts = (call.transcription_attempts or 0) + 1
-                        call.transcription_error = e.__class__.__name__
-                        if call.transcription_attempts >= MAX_ATTEMPTS:
-                            call.transcription_status = "FAILED"
+        async for _company in each_company():   # M52.S01.T017: one pass per active company
+            try:
+                async with AsyncSessionLocal() as db:
+                    from app.services import transcription_pipeline_service as tps
+                    await tps.sweep_stale(db)            # M52.S01.T003: stranded request-driven jobs become retryable
                     await db.commit()
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            log.exception("transcription tick failed")
+                    seen: list = []
+                    for _ in range(5):
+                        # M52.S01.T003: claim ONE row per transaction (a commit releases the locks of rows fetched together), and
+                        # count any failure so a poison recording cannot be re-sent to a paid engine every minute forever
+                        call = (await db.execute(select(CallLog).where(CallLog.transcription_status == "PENDING", CallLog.id.notin_(seen))
+                                                 .order_by(CallLog.id).limit(1).with_for_update(skip_locked=True))).scalars().first()
+                        if call is None:
+                            break
+                        cid = call.id
+                        seen.append(cid)
+                        try:
+                            await process(db, call)
+                        except asyncio.CancelledError:
+                            raise
+                        except Exception as e:
+                            await db.rollback()                       # M52.S01.T016: a failed statement poisons the txn; expire, then re-read by id
+                            call = await db.get(CallLog, cid, populate_existing=True)
+                            call.transcription_attempts = (call.transcription_attempts or 0) + 1
+                            call.transcription_error = e.__class__.__name__
+                            if call.transcription_attempts >= MAX_ATTEMPTS:
+                                call.transcription_status = "FAILED"
+                        await db.commit()
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                log.exception("transcription tick failed")
         await asyncio.sleep(interval)

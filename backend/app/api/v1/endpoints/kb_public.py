@@ -20,8 +20,9 @@ FEEDBACK_LIMIT = (10, timedelta(hours=1))
 
 
 def _public():
-    # anything internal, unpublished, company-specific or scope-restricted stays private
-    return (KBArticle.status == "PUBLISHED", KBArticle.is_internal_only.is_(False), KBArticle.company_id.is_(None),
+    # anything internal, unpublished or scope-restricted stays private. (M52.S01.T017: every article belongs to one company now;
+    # "company_id IS NULL" no longer exists, the scope columns decide what is public)
+    return (KBArticle.status == "PUBLISHED", KBArticle.is_internal_only.is_(False),
             KBArticle.access_scope_type.is_(None), KBArticle.access_level == "all", KBArticle.department_id.is_(None),
             KBArticle.factory_id.is_(None), KBArticle.module_key.is_(None), KBArticle.access_list_id.is_(None))
 
@@ -83,7 +84,7 @@ async def public_feedback(slug: str, body: PublicFeedback, request: Request, db:
 def _members():
     # the access list widens nothing else: company/department/factory/module scopes still keep an article private
     return (KBArticle.status == "PUBLISHED", KBArticle.is_internal_only.is_(False), KBArticle.access_list_id.isnot(None),
-            KBArticle.company_id.is_(None), KBArticle.access_scope_type.is_(None), KBArticle.access_level == "all",
+            KBArticle.access_scope_type.is_(None), KBArticle.access_level == "all",
             KBArticle.department_id.is_(None), KBArticle.factory_id.is_(None), KBArticle.module_key.is_(None))
 
 

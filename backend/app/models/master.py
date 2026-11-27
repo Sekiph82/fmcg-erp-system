@@ -185,3 +185,14 @@ class Warehouse(Base, TimestampMixin):
     stocks = relationship("Stock", back_populates="warehouse")
     movements_from = relationship("StockMovement", foreign_keys="StockMovement.source_warehouse_id", back_populates="source_warehouse")
     movements_to = relationship("StockMovement", foreign_keys="StockMovement.destination_warehouse_id", back_populates="destination_warehouse")
+
+
+from sqlalchemy import event as _event, text as _text   # noqa: E402
+
+
+@_event.listens_for(Warehouse, "before_insert")
+def _warehouse_company_from_branch(mapper, connection, target):
+    """M52.S01.T017: a warehouse given only a branch belongs to the branch's company (the composite branch/company FK demands it),
+    not to whatever company happens to be active."""
+    if target.company_id is None and target.branch_id is not None:
+        target.company_id = connection.execute(_text("SELECT company_id FROM branches WHERE id = :b"), {"b": target.branch_id}).scalar()

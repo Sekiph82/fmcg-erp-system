@@ -101,6 +101,9 @@ async def make_user(db, perms: tuple, tag: str) -> str:
         role.permissions.append(p)
     u.roles.append(role)
     db.add_all([role, u])
+    from app.models.company import Company as _Co, CompanyUserRole as _Role, UserCompanyAccess as _Uca   # M52.S01.T017: explicit company grant
+    db.add(_Uca(user=u, company_id=(await db.execute(select(_Co.id).order_by(_Co.is_default.desc(), _Co.created_at).limit(1))).scalar(),
+                role=_Role.USER, is_default=True))
     return u.username
 
 

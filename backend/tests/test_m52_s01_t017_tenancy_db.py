@@ -1,0 +1,667 @@
+"""M52.S01.T017 multi-company row-level tenancy. DB part needs M52_T017_DB=1 on a disposable PostgreSQL migrated to 20261202_0088.
+
+The app connects as a NON-superuser role (created here), because a superuser bypasses row level security even with FORCE. Two
+synthetic companies A and B (plus the default company), users of each, and one user with access to both. Synthetic POVU data
+only. The last test runs the migration downgrade/upgrade round trip on the same database, so it must stay last in this file.
+"""
+import asyncio
+import os
+import subprocess
+import sys
+import uuid
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import httpx
+import pytest
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import create_async_engine
+
+RUN = os.environ.get("M52_T017_DB") == "1"
+DB = pytest.mark.skipif(not RUN, reason="requires the task-owned disposable PostgreSQL (M52_T017_DB=1)")
+ROLE, ROLE_PW = "m52t017_app", "m52app"
+if RUN:
+    SUPER_URL = os.environ["DATABASE_URL"]
+    APP_URL = SUPER_URL.replace("postgres@", f"{ROLE}:{ROLE_PW}@", 1)
+    os.environ["DATABASE_URL"] = APP_URL   # before any app import: the app really runs under row level security
+
+BACKEND = Path(__file__).resolve().parents[1]
+GRANTS = [f"GRANT USAGE ON SCHEMA public TO {ROLE}", f"GRANT ALL ON ALL TABLES IN SCHEMA public TO {ROLE}",
+          f"GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO {ROLE}", f"GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO {ROLE}"]
+
+
+# ── generic synthetic row factory (superuser connection, explicit company_id) ──────────────────────────────────────────
+
+async def _cols(c, table):
+    rows = (await c.execute(text("""
+        SELECT a.attname, format_type(a.atttypid, a.atttypmod) AS ftype, t.typname, t.typcategory, a.attnotnull, a.atthasdef,
+               a.attgenerated <> '' AS gen, a.attidentity <> '' AS ident
+        FROM pg_attribute a JOIN pg_type t ON t.oid = a.atttypid
+        WHERE a.attrelid = CAST(:t AS regclass) AND a.attnum > 0 AND NOT a.attisdropped ORDER BY a.attnum"""), {"t": table})).mappings().all()
+    fks = {r[0]: r[1] for r in (await c.execute(text("""
+        SELECT a.attname, cr.relname FROM pg_constraint k JOIN pg_attribute a ON a.attrelid = k.conrelid AND a.attnum = k.conkey[1]
+        JOIN pg_class cr ON cr.oid = k.confrelid
+        WHERE k.contype = 'f' AND array_length(k.conkey, 1) = 1 AND k.conrelid = CAST(:t AS regclass)"""), {"t": table})).all()}
+    return rows, fks
+
+
+async def make_row(c, table, cid, over=None, depth=0):
+    """Insert one synthetic row into `table` for company `cid`, creating required parents recursively. Returns its id."""
+    over = dict(over or {})
+    rows, fks = await _cols(c, table)
+    values, casts = {}, {}
+    from app.db.tenancy import is_tenant
+    for r in rows:
+        n = r["attname"]
+        if r["gen"] or r["ident"]:
+            continue
+        if n in over:
+            values[n], casts[n] = over[n], r["ftype"]
+            continue
+        if n == "company_id":
+            values[n], casts[n] = cid, "uuid"
+            continue
+        if r["atthasdef"] or not r["attnotnull"]:
+            continue
+        if n in fks:
+            ref = fks[n]
+            existing = None
+            if depth < 6:
+                q = f"SELECT id FROM {ref} " + (f"WHERE company_id = '{cid}' " if is_tenant(ref) else "") + "LIMIT 1"
+                existing = (await c.execute(text(q))).scalar()
+                if existing is None:
+                    existing = await make_row(c, ref, cid, depth=depth + 1)
+            values[n], casts[n] = existing, r["ftype"]
+            continue
+        cat, tn = r["typcategory"], r["typname"]
+        cat = cat.decode() if isinstance(cat, bytes) else cat
+        ft = r["ftype"]
+        if tn == "uuid":
+            v = uuid.uuid4()
+        elif cat == "S":
+            ln = int(ft[ft.index("(") + 1:-1]) if "(" in ft else 40
+            v = ("t017" + uuid.uuid4().hex)[:max(1, ln)]
+        elif cat == "N":
+            v = 1
+        elif cat == "B":
+            v = False
+        elif cat == "D":
+            v = date.today() if tn == "date" else datetime.now(timezone.utc)
+            if tn == "timestamp":
+                v = datetime.now()
+        elif cat == "E":
+            v = (await c.execute(text("SELECT e.enumlabel FROM pg_enum e JOIN pg_type t ON t.oid = e.enumtypid WHERE t.typname = :t "
+                                      "ORDER BY e.enumsortorder LIMIT 1"), {"t": tn})).scalar()
+        elif tn in ("json", "jsonb"):
+            v = "{}"
+        elif cat == "A":
+            v = "{}"
+        else:
+            v = "x"
+        values[n], casts[n] = v, ft
+    cols = ", ".join(f'"{k}"' for k in values)
+    params = ", ".join(f"CAST(:p{i} AS {casts[k]})" for i, k in enumerate(values))
+    binds = {f"p{i}": (str(v) if isinstance(v, (uuid.UUID, dict, list)) else v) for i, v in enumerate(values.values())}
+    pk = "id" if any(r["attname"] == "id" for r in rows) else rows[0]["attname"]
+    return (await c.execute(text(f"INSERT INTO {table} ({cols}) VALUES ({params}) RETURNING {pk}"), binds)).scalar()
+
+
+async def orm_row(db, table, over=None, depth=0):
+    """Insert one synthetic row through the ORM (so Python-side defaults apply) in the CURRENT company context; returns its pk."""
+    import sqlalchemy as sa
+    from app.db.base import Base
+    from app.db.tenancy import is_tenant
+    import app.models  # noqa: F401
+    cls = next(m.class_ for m in Base.registry.mappers if m.local_table.name == table and m.inherits is None)
+    over, kw = dict(over or {}), {}
+    for col in cls.__table__.columns:
+        key = next(p.key for p in cls.__mapper__.column_attrs if col in p.columns)
+        if key in over:
+            kw[key] = over[key]
+            continue
+        if col.name == "company_id" or col.nullable or col.default is not None or col.server_default is not None:
+            continue
+        t = col.type
+        if col.foreign_keys:
+            ref = next(iter(col.foreign_keys)).column.table.name
+            kw[key] = await orm_row(db, ref, depth=depth + 1) if depth < 5 else None
+        elif isinstance(t, sa.Enum):
+            kw[key] = t.enums[0]
+        elif isinstance(t, (sa.String, sa.Text)):
+            n = getattr(t, "length", None) or 40
+            kw[key] = ("t017" + uuid.uuid4().hex)[:n]
+        elif isinstance(t, sa.Boolean):
+            kw[key] = False
+        elif isinstance(t, (sa.Integer, sa.Numeric, sa.Float)):
+            kw[key] = 1
+        elif isinstance(t, sa.DateTime):
+            kw[key] = datetime.now(timezone.utc) if t.timezone else datetime.now()
+        elif isinstance(t, sa.Date):
+            kw[key] = date.today()
+        elif isinstance(t, sa.JSON) or type(t).__name__ in ("JSONB", "JSON"):
+            kw[key] = {}
+        elif type(t).__name__ == "ARRAY":
+            kw[key] = []
+        elif "UUID" in type(t).__name__.upper():
+            kw[key] = uuid.uuid4()
+        else:
+            kw[key] = "x"
+    obj = cls(**kw)
+    db.add(obj)
+    await db.flush()
+    return getattr(obj, cls.__mapper__.primary_key[0].key)
+
+
+# ── the world: companies A and B, users, one row per module in each ──────────────────────────────────────────────────
+
+CASES = [   # table, overrides builder(tag, suffix), list url, detail url or None
+    ("customers", lambda t, s: {"code": f"T017-{t}-{s}", "name": f"POVU Outlet {t} {s}"}, "/api/v1/sales/customers/", "/api/v1/sales/customers/{id}"),
+    ("crm_records", lambda t, s: {"company_name": f"POVU Lead {t} {s}"}, "/api/v1/crm/records", "/api/v1/crm/records/{id}"),
+    ("hr_employees", lambda t, s: {"employee_code": f"E-{t}-{s}"}, "/api/v1/hr/employees/", "/api/v1/hr/employees/{id}"),
+    ("journal_entries", lambda t, s: {"entry_number": f"JV-{t}-{s}"}, "/api/v1/finance/journal/", "/api/v1/finance/journal/{id}"),
+    ("mkt_campaigns", lambda t, s: {"campaign_code": f"C-{t}-{s}", "campaign_name": f"POVU AllClean {t} {s}"}, "/api/v1/marketing/campaigns", "/api/v1/marketing/campaigns/{id}"),
+    ("invoices", lambda t, s: {"invoice_no": f"INV-{t}-{s}"}, "/api/v1/sales/invoices/", "/api/v1/sales/invoices/{id}"),
+    ("documents", lambda t, s: {"title": f"POVU SOP {t} {s}"}, "/api/v1/documents/", None),
+]
+
+
+async def _world(url):
+    eng = create_async_engine(url)
+    s = uuid.uuid4().hex[:8]
+    w = {"suffix": s}
+    async with eng.begin() as c:
+        w["default"] = (await c.execute(text("SELECT id FROM companies ORDER BY is_default DESC, created_at LIMIT 1"))).scalar()
+        for tag in ("A", "B"):
+            w[tag] = await make_row(c, "companies", None, {"name": f"POVU {tag} {s}", "short_code": f"{tag}{s}"[:20], "is_default": False, "is_active": True})
+        perm = (await c.execute(text("SELECT id FROM permissions WHERE code = '*'"))).scalar()
+        if perm is None:
+            perm = await make_row(c, "permissions", None, {"code": "*", "name": "all", "module": "all", "action": "all", "is_active": True})
+        role = await make_row(c, "roles", None, {"name": f"t017-all-{s}", "is_active": True})
+        await c.execute(text("INSERT INTO role_permission (role_id, permission_id) VALUES (:r, :p)"), {"r": role, "p": perm})
+        for name in ("ua", "ub", "udual", "unone", "usup"):
+            uid = await make_row(c, "users", None, {"email": f"{name}-{s}@povu-demo.example.com", "username": f"{name}{s}",
+                                                    "is_active": True, "is_superuser": name == "usup"})
+            await c.execute(text("INSERT INTO user_role (user_id, role_id) VALUES (:u, :r)"), {"u": uid, "r": role})
+            w[name] = uid
+        for u, comp, dflt in (("ua", "A", True), ("ub", "B", True), ("udual", "A", True), ("udual", "B", False)):
+            await c.execute(text("INSERT INTO user_company_access (id, user_id, company_id, role, is_default, created_at, updated_at) "
+                                 "VALUES (gen_random_uuid(), :u, :c, 'USER', :d, now(), now())"), {"u": w[u], "c": w[comp], "d": dflt})
+    await eng.dispose()
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal, engine
+    w["rows"] = {}
+    for tag in ("A", "B"):
+        with company_context(w[tag]):
+            async with AsyncSessionLocal() as db:
+                for table, over, _l, _d in CASES:
+                    w["rows"][(table, tag)] = await orm_row(db, table, over(tag, s))
+                await db.commit()
+    await engine.dispose()
+    return w
+
+
+async def _ensure_role():
+    eng = create_async_engine(SUPER_URL)
+    async with eng.begin() as c:
+        await c.execute(text(f"DO $$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '{ROLE}') THEN "
+                             f"CREATE ROLE {ROLE} LOGIN PASSWORD '{ROLE_PW}' NOSUPERUSER NOBYPASSRLS; END IF; END $$"))
+        for g in GRANTS:
+            await c.execute(text(g))
+    await eng.dispose()
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _role():
+    if RUN:
+        asyncio.run(_ensure_role())
+
+
+@pytest.fixture(scope="module")
+def world():
+    if not RUN:
+        pytest.skip("M52_T017_DB not set")
+    return asyncio.run(_world(SUPER_URL))
+
+
+@pytest.fixture(autouse=True)
+async def _dispose():
+    yield
+    if RUN:
+        from app.db.session import engine
+        await engine.dispose()
+
+
+def _cookie(user_id):
+    from app.core.config import settings
+    from app.core.security import create_access_token
+    return {settings.AUTH_COOKIE_NAME: create_access_token(user_id, session_version=0)}
+
+
+def client(user_id=None, company=None, cookie_company=None):
+    from app.main import app
+    headers = {"X-Company-Id": str(company)} if company else {}
+    cookies = _cookie(user_id) if user_id else {}
+    if cookie_company:
+        cookies["erp_company"] = str(cookie_company)
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t017.test", headers=headers, cookies=cookies)
+
+
+# ── classification, policy coverage, role ────────────────────────────────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_app_role_is_not_a_superuser_and_the_startup_check_warns_for_one(caplog):
+    from app.core.tenant_context import warn_if_superuser
+    from app.db.session import engine
+    async with engine.connect() as c:
+        assert (await c.execute(text("SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user"))).first() == (False, False)
+        caplog.clear()
+        await c.run_sync(warn_if_superuser)
+        assert not [r for r in caplog.records if r.levelname == "CRITICAL"]
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        caplog.clear()
+        await c.run_sync(warn_if_superuser)
+        assert [r for r in caplog.records if r.levelname == "CRITICAL" and "SUPERUSER" in r.getMessage()]
+    await sup.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_every_table_is_classified_and_every_tenant_table_has_a_forced_policy():
+    from app.db import tenancy as T
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        rows = (await c.execute(text(
+            "SELECT c.relname, c.relrowsecurity, c.relforcerowsecurity, "
+            "EXISTS (SELECT 1 FROM pg_policies p WHERE p.tablename = c.relname AND p.policyname = 'tenant_isolation') AS pol, "
+            "EXISTS (SELECT 1 FROM information_schema.columns k WHERE k.table_name = c.relname AND k.table_schema = 'public' "
+            "AND k.column_name = 'company_id' AND k.is_nullable = 'NO') AS nn "
+            "FROM pg_class c WHERE c.relnamespace = 'public'::regnamespace AND c.relkind IN ('r','p')"))).all()
+    await sup.dispose()
+    names = {r[0] for r in rows}
+    assert set(T.GLOBAL_TABLES) <= names, set(T.GLOBAL_TABLES) - names
+    tenant = [r for r in rows if T.is_tenant(r[0])]
+    assert len(tenant) > 900
+    assert [r[0] for r in tenant if not (r[1] and r[2] and r[3] and r[4])] == []
+    assert [r[0] for r in rows if T.is_global(r[0]) and (r[1] or r[3])] == []
+    from app.db.base import Base
+    import app.models  # noqa: F401
+    assert all(T.is_global(t) or T.is_tenant(t) for t in Base.metadata.tables)
+
+
+# ── isolation through the API ────────────────────────────────────────────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case", CASES, ids=[c[0] for c in CASES])
+async def test_user_of_a_sees_only_a_and_user_of_b_only_b(world, case):
+    table, _o, list_url, detail_url = case
+    a_id, b_id = str(world["rows"][(table, "A")]), str(world["rows"][(table, "B")])
+    async with client(world["ua"]) as ca, client(world["ub"]) as cb:
+        la, lb = await ca.get(list_url), await cb.get(list_url)
+        assert la.status_code == 200 and lb.status_code == 200, (la.text[:300], lb.text[:300])
+        assert a_id in la.text and b_id not in la.text
+        assert b_id in lb.text and a_id not in lb.text
+        if detail_url:
+            assert (await ca.get(detail_url.format(id=a_id))).status_code == 200
+            assert (await ca.get(detail_url.format(id=b_id))).status_code == 404
+            assert (await cb.get(detail_url.format(id=a_id))).status_code == 404
+
+
+@DB
+@pytest.mark.asyncio
+async def test_search_and_export_and_report_stay_inside_the_active_company(world):
+    s = world["suffix"]
+    sup = create_async_engine(SUPER_URL)
+    async with sup.begin() as c:
+        for tag in ("A", "B"):
+            await make_row(c, "audit_logs", world[tag], {"event_type": "T017_EXPORT", "module": "t017", "target_name": f"AUD-{tag}-{s}"})
+    await sup.dispose()
+    async with client(world["ua"]) as ca:
+        hits = (await ca.get("/api/v1/search/", params={"q": "POVU Outlet", "limit": 15})).text
+        assert f"POVU Outlet A {s}" in hits and f"POVU Outlet B {s}" not in hits
+        exp = await ca.get("/api/v1/audit/export", params={"module": "t017"})
+        assert exp.status_code == 200 and f"AUD-A-{s}" in exp.text and f"AUD-B-{s}" not in exp.text
+        rep = await ca.get("/api/v1/crm/reports/pipeline")
+        assert rep.status_code == 200 and f"POVU Lead B {s}" not in rep.text
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a_write_into_b_is_refused_and_a_write_to_b_rows_by_id_changes_nothing(world):
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from sqlalchemy.exc import DBAPIError
+    b_cust = world["rows"][("customers", "B")]
+    with company_context(world["A"]):
+        async with AsyncSessionLocal() as db:
+            res = await db.execute(text("UPDATE customers SET name = 'hijacked' WHERE id = :i"), {"i": b_cust})
+            assert res.rowcount == 0
+            res = await db.execute(text("DELETE FROM customers WHERE id = :i"), {"i": b_cust})
+            assert res.rowcount == 0
+            await db.commit()
+        async with AsyncSessionLocal() as db:   # explicit foreign company on insert: WITH CHECK refuses
+            with pytest.raises(DBAPIError, match="row-level security"):
+                await db.execute(text("INSERT INTO customers (id, code, name, channel, payment_terms_days, currency, is_active, is_prepaid, company_id) "
+                                      "VALUES (gen_random_uuid(), :c, 'x', 'RETAIL', 30, 'KES', true, false, :b)"),
+                                 {"c": f"X-{uuid.uuid4().hex[:8]}", "b": world["B"]})
+    async with client(world["ua"]) as ca:
+        assert (await ca.patch(f"/api/v1/sales/customers/{b_cust}", json={"name": "hijacked"},
+                               headers={"Origin": "http://localhost:3000"})).status_code in (404, 403)
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        assert (await c.execute(text("SELECT name FROM customers WHERE id = :i"), {"i": b_cust})).scalar() != "hijacked"
+    await sup.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a_new_row_through_the_api_belongs_to_the_active_company(world):
+    s = uuid.uuid4().hex[:6]
+    async with client(world["udual"], company=world["B"]) as c:
+        r = await c.post("/api/v1/sales/customers/", json={"code": f"NEW-{s}", "name": f"POVU New {s}", "channel": "RETAIL",
+                                                           "payment_terms_days": 30, "currency": "KES"},
+                         headers={"Origin": "http://localhost:3000"})
+        assert r.status_code in (200, 201), r.text[:300]
+        cid = r.json()["id"]
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        assert str((await c.execute(text("SELECT company_id FROM customers WHERE id = :i"), {"i": cid})).scalar()) == str(world["B"])
+    await sup.dispose()
+
+
+# ── active company resolution ────────────────────────────────────────────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_dual_user_switches_company_by_header_cookie_and_default(world):
+    url = "/api/v1/sales/customers/"
+    a_id, b_id = str(world["rows"][("customers", "A")]), str(world["rows"][("customers", "B")])
+    async with client(world["udual"]) as c:                                      # default access row = A
+        t = (await c.get(url)).text
+        assert a_id in t and b_id not in t
+    async with client(world["udual"], company=world["B"]) as c:
+        t = (await c.get(url)).text
+        assert b_id in t and a_id not in t
+    async with client(world["udual"], cookie_company=world["B"]) as c:
+        t = (await c.get(url)).text
+        assert b_id in t and a_id not in t
+
+
+@DB
+@pytest.mark.asyncio
+async def test_companies_mine_lists_only_my_companies_and_marks_the_active_one(world):
+    async with client(world["udual"], company=world["B"]) as c:
+        r = await c.get("/api/v1/companies/mine")
+        assert r.status_code == 200
+        got = {x["id"]: x for x in r.json()}
+        assert set(got) == {str(world["A"]), str(world["B"])}
+        assert got[str(world["B"])]["active"] is True and got[str(world["A"])]["active"] is False
+    async with client(world["ua"]) as c:
+        assert [x["id"] for x in (await c.get("/api/v1/companies/mine")).json()] == [str(world["A"])]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_invalid_company_choice_is_403(world):
+    url = "/api/v1/sales/customers/"
+    async with client(world["ua"], company=world["B"]) as c:                    # no access to B
+        assert (await c.get(url)).status_code == 403
+    async with client(world["ua"], company=uuid.uuid4()) as c:                  # unknown company
+        assert (await c.get(url)).status_code == 403
+    async with client(world["ua"]) as c:
+        assert (await c.get(url, headers={"X-Company-Id": "not-a-uuid"})).status_code == 403
+    async with client(world["unone"]) as c:                                     # no access row and several companies exist
+        assert (await c.get(url)).status_code == 403
+    from types import SimpleNamespace
+    from app.core.deps import resolve_company_id
+    from app.db.session import AsyncSessionLocal
+    async with AsyncSessionLocal() as db:                                       # a superuser may pick any company (the API also wants 2FA for them)
+        sup = SimpleNamespace(id=world["usup"], is_superuser=True)
+        for comp in (world["A"], world["B"]):
+            req = SimpleNamespace(headers={"x-company-id": str(comp)}, cookies={})
+            assert await resolve_company_id(db, req, sup) == comp
+        assert await resolve_company_id(db, SimpleNamespace(headers={}, cookies={}), sup) == world["default"]
+
+
+# ── jobs, public realm, raw SQL, pooled connections ──────────────────────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_jobs_run_once_per_company_with_that_companys_context(world):
+    from app.core.tenant_context import each_company, for_each_company
+    from app.db.session import AsyncSessionLocal
+
+    async def count():
+        async with AsyncSessionLocal() as db:
+            return (await db.execute(text("SELECT count(*) FILTER (WHERE name LIKE :p), count(DISTINCT company_id) FROM customers"),
+                                     {"p": f"POVU Outlet % {world['suffix']}"})).first()
+
+    out = await for_each_company(count)
+    assert out[world["A"]] == (1, 1) and out[world["B"]] == (1, 1)   # one of the synthetic rows, and every visible row has the one company
+    seen = []
+    async for cid in each_company():
+        seen.append(((await count())[0], cid))
+    assert {c for _n, c in seen} >= {world["A"], world["B"]} and all(n <= 1 for n, _c in seen)
+
+    async def boom():
+        raise RuntimeError("company failed")
+    res = await for_each_company(boom)
+    assert all(isinstance(v, RuntimeError) for v in res.values()) and len(res) >= 3   # one failure never stops the others
+
+
+def test_every_lifespan_loop_runs_per_company():
+    """Structural guard: each background loop either iterates companies or is the documented default-company one."""
+    import re
+    root = BACKEND / "app"
+    loops = {"cbk_rates": "run_cbk_rates", "email_mailbox_service": "run_mailbox_sync", "calendar_sync_service": "run_calendar_sync",
+             "booking_service": "run_reminders", "quota_service": "run_weekly_snapshots", "transcription_service": "run_pending",
+             "crm_chat_service": "run_purge", "approval_inbox_service": "run_approval_notifier"}
+    for mod, fn in loops.items():
+        src = (root / "services" / f"{mod}.py").read_text(encoding="utf-8")
+        body = src[src.index(f"async def {fn}"):]
+        assert "each_company()" in body.split("await asyncio.sleep")[0], fn
+    assert "for_each_company(fn)" in (root / "services" / "crm_automation_service.py").read_text(encoding="utf-8")   # crm chain + hub tick
+    assert "for_each_company(_process_cycle" in (root / "services" / "webhook_dispatcher.py").read_text(encoding="utf-8")
+    assert "public_scope()" in (root / "services" / "mqtt_bridge.py").read_text(encoding="utf-8")
+    assert re.search(r"public_scope_dependency", (root / "core" / "module_registry.py").read_text(encoding="utf-8"))
+
+
+@DB
+@pytest.mark.asyncio
+async def test_public_token_and_slug_resolve_the_rows_own_company(world):
+    s = world["suffix"]
+    sup = create_async_engine(SUPER_URL)
+    slugs = {}
+    async with sup.begin() as c:
+        for tag in ("A", "B"):
+            slugs[tag] = f"t017-{tag.lower()}-{s}"
+            await make_row(c, "kb_articles", world[tag], {"slug": slugs[tag], "title": f"POVU Help {tag} {s}", "status": "PUBLISHED",
+                                                          "is_internal_only": False, "access_level": "all"})
+            await make_row(c, "crm_lead_forms", world[tag], {"slug": f"lf-{tag.lower()}-{s}", "name": f"POVU form {tag}", "is_active": True}) \
+                if False else None
+    await sup.dispose()
+    async with client() as anon:                                              # no session at all: the row decides the company
+        for tag in ("A", "B"):
+            r = await anon.get(f"/api/v1/public/kb/articles/{slugs[tag]}")
+            assert r.status_code == 200 and f"POVU Help {tag} {s}" in r.text
+        fb = await anon.post(f"/api/v1/public/kb/articles/{slugs['B']}/feedback", json={"helpful": True, "comment": "t017"},
+                             headers={"Origin": "http://localhost:3000"})
+        assert fb.status_code == 202
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:   # the feedback row was written into B, the company of the article, not into the default company
+        assert str((await c.execute(text("SELECT company_id FROM kb_article_feedback WHERE comment = 't017' ORDER BY created_at DESC LIMIT 1"))).scalar()) == str(world["B"])
+    await sup.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_a_new_company_gets_its_own_chart_of_accounts(world):
+    from app.api.v1.endpoints.company import _seed_company_books
+    from app.db.session import AsyncSessionLocal
+    async with AsyncSessionLocal() as sdb:
+        await _seed_company_books(sdb, world["A"])
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        mine = (await c.execute(text("SELECT count(*) FROM chart_of_accounts WHERE company_id = :c"), {"c": world["A"]})).scalar()
+        other = (await c.execute(text("SELECT count(*) FROM chart_of_accounts WHERE company_id = :c"), {"c": world["B"]})).scalar()
+        dup = (await c.execute(text("SELECT count(*) FROM (SELECT company_id, code FROM chart_of_accounts GROUP BY 1, 2 HAVING count(*) > 1) d"))).scalar()
+    await sup.dispose()
+    assert mine > 20 and other == 0 and dup == 0
+    async with client(world["ua"]) as c:
+        assert (await c.get("/api/v1/finance/accounts/")).status_code in (200, 404)   # A's own chart is readable; B's is not visible
+
+
+@DB
+@pytest.mark.asyncio
+async def test_portal_realm_user_acts_in_the_company_of_their_account(world):
+    """The signed realm cookie names the person; their own row (not the client) decides the company."""
+    import jwt
+    from datetime import timedelta
+    from app.core.config import settings
+    from app.core.external_auth import COOKIES, _fingerprint
+    from app.core.security import ALGORITHM
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    s = world["suffix"]
+    users = {}
+    for tag in ("A", "B"):
+        with company_context(world[tag]):
+            async with AsyncSessionLocal() as db:
+                acc = await orm_row(db, "portal_accounts", {"account_code": f"PA-{tag}-{s}", "portal_status": "ACTIVE"})
+                users[tag] = await orm_row(db, "portal_users", {"portal_account_id": acc, "email": f"p{tag}{s}@povu-demo.example.com",
+                                                                  "login_identifier": f"p{tag}{s}", "password_hash": "x", "is_active": True})
+                await db.commit()
+    for tag in ("A", "B"):
+        token = jwt.encode({"sub": str(users[tag]), "realm": "portal", "pwf": _fingerprint("x"), "jti": uuid.uuid4().hex,
+                            "exp": datetime.now(timezone.utc) + timedelta(hours=1)}, settings.SECRET_KEY, algorithm=ALGORITHM)
+        from app.main import app
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t017.test",
+                                     cookies={COOKIES["portal"]: token}, headers={"X-Company-Id": str(world["A" if tag == "B" else "B"])}) as c:
+            r = await c.get("/api/v1/portal-self/me")   # a client-supplied company header is ignored in this realm
+            assert r.status_code == 200 and f"p{tag}{s}@povu-demo.example.com" in r.text, r.text[:300]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_raw_sql_and_direct_connections_are_isolated_and_context_is_per_transaction(world):
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal, engine
+    q = text("SELECT count(*) FROM customers WHERE name LIKE :p")
+    p = {"p": f"POVU Outlet % {world['suffix']}"}
+    with company_context(world["A"]):
+        async with AsyncSessionLocal() as db:
+            assert (await db.execute(q, p)).scalar() == 1
+            assert (await db.execute(text("SELECT count(*) FROM customers WHERE company_id = :b"), {"b": world["B"]})).scalar() == 0
+        async with engine.connect() as raw:                                    # engine.connect() used directly: stamped as well
+            assert (await raw.execute(q, p)).scalar() == 1
+            assert str((await raw.execute(text("SELECT current_setting('app.company_id')"))).scalar()) == str(world["A"])
+            await raw.rollback()
+            with company_context(world["B"]):                                  # a new transaction on the SAME pooled connection
+                assert str((await raw.execute(text("SELECT current_setting('app.company_id')"))).scalar()) == str(world["B"])
+                assert (await raw.execute(q, p)).scalar() == 1
+    async with AsyncSessionLocal() as db:                                      # nothing leaked into the next borrower: default company
+        assert str((await db.execute(text("SELECT current_setting('app.company_id')"))).scalar()) == str(world["default"])
+        assert (await db.execute(q, p)).scalar() == 0
+        assert (await db.execute(text("SELECT current_setting('app.bypass_rls')"))).scalar() == "off"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_business_keys_are_unique_per_company_and_public_keys_stay_global(world):
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        defs = {r[0]: r[1] for r in (await c.execute(text(
+            "SELECT tablename || '.' || indexname, indexdef FROM pg_indexes WHERE schemaname = 'public' AND indexdef LIKE 'CREATE UNIQUE%'"))).all()}
+        by_table = {}
+        for k, v in defs.items():
+            by_table.setdefault(k.split(".")[0], []).append(v)
+        assert any("(company_id, code)" in d for d in by_table["customers"])
+        assert any("company_id" in d and "series" in d.lower() or "company_id" in d for d in by_table["number_series"])
+        assert any("(slug)" in d or "slug" in d and "company_id" not in d for d in by_table["kb_articles"])   # public lookup key stays global
+        n = (await c.execute(text("SELECT count(*) FROM m52_tenancy_log WHERE kind IN ('unique_index','unique_constraint')"))).scalar()
+        assert n > 300
+    await sup.dispose()
+    # the same customer code in both companies is allowed, twice in one company is not
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from sqlalchemy.exc import IntegrityError
+    code = f"DUP-{uuid.uuid4().hex[:6]}"
+    ins = text("INSERT INTO customers (id, code, name, channel, payment_terms_days, currency, is_active, is_prepaid) "
+               "VALUES (gen_random_uuid(), :c, 'POVU dup', 'RETAIL', 30, 'KES', true, false)")
+    for tag in ("A", "B"):
+        with company_context(world[tag]):
+            async with AsyncSessionLocal() as db:
+                await db.execute(ins, {"c": code})
+                await db.commit()
+    with company_context(world["A"]):
+        async with AsyncSessionLocal() as db:
+            with pytest.raises(IntegrityError):
+                await db.execute(ins, {"c": code})
+
+
+# ── migration from a populated 0087 database (keep LAST: it rolls this database back and forward) ────────────────────
+
+def _alembic(*args):
+    env = {**os.environ, "DATABASE_URL": SUPER_URL, "PYTHONIOENCODING": "utf-8"}
+    r = subprocess.run([sys.executable, "-m", "alembic", *args], cwd=BACKEND, env=env, capture_output=True, text=True, timeout=900)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-2000:]
+
+
+async def _counts(url):
+    eng = create_async_engine(url)
+    async with eng.connect() as c:
+        names = (await c.execute(text("SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY 1"))).scalars().all()
+        out = {}
+        for n in names:
+            if n in ("m52_tenancy_log",) or "_archived_" in n:
+                continue
+            out[n] = (await c.execute(text(f'SELECT count(*) FROM "{n}"'))).scalar()
+    await eng.dispose()
+    return out
+
+
+@DB
+def test_migration_from_a_populated_0087_backfills_to_the_default_company_and_loses_nothing(world):
+    asyncio.run(_dispose_app_engine())
+    before_head = asyncio.run(_counts(SUPER_URL))
+    _alembic("downgrade", "20261202_0087")
+    at_0087 = asyncio.run(_counts(SUPER_URL))
+    for t in ("customers", "hr_employees", "journal_entries"):
+        assert at_0087[t] == before_head[t], t                                    # the downgrade lost no row
+    assert asyncio.run(_scalar("SELECT count(*) FROM m52_company_assignments_archived_20261202_0088")) >= len(world["rows"]) // 2
+    assert asyncio.run(_scalar("SELECT count(*) FROM information_schema.columns WHERE table_name = 'customers' AND column_name = 'company_id'")) == 1   # pre-existing column kept
+    assert asyncio.run(_scalar("SELECT count(*) FROM information_schema.columns WHERE table_name = 'invoices' AND column_name = 'company_id'")) == 0     # added column removed
+    assert asyncio.run(_scalar("SELECT count(*) FROM pg_policies WHERE policyname = 'tenant_isolation'")) == 0
+    _alembic("upgrade", "head")
+    after = asyncio.run(_counts(SUPER_URL))
+    grants = after["user_company_access"] - at_0087["user_company_access"]
+    for t, n in at_0087.items():
+        if t in ("user_company_access", "companies"):
+            continue
+        assert after[t] == n, (t, n, after[t])                                   # zero rows lost, per table
+    assert grants >= 0
+    assert asyncio.run(_scalar("SELECT count(*) FROM customers WHERE company_id IS NULL")) == 0
+    default = asyncio.run(_scalar("SELECT id FROM companies ORDER BY is_default DESC, created_at LIMIT 1"))
+    assert asyncio.run(_scalar(f"SELECT count(DISTINCT company_id) FROM invoices")) == 1
+    assert str(asyncio.run(_scalar("SELECT company_id FROM invoices LIMIT 1"))) == str(default)
+    assert asyncio.run(_scalar("SELECT count(*) FROM pg_policies WHERE policyname = 'tenant_isolation'")) > 900
+    _alembic("stamp", "20261202_0087")                                           # idempotent: the upgrade body on an already upgraded database
+    _alembic("upgrade", "head")
+    again = asyncio.run(_counts(SUPER_URL))
+    assert {t: n for t, n in again.items() if t not in ("user_company_access", "companies")} ==         {t: n for t, n in after.items() if t not in ("user_company_access", "companies")}
+    assert asyncio.run(_scalar("SELECT count(*) FROM pg_policies WHERE policyname = 'tenant_isolation'")) > 900
+
+
+async def _dispose_app_engine():
+    from app.db.session import engine
+    await engine.dispose()
+
+
+async def _scalar(sql):
+    eng = create_async_engine(SUPER_URL)
+    async with eng.connect() as c:
+        v = (await c.execute(text(sql))).scalar()
+    await eng.dispose()
+    return v

@@ -175,7 +175,10 @@ async def _query_stk_status(checkout_request_id: str) -> Dict[str, Any]:
     """Query Daraja for the current status of a pending STK transaction."""
     access_token = await _get_access_token()
     if not access_token:
-        return {"ResponseCode": "0", "ResultCode": "17", "ResultDesc": "Request cancelled by user (simulated)"}
+        if settings.MPESA_CONFIGURED:
+            # M52.S01.T016 N1: credentials exist, the token call failed (transient outage): say "could not ask", never "cancelled"
+            return {"error": "token unavailable"}
+        return {"ResponseCode": "0", "ResultCode": "17", "ResultDesc": "Request cancelled by user (simulated)"}   # offline simulation only
 
     ts = _timestamp()
     password = _generate_password(settings.MPESA_SHORTCODE, settings.MPESA_PASSKEY, ts)

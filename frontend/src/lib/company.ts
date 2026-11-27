@@ -63,7 +63,20 @@ export interface CompanySummary {
 
 const BASE = "/api/v1/companies";
 
+export interface MyCompany {
+  id: string;
+  name: string;
+  short_code: string;
+  is_default: boolean;
+  active: boolean;
+}
+
 export const companyApi = {
+  /** Companies the signed-in user may work in (no company permission needed); feeds the company switcher. */
+  mine: async (): Promise<MyCompany[]> => {
+    const r = await apiClient.get<MyCompany[]>(`${BASE}/mine`);
+    return r.data;
+  },
   async list(): Promise<Company[]> {
     const r = await apiClient.get<Company[]>(`${BASE}/`);
     return r.data;

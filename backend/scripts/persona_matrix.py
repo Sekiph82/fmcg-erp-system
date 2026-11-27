@@ -233,10 +233,17 @@ def guards_in(text: str):
         res.append(("fn:hasAnyPermission", "|".join(re.findall(r'"([^"]+)"', m.group(1))), text.count("\n", 0, m.start()) + 1, m.end()))
     out = []
     for kind, perm, line, end in res:
+        src_line = text.split(chr(10))[line - 1]
+        if "enabled:" in src_line or re.match(r"\s*can[A-Z]\w*:\s*has", src_line):
+            continue   # a data-fetch gate or a permission-hook property: there is no control to look for
+        slug = "m52-" + re.sub(r"[^a-z0-9]+", "-", perm.lower()).strip("-")   # added by add_testids for guards that gate a flag
         window = text[end:end + 500]
         hint = re.search(r'tx\(\s*"((?:[^"\\]|\\.)*)"', window)
         tid = re.search(r'data-testid="([^"]+)"', window)   # a stable id needs no translation
         use_tid = tid and (not hint or tid.start() < hint.start())
+        if not use_tid and f'data-testid="{slug}"' in text:
+            out.append({"kind": kind, "permission": perm, "line": line, "hint": "testid:" + slug})
+            continue
         out.append({"kind": kind, "permission": perm, "line": line, "hint": ("testid:" + tid.group(1)) if use_tid else (hint.group(1) if hint else None)})
     return out
 
@@ -524,9 +531,10 @@ def _ext():
     # --- staff special identities --------------------------------------------------------------
     add("impersonating_admin", "Support admin impersonating another user (audited, time-boxed)", "special", "special", {"impersonate"},
         {"kind": "staff_perms"}, ["backend/app/api/v1/endpoints/impersonation.py:29"], staff={"perms": ["users.view", "users.impersonate"]})
-    add("sso_user", "SSO user (OIDC)", "special", "special", {"sso"},
-        {"kind": "walkthrough_fixture", "what": "OIDC provider simulator + identity row created by the SSO flow"},
-        ["backend/app/api/v1/endpoints/sso.py:27"], notes="Needs the local OIDC simulator; not created by seed_personas.py.",
+    add("sso_user", "SSO user (SAML against the M50 simulator IdP)", "special", "special", {"sso"},
+        {"kind": "staff_role", "role": "crm_manager"},
+        ["backend/app/api/v1/endpoints/sso.py:27", "backend/tests/provider_sim/saml_idp_m50_app.py"],
+        notes="Non-privileged CRM user whose e-mail the IdP asserts. Start the simulator IdP before seeding (the seed copies its certificate into the SAML config).",
         staff={"perms": []})
     add("api_client_pat", "API client (personal access token) and API portal user", "special", "special", {"pat"},
         {"kind": "staff_perms", "then": "create the token in Integrations > Developer"},
@@ -537,8 +545,8 @@ def _ext():
     for r, rights in (("ADMIN", "company_admin"), ("USER", "company_user"), ("VIEWER", "company_viewer")):
         add(f"company_member_{r.lower()}", f"Company membership {r} (narrows a staff role inside one company)", "special", "special",
             {rights}, {"kind": "company_access", "role": r}, ["backend/app/models/company.py:14"],
-            staff={"perms": ["company.view", "sales.view", "finance.view"]},
-            notes="Narrowing only: same permission codes as a mid-level role; the membership decides write access per company.")
+            staff={"perms": ["company.view", "company.edit", "company.manage"]},
+            notes="Identical permission codes for all three; only the membership role differs (ADMIN manages access, USER writes, VIEWER reads). A second company has no members.")
     add("addin_user", "Outlook / Gmail CRM add-in user", "special", "special", {"addin"},
         {"kind": "staff_perms"}, ["backend/app/api/v1/endpoints/crm_addin.py"], staff={"perms": ["crm.view", "crm.create"]})
     # --- customer / distributor / retailer portal ----------------------------------------------
@@ -646,7 +654,9 @@ EXT_SCREENS = {
 SPECIAL_ROWS = {
     "impersonating_admin": [("act:start_impersonation", "/dashboard/admin?tab=users", "Start audited support session", "ALLOW"), ("act:end_impersonation", "banner", "End session; audit entries exist", "ALLOW"),
                             ("deny:impersonate_superuser", "/api/v1/impersonation", "Impersonating a superuser is refused", "DENY")],
-    "sso_user": [("act:sso_login", "/login", "Sign in through the SSO simulator", "ALLOW"), ("deny:password_when_enforced", "/login", "Password login refused when SSO is enforced", "DENY")],
+    "sso_user": [("act:sso_login", "/login", "SAML sign-in through the simulator IdP (signed assertion posted to /sso/saml/acs)", "ALLOW"),
+                 ("deny:privileged_via_sso", "/api/v1/sso/saml/acs", "A privileged (finance/admin) account is refused by SSO and must use password + authenticator", "DENY"),
+                 ("act:privileged_password_2fa", "/login", "The same privileged account signs in with password and TOTP", "ALLOW")],
     "api_client_pat": [("act:create_pat", "/dashboard/integrations?tab=developer", "Create / revoke personal access token", "ALLOW"), ("act:api_call_with_pat", "/api/v1/...", "Call the API with the token (scopes honoured)", "ALLOW"),
                        ("deny:pat_outside_scope", "/api/v1/...", "Token cannot exceed its owner's permissions", "DENY")],
     "mcp_client": [("act:mcp_session", "/api/v1/mcp", "MCP session with token", "ALLOW"), ("deny:mcp_without_token", "/api/v1/mcp", "No or invalid token refused", "DENY")],

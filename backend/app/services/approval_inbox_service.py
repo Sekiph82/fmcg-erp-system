@@ -292,14 +292,16 @@ async def notify_new(db: AsyncSession, days: int = 7) -> int:
 
 async def run_approval_notifier(interval: float = 60.0) -> None:
     """Lifespan task: approvers hear about new waiting items within a minute."""
+    from app.core.tenant_context import each_company
     from app.db.session import AsyncSessionLocal
 
     while True:
-        try:
-            async with AsyncSessionLocal() as db:
-                await notify_new(db)
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            logger.exception("approval notifier tick failed")
+        async for _company in each_company():   # M52.S01.T017: one pass per active company
+            try:
+                async with AsyncSessionLocal() as db:
+                    await notify_new(db)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                logger.exception("approval notifier tick failed")
         await asyncio.sleep(interval)

@@ -159,7 +159,7 @@ export default function ConversionProfilePage() {
             </PermissionGuard>
           </PermissionGuard>
           <PermissionGuard permission="bom.export">
-            <button type="button" onClick={exportProfiles} disabled={exporting} className="px-3 py-2 border border-gray-200 text-gray-600 text-sm rounded-lg hover:bg-gray-50 disabled:opacity-40">
+            <button data-testid="m52-bom-import" type="button" onClick={exportProfiles} disabled={exporting} className="px-3 py-2 border border-gray-200 text-gray-600 text-sm rounded-lg hover:bg-gray-50 disabled:opacity-40">
               {exporting ? tx("Exporting…") : tx("Export CSV")}
             </button>
           </PermissionGuard>

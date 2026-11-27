@@ -27,7 +27,7 @@ async def budget(db: AsyncSession) -> float:
 
 async def _reserve(db: AsyncSession, limit: float) -> bool:
     month = datetime.now(timezone.utc).strftime("%Y-%m")
-    await db.execute(text("INSERT INTO sales_ai_usage (month, spent, calls) VALUES (:m, 0, 0) ON CONFLICT (month) DO NOTHING"), {"m": month})
+    await db.execute(text("INSERT INTO sales_ai_usage (month, spent, calls) VALUES (:m, 0, 0) ON CONFLICT (company_id, month) DO NOTHING"), {"m": month})
     got = (await db.execute(text("UPDATE sales_ai_usage SET spent = spent + :e, calls = calls + 1 WHERE month = :m "
                                  "AND spent + :e <= :b RETURNING month"), {"e": EST_COST, "m": month, "b": limit})).first()
     return got is not None

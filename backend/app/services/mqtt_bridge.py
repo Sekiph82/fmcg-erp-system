@@ -210,6 +210,7 @@ async def run_mqtt_bridge() -> None:
         logger.error("MQTT bridge not started: %s", exc)
         return
     from app.db.session import AsyncSessionLocal
+    from app.core.tenant_context import public_scope
 
     topics = [t.strip() for t in settings.MQTT_TOPICS.split(",") if t.strip()]
     loop = asyncio.get_running_loop()
@@ -231,8 +232,10 @@ async def run_mqtt_bridge() -> None:
             STATUS["received"] += 1
             STATUS["last_message_at"] = datetime.now(timezone.utc).isoformat()
             try:
-                async with AsyncSessionLocal() as db:
-                    outcome = await handle_message(db, topic, payload)
+                # M52.S01.T017: the device row decides the company (public scope: bypass for the lookup, then pinned to it)
+                with public_scope():
+                    async with AsyncSessionLocal() as db:
+                        outcome = await handle_message(db, topic, payload)
                 STATUS[{IoTIngestStatus.ACCEPTED: "accepted", IoTIngestStatus.DUPLICATE: "duplicates"}.get(
                     outcome, "rejected")] += 1
             except Exception as exc:  # keep the bridge alive; audit the failure, then move on

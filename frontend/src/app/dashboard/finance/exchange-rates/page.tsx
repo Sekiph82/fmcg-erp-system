@@ -79,7 +79,7 @@ export default function ExchangeRatesPage() {
         <p className="text-sm text-gray-400 mt-0.5">
           {tx("The system fetches the Central Bank of Kenya rates (USD, GBP, EUR) by itself every 6 hours. A rate entered here by hand for the same day is kept.")}
         </p>
-        {canFetch && <button type="button" onClick={() => cbkMut.mutate()} disabled={cbkMut.isPending}
+        {canFetch && <button data-testid="m52-finance-create" type="button" onClick={() => cbkMut.mutate()} disabled={cbkMut.isPending}
           className="mt-2 px-3 py-1.5 text-sm border rounded-lg hover:bg-gray-50 disabled:opacity-50">
           {cbkMut.isPending ? tx("Fetching…") : tx("Fetch CBK rates now")}
         </button>}

@@ -54,6 +54,9 @@ async def _person(db, *codes):
              roles=[Role(name=f"POVU m48 scan {tag}", is_active=True, permissions=perms)])
     db.add(u)
     await db.flush()
+    from app.models.company import Company as _Co, CompanyUserRole as _Role, UserCompanyAccess as _Uca   # M52.S01.T017: explicit company grant
+    db.add(_Uca(user=u, company_id=(await db.execute(select(_Co.id).order_by(_Co.is_default.desc(), _Co.created_at).limit(1))).scalar(),
+                role=_Role.USER, is_default=True))
     from app.models.two_factor import TwoFAMethod, User2FASettings   # finance rights need an enrolled authenticator
     db.add(User2FASettings(user_id=u.id, is_enabled=True, method=TwoFAMethod.TOTP, secret_key="JBSWY3DPEHPK3PXP"))
     return {settings.AUTH_COOKIE_NAME: create_access_token(str(u.id), session_version=u.auth_session_version or 0)}, u.id
@@ -107,6 +110,8 @@ async def test_goods_receipt_scan():
         inv = ChartOfAccount(code=f"M48IN{s}", name="POVU raw inventory", account_type=AccountType.ASSET)
         grni = ChartOfAccount(code=f"M48GR{s}", name="POVU GRNI", account_type=AccountType.LIABILITY)
         db.add_all([co, sup, wh, labsa, sles, inv, grni])
+        await db.flush()
+        wh.company_id = co.id   # M52.S01.T017: a warehouse always belongs to a company now; the receipt must land in the PO's company
         await db.flush()
         for m in (labsa, sles):
             db.add(InventoryAccountMapping(material_id=m.id, stock_type="MATERIAL", valuation_method="FIFO",

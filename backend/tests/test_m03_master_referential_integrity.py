@@ -142,7 +142,8 @@ async def test_warehouse_branch_must_belong_to_its_explicit_company():
         assert explicit_company_warehouse.company_id == owning_company_id
         assert explicit_company_warehouse.branch_id is None
         assert branch_only_warehouse is not None
-        assert branch_only_warehouse.company_id is None
+        # M52.S01.T017: company_id is NOT NULL now; a warehouse given only a branch takes the branch's company and keeps it
+        assert branch_only_warehouse.company_id == owning_company_id
         assert branch_only_warehouse.branch_id is None
 
 

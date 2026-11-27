@@ -182,7 +182,7 @@ export default function NPDProjectDetailPage() {
                   permission="npd.edit"
                   fallback={
                     <label className="flex items-center gap-2 cursor-not-allowed opacity-70">
-                      <input type="checkbox" checked={val} disabled className="h-4 w-4" />
+                      <input data-testid="m52-npd-edit" type="checkbox" checked={val} disabled className="h-4 w-4" />
                       <span className="text-sm text-gray-700 capitalize">{key.replace(/_/g, " ")}</span>
                     </label>
                   }

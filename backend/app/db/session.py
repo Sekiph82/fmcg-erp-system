@@ -19,6 +19,11 @@ if not _is_sqlite:
 
 engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
 
+# M52.S01.T017: every transaction starts with the active company (row level security). See app/core/tenant_context.py.
+from app.core import tenant_context as _tenant_context   # noqa: E402
+_tenant_context.install_engine_hooks(engine)
+_tenant_context.install_pin_listener()
+
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,

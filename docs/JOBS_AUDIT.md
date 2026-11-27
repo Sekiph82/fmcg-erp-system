@@ -98,6 +98,22 @@ left half-done by a crash.
 | `stock_entry` / `stock_issue` | optional `idempotency_key` (body field or `Idempotency-Key` header) stored on `StockMovement.idempotency_key`; replay returns the original, a different movement under the same key is 409, a concurrent loser of the unique index answers with the winner | SAFE |
 | Workflow hourly cap | a run over the cap is stored with `created_at = resume_at` = the first moment the rolling hour has room (cap-th latest run + 1 h), so deferred runs are spaced; beyond 24 h the event is dropped | SAFE |
 
+## Per-company execution (M52.S01.T017)
+
+Every loop above now runs once **per active company** with that company's context (`for_each_company` / `each_company` in
+`app/core/tenant_context.py`; details and limits in `docs/MULTI_COMPANY.md`). Claims, idempotency keys and unique rows are per company
+because the underlying tables are tenant tables. A tick that does not use the helper would only ever touch the default company.
+
+| Loop | Per company |
+|---|---|
+| `webhook-dispatcher` | yes (`for_each_company(_process_cycle)`) |
+| `crm-automation` chain (9 stages, incl. the hub tick and all hub jobs) | yes (each stage through `for_each_company`; a failing company never stops the others) |
+| `cbk-rates`, `mailbox-sync`, `calendar-sync`, `booking-reminders`, `quota-snapshots`, `call-transcription`, `chat-purge`, `approval-notifier` | yes (`async for _ in each_company()`) |
+| `mqtt-bridge` | company comes from the device row of each message (public scope, pinned by the first tenant row loaded) |
+| `provider-credentials` | no: reads `system_configs`, a global table (provider keys are platform-wide) |
+
+Tested in `backend/tests/test_m52_s01_t017_tenancy_db.py` (helper runs per company, one failure isolated, structural guard that every loop uses it).
+
 ## Open items
 
 None confirmed. Design notes, not defects: bulk import is idempotent per row key (SKU, warehouse, reference), not per file checksum, so a

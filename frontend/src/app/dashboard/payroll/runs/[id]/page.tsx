@@ -60,13 +60,13 @@ function PayrollRunDetail({ id }: { id: string }) {
         <div className="flex items-center gap-2">
           <span className={`px-2 py-1 rounded text-xs font-medium ${STATUS_COLORS[run.status] ?? ""}`}>{run.status}</span>
           {canCalculate && (run.status === "DRAFT" || run.status === "CALCULATED") && (
-            <button type="button" onClick={() => calculate.mutate()} disabled={calculate.isPending}
+            <button data-testid="m52-payroll-ke-create" type="button" onClick={() => calculate.mutate()} disabled={calculate.isPending}
               className="px-3 py-2 text-sm border rounded-lg hover:bg-gray-50 disabled:opacity-50">
               {calculate.isPending ? tx("Calculating…") : run.status === "DRAFT" ? tx("Calculate") : tx("Recalculate")}
             </button>
           )}
           {canApprove && run.status === "CALCULATED" && (
-            <button type="button" onClick={() => { if (confirm(tx("Approve this payroll run? It is locked afterwards."))) approve.mutate(); }}
+            <button data-testid="m52-payroll-ke-approve" type="button" onClick={() => { if (confirm(tx("Approve this payroll run? It is locked afterwards."))) approve.mutate(); }}
               disabled={approve.isPending}
               className="px-3 py-2 text-sm bg-green-600 text-white rounded-lg disabled:opacity-50">
               {approve.isPending ? tx("Approving…") : tx("Approve")}

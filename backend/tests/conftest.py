@@ -12,6 +12,8 @@ def _login_limiter_in_memory(monkeypatch):
     from app.core import login_limiter
 
     monkeypatch.setattr(login_limiter, "_get_redis", lambda: None)
+    from app.core import token_blocklist  # M52: never touch a local/dev Redis from tests
+    monkeypatch.setattr(token_blocklist, "_get_redis", lambda: None)
 
 
 @pytest.fixture(autouse=True)

@@ -144,7 +144,7 @@ async def _set_consent(db: AsyncSession, phone: str, status: str, source: str,
     p, now = norm_phone(phone), datetime.now(timezone.utc)
     inserted = (await db.execute(insert(WhatsAppConsent).values(
         id=uuid.uuid4(), phone=p, status=status, source=source[:100], consent_text=text, recorded_by_id=user_id, updated_at=now,
-    ).on_conflict_do_nothing(index_elements=["phone"]))).rowcount == 1
+    ).on_conflict_do_nothing(index_elements=["company_id", "phone"]))).rowcount == 1
     if inserted:
         return None
     row = (await db.execute(select(WhatsAppConsent).where(WhatsAppConsent.phone == p).with_for_update())).scalar_one()

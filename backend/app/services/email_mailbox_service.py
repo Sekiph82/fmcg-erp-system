@@ -582,16 +582,18 @@ async def sync_all(db: AsyncSession) -> dict:
 
 async def run_mailbox_sync(interval: float = 300.0) -> None:
     """Lifespan task: import new mail for every connected mailbox every 5 minutes."""
+    from app.core.tenant_context import each_company
     from app.db.session import AsyncSessionLocal
 
     while True:
-        try:
-            async with AsyncSessionLocal() as db:
-                await sync_all(db)
-                from app.services import shared_mailbox_service    # M49.S01.T003: own cursor per shared mailbox
-                await shared_mailbox_service.sync_all(db)
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            log.exception("mailbox sync tick failed")
+        async for _company in each_company():   # M52.S01.T017: one pass per active company
+            try:
+                async with AsyncSessionLocal() as db:
+                    await sync_all(db)
+                    from app.services import shared_mailbox_service    # M49.S01.T003: own cursor per shared mailbox
+                    await shared_mailbox_service.sync_all(db)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                log.exception("mailbox sync tick failed")
         await asyncio.sleep(interval)

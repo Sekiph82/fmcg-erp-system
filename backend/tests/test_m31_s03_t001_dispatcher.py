@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import uuid
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -92,8 +93,15 @@ async def test_pending_and_retry_claims_skip_rows_locked_by_another_worker():
         assert "FOR UPDATE SKIP LOCKED" in sql
 
 
+def _one_company(monkeypatch):
+    """M52.S01.T017: the loop runs once per active company; these tests pin it to exactly one (no database needed)."""
+    from app.core import tenant_context
+    monkeypatch.setattr(tenant_context, "active_company_ids", AsyncMock(return_value=[uuid.uuid4()]))
+
+
 @pytest.mark.asyncio
 async def test_dispatch_loop_repeats_and_cancellation_stops_promptly(monkeypatch):
+    _one_company(monkeypatch)
     pending = AsyncMock(return_value=1)
     retries = AsyncMock(return_value=0)
     monkeypatch.setattr(webhook_dispatcher, "process_pending_deliveries", pending)
@@ -121,6 +129,7 @@ async def test_dispatch_loop_repeats_and_cancellation_stops_promptly(monkeypatch
 
 @pytest.mark.asyncio
 async def test_dispatch_loop_logs_a_failed_cycle_and_keeps_running(monkeypatch):
+    _one_company(monkeypatch)
     pending = AsyncMock(side_effect=[RuntimeError("temporary database issue"), 0])
     retries = AsyncMock(return_value=0)
     monkeypatch.setattr(webhook_dispatcher, "process_pending_deliveries", pending)

@@ -54,7 +54,7 @@ async def _rate(t: PersonalAccessToken) -> None:
     await rl.hit("pat", str(t.id), t.rate_limit_per_min, 60, message="Rate limit reached for this token; try again in a minute.")
 
 
-async def authenticate(db: AsyncSession, authorization: str, scope: str):
+async def authenticate(db: AsyncSession, authorization: str, scope: str, request=None):
     """→ (user with roles loaded, token). 401 for a bad/revoked/expired token, 403 when the scope is missing."""
     from app.models.role import Role
     from app.models.user import User
@@ -71,6 +71,8 @@ async def authenticate(db: AsyncSession, authorization: str, scope: str):
         raise HTTPException(401, "The token's user is disabled.", headers={"WWW-Authenticate": "Bearer"})
     await _rate(t)
     t.last_used_at = now()
+    from app.core.deps import activate_company   # M52.S01.T017: same company rules as a staff session (header / default access)
+    await activate_company(db, request, user)
     return user, t
 
 

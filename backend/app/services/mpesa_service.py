@@ -101,9 +101,10 @@ async def handle_callback(
     Process a Daraja STK Push callback.
     Updates the transaction and recalculates SO payment_status.
     """
-    result = await db.execute(
+    result = await db.execute(      # M52.S01.T016: row lock + fresh read, so a concurrent callback and query_status serialise
         select(MpesaTransaction)
         .where(MpesaTransaction.mpesa_request_id == checkout_request_id)
+        .with_for_update().execution_options(populate_existing=True)
     )
     tx = result.scalar_one_or_none()
     if not tx:
@@ -124,13 +125,13 @@ async def handle_callback(
 
     if result_code == 0:
         tx.status = MpesaTxStatus.COMPLETED
-        tx.mpesa_reference = mpesa_receipt_number
+        tx.mpesa_reference = mpesa_receipt_number or tx.mpesa_reference     # never blank an existing reference
         # Update SO
         so_result = await db.execute(
             select(SalesOrder).where(SalesOrder.id == tx.so_id).with_for_update()
         )
         so = so_result.scalar_one()
-        so.mpesa_reference = mpesa_receipt_number
+        so.mpesa_reference = mpesa_receipt_number or so.mpesa_reference
 
         # Recalculate total paid across completed transactions
         paid_result = await db.execute(

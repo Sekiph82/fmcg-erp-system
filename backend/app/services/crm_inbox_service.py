@@ -46,6 +46,8 @@ async def _upsert(db: AsyncSession, rows: list[dict[str, Any]]) -> None:
     (assignee, status) is kept, except a closed e-mail/WhatsApp conversation reopens on a new
     customer message, and ticket status/assignee follow the ticket."""
     for row in rows:
+        if row.get("company_id") is None:   # M52.S01.T017: no explicit NULL: the row belongs to the active company
+            row = {k: v for k, v in row.items() if k != "company_id"}
         stmt = pg_insert(CRMConversation).values(**row)
         ex = stmt.excluded
         reopened = and_(CRMConversation.status == "CLOSED", ex.last_inbound_at.is_not(None),

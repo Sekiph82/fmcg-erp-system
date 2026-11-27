@@ -39,8 +39,8 @@ def _auth(scope: str):
     async def dep(request: Request, authorization: str = Header(""), db: AsyncSession = Depends(get_db)):
         raw = authorization[7:].strip() if authorization.lower().startswith("bearer ") else ""
         if raw.startswith("povua_"):
-            return await aas.authenticate(db, raw, scope, request.headers.get("x-addin-host"), request.headers.get("origin"))
-        return await pats.authenticate(db, authorization, "crm.addin")           # legacy personal access token
+            return await aas.authenticate(db, raw, scope, request.headers.get("x-addin-host"), request.headers.get("origin"), request)
+        return await pats.authenticate(db, authorization, "crm.addin", request)           # legacy personal access token
     return dep
 
 

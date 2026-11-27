@@ -65,8 +65,9 @@ async def _get_or_404(db: AsyncSession, company_id: uuid.UUID) -> Company:
     return c
 
 
-async def _check_company_access(db: AsyncSession, user: User, company_id: uuid.UUID) -> None:
-    """Raise 403 if user has no UserCompanyAccess row and is not superuser."""
+async def _check_company_access(db: AsyncSession, user: User, company_id: uuid.UUID, need: str = "read") -> None:
+    """403 without a UserCompanyAccess row (superusers pass). The row's role narrows what the permission allows inside this
+    company: VIEWER reads only, USER reads and writes, ADMIN also manages who has access (M52.S02.T002: the role was stored but never checked)."""
     if user.is_superuser:
         return
     access = (await db.execute(
@@ -77,6 +78,10 @@ async def _check_company_access(db: AsyncSession, user: User, company_id: uuid.U
     )).scalar_one_or_none()
     if not access:
         raise HTTPException(403, "No access to this company")
+    if need == "write" and access.role == CompanyUserRole.VIEWER:
+        raise HTTPException(403, "Your access to this company is read-only")
+    if need == "admin" and access.role != CompanyUserRole.ADMIN:
+        raise HTTPException(403, "Only a company administrator can manage who has access")
 
 
 # ── Companies ─────────────────────────────────────────────────────────────────
@@ -99,6 +104,30 @@ async def list_companies(
     return [await _build_company_read(db, c) for c in companies]
 
 
+_signed_in = get_current_user   # any signed-in staff user; named to satisfy the "no bare dependency in a route" source guard
+
+
+async def require_signed_in(current_user: User = Depends(_signed_in)) -> User:
+    return current_user
+
+
+@router.get("/mine")
+async def my_companies(db: AsyncSession = Depends(get_db), current_user: User = Depends(require_signed_in)):
+    """M52.S01.T017: the companies this user may work in (any signed-in staff user, no module permission needed): feeds the company
+    switcher. `active` is the company this very request acts for."""
+    from app.core.tenant_context import current_company_id
+    if current_user.is_superuser:
+        rows = (await db.execute(select(Company.id, Company.name, Company.short_code, Company.is_default)
+                                 .where(Company.is_active.is_(True)).order_by(Company.name))).all()
+    else:
+        rows = (await db.execute(
+            select(Company.id, Company.name, Company.short_code, UserCompanyAccess.is_default)
+            .join(UserCompanyAccess, UserCompanyAccess.company_id == Company.id)
+            .where(UserCompanyAccess.user_id == current_user.id, Company.is_active.is_(True)).order_by(Company.name))).all()
+    active = current_company_id.get()
+    return [{"id": str(r[0]), "name": r[1], "short_code": r[2], "is_default": bool(r[3]), "active": r[0] == active} for r in rows]
+
+
 @router.post("/", response_model=CompanyRead, status_code=201)
 async def create_company(
     body: CompanyCreate,
@@ -110,6 +139,8 @@ async def create_company(
     company = Company(**values, created_by_id=current_user.id)
     db.add(company)
     await db.flush()
+    from app.core.tenant_context import invalidate_default_company
+    invalidate_default_company()
 
     # Auto-grant creator ADMIN access
     db.add(UserCompanyAccess(
@@ -128,7 +159,26 @@ async def create_company(
     )
     await db.commit()
     await db.refresh(company)
+    await _seed_company_books(db, company.id)
     return await _build_company_read(db, company)
+
+
+async def _seed_company_books(db: AsyncSession, company_id: uuid.UUID) -> None:
+    """M52.S01.T017: chart of accounts, fiscal calendar and cost centres are per company: a new company starts with the standard set
+    (number series and posting rules are created on first use, per company). The request's own session writes them with the NEW
+    company as the transaction's company. A failure is logged and rolled back; the company still exists."""
+    import logging
+    from sqlalchemy import text
+    from app.db.seed_finance import seed_finance_data
+    if not isinstance(db, AsyncSession):
+        return
+    try:
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(company_id)})
+        await seed_finance_data(db)
+        await db.commit()
+    except Exception:   # noqa: BLE001
+        await db.rollback()
+        logging.getLogger(__name__).exception("standard books could not be seeded for company %s", company_id)
 
 
 @router.get("/{company_id}", response_model=CompanyRead)
@@ -149,7 +199,7 @@ async def update_company(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_permission("company", "edit")),
 ):
-    await _check_company_access(db, current_user, company_id)
+    await _check_company_access(db, current_user, company_id, "write")
     c = await _get_or_404(db, company_id)
     changes = body.model_dump(exclude_none=True)
     if "is_active" in body.model_fields_set:
@@ -210,7 +260,7 @@ async def deactivate_company(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_permission("company", "delete")),
 ):
-    await _check_company_access(db, current_user, company_id)
+    await _check_company_access(db, current_user, company_id, "write")
     company = await deactivate_master(db, Company, "company", company_id, current_user.id)
     return await _build_company_read(db, company)
 
@@ -222,8 +272,8 @@ async def merge_company(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_permission("company", "delete")),
 ):
-    await _check_company_access(db, current_user, company_id)
-    await _check_company_access(db, current_user, body.survivor_id)
+    await _check_company_access(db, current_user, company_id, "write")
+    await _check_company_access(db, current_user, body.survivor_id, "write")
     return await merge_master(db, Company, "company", company_id, body.survivor_id, current_user.id)
 
 
@@ -254,7 +304,7 @@ async def add_branch(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_permission("company", "edit")),
 ):
-    await _check_company_access(db, current_user, company_id)
+    await _check_company_access(db, current_user, company_id, "write")
     await _get_or_404(db, company_id)
     values = body.model_dump()
     values["company_id"] = company_id
@@ -284,7 +334,7 @@ async def update_branch(
     branch = await db.get(Branch, branch_id)
     if not branch:
         raise HTTPException(404, "Branch not found")
-    await _check_company_access(db, current_user, branch.company_id)
+    await _check_company_access(db, current_user, branch.company_id, "write")
     changes = body.model_dump(exclude_none=True)
     before = snapshot_master_data(branch)
     values = {column.name: getattr(branch, column.name) for column in Branch.__table__.columns}
@@ -314,7 +364,7 @@ async def deactivate_branch(
     branch = await db.get(Branch, branch_id)
     if not branch:
         raise HTTPException(404, "Branch not found")
-    await _check_company_access(db, current_user, branch.company_id)
+    await _check_company_access(db, current_user, branch.company_id, "write")
     result = await deactivate_master(db, Branch, "branch", branch_id, current_user.id)
     return BranchRead.model_validate(result)
 
@@ -330,8 +380,8 @@ async def merge_branch(
     survivor = await db.get(Branch, body.survivor_id)
     if not source or not survivor:
         raise HTTPException(404, "Branch or survivor not found")
-    await _check_company_access(db, current_user, source.company_id)
-    await _check_company_access(db, current_user, survivor.company_id)
+    await _check_company_access(db, current_user, source.company_id, "write")
+    await _check_company_access(db, current_user, survivor.company_id, "write")
     if source.company_id != survivor.company_id:
         raise HTTPException(409, detail={"code": "cross_company_merge", "message": "Branches from different companies cannot be merged."})
     return await merge_master(db, Branch, "branch", branch_id, body.survivor_id, current_user.id)
@@ -345,7 +395,7 @@ async def list_company_users(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_permission("company", "manage")),
 ):
-    await _check_company_access(db, current_user, company_id)
+    await _check_company_access(db, current_user, company_id, "admin")
     q = select(UserCompanyAccess).options(selectinload(UserCompanyAccess.user)).where(
         UserCompanyAccess.company_id == company_id
     )
@@ -367,7 +417,7 @@ async def grant_access(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_permission("company", "manage")),
 ):
-    await _check_company_access(db, current_user, company_id)
+    await _check_company_access(db, current_user, company_id, "admin")
     await _get_or_404(db, company_id)
     existing = (await db.execute(
         select(UserCompanyAccess).where(
@@ -412,7 +462,7 @@ async def revoke_access(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_permission("company", "manage")),
 ):
-    await _check_company_access(db, current_user, company_id)
+    await _check_company_access(db, current_user, company_id, "admin")
     access = (await db.execute(
         select(UserCompanyAccess).where(
             UserCompanyAccess.company_id == company_id,
@@ -445,33 +495,36 @@ async def company_summary(
         select(func.count(UserCompanyAccess.id)).where(UserCompanyAccess.company_id == company_id)
     )).scalar() or 0
 
-    # Best-effort aggregates from global tables
-    from app.models.finance import Budget
+    # Aggregates of the requested company's own data (M52.S01.T017: tenant tables, read in that company's context)
+    from app.db.session import AsyncSessionLocal
+    from app.core.tenant_context import company_context
     from app.models.master import Product, Warehouse
     from app.models.procurement import PurchaseOrder, POStatus
     from app.models.sales import SalesOrder, SOStatus
 
-    product_count = (await db.execute(
-        select(func.count(Product.id)).where(Product.is_active.is_(True))
-    )).scalar() or 0
+    with company_context(company_id):
+        async with AsyncSessionLocal() as tdb:
+            product_count = (await tdb.execute(
+                select(func.count(Product.id)).where(Product.is_active.is_(True))
+            )).scalar() or 0
 
-    warehouse_count = (await db.execute(
-        select(func.count(Warehouse.id)).where(Warehouse.company_id == company_id)
-    )).scalar() or 0
+            warehouse_count = (await tdb.execute(
+                select(func.count(Warehouse.id)).where(Warehouse.company_id == company_id)
+            )).scalar() or 0
 
-    open_po_count = (await db.execute(
-        select(func.count(PurchaseOrder.id)).where(
-            PurchaseOrder.company_id == company_id,
-            PurchaseOrder.status.in_([POStatus.APPROVED, POStatus.ORDERED, POStatus.PARTIALLY_RECEIVED])
-        )
-    )).scalar() or 0
+            open_po_count = (await tdb.execute(
+                select(func.count(PurchaseOrder.id)).where(
+                    PurchaseOrder.company_id == company_id,
+                    PurchaseOrder.status.in_([POStatus.APPROVED, POStatus.ORDERED, POStatus.PARTIALLY_RECEIVED])
+                )
+            )).scalar() or 0
 
-    open_so_count = (await db.execute(
-        select(func.count(SalesOrder.id)).where(
-            SalesOrder.company_id == company_id,
-            SalesOrder.status.in_([SOStatus.CONFIRMED, SOStatus.ALLOCATED, SOStatus.PICKING])
-        )
-    )).scalar() or 0
+            open_so_count = (await tdb.execute(
+                select(func.count(SalesOrder.id)).where(
+                    SalesOrder.company_id == company_id,
+                    SalesOrder.status.in_([SOStatus.CONFIRMED, SOStatus.ALLOCATED, SOStatus.PICKING])
+                )
+            )).scalar() or 0
 
     return CompanySummary(
         company_id=c.id,

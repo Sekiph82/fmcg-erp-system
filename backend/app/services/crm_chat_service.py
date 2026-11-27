@@ -155,7 +155,7 @@ async def _ensure_lead(db: AsyncSession, sess: CRMChatSession) -> None:
                                "I agree that POVU may contact me about my question and its products.")
     existing = (await db.execute(select(CRMRecord).where(
         CRMRecord.record_type == CRMRecordType.LEAD, CRMRecord.status == CRMStatus.OPEN,
-        func.lower(CRMRecord.contact_email) == sess.visitor_email, CRMRecord.company_id.is_(None))
+        func.lower(CRMRecord.contact_email) == sess.visitor_email)   # M52.S01.T017: row level security keeps this to the session's company
         .order_by(CRMRecord.created_at).limit(1))).scalar_one_or_none()
     if existing is None:
         existing = CRMRecord(record_type=CRMRecordType.LEAD, lead_code=await _next_lead_code(db),
@@ -182,6 +182,7 @@ async def purge_old(db: AsyncSession, days: int = RETENTION_DAYS) -> int:
 
 async def run_purge(interval: float = 24 * 3600) -> None:
     """Lifespan task, once a day: expired chats, call recordings, website events and CRM events (retention)."""
+    from app.core.tenant_context import each_company
     import asyncio
     import logging
 
@@ -193,16 +194,17 @@ async def run_purge(interval: float = 24 * 3600) -> None:
     from app.services.web_analytics_service import purge_expired as purge_web_events
 
     while True:
-        # each purge in its own transaction: one failing never blocks the other
-        for name, job in (("chat", purge_old), ("call recording", purge_expired_recordings),
-                          ("web analytics", purge_web_events), ("CRM event", purge_crm_events),
-                          ("conversation insights", purge_insights)):
-            try:
-                async with AsyncSessionLocal() as db:
-                    await job(db)
-                    await db.commit()
-            except asyncio.CancelledError:
-                raise
-            except Exception:
-                logging.getLogger(__name__).exception("%s retention purge failed", name)
+        async for _company in each_company():   # M52.S01.T017: one pass per active company
+            # each purge in its own transaction: one failing never blocks the other
+            for name, job in (("chat", purge_old), ("call recording", purge_expired_recordings),
+                              ("web analytics", purge_web_events), ("CRM event", purge_crm_events),
+                              ("conversation insights", purge_insights)):
+                try:
+                    async with AsyncSessionLocal() as db:
+                        await job(db)
+                        await db.commit()
+                except asyncio.CancelledError:
+                    raise
+                except Exception:
+                    logging.getLogger(__name__).exception("%s retention purge failed", name)
         await asyncio.sleep(interval)

@@ -220,12 +220,12 @@ export function QualityGateWorkspace() {
             {tx("Review versioned controls for receiving, production, finished-goods release, and dispatch. Each active mandatory gate links specification-backed QC templates.")}
           </p>
         </div>
-        {canConfigure && <Button onClick={() => { setCreateError(""); setCreateOpen(true); }}>{tx("Create gate definition")}</Button>}
+        {canConfigure && <Button data-testid="m52-quality-gate-configure" onClick={() => { setCreateError(""); setCreateOpen(true); }}>{tx("Create gate definition")}</Button>}
       </div>
 
       {canViewDefinitions ? (
         <>
-          {definitionsQuery.isLoading ? <p role="status" className="py-8 text-center text-sm text-gray-500">{tx("Loading gate definitions…")}</p> : null}
+          {definitionsQuery.isLoading ? <p data-testid="m52-quality-view-all-quality-gate-configure" role="status" className="py-8 text-center text-sm text-gray-500">{tx("Loading gate definitions…")}</p> : null}
           {definitionsQuery.isError ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{tx("Could not load gate definitions:")} {errorMessage(definitionsQuery.error)}</p> : null}
           {!definitionsQuery.isLoading && !definitionsQuery.isError && definitions.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-600">

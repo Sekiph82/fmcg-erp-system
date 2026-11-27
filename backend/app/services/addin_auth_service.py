@@ -156,7 +156,7 @@ async def _rate(g: AddinGrant) -> None:
     await rl.hit("addin", str(g.id), RATE_PER_MIN, 60, message="Rate limit reached for this add-in session; try again in a minute.")
 
 
-async def authenticate(db: AsyncSession, raw: str, scope: str, host: Optional[str], origin: Optional[str]):
+async def authenticate(db: AsyncSession, raw: str, scope: str, host: Optional[str], origin: Optional[str], request=None):
     """→ (user with roles loaded, grant). 401 bad/expired/revoked token, 403 host/origin/scope mismatch."""
     from sqlalchemy.orm import selectinload
     from app.models.role import Role
@@ -183,4 +183,6 @@ async def authenticate(db: AsyncSession, raw: str, scope: str, host: Optional[st
         raise HTTPException(401, "The user is disabled.", headers=www)
     await _rate(g)
     g.last_used_at = _now()
+    from app.core.deps import activate_company   # M52.S01.T017
+    await activate_company(db, request, user)
     return user, g
