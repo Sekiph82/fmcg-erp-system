@@ -343,7 +343,7 @@ async def generate_order(
     prior = (await db.execute(select(SubscriptionGenerationLog).where(
         SubscriptionGenerationLog.template_id == template.id, SubscriptionGenerationLog.scheduled_date == target_date))).scalars().first()
     if prior is not None and prior.generation_status != GenerationStatus.FAILED.value:
-        await db.rollback()
+        await db.commit()          # releases the template lock WITHOUT expiring `prior` (a rollback would, and the caller reads it)
         return prior
     ok, errors, warnings = await _validate_before_generation(db, template, target_date)
 
@@ -438,10 +438,13 @@ async def run_scheduled_generation(db: AsyncSession) -> Dict[str, Any]:
             ),
         )
     )
-    templates = q.scalars().all()
+    # M52.S01.T016: ids only; every template is re-read for its own turn, because the rollback of a failed one expires all loaded objects
+    tmpl_ids = [t.id for t in q.scalars().all()]
 
     results = {"generated": 0, "skipped": 0, "failed": 0}
-    for tmpl in templates:
+    for tid in tmpl_ids:
+        tmpl = (await db.execute(select(SubscriptionTemplate).options(selectinload(SubscriptionTemplate.lines))
+                                 .where(SubscriptionTemplate.id == tid).execution_options(populate_existing=True))).scalar_one()
         target = tmpl.next_generation_date or today
         try:
             log = await generate_order(db, tmpl, target, None, None, system_initiated=True)

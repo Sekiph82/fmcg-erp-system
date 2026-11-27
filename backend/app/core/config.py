@@ -302,8 +302,12 @@ class Settings(BaseSettings):
     MPESA_ENV: str = "sandbox"           # "sandbox" | "production"
     MPESA_TRANSACTION_TYPE: str = "CustomerPayBillOnline"  # or CustomerBuyGoodsOnline
 
+    MPESA_BASE_URL_OVERRIDE: str = ""     # the local Daraja simulator (still subject to PROVIDER_EGRESS); blank = Safaricom
+
     @property
     def MPESA_BASE_URL(self) -> str:
+        if self.MPESA_BASE_URL_OVERRIDE:
+            return self.MPESA_BASE_URL_OVERRIDE.rstrip("/")
         if self.MPESA_ENV == "production":
             return "https://api.safaricom.co.ke"
         return "https://sandbox.safaricom.co.ke"

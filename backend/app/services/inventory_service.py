@@ -714,7 +714,7 @@ async def create_cost_layer(
     return layer
 
 
-async def consume_fifo_layers(
+async def consume_fifo_value(
     db: AsyncSession,
     *,
     stock_type: StockType,
@@ -722,15 +722,16 @@ async def consume_fifo_layers(
     material_id: Optional[uuid.UUID],
     warehouse_id: Optional[uuid.UUID],
     qty_to_consume: Decimal,
-) -> Decimal:
+) -> tuple[Decimal, Decimal]:
     """
-    Consume cost layers FIFO order. Returns weighted average cost of consumed qty.
-    Updates qty_remaining + is_exhausted on affected layers.
+    Consume cost layers FIFO order (oldest receipt first). Returns (quantity actually consumed, its cost value), so a
+    caller short of layers sees the shortfall instead of an average that hides it. Layers are row-locked (M52.S01.T016):
+    two concurrent consumers of the same product serialise and neither loses a decrement.
     """
     q = select(CostLayer).where(
         CostLayer.stock_type == stock_type,
         CostLayer.is_exhausted.is_(False),
-    ).order_by(CostLayer.receipt_date.asc(), CostLayer.created_at.asc())
+    ).order_by(CostLayer.receipt_date.asc(), CostLayer.created_at.asc(), CostLayer.id.asc()).with_for_update()
 
     if product_id:
         q = q.where(CostLayer.product_id == product_id)
@@ -739,7 +740,7 @@ async def consume_fifo_layers(
     if warehouse_id:
         q = q.where(CostLayer.warehouse_id == warehouse_id)
 
-    result = await db.execute(q)
+    result = await db.execute(q.execution_options(populate_existing=True))
     layers = list(result.scalars().all())
 
     remaining = qty_to_consume
@@ -757,8 +758,22 @@ async def consume_fifo_layers(
         remaining -= take
 
     await db.flush()
-    consumed = qty_to_consume - remaining
-    return (total_cost_consumed / consumed).quantize(Decimal("0.0001")) if consumed > 0 else Decimal("0")
+    return qty_to_consume - remaining, total_cost_consumed
+
+
+async def consume_fifo_layers(
+    db: AsyncSession,
+    *,
+    stock_type: StockType,
+    product_id: Optional[uuid.UUID],
+    material_id: Optional[uuid.UUID],
+    warehouse_id: Optional[uuid.UUID],
+    qty_to_consume: Decimal,
+) -> Decimal:
+    """Weighted average cost of the consumed quantity (see consume_fifo_value)."""
+    consumed, cost = await consume_fifo_value(db, stock_type=stock_type, product_id=product_id, material_id=material_id,
+                                              warehouse_id=warehouse_id, qty_to_consume=qty_to_consume)
+    return (cost / consumed).quantize(Decimal("0.0001")) if consumed > 0 else Decimal("0")
 
 
 # ── Inventory Valuation Report ─────────────────────────────────────────────────

@@ -469,12 +469,16 @@ async def run_calendar_sync(interval: float = 300.0) -> None:
                 except Exception:
                     await db.rollback()
                     log.warning("calendar subscription renewal failed", exc_info=True)
-                conns = (await db.execute(select(OAuthConnection).where(
-                    OAuthConnection.purpose == "calendar", OAuthConnection.status == "CONNECTED"))).scalars().all()
-                for conn in conns:
+                # M52.S01.T016: ids only; each connection is re-read for its turn (a rollback expires every loaded object)
+                conn_ids = list((await db.execute(select(OAuthConnection.id).where(
+                    OAuthConnection.purpose == "calendar", OAuthConnection.status == "CONNECTED"))).scalars())
+                for cid in conn_ids:
                     try:
+                        conn = await db.get(OAuthConnection, cid, populate_existing=True)
+                        if conn is None:
+                            continue
                         # M52.S01.T003: one worker per connection per pass (Google has no event idempotency key)
-                        got = (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext(:k))"), {"k": f"cal:{conn.id}"})).scalar()
+                        got = (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext(:k))"), {"k": f"cal:{cid}"})).scalar()
                         if not got:
                             await db.rollback()
                             continue
@@ -482,9 +486,9 @@ async def run_calendar_sync(interval: float = 300.0) -> None:
                         await db.commit()
                     except Exception as e:
                         await db.rollback()
-                        log.warning("calendar sync failed for connection %s", conn.id, exc_info=True)
+                        log.warning("calendar sync failed for connection %s", cid, exc_info=True)
                         try:
-                            fresh = await db.get(OAuthConnection, conn.id)
+                            fresh = await db.get(OAuthConnection, cid)
                             fresh.last_error = (str(e) if isinstance(e, (oauth.OAuthError, CalendarApiError))
                                                 else "Calendar sync failed.")[:500]
                             await db.commit()

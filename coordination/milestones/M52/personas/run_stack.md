@@ -12,7 +12,7 @@ export DATABASE_URL="postgresql+asyncpg://postgres:postgres@127.0.0.1:25432/m52_
 alembic upgrade head                      # m51_tmpl is at 0081; head had 0086 on 2026-11-27
 export M52_PERSONA_PASSWORD='<choose a 10+ char synthetic password>'   # same value in every shell below
 export M52_PERSONA_TOTP_SEED='<base32 secret, e.g. JBSWY3DPEHPK3PXP>'  # used by owner, admin and finance roles
-cd .. && python backend/scripts/seed_personas.py        # idempotent; re-run after changing the password
+cd .. && cd backend && python scripts/seed_personas.py && cd ..   # idempotent; RUN IT FROM backend/: the seed signs the media URL with SECRET_KEY, and the repo-root .env (read only when cwd is the root) holds a different key than the server started in backend/
 ```
 
 Re-seed whenever you change the password or TOTP seed (it re-applies both). Re-generate the matrix after any permission,
@@ -27,7 +27,7 @@ docker run -d --name m52walk-redis -p 127.0.0.1:46380:6379 redis:7-alpine
 cd backend
 export REDIS_URL="redis://127.0.0.1:46380/0" PROVIDER_EGRESS=local \
        BACKEND_CORS_ORIGINS='["http://localhost:3252","http://127.0.0.1:3252"]'
-python -m uvicorn app.main:app --port 8262 --host 127.0.0.1 &
+TRUSTED_PROXIES=127.0.0.1/32 python -m uvicorn app.main:app --port 8262 --host 127.0.0.1 &   # TRUSTED_PROXIES lets the public flows use one fake client address each (per-IP limits)
 
 cd ../frontend
 NEXT_DIST_DIR=.next-m52walk NEXT_PUBLIC_API_URL=http://localhost:8262 npx next dev --port 3252 &
@@ -72,27 +72,27 @@ What is automated (statuses: PASS, FAIL, BLOCKED, ACTION_VISIBLE_ONLY):
 - **Field/ESS shell**: tab count/order by capability, stop modes (check in, shelf, order, collect) open without submitting. Trip start, POD, M-Pesa STK, van stock, collection record: BLOCKED (need data and a submit).
 Not automated: locale text correctness and visual clipping (look at the JPEGs).
 
-## 3b. Full gate run: command and wall-clock estimate
+## 3b. Fixtures, flows, full gate run
+
+`seed_personas.py` now also creates (idempotent; ids/tokens written to `results/_ids.json` and `results/_tokens.json`, which the driver prefers over list discovery): an AdvancedBOM, a document, an NPD project, a draft payroll run, a campaign, promotion, segment, influencer, trade/brand spend, visit, social activity, ad record and a recipe, plus the public fixtures: a published KB article, an NPS link, 8 single-use CSAT survey links, a lead form (with consent text), a booking page, a published CMS site and page, and an approved CLEAN media object with a signed URL. Persona e-mails are `<key>@povu-demo.example.com`: `@povu-demo.test` is a reserved name that pydantic's `EmailStr` refuses in API responses, so the users and suppliers lists answered 500.
 
 ```bash
 cd frontend
-export E2E_BASE_URL=http://localhost:3252 E2E_API_URL=http://localhost:8262 M52_PERSONA_PASSWORD=... M52_PERSONA_TOTP_SEED=...
-python ../backend/scripts/seed_personas.py          # fresh single-use NPS link in results/_tokens.json
-node e2e/persona-matrix.mjs --persona all --locale en,sw,tr --viewport desktop,mobile --workers 6 --merge-matrix
-# interrupted? run it again: finished cells are skipped. Redo failures after fixes: add --retry
+export E2E_BASE_URL=http://localhost:3252 E2E_API_URL=http://localhost:8262 M52_PERSONA_PASSWORD=... M52_PERSONA_TOTP_SEED=... DATABASE_URL=postgresql://postgres:***@127.0.0.1:25432/m52_walk
+(cd ../backend && python scripts/seed_personas.py)            # fresh survey/NPS links
+node e2e/persona-matrix.mjs --flows --locale en,sw,tr --viewport desktop,mobile      # public flows -> results/_flows.json
+node e2e/persona-matrix.mjs --persona owner,admin,ceo,coo,cto,data_manager --locale en,sw,tr --viewport desktop,mobile --workers 4 --merge-matrix
+node e2e/persona-matrix.mjs --persona all --locale en,sw,tr --viewport desktop,mobile --workers 6 --merge-matrix     # resumable; add --retry after fixes
 ```
 
-Measured on this machine (warm `next dev`, 4 parallel jobs): 166 rows of one staff persona x locale x viewport took about 13 minutes, i.e. about 4.7 s per row per worker; the 5-persona tr proof (9 busy jobs, 1,062 cells) took 16 minutes; a retry pass over only failed/blocked rows took 3 minutes.
-The full matrix is about 10,000 runnable rows x 6 locale/viewport cells = about 60,000 cells.
-- `next dev`, 4 workers: about 60,000 x 4.7 s / 4 = **about 20 hours**. Not recommended.
-- Production build (`NEXT_DIST_DIR=.next-m52walk npx next build && npx next start --port 3252`), **6 workers**: **about 4-5 hours** (assumes pages load about 3x faster than dev; not measured, so check the first persona's rate and scale). Owner and the other wide roles are the long jobs; start with `--persona owner,admin,ceo,coo,cto,data_manager` so they do not end up last.
-- More than 6 workers on one Postgres/Redis and one Next server mostly adds renderer crashes (the driver re-opens a crashed tab and retries once, and records it if it crashes twice). If the gate allows it, shard by locale with `--locale sw` on a second stack for a near-linear speed-up.
-- Cells that stay BLOCKED by design: records that do not exist in the DB (BOM, documents, NPD, payroll runs, trade spend, visits), control labels not present in source, DENY actions with no ALLOW sighting, SSO/impersonation/company-member flows, booking/lead-form/CMS/chat/e-mail verification (no fixtures). Seed those records to turn them into PASS.
+`--flows` runs, per locale x viewport and with real pages and endpoints: the public CMS page, lead-form submit, booking (slot, confirm, then its manage link), survey answer (single use: a second answer is refused), public chat (session + message), signed media URL (tampered token 404), visitor e-mail verification (request, code read from the local `m51_visitor_mail_outbox` through `backend/scripts/m52_outbox_code.py`, wrong code, right code, replay), and SAML (BLOCKED: the fixture IdPs in `tests/provider_sim` are in-process ASGI simulators that only work through `provider_http.set_test_transport`). Run the owner first so DENY action rows have an ALLOW sighting (`results/_actions_seen.json`).
+
+Timing, measured here (sales_manager, 100 `nav:` rows, tr, desktop, 1 worker, warm servers, backend and Postgres local): `next dev` 298 s, `next build` + `next start` 274 s (258 s with the idle wait capped at 2.5 s). `next build` itself took 101 s. So production mode is only about 10% faster per row: the time is in the driver (route load, 6-button sweep, screenshot, login), not in compiling. About 2.6 s per row per worker; with 4 workers sharing one machine it degraded to about 4.7 s per row per worker on dev. The full matrix is about 60,000 cells: at 2.6 s and 6 workers that is **about 7 hours if workers scale linearly, 10-12 hours if they contend as they did on dev**. To cut it: run `--no-sweep` for sw and tr (the sweep is the largest cost and is language independent), keep the sweep for en, and shard personas across two machines.
 
 ## 4. Tear down
 
 ```bash
 docker rm -f m52walk-redis
-# stop uvicorn and next dev; rm -rf frontend/.next-m52walk
+# stop uvicorn and next dev/start; rm -rf frontend/.next-m52walk frontend/.next-m52prod
 # the DB: docker exec m49-gate-pg dropdb -U postgres m52_walk   (kept after the proof run so the gate can reuse it)
 ```

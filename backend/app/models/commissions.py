@@ -56,6 +56,7 @@ class TxnStatus(str, enum.Enum):
     PAID     = "PAID"
     REJECTED = "REJECTED"
     REVERSED = "REVERSED"
+    VOID_DUPLICATE = "VOID_DUPLICATE"   # M52.S01.T016: a duplicate found by migration 0086; kept as evidence, counted nowhere
 
 
 class PayoutStatus(str, enum.Enum):

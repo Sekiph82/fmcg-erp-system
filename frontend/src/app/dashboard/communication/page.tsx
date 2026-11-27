@@ -18,7 +18,8 @@ export default function CommunicationPage() {
     { key: "messages",      label: tx("Messages"),      permission: "hr.view",                content: <MessagesPage /> },
     { key: "chatter",       label: tx("Chatter"),       permission: "hr.view",                content: <ChatterPage /> },
     { key: "email",         label: tx("Email"),         permission: "integrations.view",       content: <EmailPage /> },
-    { key: "whatsapp",      label: tx("WhatsApp"),      permission: "integrations.view",       content: <WhatsAppPage /> },
+    { key: "whatsapp",      label: tx("WhatsApp"),      permission: "crm.view|marketing.view|sales.view",   // the API needs a crm, marketing or sales right
+            content: <WhatsAppPage /> },
     { key: "calls",         label: tx("Calls"),         permission: "sales.view",              content: <CallsPage /> },
     { key: "meetings",      label: tx("Meetings"),      permission: "sales.view",              content: <MeetingsPage /> },
     { key: "calendar",      label: tx("Calendar"),      permission: "hr.view",                content: <CalendarPage /> },

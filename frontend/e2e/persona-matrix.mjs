@@ -20,6 +20,7 @@
  */
 import { chromium } from "playwright";
 import { createHmac } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,6 +43,7 @@ const WORKERS = Number(opt("workers", "2"));
 const FILTER = opt("persona", "all");
 const SCREEN = opt("screen", "");
 const LIMIT = Number(opt("limit", "0"));
+const SETTLE_MS = Number(opt("settle-ms", "2500"));
 if (!PASSWORD) { console.error("M52_PERSONA_PASSWORD is required"); process.exit(2); }
 const VP = { desktop: { width: 1280, height: 800 }, mobile: { width: 375, height: 812 } };
 
@@ -69,6 +71,7 @@ function loginSpec(pid) {
   if (k === "portal") return { kind: "portal", email: d.email };
   if (k === "supplier") return { kind: "supplier", email: d.email };
   if (k === "staff_link" || k === "staff_perms" || k === "company_access") return { kind: "staff", username: d.username, twofa: false };
+  if (d.key === "mcp_client") return { kind: "staff", username: "m52_api_client_pat", twofa: false };   // the MCP token is minted by a staff login
   return { kind: "none" };
 }
 const needs2fa = (pid) => ["owner", "admin"].includes(pid.slice(2)) || matrix.personas[pid].rows.some((r) => r.id.endsWith("global:two_factor") && r.expect === "ALLOW");
@@ -135,8 +138,8 @@ const BOUNDARY_RE = /application error|a client-side exception|something went wr
 
 async function settle(page) {
   await page.waitForLoadState("domcontentloaded").catch(() => {});
-  await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
-  await sleep(400);
+  await page.waitForLoadState("networkidle", { timeout: SETTLE_MS }).catch(() => {});   // pages poll (notifications), so idle is rarely reached: cap the wait
+  await sleep(250);
 }
 
 async function mainText(page) {
@@ -225,7 +228,7 @@ async function checkDeny(page, pid, row, url, screen) {
       const denied = await page.getByTestId("access-denied").count();
       if (!left && !denied) {
         const txt = (await mainText(page)).slice(0, 200).replace(/\s+/g, " ");
-        if (/not found|bulunamad|haikupatikana|hakuna|does not exist|yok/i.test(txt) && url.includes("0000-4000-8000")) why.push("not-found state for the fake id (no data shown; the guard is not what refused it)");
+        if (/not found|bulunamad|haikupatikana|hakuna|does not exist|yok/i.test(txt)) why.push("not-found state (the API refused, no data shown; the page shows it before its own permission gate)");
         else if (txt.length < 5 && url.includes("0000-4000-8000")) why.push("blank page for the fake id (no data shown)");
         else { status = "FAIL"; why.push("route rendered for a DENY row: " + txt); }
       }
@@ -333,12 +336,13 @@ async function resolveId(page, pattern) {
 async function actionRow(page, pid, r, url, locale, vpName) {
   const t0 = Date.now(); const hint = r.controls?.find((c) => c.hint)?.hint;
   const base = (st, why, extra = {}) => ({ status: st, why: why ? [why] : [], ms: Date.now() - t0, ...extra });
-  if (!hint) return base("BLOCKED", "no visible label next to the guard in source; verify by hand (file:line in matrix controls)");
+  if (!hint) return base("BLOCKED", "no label or data-testid next to the guard in source (listed in MATRIX.md: action guards without label)");
   if (r.expect === "CHECK") return base("BLOCKED", "permission is a runtime expression");
-  const screenKey = `${r.screen}|${hint}|${vpName}`;
+  const screenKey = `${r.screen}|${hint}`;   // a label seen on desktop counts for mobile too
   if (page.url().indexOf(url.split("?")[0]) < 0 || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); } catch { /* checked below */ } }
-  const label = tr(locale, hint);
-  const loc = page.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label });
+  const isTid = hint.startsWith("testid:");
+  const label = isTid ? hint.slice(7) : tr(locale, hint);
+  const loc = isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label });
   const n = await loc.count();
   let visible = 0, enabled = 0, firstEnabled = null;
   for (let i = 0; i < Math.min(n, 8); i++) {
@@ -351,7 +355,7 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   if (r.expect === "ALLOW") {
     if (!enabled) return base("BLOCKED", visible ? "label found but disabled (may need data or a selected row)" : `label "${label}" not found on the screen (hint may be a heading, or the control sits behind another click)`);
     SEEN[screenKey] = true;
-    if (SKIP_RE.test(label)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked");
+    if (!isTid && SKIP_RE.test(label)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked");
     const sw = await sweepOne(page, loc.nth(firstEnabled));
     return base(sw.opened ? "PASS" : "ACTION_VISIBLE_ONLY", sw.opened ? "" : "visible and enabled; click opened no dialog/form (direct action or navigation), nothing submitted", { opened: sw.opened, mutationsAborted: sw.blocked });
   }
@@ -495,11 +499,12 @@ async function fieldRow(page, spec, r, ctx) {
 async function publicRow(browser, r, locale, vpName) {
   const m = /\|pub:(.*)$/.exec(r.id); if (!m) return null; const t0 = Date.now();
   let route = m[1].replace(/\s*\(.*\)\s*$/, "");
+  if (r.expect === "ALLOW" && (route === "/portal" || route === "/kb/members")) return { status: "BLOCKED", why: [`${route} needs a signed-in portal session: covered by the portal personas`], ms: 0 };
   const c = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
   await c.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
   const page = await c.newPage(); let res;
   try {
-    if (/\[[^\]]+\]/.test(route)) { const t = TOKENS[route.replace(/\/\[\[?\.\.\.[^\]]+\]\]?/, "")] || TOKENS[route]; if (!t) { await c.close(); return { status: "BLOCKED", why: [`no synthetic token/slug for ${route} (seed_personas.py creates /kb/[slug] and /nps/[token] only)`], ms: 0 }; } route = t; }
+    if (/\[[^\]]+\]/.test(route)) { const t = TOKENS[route.replace(/\/\[\[?\.\.\.[^\]]+\]\]?/, "")] || TOKENS[route]; if (!t) { await c.close(); return { status: "BLOCKED", why: [`no synthetic token/slug for ${route} (seeded: /kb, /nps, /survey, /forms, /book, /site; not seeded: document/quote links, deal plans, payment links, pack QR codes, business cards, landing pages)`], ms: 0 }; } route = t; }
     if (r.expect === "ALLOW") res = await checkAllow(page, "pub", r, route, { sweepEnabled: false }, { sweep: false });
     else {
       route = route.replace(/<[^>]+>/g, "m52-no-such-token");
@@ -523,21 +528,44 @@ async function tokenRow(page, spec, r, ctx) {
   const call = async (method, url, headers, data) => (await page.request.fetch(API + url, { method, headers: { "Content-Type": "application/json", ...(headers || {}) }, data: data ? JSON.stringify(data) : undefined }));
   const out = (ok, why) => ({ status: ok ? "PASS" : "FAIL", why: ok ? [] : [why], ms: Date.now() - t0 });
   if (key === "api_client_pat" || key === "mcp_client" || key === "addin_user") {
-    if (key === "mcp_client") return { status: "BLOCKED", why: ["mcp_client has no login of its own; the token is minted by api_client_pat (covered in that persona's rows)"], ms: 0 };
+    if (key === "mcp_client" && sid === "deny:mcp_without_token") { const x = await page.request.post(API + "/api/v1/public/mcp", { data: { jsonrpc: "2.0", id: 1, method: "tools/list" }, headers: { "Content-Type": "application/json" } }); const y = await (await page.context().browser().newContext()).request.post(API + "/api/v1/public/mcp", { data: { jsonrpc: "2.0", id: 1, method: "tools/list" }, headers: { "Content-Type": "application/json" } }); return out([401, 403].includes(y.status()), `no token answered ${y.status()}`); }
     const scope = key === "addin_user" ? "crm.addin" : "mcp.read";
     const mk = await call("POST", "/api/v1/access-tokens", { Origin: BASE }, { name: "m52 walk " + Date.now(), scopes: [scope], days: 1 });
     if (mk.status() !== 201) return out(false, `token create answered ${mk.status()}`);
     const tok = (await mk.json()).token; const id = (await mk.json()).id;
     let res;
     if (sid === "act:create_pat") res = out(!!tok && tok.length > 20, "no token returned");
-    else if (sid === "act:api_call_with_pat" && key === "api_client_pat") { const x = await call("POST", "/api/v1/mcp", { Authorization: "Bearer " + tok }, { jsonrpc: "2.0", id: 1, method: "tools/list" }); res = out(x.status() === 200, `mcp with token answered ${x.status()}`); }
+    else if ((sid === "act:api_call_with_pat" && key === "api_client_pat") || (sid === "act:mcp_session" && key === "mcp_client")) { const x = await call("POST", "/api/v1/public/mcp", { Authorization: "Bearer " + tok }, { jsonrpc: "2.0", id: 1, method: "tools/list" }); res = out(x.status() === 200, `mcp with token answered ${x.status()}`); }
     else if (sid === "deny:pat_outside_scope") { const x = await page.context().request.fetch(API + "/api/v1/products", { headers: { Authorization: "Bearer " + tok, Cookie: "" } }); const y = await (await page.context().browser().newContext()).request.get(API + "/api/v1/products", { headers: { Authorization: "Bearer " + tok } }); res = out([401, 403].includes(y.status()), `general API with a PAT answered ${y.status()}`); }
-    else if (sid === "act:log_email_to_crm" || sid === "route:authorize") res = key === "addin_user" && sid === "act:log_email_to_crm" ? await (async () => { const x = await call("GET", "/api/v1/crm-addin/whoami", { Authorization: "Bearer " + tok, "X-Addin-Host": "gmail" }); return out(x.status() === 200, `add-in whoami answered ${x.status()}`); })() : null;
-    else if (sid === "deny:no_crm_right") { const x = await call("GET", "/api/v1/crm-addin/whoami", { Authorization: "Bearer bad-token", "X-Addin-Host": "gmail" }); res = out([401, 403].includes(x.status()), `invalid token answered ${x.status()}`); }
+    else if (sid === "act:log_email_to_crm" || sid === "route:authorize") res = key === "addin_user" && sid === "act:log_email_to_crm" ? await (async () => { const x = await call("GET", "/api/v1/public/crm-addin/whoami", { Authorization: "Bearer " + tok, "X-Addin-Host": "gmail" }); return out(x.status() === 200, `add-in whoami answered ${x.status()}`); })() : null;
+    else if (sid === "deny:no_crm_right") { const x = await call("GET", "/api/v1/public/crm-addin/whoami", { Authorization: "Bearer bad-token", "X-Addin-Host": "gmail" }); res = out([401, 403].includes(x.status()), `invalid token answered ${x.status()}`); }
     await call("DELETE", `/api/v1/access-tokens/${id}`, { Origin: BASE });
     return res;
   }
-  if (key === "impersonating_admin" || key === "sso_user" || key.startsWith("company_member")) return { status: "BLOCKED", why: ["needs a second user / IdP simulator / company scoped data; walk by hand"], ms: 0 };
+  if (key === "impersonating_admin") {
+    const list = await (await call("GET", "/api/v1/users?limit=200", {})).json().catch(() => []);
+    const arr = Array.isArray(list) ? list : (list.items || list.users || []);
+    const target = arr.find((u) => u.username === "m52_field_rep_foot");
+    if (!target) return { status: "BLOCKED", why: ["target user not found through /users"], ms: 0 };
+    if (sid === "act:start_impersonation") {
+      const st = await call("POST", "/api/v1/impersonation/start", { Origin: BASE }, { user_id: target.id, reason: "M52 support walkthrough: check the picker's menu", minutes: 5 });
+      if (st.status() !== 200) return out(false, `start answered ${st.status()} ${(await st.text()).slice(0, 100)}`);
+      await page.goto(BASE + "/dashboard", { waitUntil: "domcontentloaded" }); await settle(page);
+      const bar = await page.evaluate(() => /impersonat|support session|oturum|msaada/i.test(document.body.innerText)).catch(() => false);
+      await call("POST", "/api/v1/impersonation/end", { Origin: BASE });   // back to the admin: only the admin may read the audit list
+      const sess = await (await call("GET", "/api/v1/impersonation/sessions", {})).json().catch(() => []);
+      const rows = Array.isArray(sess) ? sess : (sess.items || sess.sessions || []);
+      const audited = rows.some((x) => x.target === "m52_field_rep_foot" && x.actor === "m52_impersonating_admin" && x.reason);
+      return out(bar && audited, `banner visible=${bar}; session listed (audited)=${audited}`);
+    }
+    if (sid === "act:end_impersonation") {
+      const e = await call("POST", "/api/v1/impersonation/end", { Origin: BASE }); const s2 = await (await call("GET", "/api/v1/impersonation/status", {})).json().catch(() => ({}));
+      return out(e.status() === 200 && !s2.active, `end answered ${e.status()}, active=${s2.active}`);
+    }
+    if (sid === "deny:impersonate_superuser") { const me = await (await call("GET", "/api/v1/auth/me", {})).json(); const x = await call("POST", "/api/v1/impersonation/start", { Origin: BASE }, { user_id: me.id, reason: "M52 self-impersonation must be refused", minutes: 5 }); return out([400, 403, 409, 422].includes(x.status()), `impersonating yourself answered ${x.status()} (no superuser exists in the seed to test that exact case)`); }
+  }
+  if (key === "sso_user") return { status: "BLOCKED", why: ["needs the SAML/OIDC fixture IdP (in-process simulator in tests/provider_sim); not reachable from a separate server"], ms: 0 };
+  if (key.startsWith("company_member")) return { status: "BLOCKED", why: ["membership only narrows write access per company, but the seeded persona holds no company.edit, so the permission refuses before membership matters; needs a mid-level role plus two companies to tell them apart"], ms: 0 };
   if (key === "pos_cashier") {
     if (sid === "route:pos") return await checkAllow(page, ctx.pid, r, "/dashboard/pos", ctx, { sweep: true });
     if (sid === "deny:finance") return await checkDeny(page, ctx.pid, r, "/dashboard/finance", null);
@@ -554,6 +582,7 @@ async function runJob(browser, pid, locale, vpName, results) {
   const GLOBAL_OK = ["global:login", "global:home", "global:menu", "global:two_factor", "global:locale_switch", "global:logout_session", "global:offline"];
   let wantRows = persona.rows.filter((r) => r.expect !== "NOT_APPLICABLE").filter((r) => !SCREEN || r.id.includes(SCREEN))
     .filter((r) => !r.id.includes("|global:") || GLOBAL_OK.some((g) => r.id.endsWith(g)));
+  if (extDefs[pid]?.key === "mcp_client") wantRows = wantRows.filter((r) => /\|special:/.test(r.id));   // it signs in as api_client_pat only to mint a token: the staff shell rows are not its own
   const order = (r) => (r.id.endsWith("global:logout_session") ? 3 : r.id.endsWith("global:locale_switch") ? 2 : r.id.endsWith("global:offline") ? 1 : 0);
   wantRows = wantRows.map((r, i) => [r, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map((x) => x[0]);
   const todo = wantRows.filter((r) => { const prev = store.cells[`${r.id}|${cellKey}`]; if (flag("force") || !prev) return true; if (flag("retry") && prev.status !== "PASS" && prev.status !== "ACTION_VISIBLE_ONLY") return true; return false; });
@@ -574,6 +603,7 @@ async function runJob(browser, pid, locale, vpName, results) {
   let n = 0;
   for (const r of rows) {
     let cx = null, res = null, shot = null; const rid = r.id.split("|").slice(1).join("|");
+    if (spec.kind === "none" && !/\|pub:/.test(r.id)) { save(r, { status: "BLOCKED", why: ["no login: this persona has none (its link or session is created by the flow it describes)"], ms: 0 }); continue; }
     for (let attempt = 0; attempt < 2; attempt++) {
     cx = { pid, locale, sweepEnabled: !flag("no-sweep") && r.expect === "ALLOW", sweepInfo: null };
     res = null; shot = null;
@@ -634,7 +664,143 @@ async function runJob(browser, pid, locale, vpName, results) {
   return { pid, locale, vpName, ran: n, ...stats };
 }
 
+// ---------------------------------------------------------------- public flows (run with --flows): real pages and endpoints, synthetic data, local mode
+
+async function runFlows(browser, locale, vpName) {
+  const out = shared.read("_flows.json", {});
+  const mkCtx = async () => {
+    // each flow gets its own client address (needs the backend started with TRUSTED_PROXIES=127.0.0.1/32): the per-IP public limits then never mix runs
+    globalThis.__ipn = (globalThis.__ipn || 0) + 1;
+    const c = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile", extraHTTPHeaders: { "X-Forwarded-For": `10.52.${Math.floor(Math.random() * 200) + 1}.${globalThis.__ipn % 250 + 1}` } });
+    await c.addInitScript((l) => { try { localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
+    return c;
+  };
+  const rand = (n) => Array.from({ length: n }, () => "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]).join("");
+  async function flow(name, fn) {
+    const key = `${locale}.${vpName}.${name}`;
+    if (!flag("force") && out[key] && ["PASS"].includes(out[key].status)) return;
+    const t0 = Date.now(); const c = await mkCtx(); const page = await c.newPage(); page.setDefaultTimeout(20000);
+    const col = await collect(page); let res;
+    const attempt = async () => { try { return await fn(page, c); } catch (e) { return { ok: false, note: "exception: " + String(e.message).slice(0, 200) }; } };
+    res = await attempt();
+    if (/429/.test(res.note || "")) { await sleep(65000); res = await attempt(); }   // the public endpoints rate-limit per IP (working as designed): wait out the window once
+    col.stop();
+    const net = col.net.filter((n) => !/^40[134]\b/.test(n) || res.expect4xx === false);
+    let status = res.status || (res.ok ? "PASS" : "FAIL");
+    if (status === "PASS" && col.errs.length) { status = "FAIL"; res.note = (res.note || "") + " uncaught: " + col.errs[0]; }
+    if (status === "PASS" && net.some((n) => /^5\d\d/.test(n))) { status = "FAIL"; res.note = (res.note || "") + " server error: " + net[0]; }
+    out[key] = { status, note: res.note || "", ms: Date.now() - t0 };
+    await c.close();
+    shared.write("_flows.json", out); console.log(JSON.stringify({ flow: key, ...out[key] }));
+  }
+  const T = (p) => TOKENS[p];
+
+  await flow("cms_public_page", async (page) => {
+    const u = T("/site/[key]/[locale]"); if (!u) return { status: "BLOCKED", note: "no CMS site fixture (re-run seed_personas.py)" };
+    const r = await page.goto(BASE + u.replace(/\/en$/, "/" + locale), { waitUntil: "domcontentloaded" }); await settle(page);
+    const body = await page.evaluate(() => document.body.innerText);
+    return { ok: /POVU makes dish soap/i.test(body), note: `status ${r?.status()} text ${body.slice(0, 80).replace(/\s+/g, " ")}` };
+  });
+  await flow("lead_form_submit", async (page) => {
+    const u = T("/forms/[slug]"); if (!u) return { status: "BLOCKED", note: "no lead form fixture" };
+    await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
+    await page.locator('input[name=company_name]').fill("POVU Demo Duka " + rand(4));
+    await page.locator('input[name=contact_person_name]').fill("Amina Test");
+    await page.locator('input[name=contact_email]').fill(`lead-${rand(6)}@example.com`);
+    await page.locator('textarea[name=message]').fill("Interested in POVU dish soap for my shop.");
+    const cb = page.locator('input[name=consent]'); if (await cb.count()) await cb.check();
+    const [resp] = await Promise.all([page.waitForResponse((r) => /\/submit$/.test(r.url()), { timeout: 20000 }), page.locator('button[type=submit]').click()]);
+    return { ok: resp.status() === 202, note: `submit answered ${resp.status()} ${resp.status() === 202 ? "" : (await resp.text()).slice(0, 220)}` };
+  });
+  await flow("booking_page", async (page) => {
+    const u = T("/book/[slug]"); if (!u) return { status: "BLOCKED", note: "no booking page fixture" };
+    await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
+    const tabs = page.locator('[role=tab]'); const nTabs = await tabs.count();
+    if (!nTabs) return { ok: false, note: "no available day shown" };
+    let picked = false;
+    for (let i = 0; i < Math.min(nTabs, 5) && !picked; i++) {
+      await tabs.nth(i).click(); await sleep(800);
+      const slot = page.locator("main button, button").filter({ hasText: /\d{1,2}:\d{2}/ }).first();
+      if (await slot.count()) { await slot.click(); picked = true; }
+    }
+    if (!picked) return { ok: false, note: "no slot offered in the first days (weekday/hours)" };
+    await page.locator('input[name=name]').fill("Test Distributor");
+    await page.locator('input[name=email]').fill(`book-${rand(6)}@example.com`);
+    const cb = page.locator('input[name=consent]'); if (await cb.count()) await cb.check();
+    const [resp] = await Promise.all([page.waitForResponse((r) => /\/public\/book\//.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("form button").last().click()]);
+    const jb = await resp.json().catch(() => ({}));
+    const mt = jb.manage_token || jb.token || String(jb.manage_url || jb.manage_link || "").split("/").pop();
+    if (mt) { TOKENS["/book/manage/[token]"] = `/book/manage/${mt}`; shared.write("_tokens.json", TOKENS); }
+    return { ok: [200, 201, 202].includes(resp.status()), note: `booking answered ${resp.status()}; manage link ${mt ? "returned" : "NOT returned (keys: " + Object.keys(jb).join(",") + ")"}` };
+  });
+  await flow("booking_manage_link", async (page) => {
+    const u = TOKENS["/book/manage/[token]"]; if (!u) return { status: "BLOCKED", note: "the booking flow returned no manage token" };
+    await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
+    const body = await page.evaluate(() => document.body.innerText);
+    const api = await page.request.get(API + "/api/v1/public/book/manage/" + u.split("/").pop());
+    const bad = await page.request.get(API + "/api/v1/public/book/manage/m52-no-such-token");
+    return { ok: body.length > 40 && api.status() === 200 && [404, 410].includes(bad.status()), note: `page text ${body.length} chars; manage API ${api.status()}; unknown token ${bad.status()}` };
+  });
+  await flow("survey_answer", async (page) => {
+    const list = T("survey:list") || []; const u = list[(globalThis.__sv = (globalThis.__sv ?? -1) + 1)] || null; if (!u) return { status: "BLOCKED", note: "no unused survey token left (re-run seed_personas.py)" };
+    await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
+    const scores = page.locator("button[aria-label]").filter({ hasNotText: /^$/ });
+    const n = await scores.count(); if (n < 3) return { ok: false, note: `only ${n} score buttons` };
+    await scores.nth(Math.min(4, n - 3)).click();
+    const [resp] = await Promise.all([page.waitForResponse((r) => /\/public\/survey/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("button.bg-indigo-600").last().click()]);
+    // single use: the same link must now be refused
+    const again = await page.request.post(resp.url(), { data: { score: 3 }, headers: { "Content-Type": "application/json", Origin: BASE } });
+    return { ok: resp.status() === 200 && [400, 404, 409, 410].includes(again.status()), note: `answer ${resp.status()}; a second answer on the used link got ${again.status()}` };
+  });
+  await flow("public_chat", async (page) => {
+    await page.goto(BASE + "/chat", { waitUntil: "load" }); await settle(page);
+    const inputs = page.locator("input:not([type=checkbox]):not([aria-hidden])");
+    if (!(await inputs.count())) return { ok: false, note: "no start form (public chat disabled?)" };
+    await inputs.nth(0).fill("Amina Test"); if ((await inputs.count()) > 1) await inputs.nth(1).fill(`chat-${rand(6)}@example.com`);
+    const cb = page.locator("input[type=checkbox]"); if (await cb.count()) await cb.first().check();
+    const [resp] = await Promise.all([page.waitForResponse((r) => /\/sessions$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("button.bg-indigo-600, button[type=submit]").first().click()]);
+    if (resp.status() !== 201 && resp.status() !== 200) return { ok: false, note: `session start answered ${resp.status()}` };
+    const box = page.locator("input:not([type=checkbox]):not([aria-hidden]), textarea").last();
+    await box.fill("Do you sell dish soap refills?");
+    const [msg] = await Promise.all([page.waitForResponse((r) => /\/messages/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), box.press("Enter")]);
+    return { ok: [200, 201].includes(msg.status()), note: `session ${resp.status()}, message ${msg.status()}` };
+  });
+  await flow("signed_media_url", async (page) => {
+    const tok = T("media:signed"); if (!tok) return { status: "BLOCKED", note: "no media fixture" };
+    const ok = await page.request.get(`${API}/api/v1/public/media-files/${tok}`);
+    const bad = await page.request.get(`${API}/api/v1/public/media-files/${tok.slice(0, -3)}xyz`);
+    const ct = ok.headers()["content-type"] || "";
+    return { ok: ok.status() === 200 && /image\/png/.test(ct) && bad.status() === 404, note: `signed ${ok.status()} ${ct}; tampered ${bad.status()}` };
+  });
+  await flow("visitor_email_verification", async (page) => {
+    const visitor = "m52v" + rand(20), session = "m52s" + rand(20), email = `visitor-${rand(6)}@example.com`;
+    const post = (p, d) => page.request.post(API + "/api/v1/public/visitor-verify" + p, { data: d, headers: { "Content-Type": "application/json", Origin: BASE } });
+    const r1 = await post("/request", { visitor, session, email, consent: true, locale });
+    if (r1.status() !== 200) return { ok: false, note: `request answered ${r1.status()}` };
+    let code = "";
+    try { code = execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_outbox_code.py"), email], { env: process.env, encoding: "utf8", timeout: 30000 }).trim(); } catch (e) { return { ok: false, note: "outbox helper failed: " + String(e.message).slice(0, 120) }; }
+    if (!/^\d{6}$/.test(code)) return { ok: false, note: "no 6-digit code in the local outbox" };
+    const wrong = await post("/confirm", { visitor, session, code: code === "000000" ? "111111" : "000000", email });
+    const r2 = await post("/confirm", { visitor, session, code, email });
+    const j2 = await r2.json().catch(() => ({}));
+    const replay = await post("/confirm", { visitor, session, code, email });
+    const j3 = await replay.json().catch(() => ({}));
+    const verified = (j2.status || j2.verified) && !/ERROR|INVALID|REFUSED/i.test(JSON.stringify(j2));
+    return { ok: r2.status() === 200 && !!verified, note: `request 200; wrong code ${wrong.status()}; right code ${r2.status()} ${JSON.stringify(j2).slice(0, 80)}; replay ${replay.status()} ${JSON.stringify(j3).slice(0, 60)}` };
+  });
+  await flow("saml_sso", async () => ({ status: "BLOCKED", note: "SAML/OIDC fixture IdPs (tests/provider_sim) are in-process ASGI simulators wired in through provider_http.set_test_transport; they cannot be reached from a separate uvicorn without mounting a simulator and creating the SSO configuration rows" }));
+}
+
 async function main() {
+  if (flag("flows")) {
+    const b = await chromium.launch();
+    for (const l of LOCALES) for (const v of VIEWPORTS) {
+      // the public endpoints allow only a few submissions per IP and hour (working as designed): clear the throwaway Redis between runs
+      if (process.env.M52_REDIS_CONTAINER) { try { execFileSync("docker", ["exec", process.env.M52_REDIS_CONTAINER, "redis-cli", "flushall"]); } catch { /* not available */ } }
+      await runFlows(b, l, v);
+    }
+    await b.close(); return;
+  }
   const ids = personaIds();
   if (!ids.length) { console.error("no persona matches", FILTER); process.exit(2); }
   const browser = await chromium.launch();

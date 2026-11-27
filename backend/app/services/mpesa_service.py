@@ -109,6 +109,16 @@ async def handle_callback(
     if not tx:
         raise HTTPException(404, f"No pending transaction for CheckoutRequestID {checkout_request_id}")
 
+    # M52.S01.T016: idempotent with the status-query tick and with callback replays. A COMPLETED transaction never changes again
+    # (a replayed or late failing callback used to flip it to FAILED); a replayed success may only add the receipt it did not have.
+    if tx.status == MpesaTxStatus.COMPLETED:
+        if result_code == 0 and mpesa_receipt_number and not tx.mpesa_reference:
+            tx.mpesa_reference = mpesa_receipt_number
+            so = (await db.execute(select(SalesOrder).where(SalesOrder.id == tx.so_id).with_for_update())).scalar_one()
+            so.mpesa_reference = so.mpesa_reference or mpesa_receipt_number
+            await db.flush()
+        return tx
+
     tx.result_code = result_code
     tx.result_description = result_description
 
@@ -157,6 +167,41 @@ async def handle_callback(
 
     await db.flush()
     await db.refresh(tx)
+    return tx
+
+
+async def settle_so_total(db: AsyncSession, so_id: uuid.UUID) -> None:
+    """Upgrade the order to PAID when its completed M-Pesa payments cover the order total (what the callback endpoint does)."""
+    from sqlalchemy.orm import selectinload
+    so = (await db.execute(select(SalesOrder).options(selectinload(SalesOrder.lines)).where(SalesOrder.id == so_id))).scalar_one_or_none()
+    if so is not None and so.lines:
+        total = sum(l.ordered_quantity * l.unit_price * (1 - l.discount_pct) * (1 + l.tax_rate) for l in so.lines)
+        await recalculate_payment_status(db, so, Decimal(str(total)))
+
+
+async def query_status(db: AsyncSession, tx_id: uuid.UUID) -> MpesaTransaction:
+    """M52.S01.T016 reconcile one sales-order STK push through the official Daraja STK Push Query
+    (POST /mpesa/stkpushquery/v1/query, via provider_client). Same settlement path as the callback, so a callback arriving before,
+    after or during the query changes nothing twice. A push that is still being processed (Daraja answers 500.001.1001) stays PENDING."""
+    tx = (await db.execute(select(MpesaTransaction).where(MpesaTransaction.id == tx_id).with_for_update()
+                           .execution_options(populate_existing=True))).scalar_one_or_none()
+    if tx is None:
+        raise HTTPException(404, "Transaction not found")
+    if tx.status != MpesaTxStatus.PENDING or not tx.mpesa_request_id:
+        return tx
+    resp = await _daraja._query_stk_status(tx.mpesa_request_id)
+    try:
+        code = int(resp.get("ResultCode", -1))
+    except (TypeError, ValueError):
+        code = -1
+    if "error" in resp or code < 0:
+        return tx                                       # still processing, or the query itself failed: try again later
+    await handle_callback(db, tx.mpesa_request_id, code, str(resp.get("ResultDesc", ""))[:500], None, tx.amount)
+    if code in (17, 1032, 1037):
+        tx.status = MpesaTxStatus.CANCELLED
+    elif code == 0:
+        await settle_so_total(db, tx.so_id)
+    await db.flush()
     return tx
 
 

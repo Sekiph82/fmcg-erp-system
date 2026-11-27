@@ -161,12 +161,15 @@ async def run_pending(interval: float = 60.0) -> None:
                                              .order_by(CallLog.id).limit(1).with_for_update(skip_locked=True))).scalars().first()
                     if call is None:
                         break
-                    seen.append(call.id)
+                    cid = call.id
+                    seen.append(cid)
                     try:
                         await process(db, call)
                     except asyncio.CancelledError:
                         raise
                     except Exception as e:
+                        await db.rollback()                       # M52.S01.T016: a failed statement poisons the txn; expire, then re-read by id
+                        call = await db.get(CallLog, cid, populate_existing=True)
                         call.transcription_attempts = (call.transcription_attempts or 0) + 1
                         call.transcription_error = e.__class__.__name__
                         if call.transcription_attempts >= MAX_ATTEMPTS:

@@ -47,15 +47,15 @@ async def process_approved_return(db, ret: ReturnOrder, user_id: uuid.UUID):
     if not check["ok"]:
         raise HTTPException(422, f"Return cannot be credited: {check['issues']}")
     invs = (await db.execute(select(Invoice).where(Invoice.so_id == ret.original_so_id, Invoice.status != InvoiceStatus.CANCELLED)
-                             .order_by(Invoice.invoice_date, Invoice.created_at).with_for_update())).scalars().all()
-    inv_lines = {}
+                             .order_by(Invoice.invoice_date, Invoice.created_at, Invoice.id).with_for_update())).scalars().all()
+    inv_lines: dict = {}        # product -> [(invoice, invoice line)] oldest invoice first
     for inv in invs:
-        for il in (await db.execute(select(InvoiceLine).where(InvoiceLine.invoice_id == inv.id))).scalars():
-            inv_lines.setdefault(il.product_id, (inv, il))
+        for il in (await db.execute(select(InvoiceLine).where(InvoiceLine.invoice_id == inv.id).order_by(InvoiceLine.id))).scalars():
+            inv_lines.setdefault(il.product_id, []).append((inv, il))
     subtotal = tax = Decimal("0")
     invoice = None
     for line in ret.lines:
-        hit = inv_lines.get(line.product_id)
+        hit = await _pick_invoice_line(db, line, inv_lines.get(line.product_id) or [])
         if hit is None:
             raise HTTPException(422, "Returned product is not on an invoice of the original order")
         if invoice is not None and hit[0].id != invoice.id:
@@ -66,6 +66,12 @@ async def process_approved_return(db, ret: ReturnOrder, user_id: uuid.UUID):
         tax += (net * Decimal(il.tax_rate or 0)).quantize(Q)
     total = subtotal + tax
     outstanding = invoice.total_amount - invoice.paid_amount
+    if outstanding < total <= outstanding + Decimal("0.05"):    # per-line rounding of several partial returns: never above what is owed
+        tax = max(tax - (total - outstanding), Decimal("0"))
+        total = subtotal + tax
+        if total > outstanding:
+            subtotal -= total - outstanding
+            total = outstanding
     if total > outstanding:
         raise HTTPException(422, f"Credit {total} exceeds the {outstanding} still outstanding on {invoice.invoice_no}; "
                                  "refund the customer instead (not modelled)")
@@ -91,17 +97,33 @@ async def process_approved_return(db, ret: ReturnOrder, user_id: uuid.UUID):
     invoice.status = (InvoiceStatus.PAID if invoice.total_amount - invoice.paid_amount <= Decimal("0.005")
                       else InvoiceStatus.PARTIALLY_PAID)
     ret.credit_note_no = cn_no
-    await _restock(db, ret, user_id)
+    await _restock(db, ret, user_id, invoice)
     ret.status = ReturnStatus.PROCESSED
     await db.flush()
     return cn_no
 
 
-async def _restock(db, ret: ReturnOrder, user_id: uuid.UUID):
+async def _pick_invoice_line(db, line, candidates):
+    """The invoice line a returned line credits: the invoice of the shipment the returned lot went out on; otherwise the oldest
+    invoice that still has an outstanding balance (then the oldest). Deterministic: candidates are ordered by date, creation, id."""
+    if not candidates:
+        return None
+    if line.lot_id:
+        for inv, il in candidates:
+            if inv.shipment_id and (await db.execute(select(ShipmentLine.id).where(
+                    ShipmentLine.shipment_id == inv.shipment_id, ShipmentLine.product_id == line.product_id,
+                    ShipmentLine.lot_id == line.lot_id).limit(1))).first():
+                return inv, il
+    return next(((i, l) for i, l in candidates if i.total_amount - i.paid_amount > 0), candidates[0])
+
+
+async def _restock(db, ret: ReturnOrder, user_id: uuid.UUID, invoice=None):
     from app.services.inventory_service import create_cost_layer
     from app.services.sales_service import _active_posting_rule, _post_sales_journal
 
-    ship = (await db.execute(select(Shipment).where(Shipment.so_id == ret.original_so_id).order_by(Shipment.created_at))).scalars().first()
+    ship = await db.get(Shipment, invoice.shipment_id) if invoice is not None and invoice.shipment_id else None   # the credited shipment
+    if ship is None:
+        ship = (await db.execute(select(Shipment).where(Shipment.so_id == ret.original_so_id).order_by(Shipment.created_at, Shipment.id))).scalars().first()
     if ship is None:
         return
     cost_total = Decimal("0")
@@ -109,7 +131,7 @@ async def _restock(db, ret: ReturnOrder, user_id: uuid.UUID):
         if line.condition != ReturnCondition.RESALEABLE:
             continue
         sl = (await db.execute(select(ShipmentLine).join(Shipment, Shipment.id == ShipmentLine.shipment_id)
-                               .where(Shipment.so_id == ret.original_so_id, ShipmentLine.product_id == line.product_id))).scalars().first()
+                               .where(Shipment.id == ship.id, ShipmentLine.product_id == line.product_id))).scalars().first()
         lot_id = line.lot_id or (sl.lot_id if sl else None)
         quarantine = (line.return_reason or ret.reason) == ReturnReason.QUALITY_ISSUE
         qty = Decimal(line.quantity)

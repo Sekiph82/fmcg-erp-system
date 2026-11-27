@@ -69,6 +69,29 @@ async def _van_for_actor(db: AsyncSession, user, van_id: UUID):
     return v
 
 
+class _audited:
+    """Async context manager: runs the action FIRST and writes the audit entry afterwards with its outcome (SUCCESS / FAILED + the
+    HTTP status or exception class), so a refused or failing action is never logged as if it had happened (M52.S01.T016)."""
+
+    def __init__(self, user, event: str, van=None, target_type: str = "van", target_id=None, **details):
+        from types import SimpleNamespace
+        # plain copies NOW: a failed action rolls back and expires the ORM objects, and the audit write must not touch them
+        snap = SimpleNamespace(id=getattr(van, "id", None), van_code=getattr(van, "van_code", None)) if van is not None else None
+        self.args = (SimpleNamespace(id=getattr(user, "id", None), email=getattr(user, "email", None), full_name=getattr(user, "full_name", None)),
+                     event, snap, target_type, target_id)
+        self.details = details
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, et, ev, tb):
+        det = {**self.details, "outcome": "SUCCESS" if et is None else "FAILED"}
+        if et is not None:
+            det["error"] = str(getattr(ev, "status_code", None) or et.__name__)
+        await _audit(*self.args, **det)
+        return False
+
+
 async def _audit(user, event: str, van=None, target_type: str = "van", target_id=None, **details) -> None:
     """Van-sales audit trail (M52.S01.T006), written in its own transaction: the service calls commit and roll back
     on their own, and the entry must survive that. Called only after the caller passed the per-van check."""
@@ -102,21 +125,21 @@ async def list_vans(
 ):
     if _is_van_manager(user):
         return await svc.list_vans(db, status=status, skip=skip, limit=limit)
-    mine = []   # everyone else sees only the vans they drive or whose route they are assigned to
-    for v in await svc.list_vans(db, status=status, skip=0, limit=1000):
-        try:
-            await _van_actor_or_403(db, user, v)
-            mine.append(v)
-        except HTTPException:
-            continue
-    return mine[skip:skip + limit]
+    # everyone else sees only the vans they drive or whose route they are assigned to: ONE query (was a query per van)
+    from app.models.field_sales import SalesRep, SalesRoute
+    from app.models.van_sales import Van
+    routes = select(SalesRoute.id).join(SalesRep, SalesRoute.assigned_rep_id == SalesRep.id).where(SalesRep.user_id == user.id)
+    q = select(Van).where((Van.driver_id == user.id) | (Van.route_id.in_(routes)))
+    if status:
+        q = q.where(Van.status == status)
+    return (await db.execute(q.order_by(Van.van_code).offset(skip).limit(limit))).scalars().all()
 
 
 @router.post("/vans", response_model=VanOut, status_code=201)
 async def create_van(payload: VanCreate, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _van_manager_or_403(user)
-    await _audit(user, "VAN_CREATED", van_code=getattr(payload, "van_code", None))
-    return await svc.create_van(db, payload)
+    async with _audited(user, "VAN_CREATED", van_code=getattr(payload, "van_code", None)):
+        return await svc.create_van(db, payload)
 
 
 @router.get("/vans/{van_id}", response_model=VanOut)
@@ -130,8 +153,8 @@ async def update_van(van_id: UUID, payload: VanUpdate, db: AsyncSession = Depend
     v = await svc.get_van(db, van_id)
     if not v:
         raise _404("Van")
-    await _audit(user, "VAN_UPDATED", v, fields=sorted(payload.model_dump(exclude_unset=True)))
-    return await svc.update_van(db, v, payload)
+    async with _audited(user, "VAN_UPDATED", v, fields=sorted(payload.model_dump(exclude_unset=True))):
+        return await svc.update_van(db, v, payload)
 
 
 # ── Van Stock ─────────────────────────────────────────────────────────────────
@@ -149,8 +172,8 @@ async def load_stock(van_id: UUID, payload: StockLoadRequest, db: AsyncSession =
     v = await svc.get_van(db, van_id)
     if not v:
         raise _404("Van")
-    await _audit(user, "VAN_STOCK_LOADED", v)
-    return await svc.load_stock(db, v, payload, user_id=user.id)
+    async with _audited(user, "VAN_STOCK_LOADED", v):
+        return await svc.load_stock(db, v, payload, user_id=user.id)
 
 
 # ── Visits ────────────────────────────────────────────────────────────────────
@@ -169,38 +192,38 @@ async def list_visits(
 async def create_visit(van_id: UUID, payload: VisitCreate, db: AsyncSession = Depends(get_db),
                        user=Depends(get_current_user)):
     v = await _van_for_actor(db, user, van_id)
-    await _audit(user, "VAN_VISIT_CREATED", v)
-    try:
-        return await svc.create_visit(db, v, payload)
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
+    async with _audited(user, "VAN_VISIT_CREATED", v):
+        try:
+            return await svc.create_visit(db, v, payload)
+        except ValueError as e:
+            raise HTTPException(status_code=409, detail=str(e))
 
 
 @router.post("/visits/{visit_id}/check-in", response_model=VisitOut)
 async def check_in(visit_id: UUID, payload: VisitCheckIn, db: AsyncSession = Depends(get_db),
                    user=Depends(get_current_user)):
     visit = await _visit_for_actor(db, user, visit_id)
-    await _audit(user, "VAN_VISIT_CHECK_IN", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
-    try:
-        return await svc.check_in_visit(db, visit, payload)
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
+    async with _audited(user, "VAN_VISIT_CHECK_IN", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id)):
+        try:
+            return await svc.check_in_visit(db, visit, payload)
+        except ValueError as e:
+            raise HTTPException(status_code=409, detail=str(e))
 
 
 @router.post("/visits/{visit_id}/check-out", response_model=VisitOut)
 async def check_out(visit_id: UUID, notes: Optional[str] = None, db: AsyncSession = Depends(get_db),
                     user=Depends(get_current_user)):
     visit = await _visit_for_actor(db, user, visit_id)
-    await _audit(user, "VAN_VISIT_CHECK_OUT", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
-    return await svc.check_out_visit(db, visit, notes)
+    async with _audited(user, "VAN_VISIT_CHECK_OUT", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id)):
+        return await svc.check_out_visit(db, visit, notes)
 
 
 @router.post("/visits/{visit_id}/missed", response_model=VisitOut)
 async def missed(visit_id: UUID, reason: Optional[str] = None, db: AsyncSession = Depends(get_db),
                  user=Depends(get_current_user)):
     visit = await _visit_for_actor(db, user, visit_id)
-    await _audit(user, "VAN_VISIT_MISSED", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
-    return await svc.mark_missed_visit(db, visit, reason)
+    async with _audited(user, "VAN_VISIT_MISSED", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id)):
+        return await svc.mark_missed_visit(db, visit, reason)
 
 
 # ── Transactions ──────────────────────────────────────────────────────────────
@@ -224,12 +247,12 @@ async def create_transaction(
     if not v:
         raise _404("Van")
     await _van_actor_or_403(db, user, v)
-    await _audit(user, "VAN_SALE_CREATED", v, offline_id=getattr(payload, "offline_id", None))
-    try:
-        txn = await svc.create_transaction(db, v, payload, user_id=user.id)
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
-    return await svc.get_transaction(db, txn.id)  # lines/payments loaded (TxnOut cannot lazy-load in async)
+    async with _audited(user, "VAN_SALE_CREATED", v, offline_id=getattr(payload, "offline_id", None)):
+        try:
+            txn = await svc.create_transaction(db, v, payload, user_id=user.id)
+        except ValueError as e:
+            raise HTTPException(status_code=409, detail=str(e))
+        return await svc.get_transaction(db, txn.id)  # lines/payments loaded (TxnOut cannot lazy-load in async)
 
 
 @router.get("/transactions/{txn_id}", response_model=TxnOut)
@@ -237,7 +260,10 @@ async def get_transaction(txn_id: UUID, db: AsyncSession = Depends(get_db), user
     t = await svc.get_transaction(db, txn_id)
     if not t:
         raise _404("Transaction")
-    await _van_actor_or_403(db, user, await svc.get_van(db, t.van_id))
+    van = await svc.get_van(db, t.van_id)
+    if not van:
+        raise _404("Van")
+    await _van_actor_or_403(db, user, van)
     return t
 
 
@@ -251,12 +277,14 @@ async def add_payment(
     if not t:
         raise _404("Transaction")
     van = await svc.get_van(db, t.van_id)
+    if not van:
+        raise _404("Van")
     await _van_actor_or_403(db, user, van)
-    await _audit(user, "VAN_PAYMENT_ADDED", van, txn_id=str(txn_id))
-    try:
-        return await svc.add_payment(db, t, payload, user_id=user.id)
-    except ValueError as e:
-        raise HTTPException(status_code=409, detail=str(e))
+    async with _audited(user, "VAN_PAYMENT_ADDED", van, txn_id=str(txn_id)):
+        try:
+            return await svc.add_payment(db, t, payload, user_id=user.id)
+        except ValueError as e:
+            raise HTTPException(status_code=409, detail=str(e))
 
 
 # ── Reconciliation ────────────────────────────────────────────────────────────
@@ -274,8 +302,8 @@ async def create_reconciliation(
     van_id: UUID, payload: ReconciliationCreate, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)
 ):
     v = await _van_for_actor(db, user, van_id)
-    await _audit(user, "VAN_RECONCILIATION_CREATED", v)
-    return await svc.create_reconciliation(db, v, payload, user_id=user.id)
+    async with _audited(user, "VAN_RECONCILIATION_CREATED", v):
+        return await svc.create_reconciliation(db, v, payload, user_id=user.id)
 
 
 @router.post("/reconciliations/{recon_id}/approve", response_model=ReconciliationOut)
@@ -285,9 +313,9 @@ async def approve_reconciliation(recon_id: UUID, db: AsyncSession = Depends(get_
     recon = await db.get(VanReconciliation, recon_id)
     if not recon:
         raise _404("Reconciliation")
-    await _audit(user, "VAN_RECONCILIATION_APPROVED", target_type="van_reconciliation", target_id=recon_id,
-                 van_id=str(recon.van_id))
-    return await svc.approve_reconciliation(db, recon, user_id=user.id)
+    async with _audited(user, "VAN_RECONCILIATION_APPROVED", target_type="van_reconciliation", target_id=recon_id,
+                 van_id=str(recon.van_id)):
+        return await svc.approve_reconciliation(db, recon, user_id=user.id)
 
 
 # ── Offline Sync ──────────────────────────────────────────────────────────────
@@ -298,8 +326,8 @@ async def sync(van_id: UUID, payload: SyncPayload, db: AsyncSession = Depends(ge
     if not v:
         raise _404("Van")
     await _van_actor_or_403(db, user, v)
-    await _audit(user, "VAN_SYNC", v)
-    return await svc.process_sync(db, v, payload, user_id=user.id)
+    async with _audited(user, "VAN_SYNC", v):
+        return await svc.process_sync(db, v, payload, user_id=user.id)
 
 
 # ── Reports ───────────────────────────────────────────────────────────────────
@@ -328,8 +356,8 @@ async def report_driver_performance(days: int = 30, db: AsyncSession = Depends(g
 @router.post("/ai/run", response_model=List[VSAIRecOut], status_code=201)
 async def run_ai(db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _van_manager_or_403(user)
-    await _audit(user, "VAN_AI_RUN")
-    return await svc.run_ai_agents(db)
+    async with _audited(user, "VAN_AI_RUN"):
+        return await svc.run_ai_agents(db)
 
 
 @router.get("/ai/recommendations", response_model=List[VSAIRecOut])
@@ -345,11 +373,11 @@ async def ai_recs(
 @router.patch("/ai/recommendations/{rec_id}", response_model=VSAIRecOut)
 async def ack_rec(rec_id: UUID, payload: VSAIRecAck, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _van_manager_or_403(user)
-    await _audit(user, "VAN_AI_REC_ACK", target_type="van_ai_recommendation", target_id=rec_id)
-    rec = await svc.ack_ai_rec(db, rec_id, payload)
-    if not rec:
-        raise _404("Recommendation")
-    return rec
+    async with _audited(user, "VAN_AI_REC_ACK", target_type="van_ai_recommendation", target_id=rec_id):
+        rec = await svc.ack_ai_rec(db, rec_id, payload)
+        if not rec:
+            raise _404("Recommendation")
+        return rec
 
 
 # ── Outlet Photo Capture ──────────────────────────────────────────────────────
@@ -367,10 +395,10 @@ async def set_visit_photo(
 ):
     """Record an outlet photo URL against a visit."""
     visit = await _visit_for_actor(db, user, visit_id)
-    await _audit(user, "VAN_VISIT_PHOTO", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
-    visit.outlet_photo_url = payload.photo_url
-    await db.commit()
-    return {"visit_id": str(visit_id), "outlet_photo_url": payload.photo_url}
+    async with _audited(user, "VAN_VISIT_PHOTO", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id)):
+        visit.outlet_photo_url = payload.photo_url
+        await db.commit()
+        return {"visit_id": str(visit_id), "outlet_photo_url": payload.photo_url}
 
 
 @router.post("/visits/{visit_id}/photo-upload")
@@ -384,12 +412,12 @@ async def upload_visit_photo(visit_id: UUID, file: UploadFile = File(...), db: A
     if visit.status not in (VisitStatus.CHECKED_IN.value, VisitStatus.COMPLETED.value):
         raise HTTPException(status_code=409, detail="Check in before adding the outlet photo")
     old = visit.outlet_photo_url
-    await _audit(user, "VAN_VISIT_PHOTO", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id))
-    visit.outlet_photo_url = "doc:" + await _store(file)
-    await db.commit()
-    if old and old.startswith("doc:"):
-        _forget([old[4:]])
-    return {"visit_id": str(visit_id), "has_photo": True}
+    async with _audited(user, "VAN_VISIT_PHOTO", target_type="van_visit", target_id=visit_id, van_id=str(visit.van_id)):
+        visit.outlet_photo_url = "doc:" + await _store(file)
+        await db.commit()
+        if old and old.startswith("doc:"):
+            _forget([old[4:]])
+        return {"visit_id": str(visit_id), "has_photo": True}
 
 
 # ── Field Rep Daily GPS Log ───────────────────────────────────────────────────
@@ -433,65 +461,65 @@ async def create_rep_day_log(
         payload.rep_user_id = user.id
         payload.rep_name = payload.rep_name or user.full_name or user.username
     _day_log_writer_or_403(user, payload.rep_user_id)
-    await _audit(user, "VAN_DAY_LOG_WRITTEN", target_type="rep_day_log", target_id=payload.rep_user_id,
-                 log_date=str(payload.log_date))
+    async with _audited(user, "VAN_DAY_LOG_WRITTEN", target_type="rep_day_log", target_id=payload.rep_user_id,
+                 log_date=str(payload.log_date)):
 
-    existing_r = await db.execute(
-        select(VanRepDayLog).where(
-            VanRepDayLog.rep_user_id == (payload.rep_user_id if payload.rep_user_id else None),
-            VanRepDayLog.log_date == payload.log_date,
+        existing_r = await db.execute(
+            select(VanRepDayLog).where(
+                VanRepDayLog.rep_user_id == (payload.rep_user_id if payload.rep_user_id else None),
+                VanRepDayLog.log_date == payload.log_date,
+            )
+        ) if payload.rep_user_id else None
+
+        existing = existing_r.scalar_one_or_none() if existing_r else None
+
+        def _parse_dt(s: Optional[str]):
+            if not s:
+                return None
+            try:
+                v = _dt.fromisoformat(s)
+            except Exception:
+                return None
+            # the column is naive UTC; a browser sends ISO with "Z"
+            return v.astimezone(_tz.utc).replace(tzinfo=None) if v.tzinfo else v
+
+        if existing:
+            for attr, val in [
+                ("end_time", _parse_dt(payload.end_time)),
+                ("end_gps_lat", payload.end_gps_lat),
+                ("end_gps_lng", payload.end_gps_lng),
+                ("end_photo_url", payload.end_photo_url),
+                ("total_visits", payload.total_visits),
+                ("total_km_est", payload.total_km_est),
+                ("total_sales", payload.total_sales),
+                ("notes", payload.notes),
+            ]:
+                if val is not None:
+                    setattr(existing, attr, val)
+            await db.commit()
+            return {"id": str(existing.id), "action": "updated"}
+
+        log = VanRepDayLog(
+            rep_user_id=payload.rep_user_id,
+            rep_name=payload.rep_name,
+            log_date=payload.log_date,
+            start_time=_parse_dt(payload.start_time),
+            start_gps_lat=payload.start_gps_lat,
+            start_gps_lng=payload.start_gps_lng,
+            start_photo_url=payload.start_photo_url,
+            end_time=_parse_dt(payload.end_time),
+            end_gps_lat=payload.end_gps_lat,
+            end_gps_lng=payload.end_gps_lng,
+            end_photo_url=payload.end_photo_url,
+            total_visits=payload.total_visits,
+            total_km_est=payload.total_km_est,
+            total_sales=payload.total_sales,
+            notes=payload.notes,
         )
-    ) if payload.rep_user_id else None
-
-    existing = existing_r.scalar_one_or_none() if existing_r else None
-
-    def _parse_dt(s: Optional[str]):
-        if not s:
-            return None
-        try:
-            v = _dt.fromisoformat(s)
-        except Exception:
-            return None
-        # the column is naive UTC; a browser sends ISO with "Z"
-        return v.astimezone(_tz.utc).replace(tzinfo=None) if v.tzinfo else v
-
-    if existing:
-        for attr, val in [
-            ("end_time", _parse_dt(payload.end_time)),
-            ("end_gps_lat", payload.end_gps_lat),
-            ("end_gps_lng", payload.end_gps_lng),
-            ("end_photo_url", payload.end_photo_url),
-            ("total_visits", payload.total_visits),
-            ("total_km_est", payload.total_km_est),
-            ("total_sales", payload.total_sales),
-            ("notes", payload.notes),
-        ]:
-            if val is not None:
-                setattr(existing, attr, val)
+        db.add(log)
         await db.commit()
-        return {"id": str(existing.id), "action": "updated"}
-
-    log = VanRepDayLog(
-        rep_user_id=payload.rep_user_id,
-        rep_name=payload.rep_name,
-        log_date=payload.log_date,
-        start_time=_parse_dt(payload.start_time),
-        start_gps_lat=payload.start_gps_lat,
-        start_gps_lng=payload.start_gps_lng,
-        start_photo_url=payload.start_photo_url,
-        end_time=_parse_dt(payload.end_time),
-        end_gps_lat=payload.end_gps_lat,
-        end_gps_lng=payload.end_gps_lng,
-        end_photo_url=payload.end_photo_url,
-        total_visits=payload.total_visits,
-        total_km_est=payload.total_km_est,
-        total_sales=payload.total_sales,
-        notes=payload.notes,
-    )
-    db.add(log)
-    await db.commit()
-    await db.refresh(log)
-    return {"id": str(log.id), "action": "created"}
+        await db.refresh(log)
+        return {"id": str(log.id), "action": "created"}
 
 
 @router.get("/rep-day-log")

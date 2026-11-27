@@ -287,11 +287,17 @@ class InventoryStockAdapter(BaseImportAdapter):
 
     @staticmethod
     def _idem_key(row: dict) -> str:
-        """M52.S01.T003: the row key (SKU, warehouse, reference) is the idempotency key of the receipt movement, so a
-        re-uploaded file (or a retried request) never adds the same stock twice."""
+        """M52.S01.T003/T016: the idempotency key of the receipt movement is built from the RESOLVED row (resolve_relations has already
+        replaced SKU and warehouse code by ids): product_id, warehouse_id, reference, lot number and quantity. A re-uploaded identical
+        row never adds the stock twice; two different receipts (other SKU, lot or quantity) are never merged."""
         import hashlib
-        raw = "|".join(str(row.get(k) if row.get(k) is not None else "").strip().lower()
-                       for k in ("product_sku", "warehouse_code", "reference"))
+        qty = row.get("quantity")
+        try:
+            qty = format(Decimal(str(qty)).normalize(), "f")
+        except Exception:
+            qty = str(qty or "")
+        raw = "|".join([str(row.get("product_id") or ""), str(row.get("warehouse_id") or ""), str(row.get("reference") or "").strip().lower(),
+                        str(row.get("lot_number") or "").strip().lower(), qty])
         return "import-stock:" + hashlib.sha256(raw.encode()).hexdigest()[:48]
 
     async def exists_in_db(self, row: dict, db: AsyncSession) -> bool:

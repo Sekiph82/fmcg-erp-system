@@ -46,6 +46,8 @@ return {1, 0}
 MEM: dict[str, deque] = defaultdict(deque)     # degraded-mode store (also what tests clear)
 _clients: dict[int, object] = {}               # one redis client per event loop
 _down_until = 0.0                              # short circuit while Redis is unreachable
+_last_sweep = 0.0                              # amortises the degraded-store sweep (once per SWEEP_EVERY seconds, never per request)
+SWEEP_EVERY = 30.0
 
 
 def hashed(value: str) -> str:
@@ -81,7 +83,8 @@ def mark_down(seconds: float = 2.0) -> None:
 
 def reset() -> None:
     """Forget clients and the in-process store (tests, restart simulation)."""
-    global _down_until
+    global _down_until, _last_sweep
+    _last_sweep = 0.0
     _clients.clear()
     MEM.clear()
     _down_until = 0.0
@@ -89,6 +92,8 @@ def reset() -> None:
 
 async def redis_hit(r, key: str, limit: int, window_s: float) -> tuple[bool, int]:
     """Atomic check+count against Redis. → (allowed, retry_after_seconds)."""
+    if limit <= 0:
+        return False, max(1, math.ceil(window_s))
     ok, wait_ms = await r.eval(_LUA, 1, key, int(window_s * 1000), int(limit), uuid.uuid4().hex)
     return bool(int(ok)), max(1, math.ceil(int(wait_ms) / 1000)) if not int(ok) else 0
 
@@ -98,9 +103,11 @@ def _mem_hit(key: str, limit: int, window_s: float) -> tuple[bool, int]:
     while q and now - q[0] > window_s:
         q.popleft()
     if len(q) >= limit:
-        return False, max(1, math.ceil(q[0] + window_s - now))
+        return False, max(1, math.ceil((q[0] if q else now) + window_s - now))
     q.append(now)
-    if len(MEM) > 50_000:                                   # bounded: drop only stale scopes, never live ones
+    global _last_sweep
+    if len(MEM) > 50_000 and now - _last_sweep > SWEEP_EVERY:   # bounded: drop only stale scopes, never live ones; O(n) at most every 30 s
+        _last_sweep = now
         for k in [k for k, d in MEM.items() if not d or now - d[-1] > 3600]:
             del MEM[k]
     return True, 0
@@ -113,6 +120,8 @@ def too_many(retry_after: int, message: str = "Too many requests. Please try aga
 
 async def check(name: str, scope: str, limit: int, window_s: float, *, critical: bool = False) -> tuple[bool, int]:
     """→ (allowed, retry_after). Raises HTTP 503 when the backend is down for a critical limiter and fail-closed is on."""
+    if limit <= 0 or window_s <= 0:           # a zero limit means "nothing allowed" (the Lua script cannot answer it: no oldest hit to wait for)
+        return False, max(1, math.ceil(window_s)) if window_s > 0 else 1
     key = f"rl:{name}:{hashed(scope)}"
     r = get_redis()
     if r is not None:

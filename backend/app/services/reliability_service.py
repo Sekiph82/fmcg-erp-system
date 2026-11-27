@@ -200,8 +200,6 @@ def out(r: M52DeadLetter, with_payload: bool = False) -> dict:
 
 
 async def summary(db: AsyncSession) -> dict:
-    await recover_stuck(db)
-    await db.commit()
     rows = (await db.execute(select(M52DeadLetter.status, M52DeadLetter.mode, func.count()).group_by(M52DeadLetter.status, M52DeadLetter.mode))).all()
     return {"egress_mode": egress_mode(), "mode_label": current_mode(), "replayable_sources": sorted(REPLAYERS),
             "counts": [{"status": s, "mode": m, "count": n} for s, m, n in rows]}

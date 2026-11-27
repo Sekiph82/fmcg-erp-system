@@ -179,20 +179,27 @@ async def post_production_completion(db, order, user_id):
 
 
 async def _create_fg_cost_layer(db, order, value):
-    """One FIFO cost layer per finished-goods receipt: the journal value of the order over the quantity received."""
+    """FIFO cost layers for the finished-goods receipts of the order. `value` is the cumulative value of everything issued to the
+    order; receipts that have no layer yet share what earlier layers have not already taken, per receipted quantity, so a
+    partial receipt is costed at its own quantity and a later one at the remaining value."""
     from app.models.inventory import CostLayer, MovementType, StockMovement, StockType
     from app.services.inventory_service import create_cost_layer
 
     if getattr(order, "product_id", None) is None:
         return None
-    mv = (await db.execute(select(StockMovement).where(
+    moves = (await db.execute(select(StockMovement).where(
         StockMovement.reference_number == order.order_no, StockMovement.movement_type == MovementType.RECEIPT,
-        StockMovement.product_id == order.product_id).order_by(StockMovement.created_at.desc()).limit(1))).scalar_one_or_none()
-    if mv is None or Decimal(mv.quantity or 0) <= 0:
+        StockMovement.product_id == order.product_id).order_by(StockMovement.created_at, StockMovement.id))).scalars().all()
+    layered = {l.movement_id: l for l in (await db.execute(select(CostLayer).where(
+        CostLayer.movement_id.in_([m.id for m in moves] or [uuid.uuid4()])))).scalars()}
+    fresh = [m for m in moves if m.id not in layered and Decimal(m.quantity or 0) > 0]
+    if not fresh:
         return None
-    if (await db.execute(select(CostLayer.id).where(CostLayer.movement_id == mv.id))).first():
-        return None                                              # replay: already layered
-    return await create_cost_layer(
-        db, stock_type=StockType.PRODUCT, product_id=order.product_id, material_id=None, lot_id=mv.lot_id,
-        warehouse_id=mv.destination_warehouse_id, movement_id=mv.id, receipt_date=date.today(), qty=Decimal(mv.quantity),
-        unit_cost=(Decimal(value) / Decimal(mv.quantity)).quantize(Decimal("0.000001")))
+    taken = sum((l.qty_received * l.unit_cost for l in layered.values()), Decimal("0"))
+    qty = sum((Decimal(m.quantity) for m in fresh), Decimal("0"))
+    unit = (max(Decimal(value) - taken, Decimal("0")) / qty).quantize(Decimal("0.000001"))
+    for m in fresh:
+        await create_cost_layer(
+            db, stock_type=StockType.PRODUCT, product_id=order.product_id, material_id=None, lot_id=m.lot_id,
+            warehouse_id=m.destination_warehouse_id, movement_id=m.id, receipt_date=date.today(), qty=Decimal(m.quantity),
+            unit_cost=unit)

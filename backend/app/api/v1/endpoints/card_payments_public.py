@@ -24,7 +24,7 @@ from app.core.deps import get_db
 from app.models.m48_payments import CardPayment
 from app.services import card_payment_service as cards
 
-router = APIRouter(dependencies=[Depends(rl.limit_dep("payment_cb", 300, critical=True))])
+router = APIRouter(dependencies=[Depends(rl.limit_dep("payment_cb", 3000))])   # M52.S01.T016: provider callbacks must not fail closed on a Redis outage (degraded mode) and must survive provider bursts
 
 
 async def _handle(db: AsyncSession, tracking_id: str, merchant_ref: str) -> CardPayment | None:

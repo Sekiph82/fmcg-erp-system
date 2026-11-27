@@ -32,6 +32,42 @@ async def _mpesa_one(db: AsyncSession, tx_id) -> str:
 
 
 async def mpesa_pending_tick(db: AsyncSession, limit: int = 20, now: datetime | None = None) -> int:
+    """Every pending STK push: the integrations ledger (any related_entity_type) and the sales-order pushes (field app, portal,
+    /sales/orders/{id}/mpesa). Sales-order pushes are queried only when Daraja credentials exist (an unconfigured push is a simulation
+    with nothing to ask)."""
+    from app.core.config import settings
+    n = await _integration_pending(db, limit, now)
+    if settings.MPESA_CONFIGURED:
+        n += await _sales_pending(db, limit, now)
+    return n
+
+
+async def _sales_pending(db: AsyncSession, limit: int, now: datetime | None) -> int:
+    from app.models.sales import MpesaTransaction, MpesaTxStatus
+    from app.services import mpesa_service as ms
+    now = now or datetime.now(timezone.utc)
+    seen, done = [], 0
+    for _ in range(limit):
+        tx = (await db.execute(select(MpesaTransaction).where(
+            MpesaTransaction.status == MpesaTxStatus.PENDING, MpesaTransaction.mpesa_request_id.isnot(None),
+            MpesaTransaction.created_at < now - MPESA_GRACE, MpesaTransaction.created_at > now - MPESA_WINDOW,
+            MpesaTransaction.id.notin_(seen)).order_by(MpesaTransaction.created_at).limit(1).with_for_update(skip_locked=True))).scalars().first()
+        if tx is None:
+            break
+        tx_id = tx.id
+        seen.append(tx_id)
+        try:
+            await ms.query_status(db, tx_id)
+            await db.commit()
+        except Exception as e:
+            await db.rollback()
+            await rel.record_isolated("mpesa_so_status_query", f"mpesa-so-q:{tx_id}", provider="mpesa", reference_type="so_mpesa_tx",
+                                      reference_id=str(tx_id), error=e, error_code="status_query_failed")
+        done += 1
+    return done
+
+
+async def _integration_pending(db: AsyncSession, limit: int, now: datetime | None) -> int:
     from app.models.integrations import IntegrationMpesaTransaction, MpesaTxStatus
     now = now or datetime.now(timezone.utc)
     seen, done = [], 0
@@ -81,6 +117,13 @@ async def esign_open_tick(db: AsyncSession, limit: int = 20, now: datetime | Non
     return done
 
 
+async def dead_letter_recovery_tick(db: AsyncSession) -> int:
+    """A REPLAYING item whose worker died becomes NEEDS_RECONCILIATION (was done as a side effect of GET /summary)."""
+    n = await rel.recover_stuck(db)
+    await db.commit()
+    return n
+
+
 async def media_recovery_tick(db: AsyncSession) -> int:
     from app.services import m51_media_tools as mt
     n = await mt.recover_stale(db)
@@ -95,6 +138,13 @@ async def _replay_mpesa_query(db: AsyncSession, row) -> str:
     return "OK" if await _mpesa_one(db, uuid.UUID(row.reference_id)) else "FAILED: no status"
 
 
+async def _replay_mpesa_so_query(db: AsyncSession, row) -> str:
+    import uuid
+    from app.services import mpesa_service as ms
+    tx = await ms.query_status(db, uuid.UUID(row.reference_id))
+    return "OK" if tx.status.value != "pending" else "FAILED: still pending at Daraja"
+
+
 async def _replay_esign_reconcile(db: AsyncSession, row) -> str:
     import uuid
     from app.services import esign_provider_service as esp
@@ -104,3 +154,4 @@ async def _replay_esign_reconcile(db: AsyncSession, row) -> str:
 
 rel.register_replayer("mpesa_status_query", _replay_mpesa_query)
 rel.register_replayer("esign_reconcile", _replay_esign_reconcile)
+rel.register_replayer("mpesa_so_status_query", _replay_mpesa_so_query)

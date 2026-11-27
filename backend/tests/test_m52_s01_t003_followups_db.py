@@ -60,11 +60,11 @@ class _Db:
 async def test_customer_payment_replay_returns_the_original_and_a_different_amount_conflicts():
     from app.services import sales_service as ss
     inv = SimpleNamespace(id=uuid.uuid4(), status="PAID")
-    prior = SimpleNamespace(amount=Decimal("100.00"), reference="idem:abc")
+    prior = SimpleNamespace(amount=Decimal("100.00"), reference=None)
     got = await ss.record_payment(_Db(_R(inv), _R(prior)), inv, Decimal("100.00"), date.today(), None, None, uuid.uuid4(), "bank", idempotency_key="abc")
     assert got is prior                                   # fully paid invoice, same key: the original payment, not "already paid"
     with pytest.raises(HTTPException) as e:
-        await ss.record_payment(_Db(_R(inv), _R(prior)), inv, Decimal("50.00"), date.today(), "idem:abc", None, uuid.uuid4(), "bank")
+        await ss.record_payment(_Db(_R(inv), _R(prior)), inv, Decimal("50.00"), date.today(), None, None, uuid.uuid4(), "bank", idempotency_key="abc")
     assert e.value.status_code == 409
 
 

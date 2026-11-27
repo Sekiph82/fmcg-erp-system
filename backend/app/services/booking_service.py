@@ -212,35 +212,42 @@ async def send_due_reminders(db: AsyncSession) -> int:
     from app.services import email_mailbox_service as mbx
 
     now = clock.utcnow()
-    due = (await db.execute(select(Booking, MeetingRecord).join(MeetingRecord, MeetingRecord.id == Booking.meeting_id)
-                            .where(Booking.reminder_sent_at.is_(None), MeetingRecord.status == "SCHEDULED",
-                                   MeetingRecord.scheduled_at > now.replace(tzinfo=None),
-                                   MeetingRecord.scheduled_at <= (now + timedelta(hours=24)).replace(tzinfo=None))
-                            .order_by(MeetingRecord.scheduled_at).limit(100))).all()
+    # M52.S01.T016: work on ids and plain scalars only. A rollback expires every loaded ORM object, so nothing loaded before one may be
+    # touched after it (that used to raise inside the except path, leave the claim unreleased and kill the loop).
+    ids = list((await db.execute(select(Booking.id).join(MeetingRecord, MeetingRecord.id == Booking.meeting_id)
+                                 .where(Booking.reminder_sent_at.is_(None), MeetingRecord.status == "SCHEDULED",
+                                        MeetingRecord.scheduled_at > now.replace(tzinfo=None),
+                                        MeetingRecord.scheduled_at <= (now + timedelta(hours=24)).replace(tzinfo=None))
+                                 .order_by(MeetingRecord.scheduled_at).limit(100))).scalars())
     sent = 0
-    for b, m in due:
-        # M52.S01.T003: claim the reminder (flag set + committed) BEFORE sending, so two workers or a crash after a send
-        # never e-mail the visitor twice; a failed send releases the claim for the next tick.
-        got = (await db.execute(update(Booking).where(Booking.id == b.id, Booking.reminder_sent_at.is_(None))
+    for bid in ids:
+        # claim the reminder (flag set + committed) BEFORE sending, so two workers or a crash after a send never e-mail the
+        # visitor twice; a failed send releases the claim for the next tick.
+        got = (await db.execute(update(Booking).where(Booking.id == bid, Booking.reminder_sent_at.is_(None))
                                 .values(reminder_sent_at=now).returning(Booking.id))).first()
         if got is None:
             continue
         await db.commit()
-        accounts = (await db.execute(select(EmailAccount).where(EmailAccount.created_by_id == m.host_id))).scalars().all()
-        acc = next((a for a in accounts if mbx.is_connected(a)), None)
-        if acc is None:
-            await db.execute(update(Booking).where(Booking.id == b.id).values(reminder_sent_at=None))
-            await db.commit()
-            continue
-        when = mtg.local(m.scheduled_at, m.time_zone)
         try:
-            await mbx.send(db, acc, to=[b.visitor_email], cc=[], subject=f"Reminder: {m.title}",
-                           body=f"Hello {b.visitor_name},\n\nThis is a reminder of your meeting on "
-                                f"{when:%A %d %B %Y at %H:%M} ({m.time_zone}).\n{m.meeting_url or ''}\n",
-                           thread=None, sent_by=None, link={"linked_module": "meeting", "linked_object_id": m.id})
+            row = (await db.execute(select(Booking, MeetingRecord).join(MeetingRecord, MeetingRecord.id == Booking.meeting_id)
+                                    .where(Booking.id == bid))).first()
+            if row is None:
+                raise LookupError("booking vanished")
+            b, m = row
+            snap = dict(email=b.visitor_email, name=b.visitor_name, host=m.host_id, at=m.scheduled_at, tz=m.time_zone,
+                        title=m.title, url=m.meeting_url, mid=m.id)
+            accounts = (await db.execute(select(EmailAccount).where(EmailAccount.created_by_id == snap["host"]))).scalars().all()
+            acc = next((a for a in accounts if mbx.is_connected(a)), None)
+            if acc is None:
+                raise LookupError("no connected host mailbox")
+            when = mtg.local(snap["at"], snap["tz"])
+            await mbx.send(db, acc, to=[snap["email"]], cc=[], subject=f"Reminder: {snap['title']}",
+                           body=f"Hello {snap['name']},\n\nThis is a reminder of your meeting on "
+                                f"{when:%A %d %B %Y at %H:%M} ({snap['tz']}).\n{snap['url'] or ''}\n",
+                           thread=None, sent_by=None, link={"linked_module": "meeting", "linked_object_id": snap["mid"]})
         except Exception:
             await db.rollback()
-            await db.execute(update(Booking).where(Booking.id == b.id).values(reminder_sent_at=None))
+            await db.execute(update(Booking).where(Booking.id == bid).values(reminder_sent_at=None))     # release the claim (scalar id only)
             await db.commit()
             continue
         await db.commit()

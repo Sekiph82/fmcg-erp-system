@@ -1,7 +1,8 @@
 """M52 job safety: natural unique keys that make retries and concurrent workers harmless.
 
-- commission_txns: one commission per (order, invoice, rep, distributor, reversal flag). Existing duplicates are kept as evidence
-  but voided (status VOID_DUPLICATE, the earliest row survives) before the partial unique index is created.
+- commission_txns: one commission per (order, invoice, rep, distributor, reversal flag). Existing PENDING/REJECTED/REVERSED duplicates are
+  kept as evidence but voided (status VOID_DUPLICATE; the survivor is ranked PAID > APPROVED > PENDING, then earliest). APPROVED/PAID
+  duplicates are never voided: they are reported and the index is then skipped until finance reconciles them.
 - ai_agent_jobs: at most one RUNNING job per agent (partial unique index; skipped with a notice if legacy data violates it).
 - invoices: one invoice per shipment (partial unique index; created only when the data has no duplicate shipment invoices,
   otherwise skipped with a notice and the application-level row lock stays the guard).
@@ -25,15 +26,25 @@ def upgrade() -> None:
     bind = op.get_bind()
     insp = sa.inspect(bind)
     if insp.has_table("commission_txns"):
+        # survivor = the most advanced row (PAID > APPROVED > PENDING, then the earliest). Only PENDING / REJECTED / REVERSED
+        # duplicates are voided; a PAID or APPROVED duplicate is NEVER touched (it may sit in a payout) and is reported instead.
         op.execute(f"""
             UPDATE commission_txns SET status = 'VOID_DUPLICATE'
-            WHERE id IN (SELECT id FROM (
-                SELECT id, row_number() OVER (PARTITION BY {KEY} ORDER BY created_at, id) AS rn
+            WHERE status IN ('PENDING', 'REJECTED', 'REVERSED') AND id IN (SELECT id FROM (
+                SELECT id, row_number() OVER (PARTITION BY {KEY} ORDER BY
+                    CASE status WHEN 'PAID' THEN 0 WHEN 'APPROVED' THEN 1 WHEN 'PENDING' THEN 2 ELSE 3 END, created_at, id) AS rn
                 FROM commission_txns
                 WHERE (sales_order_id IS NOT NULL OR invoice_id IS NOT NULL) AND status <> 'VOID_DUPLICATE') ranked
               WHERE rn > 1)""")
-        op.execute(f"""CREATE UNIQUE INDEX IF NOT EXISTS uq_commission_txn_natural ON commission_txns ({KEY})
-                       WHERE (sales_order_id IS NOT NULL OR invoice_id IS NOT NULL) AND status <> 'VOID_DUPLICATE'""")
+        left = bind.execute(sa.text(f"""SELECT count(*) FROM (SELECT 1 FROM commission_txns
+            WHERE (sales_order_id IS NOT NULL OR invoice_id IS NOT NULL) AND status <> 'VOID_DUPLICATE'
+            GROUP BY {KEY} HAVING count(*) > 1) d""")).scalar()
+        if left:
+            print(f"NOTICE: {left} commission group(s) still have several APPROVED/PAID rows; they were NOT voided (payout evidence). "
+                  "uq_commission_txn_natural was not created: reconcile them by hand, then rerun the CREATE UNIQUE INDEX.")
+        else:
+            op.execute(f"""CREATE UNIQUE INDEX IF NOT EXISTS uq_commission_txn_natural ON commission_txns ({KEY})
+                           WHERE (sales_order_id IS NOT NULL OR invoice_id IS NOT NULL) AND status <> 'VOID_DUPLICATE'""")
     if insp.has_table("invoices"):
         dup = bind.execute(sa.text("SELECT 1 FROM invoices WHERE shipment_id IS NOT NULL GROUP BY shipment_id HAVING count(*) > 1 LIMIT 1")).first()
         if dup:

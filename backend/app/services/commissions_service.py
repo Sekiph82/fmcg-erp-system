@@ -172,6 +172,7 @@ async def calculate_commission(
                 CommissionTxn.sales_rep_id == payload.sales_rep_id if payload.sales_rep_id else True,
                 CommissionTxn.distributor_id == payload.distributor_id if payload.distributor_id else True,
                 CommissionTxn.is_reversal == payload.is_reversal,
+                CommissionTxn.status != TxnStatus.VOID_DUPLICATE.value,
             )
         )
         if dup_q.scalars().first():
@@ -448,11 +449,12 @@ async def list_payouts(
 # ── Reports ───────────────────────────────────────────────────────────────────
 
 async def report_summary(db: AsyncSession) -> Dict[str, Any]:
-    total = (await db.execute(select(func.count()).select_from(CommissionTxn))).scalar_one()
+    total = (await db.execute(select(func.count()).select_from(CommissionTxn)
+                              .where(CommissionTxn.status != TxnStatus.VOID_DUPLICATE.value))).scalar_one()
     pending = (await db.execute(select(func.count()).select_from(CommissionTxn).where(CommissionTxn.status == TxnStatus.PENDING.value))).scalar_one()
     approved = (await db.execute(select(func.count()).select_from(CommissionTxn).where(CommissionTxn.status == TxnStatus.APPROVED.value))).scalar_one()
     total_amount = (await db.execute(
-        select(func.sum(CommissionTxn.commission_amount)).where(CommissionTxn.status != TxnStatus.REJECTED.value)
+        select(func.sum(CommissionTxn.commission_amount)).where(CommissionTxn.status.notin_((TxnStatus.REJECTED.value, TxnStatus.VOID_DUPLICATE.value)))
     )).scalar_one()
     paid_amount = (await db.execute(
         select(func.sum(CommissionTxn.commission_amount)).where(CommissionTxn.status == TxnStatus.PAID.value)
@@ -470,7 +472,7 @@ async def report_by_period(db: AsyncSession, period: Optional[str] = None) -> Li
         CommissionTxn.sales_rep_id,
         func.sum(CommissionTxn.commission_amount).label("total"),
         func.count().label("count"),
-    ).where(CommissionTxn.status != TxnStatus.REJECTED.value)
+    ).where(CommissionTxn.status.notin_((TxnStatus.REJECTED.value, TxnStatus.VOID_DUPLICATE.value)))
     if period:
         q = q.where(CommissionTxn.period == period)
     q = q.group_by(CommissionTxn.period, CommissionTxn.sales_rep_id).order_by(CommissionTxn.period.desc())
@@ -510,7 +512,7 @@ async def run_ai_agents(db: AsyncSession) -> List[CMAIRecommendation]:
 
     # Agent 2 — Fraud Detection: commission spikes > 3× average
     avg_q = await db.execute(
-        select(func.avg(CommissionTxn.commission_amount)).where(CommissionTxn.status != TxnStatus.REJECTED.value)
+        select(func.avg(CommissionTxn.commission_amount)).where(CommissionTxn.status.notin_((TxnStatus.REJECTED.value, TxnStatus.VOID_DUPLICATE.value)))
     )
     avg = float(avg_q.scalar_one() or 0)
     if avg > 0:

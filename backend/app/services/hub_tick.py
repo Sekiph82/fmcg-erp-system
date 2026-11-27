@@ -129,7 +129,7 @@ async def _data_sync(db) -> None:
 async def _reconcile(db) -> None:
     """M52.S01.T003: scheduled reconcile of M-Pesa pushes, e-sign envelopes and stale media jobs (each isolated)."""
     from app.services import m52_reconcile as rc
-    for name, fn in (("mpesa", rc.mpesa_pending_tick), ("esign", rc.esign_open_tick), ("media", rc.media_recovery_tick)):
+    for name, fn in (("mpesa", rc.mpesa_pending_tick), ("esign", rc.esign_open_tick), ("media", rc.media_recovery_tick), ("dead_letters", rc.dead_letter_recovery_tick)):
         try:
             await fn(db)
         except Exception:

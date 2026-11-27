@@ -20,7 +20,7 @@ from app.core import rate_limit as rl
 from app.core.deps import get_db
 from app.services import esign_provider_service as esp
 
-router = APIRouter(dependencies=[Depends(rl.limit_dep("esign_cb", 300, critical=True))])
+router = APIRouter(dependencies=[Depends(rl.limit_dep("esign_cb", 3000))])   # M52.S01.T016: provider callbacks must not fail closed on a Redis outage (degraded mode) and must survive provider bursts
 
 
 @router.post("/docusign")

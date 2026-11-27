@@ -21,8 +21,11 @@ def _shared_rate_limiter_in_process(request, monkeypatch):
     mark their tests @pytest.mark.rl_redis."""
     from app.core import rate_limit
 
+    from app.core import provider_http
+    provider_http.allow_custom_transport(True)      # M52.S01.T016: tests may inject an in-process wire (production code may not)
     rate_limit.reset()
     if request.node.get_closest_marker("rl_redis") is None:
         monkeypatch.setattr(rate_limit, "get_redis", lambda: None)
     yield
+    provider_http.allow_custom_transport(False)
     rate_limit.reset()

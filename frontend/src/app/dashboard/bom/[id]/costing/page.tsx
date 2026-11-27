@@ -30,7 +30,7 @@ export default function CostingPage() {
   });
 
   if (isLoading) return <div className="p-8 text-center text-gray-400">{tx("Calculating costs…")}</div>;
-  if (!data) return null;
+  if (!data) return <RequirePermission permission="bom.cost"><div className="p-8 text-center text-gray-400">{tx("No costing data for this BOM yet.")}</div></RequirePermission>;
 
   const gross = data.raw_material_cost + data.intermediate_cost + data.packaging_cost + data.utility_cost;
 

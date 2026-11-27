@@ -137,6 +137,14 @@ async def _stamp_correlation(request: httpx.Request) -> None:
         request.headers[correlation.HEADER] = cid
 
 
+ALLOW_CUSTOM_TRANSPORT = False     # set by the test suite's conftest only
+
+
+def allow_custom_transport(value: bool) -> None:
+    global ALLOW_CUSTOM_TRANSPORT
+    ALLOW_CUSTOM_TRANSPORT = bool(value)
+
+
 _resolver = _getaddrinfo      # tests replace this through set_resolver()
 
 
@@ -218,7 +226,9 @@ def provider_client(timeout: float = 20.0, allow_endpoint: Optional[str] = None,
     live = egress_mode() == "live"
     if kwargs.get("transport", 1) is None:
         kwargs.pop("transport")                              # transport=None means "no custom wire": keep the pinned one
-    explicit_transport = kwargs.get("transport") is not None   # the caller supplied its own wire (in-process fake): nothing leaves the process
+    # M52.S01.T016: a caller-supplied wire (in-process fake) skips the egress guard ONLY under the test switch (or the test transport);
+    # in production code a `transport=` argument still goes through the guard, so it cannot be used to bypass PROVIDER_EGRESS.
+    explicit_transport = kwargs.get("transport") is not None and (ALLOW_CUSTOM_TRANSPORT or _test_transport is not None)
     allowed = _origin_key(allow_endpoint) if (allow_endpoint and live) else None
     if _test_transport is not None:
         kwargs.setdefault("transport", _test_transport)

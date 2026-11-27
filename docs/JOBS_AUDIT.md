@@ -69,14 +69,14 @@ left half-done by a crash.
 |---|---|---|
 | Commission creation | partial unique index `uq_commission_txn_natural` (order, invoice, rep, distributor, reversal flag; legacy duplicates voided as `VOID_DUPLICATE`, kept as evidence) + `IntegrityError` -> "already calculated"; target actuals row-locked | SAFE |
 | Procurement suggestion convert / execute | group and run rows locked (`FOR UPDATE`, `populate_existing`) and status re-checked | SAFE |
-| Bulk stock import | row key (SKU, warehouse, reference) hashed into `StockMovement.idempotency_key`; `exists_in_db` skips a re-uploaded row | SAFE |
-| Customer / purchase payments | `Idempotency-Key` header or `(invoice, reference)`: under the invoice row lock a replay returns the original payment (409 if the amount differs) | SAFE |
+| Bulk stock import | (T016) key = hash of the RESOLVED row: product_id, warehouse_id, reference, lot number, quantity (the first version hashed the SKU/warehouse code that `resolve_relations` had already removed, so every row collided); stored in `StockMovement.idempotency_key`; a re-uploaded identical row is skipped, two different receipts are never merged | SAFE |
+| Customer / purchase payments | (T016) ONLY an explicit `Idempotency-Key` dedupes: own column `idempotency_key`, unique per (invoice, user) (migration 0087); under the invoice row lock a replay returns the original (409 if the amount differs). A free-text reference ("cash", "Payment link ...", collection numbers) never dedupes | SAFE |
 | `invoice_from_shipment` | shipment row lock; same invoice number returns the original invoice; unique index `uq_invoices_shipment` (created when no legacy duplicates exist) | SAFE |
 | Bank reconciliation | `confirm_suggestion` locks match + line, is idempotent and never double counts an auto-applied match; `run_auto_match` serialised per statement | SAFE |
 | Journal reversal | entry row locked and re-read: one reversal draft | SAFE |
 | Payroll calculate vs approve | run row locked in both; a second approve gets a clean 422 | SAFE |
 | Subscription generation | per-template lock; a FAILED day log is reused on retry (no more unique-violation loop); GENERATED day returns the original; one bad template no longer aborts the run | SAFE |
-| M-Pesa pending pushes | hub tick `m52_reconcile.mpesa_pending_tick` queries Daraja (simulator in local mode), settles through the payment-link path; a late SUCCESS after CANCELLED/FAILED is honoured | SAFE |
+| M-Pesa pending pushes | hub tick `m52_reconcile.mpesa_pending_tick` runs the official STK Push Query (simulator in local mode) for the integrations ledger (any entity type, payment links settled through the callback path) AND the sales-order pushes (`mpesa_service.query_status`: field app, portal, `/sales/orders/{id}/mpesa`); settlement is idempotent with the callback (a COMPLETED tx never changes again; a late success after a cancel is honoured) | SAFE |
 | e-Sign stuck envelopes | hub tick `esign_open_tick` reconciles OPEN envelopes older than 5 min | SAFE |
 | Media jobs | `recover_stale` + `run_pending` scheduled from the hub tick | SAFE |
 | Social listening | exponential error backoff per channel (cap 6 h) | SAFE for data; every worker still polls each channel (quota, not correctness) |

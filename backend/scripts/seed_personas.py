@@ -7,8 +7,8 @@ Environment (nothing is hard-coded, nothing secret is printed):
   M52_PERSONA_TOTP_SEED   base32 TOTP secret for staff personas that must use 2FA (owner, admin, finance roles).
                           Without it those logins hit the 2FA enrolment screen at first sign-in.
 
-Staff logins:   username m52_<role>, e-mail <role>@povu-demo.test  (roles from backend/app/db/seed.py ROLE_DEFINITIONS)
-External:       username m52_<persona key>, e-mail <key-with-dashes>@povu-demo.test
+Staff logins:   username m52_<role>, e-mail <role>@povu-demo.example.com  (roles from backend/app/db/seed.py ROLE_DEFINITIONS)
+External:       username m52_<persona key>, e-mail <key-with-dashes>@povu-demo.example.com
                 (persona list: persona_matrix.EXTERNAL_PERSONAS; ids M52.S02.T045.Pnn)
 Staff-linked personas get a role-less (or tiny custom-role) login plus the record that makes the screen appear:
 sales rep + route, driver trip, collector case, employee, van, company access.  Portal/supplier personas get their own realm
@@ -16,7 +16,7 @@ account.  Public/token personas have no login: the walkthrough creates their lin
 
 Safe to re-run: every row is looked up by its unique key; passwords and links are re-applied.
 Refuses localhost:5432 (the dev database) unless M52_ALLOW_DEV_DB=1.
-All data is synthetic POVU data (home care, personal care, cleaning); addresses are povu-demo.test / example.com.
+All data is synthetic POVU data (home care, personal care, cleaning); addresses are povu-demo.example.com / example.com.
 
     DATABASE_URL=postgresql://postgres:***@127.0.0.1:25432/m52_persona_x M52_PERSONA_PASSWORD=... python backend/scripts/seed_personas.py
 """
@@ -373,6 +373,8 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
 
     async def lead_form():
         r = await ensure(db, M["CRMLeadForm"], {"slug": "m52-povu-newsletter"}, {"name": "M52 POVU newsletter", "title": "Get POVU cleaning tips", "active_flag": True})
+        r.consent_text, r.require_consent = "I agree that POVU may contact me about home-care products (synthetic).", True
+        await db.flush()
         tokens["/forms/[slug]"] = f"/forms/{r.slug}"
 
     async def booking():
@@ -396,11 +398,15 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
 
     async def survey():
         import hashlib as _h, secrets as _s
-        tok = _s.token_urlsafe(24)
         from app.models.service_desk import Survey as SD   # two classes are called Survey
-        sv = SD(kind="CSAT", subject_id=uuid.uuid4(), customer_id=fx["shops"][0].id, token_hash=_h.sha256(tok.encode()).hexdigest())
-        db.add(sv); await db.flush()
-        tokens["/survey/[token]"] = f"/survey/{tok}"
+        toks = []
+        for _ in range(8):   # single-use links: one per locale/viewport run of the driver
+            tok = _s.token_urlsafe(24)
+            db.add(SD(kind="CSAT", subject_id=uuid.uuid4(), customer_id=fx["shops"][0].id, token_hash=_h.sha256(tok.encode()).hexdigest()))
+            toks.append(f"/survey/{tok}")
+        await db.flush()
+        tokens["/survey/[token]"] = toks[0]
+        tokens["survey:list"] = toks
 
     async def media():
         import tempfile
@@ -428,9 +434,15 @@ async def main():
         n_roles = (await db.execute(select(func.count()).select_from(Role).where(Role.name == "owner"))).scalar_one()
         if n_roles == 0:
             await seed_admin(db)          # permissions + the 42 system roles (SEED_INITIAL_ADMIN=false: no default admin)
+        # earlier runs used @povu-demo.test, which pydantic's EmailStr refuses in API responses (the users and suppliers lists answered 500)
+        from sqlalchemy import text as _t
+        for tbl, cols in (("users", ["email"]), ("portal_users", ["email", "login_identifier"]), ("sp_users", ["email", "login_identifier"]), ("suppliers", ["email"]),
+                          ("customers", ["email"]), ("hr_employees", ["email"]), ("portal_accounts", ["primary_contact_email"]), ("sp_accounts", ["primary_contact_email"])):
+            for c in cols:
+                await db.execute(_t(f"update {tbl} set {c}=replace({c}, '@povu-demo.test', '@povu-demo.example.com') where {c} like '%@povu-demo.test'"))
         fx = await fixtures(db)
         for rname in ROLE_DEFINITIONS:
-            u = await upsert_user(db, rname, f"{rname}@povu-demo.test", f"M52 {title(rname)} (synthetic)", [rname])
+            u = await upsert_user(db, rname, f"{rname}@povu-demo.example.com", f"M52 {title(rname)} (synthetic)", [rname])
             await seed_scopes(db, u, rname, fx)
             needs_2fa = rname in TWOFA_ROLES or any(p.startswith("finance.") for p in (ROLE_DEFINITIONS[rname]["permissions"] if ROLE_DEFINITIONS[rname]["permissions"] != "*" else ["finance.view"]))
             if needs_2fa and TOTP_SEED:
@@ -452,6 +464,8 @@ async def main():
                 cr = await ensure_custom_role(db, ep["key"], (ep.get("staff") or {}).get("perms", []))
                 u = await upsert_user(db, ep["key"], ep["email"], f"M52 {ep['name']}"[:250], [cr] if cr else [])
                 await link_staff(db, ep, u, fx)
+                if TOTP_SEED and any(c.startswith("finance.") for c in (ep.get("staff") or {}).get("perms", [])):
+                    await set_2fa(db, u)   # a finance right makes 2FA mandatory at sign-in
             out["external_login"] += 1
         tokens = await seed_public(db, fx)
         owner_user = await one(db, User, username="m52_owner")

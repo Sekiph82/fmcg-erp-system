@@ -188,7 +188,7 @@ async def test_van_data_admin_reports_and_ai_are_limited_and_audited():
         mine = [x for x in rows if x.actor_email in (f"sup-{d.s}@example.com", f"log-{d.s}@example.com")]
         assert {x.event_type for x in mine} >= {"VAN_UPDATED", "VAN_CREATED"}
         upd = next(x for x in mine if x.event_type == "VAN_UPDATED")
-        assert upd.target_id == str(d.van) and upd.actor_id is not None and upd.details == {"fields": ["notes"]}
+        assert upd.target_id == str(d.van) and upd.actor_id is not None and upd.details == {"fields": ["notes"], "outcome": "SUCCESS"}
 
 
 @pytest.mark.asyncio

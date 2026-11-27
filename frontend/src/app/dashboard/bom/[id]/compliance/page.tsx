@@ -20,7 +20,7 @@ export default function CompliancePage() {
   });
 
   if (isLoading) return <div className="p-8 text-center text-gray-400">{tx("Checking compliance…")}</div>;
-  if (!data) return null;
+  if (!data) return <RequirePermission permission="bom.view"><div className="p-8 text-center text-gray-400">{tx("No compliance data for this BOM yet.")}</div></RequirePermission>;
 
   const presentAllergens = Object.entries(data.allergen_flags).filter(([, v]) => v).map(([k]) => k);
   const absentAllergens = Object.entries(data.allergen_flags).filter(([, v]) => !v).map(([k]) => k);

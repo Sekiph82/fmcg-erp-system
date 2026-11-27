@@ -233,8 +233,11 @@ def guards_in(text: str):
         res.append(("fn:hasAnyPermission", "|".join(re.findall(r'"([^"]+)"', m.group(1))), text.count("\n", 0, m.start()) + 1, m.end()))
     out = []
     for kind, perm, line, end in res:
-        hint = re.search(r'tx\(\s*"((?:[^"\\]|\\.)*)"', text[end:end + 500])
-        out.append({"kind": kind, "permission": perm, "line": line, "hint": hint.group(1) if hint else None})
+        window = text[end:end + 500]
+        hint = re.search(r'tx\(\s*"((?:[^"\\]|\\.)*)"', window)
+        tid = re.search(r'data-testid="([^"]+)"', window)   # a stable id needs no translation
+        use_tid = tid and (not hint or tid.start() < hint.start())
+        out.append({"kind": kind, "permission": perm, "line": line, "hint": ("testid:" + tid.group(1)) if use_tid else (hint.group(1) if hint else None)})
     return out
 
 
@@ -583,7 +586,7 @@ EXTERNAL_PERSONAS = _ext()
 for _i, _p in enumerate(EXTERNAL_PERSONAS, 1):
     _p["id"] = f"M52.S02.T045.P{_i:02d}"
     _p["username"] = "m52_" + _p["key"]
-    _p["email"] = _p["key"].replace("_", "-") + "@povu-demo.test"
+    _p["email"] = _p["key"].replace("_", "-") + "@povu-demo.example.com"
 
 # screens per external realm: (id, route, label, required capability or None = any persona of the realm, kind)
 # kind: route | action | denied.   capability "never" = the persona must be refused.
@@ -927,6 +930,9 @@ def route_guards(screens):
                     out[sp["route"]] = (GUARD_OVERRIDES.get(sp["route"], perm), bool(s.get("exact")) and sp["route"] not in GUARD_OVERRIDES)
             if s["kind"] in ("workspace", "link") and not s.get("page_permission") and s.get("nav_permission") and s["route"] != "/dashboard":
                 out[s["route"]] = (s["nav_permission"], False)
+    for sid, s in screens.items():   # pages with their own RequirePermission: the same right, but checked before the page loads its data
+        if s["kind"] == "standalone" and s.get("page_permission") and s["route"] not in out:
+            out[s["route"]] = (GUARD_OVERRIDES.get(s["route"], s["page_permission"]), False)
     return out
 
 
@@ -1010,6 +1016,13 @@ def main():
         ext_rows(p, ep, EXT_SCREENS)
         ext_personas[p.pid] = p
 
+    nolabel = {}
+    for pid, p in personas.items():
+        for r in p.rows:
+            if r["type"] == "action" and r.get("controls") and not any(c["hint"] for c in r["controls"]) and not r["permission"].startswith("expr:"):
+                for c in r["controls"]:
+                    nolabel[(c["file"], c["line"], r["permission"])] = 1
+    defects["action_guards_without_label_or_testid"] = [{"file": f, "line": ln, "permission": pm_} for (f, ln, pm_) in sorted(nolabel)]
     # ---- RouteGuard regression check: who can no longer open a guarded sub-page, and did they legitimately need it? ----
     ug = {u["route"]: u for u in unguarded}
     hint_perms = defaultdict(list)
@@ -1176,6 +1189,11 @@ def write_md(out, personas, ext_personas, defects, unguarded, orphan, m40, owner
     for sid, c in byp.most_common(60):
         L.append(f"- `{sid}` ({out['screens'][sid]['page_permission'] or out['screens'][sid]['nav_permission']}): {c}")
     L.append(f"\nOrphans (no parent screen): {len(orphan)}.")
+    nl = defects.get("action_guards_without_label_or_testid", [])
+    L.append(f"\n### Action guards with neither a label nor a data-testid next to them ({len(nl)})\n")
+    L.append("These permission checks compute a flag (`const canX = ...`) or gate an unlabeled control, so the button driver cannot find the control. Add a stable `data-testid` to the controls they gate; the driver then uses `testid:<id>` hints automatically.")
+    for i in nl:
+        L.append(f"- `{i['file']}:{i['line']}` `{i['permission']}`")
     rgs = out["routeguard_regression"]
     L.append(f"\n### RouteGuard regression check ({rgs['guarded_routes']} guarded routes x {rgs['personas']} staff roles)\n")
     L.append(f"{rgs['blocked_pairs']} (role, route) pairs are refused by the guard: roles that cannot see the parent tab, which before the guard "
@@ -1232,7 +1250,7 @@ def write_inventory(roles, personas, m40, hist_order, flags_by_role):
         r = roles.get(name)
         staff.append({"historical_index": i, "role": name, "current": cur, "reconciliation": "UNCHANGED" if cur else "MISSING",
                       "reason": "same name and same position in ROLE_DEFINITIONS (backend/app/db/seed.py) and M40 summary.json" if cur else "not in ROLE_DEFINITIONS",
-                      "task": f"M52.S02.T{2 + i:03d}", "persona_id": f"S.{name}", "username": f"m52_{name}", "email": f"{name}@povu-demo.test",
+                      "task": f"M52.S02.T{2 + i:03d}", "persona_id": f"S.{name}", "username": f"m52_{name}", "email": f"{name}@povu-demo.example.com",
                       "description": r["description"] if r else None, "permission_count": len(r["perms"]) if r else 0,
                       "feature_flags_unlinked": flags_by_role.get(name), "needs_2fa": bool(r) and (needs_two_fa(r["perms"]) or name in ("owner", "admin")),
                       "scope_variants": scope_variants.get(name, []), "sidebar_entries": len(personas[f"S.{name}"].expected_menu) if cur else 0,
@@ -1285,7 +1303,7 @@ def write_inventory(roles, personas, m40, hist_order, flags_by_role):
         d = s["menu_drift_since_M40"] or {}
         drift = "added: " + ", ".join(d.get("current_only", [])) if d.get("current_only") else "none"
         L.append(f"| {s['historical_index']} | `{s['role']}` | {s['task']} | {s['reconciliation']} | {s['permission_count']} | {'yes' if s['needs_2fa'] else 'no'} | {', '.join(s['scope_variants']) or '-'} | {s['sidebar_entries']} | {drift} |")
-    L.append("\nAccounts: `m52_<role>` / `<role>@povu-demo.test`; password from `M52_PERSONA_PASSWORD`; 2FA seed from `M52_PERSONA_TOTP_SEED` (owner, admin and every role with a finance permission).\n")
+    L.append("\nAccounts: `m52_<role>` / `<role>@povu-demo.example.com`; password from `M52_PERSONA_PASSWORD`; 2FA seed from `M52_PERSONA_TOTP_SEED` (owner, admin and every role with a finance permission).\n")
     L.append("## M48 identities that are the same as a staff role (covered by T003-T044)\n")
     for k, v in inv["m48_identities_covered_by_staff_role_tasks"].items():
         L.append(f"- {k}: {('`' + v['role'] + '` (' + v['task'] + ')') if v['role'] else 'cross-role'}; {v['how']}")

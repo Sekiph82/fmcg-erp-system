@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.access_control import require_any_permission
 from app.core.deps import get_current_user, get_db, require_permission
 from app.models.audit_log import AuditLog
 from app.models.m52_reliability import M52DeadLetter, M52DeadLetterEvent
@@ -20,7 +21,32 @@ from app.services import reliability_service as rel
 
 router = APIRouter()
 READ = Depends(require_permission("audit", "view"))
-ACT = Depends(require_permission("integrations", "edit"))
+
+# M52.S01.T016: replay / reconcile / discard are authorised per SOURCE, never wider than the action they stand in for: replaying a webhook
+# delivery is a superuser action (as its own retry endpoint); the others need the write right of the module the work belongs to.
+SOURCE_PERMISSION = {"social_post": "marketing.edit", "mpesa_status_query": "finance.create", "mpesa_callback": "finance.create",
+                     "mpesa_stk_push": "finance.create", "esign_reconcile": "sales.edit", "agent_job": "ai.edit"}
+DEFAULT_PERMISSION = "integrations.edit"
+# coarse gate (any write right a source may need; superusers pass): the exact per-source right is checked in the handler
+ACT_ANY = Depends(require_any_permission(("integrations.edit", "marketing.edit", "finance.create", "sales.edit", "ai.edit")))
+
+
+def authorize(user, source: str) -> None:
+    from app.core.access_control import has_permission
+    if source == "webhook_delivery":
+        ok = bool(getattr(user, "is_superuser", False))
+    else:
+        ok = has_permission(user, SOURCE_PERMISSION.get(source, DEFAULT_PERMISSION))
+    if not ok:
+        raise HTTPException(403, "You may not act on dead letters of this source.")
+
+
+async def _row_for(db: AsyncSession, dl_id: uuid.UUID, user) -> M52DeadLetter:
+    row = await db.get(M52DeadLetter, dl_id)
+    if row is None:
+        raise HTTPException(404, "Dead letter not found.")
+    authorize(user, row.source)
+    return row
 
 
 class ReconcileIn(BaseModel):
@@ -68,8 +94,9 @@ async def get_dead_letter(dl_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
                         "at": e.created_at.isoformat()} for e in events]}
 
 
-@router.post("/dead-letters/{dl_id}/replay", dependencies=[ACT])
+@router.post("/dead-letters/{dl_id}/replay", dependencies=[READ, ACT_ANY])
 async def replay(dl_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    await _row_for(db, dl_id, user)
     try:
         row = await rel.replay(db, dl_id, user.username)
     except rel.ReliabilityError as e:
@@ -79,8 +106,9 @@ async def replay(dl_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depe
     return rel.out(row)
 
 
-@router.post("/dead-letters/{dl_id}/reconcile", dependencies=[ACT])
+@router.post("/dead-letters/{dl_id}/reconcile", dependencies=[READ, ACT_ANY])
 async def reconcile(dl_id: uuid.UUID, b: ReconcileIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    await _row_for(db, dl_id, user)
     try:
         row = await rel.reconcile(db, dl_id, user.username, b.delivered, b.note)
     except rel.ReliabilityError as e:
@@ -90,8 +118,9 @@ async def reconcile(dl_id: uuid.UUID, b: ReconcileIn, db: AsyncSession = Depends
     return rel.out(row)
 
 
-@router.post("/dead-letters/{dl_id}/discard", dependencies=[ACT])
+@router.post("/dead-letters/{dl_id}/discard", dependencies=[READ, ACT_ANY])
 async def discard(dl_id: uuid.UUID, b: DiscardIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    await _row_for(db, dl_id, user)
     try:
         row = await rel.discard(db, dl_id, user.username, b.note)
     except rel.ReliabilityError as e:

@@ -1769,15 +1769,14 @@ async def create_purchase_payment(
 
     _require_finance_action(current_user, inv.po or inv, "create")
 
-    # M52.S01.T003: replay of the same (invoice, reference | Idempotency-Key) returns the original payment (invoice row is locked)
-    idem = idempotency_key if isinstance(idempotency_key, str) else None     # direct calls leave the Header() default object
-    ref = body.reference or (f"idem:{idem.strip()[:90]}" if idem else None)
-    if ref:
-        prior = (await db.execute(select(PurchasePayment).where(PurchasePayment.invoice_id == invoice_id, PurchasePayment.reference == ref)
-                                  .order_by(PurchasePayment.created_at).limit(1))).scalars().first()
+    # M52.S01.T016: only an explicit Idempotency-Key dedupes (own column, scoped to invoice + user); a free-text reference never does
+    idem = (idempotency_key.strip()[:100] or None) if isinstance(idempotency_key, str) else None   # direct calls leave the Header() default
+    if idem:
+        prior = (await db.execute(select(PurchasePayment).where(PurchasePayment.invoice_id == invoice_id, PurchasePayment.created_by_id == current_user.id,
+                                                                PurchasePayment.idempotency_key == idem).limit(1))).scalars().first()
         if prior is not None:
             if prior.amount != body.amount:
-                raise HTTPException(409, "This payment reference was already used on the invoice with a different amount")
+                raise HTTPException(409, "This Idempotency-Key was already used on the invoice with a different amount")
             return PurchasePaymentRead.model_validate(prior)
     if inv.status not in {
         PurchaseInvoiceStatus.RECEIVED,
@@ -1809,9 +1808,10 @@ async def create_purchase_payment(
         payment_date=body.payment_date,
         amount=body.amount,
         method=body.method,
-        reference=ref,
+        reference=body.reference,
         notes=body.notes,
         created_by_id=current_user.id,
+        idempotency_key=idem,
     )
     db.add(payment)
     if inv.po is not None:      # Dr accounts payable / Cr bank, through procurement/SUPPLIER_PAYMENT_MADE; once per payment

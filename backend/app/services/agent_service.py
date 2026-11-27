@@ -1006,14 +1006,16 @@ async def tick(db: AsyncSession, now: Optional[datetime] = None, limit: int = 5)
             queued += 1
         await db.commit()
     done = 0
+    skipped: list = []          # M52.S01.T016 jobs this tick already lost a race on / failed: never claimed twice in one tick
     for _ in range(limit):
         running = select(AIAgentJob.agent_id).where(AIAgentJob.status == "RUNNING")
         job = (await db.execute(select(AIAgentJob).where(AIAgentJob.status == "QUEUED", AIAgentJob.next_attempt_at <= now,
-                                                         AIAgentJob.agent_id.notin_(running))
+                                                         AIAgentJob.agent_id.notin_(running), AIAgentJob.id.notin_(skipped))
                                 .order_by(AIAgentJob.created_at).limit(1).with_for_update(skip_locked=True))).scalar_one_or_none()
         if job is None:
             break
         jid, aid, attempts = job.id, job.agent_id, job.attempts
+        skipped.append(jid)
         try:
             await execute_job(db, job)
             await db.commit()

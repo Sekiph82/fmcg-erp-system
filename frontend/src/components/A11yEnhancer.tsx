@@ -11,7 +11,7 @@ import { tx } from "@/lib/i18n/core";
 //  3. a symbol-only button (x, check, arrows) gets a name; a `cursor-pointer` element with no interactive child becomes a keyboard button.
 // Names come from text already on screen (already localized), so nothing here is translated except the generic fallbacks.
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-const CLOSE = /^(close|cancel|dismiss|×|✕|✖|x)$/i;
+const CLOSE = /^(close|dismiss|×|✕|✖|x)$/i;
 const SYMBOL = /^[\s×✕✖✗✓✔+\-−–—*★☆▲▼▶◀↑↓←→⋮⋯…•·✎✏🗑]+$/u;
 const SKIP_NAME = new Set(["hidden", "submit", "button", "reset", "image"]);
 
@@ -48,24 +48,39 @@ function nameFor(c: HTMLElement): string {
   return "";
 }
 
-function repair(root: ParentNode) {
-  root.querySelectorAll<HTMLElement>("input,select,textarea").forEach((c) => {
+const BUDGET = 150;   // controls inspected per slice; the rest waits for the next frame
+
+/** Repair one added subtree (the element itself and its descendants). Returns how many nodes it looked at. */
+function repair(root: Element): number {
+  let n = 0;
+  const all = (sel: string) => [...(root.matches(sel) ? [root as HTMLElement] : []), ...root.querySelectorAll<HTMLElement>(sel)];
+  all("input,select,textarea").forEach((c) => {
+    n++;
     if (SKIP_NAME.has((c as HTMLInputElement).type) || hasName(c)) return;
-    const n = nameFor(c);
-    if (n) c.setAttribute("aria-label", n);
+    const name = nameFor(c);
+    if (name) c.setAttribute("aria-label", name);
   });
-  root.querySelectorAll<HTMLElement>("button:not([aria-label]):not([title])").forEach((b) => {
+  all("button:not([aria-label]):not([title])").forEach((b) => {
+    n++;
     const t = textOf(b);
     if (!t || !SYMBOL.test(t) || b.querySelector("img[alt]")) return;
     const inDialogHeader = !!b.closest('[role="dialog"]') && /^[×✕✖x]$/i.test(t);
     b.setAttribute("aria-label", inDialogHeader ? tx("Close") : /^[×✕✖✗]$/.test(t) ? tx("Remove") : /^[▲↑]$/.test(t) ? tx("Move up") : /^[▼↓]$/.test(t) ? tx("Move down") : tx("Action"));
   });
-  root.querySelectorAll<HTMLElement>(".cursor-pointer:not([role]):not([tabindex])").forEach((el) => {
+  all(".cursor-pointer:not([role]):not([tabindex])").forEach((el) => {
+    n++;
     if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|LABEL|SUMMARY|OPTION|TD|TH|TR)$/.test(el.tagName) || el.querySelector(FOCUSABLE) || el.closest("label,a,button")) return;
     el.setAttribute("role", "button");
     el.tabIndex = 0;
   });
+  return n;
 }
+
+const shown = (el: HTMLElement) => {
+  if (!el.isConnected || !visible(el)) return false;
+  const cs = getComputedStyle(el);
+  return cs.visibility !== "hidden" && cs.display !== "none";
+};
 
 export function A11yEnhancer() {
   useEffect(() => {
@@ -95,11 +110,28 @@ export function A11yEnhancer() {
         openers.delete(el);
         if (prev?.isConnected && !dialogs().length) prev.focus({ preventScroll: true });
       }
-      repair(document);
+    };
+
+    // Added subtrees waiting for repair; handled in slices so a large table cannot block a frame.
+    const queue = new Set<Element>();
+    let raf = 0;
+    const drain = () => {
+      raf = 0;
+      let used = 0;
+      for (const el of queue) {
+        queue.delete(el);
+        if (el.isConnected) used += repair(el);
+        if (used >= BUDGET) break;
+      }
+      if (queue.size) raf = requestAnimationFrame(drain);
     };
 
     let timer = 0;
-    const mo = new MutationObserver(() => { window.clearTimeout(timer); timer = window.setTimeout(scan, 120); });
+    const mo = new MutationObserver((records) => {
+      for (const r of records) r.addedNodes.forEach((n) => { if (n instanceof Element) queue.add(n); });
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { scan(); if (queue.size && !raf) raf = requestAnimationFrame(drain); }, 120);
+    });
     mo.observe(document.body, { childList: true, subtree: true });
 
     const onKey = (e: KeyboardEvent) => {
@@ -109,14 +141,16 @@ export function A11yEnhancer() {
         t.click();
         return;
       }
-      const top = dialogs().pop();
+      const top = dialogs().filter(shown).pop();   // only a visible, top-most overlay may trap focus or react to Escape
       if (!top) return;
       if (e.key === "Escape") {
-        const btn = [...top.querySelectorAll<HTMLElement>("button")].find((b) => visible(b) && CLOSE.test((b.getAttribute("aria-label") ?? b.textContent ?? "").trim()));
+        // the dialog's own dismiss control only: [data-dismiss], or a button labelled exactly Close/Dismiss/x (never "Cancel <record>")
+        const btn = [...top.querySelectorAll<HTMLElement>("[data-dismiss],button")].find((b) => shown(b) && b.closest('[role="dialog"]') === top
+          && (b.hasAttribute("data-dismiss") || CLOSE.test((b.getAttribute("aria-label") ?? b.textContent ?? "").trim())));
         if (btn) { e.stopPropagation(); btn.click(); }
       } else if (e.key === "Tab") {
-        const items = [...top.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(visible);
-        if (!items.length) { e.preventDefault(); return; }
+        const items = [...top.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(shown);
+        if (!items.length) return;   // nothing to trap: let the browser move focus
         const first = items[0], last = items[items.length - 1];
         if (!top.contains(document.activeElement) || document.activeElement === top) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
         else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -125,7 +159,9 @@ export function A11yEnhancer() {
     };
     document.addEventListener("keydown", onKey, true);
     scan();
-    return () => { mo.disconnect(); window.clearTimeout(timer); document.removeEventListener("keydown", onKey, true); };
+    queue.add(document.body);
+    raf = requestAnimationFrame(drain);
+    return () => { mo.disconnect(); window.clearTimeout(timer); cancelAnimationFrame(raf); document.removeEventListener("keydown", onKey, true); };
   }, []);
   return null;
 }

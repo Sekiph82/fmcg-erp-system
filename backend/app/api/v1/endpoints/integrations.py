@@ -327,7 +327,7 @@ async def check_mpesa_status(
 
 
 @router.post("/mpesa/callback", status_code=200,
-             dependencies=[Depends(rl.limit_dep("mpesa_cb", 300, critical=True)), Depends(verify_mpesa_callback)])
+             dependencies=[Depends(rl.limit_dep("mpesa_cb", 3000)), Depends(verify_mpesa_callback)])   # M52.S01.T016: provider callbacks must not fail closed on a Redis outage (degraded mode) and must survive provider bursts
 async def mpesa_callback(
     request: Request,
     db: AsyncSession = Depends(get_db),

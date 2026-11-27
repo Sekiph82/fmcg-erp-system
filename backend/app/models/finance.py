@@ -785,6 +785,7 @@ class PurchasePayment(Base, TimestampMixin):
     reference = Column(String(100), nullable=True)
     notes = Column(Text, nullable=True)
     created_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    idempotency_key = Column(String(100), nullable=True)   # M52.S01.T016: explicit client key only, scoped to (invoice, user)
 
     invoice = relationship("PurchaseInvoice", back_populates="payments")
     created_by = relationship("User")

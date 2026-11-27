@@ -245,7 +245,9 @@ async def _post_cogs_to_gl(db: AsyncSession, shipment: Shipment, user_id: uuid.U
     booked with the invoice (the revenue point). Once per shipment; nothing without an active sales/SALES_COGS rule or without
     cost layers. The unit cost is kept on the SO line (cost_price) so a later return restocks at the cost it left at."""
     from app.models.inventory import StockType
-    from app.services.inventory_service import consume_fifo_layers
+    import logging
+    from app.models.master import Product
+    from app.services.inventory_service import consume_fifo_value
 
     existing = (await db.execute(select(JournalEntry).where(
         JournalEntry.source_event == "SALES_COGS", JournalEntry.source_id == shipment.id))).scalars().first()
@@ -261,22 +263,38 @@ async def _post_cogs_to_gl(db: AsyncSession, shipment: Shipment, user_id: uuid.U
     await _require_sales_account_types(db, [(rule.debit_account_id, AccountType.EXPENSE, "cost of goods sold"),
                                             (rule.credit_account_id, AccountType.ASSET, "finished-goods inventory")])
     total = Decimal("0")
+    flags: list[str] = []
     lines = (await db.execute(select(ShipmentLine).where(ShipmentLine.shipment_id == shipment.id))).scalars().all()
     for sl in lines:
-        unit = await consume_fifo_layers(db, stock_type=StockType.PRODUCT, product_id=sl.product_id, material_id=None,
-                                         warehouse_id=shipment.warehouse_id, qty_to_consume=sl.quantity)
-        if unit <= 0:
+        qty = Decimal(sl.quantity)
+        got, value = await consume_fifo_value(db, stock_type=StockType.PRODUCT, product_id=sl.product_id, material_id=None,
+                                              warehouse_id=shipment.warehouse_id, qty_to_consume=qty)
+        if got < qty:      # stock moved by transfer keeps the cost of its original layer: take the rest from other warehouses
+            more, more_value = await consume_fifo_value(db, stock_type=StockType.PRODUCT, product_id=sl.product_id,
+                                                        material_id=None, warehouse_id=None, qty_to_consume=qty - got)
+            if more > 0:
+                flags.append(f"{more} of {sl.product_id} costed from layers of another warehouse")
+            got, value = got + more, value + more_value
+        if got < qty:      # still short (no layer at all, e.g. stock without a costed receipt): standard cost, flagged
+            product = await db.get(Product, sl.product_id)
+            std = Decimal(product.standard_cost or 0) if product is not None else Decimal("0")
+            flags.append(f"{qty - got} of {sl.product_id} costed at standard cost {std}" if std > 0
+                         else f"{qty - got} of {sl.product_id} has no cost layer or standard cost: not costed")
+            value += (qty - got) * std
+        if flags:
+            logging.getLogger(__name__).warning("COGS shipment %s: %s", shipment.shipment_no, "; ".join(flags))
+        if value <= 0:
             continue
-        total += (unit * sl.quantity).quantize(Decimal("0.01"))
+        total += value.quantize(Decimal("0.01"))             # the booked value is exactly what was consumed or estimated
         if sl.so_line_id:
             so_line = await db.get(SOLine, sl.so_line_id)
             if so_line is not None:
-                so_line.cost_price = unit
+                so_line.cost_price = (value / qty).quantize(Decimal("0.0001"))
     if total <= 0:
         return None
     return await _post_sales_journal(
         db, source_event="SALES_COGS", source_id=shipment.id, source_ref=shipment.shipment_no, entry_date=date.today(),
-        description=f"Cost of goods sold, shipment {shipment.shipment_no}", amount=total, currency="KES",
+        description=(f"Cost of goods sold, shipment {shipment.shipment_no}" + (" [estimated: " + "; ".join(flags) + "]" if flags else ""))[:255], amount=total, currency="KES",
         debit_lines=[(rule.debit_account_id, total, f"COGS {shipment.shipment_no}")],
         credit_lines=[(rule.credit_account_id, total, f"Finished goods shipped {shipment.shipment_no}")],
         user_id=user_id, entry_prefix="AUTO-COGS")
@@ -868,10 +886,10 @@ async def record_payment(
     method: str = "cash",
     idempotency_key: Optional[str] = None,
 ) -> Payment:
-    # M52.S01.T003: (invoice, reference) is the natural key; an Idempotency-Key header stands in for a missing reference.
-    # Under the invoice row lock below, a replay returns the ORIGINAL payment instead of booking a second one.
-    if idempotency_key and not reference:
-        reference = f"idem:{idempotency_key.strip()[:90]}"
+    # M52.S01.T016: ONLY an explicit Idempotency-Key dedupes (stored in its own column, scoped to invoice + user). A free-text reference
+    # ("cash", "Payment link ...", collection numbers) legitimately repeats and is never a dedupe key. Under the invoice row lock
+    # below, a replay with the same key returns the ORIGINAL payment instead of booking a second one.
+    idempotency_key = (idempotency_key or "").strip()[:100] or None
     locked_result = await db.execute(
         select(Invoice)
         .where(Invoice.id == invoice.id)
@@ -881,12 +899,12 @@ async def record_payment(
     invoice = locked_result.scalar_one_or_none()
     if invoice is None:
         raise HTTPException(404, "Invoice not found")
-    if reference:
-        prior = (await db.execute(select(Payment).where(Payment.invoice_id == invoice.id, Payment.reference == reference)
-                                  .order_by(Payment.created_at).limit(1))).scalars().first()
+    if idempotency_key:
+        prior = (await db.execute(select(Payment).where(Payment.invoice_id == invoice.id, Payment.created_by_id == user_id,
+                                                        Payment.idempotency_key == idempotency_key).limit(1))).scalars().first()
         if prior is not None:
             if prior.amount != amount:
-                raise HTTPException(409, "This payment reference was already used on the invoice with a different amount")
+                raise HTTPException(409, "This Idempotency-Key was already used on the invoice with a different amount")
             return prior
     if invoice.status == InvoiceStatus.PAID:
         raise HTTPException(422, "Invoice already fully paid")
@@ -909,6 +927,7 @@ async def record_payment(
         reference=reference,
         notes=notes,
         created_by_id=user_id,
+        idempotency_key=idempotency_key,
     )
     db.add(payment)
     await db.flush()
