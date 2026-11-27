@@ -76,3 +76,4 @@ scripts/graphify-out/
 frontend/.next-*/
 coordination/milestones/M52/personas/results/shots/
 coordination/milestones/M52/personas/results/**/shots/
+backend/data/media/

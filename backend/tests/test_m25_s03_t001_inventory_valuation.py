@@ -430,3 +430,16 @@ async def test_missing_mapping_or_closed_period_rolls_back_all_valuation_state(k
         assert await db.scalar(select(func.count()).select_from(JournalEntry).where(
             JournalEntry.source_id == ids["grn_line"]
         )) == 0
+
+
+@pytest.mark.asyncio
+async def test_a_receipt_of_another_company_than_its_purchase_order_is_refused_by_the_database():
+    """M52.S01.T017: this used to be a service-level ValueError ("belong to different companies"); the state can no longer be stored at all."""
+    _require_task_owned_database()
+    from app.db.session import engine
+    await engine.dispose()   # connections of the previous test belong to its (closed) event loop
+    try:
+        with pytest.raises(Exception, match="cross-company reference"):
+            await _seed_grn(company_mismatch=True)
+    finally:
+        await engine.dispose()

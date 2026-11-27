@@ -61,6 +61,8 @@ async def create_user(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    if data.is_superuser and not current_user.is_superuser:   # M52.S01.T017: only a superuser may create one
+        raise HTTPException(status_code=403, detail="Only a superuser can create a superuser.")
     if await crud.get_user_by_email(db, data.email):
         raise HTTPException(status_code=400, detail="Email already registered")
     if await crud.get_user_by_username(db, data.username):
@@ -69,7 +71,7 @@ async def create_user(
         validate_password(data.password, username=data.username)
     except PasswordPolicyError as e:
         raise HTTPException(status_code=422, detail={"error": "password_policy_violation", "violations": e.violations})
-    user = await crud.create_user(db, data)
+    user = await crud.create_user(db, data, actor=current_user)
     await audit_crud.log_event(
         db,
         event_type=AuditEvent.USER_CREATED,

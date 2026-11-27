@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import jwt
-from sqlalchemy import event, select
+from sqlalchemy import event, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import Session, selectinload
 
@@ -65,10 +65,21 @@ async def start(db: AsyncSession, actor, target_id: uuid.UUID, reason: str, minu
     if target.id == actor.id:
         raise ImpersonationError(422, "You cannot impersonate yourself.")
     if not actor.is_superuser:                                   # privilege ceiling: never gain rights by impersonating
+        from fastapi import HTTPException
         from sqlalchemy.orm import selectinload as _sl
         from app.core.access_control import get_effective_permission_codes
         from app.models.role import Role
+        from app.services.company_users import active_company, ensure_manageable
+        try:   # M52.S01.T017: only people whose EVERY company is one the actor administers (404 otherwise)
+            await ensure_manageable(db, actor, target.id)
+        except HTTPException:
+            raise ImpersonationError(404, "User not found or inactive.")
         full = (await db.execute(select(User).options(_sl(User.roles).selectinload(Role.permissions)).where(User.id == target.id))).scalar_one()
+        cid = await active_company(db)   # compare with the target's roles IN THE ACTIVE COMPANY (all-company assignments included)
+        allowed = {r[0] for r in (await db.execute(text("SELECT role_id FROM user_role WHERE user_id = :u AND (company_id IS NULL OR company_id = :c)"),
+                                                   {"u": target.id, "c": cid})).all()}
+        from sqlalchemy.orm.attributes import set_committed_value
+        set_committed_value(full, "roles", [r for r in full.roles if r.id in allowed])
         extra = set(get_effective_permission_codes(full)) - set(get_effective_permission_codes(actor))
         if extra:
             raise ImpersonationError(403, f"This user has rights you do not have ({', '.join(sorted(extra)[:5])}); ask an administrator.")

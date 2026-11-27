@@ -1,0 +1,38 @@
+# reviewed 2026-11-27 (M52.S01.T017): identifiers come from code constants / pg catalogs and are quoted; values are bind parameters
+app/api/v1/endpoints/warehouse_exports.py::dry_run::f'''SELECT count(*) FROM "{spec['table']}" {where}'''
+app/core/tenant_context.py::_reassert_company::f"SELECT set_config('app.company_id', '{cid or ''}', true)"
+app/db/downgrade_archive.py::archive_tables::f"ALTER TABLE {_q(name)} DROP CONSTRAINT {_q(fk['name'])}"
+app/db/downgrade_archive.py::archive_tables::f'ALTER INDEX {_q(i)} RENAME TO {_q(new)}'
+app/db/downgrade_archive.py::archive_tables::f'ALTER TABLE {_q(name)} RENAME TO {_q(target)}'
+app/db/seed_utilities.py::_delete_seed_data::f'DELETE FROM {tbl} WHERE true'
+app/db/tenancy.py::apply_tenant_table::f"ALTER TABLE {t} ADD COLUMN company_id uuid NOT NULL DEFAULT '{default_company_id}'::uuid
+app/db/tenancy.py::apply_tenant_table::f"CREATE INDEX IF NOT EXISTS {q(short_name('ix_', table, '_company_id'))} ON {t} (company_
+app/db/tenancy.py::apply_tenant_table::f"UPDATE {t} SET company_id = '{default_company_id}'::uuid WHERE company_id IS NULL"
+app/db/tenancy.py::apply_tenant_table::f'ALTER TABLE {t} ALTER COLUMN company_id SET DEFAULT {DEFAULT_FN}()'
+app/db/tenancy.py::apply_tenant_table::f'ALTER TABLE {t} ALTER COLUMN company_id SET NOT NULL'
+app/db/tenancy.py::apply_tenant_table::f'ALTER TABLE {t} DISABLE TRIGGER USER'
+app/db/tenancy.py::apply_tenant_table::f'ALTER TABLE {t} ENABLE ROW LEVEL SECURITY'
+app/db/tenancy.py::apply_tenant_table::f'ALTER TABLE {t} ENABLE TRIGGER USER'
+app/db/tenancy.py::apply_tenant_table::f'ALTER TABLE {t} FORCE ROW LEVEL SECURITY'
+app/db/tenancy.py::apply_tenant_table::f'CREATE POLICY {POLICY} ON {t} USING ({_PREDICATE}) WITH CHECK ({_PREDICATE})'
+app/db/tenancy.py::apply_tenant_table::f'DROP POLICY IF EXISTS {POLICY} ON {t}'
+app/db/tenancy.py::apply_tenant_table::f'SELECT EXISTS (SELECT 1 FROM {t} WHERE company_id IS NULL)'
+app/db/tenancy.py::convert_natural_pk::f'ALTER TABLE {t} ADD CONSTRAINT {q(row[0])} ' + row[1].replace('(', '(company_id, ', 1)
+app/db/tenancy.py::convert_natural_pk::f'ALTER TABLE {t} DROP CONSTRAINT {q(row[0])}'
+app/db/tenancy.py::convert_uniques::f"ALTER TABLE {t} ADD CONSTRAINT {q(p['name'])} {new}"
+app/db/tenancy.py::convert_uniques::f"ALTER TABLE {t} DROP CONSTRAINT {q(p['name'])}"
+app/db/tenancy.py::convert_uniques::f"DROP INDEX {q(p['name'])}"
+app/db/tenancy.py::convert_uniques::new
+app/db/tenancy.py::downgrade_preflight::sql
+app/db/tenancy.py::install_default_function::f'\n CREATE OR REPLACE FUNCTION {DEFAULT_FN}() RETURNS uuid LANGUAGE sql STABLE AS $f$\n S
+app/db/tenancy.py::install_orm_defaults::f'{DEFAULT_FN}()'
+app/db/tenancy.py::remove_tenant_policy::f'ALTER TABLE {t} DISABLE ROW LEVEL SECURITY'
+app/db/tenancy.py::remove_tenant_policy::f'ALTER TABLE {t} NO FORCE ROW LEVEL SECURITY'
+app/db/tenancy.py::remove_tenant_policy::f'DROP POLICY IF EXISTS {POLICY} ON {t}'
+app/services/report_builder_service.py::_execute_query::count_sql
+app/services/report_builder_service.py::_execute_query::data_sql
+app/services/tenancy_audit.py::cross_company_references::_FKS
+app/services/tenancy_audit.py::cross_company_references::f'SELECT c.id FROM "{child}" c JOIN "{parent}" p ON p.id = c."{col}" WHERE c.company_id <>
+app/services/tenancy_audit.py::cross_company_references::f'SELECT count(*) FROM "{child}" c JOIN "{parent}" p ON p.id = c."{col}" WHERE c.company_i
+app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT id::text FROM "{spec['table']}"'''
+app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT {', '.join((chr(34) + c + chr(34) for c in cols))} FROM "{spec['table']}" {wher

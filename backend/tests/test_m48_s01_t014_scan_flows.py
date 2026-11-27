@@ -129,8 +129,10 @@ async def test_goods_receipt_scan():
         pol = POLine(po_id=po.id, line_no=1, material_id=labsa.id, ordered_quantity=Decimal("100"), unit="KG",
                      unit_price=Decimal("180"))
         db.add(pol)
+        from sqlalchemy import text
         from app.models.company import CompanyUserRole, UserCompanyAccess   # M52.S01.T017: the store keeper works in the factory company
         db.add(UserCompanyAccess(user_id=sid, company_id=co.id, role=CompanyUserRole.USER, is_default=False))
+        await db.execute(text("UPDATE user_role SET company_id = NULL WHERE user_id = :u"), {"u": sid})   # the same rights in every company
         await db.commit()
         ids = dict(co=co.id, po=po.id, pol=pol.id, wh=wh.id, labsa=labsa.id, sles=sles.id)
 

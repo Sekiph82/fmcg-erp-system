@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { API_ORIGIN } from "@/lib/api";
+import { siteHeaders } from "@/lib/serverSiteHeaders";
 import SiteView, { type PageData } from "@/components/site/SiteView";
 
 type Params = { key: string; locale: string; path?: string[] };
@@ -13,7 +14,7 @@ async function load(p: Params): Promise<{ status: number; data?: PageData & { re
   const path = "/" + (p.path ?? []).map(encodeURIComponent).join("/");
   try {
     const r = await fetch(`${SERVER_API}/api/v1/public/cms/site/${encodeURIComponent(p.key)}/page?path=${encodeURIComponent(path)}&locale=${encodeURIComponent(p.locale)}`,
-      { cache: "no-store" });
+      { cache: "no-store", headers: await siteHeaders() });
     return { status: r.status, data: r.ok ? await r.json() : undefined };
   } catch {
     return { status: 503 };

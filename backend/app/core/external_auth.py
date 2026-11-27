@@ -103,10 +103,9 @@ async def _claims(request: Request, realm: str) -> dict:
 
 async def _enter_company(table: str, user_id) -> None:
     from app.core.public_resolver import resolve_company_by_row
-    from app.core.tenant_context import bypass_rls, current_company_id
+    from app.core.tenant_context import current_company_id
     cid = await resolve_company_by_row(table, "id", user_id)
     current_company_id.set(cid)
-    bypass_rls.set(False)
 
 
 async def get_portal_user(request: Request, db: AsyncSession = Depends(get_db)):

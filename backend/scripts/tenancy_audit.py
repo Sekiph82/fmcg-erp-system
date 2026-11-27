@@ -7,9 +7,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 async def main() -> int:
-    from app.db.session import AsyncSessionLocal, engine
+    from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
+    from app.core.config import settings
     from app.services.tenancy_audit import cross_company_references
-    async with AsyncSessionLocal() as db:
+    engine = create_async_engine(settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)   # the owner: it sees every company
+    async with AsyncSession(engine) as db:
         found = await cross_company_references(db)
     await engine.dispose()
     for f in found:

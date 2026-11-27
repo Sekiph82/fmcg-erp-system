@@ -1,14 +1,15 @@
 """Active-company context for row-level tenancy (M52.S01.T017). See docs/MULTI_COMPANY.md.
 
-Two ContextVars say which company the current task acts for and whether RLS is bypassed (audited system work only).
+A ContextVar says which company the current task acts for. The application role cannot bypass RLS at all: the few cross-company lookups
+(public token resolution, platform config) are SECURITY DEFINER functions (migration 0090).
 `install_engine_hooks` makes every transaction of the app engine start with
-`set_config('app.company_id', ..., true)` / `set_config('app.bypass_rls', ..., true)`; both are transaction-local, so a pooled
+`set_config('app.company_id', ..., true)`; it is transaction-local, so a pooled
 connection never carries a context into the next borrower. With no context the default company is used (cached), so scripts,
 tests and single-company installs behave as before. A multi-company job MUST use `for_each_company`; without it a job only
 ever touches the default company.
 
 Public / webhook / callback routes do not take the company from the client either: `app/core/public_resolver.py` works it out from the
-token / slug / provider-record / site-domain the request carries BEFORE any handler query (bypass only inside that lookup); nothing
+token / slug / provider-record / site-domain the request carries BEFORE any handler query (through SECURITY DEFINER functions); nothing
 resolvable in a multi-company install means the nil company (no data).
 """
 from __future__ import annotations
@@ -23,7 +24,6 @@ from typing import Awaitable, Callable, Optional
 logger = logging.getLogger(__name__)
 
 current_company_id: ContextVar[Optional[uuid.UUID]] = ContextVar("current_company_id", default=None)
-bypass_rls: ContextVar[bool] = ContextVar("bypass_rls", default=False)
 
 _DEFAULT_TTL = 30.0
 _default_cache: dict = {"id": None, "at": 0.0}
@@ -54,32 +54,21 @@ def _read_default_company(dbapi_conn) -> Optional[uuid.UUID]:
     return _default_cache["id"]
 
 
-def _reset(t_bypass, t_company) -> None:
+def _reset(t_company) -> None:
     try:
-        bypass_rls.reset(t_bypass)
         current_company_id.reset(t_company)
     except ValueError:   # closed from another context (task cancelled while inside `each_company`): nothing left to restore
         pass
 
 
 @contextmanager
-def company_context(company_id: Optional[uuid.UUID], *, bypass: bool = False):
+def company_context(company_id: Optional[uuid.UUID]):
     """Run the enclosed code (new transactions) as `company_id`. Nest freely; the previous context is restored."""
-    t1, t2 = current_company_id.set(company_id), bypass_rls.set(bypass)
+    t1 = current_company_id.set(company_id)
     try:
         yield
     finally:
-        _reset(t2, t1)
-
-
-@contextmanager
-def system_bypass():
-    """Audited system work that must see every company (company discovery, cross-company housekeeping)."""
-    t1 = bypass_rls.set(True)
-    try:
-        yield
-    finally:
-        bypass_rls.reset(t1)
+        _reset(t1)
 
 
 def _on_begin(conn) -> None:
@@ -88,10 +77,9 @@ def _on_begin(conn) -> None:
     cid = current_company_id.get()
     if cid is None:
         cid = _read_default_company(dbapi)
-    bypass = "on" if bypass_rls.get() else "off"
     cur = dbapi.cursor()
-    try:   # a UUID's text form and fixed words only: no injection surface, and no parameter style to depend on
-        cur.execute(f"SELECT set_config('app.company_id', '{cid or ''}', true), set_config('app.bypass_rls', '{bypass}', true)")
+    try:   # a UUID's text form only: no injection surface, and no parameter style to depend on
+        cur.execute(f"SELECT set_config('app.company_id', '{cid or ''}', true)")
     finally:
         cur.close()
 
@@ -106,14 +94,13 @@ def install_engine_hooks(engine) -> None:
 
 
 async def active_company_ids() -> list[uuid.UUID]:
-    """Ids of all active companies (default first), read in bypass mode: companies is a global table."""
+    """Ids of all active companies (default first), companies is a global table."""
     from sqlalchemy import select
     from app.db.session import AsyncSessionLocal
     from app.models.company import Company
-    with system_bypass():
-        async with AsyncSessionLocal() as db:
-            rows = (await db.execute(select(Company.id).where(Company.is_active.is_(True))
-                                     .order_by(Company.is_default.desc(), Company.created_at, Company.id))).scalars().all()
+    async with AsyncSessionLocal() as db:
+        rows = (await db.execute(select(Company.id).where(Company.is_active.is_(True))
+                                 .order_by(Company.is_default.desc(), Company.created_at, Company.id))).scalars().all()
     return list(rows)
 
 
@@ -132,7 +119,7 @@ async def for_each_company(fn: Callable[..., Awaitable], *args, **kwargs) -> dic
 
 
 class TenantContextMiddleware:
-    """Pure ASGI: every request starts without a company or bypass and restores the context afterwards, so a context set while
+    """Pure ASGI: every request starts without a company and restores the context afterwards, so a context set while
     serving one request (also under an in-process test client) never leaks into the next."""
 
     def __init__(self, app):
@@ -141,11 +128,10 @@ class TenantContextMiddleware:
     async def __call__(self, scope, receive, send):
         if scope["type"] not in ("http", "websocket"):
             return await self.app(scope, receive, send)
-        t1, t2 = current_company_id.set(None), bypass_rls.set(False)
+        t1 = current_company_id.set(None)
         try:
             await self.app(scope, receive, send)
         finally:
-            bypass_rls.reset(t2)
             current_company_id.reset(t1)
 
 
@@ -165,9 +151,7 @@ def _reassert_company(session, previous_transaction) -> None:
         return
     try:
         cid = current_company_id.get()
-        bypass = "on" if bypass_rls.get() else "off"
-        session.connection().exec_driver_sql(
-            f"SELECT set_config('app.company_id', '{cid or ''}', true), set_config('app.bypass_rls', '{bypass}', true)")
+        session.connection().exec_driver_sql(f"SELECT set_config('app.company_id', '{cid or ''}', true)")
     except Exception:   # noqa: BLE001 - never mask the rollback itself
         logger.debug("could not re-assert the company after a savepoint rollback", exc_info=True)
 

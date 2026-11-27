@@ -120,7 +120,10 @@ async def test_attribution_models_and_reconciliation():
         from tenancy_fixture import adopt, use_company
         await adopt(db, ca.id, cx)
         await adopt(db, cb.id, cy)
-        await adopt(db, ca.id, (await db.execute(select(Product).where(Product.sku == f"POVU-ALC-1L-{s}"))).scalar_one())
+        pa = Product(sku=f"POVU-ALC-1L-A-{s}", name="POVU AllClean 1 L (company A)", category=list(ProductCategory)[0])   # A's own product
+        db.add(pa)
+        await db.flush()
+        await adopt(db, ca.id, pa)
         rx = CRMRecord(record_type=CRMRecordType.LEAD, company_name="Duka X", source_type=CRMSourceType.CAMPAIGN,
                        assigned_customer_id=cx.id, lead_code=f"LX-{s}", company_id=ca.id)
         db.add(rx)
@@ -134,7 +137,7 @@ async def test_attribution_models_and_reconciliation():
             await db.flush()
             if comp is cb:
                 continue
-            db.add(SOLine(so_id=so.id, line_no=1, product_id=(await db.execute(select(Product.id).where(Product.sku == f"POVU-ALC-1L-{s}"))).scalar_one(),
+            db.add(SOLine(so_id=so.id, line_no=1, product_id=pa.id,
                           ordered_quantity=Decimal(qty), unit_price=Decimal("100"), discount_pct=Decimal("0")))
             await db.flush()
         await db.commit()

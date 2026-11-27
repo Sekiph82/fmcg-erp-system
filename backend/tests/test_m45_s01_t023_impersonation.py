@@ -44,6 +44,13 @@ async def _user(db, perms=(), superuser=False):
         db.add(role)
     db.add(u)
     await db.flush()
+    if not superuser:   # M52.S01.T017: a non-superuser may impersonate only people of companies they administer
+        from sqlalchemy import text
+        from app.models.company import CompanyUserRole, UserCompanyAccess
+        cid = (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+        db.add(UserCompanyAccess(user_id=u.id, company_id=cid, is_default=True,
+                                 role=CompanyUserRole.ADMIN if "users.impersonate" in perms else CompanyUserRole.USER))
+        await db.flush()
     return u, pw
 
 

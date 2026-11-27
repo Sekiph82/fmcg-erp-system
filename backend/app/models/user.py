@@ -12,7 +12,9 @@ user_role = Table(
     Column("user_id", UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True),
     Column("role_id", UUID(as_uuid=True), ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True),
     # M52.S01.T017: roles are assigned per company; NULL = all companies (superusers / backfill only). Not part of the mapped key.
-    Column("company_id", UUID(as_uuid=True), ForeignKey("companies.id", ondelete="CASCADE"), nullable=True),
+    # The ORM never writes a NULL: an assignment made through the relationship belongs to the ACTIVE company (SQL default expression).
+    Column("company_id", UUID(as_uuid=True), ForeignKey("companies.id", ondelete="CASCADE"), nullable=True,
+           default=text("app_default_company_id()")),
 )
 
 

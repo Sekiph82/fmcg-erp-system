@@ -178,15 +178,25 @@ async def _world(url):
             perm = await make_row(c, "permissions", None, {"code": "*", "name": "all", "module": "all", "action": "all", "is_active": True})
         role = await make_row(c, "roles", None, {"name": f"t017-all-{s}", "is_active": True})
         await c.execute(text("INSERT INTO role_permission (role_id, permission_id) VALUES (:r, :p)"), {"r": role, "p": perm})
-        for name in ("ua", "ub", "udual", "unone", "usup", "uadmin", "uview", "ux"):
+        weak = await make_row(c, "roles", None, {"name": f"t017-weak-{s}", "is_active": True})
+        for code in ("users.impersonate", "users.view"):
+            pid = (await c.execute(text("SELECT id FROM permissions WHERE code = :c"), {"c": code})).scalar()
+            if pid is None:
+                pid = await make_row(c, "permissions", None, {"code": code, "name": code, "module": "users", "action": code.split(".")[1], "is_active": True})
+            await c.execute(text("INSERT INTO role_permission (role_id, permission_id) VALUES (:r, :p)"), {"r": weak, "p": pid})
+        for name in ("ua", "ub", "udual", "unone", "usup", "uadmin", "uview", "ux", "uweak", "ubonly"):
             uid = await make_row(c, "users", None, {"email": f"{name}-{s}@povu-demo.example.com", "username": f"{name}{s}",
                                                     "is_active": True, "is_superuser": name == "usup",
                                                     "hashed_password": __import__("app.core.security", fromlist=["x"]).hash_password("Povu-Real-7341!ab")})
-            await c.execute(text("INSERT INTO user_role (user_id, role_id, company_id) VALUES (:u, :r, :c)"),
-                            {"u": uid, "r": role, "c": w["A"] if name == "ux" else None})   # ux holds the role in company A only
+            if name == "uweak":   # an administrator of company A with only a few rights
+                await c.execute(text("INSERT INTO user_role (user_id, role_id, company_id) VALUES (:u, :r, :c)"), {"u": uid, "r": weak, "c": w["A"]})
+            else:
+                await c.execute(text("INSERT INTO user_role (user_id, role_id, company_id) VALUES (:u, :r, :c)"),
+                                {"u": uid, "r": role, "c": w["A"] if name == "ux" else w["B"] if name == "ubonly" else None})   # ux: role in A only; ubonly: in B only
             w[name] = uid
         for u, comp, dflt, crole in (("ua", "A", True, "USER"), ("ub", "B", True, "USER"), ("udual", "A", True, "USER"), ("udual", "B", False, "USER"),
-                                     ("uadmin", "A", True, "ADMIN"), ("uview", "A", True, "VIEWER"), ("ux", "A", True, "USER"), ("ux", "B", False, "USER")):
+                                     ("uadmin", "A", True, "ADMIN"), ("uview", "A", True, "VIEWER"), ("ux", "A", True, "USER"), ("ux", "B", False, "USER"),
+                                     ("uweak", "A", True, "ADMIN"), ("ubonly", "A", True, "USER")):
             await c.execute(text("INSERT INTO user_company_access (id, user_id, company_id, role, is_default, created_at, updated_at) "
                                  "VALUES (gen_random_uuid(), :u, :c, CAST(:r AS companyuserrole), :d, now(), now())"),
                             {"u": w[u], "c": w[comp], "d": dflt, "r": crole})
@@ -568,7 +578,6 @@ async def test_raw_sql_and_direct_connections_are_isolated_and_context_is_per_tr
     async with AsyncSessionLocal() as db:                                      # nothing leaked into the next borrower: default company
         assert str((await db.execute(text("SELECT current_setting('app.company_id')"))).scalar()) == str(world["default"])
         assert (await db.execute(q, p)).scalar() == 0
-        assert (await db.execute(text("SELECT current_setting('app.bypass_rls')"))).scalar() == "off"
 
 
 @DB
@@ -757,10 +766,10 @@ async def test_h3_site_key_and_kb_do_not_cross_between_companies(world):
     rb = await pr.resolve(req(f"/api/v1/public/cms/site/{key}/page", f"b-{s}.povu-demo.example.com"))
     assert (ra, rb) == (world["A"], world["B"])
     # the same key without a domain is ambiguous across companies: the NIL (empty) company, never a guess
-    from app.core.tenant_context import bypass_rls, current_company_id
+    from app.core.tenant_context import current_company_id
     dep_req = req(f"/api/v1/public/cms/site/{key}/page")
     await pr.public_scope_dependency(dep_req)
-    assert current_company_id.get() == pr.NIL and bypass_rls.get() is False
+    assert current_company_id.get() == pr.NIL
     current_company_id.set(None)
     # KB search per site: A's site sees A's guide only, B's site B's only, no site (two+ companies) nothing
     async with client() as c:
@@ -818,8 +827,11 @@ async def test_m1_a_row_cannot_reference_another_companys_row(world):
         so = await make_row(c, "sales_orders", world["A"], {"customer_id": cust_b})
         await c.execute(text("ALTER TABLE sales_orders ENABLE TRIGGER tr_company_refs"))
         await c.commit()
-    async with AsyncSessionLocal() as db:
+    from sqlalchemy.ext.asyncio import AsyncSession
+    owner = create_async_engine(SUPER_URL)   # the audit needs the owner role: the application role sees only its own company
+    async with AsyncSession(owner) as db:
         found = await cross_company_references(db)
+    await owner.dispose()
     assert any(f["table"] == "sales_orders" and f["column"] == "customer_id" and str(so) in f["sample_ids"] for f in found)
     async with sup.begin() as c:
         await c.execute(text("DELETE FROM sales_orders WHERE id = :i"), {"i": so})
@@ -871,6 +883,119 @@ def test_l_superuser_database_role_refuses_to_start_in_production(monkeypatch):
         tc.warn_if_superuser(Conn())
     monkeypatch.setattr(settings, "ENVIRONMENT", "development")
     tc.warn_if_superuser(Conn())   # development: warns only
+
+
+# ── second review: impersonation, superuser creation, SSO roles, credentials, guards, no bypass ───────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_r2_impersonation_stays_inside_the_actors_companies_and_ceiling(world):
+    h = {"Origin": "http://localhost:3000"}
+    body = lambda uid: {"user_id": str(uid), "reason": "T017 support ticket 4821", "minutes": 5}   # noqa: E731
+    async with client(world["uadmin"]) as c:                       # ADMIN of A with every right
+        for other in ("ub", "udual", "ux", "usup"):
+            assert (await c.post("/api/v1/impersonation/start", json=body(world[other]), headers=h)).status_code in (403, 404), other
+        assert (await c.post("/api/v1/impersonation/start", json=body(world["ua"]), headers=h)).status_code == 200
+    async with client(world["uweak"]) as c:                        # ADMIN of A, only users.impersonate / users.view
+        r = await c.post("/api/v1/impersonation/start", json=body(world["ua"]), headers=h)
+        assert r.status_code == 403 and "rights you do not have" in r.text      # ua holds the all-rights role in A
+        r = await c.post("/api/v1/impersonation/start", json=body(world["ubonly"]), headers=h)
+        assert r.status_code == 200, r.text[:300]                  # ubonly's all-rights role is in B only: narrowed to A it adds nothing
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r2_only_a_superuser_creates_a_superuser(world):
+    h = {"Origin": "http://localhost:3000"}
+    tag = uuid.uuid4().hex[:8]
+    mk = lambda flag: {"email": f"n{tag}{flag}@povu-demo.example.com", "username": f"n{tag}{flag}", "full_name": "POVU New", "password": STRONG_PW, "is_superuser": flag}   # noqa: E731
+    async with client(world["uadmin"]) as c:
+        r = await c.post("/api/v1/users/", json=mk(True), headers=h)
+        assert r.status_code == 403, r.text[:300]
+        r = await c.post("/api/v1/users/", json=mk(False), headers=h)
+        assert r.status_code == 201 and r.json()["is_superuser"] is False, r.text[:300]
+        uid = r.json()["id"]
+        assert (await c.patch(f"/api/v1/users/{uid}", json={"is_superuser": True}, headers=h)).status_code in (200, 422)
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        assert (await c.execute(text("SELECT is_superuser FROM users WHERE id = :i"), {"i": uid})).scalar() is False
+    await sup.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r2_an_orm_role_assignment_is_never_all_companies(world):
+    from sqlalchemy import select
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.models.role import Role
+    from app.models.user import User
+    with company_context(world["B"]):
+        async with AsyncSessionLocal() as db:
+            from sqlalchemy.orm import selectinload
+            user = (await db.execute(select(User).options(selectinload(User.roles)).where(User.id == world["unone"]))).scalar_one()
+            role = (await db.execute(select(Role).where(Role.name == f"t017-weak-{world['suffix']}"))).scalar_one()
+            role_id = role.id
+            user.roles.append(role)
+            await db.commit()
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        rows = (await c.execute(text("SELECT company_id FROM user_role WHERE user_id = :u AND role_id = :r"), {"u": world["unone"], "r": role_id})).scalars().all()
+    await sup.dispose()
+    assert [str(x) for x in rows] == [str(world["B"])]            # the active company, never NULL
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r2_a_company_without_its_own_provider_keys_is_not_configured(world, monkeypatch):
+    from app.core.config import settings
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.services import provider_credentials as pc
+    sup = create_async_engine(SUPER_URL)
+    async with sup.begin() as c:
+        third = await make_row(c, "companies", None, {"name": f"POVU C {world['suffix']}", "short_code": f"C{world['suffix']}"[:20], "is_default": False, "is_active": True})
+    await sup.dispose()
+    monkeypatch.setattr(settings, "MPESA_SHORTCODE", "ENV-SHORTCODE")      # the .env key of the default company
+    with company_context(third):
+        async with AsyncSessionLocal() as db:
+            await pc.apply(db)                                            # also learns that several companies are active
+        assert settings.MPESA_SHORTCODE == ""                             # NOT_CONFIGURED: no fallback to the .env keys
+    with company_context(world["default"]):
+        assert settings.MPESA_SHORTCODE == "ENV-SHORTCODE"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r2_the_application_role_cannot_bypass_row_level_security(world):
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from sqlalchemy.exc import DBAPIError
+    with company_context(world["A"]):
+        async with AsyncSessionLocal() as db:
+            await db.execute(text("SELECT set_config('app.bypass_rls', 'on', true)"))       # the old switch means nothing now
+            assert (await db.execute(text("SELECT count(*) FROM customers WHERE company_id = :b"), {"b": world["B"]})).scalar() == 0
+            assert (await db.execute(text("SELECT app_resolve_company('customers', 'code', 'x')"))).scalar() == []   # not an allow-listed key
+            with pytest.raises(DBAPIError, match="not a platform key"):
+                await db.execute(text("SELECT app_platform_config_put('t017.other', 'x', 'SYSTEM', 'x')"))
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r2_a_row_cannot_move_to_another_company_while_rows_reference_it(world):
+    from sqlalchemy.exc import DBAPIError
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        cust = await make_row(c, "customers", world["A"], {"code": f"MV-{uuid.uuid4().hex[:8]}", "name": "POVU mover"})
+        so = await make_row(c, "sales_orders", world["A"], {"customer_id": cust})
+        await c.commit()
+        with pytest.raises(DBAPIError, match="cannot move a customers row"):
+            await c.execute(text("UPDATE customers SET company_id = :b WHERE id = :i"), {"b": world["B"], "i": cust})
+        await c.rollback()
+        await c.execute(text("DELETE FROM sales_orders WHERE id = :i"), {"i": so})
+        await c.execute(text("UPDATE customers SET company_id = :b WHERE id = :i"), {"b": world["B"], "i": cust})   # no references left: allowed
+        await c.commit()
+    await sup.dispose()
 
 
 # ── migration from a populated 0087 database (keep LAST: it rolls this database back and forward) ────────────────────

@@ -33,7 +33,7 @@ _g("per-user device registrations (a person's phone/browser receives pushes for 
    "mobile_push_tokens", "mobile_app_sessions", "web_push_subscriptions")
 _g("system: schema version, process-wide configuration and code-owned registries", "alembic_version",
    "integration_connector_registry", "ai_decision_type_registry", "ai_provider_configs", "webhook_event_definitions",
-   "webhook_event_definition_versions", "m52_tenancy_log")
+   "webhook_event_definition_versions", "m52_tenancy_log", "m52_resolver_keys")
 _g("shared reference data that a group shares: currency codes, units of measure, country tax profiles, Kenyan statutory tables",
    "currencies", "uom_conversions", "country_tax_configs", "ke_nhif_tiers", "ke_shif_tiers", "ke_statutory_rates", "ke_tax_bands")
 
@@ -71,9 +71,26 @@ KEEP_GLOBAL_UNIQUE = re.compile(
 NATURAL_PK_TABLES = ("ai_budget_counters", "ci_settings", "esign_provider_configs", "m50_provider_settings", "m51_image_usage",
                      "m51_storage_quotas", "maintenance_downtime_reason_codes", "sales_ai_usage", "m49_audience_suppressions")
 
+# (table, column) pairs the SECURITY DEFINER function app_resolve_company() may look a company up by (public tokens, slugs, provider ids).
+RESOLVER_KEYS = (
+    ("crm_lead_forms", "slug"), ("kb_articles", "slug"), ("cms_sites", "key"), ("cms_media", "id"),
+    ("booking_page_bookings", "manage_token_hash"), ("booking_pages", "slug"), ("meeting_calendar_feeds", "token_hash"),
+    ("nps_survey_links", "token_hash"), ("crm_document_links", "token_hash"), ("crm_deal_plans", "share_token_hash"),
+    ("employee_business_cards", "slug"), ("crm_landing_pages", "slug"), ("sales_video_messages", "token_hash"),
+    ("doc_share_links", "token_hash"), ("pay_links", "token_hash"), ("documents", "id"), ("sd_surveys", "token_hash"),
+    ("crm_chat_sessions", "id"), ("crm_workflows", "id"), ("ds_syncs", "id"), ("webhook_inbound_endpoints", "endpoint_path"),
+    ("trace_blockchain_anchors", "public_qr_token"), ("card_payments", "order_tracking_id"), ("oauth_states", "state"),
+    ("crm_outbound_messages", "id"), ("crm_outbound_messages", "provider_message_id"), ("crm_custom_channels", "token_hash"),
+    ("crm_custom_channels", "key"), ("esign_envelopes", "provider_ref"), ("calendar_subscriptions", "token_hash"),
+    ("social_channels", "external_id"), ("integration_mpesa_transactions", "checkout_request_id"),
+    ("van_mpesa_payments", "checkout_request_id"), ("mpesa_transactions", "mpesa_request_id"),
+    ("whatsapp_configs", "webhook_verify_token"), ("whatsapp_configs", "business_phone_id"), ("call_logs", "provider_session_id"),
+    ("portal_users", "email"), ("portal_users", "id"), ("sp_users", "email"), ("sp_users", "id"), ("iot_devices", "device_code"),
+)
+
 POLICY = "tenant_isolation"
 _SETTING = "nullif(current_setting('app.company_id', true), '')::uuid"
-_PREDICATE = f"current_setting('app.bypass_rls', true) = 'on' OR company_id = {_SETTING}"
+_PREDICATE = f"company_id = {_SETTING}"   # no bypass term: the application role cannot step outside its company (migration 0090)
 DEFAULT_FN = "app_default_company_id"
 
 

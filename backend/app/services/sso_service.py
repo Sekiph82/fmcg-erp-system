@@ -157,18 +157,26 @@ async def login_user(db: AsyncSession, email: str, groups: list, role_mapping: d
                        "privileged_2fa_required")
     mapped = {role_mapping[g] for g in groups if g in role_mapping}
     if mapped:
-        have = {r.name for r in user.roles}
+        # M52.S01.T017: the IdP groups grant roles in ONE company (the user's default company), never in every company
+        from sqlalchemy import delete, insert, text
+        from app.models.user import user_role
+        from app.services.company_users import default_company_of
+        cid = await default_company_of(db, user.id) or (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+        have = {n for (n,) in (await db.execute(text(
+            "SELECT r.name FROM user_role ur JOIN roles r ON r.id = ur.role_id WHERE ur.user_id = :u AND (ur.company_id IS NULL OR ur.company_id = :c)"),
+            {"u": user.id, "c": cid})).all()}
         added = list((await db.execute(select(Role).where(Role.name.in_(mapped - have), Role.is_active.is_(True)))).scalars())
         for role in added:
-            user.roles.append(role)
+            await db.execute(insert(user_role).values(user_id=user.id, role_id=role.id, company_id=cid))
         if added:
             await db.flush()
             if await requires_privileged_2fa(db, user.id):      # the mapping itself made the account privileged
-                for role in added:
-                    user.roles.remove(role)
+                await db.execute(delete(user_role).where(user_role.c.user_id == user.id, user_role.c.company_id == cid,
+                                                         user_role.c.role_id.in_([r.id for r in added])))
                 await db.flush()
                 raise SSOError(403, "Privileged accounts sign in with password and authenticator app (break-glass), not SSO.",
                                "privileged_2fa_required")
+            await db.refresh(user, attribute_names=["roles"])   # Core inserts bypass the loaded collection
     return user
 
 

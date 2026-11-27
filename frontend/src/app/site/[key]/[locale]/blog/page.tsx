@@ -2,13 +2,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { API_ORIGIN } from "@/lib/api";
+import { siteHeaders } from "@/lib/serverSiteHeaders";
 
 type Post = { title: string; path: string; author: string | null; category: string | null; published_at: string; description: string | null };
 const SERVER_API = process.env.INTERNAL_API_URL ?? API_ORIGIN;
 
 async function load(key: string, locale: string, category?: string) {
   const q = new URLSearchParams({ locale, ...(category ? { category } : {}) });
-  const r = await fetch(`${SERVER_API}/api/v1/public/cms/site/${encodeURIComponent(key)}/blog?${q}`, { cache: "no-store" }).catch(() => null);
+  const r = await fetch(`${SERVER_API}/api/v1/public/cms/site/${encodeURIComponent(key)}/blog?${q}`, { cache: "no-store", headers: await siteHeaders() }).catch(() => null);
   return r && r.ok ? (await r.json()) as { site: { name: string; theme: { brand_color: string } }; posts: Post[] } : null;
 }
 

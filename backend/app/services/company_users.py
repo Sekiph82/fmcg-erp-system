@@ -53,11 +53,10 @@ async def set_company_roles(db: AsyncSession, user_id: uuid.UUID, role_ids: Iter
 
 async def use_company(db: AsyncSession, company_id: uuid.UUID) -> None:
     """Switch this task and the session's OPEN transaction to `company_id` (sign-in: the user's own default company)."""
-    from app.core.tenant_context import bypass_rls, current_company_id
+    from app.core.tenant_context import current_company_id
     current_company_id.set(company_id)
-    bypass_rls.set(False)
     if db.in_transaction():
-        await db.execute(text("SELECT set_config('app.company_id', :c, true), set_config('app.bypass_rls', 'off', true)"), {"c": str(company_id)})
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(company_id)})
 
 
 async def default_company_of(db: AsyncSession, user_id: uuid.UUID) -> uuid.UUID | None:

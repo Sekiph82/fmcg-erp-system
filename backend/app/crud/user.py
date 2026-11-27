@@ -95,7 +95,10 @@ async def count_users(
     return result.scalar_one()
 
 
-async def create_user(db: AsyncSession, data: UserCreate) -> User:
+async def create_user(db: AsyncSession, data: UserCreate, *, actor=None) -> User:
+    if data.is_superuser and actor is not None and not getattr(actor, "is_superuser", False):
+        from fastapi import HTTPException
+        raise HTTPException(status_code=403, detail="Only a superuser can create a superuser.")
     user = User(
         email=data.email,
         username=data.username,
@@ -115,11 +118,13 @@ async def create_user(db: AsyncSession, data: UserCreate) -> User:
     if cid:
         db.add(UserCompanyAccess(user_id=user.id, company_id=cid, role=CompanyUserRole.USER, is_default=True))
         await db.flush()
+    await db.refresh(user, attribute_names=["roles"])   # the response lists roles: load them now (no lazy IO while serialising)
     return user
 
 
 async def update_user(db: AsyncSession, user: User, data: UserUpdate) -> User:
     update_data = data.model_dump(exclude_unset=True)
+    update_data.pop("is_superuser", None)   # never settable through an update (superusers are made by a superuser through create / a script)
     if "password" in update_data:
         user.hashed_password = hash_password(update_data.pop("password"))
     if "role_ids" in update_data:

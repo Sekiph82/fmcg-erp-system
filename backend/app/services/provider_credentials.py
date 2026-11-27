@@ -107,9 +107,13 @@ def _coerce(attr: str, value: str):
 async def apply(db) -> None:
     """Make the stored credentials of the ACTIVE company (the default company outside a company context) the values that
     `settings.X` returns for that company (startup, refresh loop per company, after a save). Another company never sees them."""
-    from app.core.config import COMPANY_OVERLAYS
+    from app.core.config import COMPANY_OVERLAYS, CREDENTIAL_ATTRS, MULTI_COMPANY
     from app.core.tenant_context import current_company_id
     from sqlalchemy import text
+    CREDENTIAL_ATTRS.update(f[1] for spec in PROVIDERS.values() for f in spec["fields"])
+    # N3: with several active companies, only the default company keeps the .env keys as fallback; every other company without
+    # stored keys is NOT_CONFIGURED (settings.X returns the code default for it)
+    MULTI_COMPANY[0] = ((await db.execute(text("SELECT count(*) FROM companies WHERE is_active"))).scalar() or 0) > 1
     cid = current_company_id.get() or (await db.execute(text("SELECT app_default_company_id()"))).scalar()
     stored = await _load(db)
     overlay: dict[str, Any] = {}

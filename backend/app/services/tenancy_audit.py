@@ -1,7 +1,8 @@
 """Cross-company reference audit (M52.S01.T017 remediation M1): rows whose foreign key points at a row of ANOTHER company.
 
 The BEFORE INSERT/UPDATE trigger tr_company_refs (migration 0089) stops new ones on the main business tables; this query finds any that
-exist anyway (other tables, legacy data, a trigger that was disabled during a bulk load). Run: `python scripts/tenancy_audit.py`.
+exist anyway (other tables, legacy data, a trigger that was disabled during a bulk load). It needs a session of the OWNER /
+maintenance role (MIGRATION_DATABASE_URL): the application role only ever sees its own company. Run: `python scripts/tenancy_audit.py`.
 """
 from __future__ import annotations
 
@@ -23,7 +24,6 @@ WHERE k.contype = 'f' AND array_length(k.conkey, 1) = 1 AND pa.attname = 'id'
 
 
 async def cross_company_references(db: AsyncSession, limit_per_fk: int = 5) -> list[dict]:
-    await db.execute(text("SELECT set_config('app.bypass_rls', 'on', true)"))   # the audit must see every company
     found = []
     for child, col, parent in (await db.execute(text(_FKS))).all():
         if not (T.is_tenant(child) and T.is_tenant(parent)):

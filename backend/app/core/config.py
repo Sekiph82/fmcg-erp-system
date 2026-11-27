@@ -9,18 +9,28 @@ import math
 # app.services.provider_credentials.apply for the company a request / job acts for (see docs/MULTI_COMPANY.md). A read of
 # `settings.X` inside a company context sees that company's value; outside any context the default company's; no overlay = .env.
 COMPANY_OVERLAYS: dict = {}
+CREDENTIAL_ATTRS: set = set()   # settings attributes that are per-company provider credentials (filled by provider_credentials)
+MULTI_COMPANY: list = [False]   # [True] once more than one company is active (set by provider_credentials.apply)
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(".env", ".env.development"), extra="ignore")
 
     def __getattribute__(self, name):
-        if COMPANY_OVERLAYS and name[:1] != "_":
+        if name[:1] != "_" and (COMPANY_OVERLAYS or MULTI_COMPANY[0]):
             from app.core import tenant_context as _tc
-            ov = COMPANY_OVERLAYS.get(_tc.current_company_id.get() or _tc._default_cache["id"])
+            default_id = _tc._default_cache["id"]
+            cid = _tc.current_company_id.get() or default_id
+            ov = COMPANY_OVERLAYS.get(cid)
             if ov is not None and name in ov:
                 return ov[name]
+            if MULTI_COMPANY[0] and name in CREDENTIAL_ATTRS and cid != default_id:
+                # N3: a company that has not stored its own provider keys is NOT_CONFIGURED; it never inherits the .env keys
+                return type(self).model_fields[name].default
         return super().__getattribute__(name)
+
+    # M52.S01.T017: the table owner / migration role (superuser or BYPASSRLS); the API itself connects as a non-superuser (DATABASE_URL)
+    MIGRATION_DATABASE_URL: str = ""
 
     # App
     PROJECT_NAME: str = "FMCG ERP"

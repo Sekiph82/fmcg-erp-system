@@ -63,7 +63,7 @@ def _alembic_config() -> Config:
 
 
 async def _count_public_tables() -> int:
-    engine = create_async_engine(settings.DATABASE_URL)
+    engine = create_async_engine(settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)
     try:
         async with engine.connect() as conn:
             result = await conn.execute(
@@ -78,7 +78,7 @@ async def _count_public_tables() -> int:
 
 
 async def _has_alembic_version_table() -> bool:
-    engine = create_async_engine(settings.DATABASE_URL)
+    engine = create_async_engine(settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)
     try:
         async with engine.connect() as conn:
             result = await conn.execute(
@@ -93,7 +93,7 @@ async def _has_alembic_version_table() -> bool:
 
 
 async def _exists(table_name: str) -> bool:
-    engine = create_async_engine(settings.DATABASE_URL)
+    engine = create_async_engine(settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)
     try:
         async with engine.connect() as conn:
             result = await conn.execute(
@@ -110,7 +110,7 @@ async def _exists(table_name: str) -> bool:
 
 async def _create_all_tables() -> None:
     """DEV ONLY: bootstrap full schema from current SQLAlchemy models."""
-    engine = create_async_engine(settings.DATABASE_URL)
+    engine = create_async_engine(settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)
     try:
         async with engine.begin() as conn:
             await conn.execute(text('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"'))
@@ -122,7 +122,7 @@ async def _create_all_tables() -> None:
 
 async def _ensure_mps_po_sequence() -> None:
     """Keep the development create_all+stamp path aligned with migration 20261019_0010."""
-    engine = create_async_engine(settings.DATABASE_URL)
+    engine = create_async_engine(settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)
     try:
         async with engine.begin() as conn:
             await conn.execute(text("CREATE SEQUENCE IF NOT EXISTS mps_po_number_seq"))
@@ -163,7 +163,7 @@ async def _ensure_reconciliation_columns() -> None:
     Apply known schema drift between create_all and the Alembic history.
     Called only when reconciling an existing non-tracked create_all database.
     """
-    engine = create_async_engine(settings.DATABASE_URL)
+    engine = create_async_engine(settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)
     try:
         async with engine.begin() as conn:
             # Added by migration 20260510_0700_user_must_change_password

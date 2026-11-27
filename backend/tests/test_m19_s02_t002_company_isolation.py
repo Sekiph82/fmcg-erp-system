@@ -124,6 +124,9 @@ async def test_company_summary_counts_only_requested_company(monkeypatch):
         await db.flush()
         db.add(UserCompanyAccess(user_id=user.id, company_id=allowed.id, role=CompanyUserRole.VIEWER))
         await db.commit()
+        from sqlalchemy import text as _text   # M52.S01.T017: this person holds the role in every company (an ORM assignment is per active company)
+        await db.execute(_text("UPDATE user_role SET company_id = NULL WHERE user_id = :u"), {"u": user.id})
+        await db.commit()
 
         user_id, role_id, supplier_id = user.id, role.id, supplier.id
         company_ids = [allowed.id, denied.id]

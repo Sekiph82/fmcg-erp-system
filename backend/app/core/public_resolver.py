@@ -2,7 +2,7 @@
 
 Before ANY handler query runs, the company is worked out from what the request itself proves: a globally unique token or slug row, the
 provider's own record id (webhooks, callbacks), the site's domain (Host / Origin), or the signed realm cookie. The lookup runs in a
-short private session with RLS bypassed; the handler then runs with bypass OFF and that company. Nothing found: a single-company
+SECURITY DEFINER functions; the handler then runs as that company with no bypass at all. Nothing found: a single-company
 installation uses its only company (unchanged behaviour); a multi-company installation gets an empty context (the nil company), so the
 route sees no data and writes nothing. docs/MULTI_COMPANY.md lists every rule.
 """
@@ -33,12 +33,13 @@ def sha256(v: str) -> str:
 
 
 async def _unique(db, table: str, col: str, value) -> Optional[uuid.UUID]:
-    """The one company owning `table.col = value`; None when absent or ambiguous (two companies hold the same value)."""
+    """The one company owning `table.col = value` (SECURITY DEFINER app_resolve_company, allow-listed keys only); None when absent or
+    ambiguous (two companies hold the same value). The application role itself cannot read other companies' rows."""
     if value in (None, ""):
         return None
     try:
-        rows = (await db.execute(text(f'SELECT DISTINCT company_id FROM "{table}" WHERE "{col}" = :v LIMIT 2'), {"v": value})).scalars().all()
-    except Exception:   # noqa: BLE001 - a malformed value for the column type (e.g. a non-uuid id) is simply "not found"
+        rows = (await db.execute(text("SELECT app_resolve_company(:t, :c, :v)"), {"t": table, "c": col, "v": str(value)})).scalar() or []
+    except Exception:   # noqa: BLE001
         await db.rollback()
         return None
     return rows[0] if len(rows) == 1 else None
@@ -64,7 +65,7 @@ async def _by_host(db, request: Request) -> Optional[uuid.UUID]:
     hosts = _hosts(request)
     if not hosts:
         return None
-    rows = (await db.execute(text("SELECT DISTINCT company_id FROM cms_sites WHERE lower(domain) = ANY(:h) LIMIT 2"), {"h": hosts})).scalars().all()
+    rows = (await db.execute(text("SELECT app_company_by_domain(:h)"), {"h": hosts})).scalar() or []
     return rows[0] if len(rows) == 1 else None
 
 
@@ -305,12 +306,10 @@ async def resolve(request: Request) -> Optional[uuid.UUID]:
             continue
         if resolver is None:
             return None   # global route: default company context
-        from app.core.tenant_context import system_bypass
         from app.db.session import AsyncSessionLocal
         try:
-            with system_bypass():   # bypass lives ONLY inside this lookup
-                async with AsyncSessionLocal() as db:
-                    return (await resolver(request, m, db)) or (await _single(db))
+            async with AsyncSessionLocal() as db:   # plain application role: only the definer functions see across companies
+                return (await resolver(request, m, db)) or (await _single(db))
         except Exception:   # noqa: BLE001
             logger.exception("public company resolution failed for %s", path)
             return NIL
@@ -318,19 +317,16 @@ async def resolve(request: Request) -> Optional[uuid.UUID]:
 
 
 async def public_scope_dependency(request: Request) -> None:
-    """Router dependency of every public / webhook / callback / external-realm route: company first, then the handler (bypass off)."""
-    from app.core.tenant_context import bypass_rls, current_company_id
+    """Router dependency of every public / webhook / callback / external-realm route: company first, then the handler (no bypass)."""
+    from app.core.tenant_context import current_company_id
     path = request.url.path
     is_global = any(p.match(path.split(API, 1)[1] if API in path else path) and r is None for p, r, _d in RULES)
     cid = await resolve(request)
-    bypass_rls.set(False)
     current_company_id.set(None if is_global else (cid or NIL))
 
 
 async def resolve_company_by_row(table: str, col: str, value) -> uuid.UUID:
-    """For code outside a request (MQTT messages, realm cookies): company of a row looked up under bypass, or the nil company."""
-    from app.core.tenant_context import system_bypass
+    """For code outside a request (MQTT messages, realm cookies): company of a row looked up through the definer functions, or the nil company."""
     from app.db.session import AsyncSessionLocal
-    with system_bypass():
-        async with AsyncSessionLocal() as db:
-            return (await _unique(db, table, col, value)) or (await _single(db)) or NIL
+    async with AsyncSessionLocal() as db:
+        return (await _unique(db, table, col, value)) or (await _single(db)) or NIL

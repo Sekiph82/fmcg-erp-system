@@ -13,7 +13,7 @@ from app.db.base import Base
 import app.models  # noqa: F401 – register all models with Base.metadata
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+config.set_main_option("sqlalchemy.url", settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL)   # the owner role, not the API role
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
@@ -213,7 +213,7 @@ def do_run_migrations(connection: Connection) -> None:
     is_postgres = connection.dialect.name == "postgresql"
     if is_postgres:
         connection.execute(
-            sa.text("SELECT pg_advisory_lock(:lock_key), set_config('app.bypass_rls', 'on', false)"),   # M52.S01.T017: migrations are audited system work: they see every company even under FORCE RLS
+            sa.text("SELECT pg_advisory_lock(:lock_key)"),   # migrations run as the owner (superuser / BYPASSRLS), see docs/MULTI_COMPANY.md
             {"lock_key": MIGRATION_ADVISORY_LOCK_KEY},
         )
         # The lock SELECT autobegins a SQLAlchemy transaction. Commit that

@@ -148,12 +148,11 @@ async def activate_company(db: AsyncSession, request, user) -> uuid.UUID:
     roles to the ones assigned for this company (user_role.company_id NULL = all companies)."""
     from sqlalchemy import text
     from sqlalchemy.orm.attributes import set_committed_value
-    from app.core.tenant_context import current_company_id, bypass_rls
+    from app.core.tenant_context import current_company_id
     cid, role = await _resolve(db, request, user)
     if db.in_transaction():   # the transaction that read the access rows (or a public-scope bypass one) is restamped now
-        await db.execute(text("SELECT set_config('app.company_id', :c, true), set_config('app.bypass_rls', 'off', true)"), {"c": str(cid)})
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(cid)})
     current_company_id.set(cid)   # visible to the endpoint and every later transaction of this request (same task context)
-    bypass_rls.set(False)
     try:
         user._company_role = getattr(role, "value", role)
         if not getattr(user, "is_superuser", False) and getattr(user, "roles", None) is not None:
@@ -165,7 +164,8 @@ async def activate_company(db: AsyncSession, request, user) -> uuid.UUID:
     return cid
 
 
-_VIEWER_OWN = re.compile(r"/api/v1/(?:auth/|users/me|companies/[^/]+/set-default|search|notifications/)")   # a person's own session / preferences
+_VIEWER_OWN = re.compile(r"/api/v1/(?:auth/(?:logout|logout-all|refresh|2fa/[a-z-]+)|users/me/change-password|"
+                         r"companies/[^/]+/set-default|search/?|notifications/me/.*)$")   # a person's own session / preferences
 
 
 def _viewer_may(request, user) -> None:

@@ -16,11 +16,11 @@ of another company. A single-company installation keeps working unchanged.
 
 * Each tenant table has `company_id uuid NOT NULL DEFAULT app_default_company_id()`, an index, and
   `ENABLE` + `FORCE ROW LEVEL SECURITY` with one policy:
-  `USING (current_setting('app.bypass_rls', true) = 'on' OR company_id = nullif(current_setting('app.company_id', true), '')::uuid)`
+  `USING (company_id = nullif(current_setting('app.company_id', true), '')::uuid)`
   and the same `WITH CHECK`. A write into another company fails with SQLSTATE 42501 (the API answers 403 `wrong_company`);
   reading or updating another company's id simply finds nothing (404 / 0 rows).
 * Every transaction of the application engine starts with `set_config('app.company_id', ..., true)` and
-  `set_config('app.bypass_rls', ..., true)`. Both are transaction-local, so a pooled connection never carries a company into the next
+  `app.company_id` is transaction-local, so a pooled connection never carries a company into the next
   borrower. This covers ORM, `text()`, `exec_driver_sql` and `engine.connect()` alike (hook on the engine `begin` event).
 * With no company set the **default company** is used (`companies.is_default`, else the oldest active one). Scripts, tests and
   single-company installs therefore need no change. `app_default_company_id()` is also the column default, so a raw SQL `INSERT`
@@ -38,7 +38,7 @@ of another company. A single-company installation keeps working unchanged.
 2. portal / supplier realm, public pages, webhooks, provider callbacks, signed URLs, MQTT messages: the company is **never taken from the
    client** and never guessed after the fact. `app/core/public_resolver.py` works it out BEFORE any handler query, from what the request
    proves (a globally unique token / slug row, the provider's own record id, the site's domain, the signed realm cookie), in a short
-   private session with RLS bypassed. The handler then runs with bypass **off** in that company. If nothing is found, a single-company
+   private session through SECURITY DEFINER functions. The handler then runs as that company, with no bypass at all. If nothing is found, a single-company
    installation uses its only company (behaviour unchanged); a multi-company installation gets the empty ("nil") company: the route sees
    no data and writes nothing. Every public router and its method (first match wins):
 
@@ -95,23 +95,32 @@ of another company. A single-company installation keeps working unchanged.
    (older links without it fall back to the domain / single-company rule).
 3. jobs: `for_each_company(fn)` runs `fn` once per active company with that company's context (one failing company never stops the others).
 
-## Production: the database role must not be a superuser
+## Database roles (production and dev): owner vs application
 
-`FORCE ROW LEVEL SECURITY` makes the policy apply to the table owner, but a PostgreSQL **superuser** (and any role with `BYPASSRLS`)
-ignores row level security completely. docker-compose and the dev stack connect as `postgres` (a superuser), so isolation is NOT
-enforced there. In production:
+`FORCE ROW LEVEL SECURITY` makes the policies apply to the table owner, but a PostgreSQL **superuser** (and any role with `BYPASSRLS`)
+ignores them. Two roles therefore exist:
 
-```sql
-CREATE ROLE erp_app LOGIN PASSWORD '...' NOSUPERUSER NOBYPASSRLS;   -- the application
-GRANT USAGE ON SCHEMA public TO erp_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO erp_app;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO erp_app;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO erp_app;
-```
+| role | who | rights |
+|---|---|---|
+| **owner** (`POSTGRES_USER`) | schema migrations, `scripts/tenancy_audit.py`, the SECURITY DEFINER functions | superuser or `BYPASSRLS` (required: migration 0090 refuses to run otherwise) |
+| **`erp_app`** (`APP_DB_USER`) | the API and its workers (`DATABASE_URL`) | `NOSUPERUSER NOBYPASSRLS`, owns nothing, DML on tables, execute on functions, default privileges for tables created later |
 
-Run `alembic upgrade head` as the owner role (migrations set `app.bypass_rls = on` for their own session); point `DATABASE_URL` of
-the API containers at `erp_app`. At startup the API logs a **CRITICAL** warning when the connected role is a superuser. The isolation
-tests (`backend/tests/test_m52_s01_t017_tenancy_db.py`) create such a role in the disposable database.
+`scripts/ensure_app_role.py` creates / refreshes the application role idempotently from the owner (so an existing dev volume keeps working)
+and refuses an `APP_DB_USER` equal to the owner. `docker-compose.prod.yml` runs it in the one-shot **`migrate`** service
+(`python scripts/ensure_app_role.py && alembic upgrade head`, with `MIGRATION_DATABASE_URL` = owner); the `backend` service starts only after
+`migrate` completed successfully and connects as `erp_app` (`APP_DB_PASSWORD` is required, compose refuses to start without it). The dev compose does the same
+inside the backend start command with a default dev password. At startup the API logs a CRITICAL warning when its role is a superuser and **refuses to
+start** when `ENVIRONMENT=production`.
+
+**No bypass in the application role.** The policies contain no `app.bypass_rls` term. The few operations that must look across companies are
+`SECURITY DEFINER` functions owned by the owner role (migration 0090): `app_resolve_company(table, column, value)` (token / slug / provider id ->
+company; only the pairs in `m52_resolver_keys` are answerable), `app_company_by_domain(hosts)`, `app_platform_config_put(...)` (only the
+`web_push.vapid` platform key), and the reference guard triggers. Tests and maintenance that need a cross-company view use the owner
+connection (`MIGRATION_DATABASE_URL` / the superuser URL), never a setting.
+
+`backend/tests/test_m52_s01_t017_sql_guard.py` fails when new SQL is built from variables (f-string, `.format()`, `%`, `+`) and passed to
+`text()` / `exec_driver_sql()` in `backend/app`; the reviewed existing ones are in `backend/tests/sql_dynamic_allowlist.txt`
+(report_builder_service builds SQL from stored report definitions and was allow-listed unreviewed in this task).
 
 ## Jobs that now run per company
 
@@ -142,7 +151,7 @@ Code using `ON CONFLICT (cols)` names `company_id` too; `ON CONFLICT ON CONSTRAI
 
 ## system_configs: platform default + company override (H2)
 
-`system_configs.company_id`: NULL = platform default (readable by all, writable only under bypass), a company row is visible to that
+`system_configs.company_id`: NULL = platform default (readable by all, writable only through the platform function), a company row is visible to that
 company only and overrides the default. Every key is a company key except the shared web-push VAPID pair (`web_push.vapid`, platform).
 Company keys: `production.*_warehouse_id` (warehouse links), `finance.posting_rules_mandatory` (MANDATORY posting rules),
 `sales.discount_approval_limit_pct`, `crm.deal_score_weights`, every `provider_credentials.<provider>` (M-Pesa, voice, SMS, WhatsApp, e-mail,
@@ -161,6 +170,26 @@ its own values sees the `.env` defaults, never another company's. Unique key per
   stops with a message listing them and changes nothing.
 * Production start-up refuses a superuser database role (`ENVIRONMENT=production`).
 
+## Provider credentials: which are platform-wide (N3)
+
+Every provider in `provider_credentials.PROVIDERS` (M-Pesa, voice, SMS, WhatsApp, e-mail, Google, Microsoft) is **per company**. With more than
+one active company only the **default company** keeps the `.env` values as fallback; every other company without stored keys is
+NOT_CONFIGURED (`settings.X` returns the code default for it), it never silently uses another company's `.env` keys. Deliberately platform-wide:
+the web-push VAPID key pair (`web_push.vapid`), the AI / LLM keys and models read from `.env` (`ai_provider_configs`), and the platform
+public-site mapping nothing else. Single-company installations are unchanged.
+
+## Second review fixes (H1a, H1b, N1-N3, lows)
+
+* H1a impersonation: a non-superuser can start it only for users they could manage (every company of the target is one they administer);
+  the privilege ceiling compares the target's roles narrowed to the active company with the actor's rights.
+* H1b `POST /users` refuses `is_superuser=true` (403) unless the actor is a superuser; no update path can set it.
+* N2 SSO role mapping writes `user_role` rows for the user's default company only; an ORM assignment (`user.roles.append`) writes the ACTIVE company
+  (SQL default `app_default_company_id()`), never NULL. NULL (all companies) exists only through explicit SQL by a superuser or the backfill.
+* Reference guards: `tr_company_refs` (insert) and `tr_company_refs_upd` (only when a foreign-key column or `company_id` changed) refuse a reference
+  to another company's row; `tr_company_guard` on the referenced tables refuses moving a row to another company while rows still reference it.
+* Public pages rendered by Next.js on the server forward the visitor's site host (`X-Forwarded-Host`) so a multi-company API resolves the site.
+* A VIEWER may still sign out, change their own password, set their default company and mark their own notifications; nothing else.
+
 ## Known limits (deliberate, to be revisited)
 
 * Global tables (users, roles, auth, reference data) are shared by all companies. Role *assignment* is per company (below); role
@@ -169,10 +198,8 @@ its own values sees the `.env` defaults, never another company's. Unique key per
   accounts, invoices, sales and purchase orders and lines, shipments, payments, journals, receipts, stock, quotations, returns) the trigger
   `tr_company_refs` refuses a reference to a row of another company; elsewhere the audit `python scripts/tenancy_audit.py` finds them.
 * The company of an MQTT message with an unknown device (multi-company) is the nil company: the message is not stored.
-* `app.bypass_rls` is an ordinary session setting: anyone who can run arbitrary SQL as the application role (SQL injection) can switch it
-  on. Row level security protects against application-logic leaks and cross-company mistakes, not against a compromised role.
 * A public chat session is created in the company of the site domain (single-company installs: their company).
-* The dev / docker-compose stack runs as a superuser: no isolation there (see above).
+* A deployment that points `DATABASE_URL` at a superuser / owner role has no isolation (the API warns, and refuses to start in production).
 * Sign-in audit rows of a known user are written in that user's default company (audit_logs stays a tenant table: each company's
   administrators see their own people's sign-ins; a global audit table would have needed a company filter in every reader). Unknown
   user names, 2FA and refresh events use the default company.

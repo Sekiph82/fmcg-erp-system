@@ -132,6 +132,12 @@ def downgrade() -> None:
     with op.get_context().autocommit_block():
         bind.exec_driver_sql("SELECT set_config('app.bypass_rls', 'on', false)")
         T.downgrade_preflight(bind)   # a downgrade through 0088 must not start (and half-finish) when 0088 would refuse
+        clash = bind.execute(sa.text("""
+            SELECT p.key FROM system_configs p JOIN system_configs d ON d.key = p.key AND d.company_id IS NOT NULL
+            WHERE p.company_id IS NULL AND d.company_id = (SELECT id FROM companies ORDER BY is_default DESC, is_active DESC, created_at, id LIMIT 1)""")).scalars().all()
+        if clash:   # one global row per key is the 0088 shape: a platform row and the default company's own row cannot both stay
+            raise RuntimeError("Cannot downgrade 20261202_0089: these system_configs keys exist both as a platform row and as the default "
+                               "company's own row (" + ", ".join(sorted(set(clash))) + "). Delete one of the two and run again. Nothing was changed.")
         for (table,) in bind.execute(sa.text("SELECT DISTINCT c.relname FROM pg_trigger t JOIN pg_class c ON c.oid = t.tgrelid "
                                              "WHERE t.tgname = 'tr_company_refs'")).all():
             bind.exec_driver_sql(f"DROP TRIGGER IF EXISTS tr_company_refs ON {T.q(table)}")
