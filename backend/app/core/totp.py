@@ -1,5 +1,6 @@
 """TOTP / OTP utilities for 2FA."""
 from __future__ import annotations
+import logging
 import base64
 import io
 import os
@@ -42,7 +43,11 @@ def generate_qr_base64(uri: str) -> str:
 
 
 def verify_totp(secret: str, code: str) -> bool:
-    totp = pyotp.TOTP(secret)
+    try:
+        totp = pyotp.TOTP(secret)
+    except ValueError:   # pyotp >= 2.9 refuses secrets under 112 bits: old short enrolments must re-enrol, never a 500
+        logging.getLogger(__name__).warning("TOTP secret too short for the current pyotp; the user must re-enrol 2FA")
+        return False
     return totp.verify(code, valid_window=TOTP_WINDOW)
 
 

@@ -11,7 +11,7 @@ cd backend
 export DATABASE_URL="postgresql+asyncpg://postgres:postgres@127.0.0.1:25432/m52_walk"
 alembic upgrade head                      # m51_tmpl is at 0081; head had 0086 on 2026-11-27
 export M52_PERSONA_PASSWORD='<choose a 10+ char synthetic password>'   # same value in every shell below
-export M52_PERSONA_TOTP_SEED='<base32 secret, e.g. JBSWY3DPEHPK3PXP>'  # used by owner, admin and finance roles
+export M52_PERSONA_TOTP_SEED='<base32 secret, at least 112 bits, e.g. 32 base32 chars>'  # used by owner, admin and finance roles
 cd .. && cd backend && python scripts/seed_personas.py && cd ..   # idempotent; RUN IT FROM backend/: the seed signs the media URL with SECRET_KEY, and the repo-root .env (read only when cwd is the root) holds a different key than the server started in backend/
 ```
 
