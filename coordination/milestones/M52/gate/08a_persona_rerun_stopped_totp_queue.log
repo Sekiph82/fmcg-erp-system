@@ -1,0 +1,24 @@
+candidate 3e4a647 2026-11-28T13:31:45+03:00
+role erp_app ready (owner: postgres)
+fixture signed_media: ok
+fixture saml_config: ok
+persona seed done: {'staff': 42, 'external_login': 34, 'external_walkthrough': 15, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== rerun group 1 2026-11-28T13:34:42+03:00
+{"pid":"S.scoped_finance_manager","locale":"sw","vpName":"desktop","ran":4,"BLOCKED":4,"loginFailed":"2FA code refused"}
+{"pid":"S.scoped_finance_manager","locale":"sw","vpName":"mobile","ran":3,"BLOCKED":3,"loginFailed":"2FA code refused"}
+{"pid":"S.scoped_finance_manager","locale":"tr","vpName":"desktop","ran":2,"BLOCKED":2,"loginFailed":"2FA code refused"}
+{"pid":"S.scoped_finance_manager","locale":"tr","vpName":"mobile","ran":3,"BLOCKED":2,"FAIL":1}
+TOTAL {"BLOCKED":1003,"FAIL":155}
+== rerun group 2 2026-11-28T15:12:33+03:00
+{"pid":"M52.S02.T045.P36","locale":"sw","vpName":"desktop","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P36","locale":"sw","vpName":"mobile","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P36","locale":"tr","vpName":"mobile","ran":4,"PASS":4}
+{"pid":"M52.S02.T045.P36","locale":"tr","vpName":"desktop","ran":4,"PASS":4}
+TOTAL {"FAIL":404,"BLOCKED":368,"PASS":240}
+== rerun group 3 2026-11-28T15:24:58+03:00
+{"pid":"S.payroll_officer","locale":"tr","vpName":"desktop","ran":5,"BLOCKED":5}
+{"pid":"S.payroll_officer","locale":"tr","vpName":"mobile","ran":5,"BLOCKED":5}
+{"pid":"S.read_only_auditor","locale":"tr","vpName":"desktop","ran":45,"BLOCKED":45,"loginFailed":"2FA code refused"}
+{"pid":"S.read_only_auditor","locale":"tr","vpName":"mobile","ran":51,"BLOCKED":51,"loginFailed":"2FA code refused"}
+{"pid":"S.marketing_manager","locale":"en","vpName":"desktop","ran":49,"BLOCKED":49,"loginFailed":"2FA code refused"}

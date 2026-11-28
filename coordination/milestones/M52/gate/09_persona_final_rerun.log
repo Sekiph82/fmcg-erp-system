@@ -1,0 +1,15 @@
+candidate 0acefc4 2026-11-28T21:19:36+03:00
+role erp_app ready (owner: postgres)
+fixture signed_media: ok
+fixture saml_config: ok
+persona seed done: {'staff': 42, 'external_login': 34, 'external_walkthrough': 15, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== final rerun 2026-11-28T21:22:34+03:00
+{"pid":"M52.S02.T045.P15","locale":"sw","vpName":"mobile","ran":3,"PASS":2,"BLOCKED":1}
+{"pid":"M52.S02.T045.P15","locale":"sw","vpName":"desktop","ran":5,"PASS":4,"BLOCKED":1}
+{"pid":"M52.S02.T045.P15","locale":"tr","vpName":"mobile","ran":4,"PASS":3,"BLOCKED":1}
+{"pid":"M52.S02.T045.P15","locale":"tr","vpName":"desktop","ran":5,"PASS":4,"BLOCKED":1}
+TOTAL {"BLOCKED":635,"FAIL":2,"ACTION_VISIBLE_ONLY":6,"PASS":22}
+matrix.json updated
+== done 2026-11-28T21:24:54+03:00
+teardown done

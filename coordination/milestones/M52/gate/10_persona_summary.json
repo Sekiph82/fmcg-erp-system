@@ -1,0 +1,384 @@
+{
+ "M52.S02.T045.P01": {
+  "PASS": 606,
+  "BLOCKED": 18
+ },
+ "M52.S02.T045.P02": {
+  "PASS": 606,
+  "BLOCKED": 18
+ },
+ "M52.S02.T045.P03": {
+  "PASS": 606,
+  "BLOCKED": 18
+ },
+ "M52.S02.T045.P04": {
+  "PASS": 594,
+  "BLOCKED": 30
+ },
+ "M52.S02.T045.P05": {
+  "PASS": 594,
+  "BLOCKED": 36
+ },
+ "M52.S02.T045.P06": {
+  "PASS": 600,
+  "BLOCKED": 24
+ },
+ "M52.S02.T045.P07": {
+  "PASS": 606,
+  "BLOCKED": 18
+ },
+ "M52.S02.T045.P08": {
+  "PASS": 768,
+  "BLOCKED": 42
+ },
+ "M52.S02.T045.P09": {
+  "PASS": 582,
+  "BLOCKED": 12
+ },
+ "M52.S02.T045.P10": {
+  "PASS": 576,
+  "BLOCKED": 24
+ },
+ "M52.S02.T045.P11": {
+  "PASS": 18
+ },
+ "M52.S02.T045.P12": {
+  "PASS": 642,
+  "BLOCKED": 6
+ },
+ "M52.S02.T045.P13": {
+  "PASS": 12
+ },
+ "M52.S02.T045.P14": {
+  "PASS": 528,
+  "BLOCKED": 6
+ },
+ "M52.S02.T045.P15": {
+  "PASS": 528,
+  "BLOCKED": 6
+ },
+ "M52.S02.T045.P16": {
+  "PASS": 521,
+  "BLOCKED": 6,
+  "FAIL": 7
+ },
+ "M52.S02.T045.P17": {
+  "PASS": 867,
+  "BLOCKED": 42,
+  "FAIL": 3
+ },
+ "M52.S02.T045.P18": {
+  "PASS": 78
+ },
+ "M52.S02.T045.P19": {
+  "PASS": 78
+ },
+ "M52.S02.T045.P20": {
+  "PASS": 96
+ },
+ "M52.S02.T045.P21": {
+  "PASS": 90,
+  "BLOCKED": 6
+ },
+ "M52.S02.T045.P22": {
+  "PASS": 96,
+  "BLOCKED": 6
+ },
+ "M52.S02.T045.P23": {
+  "PASS": 96,
+  "BLOCKED": 6
+ },
+ "M52.S02.T045.P24": {
+  "PASS": 78
+ },
+ "M52.S02.T045.P25": {
+  "PASS": 78
+ },
+ "M52.S02.T045.P26": {
+  "PASS": 78
+ },
+ "M52.S02.T045.P27": {
+  "PASS": 78
+ },
+ "M52.S02.T045.P28": {
+  "PASS": 78
+ },
+ "M52.S02.T045.P29": {
+  "PASS": 12
+ },
+ "M52.S02.T045.P30": {
+  "PASS": 48
+ },
+ "M52.S02.T045.P31": {
+  "PASS": 48
+ },
+ "M52.S02.T045.P32": {
+  "PASS": 48
+ },
+ "M52.S02.T045.P33": {
+  "PASS": 60
+ },
+ "M52.S02.T045.P34": {
+  "PASS": 60
+ },
+ "M52.S02.T045.P35": {
+  "PASS": 66
+ },
+ "M52.S02.T045.P36": {
+  "PASS": 66
+ },
+ "M52.S02.T045.P37": {
+  "PASS": 18
+ },
+ "M52.S02.T045.P38": {
+  "BLOCKED": 6,
+  "PASS": 6
+ },
+ "M52.S02.T045.P39": {
+  "PASS": 12
+ },
+ "M52.S02.T045.P40": {
+  "PASS": 18
+ },
+ "M52.S02.T045.P41": {
+  "PASS": 12,
+  "BLOCKED": 6
+ },
+ "M52.S02.T045.P42": {
+  "PASS": 18
+ },
+ "M52.S02.T045.P43": {
+  "BLOCKED": 12,
+  "PASS": 6
+ },
+ "M52.S02.T045.P44": {
+  "PASS": 12
+ },
+ "M52.S02.T045.P45": {
+  "BLOCKED": 6,
+  "PASS": 6
+ },
+ "M52.S02.T045.P46": {
+  "PASS": 18
+ },
+ "M52.S02.T045.P47": {
+  "PASS": 18
+ },
+ "M52.S02.T045.P48": {
+  "PASS": 24
+ },
+ "M52.S02.T045.P49": {
+  "PASS": 18,
+  "BLOCKED": 6
+ },
+ "S.accountant": {
+  "PASS": 948,
+  "BLOCKED": 72,
+  "ACTION_VISIBLE_ONLY": 6
+ },
+ "S.admin": {
+  "PASS": 964,
+  "BLOCKED": 177,
+  "ACTION_VISIBLE_ONLY": 39,
+  "FAIL": 2
+ },
+ "S.brand_manager": {
+  "PASS": 1210,
+  "BLOCKED": 122,
+  "ACTION_VISIBLE_ONLY": 6
+ },
+ "S.ceo": {
+  "PASS": 1868,
+  "BLOCKED": 395,
+  "ACTION_VISIBLE_ONLY": 21,
+  "FAIL": 2
+ },
+ "S.cfo": {
+  "PASS": 1262,
+  "BLOCKED": 152,
+  "ACTION_VISIBLE_ONLY": 14
+ },
+ "S.cmo": {
+  "PASS": 1460,
+  "BLOCKED": 220,
+  "ACTION_VISIBLE_ONLY": 30
+ },
+ "S.company_admin": {
+  "PASS": 1434,
+  "BLOCKED": 192
+ },
+ "S.coo": {
+  "PASS": 1748,
+  "BLOCKED": 377,
+  "ACTION_VISIBLE_ONLY": 39,
+  "FAIL": 2
+ },
+ "S.crm_manager": {
+  "PASS": 1204,
+  "BLOCKED": 110
+ },
+ "S.cto": {
+  "PASS": 1958,
+  "BLOCKED": 262,
+  "ACTION_VISIBLE_ONLY": 6
+ },
+ "S.data_manager": {
+  "PASS": 1766,
+  "BLOCKED": 244
+ },
+ "S.digital_marketing_manager": {
+  "PASS": 1201,
+  "BLOCKED": 122,
+  "FAIL": 3,
+  "ACTION_VISIBLE_ONLY": 6
+ },
+ "S.ecommerce_manager": {
+  "PASS": 1267,
+  "BLOCKED": 138,
+  "FAIL": 5
+ },
+ "S.factory_manager": {
+  "PASS": 1066,
+  "BLOCKED": 222,
+  "FAIL": 2
+ },
+ "S.field_auditor": {
+  "PASS": 516,
+  "BLOCKED": 6
+ },
+ "S.field_marketing_agent": {
+  "PASS": 1216,
+  "BLOCKED": 116,
+  "ACTION_VISIBLE_ONLY": 6
+ },
+ "S.field_supervisor": {
+  "PASS": 516,
+  "BLOCKED": 6
+ },
+ "S.finance_manager": {
+  "PASS": 894,
+  "BLOCKED": 78,
+  "ACTION_VISIBLE_ONLY": 24
+ },
+ "S.hr_manager": {
+  "PASS": 741,
+  "BLOCKED": 30,
+  "ACTION_VISIBLE_ONLY": 24,
+  "FAIL": 3
+ },
+ "S.logistics_officer": {
+  "PASS": 725,
+  "BLOCKED": 90,
+  "ACTION_VISIBLE_ONLY": 12,
+  "FAIL": 7
+ },
+ "S.maintenance_technician": {
+  "PASS": 616,
+  "BLOCKED": 72,
+  "FAIL": 2
+ },
+ "S.marketing_manager": {
+  "PASS": 1346,
+  "BLOCKED": 212,
+  "ACTION_VISIBLE_ONLY": 14
+ },
+ "S.owner": {
+  "PASS": 2414,
+  "BLOCKED": 546,
+  "ACTION_VISIBLE_ONLY": 126,
+  "FAIL": 4
+ },
+ "S.payroll_officer": {
+  "PASS": 654,
+  "BLOCKED": 30,
+  "ACTION_VISIBLE_ONLY": 12
+ },
+ "S.planner": {
+  "PASS": 1108,
+  "BLOCKED": 102,
+  "FAIL": 2
+ },
+ "S.procurement_manager": {
+  "PASS": 678,
+  "BLOCKED": 78
+ },
+ "S.procurement_officer": {
+  "PASS": 684,
+  "BLOCKED": 72
+ },
+ "S.production_manager": {
+  "PASS": 850,
+  "BLOCKED": 157,
+  "ACTION_VISIBLE_ONLY": 11,
+  "FAIL": 2
+ },
+ "S.production_supervisor": {
+  "PASS": 960,
+  "BLOCKED": 120,
+  "ACTION_VISIBLE_ONLY": 6
+ },
+ "S.quality_manager": {
+  "PASS": 718,
+  "BLOCKED": 164,
+  "ACTION_VISIBLE_ONLY": 16,
+  "FAIL": 2
+ },
+ "S.quality_officer": {
+  "PASS": 911,
+  "BLOCKED": 96,
+  "ACTION_VISIBLE_ONLY": 12,
+  "FAIL": 7
+ },
+ "S.read_only_auditor": {
+  "PASS": 1408,
+  "BLOCKED": 265,
+  "ACTION_VISIBLE_ONLY": 5,
+  "FAIL": 2
+ },
+ "S.regional_sales_manager": {
+  "PASS": 1062,
+  "BLOCKED": 78
+ },
+ "S.sales_manager": {
+  "PASS": 1142,
+  "BLOCKED": 126,
+  "FAIL": 4
+ },
+ "S.sales_order_desk": {
+  "PASS": 1119,
+  "BLOCKED": 120,
+  "FAIL": 3
+ },
+ "S.scoped_finance_manager": {
+  "PASS": 630,
+  "BLOCKED": 12
+ },
+ "S.scoped_hr_manager": {
+  "PASS": 510,
+  "BLOCKED": 6
+ },
+ "S.shop_floor_operator": {
+  "PASS": 732,
+  "BLOCKED": 12
+ },
+ "S.trade_marketing_manager": {
+  "PASS": 1274,
+  "BLOCKED": 160,
+  "ACTION_VISIBLE_ONLY": 12
+ },
+ "S.warehouse_manager": {
+  "PASS": 612,
+  "BLOCKED": 60
+ },
+ "S.warehouse_operator": {
+  "PASS": 602,
+  "BLOCKED": 64,
+  "FAIL": 4,
+  "ACTION_VISIBLE_ONLY": 2
+ },
+ "S.warehouse_picker": {
+  "PASS": 509,
+  "FAIL": 1,
+  "BLOCKED": 6
+ }
+}
