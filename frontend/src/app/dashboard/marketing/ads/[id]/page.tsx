@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { marketingApi, AdPerformance, AdPlatform } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 const AD_PLATFORMS: AdPlatform[] = ["META", "GOOGLE", "TIKTOK", "TWITTER", "LINKEDIN", "YOUTUBE", "OTHER"];
@@ -132,12 +132,12 @@ export default function AdDetailPage() {
               </div>
             )}
             <div className="border-t border-slate-700/50 pt-4 mt-4 flex justify-end gap-2">
-              <RequirePermission permission="ad_performance.edit">
+              <PermissionGuard permission="ad_performance.edit">
                 <button onClick={startEdit}
                   className="px-3 py-1.5 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-700 text-sm">{tx("Edit")}</button>
                 <button onClick={() => { if (confirm(tx("Delete this ad record?"))) deleteMut.mutate(); }}
                   className="px-3 py-1.5 rounded-lg bg-red-900/30 hover:bg-red-900/50 text-red-400 text-sm">{tx("Delete")}</button>
-              </RequirePermission>
+              </PermissionGuard>
             </div>
           </div>
         ) : (

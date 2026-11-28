@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
 import { enumLabel } from "@/lib/enum-labels";
+import { useAuth } from "@/context/AuthContext";
 
 interface Page { id: string; slug: string; name: string; status: string; lead_form_id: string; min_sample: number }
 interface Variant { id: string; key: string; headline: string; weight: number; active: boolean; views: number; conversions: number; rate_pct: number | null; ci95_pct: [number, number] | null; p_value?: number | null }
@@ -21,7 +22,10 @@ export default function LandingPages() {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const loadPages = useCallback(() => apiClient.get<Page[]>("/api/v1/landing/pages").then((r) => setPages(r.data)).catch((e) => setMsg({ ok: false, text: err(e) })), []);
   const loadStats = useCallback((id: string) => apiClient.get<Stats>(`/api/v1/landing/pages/${id}/stats`).then((r) => setSt(r.data)), []);
-  useEffect(() => { loadPages(); apiClient.get<Form[]>("/api/v1/crm/lead-forms").then((r) => setForms(r.data)).catch(() => setForms([])); }, [loadPages]);
+  // the lead-form list answers crm.view / crm.view_all only; this tab opens on marketing.view, so ask only when it will be answered
+  const { hasExactPermission } = useAuth();
+  const canForms = hasExactPermission("crm.view") || hasExactPermission("crm.view_all");
+  useEffect(() => { loadPages(); if (canForms) apiClient.get<Form[]>("/api/v1/crm/lead-forms").then((r) => setForms(r.data)).catch(() => setForms([])); }, [loadPages, canForms]);
   useEffect(() => { if (sel) loadStats(sel); else setSt(null); }, [sel, loadStats]);
   const act = async (fn: () => Promise<unknown>, ok: string) => { try { await fn(); setMsg({ ok: true, text: ok }); loadPages(); if (sel) loadStats(sel); } catch (e) { setMsg({ ok: false, text: err(e) }); } };
   const input = "border rounded px-3 py-2 text-sm";

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { marketingApi, AdPerformance, AdPlatform } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 const AD_PLATFORMS: AdPlatform[] = ["META", "GOOGLE", "TIKTOK", "TWITTER", "LINKEDIN", "YOUTUBE", "OTHER"];
@@ -45,12 +45,12 @@ export default function AdsPage() {
             className="px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-white">
             {tx("Campaign builder")}
           </Link>
-          <RequirePermission permission="ad_performance.edit">
+          <PermissionGuard permission="ad_performance.edit">
             <Link href="/dashboard/marketing/ads/new"
               className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white">
               {tx("+ Log Ad")}
             </Link>
-          </RequirePermission>
+          </PermissionGuard>
         </div>
 
         {/* KPIs */}

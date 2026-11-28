@@ -238,6 +238,8 @@ def guards_in(text: str):
             continue   # a data-fetch gate or a permission-hook property: there is no control to look for
         slug = "m52-" + re.sub(r"[^a-z0-9]+", "-", perm.lower()).strip("-")   # added by add_testids for guards that gate a flag
         window = text[end:end + 500]
+        if re.match(r"\s*(?:const|let|var)\s+\w+\s*=", src_line):
+            window = ""   # `const canX = hasPermission(..)`: the control that uses it is elsewhere, the next tx() is an unrelated heading
         hint = re.search(r'tx\(\s*"((?:[^"\\]|\\.)*)"', window)
         tid = re.search(r'data-testid="([^"]+)"', window)   # a stable id needs no translation
         use_tid = tid and (not hint or tid.start() < hint.start())
@@ -512,7 +514,7 @@ def _ext():
         ["backend/app/models/fleet.py:102"],
         dedupe="Same screens as delivery_driver once linked (field app Trips tab); the fleet record is what staff Logistics > Fleet "
                "shows. Kept as its own login so the fleet_drivers.employee_id -> login link is verified; its field-app click log may "
-               "be shared with delivery_driver.", staff={"flags": ["field_app"]})
+               "be shared with delivery_driver.", staff={"flags": ["field_app", "my_hr"]})   # seed_personas links an Employee to this login: /auth/me then reports my_hr too
     add("collector", "Collector (open balances: cash, M-Pesa, cheque)", "field", "field", {"collector", "offline"},
         {"kind": "staff_link", "link": "dunning_collector"},
         ["backend/app/api/v1/endpoints/field_app.py:405", "backend/app/models/dunning.py:147"], staff={"flags": ["field_app"]})
@@ -796,7 +798,7 @@ def staff_rows(p: Persona, catalog, defects):
                       ("holds " if ok else "lacks ") + perm, {"permission": perm, "controls": acts})
         elif s["kind"] == "standalone":
             gp = s["page_permission"]
-            ok = hp(gp)
+            ok = has_exact(perms, gp) if s["route"] in EXACT_PAGES else hp(gp)
             p.add(sid, sid, "route" if ok else "denied", "ALLOW" if ok else "DENY", f"{'holds' if ok else 'lacks'} {gp}",
                   {"dynamic_route": "[" in s["route"]} if "[" in s["route"] else None)
             if ok:
@@ -924,6 +926,9 @@ def attach_subpages(screens, nav, unguarded):
 
 
 # ====================================================================== generated route guards (frontend RouteGuard)
+# standalone pages whose backend takes the plain right (require_permission: the code or its _all grant, never an _own_scope alias): the guard is exact
+EXACT_PAGES = {"/dashboard/reports/finance", "/dashboard/reports/inventory", "/dashboard/reports/procurement", "/dashboard/reports/production",
+               "/dashboard/reports/sales", "/dashboard/qms/calibration"}
 GUARD_OVERRIDES = {"/dashboard/landed-cost/[id]": "procurement.view|finance.view", "/dashboard/procurement/orders/[id]": "procurement.view|finance.post",  # finance posts/approves these (RouteGuard regression check)
                    "/dashboard/field/supervisor": "field.supervise", "/dashboard/ess/admin": "hr.view", "/dashboard/ess/ai": "hr.view"}
 
@@ -942,7 +947,7 @@ def route_guards(screens):
                 out[s["route"]] = (s["nav_permission"], False)
     for sid, s in screens.items():   # pages with their own RequirePermission: the same right, but checked before the page loads its data
         if s["kind"] == "standalone" and s.get("page_permission") and s["route"] not in out:
-            out[s["route"]] = (GUARD_OVERRIDES.get(s["route"], s["page_permission"]), False)
+            out[s["route"]] = (GUARD_OVERRIDES.get(s["route"], s["page_permission"]), s["route"] in EXACT_PAGES)
     return out
 
 

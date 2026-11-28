@@ -8,7 +8,7 @@ import {
   marketingApi, Influencer, InfluencerCampaignLink, InfluencerAttribution,
   InfluencerPlatform, InfluencerStatus, ContentType, INFLUENCER_STATUS_COLORS,
 } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 const PLATFORMS: InfluencerPlatform[] = ["INSTAGRAM", "TIKTOK", "YOUTUBE", "FACEBOOK", "X", "OTHER"];
@@ -203,7 +203,7 @@ export default function InfluencerDetailPage() {
                   </div>
                 )}
                 <div className="border-t border-slate-700/50 pt-4 mt-4 flex justify-end gap-2">
-                  <RequirePermission permission="influencers.edit">
+                  <PermissionGuard permission="influencers.edit">
                     <button onClick={startEdit}
                       className="px-3 py-1.5 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-700 text-sm">
                       {tx("Edit")}
@@ -213,7 +213,7 @@ export default function InfluencerDetailPage() {
                       className="px-3 py-1.5 rounded-lg bg-red-900/30 hover:bg-red-900/50 text-red-400 text-sm">
                       {tx("Delete")}
                     </button>
-                  </RequirePermission>
+                  </PermissionGuard>
                 </div>
               </div>
             ) : (
@@ -289,12 +289,12 @@ export default function InfluencerDetailPage() {
           <div className="bg-[#131c2e] border border-slate-700/50 rounded-xl p-6">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider">{tx("Campaign Links")}</h2>
-              <RequirePermission permission="influencers.create">
+              <PermissionGuard permission="influencers.create">
                 <button onClick={() => setShowLinkForm((v) => !v)}
                   className="px-3 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/40 text-purple-400 text-sm">
                   {showLinkForm ? tx("Cancel") : tx("+ Link Campaign")}
                 </button>
-              </RequirePermission>
+              </PermissionGuard>
             </div>
 
             {showLinkForm && (

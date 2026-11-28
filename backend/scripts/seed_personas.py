@@ -219,6 +219,17 @@ async def link_staff(db: AsyncSession, ep: dict, user: User, fx: dict):
         else:
             acc.role = r
     await db.flush()
+    # These link tables are tenant tables whose models do not declare company_id, so the insert default pins the row to the
+    # platform default company, where the persona (who works in POVU-KE) cannot see it: /auth/me then reports field_app=false and
+    # the field app shows no route, trip or case. Move the rows into the persona's company.
+    from sqlalchemy import text
+    cid = fx["company"].id
+    for tbl, col, val in (("sales_reps", "code", f"M52-REP-{key}"), ("sales_routes", "code", f"M52-RT-{key}"), ("vans", "van_code", f"M52-VAN-{key}"),
+                          ("delivery_trips", "trip_no", f"M52-TRIP-{key}"), ("dunning_cases", "case_no", f"M52-CASE-{key}"),
+                          ("fleet_drivers", "driver_code", f"M52-DRV-{key}")):
+        await db.execute(text(f"UPDATE {tbl} SET company_id = :c WHERE {col} = :v"), {"c": cid, "v": val})
+    await db.execute(text("UPDATE route_stops SET company_id = :c WHERE route_id IN (SELECT id FROM sales_routes WHERE code = :v)"), {"c": cid, "v": f"M52-RT-{key}"})
+    await db.flush()
 
 
 async def seed_portal(db: AsyncSession, ep: dict, fx: dict):
@@ -235,6 +246,13 @@ async def seed_portal(db: AsyncSession, ep: dict, fx: dict):
         "can_view_promotions": at != PortalAccountType.RETAILER, "can_initiate_payment": True})
     await get_or_create(db, PortalUser, {"email": ep["email"]}, {"portal_account_id": acct.id, "full_name": ep["name"][:190], "login_identifier": ep["email"],
                         "password_hash": PW_HASH, "role_type": PortalUserRole[login["role"]], "is_active": True})
+    # A portal request runs in the company of the portal_users row, and _customer() reads the linked Customer under that company's
+    # row-level security. The portal rows default to the platform company while the Customer is in POVU-KE, so every call answered
+    # 409 "not linked to an active customer". Put the account and its users in the Customer's company.
+    from sqlalchemy import text
+    await db.execute(text("UPDATE portal_accounts SET company_id = :c WHERE id = :a"), {"c": fx["company"].id, "a": acct.id})
+    await db.execute(text("UPDATE portal_users SET company_id = :c WHERE portal_account_id = :a"), {"c": fx["company"].id, "a": acct.id})
+    await db.flush()
 
 
 async def seed_supplier(db: AsyncSession, ep: dict):

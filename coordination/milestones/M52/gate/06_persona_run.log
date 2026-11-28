@@ -1,0 +1,38 @@
+candidate 67c8831 2026-11-28T04:24:33+03:00
+role erp_app ready (owner: postgres)
+fixture signed_media: ok
+fixture saml_config: ok
+persona seed done: {'staff': 42, 'external_login': 34, 'external_walkthrough': 15, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== flows 2026-11-28T04:26:40+03:00
+{"flow":"tr.mobile.public_chat","status":"PASS","note":"session 201, message 201","ms":1861}
+{"flow":"tr.mobile.signed_media_url","status":"PASS","note":"signed 200 image/png; tampered 404","ms":104}
+{"flow":"tr.mobile.visitor_email_verification","status":"PASS","note":"request 200; wrong code 200; right code 200 {\"verified\":true}; replay 200 {\"verified\":false}","ms":458}
+{"flow":"tr.mobile.saml_sso_login","status":"PASS","note":"signed in=true as m52_sso_user; http://localhost:3252/dashboard","ms":2109}
+{"flow":"tr.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2741}
+== wide roles en (sweep) 2026-11-28T04:28:38+03:00
+{"pid":"S.cto","locale":"en","vpName":"mobile","ran":370,"PASS":315,"BLOCKED":47,"FAIL":7,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.cto","locale":"en","vpName":"desktop","ran":370,"PASS":316,"BLOCKED":47,"FAIL":6,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.data_manager","locale":"en","vpName":"desktop","ran":334,"PASS":287,"FAIL":3,"BLOCKED":44}
+{"pid":"S.data_manager","locale":"en","vpName":"mobile","ran":334,"PASS":288,"BLOCKED":44,"FAIL":2}
+TOTAL {"PASS":3455,"BLOCKED":679,"ACTION_VISIBLE_ONLY":61,"FAIL":85}
+== all en (sweep) 2026-11-28T05:33:15+03:00
+{"pid":"M52.S02.T045.P49","locale":"en","vpName":"desktop","ran":4,"PASS":3,"BLOCKED":1}
+{"pid":"M52.S02.T045.P49","locale":"en","vpName":"mobile","ran":4,"PASS":3,"BLOCKED":1}
+{"pid":"M52.S02.T045.P17","locale":"en","vpName":"desktop","ran":152,"PASS":145,"BLOCKED":7}
+{"pid":"M52.S02.T045.P17","locale":"en","vpName":"mobile","ran":152,"PASS":145,"BLOCKED":7}
+TOTAL {"PASS":14188,"BLOCKED":1372,"ACTION_VISIBLE_ONLY":45,"FAIL":533}
+== all sw,tr (no sweep) 2026-11-28T07:28:26+03:00
+{"pid":"M52.S02.T045.P49","locale":"sw","vpName":"mobile","ran":4,"PASS":3,"BLOCKED":1}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"desktop","ran":4,"PASS":3,"BLOCKED":1}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"mobile","ran":4,"PASS":3,"BLOCKED":1}
+TOTAL {"PASS":33511,"FAIL":3322,"BLOCKED":3766,"ACTION_VISIBLE_ONLY":237}
+matrix.json updated
+== retry 2026-11-28T12:17:07+03:00
+{"pid":"M52.S02.T045.P49","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P49","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1}
+TOTAL {"PASS":2684,"FAIL":1298,"BLOCKED":5765,"ACTION_VISIBLE_ONLY":10}
+matrix.json updated
+== done 2026-11-28T13:08:25+03:00
+teardown done

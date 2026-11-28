@@ -45,6 +45,7 @@ CRM_EDIT_PERMISSIONS = ("crm.edit", "crm.edit_all", "crm.edit_own_scope", "crm.e
 # (*_own_scope / *_own_region) only reach records through the per-record scope checks below.
 CRM_BROAD_VIEW = ("crm.view", "crm.view_all")
 CRM_CONFIG = ("crm.edit_all",)
+CAMPAIGN_READ = CRM_BROAD_VIEW + ("marketing.view",)   # M52 gate: e-mail campaigns are marketing work; writes stay CRM_CONFIG
 
 router = APIRouter(dependencies=[Depends(require_any_permission(CRM_VIEW_PERMISSIONS))])
 
@@ -1262,7 +1263,7 @@ async def _campaign_out(db, c) -> dict:
             "stats": await campaigns.stats(db, c)}
 
 
-@router.get("/email-campaigns", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])
+@router.get("/email-campaigns", dependencies=[Depends(require_any_permission(CAMPAIGN_READ))])
 async def list_email_campaigns(db: AsyncSession = Depends(get_db)):
     from app.models.crm import CRMEmailCampaign
 
@@ -1300,7 +1301,7 @@ async def create_email_campaign(body: EmailCampaignIn, db: AsyncSession = Depend
     return await _campaign_out(db, c)
 
 
-@router.get("/email-campaigns/segments", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])
+@router.get("/email-campaigns/segments", dependencies=[Depends(require_any_permission(CAMPAIGN_READ))])
 async def campaign_segments(db: AsyncSession = Depends(get_db)):
     """Active customer segments with member counts (for choosing a campaign audience)."""
     from app.models.marketing import CRMProfile, CustomerSegment
@@ -1320,7 +1321,7 @@ async def campaign_companies(db: AsyncSession = Depends(get_db)):
     return [{"id": str(c.id), "name": c.name} for c in rows]
 
 
-@router.get("/email-campaigns/{campaign_id}/preview", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])
+@router.get("/email-campaigns/{campaign_id}/preview", dependencies=[Depends(require_any_permission(CAMPAIGN_READ))])
 async def preview_email_campaign(campaign_id: str, db: AsyncSession = Depends(get_db)):
     from app.models.crm import CRMEmailCampaign
     from app.services import crm_campaign_service as campaigns
@@ -1706,7 +1707,7 @@ async def campaign_approval(campaign_id: str, action: str, db: AsyncSession = De
     return await _campaign_out(db, c)
 
 
-@router.get("/email-campaigns/{campaign_id}/ab-result", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])
+@router.get("/email-campaigns/{campaign_id}/ab-result", dependencies=[Depends(require_any_permission(CAMPAIGN_READ))])
 async def campaign_ab_result(campaign_id: str, db: AsyncSession = Depends(get_db)):
     from app.models.crm import CRMEmailCampaign
     from app.services import crm_campaign_service as campaigns

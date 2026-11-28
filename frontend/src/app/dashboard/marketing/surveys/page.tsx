@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { marketingApi, Survey, SurveyType } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 const SURVEY_TYPES: SurveyType[] = [
@@ -31,12 +31,12 @@ export default function SurveysPage() {
             <h1 className="text-2xl font-bold">{tx("Market Surveys")}</h1>
             <p className="text-slate-400 text-sm mt-1">{surveys.length} {tx("surveys")}</p>
           </div>
-          <RequirePermission permission="surveys.create">
+          <PermissionGuard permission="surveys.create">
             <Link href="/dashboard/marketing/surveys/new"
               className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-sm font-medium text-white">
               {tx("+ New Survey")}
             </Link>
-          </RequirePermission>
+          </PermissionGuard>
         </div>
 
         <div className="flex gap-3 mb-6">

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { marketingApi, Influencer, InfluencerPlatform, InfluencerStatus, INFLUENCER_STATUS_COLORS } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 const PLATFORMS: InfluencerPlatform[] = ["INSTAGRAM", "TIKTOK", "YOUTUBE", "FACEBOOK", "X", "OTHER"];
@@ -30,12 +30,12 @@ export default function InfluencersPage() {
             <h1 className="text-2xl font-bold">{tx("Influencers")}</h1>
             <p className="text-slate-400 text-sm mt-1">{influencers.length} {tx("influencers")}</p>
           </div>
-          <RequirePermission permission="influencers.create">
+          <PermissionGuard permission="influencers.create">
             <Link href="/dashboard/marketing/influencers/new"
               className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium text-white">
               {tx("+ Add Influencer")}
             </Link>
-          </RequirePermission>
+          </PermissionGuard>
         </div>
 
         <div className="flex gap-3 mb-6 flex-wrap">

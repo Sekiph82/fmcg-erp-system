@@ -87,6 +87,8 @@ const CANCEL_RE = /^(cancel|close|dismiss|ghairi|funga|sitisha|iptal|kapat|vazge
 // never click: anything that saves, sends, deletes, approves, pays, publishes, syncs, runs, imports or signs out (en/sw/tr).
 const SKIP_RE = /(delete|remove|archive|reject|approve|submit|send|publish|post\b|pay\b|charge|refund|sync|import|run\b|generate|execute|activate|deactivate|disable|enable|revoke|reset|cancel|void|confirm|save|log ?out|sign ?out|download|export|upload|schedule|launch|start|stop|pause|resume|close|futa|ondoa|kataa|idhinisha|tuma|chapisha|lipa|hifadhi|thibitisha|toka|pakua|sil|kald[iı]r|reddet|onayla|g[öo]nder|yay[ıi]nla|[öo]de|kaydet|[çc][ıi]k[ıi][şs]|indir|d[ıi]şa|içe|ba[şs]lat|durdur)/i;
 
+const TOTP_QUEUE = new Map(), TOTP_LAST = new Map();   // per TOTP secret: tail of the code-step queue, last 30 s window a code was submitted in
+
 async function login(page, spec) {
   if (spec.kind === "none") return { ok: true, note: "anonymous" };
   if (spec.kind === "staff") {
@@ -100,13 +102,23 @@ async function login(page, spec) {
       if (!TOTP_SEED) return { ok: false, note: "2FA required, M52_PERSONA_TOTP_SEED not set" };
       // the server refuses a TOTP code that was already used (replay protection): parallel jobs of the same persona share the 30 s
       // window, so on refusal wait for the next window and try a fresh code (up to 4 windows)
+      // Every job of one persona (3 locales x 2 viewports, up to 6 in parallel) signs in with the SAME secret and each code is accepted once:
+      // queue the code step per secret and give each job its own 30 s window, so none runs out of attempts (owner/admin 2FA refusals blocked 543 cells and,
+      // with them, the ALLOW sightings that every DENY action row needs).
+      const prev = TOTP_QUEUE.get(TOTP_SEED) || Promise.resolve();
+      let release; TOTP_QUEUE.set(TOTP_SEED, new Promise((res) => { release = res; }));
+      await prev;
       let passed = false;
-      for (let attempt = 0; attempt < 4 && !passed; attempt++) {
-        if (attempt > 0) await page.waitForTimeout(30000 - (Date.now() % 30000) + 1500);
-        await page.locator("#code").fill(totp(TOTP_SEED));
-        await page.locator("form button[type=submit]").click();
-        try { await page.waitForURL(/\/dashboard/, { timeout: 15000 }); passed = true; } catch { /* next window */ }
-      }
+      try {
+        for (let attempt = 0; attempt < 6 && !passed; attempt++) {
+          const win = () => Math.floor(Date.now() / 30000);
+          if (attempt > 0 || win() <= (TOTP_LAST.get(TOTP_SEED) ?? -1)) await page.waitForTimeout(30000 - (Date.now() % 30000) + 1500);
+          const used = win();
+          await page.locator("#code").fill(totp(TOTP_SEED));
+          await page.locator("form button[type=submit]").click();
+          try { await page.waitForURL(/\/dashboard/, { timeout: 15000 }); passed = true; TOTP_LAST.set(TOTP_SEED, used); } catch { TOTP_LAST.set(TOTP_SEED, used); /* next window */ }
+        }
+      } finally { release(); }
       if (!passed) return { ok: false, note: "2FA code refused" };
       return { ok: /\/dashboard/.test(page.url()), note: page.url(), twofa: true };
     }
@@ -151,6 +163,22 @@ async function settle(page) {
 
 async function mainText(page) {
   return (await page.evaluate(() => { const m = document.querySelector("main, [role=main]") || document.body; return (m.innerText || "").trim(); }).catch(() => ""));
+}
+
+// A page that is still fetching (auth probe, data) shows nothing or just "Loading...": judge it only once it has decided what to show.
+const LOADING_RE = /^(loading|inapakia|y[uü]kleniyor|please wait|tafadhali subiri|l[uü]tfen bekleyin)\b[\s.…]*$/i;
+const isBlank = (t) => t.length < 15 || LOADING_RE.test(t);
+/** Poll (up to ms) until the access-denied state shows, `stop()` says the page was left, or the main region has real content. */
+async function decided(page, ms = 20000, stop = () => false) {
+  const t0 = Date.now(); let txt = "";
+  for (;;) {
+    if (await page.getByTestId("access-denied").count()) return { denied: true, txt: await mainText(page) };
+    if (stop()) return { denied: false, left: true, txt: "" };
+    txt = await mainText(page);
+    if (!isBlank(txt)) return { denied: false, txt };
+    if (Date.now() - t0 > ms) return { denied: false, txt, timedOut: true };
+    await sleep(400);
+  }
 }
 
 async function sweep(page, mobile) {
@@ -200,9 +228,9 @@ async function checkAllow(page, pid, row, url, ctx, opts) {
     if (/\/login(\?|$)/.test(finalUrl) && !/\/login/.test(url)) { status = "FAIL"; why.push("redirected to login (session lost)"); }
     const body = await page.evaluate(() => document.body.innerText || "");
     if (BOUNDARY_RE.test(body.slice(0, 4000))) { status = "FAIL"; why.push("error boundary text"); }
-    if (await page.getByTestId("access-denied").count()) { status = "FAIL"; why.push("access-denied shown for an ALLOW row"); }
-    const txt = await mainText(page);
-    if (txt.length < 15) { status = "FAIL"; why.push("empty main region"); }
+    const dec = await decided(page);
+    if (dec.denied) { status = "FAIL"; why.push("access-denied shown for an ALLOW row"); }
+    if (!dec.denied && isBlank(dec.txt)) { status = "FAIL"; why.push(dec.txt ? `main region still "${dec.txt.slice(0, 30)}" after 20 s` : "empty main region"); }
     // sidebar must not hide the page content on mobile (menu closed) - checked by main being non-empty above
     col.stop(); // the page itself is judged here; the sweep aborts mutations on purpose, which can surface as unhandled "Failed to fetch"
     if (opts.sweep && status === "PASS" && ctx.sweepEnabled && !col.net.length && !col.errs.length) {
@@ -225,18 +253,21 @@ async function checkDeny(page, pid, row, url, screen) {
     if (screen && screen.kind === "tab") {
       await page.goto(BASE + screen.route + `?tab=${screen.tab_key}`, { waitUntil: "domcontentloaded", timeout: 60000 });
       await settle(page);
+      await decided(page);   // the tab bar only exists once auth and the workspace have rendered
       const wsDenied = await page.getByTestId("access-denied").count();
       const tabBtn = await page.locator(`[data-tab-key="${screen.tab_key}"]`).count();
       if (!wsDenied && tabBtn) { status = "FAIL"; why.push("tab button present although the tab is DENY"); }
     } else {
       await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 });
       await settle(page);
-      const left = !page.url().includes(url.split("?")[0]) || /\/login/.test(page.url());
-      const denied = await page.getByTestId("access-denied").count();
+      const left0 = () => !page.url().includes(url.split("?")[0]) || /\/login/.test(page.url());
+      const dec = await decided(page, 20000, left0);   // the guard answers after auth loads: judging at once saw a blank page and its later denial text as "rendered"
+      const left = left0();
+      const denied = dec.denied || (await page.getByTestId("access-denied").count());
       if (!left && !denied) {
         const txt = (await mainText(page)).slice(0, 200).replace(/\s+/g, " ");
         if (/not found|bulunamad|haikupatikana|hakuna|does not exist|yok/i.test(txt)) why.push("not-found state (the API refused, no data shown; the page shows it before its own permission gate)");
-        else if (txt.length < 5 && url.includes("0000-4000-8000")) why.push("blank page for the fake id (no data shown)");
+        else if (isBlank(txt)) why.push(`blank main region (${txt ? `"${txt}"` : "empty"}) after 20 s: no data shown`);
         else { status = "FAIL"; why.push("route rendered for a DENY row: " + txt); }
       }
     }
@@ -273,16 +304,31 @@ async function partnerRow(page, spec, row, ctx) {
         if (BOUNDARY_RE.test((await page.evaluate(() => document.body.innerText)).slice(0, 3000))) { status = "FAIL"; why.push("error boundary"); }
         if (ctx.sweepEnabled && status === "PASS") ctx.sweepInfo = await sweep(page);
       }
-    } else if (row.expect === "DENY" && row.type === "route" && sid === "tab:payments") {
+    } else if (row.expect === "DENY" && sid === "tab:payments") {   // type is "denied", not "route"
       await page.goto(BASE + home, { waitUntil: "domcontentloaded" }); await settle(page);
+      await decided(page);
       if ((await page.locator("main nav[aria-label] button").count()) > 2) { status = "FAIL"; why.push("Payments tab present without the right"); }
+    } else if (row.expect === "DENY" && row.type === "action_denied") {
+      // a control of the SAME realm page that the persona's right hides (the row route is the page that holds it, not a route to refuse)
+      await page.goto(BASE + home, { waitUntil: "domcontentloaded" }); await settle(page);
+      await decided(page);
+      const tabIdx = (realm === "portal" ? PORTAL_TAB_INDEX : SUPPLIER_TAB_INDEX)[{ "act:reorder": "tab:orders", "act:submit_claim": "tab:claims", "act:upload_document": "tab:docs" }[sid]];
+      if (tabIdx !== undefined) { const tabs = page.locator("main nav[aria-label] button"); if ((await tabs.count()) > tabIdx) { await tabs.nth(tabIdx).click(); await settle(page); } }
+      const present = realm === "portal"
+        ? { "act:place_order": [ptr(ctx.locale, "portal.cart.place")], "act:reorder": [ptr(ctx.locale, "portal.orders.again")], "act:submit_claim": [ptr(ctx.locale, "portal.claim.submit")] }[sid]
+        : { "act:acknowledge_po": ["Send response"], "act:propose_eta": ["Propose date"], "act:upload_document": ["Upload"] }[sid];   // supplier pages are English-only
+      if (!present) return { status: "BLOCKED", why: [`no control label known for ${sid}`], ms: Date.now() - t0 };
+      let enabled = 0;
+      for (const lab of present) { const loc = page.locator("main button, main [role=button]").filter({ hasText: lab }); for (let i = 0; i < Math.min(await loc.count(), 6); i++) { const el = loc.nth(i); if ((await el.isVisible().catch(() => false)) && !(await el.evaluate((e) => e.disabled || e.getAttribute("aria-disabled") === "true").catch(() => true))) enabled++; } }
+      if (enabled) { status = "FAIL"; why.push(`control "${present[0]}" is visible and enabled without the right`); }
     } else if (row.expect === "DENY" && row.route && row.route.startsWith("/api/")) {
       const r = await page.request.get(API + row.route.replace(/<[^>]+>/, "00000000-0000-4000-8000-000000000000").replace(/^\/api\/v1\/(portal-self|supplier-self)/, "/api/v1/$1"));
       if (![401, 403, 404, 422].includes(r.status())) { status = "FAIL"; why.push(`API answered ${r.status()}`); }
     } else if (row.expect === "DENY") {
       await page.goto(BASE + row.route, { waitUntil: "domcontentloaded" }); await settle(page);
-      const left = !page.url().includes(row.route.split("?")[0]) || /\/login/.test(page.url());
-      if (!left && !(await page.getByTestId("access-denied").count())) { status = "FAIL"; why.push("foreign realm route rendered: " + page.url()); }
+      const left = () => !page.url().includes(row.route.split("?")[0]) || /\/login/.test(page.url());
+      for (let i = 0; i < 20 && !left(); i++) await sleep(400);   // the realm guard redirects after its session probe answers
+      if (!left() && !(await page.getByTestId("access-denied").count())) { status = "FAIL"; why.push("foreign realm route rendered: " + page.url()); }
     } else return null;
   } catch (e) { status = "FAIL"; why.push("exception: " + String(e.message).slice(0, 160)); }
   col.stop();
@@ -296,6 +342,15 @@ async function partnerRow(page, spec, row, ctx) {
 // ---------------------------------------------------------------- catalogs, ids, tokens, action evidence (shared across workers)
 const CAT = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "frontend", "src", "lib", "i18n", "messages", "staff_ui.json"), "utf8")); } catch { return {}; } })();
 const tr = (locale, s) => (CAT[locale] && CAT[locale][s]) || s;
+const PCAT = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "frontend", "src", "lib", "i18n", "messages", "portal.json"), "utf8")); } catch { return {}; } })();   // portal.* keys (customer portal)
+const ptr = (locale, key) => (PCAT[locale] && PCAT[locale][key]) || (PCAT.en && PCAT.en[key]) || key;
+// One translated word can serve several English labels (sw "Futa" = Delete = Clear = Del; tr "Onayla" = Approve = Confirm = Acknowledge): a hit on such a word may be a different control.
+const REV = {};
+function sameWord(locale, label, hint) {
+  if (locale === "en") return [];
+  if (!REV[locale]) { REV[locale] = new Map(); for (const [k, v] of Object.entries(CAT[locale] || {})) { if (!REV[locale].has(v)) REV[locale].set(v, []); REV[locale].get(v).push(k); } }
+  return (REV[locale].get(label) || []).filter((k) => k !== hint);
+}
 const shared = {
   file: (n) => path.join(RESULTS, n),
   read(n, d) { try { return JSON.parse(fs.readFileSync(this.file(n), "utf8")); } catch { return d; } },
@@ -368,7 +423,11 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   }
   // DENY: the control must be absent or disabled; only meaningful when an ALLOW persona saw the same label
   if (!SEEN[screenKey]) return base("BLOCKED", "no ALLOW run has shown this label yet, so absence proves nothing (run an ALLOW persona of the same screen first)");
-  if (enabled) return base("FAIL", `control "${label}" is visible and enabled without the right`);
+  if (enabled) {
+    const same = isTid ? [] : sameWord(locale, label, hint);
+    if (same.length) return base("BLOCKED", `"${label}" is also the ${locale} text of ${same.slice(0, 4).map((k) => `"${k}"`).join(", ")}: an enabled control with that word may be a different one; the en run decides this row`);
+    return base("FAIL", `control "${label}" is visible and enabled without the right`);
+  }
   return base("PASS", visible ? "present but disabled" : "hidden");
 }
 
@@ -467,7 +526,7 @@ async function fieldRow(page, spec, r, ctx) {
     if (sid === "home") return await checkAllow(page, ctx.pid, r, "/dashboard/field", ctx, { sweep: false });
     const order = [["rep", "tab:route"], ["collector", "tab:collect"], ["driver", "tab:trips"]].filter(([c]) => caps.has(c)).map(([, t]) => t);
     if (sid.startsWith("tab:")) {
-      await page.goto(BASE + "/dashboard/field", { waitUntil: "domcontentloaded" }); await settle(page);
+      await page.goto(BASE + "/dashboard/field", { waitUntil: "domcontentloaded" }); await settle(page); await decided(page);
       const n = await page.locator("main nav[aria-label] button").count();
       if (r.expect === "DENY") return { status: n <= order.length ? "PASS" : "FAIL", why: n <= order.length ? [] : [`${n} tabs shown, expected ${order.length}`], ms: Date.now() - t0 };
       const idx = order.indexOf(sid); const tabs = page.locator("main nav[aria-label] button");
@@ -480,7 +539,11 @@ async function fieldRow(page, spec, r, ctx) {
     const modeIdx = { "act:check_in": 0, "act:shelf_check": 1, "act:take_order": 2, "act:collect_at_stop": 3 }[sid];
     if (modeIdx !== undefined) {
       await page.goto(BASE + "/dashboard/field", { waitUntil: "domcontentloaded" }); await settle(page);
-      if (r.expect === "DENY") { const n = await page.locator("[role=tab]").count(); return { status: n === 0 && !(await page.locator("button[aria-expanded]").count()) ? "PASS" : "FAIL", why: [], ms: Date.now() - t0 }; }
+      if (r.expect === "DENY") {   // no rep link: the "My route" tab (the only place with stops and their modes) must not exist. A driver's trip list has its own expandable rows, so a bare button[aria-expanded] says nothing.
+        const d = await decided(page); const routeLabels = [tr(ctx.locale, "My route"), tr(ctx.locale, "My route (moto)")];
+        const shown = routeLabels.some((l) => d.txt.includes(l)) || (await page.locator("[role=tab]").count()) > 0;
+        return { status: shown ? "FAIL" : "PASS", why: shown ? ["the route tab / stop modes are shown without a sales-rep link"] : [], ms: Date.now() - t0 };
+      }
       const stop = page.locator("main button[aria-expanded]").first();
       if (!(await stop.count())) return { status: "BLOCKED", why: ["no route stop to open (seed route empty)"], ms: Date.now() - t0 };
       await stop.click(); await sleep(500);
@@ -550,7 +613,7 @@ async function tokenRow(page, spec, r, ctx) {
     return res;
   }
   if (key === "impersonating_admin") {
-    const list = await (await call("GET", "/api/v1/users?limit=200", {})).json().catch(() => []);
+    const list = await (await call("GET", "/api/v1/users?limit=50&search=m52_field_rep_foot", {})).json().catch(() => []);
     const arr = Array.isArray(list) ? list : (list.items || list.users || []);
     const target = arr.find((u) => u.username === "m52_field_rep_foot");
     if (!target) return { status: "BLOCKED", why: ["target user not found through /users"], ms: 0 };
@@ -635,6 +698,7 @@ async function runJob(browser, pid, locale, vpName, results) {
       else if (rid === "global:home") res = await checkAllow(page, pid, r, spec.kind === "staff" ? "/dashboard" : spec.kind === "portal" ? "/portal" : spec.kind === "supplier" ? "/supplier" : "/", cx, { sweep: false });
       else if (rid === "global:menu" && spec.kind === "staff") {
         await page.goto(BASE + "/dashboard", { waitUntil: "domcontentloaded" }); await settle(page);
+        await page.locator("[data-testid=sidebar] a[href]").first().waitFor({ state: "attached", timeout: 20000 }).catch(() => {});   // the menu is built after /auth/me answers
         if (vpName === "mobile") await page.locator("button[aria-label*=enu], header button").first().click({ timeout: 3000 }).catch(() => {});
         const hrefs = await page.evaluate(() => [...document.querySelectorAll("[data-testid=sidebar] a[href]")].map((a) => new URL(a.href).pathname));
         const expectHrefs = persona.rows.filter((x) => /nav:[^#:|]+$/.test(x.id.split("|")[1]) && x.expect === "ALLOW").map((x) => matrix.screens[x.screen]?.route).filter(Boolean);

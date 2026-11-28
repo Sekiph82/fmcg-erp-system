@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { marketingApi, BrandSpend, ApprovalStatus, APPROVAL_STATUS_COLORS } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 export default function BrandSpendPage() {
@@ -40,12 +40,12 @@ export default function BrandSpendPage() {
               <p className="text-xs text-slate-400">{tx("Total")}</p>
               <p className="text-lg font-bold text-emerald-400">KES {totalSpend.toLocaleString()}</p>
             </div>
-            <RequirePermission permission="brand_spend.create">
+            <PermissionGuard permission="brand_spend.create">
               <Link href="/dashboard/marketing/brand-spend/new"
                 className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-sm font-medium text-white">
                 {tx("+ New")}
               </Link>
-            </RequirePermission>
+            </PermissionGuard>
           </div>
         </div>
 

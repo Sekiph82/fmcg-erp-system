@@ -2,17 +2,22 @@
 import { useEffect, useState } from "react";
 import { chatterApi, ChatterStats, ActivityOut, TYPE_ICON, TYPE_BADGE, REF_LABEL, timeAgo } from "@/lib/chatter";
 import { tx } from "@/lib/i18n/core";
+import { useAuth } from "@/context/AuthContext";
 
 export default function ChatterDashboard() {
   const [stats, setStats] = useState<ChatterStats | null>(null);
   const [feed, setFeed] = useState<ActivityOut[]>([]);
   const [loading, setLoading] = useState(true);
+  const { hasExactPermission } = useAuth();
+  // GET /chatter/stats takes users.view, roles.view or roles.edit (not hr.view, which opens this tab): without one the totals stay "—"
+  const canStats = ["users.view", "roles.view", "roles.edit"].some(hasExactPermission);
 
   useEffect(() => {
-    Promise.all([chatterApi.getStats(), chatterApi.getFeed(20)])
+    Promise.all([canStats ? chatterApi.getStats() : Promise.resolve(null), chatterApi.getFeed(20)])
       .then(([s, f]) => { setStats(s); setFeed(f); })
+      .catch(() => {})
       .finally(() => setLoading(false));
-  }, []);
+  }, [canStats]);
 
   return (
     <div className="p-6 space-y-6">
@@ -65,7 +70,7 @@ export default function ChatterDashboard() {
         <div className="space-y-4">
           <div className="bg-white border rounded-lg shadow-sm p-4">
             <h2 className="font-semibold text-gray-800 text-sm mb-3">{tx("Activity by Module")}</h2>
-            {loading || !stats ? <p className="text-sm text-gray-500">{tx("Loading…")}</p> : (
+            {loading || !stats ? <p className="text-sm text-gray-500">{loading ? tx("Loading…") : tx("No data yet.")}</p> : (
               <div className="space-y-2">
                 {stats.by_module.slice(0, 8).map(m => {
                   const max = Math.max(...stats.by_module.map(b => b.count), 1);

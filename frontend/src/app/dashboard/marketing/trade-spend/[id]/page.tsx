@@ -8,7 +8,7 @@ import {
   marketingApi, TradeSpend, TradeSpendType, ApprovalStatus,
   APPROVAL_STATUS_COLORS,
 } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 const SPEND_TYPES: TradeSpendType[] = [
@@ -100,13 +100,13 @@ export default function TradeSpendDetailPage() {
                 {ts.approval_status}
               </span>
               {ts.approval_status === "PENDING" && (
-                <RequirePermission permission="trade_spend.edit">
+                <PermissionGuard permission="trade_spend.edit">
                   <button onClick={() => approveMut.mutate()}
                     disabled={approveMut.isPending}
                     className="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-400 text-sm font-medium">
                     {approveMut.isPending ? tx("Approving...") : tx("Approve")}
                   </button>
-                </RequirePermission>
+                </PermissionGuard>
               )}
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function TradeSpendDetailPage() {
             <div className="border-t border-slate-700/50 pt-4 mt-4 flex justify-between items-center">
               <p className="text-xs text-slate-600">{tx("Created:")} {ts.created_at ? new Date(ts.created_at).toLocaleString() : "—"}</p>
               <div className="flex gap-2">
-                <RequirePermission permission="trade_spend.edit">
+                <PermissionGuard permission="trade_spend.edit">
                   <button onClick={startEdit}
                     className="px-3 py-1.5 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-700 text-sm">
                     {tx("Edit")}
@@ -148,7 +148,7 @@ export default function TradeSpendDetailPage() {
                     className="px-3 py-1.5 rounded-lg bg-red-900/30 hover:bg-red-900/50 text-red-400 text-sm">
                     {tx("Delete")}
                   </button>
-                </RequirePermission>
+                </PermissionGuard>
               </div>
             </div>
           </div>

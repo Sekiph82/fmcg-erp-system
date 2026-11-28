@@ -18,7 +18,9 @@ const ACTIVE_SESSION_STORAGE_KEY = "shop-floor-active-session-id";
 
 export default function OperatorTerminal() {
   const qc = useQueryClient();
-  const { user, canPerformInScope, refreshUser } = useAuth();
+  const { user, canPerformInScope, refreshUser, hasExactPermission } = useAuth();
+  // the aggregate queue and the machine/operator lists answer production.view (or _all) only; a line-scoped user reads the queue of one chosen line
+  const broadView = hasExactPermission("production.view");
   const connection = useShopFloorConnectionState();
   const [refreshingState, setRefreshingState] = useState(false);
   const [requiresStateRefresh, setRequiresStateRefresh] = useState(false);
@@ -54,16 +56,19 @@ export default function OperatorTerminal() {
   const { data: queue = [], isLoading, isFetching, isError, error: queueError } = useQuery<LiveWOItem[]>({
     queryKey: ["sf-live-queue", lineId],
     queryFn: () => sfApi.getLiveQueue(lineId ? { line_id: lineId } : undefined),
+    enabled: broadView || Boolean(lineId),
     refetchInterval: 15_000,
   });
 
   const { data: operators = [] } = useQuery<OperatorProfile[]>({
     queryKey: ["shop-floor-operator-profiles"],
     queryFn: () => moApi.listOperators(),
+    enabled: broadView,
   });
   const { data: machines = [] } = useQuery<Machine[]>({
     queryKey: ["shop-floor-machines"],
     queryFn: () => moApi.listMachines(),
+    enabled: broadView,
   });
   const { data: workCenters = [] } = useQuery<WorkCenter[]>({
     queryKey: ["shop-floor-work-centers"],

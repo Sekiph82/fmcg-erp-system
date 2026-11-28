@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { marketingApi, MktStore, StorePlatform, StoreStatus, STORE_STATUS_COLORS } from "@/lib/marketingApi";
-import { RequirePermission } from "@/components/PermissionGuard";
+import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
 const PLATFORMS: StorePlatform[] = [
@@ -34,12 +34,12 @@ export default function EcommerceStoresPage() {
             <h1 className="text-2xl font-bold">{tx("E-commerce Stores")}</h1>
             <p className="text-slate-400 text-sm mt-1">{stores.length} {tx("stores connected")}</p>
           </div>
-          <RequirePermission permission="stores.create">
+          <PermissionGuard permission="stores.create">
             <button onClick={() => router.push("/dashboard/marketing?tab=ecommerce&drawer=create")}
               className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-sm font-medium">
               {tx("+ Add Store")}
             </button>
-          </RequirePermission>
+          </PermissionGuard>
         </div>
 
         <div className="flex gap-3 mb-6 flex-wrap">
