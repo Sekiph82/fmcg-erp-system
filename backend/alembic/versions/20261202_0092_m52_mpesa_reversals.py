@@ -23,4 +23,5 @@ def upgrade() -> None:
 def downgrade() -> None:
     from app.db.downgrade_archive import archive_tables
     bind = op.get_bind()
+    T.forget_tenant_table(bind, TABLE)
     archive_tables(bind, [TABLE], "0092")

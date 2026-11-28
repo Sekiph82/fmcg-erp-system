@@ -748,8 +748,7 @@ def check_spec(provider: str, objective: str, spec: dict, budget: Decimal, curre
     if objective not in OBJECTIVES[provider]:
         p.append(f"Objective {objective} is not offered for {provider}; supported: {', '.join(OBJECTIVES[provider])}.")
     from app.services.ads_creatives import format_problems     # creative formats live in ads_creatives (M52 R-B7)
-    if objective in OBJECTIVES[provider]:
-        p += format_problems(provider, objective, spec)
+    p += format_problems(provider, objective, spec)   # every problem at once, even with an unsupported objective
     return p + budget_problems(provider, Decimal(budget), currency)
 
 

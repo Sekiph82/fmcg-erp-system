@@ -16,4 +16,5 @@ docker run -d --name m49-gate-pg -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1
 until docker exec m49-gate-pg pg_isready -U postgres >/dev/null 2>&1; do sleep 2; done
 sleep 2
 bash "$ROOT/coordination/milestones/M48/gate/make_template.sh" m52_tmpl
+bash "$ROOT/coordination/milestones/M48/gate/make_template.sh" m51_tmpl 20261201_0081   # populated round-trip source (M51 head + seed)
 echo "env ready"

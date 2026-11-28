@@ -452,8 +452,15 @@ async def test_finished_goods_qc_quarantines_and_releases_exact_production_lot()
         # A passing retest cannot silently override a recorded rejection ("testing into
         # compliance"): since M27/M35 the rejected inspection stays unresolved and release
         # requires disposition (rework/re-inspection) or an approved concession.
+        # M52 four-eyes rule: the releaser must not be the inspector/decider, so a second synthetic user releases.
+        releaser = User(
+            email=f"m08-t003-rel-{suffix}@example.invalid", username=f"m08t003rel{suffix}",
+            full_name=f"Synthetic M08 T003 releaser {suffix}", hashed_password="synthetic-test-only-not-a-credential",
+        )
+        db.add(releaser)
+        await db.flush()
         with pytest.raises(HTTPException) as retest_release:
-            await quality_service.release_qc_quarantine(db, retest, user.id, "Synthetic retest passed")
+            await quality_service.release_qc_quarantine(db, retest, releaser.id, "Synthetic retest passed")
         assert retest_release.value.status_code == 422
         assert "unresolved" in str(retest_release.value.detail)
         assert stock.is_blocked is True

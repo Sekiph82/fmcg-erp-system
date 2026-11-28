@@ -322,3 +322,10 @@ def downgrade_preflight(bind) -> None:
         raise RuntimeError("Cannot downgrade 20261202_0088: these business keys exist more than once across companies, so the original "
                            "global uniqueness cannot be restored. Merge or rename the duplicates (or keep the per-company keys by not "
                            "downgrading) and run again. Nothing was changed. Keys: " + ", ".join(bad))
+
+
+def forget_tenant_table(bind, table: str) -> None:
+    """A later migration's downgrade that archives (renames) a tenant table also removes that table's m52_tenancy_log rows, so the
+    0088/0089 downgrade neither preflights nor restores keys of a table that is gone."""
+    if bind.execute(sa.text("SELECT to_regclass('m52_tenancy_log') IS NOT NULL")).scalar():
+        bind.execute(sa.text("DELETE FROM m52_tenancy_log WHERE table_name = :t"), {"t": table})

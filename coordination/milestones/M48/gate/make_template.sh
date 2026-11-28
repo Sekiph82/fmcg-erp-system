@@ -3,9 +3,10 @@
 # expect (a product, two customers, two CRM stages) — same as the M47 runner. Disposable container only.
 set -eu
 TMPL=${1:-m48_tmpl}
+REV=${2:-head}   # optional target revision (e.g. 20261201_0081 for the populated round-trip template)
 cd "$(dirname "$0")/../../../../backend"
 docker exec ${GATE_PG:-m49-gate-pg} psql -U postgres -q -c "DROP DATABASE IF EXISTS $TMPL WITH (FORCE)" -c "CREATE DATABASE $TMPL" >/dev/null
-DATABASE_URL="postgresql+asyncpg://postgres@127.0.0.1:25432/$TMPL" python -m alembic upgrade head 2>&1 | tail -1
+DATABASE_URL="postgresql+asyncpg://postgres@127.0.0.1:25432/$TMPL" python -m alembic upgrade "$REV" 2>&1 | tail -1
 docker exec -i ${GATE_PG:-m49-gate-pg} psql -U postgres -d "$TMPL" -q <<'SQL'
 INSERT INTO customers (id, code, name, channel, payment_terms_days, currency, is_active, is_prepaid, email) VALUES
  (gen_random_uuid(), 'SYN-T1', 'POVU Synthetic Outlet 1', 'RETAIL', 30, 'KES', true, false, 'o1@povu-demo.test'),

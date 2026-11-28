@@ -103,6 +103,10 @@ def register(app, st: dict, ctx: dict) -> None:
     async def image(name: str):
         return Response(b"\xff\xd8\xff" + b"\0" * 2048, media_type="image/jpeg")
 
+    @app.get("/docs/{name}")
+    async def doc(name: str):
+        return Response(b"%PDF-1.4\n" + b"0" * 2048, media_type="application/pdf")
+
     # ═══════════ Meta: Facebook Page + Instagram ═══════════
     def oauth_ok(authorization) -> bool:
         return authorization == f"OAuth {TOK['meta']}"
@@ -430,6 +434,10 @@ def register(app, st: dict, ctx: dict) -> None:
 
     @app.get("/linkedin/rest/images/{urn:path}")
     async def li_image_get(urn: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
+        return li_gate(authorization, linkedin_version) or asset_status(urn)
+
+    @app.get("/linkedin/rest/documents/{urn:path}")
+    async def li_document_get(urn: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
         return li_gate(authorization, linkedin_version) or asset_status(urn)
 
     @app.get("/linkedin/rest/videos/{urn:path}")

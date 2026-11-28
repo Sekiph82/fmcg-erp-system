@@ -12,7 +12,7 @@ from tests.m49_social_helpers import (CDN, DB, IMG1, IMG2, IMG3, MB, TEXT, VID, 
 def test_linkedin_format_rules():
     cap = {f["key"]: f for f in sf.capabilities("linkedin")["formats"]}
     assert not cap["carousel"]["available"] and "not supported" in cap["carousel"]["reason"]
-    assert not cap["document"]["available"]
+    assert cap["document"]["available"]                                                                   # M52 R-B: Document posts built
     assert "no native scheduling" in sf.capabilities("linkedin")["scheduling"].lower()
     assert sf.validate("linkedin", "images", TEXT, [IMG1], None)                                         # needs 2-20
     assert not sf.validate("linkedin", "images", TEXT, [{"url": f"{CDN}/images/{i}.jpg", "kind": "image"} for i in range(20)], None)

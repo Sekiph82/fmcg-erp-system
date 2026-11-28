@@ -205,7 +205,7 @@ async def test_meta_review_pending_then_final_with_reason(verdict, state, sim):
         body, _ = await ads.send(a, b.read("AD", ids["AD"], x), safe=True)
         seen.append(b.parse_read("AD", body, x)["review"])
     assert seen[0]["state"] == "PENDING" and seen[1]["state"] == state and seen[2]["state"] == state     # polled to a final state
-    assert "Advertising Standards" in seen[1]["reason"] and "Unsubstantiated" in seen[1]["reason"]
+    assert "Advertising Standards" in seen[1]["reason"] and "unsubstantiated" in seen[1]["reason"].lower()
 
 
 @pytest.mark.asyncio

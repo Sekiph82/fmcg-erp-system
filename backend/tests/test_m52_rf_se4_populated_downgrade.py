@@ -21,6 +21,11 @@ import pytest_asyncio
 DB = pytest.mark.skipif(os.environ.get("M52_DB") != "1", reason="requires the task-owned disposable PostgreSQL")
 BACKEND = Path(__file__).resolve().parents[1]
 PREV_HEAD = "20261201_0081"
+from alembic.config import Config as _Cfg
+from alembic.script import ScriptDirectory as _SD
+_cfg = _Cfg(str(BACKEND / "alembic.ini"))
+_cfg.set_main_option("script_location", str(BACKEND / "alembic"))
+HEAD = _SD.from_config(_cfg).get_current_head()   # never pinned: new migrations must not break this test
 LABEL = f"head -> {PREV_HEAD} -> head"
 
 
@@ -58,7 +63,7 @@ async def test_populated_downgrade_to_previous_head_and_back_keeps_rows_and_arch
                     Product(sku=sku, name="POVU AllClean 1 L", category=ProductCategory.HOUSEHOLD, selling_price=Decimal("350")),
                     User(email=f"{uname}@povu.example", username=uname, full_name="POVU Round Trip", hashed_password="x")])
         await db.commit()
-    assert head == "20261202_0092", f"the disposable database must be at the current head, found {head}"
+    assert head == HEAD, f"the disposable database must be at the current head, found {head}"
     await engine.dispose()                                         # no idle connection may hold a lock during DDL
 
     owner = create_async_engine(settings.MIGRATION_DATABASE_URL or os.environ.get("DATABASE_URL") or settings.DATABASE_URL)
@@ -76,7 +81,7 @@ async def test_populated_downgrade_to_previous_head_and_back_keeps_rows_and_arch
 
     try:
         ver0, cust0, prod0, usr0, live0, arch0 = await snapshot()
-        assert ver0 == "20261202_0092" and live0 and cust0 == ("POVU Duka Round Trip", "KES") and prod0 == ("POVU AllClean 1 L", Decimal("350"))
+        assert ver0 == HEAD and live0 and cust0 == ("POVU Duka Round Trip", "KES") and prod0 == ("POVU AllClean 1 L", Decimal("350"))
 
         print(f"populated round trip {LABEL}: downgrade")
         _alembic("downgrade", PREV_HEAD)
@@ -88,7 +93,7 @@ async def test_populated_downgrade_to_previous_head_and_back_keeps_rows_and_arch
         print(f"populated round trip {LABEL}: upgrade")
         _alembic("upgrade", "head")
         ver2, cust2, prod2, usr2, live2, arch2 = await snapshot()
-        assert ver2 == "20261202_0092", f"{LABEL}: did not return to head ({ver2})"
+        assert ver2 == HEAD, f"{LABEL}: did not return to head ({ver2})"
         assert (cust2, prod2, usr2) == (cust0, prod0, usr0)         # rows survive the upgrade back
         assert live2 and arch2 == arch1                             # the table is recreated, the archive is kept
         async with owner.connect() as c:
