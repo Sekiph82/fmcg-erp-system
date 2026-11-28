@@ -62,6 +62,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 import persona_matrix as pm                                    # noqa: E402
 from app.core.security import hash_password                    # noqa: E402
+from app.core import tenant_context as _tc                      # noqa: E402
+_tc.install_pin_listener()   # same ORM company defaults as the app (own engine here)
 from app.db.seed import ROLE_DEFINITIONS, seed_admin            # noqa: E402
 from app.models.company import Company, CompanyUserRole, UserCompanyAccess  # noqa: E402
 from app.models.delivery import DeliveryTrip, TripStatus       # noqa: E402
@@ -120,7 +122,9 @@ async def upsert_user(db: AsyncSession, key: str, email: str, full_name: str, ro
     if role_names:
         ids = (await db.execute(select(Role.id).where(Role.name.in_(role_names)))).scalars().all()
         if ids:
-            await db.execute(insert(user_role), [{"user_id": u.id, "role_id": rid} for rid in ids])
+            # company_id NULL = the role applies in every company the persona can enter (otherwise the column default pins it to the
+            # platform default company, and in the persona's own company POVU-KE it would hold no role at all)
+            await db.execute(insert(user_role), [{"user_id": u.id, "role_id": rid, "company_id": None} for rid in ids])
     return u
 
 
@@ -406,7 +410,8 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         tokens["/book/[slug]"] = f"/book/{r.slug}"
 
     async def cms():
-        site = await ensure(db, M["CmsSite"], {"key": "m52povu"}, {"name": "POVU demo site", "default_locale": "en", "locales": ["en", "sw", "tr"], "require_approval": False})
+        site = await ensure(db, M["CmsSite"], {"key": "m52povu"}, {"name": "POVU demo site", "default_locale": "en", "locales": ["en", "sw", "tr"], "require_approval": False,
+                                                                         "domain": "localhost"})   # multi-company: public routes resolve the company by host
         page = (await db.execute(select(M["CmsPage"]).filter_by(site_id=site.id, path="/", locale="en"))).scalars().first()
         if page is None:
             v0 = {"site_id": site.id, "slug": "home", "path": "/", "title": "POVU home care", "locale": "en", "status": "PUBLISHED"}

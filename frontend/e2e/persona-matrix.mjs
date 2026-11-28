@@ -98,9 +98,16 @@ async function login(page, spec) {
     try { await page.waitForURL(/\/auth\/2fa|\/dashboard|\/auth\/change-password/, { timeout: 120000 }); } catch { return { ok: false, note: "no redirect after login: " + (await page.getByTestId("login-error").textContent().catch(() => "")) }; }
     if (/\/auth\/2fa/.test(page.url()) && !/enroll/.test(page.url())) {
       if (!TOTP_SEED) return { ok: false, note: "2FA required, M52_PERSONA_TOTP_SEED not set" };
-      await page.locator("#code").fill(totp(TOTP_SEED));
-      await page.locator("form button[type=submit]").click();
-      try { await page.waitForURL(/\/dashboard/, { timeout: 30000 }); } catch { return { ok: false, note: "2FA code refused" }; }
+      // the server refuses a TOTP code that was already used (replay protection): parallel jobs of the same persona share the 30 s
+      // window, so on refusal wait for the next window and try a fresh code (up to 4 windows)
+      let passed = false;
+      for (let attempt = 0; attempt < 4 && !passed; attempt++) {
+        if (attempt > 0) await page.waitForTimeout(30000 - (Date.now() % 30000) + 1500);
+        await page.locator("#code").fill(totp(TOTP_SEED));
+        await page.locator("form button[type=submit]").click();
+        try { await page.waitForURL(/\/dashboard/, { timeout: 15000 }); passed = true; } catch { /* next window */ }
+      }
+      if (!passed) return { ok: false, note: "2FA code refused" };
       return { ok: /\/dashboard/.test(page.url()), note: page.url(), twofa: true };
     }
     return { ok: /\/dashboard/.test(page.url()), note: page.url() };
