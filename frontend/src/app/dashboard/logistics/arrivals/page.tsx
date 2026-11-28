@@ -371,7 +371,7 @@ function ArrivalForm({ arrival, onSave, loading }: { arrival: ArrivalNotificatio
       {canEdit && <div className="flex justify-end">
         <Button loading={loading} onClick={() => onSave(
           Object.fromEntries(Object.entries(form).map(([k, v]) => [k, v || undefined]))
-        )}>{tx("Save Arrival")}</Button>
+        )}><span data-testid="m52-logistics-edit">{tx("Save Arrival")}</span></Button>
       </div>}
     </div>
   );

@@ -127,7 +127,7 @@ function PayrollProfilesContent() {
           <p className="text-sm text-gray-500 mt-1">{tx("Kenya statutory data per employee — KRA PIN, NHIF, NSSF, salary structure")}</p>
         </div>
         {canManageProfiles && (
-          <button onClick={openCreate} className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">{tx("+ New Profile")}</button>
+          <button data-testid="m52-payroll-ke-create" onClick={openCreate} className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">{tx("+ New Profile")}</button>
         )}
       </div>
 

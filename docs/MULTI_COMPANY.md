@@ -72,6 +72,8 @@ of another company. A single-company installation keeps working unchanged.
 | `^/public/media-files/member/([^/]+)` | CMS media id |
 | `^/webhooks/inbound/(.+)$` | inbound endpoint path (globally unique) |
 | `^/traceability/blockchain/public/([^/]+)` | QR token (globally unique) |
+| `^/integrations/mpesa/reversal-result$` | CheckoutRequestID in the result URL we gave Daraja (?cid=) |
+| `^/public/card-ipn/flutterwave$` | Flutterwave tx_ref (= our tracking id, globally unique) |
 | `^/public/card-ipn/` | Pesapal tracking id (globally unique) |
 | `^/integrations/oauth/callback` | OAuth state (globally unique) |
 | `^/public/t/[oc]/([^/]+?)(?:\.gif)?$` | signed tracking token carries the outbound message id |

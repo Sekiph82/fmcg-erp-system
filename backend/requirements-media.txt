@@ -5,3 +5,8 @@
 # Licences: piper-tts GPL-3.0-or-later (run as a separate process, not imported by the app); voice models: see each model card
 # (lessac: Blizzard licence note, lanfrica/dfki: check the card before commercial use).
 piper-tts==1.3.0
+
+# M52 R-E21 local speech-to-text (TRANSCRIPTION_PROVIDER=local, optional; the app falls back to the OpenAI/HTTP engines without it).
+# faster-whisper is MIT-licensed (CTranslate2 backend MIT, onnxruntime MIT). The Whisper "small" weights it downloads once into the
+# Hugging Face cache are MIT (OpenAI Whisper release); re-check the model card before swapping in a different checkpoint.
+faster-whisper==1.1.1

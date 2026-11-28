@@ -24,6 +24,7 @@ from app.models.crm import AdAccount, AdDraft
 from app.models.m48_ads import AdAccountControl, AdApproval, AdCampaignNode, AdMutation
 from app.services import ads_service as svc
 from app.services.ads_adapters import ADAPTERS, LEVEL_LABEL, LEVELS, MIN_DAILY, OBJECTIVES, AdsError
+from app.services.ads_creatives import ASSET_KINDS, catalogue, review_of_node
 
 READ = ("marketing.view", "marketing.edit", "crm.view_all", "crm.edit_all")
 WRITE = ("marketing.edit", "crm.edit_all")
@@ -42,8 +43,10 @@ def _w(u) -> None:
 def _fail(e: Exception):
     if isinstance(e, EgressBlocked):
         raise HTTPException(503, str(e)) from None
-    headers = {"Retry-After": str(e.retry_after)} if getattr(e, "retry_after", None) else None
-    raise HTTPException(HTTP.get(e.kind, 502), {"kind": e.kind, "detail": str(e)}, headers=headers) from None
+    ra = getattr(e, "retry_after", None)
+    headers = {"Retry-After": str(ra)} if ra else None
+    detail = {"kind": e.kind, "detail": str(e), **({"retry_after": int(ra)} if ra else {})}   # body too: the UI shows the wait
+    raise HTTPException(HTTP.get(e.kind, 502), detail, headers=headers) from None
 
 
 def _acct(a: AdAccount) -> dict:
@@ -68,7 +71,8 @@ async def providers():
              "objectives": list(OBJECTIVES[p]), "levels": [{"level": lv, "label": LEVEL_LABEL[p][lv]} for lv in LEVELS[p]],
              "write_tier_ok": p != "linkedin" or settings.LINKEDIN_ADS_ACCESS_TIER == "standard",
              "guardrail": float(settings.ADS_MAX_DAILY_BUDGET), "min_daily_budget": MIN_DAILY.get(p, (None,))[0] and float(MIN_DAILY[p][0]),
-             "min_budget_currency": MIN_DAILY.get(p, (None, None))[1]}
+             "min_budget_currency": MIN_DAILY.get(p, (None, None))[1], "formats": catalogue(p),
+             "asset_kinds": [k for k, v in ASSET_KINDS.items() if v == p]}
             for p, a in ADAPTERS.items()]
 
 
@@ -199,10 +203,14 @@ async def draft_action(did: uuid.UUID, action: str, db: AsyncSession = Depends(g
 
 # ── M48.S01.T001–T004 campaign builder ───────────────────────────────────────
 
-SPEC_KEYS = {"meta": {"page_id", "link", "message", "headline", "country", "start_date"},
-             "google": {"final_url", "headlines", "descriptions", "cpc_bid", "start_date"},
-             "linkedin": {"share_urn", "geo_urn", "unit_cost", "start_date"},
-             "tiktok": {"location_ids", "video_id", "identity_id", "ad_text", "landing_page_url", "start_date"}}
+SPEC_KEYS = {"meta": {"page_id", "link", "message", "headline", "country", "start_date", "format", "card_links", "card_images",
+                      "card_titles", "video_id", "thumbnail_url"},
+             "google": {"final_url", "headlines", "descriptions", "cpc_bid", "start_date", "format", "long_headline",
+                        "business_name", "marketing_image_assets", "square_image_assets", "logo_asset", "headline",
+                        "description", "cta_text", "carousel_card_assets"},
+             "linkedin": {"share_urn", "geo_urn", "unit_cost", "start_date", "format"},
+             "tiktok": {"location_ids", "video_id", "identity_id", "ad_text", "landing_page_url", "start_date", "format",
+                        "image_ids", "music_id"}}
 
 
 def _admin(u) -> None:
@@ -224,8 +232,8 @@ def _clean_spec(provider: str, spec: dict) -> dict:
     out = {}
     for k, v in spec.items():
         if isinstance(v, list):
-            if len(v) > 15 or any(not isinstance(i, (str, int)) or len(str(i)) > 100 for i in v):
-                raise HTTPException(422, f"{k}: at most 15 short values.")
+            if len(v) > 35 or any(not isinstance(i, (str, int)) or len(str(i)) > 500 for i in v):
+                raise HTTPException(422, f"{k}: at most 35 values of at most 500 characters.")
             out[k] = [str(i).strip() for i in v]
         elif isinstance(v, (str, int, float)) and len(str(v)) <= 1000:
             out[k] = str(v).strip()
@@ -265,7 +273,7 @@ def _actions(root, nodes, aps, muts, g, user, ctrl) -> dict:
     if not member:
         why = "You are not a member of this ad account."
         return {k: why for k in ("validate", "edit", "request_submit", "approve", "submit", "pause", "request_resume",
-                                 "resume", "edit_budget", "request_budget", "reconcile")}
+                                 "resume", "edit_budget", "request_budget", "reconcile", "review")}
     no_edit = None if editor else "Needs marketing.edit."
     caps = None if (ctrl and ctrl.daily_cap is not None and ctrl.monthly_cap is not None) else \
         "An admin must set daily and monthly caps first."
@@ -299,6 +307,7 @@ def _actions(root, nodes, aps, muts, g, user, ctrl) -> dict:
     a["resume"] = no_edit or ("Reconcile first." if unknown else None if created and paused and "RESUME" in ok
                               else "Needs an approved resume request.")
     a["reconcile"] = no_edit or (None if any_created or unknown else "Nothing on the provider yet.")
+    a["review"] = no_edit or (None if created else "The ad must exist on the provider before its review can be read.")
     if g["mode"] == "LIVE" and root.mode == "SIMULATED" and any_created:
         for k in ("submit", "resume", "pause"):
             a[k] = a[k] or "Created in simulation: start a new campaign for live use."
@@ -322,6 +331,7 @@ async def _tree_out(db: AsyncSession, root: AdCampaignNode, acct: AdAccount, use
             "nodes": [{"id": str(n.id), "level": n.level, "label": LEVEL_LABEL[acct.provider][n.level], "name": n.name,
                        "provider_name": svc.provider_name(n), "provider_id": n.provider_id,
                        "provider_status": n.provider_status, "status": n.status, "last_error": n.last_error,
+                       "review": review_of_node(n.provider_status, n.last_error),
                        "last_read_at": n.last_read_at.isoformat() if n.last_read_at else None} for n in nodes],
             "approvals": [{"id": str(a.id), "action": a.action, "budget_version": a.budget_version,
                            "daily_budget": float(a.daily_budget), "hash": a.payload_hash[:12], "status": a.status,
@@ -530,7 +540,8 @@ async def campaign_action(rid: uuid.UUID, action: str, db: AsyncSession = Depend
     fn = {"submit": lambda: svc.submit(db, root, acct, current_user),
           "pause": lambda: svc.set_status(db, root, acct, current_user, False),
           "resume": lambda: svc.set_status(db, root, acct, current_user, True),
-          "reconcile": lambda: svc.reconcile(db, root, acct, current_user)}.get(action)
+          "reconcile": lambda: svc.reconcile(db, root, acct, current_user),
+          "review": lambda: svc.poll_review(db, root, acct, current_user)}.get(action)
     if fn is None:
         raise HTTPException(404, "Unknown action")
     try:
@@ -539,6 +550,48 @@ async def campaign_action(rid: uuid.UUID, action: str, db: AsyncSession = Depend
         await db.commit()
         _refused(e)
     return await _tree_out(db, root, acct, current_user)
+
+
+class AssetIn(BaseModel):
+    kind: str = Field(pattern=r"^(meta_video|tiktok_video|tiktok_image|linkedin_post)$")
+    url: Optional[str] = Field(None, max_length=1000)
+    title: Optional[str] = Field(None, max_length=100)
+    organization_urn: Optional[str] = Field(None, max_length=100)
+    commentary: Optional[str] = Field(None, max_length=600)
+    type: Optional[str] = Field(None, pattern=r"^(carousel|video)$")
+    video_urn: Optional[str] = Field(None, max_length=100)
+    cards: Optional[list[dict]] = Field(None, max_length=10)
+
+
+async def _acct_for_asset(db: AsyncSession, aid: uuid.UUID, user) -> AdAccount:
+    _w(user)
+    acct = await db.get(AdAccount, aid)
+    if acct is None:
+        raise HTTPException(404, "Ad account not found")
+    return acct
+
+
+@router.post("/accounts/{aid}/assets", status_code=202)
+async def start_asset(aid: uuid.UUID, body: AssetIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """Async creative asset (video upload, sponsored LinkedIn post). Returns the provider reference; poll GET .../assets/status."""
+    acct = await _acct_for_asset(db, aid, current_user)
+    try:
+        out = await svc.upload_asset(db, acct, current_user, body.kind, body.model_dump(exclude_none=True, exclude={"kind"}))
+        await db.commit()
+        return out
+    except (svc.Refused, AdsError, EgressBlocked) as e:
+        await db.commit()
+        _refused(e)
+
+
+@router.get("/accounts/{aid}/assets/status")
+async def asset_status(aid: uuid.UUID, kind: str, ref: str = Query(max_length=300), db: AsyncSession = Depends(get_db),
+                       current_user=Depends(get_current_user)):
+    acct = await _acct_for_asset(db, aid, current_user)
+    try:
+        return await svc.asset_status(db, acct, current_user, kind, ref)
+    except (svc.Refused, AdsError, EgressBlocked) as e:
+        _refused(e)
 
 
 @router.get("/campaigns/{rid}/mutations")

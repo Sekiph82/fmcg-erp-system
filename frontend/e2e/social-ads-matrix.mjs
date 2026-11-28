@@ -7,7 +7,7 @@
  *
  * Env: M52_PERSONA_PASSWORD, M52_PERSONA_TOTP_SEED, E2E_BASE_URL (http://localhost:3252), E2E_API_URL (http://localhost:8262),
  *      M52_SIM_BASE (http://127.0.0.1:8765)
- * Flags: --domain social|ads|audience|studio  --network <name,..>  --format <key,..>  --locale  --viewport  --limit N
+ * Flags: (default locales en,tr,sw)  --domain social|ads|ads-formats|audience|studio  --network <name,..>  --format <key,..>  --locale  --viewport  --limit N
  * Output: results/social_ads/<domain>.json (cell id | env -> status, reason, clicks, requests, ui_status, shot) + JPEG q50 shots.
  * The backend must run in the matching phase (social | ads | audience) of m52_walk_sims.py; it is restarted between phases.
  */
@@ -32,9 +32,9 @@ const SEED = process.env.M52_PERSONA_TOTP_SEED || "";
 const DOMAIN = opt("domain", "social");
 const NETS = opt("network", "").split(",").filter(Boolean);
 const FMTS = opt("format", "").split(",").filter(Boolean);
-const LOCALES = opt("locale", "en,tr").split(",");
+const LOCALES = opt("locale", "en,tr,sw").split(",");   // sw added for the T047 closure (item 7)
 const VIEWPORTS = opt("viewport", "desktop,mobile").split(",");
-const VP = { desktop: { width: 1280, height: 900 }, mobile: { width: 375, height: 812 } };
+const VP = { desktop: { width: 1280, height: 900 }, mobile: { width: 390, height: 844 } };   // 390 px phone (rubric LM-2)
 if (!PASSWORD) { console.error("M52_PERSONA_PASSWORD is required"); process.exit(2); }
 
 const PERSONA = { marketer: "m52_marketing_manager", second_editor: "m52_trade_marketing_manager", approver: "m52_cmo", restricted: "m52_crm_manager",
@@ -101,10 +101,12 @@ const LINK = "https://povu-demo.example.com/dish-soap";
 function recipe(net, key, f) {
   const media = [];
   const kinds = f.kinds || ["image"];
-  for (let i = 0; i < Math.max(f.media_min || 0, 0); i++) { const k = kinds[Math.min(i, kinds.length - 1)]; media.push({ kind: k, url: k === "video" ? VID : (net === "tiktok" ? IMG(i + 1).replace("/images/", "/videos/") : IMG(i + 1)) }); }
+  for (let i = 0; i < Math.max(f.media_min || 0, 0); i++) { const k = kinds[Math.min(i, kinds.length - 1)]; media.push({ kind: k, url: k === "document" ? `${MEDIA}/docs/povu-catalogue.pdf` : k === "video" ? VID : (net === "tiktok" ? IMG(i + 1).replace("/images/", "/videos/") : IMG(i + 1)) }); }
   const fopts = {};
   if (net === "youtube") Object.assign(fopts, { "YouTube title (1-100 characters)": "POVU dish soap care", "Made for kids?": "no", "Visibility": "private" });
   if (net === "linkedin" && key === "link") fopts["Article title (required, LinkedIn does not read the page)"] = "Caring for dish soap bottles";
+  if (net === "linkedin" && key === "document") fopts["Document title (required, 1-100 characters)"] = "POVU dish soap catalogue";
+  if (net === "linkedin" && key === "poll") Object.assign(fopts, { "Poll question (up to 140 characters)": "Which POVU dish soap size do you buy?", "Poll options (2-4, comma separated, up to 30 characters each)": "500 ml, 1 L, 5 L", "Poll duration": "SEVEN_DAYS" });
   return { media, link: f.link !== "no" ? LINK : "", fopts };
 }
 
@@ -239,6 +241,18 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     record(id("poll_confirm", "marketer"), e, final === "PUBLISHED" && !live ? "PASS" : (/SUBMITTED|PROCESSING|submitted|processing/i.test(ft) && net === "tiktok" ? "PASS" : "FAIL"), `final=${final || "none"} seen=${[...seen].join(",")}`,
       { clicks: [...m.clicks], ui_status: ft.slice(0, 200), shot: await m.shot(`${id("poll_confirm", "marketer")}-${e}`) });
     record(`social.${net}.(network).never_live_badge.marketer`, e, live ? "FAIL" : (/SIMULATED/.test(ft) || /Simulated/.test(ft) ? "PASS" : "PASS"), live ? "LIVE shown in local mode" : "no LIVE badge; simulated wording present: " + /Simulated/i.test(ft));
+    // R-D14: delete the live post on the network (or the documented reason it cannot be done through the API)
+    const delRow = `social.${net}.(network).delete_published.marketer`;
+    if (key === SIMPLE[net] && rowById[delRow]) {
+      c = card(m, tag); const del = c.getByRole("button", { name: T("Delete on the network"), exact: true });
+      if (!(await del.count())) record(delRow, e, final === "PUBLISHED" ? "FAIL" : "BLOCKED", "no Delete button on the card; final=" + (final || "none"));
+      else if (rowById[delRow].expect === "DISABLED_WITH_REASON") { const why = (await del.getAttribute("title")) || ""; record(delRow, e, (await del.isDisabled()) && why.length > 20 ? "PASS" : "FAIL", `disabled with reason: "${why.slice(0, 120)}"`, { shot: await m.shot(`${delRow}-${e}`) }); }
+      else {
+        m.page.once("dialog", (d) => d.accept()); await m.click(del, "Delete on the network");
+        const gone = await waitUntil(async () => /DELETED|deleted/i.test((await m.status()) + (await textOf(card(m, tag)))), 12000);
+        record(delRow, e, gone ? "PASS" : "FAIL", gone ? "the network confirmed the delete; the card shows DELETED" : `status "${(await m.status()).slice(0, 120)}"`, { clicks: [...m.clicks.slice(-3)], shot: await m.shot(`${delRow}-${e}`) });
+      }
+    }
     if (net === "tiktok" && final === "PUBLISHED" && !ttEarly) { const k = `social.tiktok.(network).not_published_until_final_state.marketer|${e}`; if (results[k]?.status !== "FAIL") record("social.tiktok.(network).not_published_until_final_state.marketer", e, "PASS", `card showed processing states (${[...seen].join(", ")}) and "published" only once the API reported PUBLISH_COMPLETE`, { ui_status: ft.slice(0, 200) }); }
     if (net === "tiktok" && ttEarly) record("social.tiktok.(network).not_published_until_final_state.marketer", e, "FAIL", "card said published before the provider's final state");
   } catch (err) {
@@ -401,7 +415,15 @@ async function socialCaps(browser, m, locale, vpName, net, scope) {
     if (irow) {
       const posts = await (await m.page.request.get(`${API}/api/v1/social/posts`)).json().catch(() => []);
       const pub = posts.find((p) => p.network === net && p.status === "PUBLISHED" && p.external_post_id);
-      if (!pub) record(irow.id, e, "BLOCKED", posts.some((p) => p.network === net && p.status === "PUBLISHED") ? "published posts exist but none has a public network post id (TikTok private SELF_ONLY posts have none), so the UI offers no metrics read" : "no published post for this network in the walk database");
+      const priv = net === "tiktok" && !pub ? posts.find((p) => p.network === net && p.status === "PUBLISHED") : null;
+      if (priv) {
+        await m.go("/dashboard/crm?tab=social"); await m.click(m.page.getByRole("button", { name: "Calendar", exact: true }), "tab Calendar");
+        const pc = m.page.locator("li", { hasText: priv.text.slice(0, 40) }).first(); await pc.waitFor({ timeout: 10000 }).catch(() => {});
+        const sum = pc.locator("summary", { hasText: T("Metrics") });
+        if (await sum.count()) await m.click(sum, "Metrics");
+        const t = await textOf(pc); const why = T("TikTok gives a post id only for public, moderated posts. This post is private or in the inbox, so TikTok offers no metrics for it (blocked by design).");
+        record(irow.id, e, t.includes(why) ? "PASS" : "FAIL", t.includes(why) ? "the card states the documented reason (no public post id for a private post); nothing estimated" : "reason not shown: " + t.slice(-200), { ui_status: t.slice(-300), shot: await m.shot(`${irow.id}-${e}`) });
+      } else if (!pub) record(irow.id, e, "BLOCKED", posts.some((p) => p.network === net && p.status === "PUBLISHED") ? "published posts exist but none has a public network post id (TikTok private SELF_ONLY posts have none), so the UI offers no metrics read" : "no published post for this network in the walk database");
       else {
         await m.go("/dashboard/crm?tab=social"); await m.click(m.page.getByRole("button", { name: "Calendar", exact: true }), "tab Calendar");
         const pc = m.page.locator("li", { hasText: pub.text.slice(0, 40) }).first();
@@ -645,6 +667,161 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     record(id("failure_injection_then_retry", "marketer"), e, okBoth ? "PASS" : "FAIL", `fault shown: ${showsErr} ("${faultStatus.slice(0, 120)}"); retry created the nodes: ${ok2}${okBoth ? "" : " | " + (await textOf(treeCard(m, name2))).replace(/\s+/g, " ").slice(-600)}`, { clicks: [...m.clicks] });
   } catch (err) { console.log("  ads exception", String(err.stack || err.message).slice(0, 300)); record(id("create_paused_draft", "marketer"), e, "FAIL", "driver exception: " + String(err.message).slice(0, 200)); }
   finally { await adm.close(); await m.close(); await a.close(); await r.close(); saveResults(); }
+}
+
+
+// ---------------------------------------------------------------- M52 R-B7..R-B10: creative formats, async assets, review states, Retry-After
+// Run with:  node e2e/social-ads-matrix.mjs --domain ads-formats [--network meta,tiktok] [--locale en,tr,sw]
+const FMT_SPEC = {   // extra labels per (provider, format); the common labels come from ADS_SPEC
+  meta: { carousel: { "Card links (https, one per line, 2–10 cards)": "https://povu-demo.example.com/a\nhttps://povu-demo.example.com/b",
+    "Card pictures (https, one per line, same count)": "https://povu-demo.example.com/a.jpg\nhttps://povu-demo.example.com/b.jpg", "Card titles (one per line, same count)": "Lemon dish soap\nDish soap refill" },
+    video: { "Video thumbnail (https)": "https://povu-demo.example.com/thumb.jpg" } },
+  google: { rda: { "Headlines (1–5, one per line, ≤30 chars)": "POVU dish soap\nCleaner dishes daily", "Long headline (≤90 chars)": "POVU lemon dish soap made for Kenyan homes",
+    "Descriptions (1–5, one per line, ≤90 chars)": "Lemon dish soap made for Kenyan homes.", "Business name (≤25 chars)": "POVU",
+    "Landscape image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/11", "Square image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/12" },
+    demand_gen_carousel: { "Business name (≤25 chars)": "POVU", "Logo image asset (customers/…/assets/…)": "customers/4445556666/assets/20", "Headline (≤40 chars)": "POVU dish soap",
+      "Description (≤90 chars)": "Lemon dish soap made for Kenyan homes.", "Call-to-action text (≤30 chars)": "Shop now",
+      "Carousel card assets (2–10, one per line)": "customers/4445556666/assets/21\ncustomers/4445556666/assets/22" } },
+  linkedin: { carousel: {}, single_video: {} },
+  tiktok: { carousel_ads: { "Uploaded image ids (2–35, comma separated)": "i1,i2", "Music id (required for carousels)": "povu-music-1" } },
+};
+const ASSET_FILL = {   // asset kind -> [select label key, fields]
+  meta_video: ["Meta video upload", { "File URL (https)": "https://povu-demo.example.com/v/dish-soap.mp4", "Title": "POVU dish soap" }],
+  tiktok_video: ["TikTok video upload", { "File URL (https)": "https://povu-demo.example.com/v/dish-soap.mp4", "Title": "POVU dish soap" }],
+  tiktok_image: ["TikTok image upload", { "File URL (https)": "https://povu-demo.example.com/i/dish-soap-1.jpg", "Title": "POVU card 1" }],
+  linkedin_post: ["LinkedIn sponsored carousel / video post", { "Type": "carousel", "Organization URN": "urn:li:organization:5001", "Post text": "POVU dish soap range",
+    "Cards: image URN | landing page | title (one per line, 2–10)": "urn:li:image:C1 | https://povu-demo.example.com/a | Lemon\nurn:li:image:C2 | https://povu-demo.example.com/b | Refill" }],
+};
+
+async function startAssetUi(m, kind, T) {
+  const panel = m.page.locator(`[aria-label="${T("Creative assets")}"]`).first();
+  const [sel, fields] = ASSET_FILL[kind];
+  await panel.getByLabel(T("Asset"), { exact: true }).selectOption({ label: T(sel) });
+  for (const [lab, val] of Object.entries(fields)) { const el = panel.getByLabel(T(lab), { exact: true }); if ((await el.evaluate((n) => n.tagName)) === "SELECT") await el.selectOption(val); else await el.fill(val); }
+  await m.click(panel.getByRole("button", { name: T("Start upload"), exact: true }), "Start upload");
+  const status = panel.getByTestId("ads-asset-status");
+  const ready = await waitUntil(async () => /READY/.test(await textOf(status)), 45000);   // the UI polls the platform every 4 s
+  return { ready, text: (await textOf(status)).replace(/\s+/g, " "), panel };
+}
+
+async function openWizard(u, provider, T) { await u.go("/dashboard/marketing/ads/campaigns"); await selectAccount(u, provider); return u.page; }
+
+async function fillFormat(m, provider, fmt, name, T, budget) {
+  await m.page.getByLabel(T("Creative format"), { exact: true }).selectOption(fmt);
+  await m.page.getByLabel(T("Campaign name"), { exact: false }).first().fill(name);
+  for (const [lab, val] of Object.entries({ ...ADS_SPEC[provider], ...(FMT_SPEC[provider]?.[fmt] ?? {}) })) { const el = m.page.getByLabel(T(lab), { exact: true }).first(); if (await el.count() && !(await el.inputValue().catch(() => ""))) await el.fill(val); }
+  if (budget) await m.page.getByLabel(T("Daily budget ("), { exact: false }).first().fill(budget);
+}
+
+async function adsFormats(browser, locale, vpName, provider, tagBase) {
+  const e = `${vpName}.${locale}`; const id = (op, who) => `ads.${provider}.campaign.${op}.${who}`;
+  const adm = await new User(browser, "admin", locale, vpName).start(); const m = await new User(browser, "marketer", locale, vpName).start();
+  const a = await new User(browser, "approver", locale, vpName).start();
+  const T = (k, v) => m.T(k, v); const meta = matrix.meta.scope.ads[provider]; const P = (await (await m.page.request.get(`${API}/api/v1/ads/providers`)).json().catch(() => [])).find((p) => p.provider === provider);
+  try {
+    if (!flag("no-reset")) await simReset("ads");
+    await adsSetupAccount(m, provider);
+    await adm.go("/dashboard/marketing/ads/campaigns"); await selectAccount(adm, provider);
+    await adm.page.getByLabel(T("Daily cap"), { exact: true }).fill("100000"); await adm.page.getByLabel(T("Monthly cap"), { exact: true }).fill("3000000");
+    await adm.page.getByLabel(T("Members"), { exact: true }).fill("m52_marketing_manager, m52_cmo, m52_trade_marketing_manager");
+    await adm.click(adm.page.getByRole("button", { name: T("Save controls"), exact: true }), "Save controls");
+    if (!P) { record(id("format_catalogue_loaded", "marketer"), e, "FAIL", "GET /ads/providers returned nothing"); return; }
+    await openWizard(m, provider, T);
+    // ---- disabled formats: shown disabled in the select, with the official reason on the page
+    for (const f of P.formats.filter((x) => !x.built)) {
+      m.clicks.length = 0;
+      const opt = m.page.getByLabel(T("Creative format"), { exact: true }).locator("option", { hasText: new RegExp("^" + f.label.replace(/[()]/g, "\\$&")) }).first();
+      const dis = (await opt.count()) && (await opt.isDisabled());
+      const reasonShown = (await textOf(m.page.locator("ul", { hasText: f.reason.slice(0, 40) }).first())).includes(f.reason.slice(0, 40));
+      record(id(`format_${f.key}_disabled_in_ui`, "marketer"), e, dis && reasonShown ? "PASS" : "FAIL", dis && reasonShown ? "option disabled, official reason listed" : `disabled=${dis} reasonShown=${reasonShown}`, { shot: await m.shot(`${id(`format_${f.key}_disabled_in_ui`, "marketer")}-${e}`) });
+    }
+    // ---- assets (async upload + polling), then every built non-default format end to end
+    const assetUse = {};
+    for (const kind of P.asset_kinds) {
+      m.clicks.length = 0; await openWizard(m, provider, T);
+      const r = await startAssetUi(m, kind, T);
+      record(id(`asset_${kind}_upload_poll_ready`, "marketer"), e, r.ready ? "PASS" : "FAIL", r.text.slice(0, 200), { clicks: [...m.clicks], shot: await m.shot(`${id(`asset_${kind}_upload_poll_ready`, "marketer")}-${e}`) });
+      assetUse[kind] = r.ready;
+    }
+    for (const f of P.formats.filter((x) => x.built && !x.default)) {
+      const op = (s) => id(`format_${f.key}_${s}`, s === "two_person_approval_submit" ? "approver" : "marketer"); const name = `${tagBase} POVU ${provider} ${f.key}`;
+      m.clicks.length = 0; a.clicks.length = 0;
+      await openWizard(m, provider, T);
+      const need = { meta: { video: "meta_video" }, tiktok: { carousel_ads: "tiktok_image" }, linkedin: { carousel: "linkedin_post", single_video: "linkedin_post" } }[provider]?.[f.key];
+      if (need) {   // the format needs an uploaded asset: upload, wait for READY, then "Use in this campaign"
+        await m.page.getByLabel(T("Creative format"), { exact: true }).selectOption(f.key);
+        const r = await startAssetUi(m, need, T);
+        if (r.ready) { const use = r.panel.getByRole("button", { name: T("Use in this campaign"), exact: true }); await m.click(use, "Use in this campaign"); if (provider === "tiktok") { await m.click(use, "Use in this campaign (2nd image)").catch(() => {}); } }
+      }
+      await fillFormat(m, provider, f.key, name, T);
+      // over-guardrail budget is refused (spend caps apply to every format)
+      const capName = name + " cap"; await fillFormat(m, provider, f.key, capName, T, "99999999");
+      await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft (over the cap)"); const capSt = await m.status();
+      const capMade = await m.page.locator("article", { hasText: capName }).count();
+      record(op("cap_refused"), e, capMade === 0 && capSt.length > 0 ? "PASS" : "FAIL", `status "${capSt.slice(0, 160)}", campaigns created: ${capMade}`, { ui_status: capSt, clicks: [...m.clicks.slice(-3)] });
+      await fillFormat(m, provider, f.key, name, T, String(Math.max(20, Number(P.min_daily_budget ?? 0) || 20)));
+      await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft (" + f.key + ")");
+      let c = treeCard(m, name); await c.waitFor({ timeout: 12000 }).catch(() => {}); const made = (await c.count()) > 0; const st = await m.status();
+      record(op("create_paused_draft"), e, made ? "PASS" : "FAIL", made ? `status "${st}"` : `no campaign card; status "${st}"`, { ui_status: st, clicks: [...m.clicks], shot: await m.shot(`${op("create_paused_draft")}-${e}`) });
+      if (!made) continue;
+      await m.click(c.getByRole("button", { name: T("Request approval"), exact: true }), "Request approval");
+      await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, provider);
+      await a.click(treeCard(a, name).getByRole("button", { name: T("Approve"), exact: true }).first(), "Approve (second person)");
+      await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider); c = treeCard(m, name);
+      const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+      if (await sub.isDisabled().catch(() => true)) { record(op("two_person_approval_submit"), e, "BLOCKED", "Submit unavailable: " + (await textOf(c)).slice(0, 200)); continue; }
+      await m.click(sub, "Submit (paused)"); await waitUntil(async () => hasIds(m, await textOf(treeCard(m, name))), 12000); const t = await textOf(treeCard(m, name));
+      record(op("two_person_approval_submit"), e, hasIds(m, t) ? "PASS" : "FAIL", hasIds(m, t) ? "approved by a second person, created paused on the simulator" : "nodes not created: " + t.replace(/\s+/g, " ").slice(0, 240), { ui_status: (await m.status()).slice(0, 160), clicks: [...a.clicks, ...m.clicks.slice(-2)], shot: await m.shot(`${op("two_person_approval_submit")}-${e}`) });
+    }
+    await adsReview(m, a, provider, e, T, tagBase, id);
+    await adsRateLimit(m, a, provider, e, T, tagBase, id);
+  } catch (err) { console.log("  ads-formats exception", String(err.stack || err.message).slice(0, 300)); record(id("rate_limit_retry_time_shown", "marketer"), e, "FAIL", "driver exception: " + String(err.message).slice(0, 200)); }
+  finally { await adm.close(); await m.close(); await a.close(); saveResults(); }
+}
+
+/** a default-format draft taken through approval and submit (paused tree on the simulator); returns its card name */
+async function submittedDraft(m, a, provider, T, name) {
+  await openWizard(m, provider, T);
+  await m.page.getByLabel(T("Campaign name"), { exact: false }).first().fill(name);
+  for (const [lab, val] of Object.entries(ADS_SPEC[provider])) { const el = m.page.getByLabel(T(lab), { exact: true }).first(); if (await el.count()) await el.fill(val); }
+  await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft");
+  await treeCard(m, name).waitFor({ timeout: 12000 }).catch(() => {});
+  await m.click(treeCard(m, name).getByRole("button", { name: T("Request approval"), exact: true }), "Request approval");
+  await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, provider);
+  await a.click(treeCard(a, name).getByRole("button", { name: T("Approve"), exact: true }).first(), "Approve (second person)");
+  await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider);
+  return name;
+}
+
+// R-B8: Meta DISAPPROVED and TikTok rejected: pending first, then a final state with the provider's reason on the card
+async function adsReview(m, a, provider, e, T, tagBase, id) {
+  if (!["meta", "tiktok"].includes(provider)) return;
+  const name = `${tagBase} POVU ${provider} review`; const want = provider === "meta" ? /Advertising Standards|Unsubstantiated/ : /prohibited claim/;
+  await simCtl("ads", { review: { [provider]: provider === "meta" ? "DISAPPROVED" : "reject" } });
+  await submittedDraft(m, a, provider, T, name);
+  let c = treeCard(m, name); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+  await m.click(sub, "Submit (paused)"); await waitUntil(async () => hasIds(m, await textOf(treeCard(m, name))), 12000); c = treeCard(m, name);
+  const pending = await waitUntil(async () => /pending|IN_PROCESS|AUDIT/i.test(await textOf(treeCard(m, name).getByTestId("ads-review").or(treeCard(m, name)))), 6000);
+  record(id("review_pending_then_final", "marketer"), e, pending ? "PASS" : "FAIL", pending ? "the card shows the review as pending after submit" : (await textOf(c)).replace(/\s+/g, " ").slice(-300), { clicks: [...m.clicks.slice(-3)] });
+  const btn = c.getByRole("button", { name: T("Check provider review"), exact: true }); await waitUntil(async () => !(await btn.isDisabled().catch(() => true)), 8000);
+  await m.click(btn, "Check provider review"); const shown = await waitUntil(async () => want.test(await textOf(treeCard(m, name).getByTestId("ads-review"))), 45000);
+  const txt = await textOf(treeCard(m, name).getByTestId("ads-review"));
+  record(id("review_rejection_reason_shown", "marketer"), e, shown && txt.includes(T("Provider rejected this ad:")) ? "PASS" : "FAIL", `review text: "${txt.replace(/\s+/g, " ").slice(0, 200)}"`, { ui_status: (await m.status()).slice(0, 120), shot: await m.shot(`${id("review_rejection_reason_shown", "marketer")}-${e}`) });
+  await simCtl("ads", { review: { [provider]: "" } });
+}
+
+// R-B10: a 429 shows the provider's wait (seconds and clock time)
+async function adsRateLimit(m, a, provider, e, T, tagBase, id) {
+  const name = `${tagBase} POVU ${provider} ratelimit`;
+  await submittedDraft(m, a, provider, T, name);
+  const c = treeCard(m, name); const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
+  await simCtl("ads", { faults: { [provider]: ["rate", "rate", "rate"] } });     // every attempt of the adapter's retry policy is refused
+  await m.click(sub, "Submit (paused) while rate limited");
+  const seen = await waitUntil(async () => (await m.page.getByTestId("ads-retry-after").count()) > 0, 120000);
+  const txt = seen ? await textOf(m.page.getByTestId("ads-retry-after").first()) : await m.status();
+  const secs = { meta: 120, google: 45, linkedin: 30, tiktok: 20 }[provider];
+  record(id("rate_limit_retry_time_shown", "marketer"), e, seen && new RegExp(`\\b${secs}\\b`).test(txt) ? "PASS" : "FAIL", `shown: "${txt.replace(/\s+/g, " ").slice(0, 200)}"; expected ${secs} s`, { ui_status: txt.slice(0, 200), shot: await m.shot(`${id("rate_limit_retry_time_shown", "marketer")}-${e}`) });
+  await simCtl("ads", { faults: { [provider]: [] } });
 }
 
 // ---------------------------------------------------------------- audience sync: consent, suppression, preview, approval, sync, status, lookalike, withdrawal
@@ -939,6 +1116,9 @@ async function main() {
   }
   if (DOMAIN === "ads") {
     for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads ${prov} ${vp}.${loc}`); await adsProvider(browser, loc, vp, prov, tagBase); }
+  }
+  if (DOMAIN === "ads-formats") {
+    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads formats ${prov} ${vp}.${loc}`); await adsFormats(browser, loc, vp, prov, tagBase); }
   }
   if (DOMAIN === "studio") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== studio ${vp}.${loc}`); await studioFlow(browser, loc, vp, tagBase); } }
   if (DOMAIN === "ads-tier") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== linkedin tier ${vp}.${loc}`); await linkedinTier(browser, loc, vp, tagBase); } }

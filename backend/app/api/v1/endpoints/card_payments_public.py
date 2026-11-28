@@ -13,13 +13,14 @@ from __future__ import annotations
 
 import html
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import rate_limit as rl
+from app.core.config import settings
 from app.core.deps import get_db
 from app.models.m48_payments import CardPayment
 from app.services import card_payment_service as cards
@@ -79,3 +80,22 @@ async def payer_return(OrderTrackingId: str = Query(..., min_length=8, max_lengt
         msg = "Your payment is being processed. You can close this page."
     return HTMLResponse(f"<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>"
                         f"<title>POVU payment</title><p style='font-family:sans-serif;margin:2rem'>{html.escape(msg)}</p>")
+
+
+@router.post("/flutterwave")
+async def flutterwave_webhook(request: Request, db: AsyncSession = Depends(get_db)):
+    """M52 R-E22: Flutterwave v3 webhook. `verif-hash` must equal our dashboard secret hash; the body only names a tx_ref we issued
+    (order_tracking_id = tx_ref), and the settlement comes from re-verifying through the API, so a late or replayed callback is harmless.
+    Non-200 makes Flutterwave retry, so an unverified-yet payment answers 409 and an unknown reference is acknowledged and ignored."""
+    from app.services.flutterwave_adapter import verify_hash
+    if not verify_hash(request.headers.get("verif-hash"), settings.FLUTTERWAVE_SECRET_HASH):
+        return JSONResponse({"status": "error", "message": "bad signature"}, status_code=401)
+    try:
+        ref = str(((await request.json()).get("data") or {}).get("tx_ref") or "")[:50]
+    except (ValueError, AttributeError):
+        ref = ""
+    exists = (await db.execute(select(CardPayment.id).where(CardPayment.order_tracking_id == ref, CardPayment.provider == "FLUTTERWAVE"))).first() if ref else None
+    if exists is None:
+        return JSONResponse({"status": "ignored"})
+    p = await _handle(db, ref, ref)
+    return JSONResponse({"status": "success" if p is not None else "retry"}, status_code=200 if p is not None else 409)

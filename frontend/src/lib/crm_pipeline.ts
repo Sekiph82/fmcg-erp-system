@@ -98,6 +98,7 @@ export interface CRMWinLoss {
 
 export interface CRMRecord extends CommercialScopeFields {
   id: string;
+  custom_fields?: Record<string, string | null> | null;
   record_type: CRMRecordType;
   lead_code?: string;
   opportunity_code?: string;

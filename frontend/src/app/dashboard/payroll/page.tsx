@@ -95,7 +95,7 @@ function PayrollDashboardContent() {
             {aiLoading ? tx("Checking…") : tx("Compliance Check")}
           </button>
           {canCreatePayroll && (
-            <button onClick={() => setShowCreate(true)} className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            <button data-testid="m52-payroll-ke-create" onClick={() => setShowCreate(true)} className="px-4 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
               {tx("+ New Payroll Run")}
             </button>
           )}

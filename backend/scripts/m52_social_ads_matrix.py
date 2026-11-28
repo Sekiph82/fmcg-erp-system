@@ -10,7 +10,7 @@ marketing_studio}.py (every operation is a route).  Run from the repo root:
 
 Writes coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.json and .md.  With --merge it copies the statuses recorded by
 frontend/e2e/social-ads-matrix.mjs (results/social_ads/*.json) into the cells and recounts.
-A cell = persona x platform x subject (format or operation) x operation x viewport x locale (desktop|mobile x en|tr).
+A cell = persona x platform x subject (format or operation) x operation x viewport x locale (desktop|mobile x en|tr|sw).
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "coordination" / "milestones" / "M52" / "personas"
 sys.path.insert(0, str(ROOT / "backend"))
 
-ENVS = ["desktop.en", "desktop.tr", "mobile.en", "mobile.tr"]
+ENVS = ["desktop.en", "desktop.tr", "desktop.sw", "mobile.en", "mobile.tr", "mobile.sw"]   # sw added (M52 R-A4 / T047)
 PERSONAS = {
     "marketer": {"login": "m52_marketing_manager", "role": "marketing_manager", "rights": "marketing.view + marketing.edit (no approve)"},
     "approver": {"login": "m52_cmo", "role": "cmo", "rights": "marketing.approve + crm.edit_all (second person)"},
@@ -45,6 +45,8 @@ def build():
     from app.services import social_formats as sf
     from app.services import ads_adapters as aa
     from app.services import audience_sync_adapters as ad
+    from app.services import ads_creatives as cr
+    from app.services import social_flows as fl
 
     cells, meta = [], {"scope": {}, "personas": PERSONAS, "envs": ENVS, "routes": {}}
     meta["routes"] = {f: routes(f) for f in ("social.py", "social_m49.py", "ads.py", "ads_lifecycle.py", "audience_sync.py", "marketing_studio.py")}
@@ -85,8 +87,19 @@ def build():
                                      ("never_live_badge", "marketer", "badge SIMULATED, never LIVE, in local mode", "ALLOW")):
             add("social", n, "(network)", op, who, expect, src)
         ins_ok = (cap.get("insights") or {}).get("available", None)
-        add("social", n, "(network)", "insights_refresh", "marketer", "ALLOW" if ins_ok is not False else "DISABLED_WITH_REASON", "POST /posts/{pid}/insights/refresh",
-            reason=None if ins_ok is not False else (cap.get("insights") or {}).get("note"), unsupported=ins_ok is False)
+        if n == "tiktok":      # R-D12: private (SELF_ONLY) posts have no public post id, so no metrics read exists: blocked by design
+            add("social", n, "(network)", "insights_refresh", "marketer", "DISABLED_WITH_REASON", "POST /posts/{pid}/insights/refresh (409 with the official reason)",
+                reason=fl.TIKTOK_NO_METRICS, unsupported=True, note="Metrics exist only for public, moderated posts (Display API video/query); every simulated TikTok post is private.")
+        else:
+            add("social", n, "(network)", "insights_refresh", "marketer", "ALLOW" if ins_ok is not False else "DISABLED_WITH_REASON", "POST /posts/{pid}/insights/refresh",
+                reason=None if ins_ok is not False else (cap.get("insights") or {}).get("note"), unsupported=ins_ok is False)
+        if n in fl.DELETE_UNSUPPORTED:   # R-D14: delete of the live post through the network's documented call
+            add("social", n, "(network)", "delete_published", "marketer", "DISABLED_WITH_REASON", "POST /posts/{pid}/delete (409 with the official reason)",
+                reason=fl.DELETE_UNSUPPORTED[n], unsupported=True)
+        else:
+            add("social", n, "(network)", "delete_published", "marketer", "ALLOW", "POST /posts/{pid}/delete (network DELETE call, then status DELETED)")
+        if n in ("x", "linkedin"):   # R-D13: publish quota (documented headers / limits) is stated in the capabilities notes
+            add("social", n, "(network)", "publish_quota_stated", "marketer", "ALLOW", "GET /capabilities notes: our daily limit and the provider headers / 429 that stop posting")
         for op, v in (cap.get("moderation") or {}).items():
             avail = v["available"] if isinstance(v, dict) else v[0]
             why = v.get("reason") if isinstance(v, dict) else v[1]
@@ -115,6 +128,22 @@ def build():
         add("ads", p, "campaign", "create_paused_draft", "restricted", "DENY", "POST /campaigns needs marketing.edit")
         add("ads", p, "campaign", "approve_by_second_person", "restricted", "DENY", "decide needs marketing.approve")
         add("ads", p, "campaign", "live_never_reached", "marketer", "ALLOW", "badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS + admin activation + approval")
+    for p in aa.ADAPTERS:      # M52 R-B7..R-B10: creative formats, async assets, review states, Retry-After (driven by --domain ads-formats)
+        for key, fm in cr.FORMATS[p].items():
+            if not fm["built"]:
+                add("ads", p, "campaign", f"format_{key}_disabled_in_ui", "marketer", "DISABLED_WITH_REASON", "GET /providers formats[].built=false", reason=fm["reason"], unsupported=True,
+                    note="Shown as a disabled option and listed with the official reason.")
+            elif key != cr.DEFAULT_FORMAT[p]:
+                add("ads", p, "campaign", f"format_{key}_create_paused_draft", "marketer", "ALLOW", f"POST /campaigns spec.format={key}", note=fm["official"])
+                add("ads", p, "campaign", f"format_{key}_two_person_approval_submit", "approver", "ALLOW", "approval by a second person, then POST /campaigns/{rid}/submit (paused)")
+                add("ads", p, "campaign", f"format_{key}_cap_refused", "marketer", "DENY", "budget above the guardrail / caps is refused for every format")
+        for kind, prov in cr.ASSET_KINDS.items():
+            if prov == p:
+                add("ads", p, "campaign", f"asset_{kind}_upload_poll_ready", "marketer", "ALLOW", "POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until READY")
+        if p in ("meta", "tiktok"):
+            add("ads", p, "campaign", "review_pending_then_final", "marketer", "ALLOW", "POST /campaigns/{rid}/review: pending, then a final state")
+            add("ads", p, "campaign", "review_rejection_reason_shown", "marketer", "ALLOW", "the provider's rejection reason is shown on the ad node")
+        add("ads", p, "campaign", "rate_limit_retry_time_shown", "marketer", "ALLOW", "429: the wait the provider asked for is shown (seconds and clock time)")
     ads["linkedin"]["write_tier_note"] = "LinkedIn writes need LINKEDIN_ADS_ACCESS_TIER=standard; below that the UI keeps writes disabled with the reason."
     add("ads", "linkedin", "campaign", "write_below_standard_tier", "marketer", "DISABLED_WITH_REASON", "GET /providers write_tier_ok=false", unsupported=True,
         reason="LinkedIn Marketing API write access needs the Standard tier (development tier is read-only); the UI disables writes and says why.")
@@ -192,7 +221,7 @@ def write(cells, meta, merged=False):
         by[(c["domain"], c["platform"])][c["operation"]].append(c)
     for (d, p), opd in sorted(by.items()):
         L.append(f"\n### {d} / {p}\n")
-        L.append("| Subject | Operation | Persona | Expect | Source | Status (d.en d.tr m.en m.tr) |\n|---|---|---|---|---|---|")
+        L.append("| Subject | Operation | Persona | Expect | Source | Status (d.en d.tr d.sw m.en m.tr m.sw) |\n|---|---|---|---|---|---|")
         for op, lst in sorted(opd.items()):
             for c in lst:
                 s = " ".join(x[0] if x else "?" for x in (c["cells"][e] for e in ENVS))

@@ -1,0 +1,539 @@
+[
+ {
+  "category": "Smart CRM",
+  "threshold": 9.0,
+  "W": 7.0,
+  "U": 6.5,
+  "C": 7.5,
+  "R": 7.5,
+  "E": 6.5,
+  "weighted": 7.0,
+  "strict_rubric_score": 3.1,
+  "strengths": "Lead→fırsat→kazanıldı→müşteri akışı, özel nesneler, dedupe/merge ve aşama geçmişi test edilmiş; persona rota hücreleri geçiyor.",
+  "gaps": "Takım (team) kapsamı yok, CRM toplu düzenleme yok, özel alan filtre/liste testi ve merge sonrası aktivite/audit doğrulaması yok; UI'da hiçbir CRM aksiyonu tıklanarak tamamlanmadı.",
+  "evidence": [
+   "backend/tests/test_m47_s01_t002_integrated_flow.py",
+   "backend/tests/test_m45_s01_t010_dedupe_merge.py",
+   "backend/app/api/v1/endpoints/crm_pipeline.py",
+   "coordination/milestones/M52/gate/12_quality_scores.md"
+  ]
+ },
+ {
+  "category": "Satış yönetimi",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 7.0,
+  "weighted": 7.5,
+  "strict_rubric_score": null,
+  "strengths": "Satış siparişi, pipeline, tahmin, teklif belgeleri ve sipariş→fatura→tahsilat→GL dengeli entegre regresyonu mevcut.",
+  "gaps": "Kota ve tahmin değerleri hiçbir testte mutabakat edilmiyor; pipeline tutarı reconcile edilmedi; satış aksiyonları UI'da uçtan uca tıklanmadı. (Doğrudan karşılık gelen katı rubrik kategorisi yok.)",
+  "evidence": [
+   "backend/tests/test_m52_s01_t013_integrated_regression.py",
+   "backend/tests/test_m47_s01_t009_sales_depth.py",
+   "backend/tests/test_m45_s01_t013_sales_docs.py"
+  ]
+ },
+ {
+  "category": "Satış otomasyonu",
+  "threshold": 9.0,
+  "W": 7.0,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 6.5,
+  "E": 6.5,
+  "weighted": 7.0,
+  "strict_rubric_score": 3.3,
+  "strengths": "Sekanslar (yanıt/abonelikten çıkma/kazanma), görsel workflow tasarımcısı, round-robin/ağırlıklı yönlendirme ve DB seviyesinde self-approval engeli var.",
+  "gaps": "Bounce ile sekans durdurma test edilmemiş, müsait olmayan sahibi atlama testi yok, CRM workflow çökme/devam testi yok; UI aksiyon kanıtı yok.",
+  "evidence": [
+   "backend/tests/test_m36_s01_t002_sequences_db.py",
+   "backend/tests/test_m36_s03_t004_workflow_designer_db.py",
+   "backend/app/services/crm_workflow_service.py"
+  ]
+ },
+ {
+  "category": "E-posta ve takvim entegrasyonu",
+  "threshold": 9.0,
+  "W": 8.0,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 8.5,
+  "E": 7.5,
+  "weighted": 7.9,
+  "strict_rubric_score": 5.5,
+  "strengths": "Gmail/Graph OAuth simülatörde, toplantı çakışma 409, ICS, tekrarlayan toplantılar (DST walkthrough), takvim webhook + polling yedeği ve Gmail/Outlook eklentileri mevcut.",
+  "gaps": "IMAP/SMTP yolu monkeypatch ile test ediliyor, simülatöre hiç ulaşmıyor; paylaşılan posta kutusu UI'da tıklanmadı; mobil aksiyon kanıtı yok; CRM_GUIDE eski.",
+  "evidence": [
+   "backend/tests/test_m43_s01_t001_t002_oauth_mail_db.py",
+   "backend/tests/test_m49_s01_t001_recurring_meetings.py",
+   "backend/tests/test_m49_s01_t002_calendar_webhooks.py",
+   "coordination/milestones/M49/gate/05_browser_walkthrough.md"
+  ]
+ },
+ {
+  "category": "Telefon ve görüşme yönetimi",
+  "threshold": 9.0,
+  "W": 6.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 6.5,
+  "weighted": 6.9,
+  "strict_rubric_score": 5.5,
+  "strengths": "Onay, saklama/temizleme, click-to-call ve contact center paneli test edilmiş; canlı Twilio yalnızca aktivasyon.",
+  "gaps": "HEAD'de faster-whisper kurulu değil, yerel transkripsiyon NOT_AVAILABLE (commit edilmemiş whisper çalışması sayılmadı); click-to-call UI'da tıklanmadı.",
+  "evidence": [
+   "backend/tests/test_m36_s04_t002_telephony_db.py",
+   "backend/tests/test_m49_s01_t004_contact_center.py",
+   "backend/tests/test_m49_s01_t005_transcription.py"
+  ]
+ },
+ {
+  "category": "Reklam yönetimi",
+  "threshold": 9.5,
+  "W": 7.0,
+  "U": 7.5,
+  "C": 9.0,
+  "R": 8.0,
+  "E": 7.0,
+  "weighted": 7.6,
+  "strict_rubric_score": 5.9,
+  "strengths": "4 sağlayıcıda (Meta/Google/LinkedIn/TikTok) taslak→bütçe→duraklat/devam→reconcile yaşam döngüsü SAM'de masaüstü+mobil PASS; LIVE fail-closed, ikinci kişi onayı, claim-first ledger.",
+  "gaps": "Sağlayıcı başına tek kreatif tipi (Meta carousel/video, Google RDA/Demand Gen, LinkedIn CAROUSEL/SINGLE_VIDEO, TikTok CAROUSEL yok); inceleme reddi (DISAPPROVED) yolu ve async video yükleme yok; UI'da Retry-After gösterilmiyor; raporlama UI hücresi yok.",
+  "evidence": [
+   "backend/app/services/ads_adapters.py",
+   "backend/tests/provider_sim/ads_app.py",
+   "coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.md"
+  ]
+ },
+ {
+  "category": "Hedef kitle yönetimi",
+  "threshold": 9.5,
+  "W": 9.0,
+  "U": 8.0,
+  "C": 9.0,
+  "R": 9.0,
+  "E": 7.5,
+  "weighted": 8.7,
+  "strict_rubric_score": 8.0,
+  "strengths": "Önizleme, bastırma sayısı, 4 platforma SHA-256 senkron, onay geri çekmede üye kaldırma, ham PII göndermeme, minimum liste boyutu ve poll/reconcile/retry SAM'de PASS.",
+  "gaps": "Sağlayıcı dokümanlı hash test vektörleri HEAD'de yok (vektör dosyaları commit edilmemiş); telefon normalizasyonu sağlayıcıya göre farklı ve doğrulanmamış; sw locale ve a11y ölçümü yok.",
+  "evidence": [
+   "backend/app/services/audience_sync_adapters.py",
+   "backend/tests/test_m49_s01_t011_audience_lifecycle.py",
+   "backend/tests/test_m44_s01_t010_audiences_db.py",
+   "coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.md"
+  ]
+ },
+ {
+  "category": "Sosyal medya otomasyonu",
+  "threshold": 9.5,
+  "W": 8.0,
+  "U": 8.0,
+  "C": 9.0,
+  "R": 7.5,
+  "E": 7.5,
+  "weighted": 8.1,
+  "strict_rubric_score": 6.4,
+  "strengths": "6 platformda compose→onay→zamanla→gönder→poll akışı; 1868/1872 SAM hücresi PASS; nihai duruma kadar yayınlanmadı sayılması, self-approval reddi, webhook replay koruması.",
+  "gaps": "TikTok metrikleri BLOCKED; LinkedIn Document/Poll yapılmamış; X ve LinkedIn yayın kotası yok; LinkedIn/YouTube/X/TikTok için delete/retry durum makinesi testleri eksik (yeni testler commit edilmemiş).",
+  "evidence": [
+   "backend/app/services/social_flows.py",
+   "backend/tests/test_m49_s01_t007_facebook_instagram.py",
+   "backend/tests/test_m49_s01_t009_youtube_x_tiktok.py",
+   "coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.md"
+  ]
+ },
+ {
+  "category": "E-posta pazarlaması",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 7.0,
+  "R": 6.5,
+  "E": 6.5,
+  "weighted": 7.0,
+  "strict_rubric_score": 2.9,
+  "strengths": "E-posta tasarımcısı, deliverability, tek tık abonelikten çıkma header'ı, çift opt-in, dedupe_key ve atıf testleri mevcut.",
+  "gaps": "Gönder→açılma/tıklama/bounce zincirleme metrik testi yok; gönderim anında bounced/complained yeniden kontrolü yok; SMS/WhatsApp'ta abonelikten çıkma doğrulanmadı; SMTP hatası→retry kanıtı yok; tekil gönderim UI'da tıklanmadı.",
+  "evidence": [
+   "backend/tests/test_m44_s01_t001_email_designer.py",
+   "backend/tests/test_m44_s01_t011_deliverability_db.py",
+   "backend/tests/test_m36_outbound_consent_db.py",
+   "coordination/milestones/M48/gate/05_browser_walkthrough.md"
+  ]
+ },
+ {
+  "category": "Web analitiği",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 6.5,
+  "weighted": 7.3,
+  "strict_rubric_score": 2.9,
+  "strengths": "Public tracking pixel, web analitiği uç noktaları, atıf ve GSC entegrasyonu mevcut; pixel üzerinden CPU amplifikasyonu bulgusu (M2) düzeltildi.",
+  "gaps": "Analitik panoları UI'da aksiyon düzeyinde doğrulanmadı; GSC sayfalama yalnızca 48 satırla test edildi; güncel kullanıcı kılavuzu yok.",
+  "evidence": [
+   "backend/app/api/v1/endpoints/web_analytics.py",
+   "backend/app/api/v1/endpoints/web_analytics_public.py",
+   "backend/tests/test_m44_s01_t009_web_analytics_db.py",
+   "backend/tests/test_m36_s05_t001_attribution_db.py"
+  ]
+ },
+ {
+  "category": "Müşteri hizmetleri",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 6.5,
+  "E": 6.5,
+  "weighted": 7.4,
+  "strict_rubric_score": 5.2,
+  "strengths": "Helpdesk SLA/ihlal, kapanışta CSAT/CES, KB, canlı sohbet (M50 walkthrough), portal is_internal filtresi ve ClamAV taramalı ekler.",
+  "gaps": "Portal yanıtının çözülmüş bileti yeniden açması test edilmemiş; NPS zincirde yok; yeniden başlatma sonrası tek seferlik eskalasyon kanıtı yok.",
+  "evidence": [
+   "backend/tests/test_m45_s01_t019_service_desk.py",
+   "backend/tests/test_m36_s04_t005_kb_db.py",
+   "backend/tests/test_m36_s03_t005_live_chat_db.py",
+   "coordination/milestones/M50/gate/05_browser_walkthrough.md"
+  ]
+ },
+ {
+  "category": "AI Prospecting",
+  "threshold": 9.0,
+  "W": 7.0,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.2,
+  "strict_rubric_score": 4.6,
+  "strengths": "Prospecting ajanı, marka bağlamı ve bütçe eşzamanlılık testleri; M50 walkthrough; SSRF DNS-rebinding düzeltmesi.",
+  "gaps": "Gerçek Anthropic/OpenAI/Gemini adapter yolu HEAD'de hiç simülatöre karşı çalışmadı (LLM simülatörü commit edilmemiş); mobil UI kanıtı yok.",
+  "evidence": [
+   "backend/tests/test_m50_s01_t001_prospecting_agent.py",
+   "backend/app/services/ai_provider.py",
+   "coordination/milestones/M50/gate/GATE_REPORT.md"
+  ]
+ },
+ {
+  "category": "AI müşteri araştırması",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.3,
+  "strict_rubric_score": 4.6,
+  "strengths": "Araştırma adapterleri Brave Search simülatörüne karşı test edilmiş; anahtarlar yalnızca aktivasyon.",
+  "gaps": "Araştırma sonuçlarının LLM ile özetlenmesi gerçek adapter yolunda doğrulanmadı; UI aksiyon kanıtı yok.",
+  "evidence": [
+   "backend/tests/test_m50_s01_t002_research.py",
+   "backend/tests/provider_sim/prospecting_m50_app.py"
+  ]
+ },
+ {
+  "category": "Veri zenginleştirme",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.3,
+  "strict_rubric_score": 4.6,
+  "strengths": "PDL simülatörüyle zenginleştirme ve intent feed testleri; lisans/anahtar aktivasyon kapsamında.",
+  "gaps": "Zenginleştirme UI'da uçtan uca tıklanmadı; çakışan alan birleştirme kuralları için güncel kullanıcı kılavuzu yok.",
+  "evidence": [
+   "backend/tests/test_m50_s01_t003_enrichment.py",
+   "backend/tests/test_m50_s01_t004_intent_feed.py"
+  ]
+ },
+ {
+  "category": "AI müşteri hizmetleri",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 7.5,
+  "E": 7.0,
+  "weighted": 7.6,
+  "strict_rubric_score": 4.6,
+  "strengths": "RAG servis ajanı, grounding/ret, destek QA; 265b0db ile çekirdek /ai uç noktaları 503 + Retry-After bildirimi veriyor ve isim maskeleme ayarları bağlandı.",
+  "gaps": "LLM yolu gerçek SDK adapterleriyle simülatörde çalışmadı; ajan dışı yollarda otomatik yeniden deneme yok; mobil kanıt yok.",
+  "evidence": [
+   "backend/tests/test_m50_s01_t005_service_agent.py",
+   "backend/tests/test_m50_s01_t006_support_qa.py",
+   "backend/tests/test_m52_t019_ai_fallback_and_masking.py",
+   "backend/app/api/v1/endpoints/ai.py"
+  ]
+ },
+ {
+  "category": "AI Agent Builder",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 7.0,
+  "weighted": 7.4,
+  "strict_rubric_score": 4.6,
+  "strengths": "Ajan tanımları, ajan workflow'u, eval altyapısı ve ajan yönetişim testleri mevcut.",
+  "gaps": "Ajan oluşturucu UI'da aksiyon düzeyinde doğrulanmadı; gerçek LLM adapter yolu simülatörsüz; güncel kullanıcı kılavuzu yok.",
+  "evidence": [
+   "backend/app/api/v1/endpoints/ai_agents.py",
+   "backend/tests/test_m50_s01_t007_agent_workflow.py",
+   "backend/tests/test_m50_s01_t012_ai_eval.py",
+   "backend/tests/test_gap024_ai_agent_governance.py"
+  ]
+ },
+ {
+  "category": "AI yönetişim ve maliyet kontrolü",
+  "threshold": 9.0,
+  "W": 8.0,
+  "U": 6.5,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 7.5,
+  "weighted": 7.8,
+  "strict_rubric_score": 4.6,
+  "strengths": "Bütçe eşzamanlılığı, settle anında gerçek harcamanın düşülmesi, eval, ai_safety maskeleme (265b0db); AI_SEND_*_NAMES bayrakları artık kodda okunuyor.",
+  "gaps": "Maliyet panosu için UI aksiyon kanıtı yok; sağlayıcı bazlı gerçek token muhasebesi simülatörde doğrulanmadı.",
+  "evidence": [
+   "backend/tests/test_m50_s01_t008_budget_concurrency.py",
+   "backend/app/core/ai_safety.py",
+   "backend/tests/test_m52_t019_ai_fallback_and_masking.py"
+  ]
+ },
+ {
+  "category": "Veri yönetimi ve entegrasyon",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.5,
+  "R": 8.5,
+  "E": 7.0,
+  "weighted": 7.6,
+  "strict_rubric_score": 4.8,
+  "strengths": "Snowflake/BigQuery simülatörlü, no-code data sync (iki kişi onayı), Parquet export, webhook/dead-letter, warehouse export; M48 Snowflake walkthrough.",
+  "gaps": "Snowflake partitionInfo hiç okunmuyor; Parquet şema evrimi testi yok; giden webhook HMAC başlığı teslimatta doğrulanmıyor; BigQuery sihirbazı tıklanmadı.",
+  "evidence": [
+   "backend/tests/test_m48_s01_t007_snowflake.py",
+   "backend/tests/test_m48_s01_t008_bigquery.py",
+   "backend/tests/test_m50_s01_t009_common_data_sync.py",
+   "backend/app/services/webhook_service.py"
+  ]
+ },
+ {
+  "category": "Advanced CPQ",
+  "threshold": 9.0,
+  "W": 6.5,
+  "U": 6.5,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 7.0,
+  "weighted": 7.1,
+  "strict_rubric_score": 4.8,
+  "strengths": "CPQ, indirim seviyeleri, DocuSign/Adobe e-imza (polling+webhook), Pesapal kart ödemesi ve dengeli order-to-cash GL.",
+  "gaps": "HEAD'de Flutterwave adapter/simülatörü yok ve M-Pesa iade/reversal yok (commit edilmemiş çalışma sayılmadı); KES/USD ayrımı order-to-cash'te test edilmemiş.",
+  "evidence": [
+   "backend/tests/test_m45_s01_t014_cpq.py",
+   "backend/tests/test_m48_s01_t009_esign_providers.py",
+   "backend/tests/test_m48_s01_t010_card_payments.py",
+   "backend/tests/test_m48_s01_t021_discount_levels.py"
+  ]
+ },
+ {
+  "category": "CMS altyapısı",
+  "threshold": 9.0,
+  "W": 8.5,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 6.5,
+  "E": 7.5,
+  "weighted": 7.9,
+  "strict_rubric_score": 4.9,
+  "strengths": "Content hub, sürüm/yayın, kanonik, public CMS; 265b0db ile /cms/media yüklemeleri ClamAV taramasından geçiyor (EICAR→422 testi).",
+  "gaps": "CMS için hata/geri yükleme (R) kanıtı yok; CMS aksiyonları UI'da uçtan uca tıklanmadı.",
+  "evidence": [
+   "backend/tests/test_m46_s01_content_hub.py",
+   "backend/app/services/cms_media_service.py",
+   "backend/tests/test_m38_clamav_scan_db.py",
+   "coordination/milestones/M52/gate/15_t019_tests.txt"
+  ]
+ },
+ {
+  "category": "Görsel web sitesi tasarımı",
+  "threshold": 9.0,
+  "W": 8.0,
+  "U": 7.5,
+  "C": 8.0,
+  "R": 6.5,
+  "E": 7.0,
+  "weighted": 7.7,
+  "strict_rubric_score": 4.9,
+  "strengths": "Layout editörü, layout doğrulama, bileşen kütüphanesi ve temalar M51 testleri ve walkthrough ile kabul edilmiş.",
+  "gaps": "Editörde geri alma/çakışma kurtarma kanıtı yok; mobil düzenleme ve a11y ölçümü yok.",
+  "evidence": [
+   "backend/tests/test_m51_s01_t001_layout_editor.py",
+   "backend/tests/test_m51_s01_t001_layout_validation.py",
+   "backend/tests/test_m51_s01_t002_library.py",
+   "coordination/milestones/M51/gate/05_browser_walkthrough.md"
+  ]
+ },
+ {
+  "category": "Blog ve SEO",
+  "threshold": 9.0,
+  "W": 8.0,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.5,
+  "weighted": 7.7,
+  "strict_rubric_score": 4.9,
+  "strengths": "GSC simülatörü, SEO tarayıcı, kanonik, sitemap; GSC NOT_CONFIGURED nedeni UI'da gösteriliyor.",
+  "gaps": "GSC sayfalama 25.000 satır sınırının ötesinde test edilmedi; blog yayın akışı UI'da tıklanmadı.",
+  "evidence": [
+   "backend/tests/test_m51_s01_t003_gsc.py",
+   "backend/tests/test_m51_s01_t004_seo_crawler.py",
+   "backend/app/api/v1/endpoints/m51_seo.py"
+  ]
+ },
+ {
+  "category": "AI içerik üretimi",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.4,
+  "strict_rubric_score": 4.6,
+  "strengths": "Content studio, Marketing Studio, marka bağlamı, AI görsel simülatörü; prod imajında ffmpeg ve espeak-ng mevcut.",
+  "gaps": "Metin üretimi gerçek LLM adapterleriyle simülatörde çalışmadı; içerik üretim aksiyonları mobilde doğrulanmadı.",
+  "evidence": [
+   "backend/app/api/v1/endpoints/content_studio.py",
+   "backend/tests/test_m49_s01_t012_marketing_studio.py",
+   "backend/tests/test_m48_s01_t006_brand_context.py",
+   "coordination/milestones/M52/gate/05_docker_image.txt"
+  ]
+ },
+ {
+  "category": "Çok dilli arayüz",
+  "threshold": 9.0,
+  "W": 7.0,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 7.5,
+  "weighted": 7.3,
+  "strict_rubric_score": 3.3,
+  "strengths": "EN/SW/TR frontend kataloğunda 0 eksik anahtar, 1.117 metin eklendi, login/2FA yerelleştirilmiş; persona matrisi 3 dilde koştu.",
+  "gaps": "Backend sistem/ret metinleri büyük ölçüde İngilizce f-string (T019 yalnızca birkaç anahtar ekledi); PDF/export yerelleştirilmemiş; SAM'de sw yok.",
+  "evidence": [
+   "frontend/src/lib/i18n/messages/backend_messages.json",
+   "coordination/milestones/M52/I18N_REVIEW_NOTE.md",
+   "coordination/milestones/M52/gate/03_frontend.txt"
+  ]
+ },
+ {
+  "category": "AEO yazılım altyapısı",
+  "threshold": 9.0,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.3,
+  "strict_rubric_score": 4.9,
+  "strengths": "FAQPage JSON-LD, AEO testleri ve retry mevcut.",
+  "gaps": "AEO'nun LLM tabanlı kısmı gerçek adapter yolunda simülatörsüz; AEO çıktıları UI'da aksiyon düzeyinde doğrulanmadı.",
+  "evidence": [
+   "backend/tests/test_m51_s01_t005_aeo.py",
+   "backend/app/api/v1/endpoints/cms_public.py"
+  ]
+ },
+ {
+  "category": "Mobil uygulama ve kullanıcı deneyimi",
+  "threshold": 9.0,
+  "W": 6.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 6.0,
+  "weighted": 6.8,
+  "strict_rubric_score": 3.3,
+  "strengths": "PWA manifest, offline service worker, web push, BarcodeDetector/zxing iOS yedeği, field app; persona matrisinde 375 px mobil hücreler.",
+  "gaps": "Kurulum akışı (beforeinstallprompt) yok; 390 px yatay taşma taraması yok; kurulum/push/kamera tıklama kanıtı yok; offline outbox kullanıcı değil van bazlı; 114 saha hücresi BLOCKED.",
+  "evidence": [
+   "frontend/public/sw.js",
+   "frontend/src/lib/van_sales.ts",
+   "backend/tests/test_m37_s03_t001_web_push_db.py",
+   "coordination/milestones/M52/gate/13_matrix_closure.md"
+  ]
+ },
+ {
+  "category": "Güvenlik ve veri izolasyonu",
+  "threshold": 9.0,
+  "W": 9.0,
+  "U": 8.0,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 8.0,
+  "weighted": 8.5,
+  "strict_rubric_score": 8.0,
+  "strengths": "975 FORCE-RLS tablo, uygulama non-superuser erp_app rolüyle çalışıyor, 45 tenancy testi, SAML/SSO, gerçek 2FA; M1–M3 tenancy bulguları düzeltildi; yetkisiz rota yok.",
+  "gaps": "Public rotaların tamamında rate limit kanıtı yok (Redis testi skip); graphql-core HIGH için commit edilmiş rescan yok; dolu DB downgrade 0081'e dönmüyor; a11y ölçümü yok.",
+  "evidence": [
+   "backend/tests/test_m52_s01_t017_tenancy_db.py",
+   "coordination/milestones/M52/gate/01_migrations.txt",
+   "coordination/milestones/M52/gate/04_final_review.md",
+   "docs/MULTI_COMPANY.md"
+  ]
+ },
+ {
+  "category": "Performans ve ölçeklenebilirlik",
+  "threshold": 9.0,
+  "W": 6.5,
+  "U": 6.5,
+  "C": 7.5,
+  "R": 7.0,
+  "E": 7.5,
+  "weighted": 6.9,
+  "strict_rubric_score": 8.0,
+  "strengths": "Benchmark altyapısı, DR backup/restore tatbikatı (0 hata) ve sahibin onayladığı geliştirme makinesi eşiği (25 kullanıcı, p95 ≤1,5 s, rapor ≤2,5 s) kayıtlı.",
+  "gaps": "Ölçülen dashboard p95 2,8–3,3 s yeni 2,5 s eşiğini de aşıyor; stres hata bütçesi aşıldı (0 hata şartı); yanıt önbelleği commit edilmemiş; go-live öncesi zorunlu üretim sunucusu ölçümü yok.",
+  "evidence": [
+   "docs/PERFORMANCE_BUDGETS.md",
+   "backend/perf/RESULTS.md",
+   "TASKS.md"
+  ]
+ },
+ {
+  "category": "Üretim, MES, finans, depo ve diğer ERP modülleri",
+  "threshold": 9.0,
+  "W": 8.0,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 7.0,
+  "weighted": 7.8,
+  "strict_rubric_score": 4.6,
+  "strengths": "Geniş kapsam (BOM, MRP/MPS, MES, WMS, QMS, satın alma, lojistik, bordro, GL); 279/279 DB test dosyası; 265b0db ile SHIF/NSSF tarihli kurallar, QC dört göz, taranan pick'te FEFO düzeltildi; 695d8e2 ile BOM/planlama/log API yolları düzeltildi.",
+  "gaps": "MRP eksikliği→PR/PO dönüşümü test edilmemiş; BOM seed yerleşimi ve /bom/[id] yeniden doğrulanmadı; trade-spend [id] ön yüz hatası açık; LG-3/LG-4 boşlukları; saha/POD aksiyonları tıklanmadı. (Katı skor: kategori 13–18 ortalaması.)",
+  "evidence": [
+   "backend/app/services/payroll_ke_service.py",
+   "backend/app/services/qms_service.py",
+   "backend/app/services/wms_service.py",
+   "backend/tests/test_m52_t019_payroll_ke_rules.py",
+   "coordination/milestones/M52/gate/02_db_tests_full_report.md"
+  ]
+ }
+]

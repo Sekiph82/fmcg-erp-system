@@ -144,10 +144,36 @@ export function lx<T extends object>(build: () => T): T {
   });
 }
 
-/** API system message -> locale. Exact match in backend_messages.json only; anything else, including user data, is returned unchanged. */
+// Dynamic API texts (f-strings) are catalogue keys with {name} placeholders. Compiled once, longest literal part first.
+let apiPatterns: { re: RegExp; names: string[]; key: string }[] | null = null;
+function compileApiPatterns() {
+  const api = backendMessages as Catalog;
+  return Object.keys(api.en).filter((k) => /\{\w+\}/.test(k)).map((key) => {
+    const names: string[] = [];
+    const src = key.split(/(\{\w+\})/).map((part) => {
+      const m = /^\{(\w+)\}$/.exec(part);
+      if (m) { names.push(m[1]); return "([\\s\\S]+?)"; }
+      return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join("");
+    return { re: new RegExp(`^${src}$`), names, key };
+  }).sort((x, y) => y.key.replace(/\{\w+\}/g, "").length - x.key.replace(/\{\w+\}/g, "").length);
+}
+
+/** API system message -> locale. Exact match, then a {placeholder} pattern, in backend_messages.json only; anything else, including user data, is returned unchanged. */
 export function txApi(message: string): string {
   const api = backendMessages as Catalog;           // ONLY the API-message catalog: never the staff UI strings (a user's own text could match one)
-  if (!txLive || !Object.hasOwn(api.en, message)) return message;
-  const hit = api[getLocale()]?.[message];
-  return hit && hit.trim() ? hit : message;
+  if (!txLive || typeof message !== "string") return message;
+  const locale = getLocale();
+  if (Object.hasOwn(api.en, message)) {
+    const hit = api[locale]?.[message];
+    return hit && hit.trim() ? hit : message;
+  }
+  if (locale === "en") return message;
+  apiPatterns ??= compileApiPatterns();
+  for (const p of apiPatterns) {
+    const m = p.re.exec(message);
+    const tpl = m && api[locale]?.[p.key];
+    if (m && tpl && tpl.trim()) return tpl.replace(/\{(\w+)\}/g, (x, n) => { const i = p.names.indexOf(n); return i >= 0 ? m[i + 1] : x; });
+  }
+  return message;
 }

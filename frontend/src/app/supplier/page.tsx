@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { partnerFetch, money, PortalError } from "@/lib/portalSelf";
+import PartnerChangePassword from "@/components/PartnerChangePassword";
+import { tx } from "@/lib/i18n/core";
 
 const sp = <T,>(path: string, init: RequestInit = {}) => partnerFetch<T>("supplier-self", path, init);
 const spPost = <T,>(path: string, data: unknown) => sp<T>(path, { method: "POST", body: JSON.stringify(data) });
@@ -28,6 +30,7 @@ export default function SupplierPortal() {
   const [tab, setTab] = useState<Tab>("pos");
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [showPw, setShowPw] = useState(false);
   const fail = useCallback((e: unknown) => {
     if (e instanceof PortalError && e.status === 401) { router.replace("/supplier/login"); return; }
     setError((e as Error).message);
@@ -41,6 +44,7 @@ export default function SupplierPortal() {
     <main className="min-h-screen bg-gray-50">
       <header className="bg-emerald-700 text-white px-4 py-3 flex items-center justify-between gap-2">
         <div className="min-w-0"><p className="font-semibold truncate">{me.supplier_name ?? "Supplier"}</p><p className="text-xs text-emerald-100 truncate">{me.full_name} · {me.role}</p></div>
+        <button onClick={() => setShowPw((v) => !v)} className="text-sm underline shrink-0">{tx("Change password")}</button>
         <button onClick={async () => { await sp("/auth/logout", { method: "POST" }).catch(() => undefined); router.replace("/supplier/login"); }} className="text-sm underline shrink-0">Sign out</button>
       </header>
       <nav aria-label="Supplier sections" className="flex flex-wrap md:flex-nowrap bg-white border-b text-sm">
@@ -51,6 +55,7 @@ export default function SupplierPortal() {
       <div className="max-w-4xl mx-auto p-4 space-y-4">
         {error && <p role="alert" className="rounded-lg p-3 text-sm bg-red-50 border border-red-200 text-red-700">{error}</p>}
         {info && !error && <p role="status" className="rounded-lg p-3 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800">{info}</p>}
+        {showPw && <PartnerChangePassword base="supplier-self" onClose={() => setShowPw(false)} />}
         {tab === "pos" && <POsTab me={me} fail={fail} ok={ok} />}
         {tab === "docs" && <DocsTab me={me} fail={fail} ok={ok} />}
         {tab === "payments" && <PaymentsTab fail={fail} />}

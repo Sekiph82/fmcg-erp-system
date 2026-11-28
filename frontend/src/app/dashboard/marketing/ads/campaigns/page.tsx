@@ -5,30 +5,66 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import {
-  adCampaignsApi, AdAccountControls, AdAccountInfo, AdCampaignTree, AdMutationRow, AdProvider, AdProviderInfo, AdTreeAction,
+  adCampaignsApi, AdAccountControls, AdAccountInfo, AdAssetKind, AdAssetResult, AdCampaignTree, AdMutationRow, AdProvider, AdProviderInfo, AdTreeAction,
 } from "@/lib/marketingApi";
 import { tx, lx } from "@/lib/i18n/core";
 
 const LABEL: Record<AdProvider, string> = lx(() => ({ meta: tx("Meta"), google: tx("Google Ads"), linkedin: tx("LinkedIn"), tiktok: tx("TikTok") }));
 type Field = { k: string; label: string; list?: boolean; lines?: boolean; def?: string; type?: string };
-const FIELDS: Record<AdProvider, Field[]> = lx(() => ({
+const LINES = { list: true, lines: true };
+const COMMON: Record<AdProvider, Field[]> = lx(() => ({
   meta: [{ k: "page_id", label: tx("Facebook Page id") }, { k: "link", label: tx("Link (https)") }, { k: "message", label: tx("Ad text") },
     { k: "headline", label: tx("Headline") }, { k: "country", label: tx("Country (2 letters)"), def: "KE" }],
-  google: [{ k: "final_url", label: tx("Final URL (https)") }, { k: "headlines", label: tx("Headlines (3–15, one per line, ≤30 chars)"), list: true, lines: true },
-    { k: "descriptions", label: tx("Descriptions (2–4, one per line, ≤90 chars)"), list: true, lines: true },
-    { k: "cpc_bid", label: tx("Max CPC bid"), type: "number" }],
+  google: [{ k: "final_url", label: tx("Final URL (https)") }],
   linkedin: [{ k: "share_urn", label: tx("Post URN (urn:li:share:…)") }, { k: "geo_urn", label: tx("Location URN (urn:li:geo:…)") },
     { k: "unit_cost", label: tx("Bid (unit cost)"), type: "number" }],
-  tiktok: [{ k: "location_ids", label: tx("Location ids (comma separated)"), list: true }, { k: "video_id", label: tx("Uploaded video_id") },
-    { k: "identity_id", label: tx("Identity id") }, { k: "ad_text", label: tx("Ad text (≤100)") }, { k: "landing_page_url", label: tx("Landing page (https)") }],
+  tiktok: [{ k: "location_ids", label: tx("Location ids (comma separated)"), list: true }, { k: "identity_id", label: tx("Identity id") },
+    { k: "ad_text", label: tx("Ad text (≤100)") }, { k: "landing_page_url", label: tx("Landing page (https)") }],
 }));
+const FORMAT_FIELDS: Record<AdProvider, Record<string, Field[]>> = lx(() => ({
+  meta: {
+    link: [],
+    carousel: [{ k: "card_links", label: tx("Card links (https, one per line, 2–10 cards)"), ...LINES },
+      { k: "card_images", label: tx("Card pictures (https, one per line, same count)"), ...LINES },
+      { k: "card_titles", label: tx("Card titles (one per line, same count)"), ...LINES }],
+    video: [{ k: "video_id", label: tx("Uploaded video id (must be ready)") }, { k: "thumbnail_url", label: tx("Video thumbnail (https)") }],
+  },
+  google: {
+    rsa: [{ k: "headlines", label: tx("Headlines (3–15, one per line, ≤30 chars)"), ...LINES },
+      { k: "descriptions", label: tx("Descriptions (2–4, one per line, ≤90 chars)"), ...LINES }, { k: "cpc_bid", label: tx("Max CPC bid"), type: "number" }],
+    rda: [{ k: "headlines", label: tx("Headlines (1–5, one per line, ≤30 chars)"), ...LINES }, { k: "long_headline", label: tx("Long headline (≤90 chars)") },
+      { k: "descriptions", label: tx("Descriptions (1–5, one per line, ≤90 chars)"), ...LINES }, { k: "business_name", label: tx("Business name (≤25 chars)") },
+      { k: "marketing_image_assets", label: tx("Landscape image assets (customers/…/assets/…, one per line)"), ...LINES },
+      { k: "square_image_assets", label: tx("Square image assets (customers/…/assets/…, one per line)"), ...LINES },
+      { k: "cpc_bid", label: tx("Max CPC bid"), type: "number" }],
+    demand_gen_carousel: [{ k: "business_name", label: tx("Business name (≤25 chars)") }, { k: "logo_asset", label: tx("Logo image asset (customers/…/assets/…)") },
+      { k: "headline", label: tx("Headline (≤40 chars)") }, { k: "description", label: tx("Description (≤90 chars)") }, { k: "cta_text", label: tx("Call-to-action text (≤30 chars)") },
+      { k: "carousel_card_assets", label: tx("Carousel card assets (2–10, one per line)"), ...LINES }],
+  },
+  linkedin: { existing_post: [], carousel: [], single_video: [] },
+  tiktok: {
+    single_video: [{ k: "video_id", label: tx("Uploaded video_id") }],
+    carousel_ads: [{ k: "image_ids", label: tx("Uploaded image ids (2–35, comma separated)"), list: true }, { k: "music_id", label: tx("Music id (required for carousels)") }],
+  },
+}));
+const GOOGLE_OBJECTIVE: Record<string, string> = { rsa: "SEARCH", rda: "DISPLAY", demand_gen_carousel: "DEMAND_GEN" };
 const ACTION_LABEL: Partial<Record<AdTreeAction, string>> = lx(() => ({
   validate: tx("Validate"), request_submit: tx("Request approval"), submit: tx("Submit (paused)"), request_resume: tx("Request resume approval"),
   resume: tx("Resume"), pause: tx("Pause"), request_budget: tx("Request budget approval"), reconcile: tx("Reconcile"),
+  review: tx("Check provider review"),
 }));
+type Resp = { response?: { status?: number; headers?: Record<string, string>; data?: { detail?: unknown } } };
 const err = (e: unknown) => {
-  const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail;
+  const d = (e as Resp).response?.data?.detail;
   return typeof d === "string" ? d : d && typeof d === "object" && "detail" in d ? String((d as { detail: unknown }).detail) : tx("Request failed.");
+};
+// 429: the wait the provider asked for (body retry_after, else the Retry-After header), shown as seconds and as a clock time.
+const retryWait = (e: unknown): { seconds: number | null; at: string | null } | null => {
+  const r = (e as Resp).response;
+  if (r?.status !== 429) return null;
+  const d = r.data?.detail;
+  const s = Number(d && typeof d === "object" && "retry_after" in d ? (d as { retry_after: unknown }).retry_after : r.headers?.["retry-after"]);
+  return s > 0 ? { seconds: s, at: new Date(Date.now() + s * 1000).toLocaleTimeString() } : { seconds: null, at: null };
 };
 const newKey = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 const input = "border rounded px-2 py-1 text-xs bg-white text-gray-900";
@@ -47,6 +83,7 @@ export default function AdCampaignBuilder() {
   const [trees, setTrees] = useState<AdCampaignTree[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [wait, setWait] = useState<{ seconds: number | null; at: string | null } | null>(null);
   const acct = accounts.find((a) => a.id === aid);
   const prov = providers.find((p) => p.provider === acct?.provider);
 
@@ -65,8 +102,8 @@ export default function AdCampaignBuilder() {
   useEffect(() => { load(); }, [load]);
 
   const run = async (fn: () => Promise<unknown>, ok: string) => {
-    setBusy(true); setMsg(null);
-    try { await fn(); setMsg(ok); } catch (e) { setMsg(err(e)); }
+    setBusy(true); setMsg(null); setWait(null);
+    try { await fn(); setMsg(ok); } catch (e) { setMsg(err(e)); setWait(retryWait(e)); }
     setBusy(false); load();
   };
 
@@ -79,6 +116,9 @@ export default function AdCampaignBuilder() {
       </div>
       <p className="text-xs text-gray-500">{tx("Campaigns are created on the platform paused (Meta/Google PAUSED, LinkedIn DRAFT, TikTok DISABLE) after a second person approves the exact version. Going live needs a separate resume approval. Changes run in SIMULATED mode unless provider traffic is live, ADS_LIVE_MUTATIONS is on, an admin activated the account and credentials are set.")}</p>
       {msg && <p role="status" className="text-xs border rounded p-2 bg-gray-50 text-gray-900">{msg}</p>}
+      {wait && <p role="alert" data-testid="ads-retry-after" className="text-xs border border-amber-400 rounded p-2 bg-amber-50 text-amber-900">
+        {wait.seconds ? tx("The platform is rate limiting this account. Wait {seconds} s and try again after {time}.", { seconds: wait.seconds, time: wait.at })
+          : tx("The platform is rate limiting this account and did not say how long to wait. Try again in a minute.")}</p>}
 
       <section className="border rounded p-3 bg-white text-gray-900 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -127,26 +167,88 @@ function AdminControls({ ctrl, isAdmin, busy, run, aid }: { ctrl: AdAccountContr
   );
 }
 
+const ASSET_LABEL: Record<AdAssetKind, string> = lx(() => ({
+  meta_video: tx("Meta video upload"), tiktok_video: tx("TikTok video upload"), tiktok_image: tx("TikTok image upload"),
+  linkedin_post: tx("LinkedIn sponsored carousel / video post"),
+}));
+
+// Async creative assets: start (the provider answers with an id at once), then poll the status until READY or FAILED.
+function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAssetKind[]; onUse: (kind: AdAssetKind, ref: string) => void }) {
+  const [kind, setKind] = useState<AdAssetKind>(kinds[0]);
+  const [f, setF] = useState<Record<string, string>>({});
+  const [res, setRes] = useState<AdAssetResult | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [wait, setWait] = useState<string | null>(null);
+  const set = (k: string, v: string) => setF((o) => ({ ...o, [k]: v }));
+  const fail = (e: unknown) => { setNote(err(e)); const w = retryWait(e); setWait(w ? (w.seconds ? tx("Wait {seconds} s (until {time}).", { seconds: w.seconds, time: w.at }) : tx("Rate limited; no wait time given.")) : null); };
+  useEffect(() => {
+    if (!res || res.state !== "PROCESSING") return;
+    const t = setTimeout(() => { adCampaignsApi.assetStatus(acct.id, res.kind, res.ref).then((r) => setRes({ ...res, ...r.data })).catch(fail); }, 4000);
+    return () => clearTimeout(t);
+  }, [res, acct.id]);
+  const start = () => {
+    setNote(null); setWait(null); setRes(null);
+    const body: Record<string, unknown> = kind === "linkedin_post"
+      ? { kind, type: f.type || "carousel", organization_urn: f.organization_urn, commentary: f.commentary, video_urn: f.video_urn,
+          cards: (f.cards ?? "").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((c) => c[0])
+            .map((c) => ({ image_urn: c[0], landing_page: c[1], title: c[2] ?? "" })) }
+      : { kind, url: f.url, title: f.title };
+    adCampaignsApi.startAsset(acct.id, body as { kind: AdAssetKind }).then((r) => setRes(r.data)).catch(fail);
+  };
+  return (
+    <div className="border rounded p-2 space-y-2 md:col-span-3" aria-label={tx("Creative assets")}>
+      <b className="text-xs">{tx("Creative assets")}</b>
+      <p className="text-xs text-gray-500">{tx("Upload the video, images or sponsored post first. The platform processes them in the background; use the id only when it shows READY.")}</p>
+      <div className="flex flex-wrap gap-2 items-end">
+        <label className="text-xs">{tx("Asset")}<select aria-label={tx("Asset")} className={`${input} block`} value={kind} onChange={(e) => { setKind(e.target.value as AdAssetKind); setRes(null); }}>
+          {kinds.map((k) => <option key={k} value={k}>{ASSET_LABEL[k]}</option>)}</select></label>
+        {kind !== "linkedin_post" ? <>
+          <label className="text-xs">{tx("File URL (https)")}<input aria-label={tx("File URL (https)")} className={`${input} w-72 block`} value={f.url ?? ""} onChange={(e) => set("url", e.target.value)} /></label>
+          <label className="text-xs">{tx("Title")}<input aria-label={tx("Title")} maxLength={100} className={`${input} w-48 block`} value={f.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label></> : <>
+          <label className="text-xs">{tx("Type")}<select aria-label={tx("Type")} className={`${input} block`} value={f.type ?? "carousel"} onChange={(e) => set("type", e.target.value)}>
+            <option value="carousel">{tx("Carousel")}</option><option value="video">{tx("Single video")}</option></select></label>
+          <label className="text-xs">{tx("Organization URN")}<input aria-label={tx("Organization URN")} className={`${input} w-56 block`} value={f.organization_urn ?? ""} onChange={(e) => set("organization_urn", e.target.value)} /></label>
+          <label className="text-xs">{tx("Post text")}<input aria-label={tx("Post text")} maxLength={600} className={`${input} w-56 block`} value={f.commentary ?? ""} onChange={(e) => set("commentary", e.target.value)} /></label>
+          {(f.type ?? "carousel") === "video"
+            ? <label className="text-xs">{tx("Video URN (urn:li:video:…)")}<input aria-label={tx("Video URN (urn:li:video:…)")} className={`${input} w-56 block`} value={f.video_urn ?? ""} onChange={(e) => set("video_urn", e.target.value)} /></label>
+            : <label className="text-xs">{tx("Cards: image URN | landing page | title (one per line, 2–10)")}<textarea aria-label={tx("Cards: image URN | landing page | title (one per line, 2–10)")} rows={3} className={`${input} w-96 block`} value={f.cards ?? ""} onChange={(e) => set("cards", e.target.value)} /></label>}</>}
+        <button type="button" className="border rounded px-3 py-1 text-xs" onClick={start}>{tx("Start upload")}</button>
+      </div>
+      {note && <p className="text-xs text-red-700">{note}</p>}
+      {wait && <p role="alert" data-testid="ads-retry-after" className="text-xs text-amber-900">{wait}</p>}
+      {res && <p className="text-xs" data-testid="ads-asset-status">{tx("Asset")} <span className="font-mono">{res.ref}</span> · <b>{res.state}</b>{res.simulated ? tx(" (simulated, nothing was sent)") : ""}
+        {res.state === "PROCESSING" && tx(" — the platform is still processing it; checking again shortly.")}
+        {res.state === "FAILED" && tx(" — the platform could not process it: {detail}", { detail: res.detail ?? tx("no reason returned") })}
+        {res.state === "READY" && <button type="button" className="underline ml-2" onClick={() => onUse(res.kind, res.ref)}>{tx("Use in this campaign")}</button>}</p>}
+    </div>
+  );
+}
+
 function Wizard({ acct, prov, busy, run }: { acct: AdAccountInfo; prov: AdProviderInfo; busy: boolean;
   run: (fn: () => Promise<unknown>, ok: string) => void }) {
-  const fields = FIELDS[acct.provider];
-  const blank = useMemo(() => Object.fromEntries(fields.map((f) => [f.k, f.def ?? ""])), [fields]);
+  const formats = prov.formats ?? [];
+  const [format, setFormat] = useState(formats.find((f) => f.default)?.key ?? formats[0]?.key ?? "");
+  const fields = useMemo(() => [...COMMON[acct.provider], ...(FORMAT_FIELDS[acct.provider][format] ?? [])], [acct.provider, format]);
   const [name, setName] = useState("");
   const [objective, setObjective] = useState(prov.objectives[0]);
   const [budget, setBudget] = useState(String(Math.max(20, !prov.min_budget_currency || prov.min_budget_currency === acct.currency ? prov.min_daily_budget ?? 0 : 0)));
   const [start, setStart] = useState("");
-  const [spec, setSpec] = useState<Record<string, string>>(blank);
+  const [spec, setSpec] = useState<Record<string, string>>({});
   const [key, setKey] = useState(newKey());
   const minApplies = prov.min_daily_budget !== null && (!prov.min_budget_currency || prov.min_budget_currency === acct.currency);
+  const obj = acct.provider === "google" ? (GOOGLE_OBJECTIVE[format] ?? objective) : objective;
+  const val = (f: Field) => spec[f.k] ?? f.def ?? "";
   const toSpec = () => {
-    const out: Record<string, unknown> = {};
+    const out: Record<string, unknown> = { format };
     for (const f of fields) {
-      const v = spec[f.k] ?? "";
-      out[f.k] = f.list ? v.split(f.lines ? "\n" : ",").map((s) => s.trim()).filter(Boolean) : v.trim();
+      const v = val(f);
+      out[f.k] = f.list ? v.split(f.lines ? "\n" : ",").map((x) => x.trim()).filter(Boolean) : v.trim();
     }
     if (start) out.start_date = start;
     return out;
   };
+  const use = (kind: AdAssetKind, ref: string) => setSpec((o) => ({
+    ...o, ...(kind === "meta_video" || kind === "tiktok_video" ? { video_id: ref } : kind === "tiktok_image" ? { image_ids: [o.image_ids, ref].filter(Boolean).join(",") } : { share_urn: ref }) }));
   return (
     <section className="border rounded p-3 bg-white text-gray-900 space-y-2">
       <h3 className="font-semibold">{tx("New")} {LABEL[acct.provider]} {tx("campaign")}</h3>
@@ -156,19 +258,24 @@ function Wizard({ acct, prov, busy, run }: { acct: AdAccountInfo; prov: AdProvid
         {prov.min_budget_currency ? "" : tx(" ({LABEL} documents {min_daily_budget} USD; applied as {min_daily_budget} {currency} because the local-currency minimum is not verified)", { LABEL: LABEL[acct.provider], min_daily_budget: prov.min_daily_budget, currency: acct.currency })}{tx(". Global guardrail:")} {prov.guardrail} {acct.currency}/day.</p>}
       {minApplies && (prov.min_daily_budget ?? 0) > prov.guardrail && <p role="alert" className="text-xs text-red-700">{tx("The provider minimum is above the global guardrail ADS_MAX_DAILY_BUDGET (")}{prov.guardrail}{tx("): no")} {LABEL[acct.provider]} {tx("campaign can be valid until the owner raises the guardrail.")}</p>}
       <form className="grid grid-cols-1 md:grid-cols-3 gap-2" onSubmit={(e) => { e.preventDefault();
-        run(() => adCampaignsApi.create({ account_id: acct.id, idempotency_key: key, name, objective, daily_budget: budget, spec: toSpec() })
-          .then(() => { setName(""); setSpec(blank); setKey(newKey()); }), tx("Campaign draft created (paused, not sent)."));
+        run(() => adCampaignsApi.create({ account_id: acct.id, idempotency_key: key, name, objective: obj, daily_budget: budget, spec: toSpec() })
+          .then(() => { setName(""); setSpec({}); setKey(newKey()); }), tx("Campaign draft created (paused, not sent)."));
       }}>
         <label className="text-xs">{tx("Campaign name")}<input required maxLength={150} className={`${input} w-full block`} value={name} onChange={(e) => setName(e.target.value)} /></label>
-        <label className="text-xs">{tx("Objective")}<select className={`${input} w-full block`} value={objective} onChange={(e) => setObjective(e.target.value)}>
+        <label className="text-xs">{tx("Creative format")}<select aria-label={tx("Creative format")} className={`${input} w-full block`} value={format} onChange={(e) => setFormat(e.target.value)}>
+          {formats.map((f) => <option key={f.key} value={f.key} disabled={!f.built} title={f.reason ?? ""}>{f.label}{f.built ? "" : tx(" — unavailable")}</option>)}</select></label>
+        <label className="text-xs">{tx("Objective")}<select className={`${input} w-full block`} value={obj} disabled={acct.provider === "google"} onChange={(e) => setObjective(e.target.value)}>
           {prov.objectives.map((o) => <option key={o} value={o}>{o}</option>)}</select></label>
         <label className="text-xs">{tx("Daily budget (")}{acct.currency})<input required type="number" min="0.01" step="0.01" className={`${input} w-full block`} value={budget} onChange={(e) => setBudget(e.target.value)} /></label>
         <label className="text-xs">{tx("Start date")}<input type="date" className={`${input} w-full block`} value={start} onChange={(e) => setStart(e.target.value)} /></label>
+        <ul className="md:col-span-3 text-xs space-y-0.5" aria-label={tx("Formats that are not available")}>
+          {formats.filter((f) => !f.built).map((f) => <li key={f.key} className="text-red-700">✗ {f.label}: {f.reason}</li>)}</ul>
         {fields.map((f) => (
           <label key={f.k} className="text-xs">{f.label}
-            {f.lines ? <textarea rows={3} className={`${input} w-full block`} value={spec[f.k] ?? ""} onChange={(e) => setSpec({ ...spec, [f.k]: e.target.value })} />
-              : <input type={f.type ?? "text"} step={f.type === "number" ? "0.01" : undefined} className={`${input} w-full block`} value={spec[f.k] ?? ""} onChange={(e) => setSpec({ ...spec, [f.k]: e.target.value })} />}
+            {f.lines ? <textarea rows={3} className={`${input} w-full block`} value={val(f)} onChange={(e) => setSpec({ ...spec, [f.k]: e.target.value })} />
+              : <input type={f.type ?? "text"} step={f.type === "number" ? "0.01" : undefined} className={`${input} w-full block`} value={val(f)} onChange={(e) => setSpec({ ...spec, [f.k]: e.target.value })} />}
           </label>))}
+        {(prov.asset_kinds ?? []).length > 0 && <AssetPanel key={acct.id} acct={acct} kinds={prov.asset_kinds} onUse={use} />}
         <div className="md:col-span-3"><button className="border rounded px-3 py-1 text-xs bg-indigo-600 text-white disabled:opacity-50" disabled={busy || !name}>{tx("Create paused draft")}</button></div>
       </form>
     </section>
@@ -205,7 +312,9 @@ function TreeCard({ t, busy, run }: { t: AdCampaignTree; busy: boolean; run: (fn
             <span className="text-gray-400">{i === 0 ? "■" : "└"}</span><b>{n.label}</b><span>{n.provider_name}</span>
             <span className="text-gray-500">{n.provider_id ? tx("id {provider_id}", { provider_id: n.provider_id }) : tx("not created")}</span>
             {n.provider_status && <span className="border rounded px-1">{n.provider_status}</span>}
-            {n.last_error && <span className="text-red-700">{n.last_error}</span>}
+            {n.review && n.review.state !== "OK" && <span data-testid="ads-review" className={n.review.state === "REJECTED" ? "text-red-700 font-semibold" : n.review.state === "WARNING" ? "text-amber-800" : "text-gray-600"}>
+              {n.review.state === "PENDING" ? tx("Provider review pending.") : n.review.state === "REJECTED" ? tx("Provider rejected this ad:") : tx("Provider review found issues:")} {n.review.reason}</span>}
+            {n.last_error && !n.review && <span className="text-red-700">{n.last_error}</span>}
           </li>))}
       </ul>
 
@@ -218,6 +327,7 @@ function TreeCard({ t, busy, run }: { t: AdCampaignTree; busy: boolean; run: (fn
         {btn("pause", () => adCampaignsApi.run(t.id, "pause"), "Paused.")}
         {btn("request_budget", () => adCampaignsApi.requestApproval(t.id, "BUDGET"), tx("Budget approval requested."))}
         {btn("reconcile", () => adCampaignsApi.run(t.id, "reconcile"), tx("Reconciled by read-back."))}
+        {btn("review", () => adCampaignsApi.run(t.id, "review"), tx("Provider review read."))}
       </div>
 
       <form className="flex flex-wrap gap-2 items-center" onSubmit={(e) => { e.preventDefault();

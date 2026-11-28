@@ -340,8 +340,17 @@ async def li_upload_video(c, owner: str, blob: bytes, thumb: Optional[bytes]) ->
     return v["video"]
 
 
+async def li_upload_document(c, owner: str, blob: bytes) -> str:
+    """Documents API: initializeUpload, one PUT of the file, then the status poll (AVAILABLE) before the post is created."""
+    v = ss._ok(await c.post(_li("documents?action=initializeUpload"), json={"initializeUploadRequest": {"owner": owner}}, headers=_li_h()), "linkedin")["value"]
+    r = await c.put(v["uploadUrl"], content=blob, headers={"Authorization": _li_h()["Authorization"], "Content-Type": "application/octet-stream"})
+    if r.status_code >= 400:
+        raise SocialError(f"linkedin: document upload answered HTTP {r.status_code}", f"upload_{r.status_code}", r.status_code >= 500)
+    return v["document"]
+
+
 def _li_asset_path(urn: str) -> str:
-    return ("images/" if ":image:" in urn else "videos/") + quote(urn, safe="")
+    return ("images/" if ":image:" in urn else "documents/" if ":document:" in urn else "videos/") + quote(urn, safe="")
 
 
 def _li_body(post: SocialPost, owner: str, assets: list[dict]) -> dict:
@@ -357,6 +366,12 @@ def _li_body(post: SocialPost, owner: str, assets: list[dict]) -> dict:
         body["content"] = {"multiImage": {"images": [{"id": a["urn"], **({"altText": alts[i]} if alts[i] else {})} for i, a in enumerate(media)]}}
     elif fmt == "video":
         body["content"] = {"media": {"id": media[0]["urn"], "title": fo.get("video_title", "")[:100] or "POVU video"}}
+    elif fmt == "document":
+        body["content"] = {"media": {"id": media[0]["urn"], "title": (fo.get("title") or "POVU document")[:100]}}
+    elif fmt == "poll":
+        body["content"] = {"poll": {"question": fo["poll_question"][:140], "options": [{"text": str(o)[:30]} for o in fo["poll_options"]],
+                                    "settings": {"duration": fo.get("poll_duration") or "THREE_DAYS", "voteSelectionType": "SINGLE_VOTE",
+                                                 "isVoterVisibleToAuthor": False}}}
     elif fmt == "link":
         art = {"source": post.link, "title": fo["article_title"][:200], "description": (fo.get("article_description") or "")[:300]}
         th = next((a for a in assets if a["role"] == "thumb"), None)
@@ -378,6 +393,9 @@ async def li_submit(db, c, ch, post) -> None:
         blob, _ = await _fetch(c, post.media[0]["url"], 500 * MB)
         thumb = (await _fetch(c, post.media[0]["thumbnail_url"], 10 * MB))[0] if post.media[0].get("thumbnail_url") else None
         assets.append({"urn": await li_upload_video(c, owner, blob, thumb), "role": "media"})
+    elif fmt == "document":
+        blob, _ = await _fetch(c, post.media[0]["url"], 100 * MB)
+        assets.append({"urn": await li_upload_document(c, owner, blob), "role": "media"})
     elif fmt == "link" and _fo(post).get("article_thumbnail_url"):
         blob, _ = await _fetch(c, _fo(post)["article_thumbnail_url"], 10 * MB)
         assets.append({"urn": await li_upload_image(c, owner, blob), "role": "thumb"})
@@ -417,8 +435,13 @@ async def li_advance(db, ch, post) -> None:
         _set(post, phase="creating")
         await db.commit()                                      # the claim of the create call is durable
         try:
+            await _quota_take(db, "linkedin", "posts.create", int(cfg("LINKEDIN_POSTS_PER_DAY", 150)))
             async with provider_client() as c:
                 r = await c.post(_li("posts"), json=_li_body(post, st["owner"], st.get("assets", [])), headers=_li_h())
+            if r.status_code == 429:                           # the day's throttle is spent: stop sending until it resets (midnight UTC)
+                await _quota_exhaust(db, "linkedin", "posts.create", int(cfg("LINKEDIN_POSTS_PER_DAY", 150)))
+                raise SocialError("linkedin: daily post throttle reached (429); no more posts are sent until it resets at midnight UTC",
+                                  "quota_exhausted")
             if r.status_code >= 400:
                 ss._ok(r, "linkedin")
             urn = r.headers.get("x-restli-id")
@@ -526,6 +549,14 @@ async def _quota_take(db: AsyncSession, network: str, bucket: str, limit: int) -
         raise SocialError(f"{network}: our own {bucket} counter is at {used}/{limit} for today; not sent to the provider", "quota_exhausted")
     await db.execute(update(SocialQuotaUse).where(SocialQuotaUse.network == network, SocialQuotaUse.bucket == bucket,
                                                   SocialQuotaUse.day == day).values(used=SocialQuotaUse.used + 1))
+
+
+async def _quota_exhaust(db: AsyncSession, network: str, bucket: str, limit: int) -> None:
+    """The provider itself reported the window spent (429 or remaining = 0): our counter jumps to the limit so nothing more is sent
+    today. ponytail: calendar-day (UTC) counter approximates X's rolling 24 h and LinkedIn's midnight-UTC reset."""
+    day = _now().date()
+    await db.execute(insert(SocialQuotaUse).values(network=network, bucket=bucket, day=day, used=limit)
+                     .on_conflict_do_update(constraint="uq_m49_social_quota", set_={"used": limit}))
 
 
 def yt_snippet(post: SocialPost, ch: SocialChannel) -> dict:
@@ -664,6 +695,7 @@ def x_ok(r: httpx.Response) -> dict:
     if r.status_code >= 400:
         detail = (body.get("detail") or body.get("title") or f"HTTP {r.status_code}") if isinstance(body, dict) else f"HTTP {r.status_code}"
         reset = r.headers.get("x-rate-limit-reset")
+        reset = r.headers.get("x-user-limit-24hour-reset") or reset
         raise SocialError(f"x: {detail}" + (f" (rate limit resets at {reset})" if r.status_code == 429 and reset else ""),
                           str(body.get("type") or r.status_code)[-60:], r.status_code >= 500 or r.status_code == 429)
     return body
@@ -685,11 +717,28 @@ async def x_upload(c, kind: str, blob: bytes, ctype: str) -> dict:
     return {"id": mid, "processing": f.get("processing_info")}
 
 
-async def x_create(c, post: SocialPost, media_ids: list[str]) -> str:
+def x_quota_note(h) -> Optional[str]:
+    """Documented rate-limit headers (docs.x.com rate limits): x-rate-limit-* per 15 min window and, for POST /2/tweets,
+    x-user-limit-24hour-* for the per-user 24 hour window. Returns a short note, None when X sent none."""
+    parts = []
+    for label, pre in (("15 min", "x-rate-limit-"), ("24 h", "x-user-limit-24hour-")):
+        if h.get(pre + "remaining") is not None:
+            parts.append(f"{h.get(pre + 'remaining')}/{h.get(pre + 'limit', '?')} left in the {label} window (resets epoch {h.get(pre + 'reset', '?')})")
+    return "X quota: " + "; ".join(parts) if parts else None
+
+
+async def x_create(c, post: SocialPost, media_ids: list[str], db: Optional[AsyncSession] = None) -> str:
     body: dict = {"text": post.text + (f" {post.link}" if post.link else "")}
     if media_ids:
         body["media"] = {"media_ids": media_ids}
-    return x_ok(await c.post(_x("tweets"), json=body, headers=_x_h()))["data"]["id"]
+    r = await c.post(_x("tweets"), json=body, headers=_x_h())
+    out = x_ok(r)["data"]["id"]
+    note = x_quota_note(r.headers)
+    if note:
+        ss.log(post, "QUOTA", note)
+    if db is not None and "0" in (r.headers.get("x-user-limit-24hour-remaining"), r.headers.get("x-rate-limit-remaining")):
+        await _quota_exhaust(db, "x", "tweets.create", int(cfg("X_POSTS_PER_DAY", 17)))   # X says none are left: stop sending
+    return out
 
 
 async def x_submit(db, c, ch, post) -> None:
@@ -705,7 +754,8 @@ async def x_submit(db, c, ch, post) -> None:
         ss._submitted(post, pending[0]["id"], "PROCESSING")
         return
     _set(post, kind="x", media_ids=[m["id"] for m in media])
-    ss._published(post, await x_create(c, post, [m["id"] for m in media]), "X returned the created post")
+    await _quota_take(db, "x", "tweets.create", int(cfg("X_POSTS_PER_DAY", 17)))
+    ss._published(post, await x_create(c, post, [m["id"] for m in media], db), "X returned the created post")
 
 
 async def _x_find(c, ch, post) -> Optional[str]:
@@ -740,8 +790,9 @@ async def x_advance(db, ch, post) -> None:
     _set(post, phase="creating")
     await db.commit()
     try:
+        await _quota_take(db, "x", "tweets.create", int(cfg("X_POSTS_PER_DAY", 17)))
         async with provider_client() as c:
-            ss._published(post, await x_create(c, post, st["media_ids"]), "X returned the created post")
+            ss._published(post, await x_create(c, post, st["media_ids"], db), "X returned the created post")
     except (httpx.HTTPError, SocialError) as e:
         if isinstance(e, SocialError) and not e.retryable:
             ss._failed(post, e.code, str(e))
@@ -753,6 +804,38 @@ async def x_advance(db, ch, post) -> None:
 
 async def _x_get(c, path, params) -> dict:
     return x_ok(await c.get(_x(path), params=params, headers=_x_h()))
+
+
+# ═════════════════ delete a published post (R-D14) ═════════════════
+
+DELETE_UNSUPPORTED = {
+    "instagram": "The Instagram Graph API has no call that deletes published media: delete the post in the Instagram app.",
+    "tiktok": "TikTok's Content Posting API has no call that deletes a published video: delete it in the TikTok app."}
+
+
+async def delete_published(db, ch: SocialChannel, post: SocialPost) -> None:
+    """Delete the live post through the network's documented call, then record DELETED. Only after the provider confirms."""
+    n, pid = ch.network, post.external_post_id
+    if post.status != "PUBLISHED" or not pid:
+        raise SocialError("Only a post confirmed as published has something to delete on the network.", "not_published")
+    if n in DELETE_UNSUPPORTED:
+        raise SocialError(DELETE_UNSUPPORTED[n], "delete_unsupported")
+    async with provider_client() as c:
+        if n == "facebook":                                            # DELETE /{post-id}
+            ss._ok(await c.delete(ss._graph(pid), headers=ss._meta_h()), "facebook")
+        elif n == "linkedin":                                          # DELETE /rest/posts/{urn} + X-RestLi-Method: DELETE (204)
+            r = await c.delete(_li(f"posts/{quote(pid, safe='')}"), headers={**_li_h(), "X-RestLi-Method": "DELETE"})
+            if r.status_code >= 400:
+                ss._ok(r, "linkedin")
+        elif n == "youtube":                                           # videos.delete (204)
+            r = await c.delete(_yt("videos"), params={"id": pid}, headers=_yt_h())
+            if r.status_code >= 400:
+                _yt_ok(r)
+        elif n == "x":                                                 # DELETE /2/tweets/{id} -> {"data": {"deleted": true}}
+            if not (x_ok(await c.delete(_x(f"tweets/{pid}"), headers=_x_h())).get("data") or {}).get("deleted"):
+                raise SocialError("x: the post was not deleted", "not_deleted")
+    post.status, post.next_poll_at = "DELETED", None
+    ss.log(post, "DELETED", f"{n} confirmed the post {pid} is deleted")
 
 
 # ═════════════════ lookup after a lost answer (create calls) ═════════════════
@@ -808,9 +891,16 @@ def _num(v) -> Optional[float]:
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+TIKTOK_NO_METRICS = ("TikTok returns a public post id (publicaly_available_post_id) only for a public post that passed moderation "
+                     "(Content Posting API, Get Post Status). This post is private (SELF_ONLY) or in the inbox, so it has no id and TikTok "
+                     "offers no metrics read for it: blocked by design, not by a missing feature.")
+
+
 async def fetch_insights(ch: SocialChannel, post: SocialPost) -> list[tuple[str, float, str]]:
     """Metrics exactly as returned by the provider: (metric, value, source). Nothing is estimated."""
     pid, n, out = post.external_post_id, ch.network, []
+    if not pid and n == "tiktok" and post.status == "PUBLISHED":
+        raise SocialError(TIKTOK_NO_METRICS, "tiktok_private_no_metrics")
     if not pid:
         raise SocialError("The post is not published yet: there are no metrics to read.", "not_published")
     if n == "facebook":

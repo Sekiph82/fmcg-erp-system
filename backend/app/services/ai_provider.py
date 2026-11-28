@@ -87,126 +87,91 @@ class BaseAIProvider(ABC):
         return obj, resp
 
 
-# ── Anthropic (Claude) ────────────────────────────────────────────────────────
+# ── Hosted LLM providers over HTTP (M52 R-E20) ────────────────────────────────
+# All three call the vendors' public REST APIs through provider_client (egress guard + test transport), with a base URL
+# per vendor in settings so the local simulator (tests/provider_sim/llm_app.py) can stand in. No SDK is needed.
+
+async def _post_json(url: str, headers: dict, body: dict) -> dict:
+    """POST and return the JSON body; any non-2xx, timeout or non-JSON answer raises (the /ai endpoints map that to a 503 notice)."""
+    from app.core.provider_http import provider_client
+    async with provider_client(timeout=float(settings.AI_HTTP_TIMEOUT_S), allow_plain_http=True) as client:
+        r = await client.post(url, headers=headers, json=body)
+    if r.status_code >= 400:
+        raise ProviderError(f"{r.status_code} from {url.split('?')[0]}", status=r.status_code, retry_after=_retry_after_s(_Resp(r)))
+    try:
+        return r.json()
+    except ValueError as e:
+        raise ProviderError("malformed provider response (not JSON)") from e
+
+
+class _Resp:      # adapts an httpx.Response to what _retry_after_s reads
+    def __init__(self, response):
+        self.response = response
+
 
 class AnthropicProvider(BaseAIProvider):
+    """Messages API: POST {base}/v1/messages, x-api-key + anthropic-version."""
     def __init__(self):
-        try:
-            import anthropic as _anthropic
-            self._client = _anthropic.AsyncAnthropic(api_key=settings.ANTHROPIC_API_KEY)
-            self._model = settings.ANTHROPIC_MODEL
-        except ImportError:
-            raise RuntimeError("anthropic package not installed. Run: pip install anthropic")
+        self._model = settings.ANTHROPIC_MODEL
 
     async def generate_text(self, prompt: str, system: Optional[str] = None) -> AIResponse:
-        import anthropic as _anthropic
         t0 = time.monotonic()
-        messages = [{"role": "user", "content": prompt}]
-        kwargs: dict = {
-            "model": self._model,
-            "max_tokens": settings.AI_MAX_TOKENS,
-            "messages": messages,
-        }
+        body: dict = {"model": self._model, "max_tokens": settings.AI_MAX_TOKENS, "messages": [{"role": "user", "content": prompt}]}
         if system:
-            kwargs["system"] = system
+            body["system"] = system
         try:
-            msg = await self._client.messages.create(**kwargs)
-            latency = int((time.monotonic() - t0) * 1000)
-            # current models may return thinking blocks first; keep only the text blocks
-            text = "".join(b.text for b in msg.content if b.type == "text")
-            return AIResponse(
-                text=text,
-                provider="anthropic",
-                model=self._model,
-                prompt_tokens=msg.usage.input_tokens,
-                completion_tokens=msg.usage.output_tokens,
-                latency_ms=latency,
-            )
+            d = await _post_json(settings.ANTHROPIC_BASE_URL.rstrip("/") + "/v1/messages",
+                                 {"x-api-key": settings.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01"}, body)
+            text = "".join(b.get("text", "") for b in d["content"] if b.get("type") == "text")   # thinking blocks are skipped
+            u = d.get("usage") or {}
+            return AIResponse(text=text, provider="anthropic", model=self._model, prompt_tokens=u.get("input_tokens", 0),
+                              completion_tokens=u.get("output_tokens", 0), latency_ms=int((time.monotonic() - t0) * 1000))
         except Exception as e:
-            log.error("Anthropic API error: %s", e)
+            log.error("Anthropic API error: %s", type(e).__name__)
             raise
 
-
-# ── OpenAI ────────────────────────────────────────────────────────────────────
 
 class OpenAIProvider(BaseAIProvider):
+    """Chat Completions: POST {base}/chat/completions (base ends in /v1), Bearer key."""
     def __init__(self):
-        try:
-            from openai import AsyncOpenAI
-            self._client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
-            self._model = settings.OPENAI_MODEL
-        except ImportError:
-            raise RuntimeError("openai package not installed. Run: pip install openai")
+        self._model = settings.OPENAI_MODEL
 
     async def generate_text(self, prompt: str, system: Optional[str] = None) -> AIResponse:
         t0 = time.monotonic()
-        messages = []
-        if system:
-            messages.append({"role": "system", "content": system})
-        messages.append({"role": "user", "content": prompt})
+        messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        body = {"model": self._model, "messages": messages, "max_tokens": settings.AI_MAX_TOKENS, "temperature": settings.AI_TEMPERATURE}
         try:
-            resp = await self._client.chat.completions.create(
-                model=self._model,
-                messages=messages,
-                max_tokens=settings.AI_MAX_TOKENS,
-                temperature=settings.AI_TEMPERATURE,
-            )
-            latency = int((time.monotonic() - t0) * 1000)
-            text = resp.choices[0].message.content or ""
-            usage = resp.usage
-            return AIResponse(
-                text=text,
-                provider="openai",
-                model=self._model,
-                prompt_tokens=usage.prompt_tokens if usage else 0,
-                completion_tokens=usage.completion_tokens if usage else 0,
-                latency_ms=latency,
-            )
+            d = await _post_json(settings.OPENAI_BASE_URL.rstrip("/") + "/chat/completions",
+                                 {"Authorization": f"Bearer {settings.OPENAI_API_KEY}"}, body)
+            u = d.get("usage") or {}
+            return AIResponse(text=d["choices"][0]["message"].get("content") or "", provider="openai", model=self._model,
+                              prompt_tokens=u.get("prompt_tokens", 0), completion_tokens=u.get("completion_tokens", 0),
+                              latency_ms=int((time.monotonic() - t0) * 1000))
         except Exception as e:
-            log.error("OpenAI API error: %s", e)
+            log.error("OpenAI API error: %s", type(e).__name__)
             raise
 
 
-# ── Google Gemini ─────────────────────────────────────────────────────────────
-
 class GeminiProvider(BaseAIProvider):
+    """generateContent: POST {base}/v1beta/models/{model}:generateContent, x-goog-api-key."""
     def __init__(self):
-        try:
-            import google.generativeai as genai
-            genai.configure(api_key=settings.GEMINI_API_KEY)
-            self._genai = genai
-            self._model_name = settings.GEMINI_MODEL
-        except ImportError:
-            raise RuntimeError("google-generativeai package not installed. Run: pip install google-generativeai")
+        self._model_name = settings.GEMINI_MODEL
 
     async def generate_text(self, prompt: str, system: Optional[str] = None) -> AIResponse:
-        import asyncio
         t0 = time.monotonic()
-        full_prompt = f"{system}\n\n{prompt}" if system else prompt
-        model = self._genai.GenerativeModel(self._model_name)
+        body: dict = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                      "generationConfig": {"maxOutputTokens": settings.AI_MAX_TOKENS, "temperature": settings.AI_TEMPERATURE}}
+        if system:
+            body["systemInstruction"] = {"parts": [{"text": system}]}
         try:
-            response = await asyncio.get_event_loop().run_in_executor(
-                None, lambda: model.generate_content(
-                    full_prompt,
-                    generation_config=self._genai.GenerationConfig(
-                        max_output_tokens=settings.AI_MAX_TOKENS,
-                        temperature=settings.AI_TEMPERATURE,
-                    ),
-                )
-            )
-            latency = int((time.monotonic() - t0) * 1000)
-            text = response.text or ""
-            usage = getattr(response, "usage_metadata", None)
-            return AIResponse(
-                text=text,
-                provider="gemini",
-                model=self._model_name,
-                prompt_tokens=getattr(usage, "prompt_token_count", 0) if usage else 0,
-                completion_tokens=getattr(usage, "candidates_token_count", 0) if usage else 0,
-                latency_ms=latency,
-            )
+            d = await _post_json(f"{settings.GEMINI_BASE_URL.rstrip('/')}/v1beta/models/{self._model_name}:generateContent",
+                                 {"x-goog-api-key": settings.GEMINI_API_KEY}, body)
+            text = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+            u = d.get("usageMetadata") or {}
+            return AIResponse(text=text, provider="gemini", model=self._model_name, prompt_tokens=u.get("promptTokenCount", 0),
+                              completion_tokens=u.get("candidatesTokenCount", 0), latency_ms=int((time.monotonic() - t0) * 1000))
         except Exception as e:
-            log.error("Gemini API error: %s", e)
+            log.error("Gemini API error: %s", type(e).__name__)
             raise
 
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import uuid
 from decimal import Decimal
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -121,6 +121,7 @@ class CardIn(BaseModel):
     amount: Optional[Decimal] = Field(None, gt=0, le=Decimal("100000000"))
     email: Optional[str] = Field(None, max_length=254, pattern=EMAIL)
     phone: Optional[str] = Field(None, min_length=9, max_length=20, pattern=r"^[+0-9 ]+$")
+    provider: Optional[Literal["PESAPAL", "FLUTTERWAVE"]] = None     # default: the provider the company has set up
 
 
 @router.get("/reconciliation")
@@ -181,7 +182,8 @@ async def staff_card(lid: uuid.UUID, body: CardIn, db: AsyncSession = Depends(ge
     if link is None:
         raise HTTPException(404, "Link not found")
     try:
-        p = await cards.start_checkout(db, link, body.amount, body.email, body.phone, current_user)
+        p = await cards.start_checkout(db, link, body.amount, body.email, body.phone, current_user,
+                                       provider_name=await cards.active_provider(db, body.provider))
     except cards.CardError as e:
         await db.commit()          # keep a FAILED attempt (counts toward the hourly limit, visible to finance)
         _fail(e)
@@ -233,7 +235,8 @@ async def card(token: str, body: CardIn, db: AsyncSession = Depends(get_db)):
     """Start a hosted card checkout; the payer goes to the provider's page (we never see the card)."""
     try:
         link = await pls.resolve(db, token, lock=True)
-        p = await cards.start_checkout(db, link, body.amount, body.email, body.phone)
+        p = await cards.start_checkout(db, link, body.amount, body.email, body.phone,
+                                       provider_name=await cards.active_provider(db, body.provider))
     except pls.LinkError as e:
         await db.rollback()
         _fail(e)
@@ -241,6 +244,6 @@ async def card(token: str, body: CardIn, db: AsyncSession = Depends(get_db)):
         await db.commit()
         _fail(e)
     out = {"redirect_url": p.redirect_url, "amount": str(p.amount), "currency": p.currency, "simulated": p.simulated,
-           "message": "Test checkout: no real money moves." if p.simulated else "Continue on the secure Pesapal page."}
+           "message": "Test checkout: no real money moves." if p.simulated else f"Continue on the secure {p.provider.title()} page."}
     await db.commit()
     return out

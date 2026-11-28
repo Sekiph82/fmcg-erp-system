@@ -1,0 +1,8 @@
+{
+ "source": "api.osv.dev querybatch on python-resolved-pins.txt (pip-resolved set of backend/requirements.txt)",
+ "scanned_on": "2026-11-29",
+ "packages": 116,
+ "vulnerable": [],
+ "high_or_critical": [],
+ "details": {}
+}

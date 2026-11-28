@@ -359,7 +359,7 @@ export default function SupplierEvaluationPage() {
         <div className="space-y-5">
           <p className="text-xs text-gray-500">{tx("Actions are linked to this supplier. Linking an evaluation records the exact source; no score or automatic trigger is inferred.")}</p>
           {canViewCapa ? (
-            <section className="space-y-2" aria-label={tx("Supplier corrective action history")}>
+            <section data-testid="m52-quality-view-quality-view-all" className="space-y-2" aria-label={tx("Supplier corrective action history")}>
               <h2 className="text-sm font-semibold">{tx("History")}</h2>
               {supplierCapas.isLoading ? <p className="text-sm text-gray-500">{tx("Loading…")}</p> : null}
               {supplierCapas.isError ? <p className="text-sm text-red-600">{extractApiError(supplierCapas.error)}</p> : null}
@@ -381,7 +381,7 @@ export default function SupplierEvaluationPage() {
             <p className="text-sm text-gray-500">{tx("History is restricted to users with quality view permission.")}</p>
           )}
           {canCreateCapa && (
-            <form onSubmit={(e) => { e.preventDefault(); createCapa.mutate(); }} className="space-y-3 border-t border-gray-200 pt-4">
+            <form data-testid="m52-quality-create-quality-create-all" onSubmit={(e) => { e.preventDefault(); createCapa.mutate(); }} className="space-y-3 border-t border-gray-200 pt-4">
               <h2 className="text-sm font-semibold">{tx("Record corrective action")}</h2>
               <Input label={tx("Title *")} value={capaForm.title} onChange={(e) => setCapaForm((f) => ({ ...f, title: e.target.value }))} required />
               <label className="block text-sm text-gray-700">

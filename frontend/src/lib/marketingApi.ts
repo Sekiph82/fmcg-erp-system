@@ -748,7 +748,11 @@ export const STORE_STATUS_COLORS: Record<StoreStatus, string> = {
 // ── M48 ad campaign builder (/api/v1/ads) ─────────────────────────────────────
 
 export type AdProvider = "meta" | "google" | "linkedin" | "tiktok";
+export interface AdFormatInfo { key: string; label: string; official: string; built: boolean; reason: string | null; default: boolean }
+export type AdAssetKind = "meta_video" | "tiktok_video" | "tiktok_image" | "linkedin_post";
+export interface AdAssetResult { kind: AdAssetKind; ref: string; state: "READY" | "PROCESSING" | "FAILED"; simulated?: boolean; detail?: string | null; mode?: string }
 export interface AdProviderInfo {
+  formats: AdFormatInfo[]; asset_kinds: AdAssetKind[];
   provider: AdProvider; configured: boolean; validate_only: boolean; live_publishing: boolean; egress: string;
   live_flag: boolean; objectives: string[]; levels: { level: string; label: string }[]; write_tier_ok: boolean;
   guardrail: number; min_daily_budget: number | null; min_budget_currency: string | null;
@@ -761,13 +765,14 @@ export interface AdAccountControls {
 export interface AdTreeNode {
   id: string; level: string; label: string; name: string; provider_name: string; provider_id: string | null;
   provider_status: string | null; status: string; last_error: string | null; last_read_at: string | null;
+  review: { state: "PENDING" | "REJECTED" | "WARNING" | "OK"; reason: string } | null;
 }
 export interface AdApprovalInfo {
   id: string; action: "SUBMIT" | "BUDGET" | "RESUME"; budget_version: number; daily_budget: number; hash: string;
   status: string; requested_by: string; decided_by: string | null;
 }
 export type AdTreeAction = "validate" | "edit" | "request_submit" | "approve" | "submit" | "pause" | "request_resume" |
-  "resume" | "edit_budget" | "request_budget" | "reconcile";
+  "resume" | "edit_budget" | "request_budget" | "reconcile" | "review";
 export interface AdCampaignTree {
   id: string; account_id: string; provider: AdProvider; currency: string; name: string; objective: string;
   spec: Record<string, unknown>; daily_budget: number; budget_version: number; budget_pushed: number; status: string;
@@ -795,7 +800,9 @@ export const adCampaignsApi = {
   requestApproval: (id: string, action: "SUBMIT" | "BUDGET" | "RESUME") =>
     api.post<AdCampaignTree>(`/api/v1/ads/campaigns/${id}/approvals`, { action }),
   decide: (approvalId: string, ok: boolean) => api.post<AdCampaignTree>(`/api/v1/ads/approvals/${approvalId}/decide`, { ok }),
-  run: (id: string, action: "validate" | "submit" | "pause" | "resume" | "reconcile") =>
+  startAsset: (aid: string, data: { kind: AdAssetKind } & Record<string, unknown>) => api.post<AdAssetResult>(`/api/v1/ads/accounts/${aid}/assets`, data),
+  assetStatus: (aid: string, kind: AdAssetKind, ref: string) => api.get<AdAssetResult>(`/api/v1/ads/accounts/${aid}/assets/status`, { params: { kind, ref } }),
+  run: (id: string, action: "validate" | "submit" | "pause" | "resume" | "reconcile" | "review") =>
     api.post<AdCampaignTree>(`/api/v1/ads/campaigns/${id}/${action}`),
   mutations: (id: string) => api.get<AdMutationRow[]>(`/api/v1/ads/campaigns/${id}/mutations`),
 };

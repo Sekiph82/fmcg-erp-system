@@ -281,7 +281,7 @@ function InventoryContent() {
                         data-testid="inventory-adjust-button"
                         className="text-xs text-indigo-600 hover:text-indigo-800 hover:underline"
                       >
-                        {tx("Adjust")}
+                        <span data-testid="m52-inventory-adjust-all"><span data-testid="m52-inventory-adjust">{tx("Adjust")}</span></span>
                       </button>
                     ) : (
                       <span data-testid="inventory-view-only-badge">
@@ -294,7 +294,7 @@ function InventoryContent() {
                         data-testid="inventory-delete-button"
                         className="text-xs text-red-500 hover:text-red-700 hover:underline"
                       >
-                        {tx("Delete")}
+                        <span data-testid="m52-inventory-delete">{tx("Delete")}</span>
                       </button>
                     )}
                   </div>

@@ -540,8 +540,54 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         db.add(M["PaymentLink"](**v, **_fill(M["PaymentLink"], v))); await db.flush()
         tokens["/pay/[token]"] = f"/pay/{tok}"
 
+
+    # ---- M52 gate (closure items 5-6): data the action sweep, the --actions flows and the field/POD, portal and supplier rows need ----
+    async def povu_products():
+        for sku, nm, price in (("M52-DS-750", "POVU lemon dish soap 750 ml", "280"), ("M52-LD-1KG", "POVU laundry detergent 1 kg", "420"), ("M52-FC-2L", "POVU lavender floor cleaner 2 L", "560")):
+            await ensure(db, M["Product"], {"sku": sku}, {"name": nm, **({"unit_price": Decimal(price)} if "unit_price" in M["Product"].__table__.columns else {})})
+
+    async def trip_stops():
+        """one trip stop (shipment on the driver's trip) per driver login, so the field app has a stop to deliver and prove (POD)"""
+        for key in ("delivery_driver", "fleet_driver"):
+            trip = (await db.execute(select(M["DeliveryTrip"]).filter_by(trip_no=f"M52-TRIP-{key}"))).scalars().first()
+            if trip is None:
+                continue
+            so = await ensure(db, M["SalesOrder"], {"order_no": f"M52-SO-TRIP-{key}"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
+            shp = await ensure(db, M["Shipment"], {"shipment_no": f"M52-SHP-{key}"}, {"so_id": so.id, "warehouse_id": fx["warehouse"].id, "scheduled_date": today})
+            await ensure(db, M["TripOrder"], {"trip_id": trip.id, "shipment_id": shp.id}, {"delivery_sequence": 1})
+
+    async def partner_orders():
+        """an open invoice (portal: pay with M-Pesa, order again) and an ordered purchase order (supplier: acknowledge, propose a date) per partner login"""
+        for pa in (await db.execute(select(M["PortalAccount"]).where(M["PortalAccount"].account_code.like("M52-%")))).scalars():
+            cust = await db.get(M["Customer"], uuid.UUID(str(pa.linked_customer_id)))
+            if cust is None:
+                continue
+            so = await ensure(db, M["SalesOrder"], {"order_no": f"M52-SO-{pa.account_code}"[:50]}, {"customer_id": cust.id, "order_date": today, "requested_delivery_date": today})
+            await ensure(db, M["Invoice"], {"invoice_no": f"M52-INV-{pa.account_code}"[:50]}, {"so_id": so.id, "customer_id": cust.id, "invoice_date": today, "due_date": today})
+        for sup in (await db.execute(select(M["Supplier"]).where(M["Supplier"].code.like("M52-SUP-%")))).scalars():
+            po = await ensure(db, M["PurchaseOrder"], {"po_no": f"M52-PO-{sup.code}"[:50]}, {"supplier_id": sup.id, "order_date": today, "expected_delivery_date": next_year, "currency": "KES"})
+            from app.models.procurement import POStatus
+            po.status = POStatus.ORDERED   # released: the supplier portal lists approved/ordered/received only
+            await ensure(db, M["POLine"], {"po_id": po.id, "line_no": 1}, {"description": "POVU 750 ml HDPE bottle (synthetic)", "ordered_quantity": Decimal("5000"), "unit": "PCS", "unit_price": Decimal("12")})
+        await db.flush()
+
+    async def video_message():
+        """/v/[token]: a one-to-one video link (the staff flow uploads a video; the file itself is not needed to load the page and record a view)"""
+        tok = _ss.token_urlsafe(32)
+        media = await ensure(db, M["CmsMedia"], {"title": "Video message: M52 POVU intro"}, {"kind": "VIDEO", "mime": "video/mp4", "size": 1024, "sha256": sha("m52 video"),
+                                                                                         "storage_path": "m52/povu-intro.mp4", "captions": {}, "public": False, "created_by": "m52_owner"})
+        v = {"media_id": media.id, "title": "POVU intro", "contact_email": "buyer@example.com", "contact_name": "Amina Test", "token_hash": sha(tok), "expires_at": now + _td(days=14)}
+        db.add(M["SalesVideoMessage"](**v, **_fill(M["SalesVideoMessage"], v))); await db.flush()
+        tokens["/v/[token]"] = f"/v/{tok}"
+
+    async def esign_ready_quote():
+        """a SENT quotation for the e-signature and discount-approval flows"""
+        q = await ensure(db, M["Quotation"], {"quote_no": "M52-Q-0002"}, {"customer_id": fx["shops"][1].id, "quote_date": today})
+        tokens["quote:sent"] = str(q.id)
+
     tokens["company:a"], tokens["company:b"] = str(fx["company"].id), str(fx["company_b"].id)
-    for name, fn in (("quote_link", quote_link), ("deal_plan", deal_plan), ("landing_page", landing_page), ("business_card", business_card),
+    for name, fn in (("povu_products", povu_products), ("trip_stops", trip_stops), ("partner_orders", partner_orders), ("video_message", video_message), ("esign_ready_quote", esign_ready_quote),
+                     ("quote_link", quote_link), ("deal_plan", deal_plan), ("landing_page", landing_page), ("business_card", business_card),
                      ("pack_qr", pack_qr), ("payment_link", pay_link)):
         await step(name, fn)
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
@@ -577,7 +623,7 @@ async def main():
             out["staff"] += 1
         for ep in pm.EXTERNAL_PERSONAS:
             kind = ep["login"]["kind"]
-            if kind == "anonymous" or kind == "walkthrough_fixture":
+            if kind == "anonymous":   # walkthrough_fixture (mcp_client) gets a role-less login too: its shell and DENY rows run as that user
                 out["external_walkthrough"] += 1
                 continue
             if kind == "portal":

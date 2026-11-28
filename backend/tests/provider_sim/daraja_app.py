@@ -9,6 +9,12 @@ Contracts followed (Safaricom Daraja public documentation):
   (YYYYMMDDHHMMSS), CheckoutRequestID -> {ResponseCode, ResponseDescription, MerchantRequestID, CheckoutRequestID, ResultCode,
   ResultDesc}. A push still being processed answers HTTP 500 {errorCode "500.001.1001", errorMessage "The transaction is being processed"}.
 
+- POST /mpesa/reversal/v1/request   Bearer; Initiator, SecurityCredential, CommandID "TransactionReversal", TransactionID (receipt), Amount,
+  ReceiverParty (shortcode), RecieverIdentifierType "11", ResultURL, QueueTimeOutURL, Remarks, Occasion -> {OriginatorConversationID,
+  ConversationID, ResponseCode "0", ResponseDescription "Accept the service request successfully."}; the outcome is NOT in this answer:
+  GET /_control/reversal_result/{OriginatorConversationID}?code=0 returns the body Daraja would later POST to ResultURL
+  ({"Result": {ResultType, ResultCode, ResultDesc, OriginatorConversationID, ConversationID, TransactionID, ResultParameters}}).
+
 Fault injection: POST /_control/outcome {"checkout_id": ..., "code": "pending" | <ResultCode as string>} (default for a new push is pending);
 POST /_control/reset. Synthetic data only.
 """
@@ -32,6 +38,11 @@ RESULT_TEXT = {"0": "The service request is processed successfully.", "1032": "R
 def sim_settings(base: str) -> dict:
     return {"MPESA_CONSUMER_KEY": CONSUMER_KEY, "MPESA_CONSUMER_SECRET": CONSUMER_SECRET, "MPESA_SHORTCODE": SHORTCODE,
             "MPESA_PASSKEY": PASSKEY, "MPESA_BASE_URL_OVERRIDE": base.rstrip("/")}
+
+
+def reversal_settings() -> dict:
+    return {"MPESA_INITIATOR_NAME": "povu-sim-initiator", "MPESA_SECURITY_CREDENTIAL": "sim-credential-base64",
+            "MPESA_REVERSAL_RESULT_URL": "http://erp.test/api/v1/integrations/mpesa/reversal-result", "MPESA_CALLBACK_SECRET": "sim-cb-secret"}
 
 
 def make_app() -> FastAPI:
@@ -93,6 +104,38 @@ def make_app() -> FastAPI:
                 "MerchantRequestID": pushes[cid]["merchant"], "CheckoutRequestID": cid, "ResultCode": code,
                 "ResultDesc": RESULT_TEXT.get(code, "Request failed")}
 
+    reversals: dict[str, dict] = {}
+
+    @app.post("/mpesa/reversal/v1/request")
+    async def reversal(request: Request, authorization: Optional[str] = Header(None)):
+        bad = _auth(authorization)
+        if bad:
+            return bad
+        b = await request.json()
+        calls.append(b)
+        for f in ("Initiator", "SecurityCredential", "TransactionID", "Amount", "ResultURL", "QueueTimeOutURL", "Remarks"):
+            if not b.get(f):
+                return err(400, "400.002.02", f"Bad Request - Invalid {f}")
+        if b.get("CommandID") != "TransactionReversal" or b.get("ReceiverParty") != SHORTCODE or b.get("RecieverIdentifierType") != "11":
+            return err(400, "400.002.02", "Bad Request - Invalid CommandID, ReceiverParty or RecieverIdentifierType")
+        oc = "rev-sim-" + secrets.token_hex(6)
+        reversals[oc] = {"conversation": "AG_" + secrets.token_hex(8), "receipt": b["TransactionID"], "amount": b["Amount"], "result_url": b["ResultURL"]}
+        return {"OriginatorConversationID": oc, "ConversationID": reversals[oc]["conversation"], "ResponseCode": "0",
+                "ResponseDescription": "Accept the service request successfully."}
+
+    @app.get("/_control/reversal_result/{oc}")
+    async def reversal_result(oc: str, code: str = "0"):
+        r = reversals[oc]
+        ok = code == "0"
+        return {"Result": {"ResultType": 0, "ResultCode": int(code), "OriginatorConversationID": oc, "ConversationID": r["conversation"],
+                           "ResultDesc": "The service request is processed successfully." if ok else "The initiator information is invalid.",
+                           "TransactionID": "SIMREV" + secrets.token_hex(3).upper(),
+                           "ResultParameters": {"ResultParameter": [{"Key": "DebitAccountBalance", "Value": "Utility Account|KES|0.00|0.00|0.00|0.00"},
+                                                                    {"Key": "Amount", "Value": r["amount"]},
+                                                                    {"Key": "TransCompletedTime", "Value": "20261129120000"},
+                                                                    {"Key": "OriginalTransactionID", "Value": r["receipt"]},
+                                                                    {"Key": "Charge", "Value": 0}]} if ok else None}}
+
     @app.post("/_control/outcome")
     async def set_outcome(request: Request):
         b = await request.json()
@@ -101,7 +144,7 @@ def make_app() -> FastAPI:
 
     @app.post("/_control/reset")
     async def reset():
-        pushes.clear(), outcome.clear(), calls.clear()
+        pushes.clear(), outcome.clear(), calls.clear(), reversals.clear()
         return {"ok": True}
 
     @app.get("/_control/calls")

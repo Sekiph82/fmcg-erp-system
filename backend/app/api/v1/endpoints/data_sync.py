@@ -26,6 +26,13 @@ from app.services import m50_sync_registry as reg
 from app.services import pat_service as pats
 
 router = APIRouter()
+
+
+async def _bust_overview():
+    """Yield dependency: after any mutating call finishes, drop the cached overview (M52 response cache)."""
+    yield
+    from app.core.response_cache import invalidate
+    invalidate("data_sync.overview")
 public = APIRouter()
 
 
@@ -68,7 +75,12 @@ def _run(r: SyncRun) -> dict:
 
 @router.get("")
 async def overview(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
-    _reader(current_user)
+    _reader(current_user)    # the permission gate runs on every request; only the user-independent payload below is cached
+    from app.core.response_cache import cached   # M52: user-independent; shared per company for a few seconds, busted by every mutating call below
+    return await cached("data_sync.overview", lambda: _overview(db), ttl=5)
+
+
+async def _overview(db: AsyncSession):
     syncs = (await db.execute(select(SyncDefinition).order_by(SyncDefinition.name))).scalars().all()
     runs = (await db.execute(select(SyncRun).order_by(SyncRun.started_at.desc()).limit(30))).scalars().all()
     return {"targets": {k: {"key": v["key"], "fields": v["fields"], "required": v["required"], "mode": v.get("mode", "write"),
@@ -93,7 +105,7 @@ class SyncIn(BaseModel):
     options: dict = Field(default_factory=dict)       # custom_objects: {"custom_type": key}; associations: {"from": "contact"|"custom:<key>"}
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, dependencies=[Depends(_bust_overview)])
 async def create(body: SyncIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     _admin(current_user)
     try:
@@ -121,7 +133,7 @@ class MappingIn(BaseModel):
     delete_mode: Optional[Literal["ignore", "deactivate"]] = None
 
 
-@router.put("/{sid}/mapping")
+@router.put("/{sid}/mapping", dependencies=[Depends(_bust_overview)])
 async def new_version(sid: uuid.UUID, body: MappingIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     _admin(current_user)
     s = await db.get(SyncDefinition, sid)
@@ -149,7 +161,7 @@ class RunIn(BaseModel):
     full_snapshot: bool = True
 
 
-@router.post("/{sid}/run")
+@router.post("/{sid}/run", dependencies=[Depends(_bust_overview)])
 async def run(sid: uuid.UUID, body: RunIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     s = await db.get(SyncDefinition, sid)
     if s is None:
@@ -176,7 +188,7 @@ async def run(sid: uuid.UUID, body: RunIn, db: AsyncSession = Depends(get_db), c
     return _run(r)
 
 
-@router.post("/runs/{rid}/rollback")
+@router.post("/runs/{rid}/rollback", dependencies=[Depends(_bust_overview)])
 async def rollback(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     r = await db.get(SyncRun, rid)
     if r is None:
@@ -191,7 +203,7 @@ async def rollback(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_u
     return out
 
 
-@router.post("/runs/{rid}/replay")
+@router.post("/runs/{rid}/replay", dependencies=[Depends(_bust_overview)])
 async def replay(rid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     r = await db.get(SyncRun, rid)
     if r is None or not r.input:
@@ -284,12 +296,12 @@ async def _decide(pid: uuid.UUID, approve: bool, db, user, seen: Optional[str] =
     return _prop(p)
 
 
-@router.post("/proposals/{pid}/approve")
+@router.post("/proposals/{pid}/approve", dependencies=[Depends(_bust_overview)])
 async def approve_proposal(pid: uuid.UUID, body: ApproveIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     return await _decide(pid, True, db, current_user, body.payload_hash)
 
 
-@router.post("/proposals/{pid}/reject")
+@router.post("/proposals/{pid}/reject", dependencies=[Depends(_bust_overview)])
 async def reject_proposal(pid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     return await _decide(pid, False, db, current_user)
 
@@ -311,7 +323,7 @@ class ResolveIn(BaseModel):
     resolution: Literal["SOURCE", "ERP"]
 
 
-@router.post("/conflicts/{cid}/resolve")
+@router.post("/conflicts/{cid}/resolve", dependencies=[Depends(_bust_overview)])
 async def resolve_conflict(cid: uuid.UUID, body: ResolveIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     c = await db.get(SyncConflict, cid)
     if c is None:
@@ -327,7 +339,7 @@ async def resolve_conflict(cid: uuid.UUID, body: ResolveIn, db: AsyncSession = D
     return out
 
 
-@router.post("/{sid}/reconcile")
+@router.post("/{sid}/reconcile", dependencies=[Depends(_bust_overview)])
 async def reconcile(sid: uuid.UUID, body: RunIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     """Compare source rows with the ERP without writing anything."""
     s = await db.get(SyncDefinition, sid)

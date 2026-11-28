@@ -713,7 +713,8 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/portal-self/auth/activate", "POST"),            # one-time set-password token (stored as a digest)
     ("/portal-self/auth/signup-request", "POST"),      # shop asks for an account (rate-limited per address; staff approve)
     ("/portal-self/auth/logout", "POST"),
-    ("/integrations/mpesa/callback", "POST"),        # Safaricom Daraja callbacks (shared-secret token)
+    ("/integrations/mpesa/callback", "POST"),
+    ("/integrations/mpesa/reversal-result", "POST"),   # Daraja Reversal result/timeout (shared-secret token + our own CheckoutRequestID)        # Safaricom Daraja callbacks (shared-secret token)
     ("/sales/mpesa/callback", "POST"),
     ("/moto-sales/mpesa/callback", "POST"),
     ("/whatsapp/webhook", "GET"),                    # Meta verify-token handshake
@@ -781,6 +782,7 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/public/pay/{token}/card", "POST"),                  # M48.S01.T010 start hosted card checkout (Pesapal); amount bounded by open balance
     ("/public/card-ipn/pesapal", "GET"),                   # Pesapal IPN (unsigned): only re-queries GetTransactionStatus for our tracking ids
     ("/public/card-ipn/pesapal", "POST"),
+    ("/public/card-ipn/flutterwave", "POST"),                # M52 R-E22 Flutterwave v3 webhook: verif-hash header, re-verified through the API
     ("/public/card-ipn/return", "GET"),                    # payer return page; same verification
     ("/public/social/tiktok", "POST"),                     # TikTok-Signature HMAC, 300 s window, replay ignored (M48.S01.T005)
     ("/public/esign/docusign", "POST"),                    # DocuSign Connect HMAC over raw body, replay-keyed (M48.S01.T009)
@@ -855,6 +857,20 @@ def _split_public_routes(router: APIRouter, prefix: str) -> tuple[APIRouter, API
     return public, protected
 
 
+# M52 SE-2: every public router gets the shared limiter (per client address, per module prefix). The only exemption is the
+# liveness probe (monitors poll it from one address; it touches no data). Signed provider callbacks are limited too: the
+# quota is per address and generous, a flood is what it must stop. Keep this list in step with the SE-2 sweep test.
+PUBLIC_RATE_LIMIT_PER_MIN = 600
+PUBLIC_RATE_LIMIT_EXEMPT_PREFIXES = frozenset({"/health"})
+
+
+def _public_limiter_deps(route_prefix: str) -> list:
+    if route_prefix in PUBLIC_RATE_LIMIT_EXEMPT_PREFIXES:
+        return []
+    from app.core.rate_limit import limit_dep
+    return [Depends(limit_dep(f"public:{route_prefix or '/'}", PUBLIC_RATE_LIMIT_PER_MIN))]
+
+
 def _register_routes(
     api_router: APIRouter,
     definitions: Iterable[ModuleDefinition | EndpointRouteDefinition],
@@ -875,7 +891,8 @@ def _register_routes(
             tags = getattr(definition, "tags", (definition.key,))
             if getattr(definition, "external_realm", False):
                 api_router.include_router(endpoint_module.public, prefix=definition.route_prefix, tags=list(tags),
-                                          dependencies=[Depends(public_scope_dependency)])
+                                          dependencies=[*_public_limiter_deps(definition.route_prefix),
+                                                        Depends(public_scope_dependency)])
                 api_router.include_router(router, prefix=definition.route_prefix, tags=list(tags))
                 diagnostics.append({"module": definition.key, "status": "registered"})
                 continue
@@ -884,7 +901,8 @@ def _register_routes(
             public, protected = _split_public_routes(router, definition.route_prefix)
             if public.routes:   # M52.S01.T017: no staff session: bypass for the token/slug lookup, then pinned to the found row's company
                 api_router.include_router(public, prefix=definition.route_prefix, tags=list(tags),
-                                          dependencies=[Depends(public_scope_dependency)])
+                                          dependencies=[*_public_limiter_deps(definition.route_prefix),
+                                                        Depends(public_scope_dependency)])
             from app.core.route_guard import MODULE_GUARDS, READ_EXTRA, has_own_check, has_record_check, module_guard
             mods = MODULE_GUARDS.get(definition.route_prefix)
             if mods:  # routes without their own permission check get the module baseline; order is kept

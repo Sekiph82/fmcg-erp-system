@@ -608,6 +608,12 @@ async def sales_analytics(
     days: int = Query(30, ge=7, le=90),
     db: AsyncSession = Depends(get_db),
 ):
+    # M52: ~12 aggregate queries (0.9 s at 250k orders); the result does not depend on the caller, so share it per company for a few seconds
+    from app.core.response_cache import cached
+    return await cached("analytics.sales", lambda: _sales_analytics(days, db), days)
+
+
+async def _sales_analytics(days: int, db: AsyncSession):
     from app.models.sales import (
         SalesOrder, SOStatus, Invoice, InvoiceStatus,
         Shipment, ShipmentStatus, Customer, CustomerChannel,

@@ -204,6 +204,36 @@ async def _query_stk_status(checkout_request_id: str) -> Dict[str, Any]:
         return {"error": str(exc)}
 
 
+# ── Reversal (refund of a completed C2B payment) ─────────────────────────────
+
+async def _reversal_request(receipt: str, amount: int, remarks: str, result_url: str, timeout_url: str) -> Dict[str, Any]:
+    """Daraja Reversal API: POST /mpesa/reversal/v1/request {Initiator, SecurityCredential, CommandID "TransactionReversal",
+    TransactionID (the receipt), Amount, ReceiverParty (our shortcode), RecieverIdentifierType "11" (sic, Daraja's spelling),
+    ResultURL, QueueTimeOutURL, Remarks, Occasion} -> {OriginatorConversationID, ConversationID, ResponseCode "0", ResponseDescription}.
+    The outcome arrives later on ResultURL. Returns the JSON, or {"error": ...} when Daraja could not be asked / refused."""
+    access_token = await _get_access_token()
+    if not access_token:
+        return {"error": "token unavailable"}
+    payload = {"Initiator": settings.MPESA_INITIATOR_NAME, "SecurityCredential": settings.MPESA_SECURITY_CREDENTIAL,
+               "CommandID": "TransactionReversal", "TransactionID": receipt, "Amount": amount,
+               "ReceiverParty": settings.MPESA_SHORTCODE, "RecieverIdentifierType": "11", "ResultURL": result_url,
+               "QueueTimeOutURL": timeout_url, "Remarks": remarks[:100], "Occasion": ""}
+    try:
+        async with provider_client(timeout=30.0) as client:
+            resp = await client.post(f"{settings.MPESA_BASE_URL}/mpesa/reversal/v1/request", json=payload,
+                                     headers={"Authorization": f"Bearer {access_token}"})
+        try:
+            body = resp.json()
+        except ValueError:
+            return {"error": f"HTTP {resp.status_code}, not JSON"}
+        if resp.status_code >= 400:
+            return {"error": body.get("errorMessage") or f"HTTP {resp.status_code}", "errorCode": body.get("errorCode")}
+        return body
+    except httpx.HTTPError as exc:
+        logger.error("Reversal request failed: %s", type(exc).__name__)
+        return {"error": type(exc).__name__, "unknown_outcome": True}
+
+
 # ── Public API ────────────────────────────────────────────────────────────────
 
 async def initiate_payment(

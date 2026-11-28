@@ -4,7 +4,7 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Optional, List
 
-from sqlalchemy import select, func, and_, or_
+from sqlalchemy import select, func, and_, or_, cast, String
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -146,8 +146,15 @@ async def get_records(
     skip: int = 0,
     limit: int = 100,
     extra: Optional[dict] = None,
+    cf_field: Optional[str] = None,
+    cf_value: Optional[str] = None,
 ):
     q = select(CRMRecord).options(selectinload(CRMRecord.stage))
+    if cf_field and cf_value not in (None, ""):      # M52 CRM-2: filter by a custom field (definition.filterable_flag decides)
+        from app.models.custom_fields import EntityType
+        from app.services import custom_fields_service as cfs
+        ids = await cfs.entity_ids_matching(db, EntityType.CRM_RECORD, cf_field, cf_value)
+        q = q.where(cast(CRMRecord.id, String).in_(ids))
     if record_type:
         q = q.where(CRMRecord.record_type == record_type)
     if status:
@@ -170,6 +177,15 @@ async def get_records(
     q = q.order_by(CRMRecord.created_at.desc()).offset(skip).limit(limit)
     result = await db.execute(q)
     return result.scalars().all()
+
+
+BULK_EDIT_FIELDS = ("assigned_rep_id", "temperature", "territory_id", "next_action_date", "sales_team_id")   # no stage: stage moves have gates/approvals
+
+
+async def get_records_locked(db: AsyncSession, ids: list) -> list:
+    """M52 CRM-5: the records, row-locked in id order (no deadlock between two bulk edits), for an all-or-nothing change."""
+    q = select(CRMRecord).where(CRMRecord.id.in_(ids)).order_by(CRMRecord.id).with_for_update().execution_options(populate_existing=True)
+    return list((await db.execute(q)).scalars().all())
 
 
 async def get_record(db: AsyncSession, record_id: str) -> Optional[CRMRecord]:

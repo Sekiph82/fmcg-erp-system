@@ -19,7 +19,7 @@ from typing import Optional
 from app.services import mpesa_daraja_service as _daraja
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.sales import (
@@ -226,11 +226,17 @@ async def recalculate_payment_status(db: AsyncSession, so: SalesOrder, so_total:
     )
     completed = list(paid_result.scalars().all())
     total_paid = sum(t.amount for t in completed)
+    from app.models.m52_payments import MpesaReversal   # M52 R-E22: money Safaricom has reversed no longer counts as paid
+    reversed_amt = (await db.execute(select(func.coalesce(func.sum(MpesaReversal.amount), 0)).where(
+        MpesaReversal.mpesa_transaction_id.in_([t.id for t in completed] or [None]), MpesaReversal.status == "COMPLETED"))).scalar_one()
+    total_paid -= Decimal(reversed_amt)
 
     if total_paid >= so_total - Decimal("0.005"):
         so.payment_status = SOPaymentStatus.PAID
     elif total_paid > 0:
         so.payment_status = SOPaymentStatus.PARTIALLY_PAID
+    elif reversed_amt:
+        so.payment_status = SOPaymentStatus.PENDING
     await db.flush()
 
 

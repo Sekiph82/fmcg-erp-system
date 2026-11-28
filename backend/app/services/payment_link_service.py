@@ -88,13 +88,15 @@ async def public_view(db: AsyncSession, link: PaymentLink) -> dict:
     from app.services import card_payment_service as cards
     inv = await db.get(Invoice, link.invoice_id)
     cust = await db.get(Customer, inv.customer_id)
+    card_provider = await cards.active_provider(db)          # Pesapal or Flutterwave, whichever the company has set up
     receipts = list((await db.execute(select(PaymentLinkAttempt.receipt, PaymentLinkAttempt.amount, PaymentLinkAttempt.status)
                                       .where(PaymentLinkAttempt.link_id == link.id,
                                              PaymentLinkAttempt.status.in_(("SETTLED", "TEST_SETTLED"))))).all())
     return {"invoice_no": inv.invoice_no, "customer": cust.name if cust else None, "currency": link.currency,
             "amount_due": str(await open_balance(db, inv)), "status": link.status, "allow_partial": link.allow_partial,
             "expires_at": link.expires_at.isoformat(),
-            "providers": {"mpesa": "LIVE" if settings.MPESA_CONFIGURED else "SIMULATED (no real money)", "card": cards.mode(await cards.config(db))},
+            "providers": {"mpesa": "LIVE" if settings.MPESA_CONFIGURED else "SIMULATED (no real money)", "card": cards.mode(await cards.config(db, provider=card_provider)),
+                          "card_provider": card_provider},
             "receipts": [{"receipt": r, "amount": str(a), "test": s == "TEST_SETTLED"} for r, a, s in receipts]}
 
 

@@ -422,10 +422,73 @@ async def readback(db: AsyncSession, acct: AdAccount, root: AdCampaignNode, node
             body, _ = await send(ADAPTERS[acct.provider], b.read(n.level, n.provider_id, ctx(acct, root, nodes, n)), safe=True)
             info = b.parse_read(n.level, body, ctx(acct, root, nodes, n))
             n.provider_status, n.last_read_at = (str(info.get("status") or "")[:60] or None), datetime.now(timezone.utc)
+            rv = info.get("review")
+            if rv and rv["state"] in ("REJECTED", "WARNING"):      # M52 R-B8: the provider's own reason, kept on the node
+                n.last_error = f"Provider review {rv['state']}: {rv.get('reason') or 'no reason returned'}"[:500]
+            elif n.last_error and n.last_error.startswith("Provider review "):
+                n.last_error = None
             out[n.level] = info
         except (AdsError, EgressBlocked) as e:
             n.last_error = str(e)[:500]
     return out
+
+
+REVIEW_POLLS, REVIEW_DELAY = 6, 5.0          # tests set REVIEW_DELAY = 0
+ASSET_POLLS, ASSET_DELAY = 6, 5.0            # tests set ASSET_DELAY = 0
+
+
+async def poll_review(db: AsyncSession, root: AdCampaignNode, acct: AdAccount, user) -> dict:
+    """Read the ads back until the provider's review reaches a final state (OK / WARNING / REJECTED) or the polls run
+    out (then PENDING: ask again later). The rejection reason is stored on the ad node and shown in the UI."""
+    import asyncio
+    async with root_lock(db, root):
+        await db.refresh(root)
+        require_member(user, await control(db, acct))
+        nodes = await nodes_of(db, root)
+        if not all(n.provider_id for n in nodes):
+            raise Refused(409, "The campaign is not fully created on the provider yet.")
+        rv, polls = {"state": "UNKNOWN", "reason": "Nothing was read back (offline simulation or provider unreachable)."}, 0
+        for polls in range(1, REVIEW_POLLS + 1):
+            info = await readback(db, acct, root, nodes)
+            rv = (info.get("AD") or {}).get("review") or rv
+            await db.commit()
+            if rv["state"] != "PENDING":
+                break
+            if polls < REVIEW_POLLS and REVIEW_DELAY:
+                await asyncio.sleep(REVIEW_DELAY)
+        audit(db, user, "ads.campaign.review_polled", root.id, {"state": rv["state"], "polls": polls})
+        await db.commit()
+        return {"review": rv, "polls": polls}
+
+
+async def upload_asset(db: AsyncSession, acct: AdAccount, user, kind: str, payload: dict) -> dict:
+    """Start an async creative asset (video upload / sponsored LinkedIn post). No spend; member + marketing.edit only."""
+    from app.services import ads_creatives as cr
+    require_member(user, await control(db, acct))
+    if cr.ASSET_KINDS.get(kind) != acct.provider:
+        raise Refused(422, f"Asset kind {kind} does not belong to a {acct.provider} account.")
+    problems = cr.asset_problems(kind, payload)
+    if problems:
+        raise Refused(422, " ".join(problems))
+    g = gate(acct, await control(db, acct))
+    if g["transport"] == "offline":
+        ref, sim = f"SIM-ASSET-{uuid.uuid4().hex[:12]}", True
+    else:
+        ref, sim = await cr.create_asset(acct.provider, kind, acct.external_id, payload), False
+    audit(db, user, "ads.asset.started", None, {"kind": kind, "provider": acct.provider, "ref": ref, "simulated": sim})
+    return {"kind": kind, "ref": ref, "state": "READY" if sim else "PROCESSING", "simulated": sim, "mode": g["mode"]}
+
+
+async def asset_status(db: AsyncSession, acct: AdAccount, user, kind: str, ref: str) -> dict:
+    """Poll a started asset to READY / FAILED (or PROCESSING when the polls run out)."""
+    from app.services import ads_creatives as cr
+    require_member(user, await control(db, acct))
+    if cr.ASSET_KINDS.get(kind) != acct.provider:
+        raise Refused(422, f"Asset kind {kind} does not belong to a {acct.provider} account.")
+    if ref.startswith("SIM-ASSET-"):
+        return {"kind": kind, "ref": ref, "state": "READY", "detail": "simulated, nothing was sent"}
+    st = await cr.poll_asset(acct.provider, kind, acct.external_id, ref, ASSET_POLLS, ASSET_DELAY)
+    return {"kind": kind, "ref": ref, **st}
 
 
 def _confirmed_active(provider: str, info: dict) -> bool:

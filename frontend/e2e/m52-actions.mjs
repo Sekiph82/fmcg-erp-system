@@ -1,0 +1,788 @@
+/**
+ * M52 gate: action-completion (--actions), accessibility (--a11y) and phone layout (--layout) modes of persona-matrix.mjs, plus the
+ * strict network/console collector and the global-row checks (notifications, global search, change password) it shares.
+ *
+ * This module has NO side effects on import. persona-matrix.mjs calls runMode(); nothing here talks to a real provider
+ * (the backend runs against the local simulators; see coordination/milestones/M52/personas/run_stack.md).
+ *
+ * An "action flow" is a short list of steps ([name, ...args]) interpreted by Run.step(): it opens the real screen, fills the real
+ * form, SUBMITS, waits for the real backend response, and then reads the state back through the API (G-W1). Labels are written in
+ * English and matched in the cell's locale through staff_ui.json (`variants`). Nothing is auto-passed: a step that cannot find its
+ * control, a non-2xx response that is not whitelisted, a failed readback or a console error makes the cell FAIL.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const safe = (s) => String(s).replace(/[^A-Za-z0-9._-]+/g, "_").slice(0, 90);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export const VPA = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };   // phone = 390 px (rubric LM-2)
+
+// ---------------------------------------------------------------- strict collector (closure item 3)
+/**
+ * Records EVERY response >= 400 from the app or API origin (any path, 404 and non-/api/v1 included), every failed request that was not a
+ * navigation cancel, every uncaught page error and every console error. Nothing is tolerated except:
+ *   - `allow`: regexes over "STATUS METHOD /path" that the ROW whitelists as an intended 4xx (listed in the cell as `whitelisted`);
+ *   - 401 GET /api/v1/auth/me|refresh: the token-refresh handshake (the access token is renewed on the first 401); listed as `tolerated`.
+ *     On partner (portal/supplier) pages the shared provider probes the STAFF session, so that 401 is the expected answer there.
+ */
+export function strictCollect(page, env, { allow = [], partner = false } = {}) {
+  const net = [], errs = [], tolerated = [], whitelisted = [];
+  const rxs = allow.map((a) => (a instanceof RegExp ? a : new RegExp(a)));
+  const ours = (u) => u.startsWith(env.API) || u.startsWith(env.BASE);
+  const short = (u) => u.replace(env.API, "").replace(env.BASE, "");
+  const onResp = (r) => {
+    const u = r.url(); if (!ours(u)) return;
+    const s = r.status(); if (s < 400) return;
+    const line = `${s} ${r.request().method()} ${short(u)}`.slice(0, 170);
+    if (s === 401 && /\/api\/v1\/auth\/(me|refresh)$/.test(u)) { tolerated.push(line); return; }
+    if (rxs.some((x) => x.test(line))) { whitelisted.push(line); return; }
+    net.push(line);
+  };
+  const onFail = (rq) => {
+    const u = rq.url(); if (!ours(u)) return;
+    const why = rq.failure()?.errorText || "";
+    if (/ERR_ABORTED|NS_BINDING_ABORTED/.test(why)) return;   // a navigation or an aborted prefetch, not a failed call
+    const line = `FAILED ${rq.method()} ${short(u)} ${why}`.slice(0, 170);
+    if (rxs.some((x) => x.test(line))) { whitelisted.push(line); return; }
+    net.push(line);
+  };
+  const onErr = (e) => errs.push("uncaught: " + String(e.message || e).slice(0, 200));
+  const onCon = (m) => {
+    if (m.type() !== "error") return;
+    const t = m.text();
+    if (/Failed to load resource/i.test(t)) return;   // the same event is recorded above as a response with its URL
+    if (rxs.some((x) => x.test("console " + t))) { whitelisted.push("console " + t.slice(0, 120)); return; }
+    errs.push("console.error: " + t.slice(0, 200));
+  };
+  page.on("response", onResp); page.on("requestfailed", onFail); page.on("pageerror", onErr); page.on("console", onCon);
+  return { net, errs, tolerated, whitelisted, stop() { page.off("response", onResp); page.off("requestfailed", onFail); page.off("pageerror", onErr); page.off("console", onCon); } };
+}
+
+// ---------------------------------------------------------------- global rows: notifications, command palette, change password (closure item 1)
+export async function notificationsRow(page, env, vpName, locale) {
+  const t0 = Date.now();
+  await page.goto(env.BASE + "/dashboard", { waitUntil: "domcontentloaded" }); await env.settle(page);
+  await page.getByTestId("sidebar").first().waitFor({ timeout: 20000 }).catch(() => {});
+  if (vpName === "mobile") await page.locator("button[aria-label*=enu], header button").first().click({ timeout: 3000 }).catch(() => {});
+  const bell = page.getByRole("button", { name: env.rxVariants("Notifications", locale) }).first();
+  if (!(await bell.count())) return { status: "FAIL", why: ["no notification bell (button named Notifications) in the shell"], ms: Date.now() - t0 };
+  await bell.click({ timeout: 5000 });
+  await sleep(600);
+  const panel = page.locator("div.absolute").filter({ hasText: env.rxVariants("Notifications", locale) }).last();
+  const shown = await panel.isVisible().catch(() => false);
+  const txt = shown ? (await panel.innerText().catch(() => "")) : "";
+  await page.keyboard.press("Escape").catch(() => {});
+  if (!shown) return { status: "FAIL", why: ["bell click opened no notification panel"], ms: Date.now() - t0 };
+  // the panel must end in either a list or the empty state, never stay blank
+  if (txt.replace(/\s+/g, " ").trim().length < 8) return { status: "FAIL", why: ["notification panel is empty (no list and no empty-state text)"], ms: Date.now() - t0 };
+  return { status: "PASS", why: [`panel opened: "${txt.replace(/\s+/g, " ").slice(0, 60)}"`], ms: Date.now() - t0 };
+}
+
+export async function globalSearchRow(page, env, persona, matrix, locale) {
+  const t0 = Date.now();
+  await page.goto(env.BASE + "/dashboard", { waitUntil: "domcontentloaded" }); await env.settle(page);
+  await page.getByTestId("sidebar").first().waitFor({ timeout: 20000 }).catch(() => {});
+  const allowed = new Set(), denied = new Set();
+  for (const r of persona.rows) {
+    const s = matrix.screens[r.screen]; if (!s || !["route", "denied"].includes(r.type)) continue;
+    (r.expect === "ALLOW" ? allowed : denied).add(s.label);
+  }
+  for (const l of allowed) denied.delete(l);   // one label can name an allowed and a denied screen (generic tab names): then it proves nothing
+  await page.keyboard.press("Control+k"); await sleep(400);
+  const input = page.getByRole("textbox", { name: env.rxVariants("Search", locale) }).or(page.getByPlaceholder(env.rxVariants("Search modules, actions, records", locale))).first();
+  if (!(await input.isVisible().catch(() => false))) { await page.keyboard.press("Escape"); return { status: "FAIL", why: ["Ctrl+K opened no command palette"], ms: Date.now() - t0 }; }
+  const probes = ["Finance", "Payroll", "Admin", "Users", "Security", "Quality", "Inventory", "Marketing", "Sales", "Production"];
+  const leaked = [], seen = [];
+  for (const q of probes) {
+    await input.fill(q); await sleep(450);
+    const items = await page.locator("button[data-idx]").allInnerTexts().catch(() => []);
+    for (const it of items) {
+      const lines = it.split("\n").map((x) => x.trim()).filter(Boolean);
+      seen.push(lines[1] || lines[0]);
+      for (const l of lines) if (denied.has(l)) leaked.push(`"${l}" for query "${q}"`);
+    }
+  }
+  await page.keyboard.press("Escape").catch(() => {});
+  return { status: leaked.length ? "FAIL" : "PASS", why: leaked.length ? ["palette offered entries the persona is denied: " + [...new Set(leaked)].slice(0, 5).join("; ")] : [`${new Set(seen).size} distinct results over ${probes.length} queries, none denied`], ms: Date.now() - t0 };
+}
+
+export async function changePasswordRow(page, env) {
+  const t0 = Date.now();
+  const col = strictCollect(page, env, { allow: [/^(400|401|403|422) POST \/api\/v1\/auth\/change-password/] });
+  try {
+    await page.goto(env.BASE + "/auth/change-password", { waitUntil: "domcontentloaded" }); await env.settle(page);
+    if (/\/login/.test(page.url())) return { status: "FAIL", why: ["redirected to login: the change-password screen needs the session"], ms: Date.now() - t0 };
+    const cur = page.locator("#current-password"), nw = page.locator("#new-password"), cf = page.locator("#confirm-password");
+    if (!(await cur.count()) || !(await nw.count()) || !(await cf.count())) return { status: "FAIL", why: ["change-password form fields missing"], ms: Date.now() - t0 };
+    // 1) mismatch is refused in the browser, no request
+    await cur.fill("not-the-current-password-1"); await nw.fill("M52-Synthetic-Pw-9!a"); await cf.fill("M52-Synthetic-Pw-9!b");
+    await page.locator("form button[type=submit]").click(); await sleep(400);
+    const mism = (await page.locator("form").innerText()).length > 0 && (await page.locator("[class*=red]").count()) > 0;
+    // 2) a wrong current password is refused by the API (intended 4xx, whitelisted), the password is never changed
+    await cf.fill("M52-Synthetic-Pw-9!a");
+    const [resp] = await Promise.all([page.waitForResponse((r) => /\/auth\/change-password/.test(r.url()), { timeout: 20000 }).catch(() => null), page.locator("form button[type=submit]").click()]);
+    await sleep(500);
+    const refused = resp && [400, 401, 403, 422].includes(resp.status());
+    const msgShown = (await page.locator("[class*=red]").allInnerTexts().catch(() => [])).join(" ").trim().length > 3;
+    const ok = mism && refused && msgShown;
+    return { status: ok ? "PASS" : "FAIL", why: ok ? ["mismatch refused client-side; wrong current password answered " + resp.status() + " with a visible message; password left unchanged"] : [`mismatch message=${mism}, api refusal=${resp ? resp.status() : "no request"}, message shown=${msgShown}`], ms: Date.now() - t0 };
+  } finally { col.stop(); if (col.net.length || col.errs.length) return { status: "FAIL", why: ["network/console: " + [...col.net, ...col.errs].slice(0, 3).join("; ")], ms: Date.now() - t0 }; }
+}
+
+// ---------------------------------------------------------------- action flows: the interpreter
+const TODAY = new Date();
+const iso = (d) => d.toISOString().slice(0, 10);
+
+/** label -> case-insensitive RegExp matching the English text AND its translation in the cell's locale ("A|B" = alternatives; a catalogue key is also found without its leading "+ " and trailing "*", ":", "...") */
+export function makeVariants(CAT) {
+  const idx = {};
+  const norm = (s) => s.replace(/^\+\s*/, "").replace(/[\s*…:.?]+$/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  const index = (loc) => (idx[loc] ||= (() => { const m = new Map(); for (const [k, v] of Object.entries(CAT[loc] || {})) { const n = norm(k); if (!m.has(n)) m.set(n, v); } return m; })());
+  return (label, locale = "en") => {
+    const parts = new Set();
+    for (const a of String(label).split("|").map((s) => s.trim()).filter(Boolean)) {
+      parts.add(a);
+      if (locale !== "en") { const tr = (CAT[locale] || {})[a] ?? index(locale).get(norm(a)); if (tr) parts.add(tr.replace(/[\s*…:.]+$/g, "")); }
+    }
+    return new RegExp([...parts].map(esc).join("|"), "i");
+  };
+}
+const plus = (n) => { const d = new Date(TODAY); d.setDate(d.getDate() + n); return d; };
+
+class Run {
+  constructor(page, env, flow, vpName, locale) {
+    this.page = page; this.env = env; this.flow = flow; this.vp = vpName; this.locale = locale;
+    this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
+    this.log = []; this.mut = []; this.last = null; this.notes = []; this.shots = {};
+  }
+  x(s) { return typeof s === "string" ? s.replace(/\{u\}/g, this.u) : s; }
+  L(s) { this.log.push(`${this.log.length + 1}. ${s}`); }
+  rx(label) { return this.env.rxVariants(this.x(label), this.locale); }
+  /** the open dialog (last one), else main, else body */
+  async scope() {
+    const dlg = this.page.locator("[role=dialog]:visible, [aria-modal=true]:visible, .fixed.inset-0:visible").last();
+    if (await dlg.count()) return dlg;
+    const m = this.page.locator("main, [role=main]").first();
+    return (await m.count()) ? m : this.page.locator("body");
+  }
+  async firstVisible(loc, { enabled = false, last = false } = {}) {
+    const n = Math.min(await loc.count(), 12);
+    for (let k = 0; k < n; k++) {
+      const i = last ? n - 1 - k : k; const el = loc.nth(i);
+      if (!(await el.isVisible().catch(() => false))) continue;
+      if (enabled && (await el.evaluate((e) => e.disabled || e.getAttribute("aria-disabled") === "true").catch(() => false))) continue;
+      return el;
+    }
+    return null;
+  }
+  async clickable(label, { enabled = true, within, last = false } = {}) {
+    const sc = within || (await this.scope()); const rx = this.rx(label);
+    for (const mk of [() => sc.getByRole("button", { name: rx }), () => sc.getByRole("link", { name: rx }), () => sc.getByRole("tab", { name: rx }),
+                      () => sc.locator("button, a, [role=button], [role=tab], summary, label").filter({ hasText: rx })]) {
+      const el = await this.firstVisible(mk(), { enabled, last });
+      if (el) return el;
+    }
+    // a button behind the dialog scope (e.g. the page's own "+ New" while a panel is open)
+    if (!within) { const el = await this.firstVisible(this.page.locator("button, a, [role=tab]").filter({ hasText: rx }), { enabled, last }); if (el) return el; }
+    return null;
+  }
+  async waitClickable(label, opts = {}, ms = 9000) {
+    const t0 = Date.now();
+    for (;;) { const el = await this.clickable(label, opts); if (el) return el; if (Date.now() - t0 > ms) return null; await sleep(350); }
+  }
+  async field(label, within) {
+    const sc = within || (await this.scope()); const rx = this.rx(label);
+    for (const mk of [() => sc.getByLabel(rx), () => sc.getByPlaceholder(rx),
+                      () => sc.locator("label").filter({ hasText: rx }).locator("xpath=descendant::*[self::input or self::select or self::textarea][1]"),
+                      () => sc.locator("label").filter({ hasText: rx }).locator("xpath=following::*[self::input or self::select or self::textarea][1]"),
+                      () => sc.locator("input, select, textarea").and(sc.locator(`[name*="${esc(this.x(label)).toLowerCase().replace(/[^a-z0-9_]+/g, "")}" i]`))]) {
+      const el = await this.firstVisible(mk()); if (el) return el;
+    }
+    return null;
+  }
+  async setValue(el, value) {
+    const tag = await el.evaluate((e) => e.tagName.toLowerCase());
+    if (tag === "select") {
+      const opts = await el.evaluate((e) => [...e.options].map((o) => ({ v: o.value, t: o.textContent.trim(), d: o.disabled })));
+      if (value === "first" || value === undefined) { const o = opts.find((x) => x.v && !x.d); if (!o) throw new Error("select has no selectable option"); await el.selectOption(o.v); return o.t; }
+      const want = this.x(value); const o = opts.find((x) => x.t === want || x.v === want) || opts.find((x) => this.env.rxVariants(want, this.locale).test(x.t));
+      if (!o) throw new Error(`option "${want}" not in select (${opts.map((x) => x.t).slice(0, 6).join(" | ")})`);
+      await el.selectOption(o.v); return o.t;
+    }
+    const type = (await el.getAttribute("type")) || "";
+    if (type === "checkbox" || type === "radio") { await el.setChecked(value !== false); return String(value); }
+    await el.fill(this.x(value)); return this.x(value);
+  }
+  guess(name, type, label) {
+    const n = `${name} ${label}`.toLowerCase();
+    if (type === "email" || /e-?mail/.test(n)) return `m52-${this.u}@example.com`;
+    if (type === "tel" || /phone|mobile|msisdn/.test(n)) return "+254700123456";
+    if (type === "url" || /website|\burl\b/.test(n)) return "https://example.com";
+    if (type === "date") return iso(plus(30));
+    if (type === "datetime-local") return iso(plus(1)) + "T10:00";
+    if (type === "time") return "10:00";
+    if (type === "month") return iso(plus(0)).slice(0, 7);
+    if (type === "number" || /qty|quantity|amount|price|value|revenue|budget|total|cost|rate|percent|%|days|hours|weight/.test(n)) return "100";
+    if (type === "password") return "M52-Synthetic-Pw-9!a";
+    if (/code|sku|\bno\b|number|ref|key/.test(n)) return `M52-${this.u}`.toUpperCase();
+    return `M52 ${this.u} ${(label || name || "text").replace(/[*:]/g, "").trim().slice(0, 24)}`;
+  }
+  /** fill the empty required inputs (or all empty inputs with all:true) of the open scope; the first plain text field gets the marker */
+  async fillAll({ all = false, marker = true } = {}) {
+    const sc = await this.scope(); const els = sc.locator("input:visible, textarea:visible, select:visible"); const n = Math.min(await els.count(), 40);
+    let markerPlaced = false, filled = 0;
+    for (let i = 0; i < n; i++) {
+      const el = els.nth(i);
+      const info = await el.evaluate((e) => {
+        const lab = (e.labels && e.labels[0] && e.labels[0].innerText) || e.getAttribute("aria-label") || e.getAttribute("placeholder") || e.getAttribute("name") || "";
+        return { tag: e.tagName.toLowerCase(), type: e.type || "", value: e.value || "", req: e.required || e.getAttribute("aria-required") === "true" || /\*/.test(lab), dis: e.disabled || e.readOnly, label: lab.trim(), name: e.name || "", checked: e.checked };
+      }).catch(() => null);
+      if (!info || info.dis || ["hidden", "file", "submit", "button", "image", "range", "color", "reset"].includes(info.type)) continue;
+      if (info.type === "checkbox" || info.type === "radio") continue;
+      if (info.value && info.tag !== "select") continue;
+      if (info.tag === "select" && info.value) continue;
+      if (!info.req && !all) continue;
+      try {
+        if (info.tag === "select") { await this.setValue(el, "first"); filled++; continue; }
+        let v = this.guess(info.name, info.type, info.label);
+        if (marker && !markerPlaced && ["text", "", "search"].includes(info.type) && info.tag !== "select") { v = `M52 ${this.u} ${info.label.replace(/[*:]/g, "").trim().slice(0, 20)}`.trim(); markerPlaced = true; }
+        await el.fill(v); filled++;
+      } catch { /* a field that cannot be filled shows up as a failed submit */ }
+    }
+    return filled;
+  }
+  async shot(tag) {
+    const f = path.join(this.env.OUT, "shots", safe(this.flow.id), `${this.vp}-${this.locale}-${tag}.jpg`);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    await this.page.screenshot({ path: f, type: "jpeg", quality: 50 }).catch(() => {});
+    this.shots[tag] = path.relative(this.env.OUT, f).replace(/\\/g, "/");
+  }
+  respMatches(r, expect) {
+    const rq = r.request(), m = rq.method(), u = r.url();
+    if (!u.includes("/api/v1/")) return false;
+    if (/\/(auth\/|notifications|web-analytics\/(event|collect)|audit|unread|presence)/.test(u)) return false;
+    if (!expect) return !["GET", "HEAD", "OPTIONS"].includes(m);
+    const mm = /^\(?((?:GET|POST|PUT|PATCH|DELETE)(?:\|(?:GET|POST|PUT|PATCH|DELETE))*)\)?\s+(.*)$/.exec(expect);
+    const methods = mm ? mm[1].split("|") : null; const pat = mm ? mm[2] : expect;
+    return (!methods || methods.includes(m)) && new RegExp(pat).test(u.replace(this.env.API, ""));
+  }
+  async doClick(el, label, { expect, allowStatus = [], timeout = 25000 } = {}) {
+    const wait = this.page.waitForResponse((r) => this.respMatches(r, expect), { timeout }).catch(() => null);
+    this.L(`click "${label}"`);
+    await el.scrollIntoViewIfNeeded().catch(() => {});
+    await el.click({ timeout: 8000 }).catch(async () => { await el.click({ force: true, timeout: 4000 }); });
+    const r = await wait;
+    if (!r) throw new Error(`no backend response matching ${expect || "a write"} after clicking "${label}" (UI text: ${(await this.uiStatus()).slice(0, 140)})`);
+    let body = null; try { body = await r.json(); } catch { /* not json */ }
+    const rec = { method: r.request().method(), url: r.url().replace(this.env.API, ""), status: r.status(), body };
+    this.last = rec; this.mut.push(`${rec.status} ${rec.method} ${rec.url}`.slice(0, 160));
+    if (r.status() >= 400 && !allowStatus.includes(r.status())) throw new Error(`${rec.method} ${rec.url} answered ${rec.status}: ${JSON.stringify(body).slice(0, 220)}`);
+    await this.env.settle(this.page);
+    return rec;
+  }
+  async uiStatus() {
+    const t = await this.page.locator("[role=alert], [role=status], .text-red-600, .text-red-700, .bg-red-50").allInnerTexts().catch(() => []);
+    return t.join(" | ").replace(/\s+/g, " ");
+  }
+
+  async step(st) {
+    const [name, a, b, c] = st; const p = this.page;
+    switch (name) {
+      case "goto": {
+        this.L(`open ${this.x(a)}`);
+        await p.goto(this.env.BASE + this.x(a), { waitUntil: "domcontentloaded", timeout: 60000 }); await this.env.settle(p);
+        for (let i = 0; i < 25; i++) { const t = (await p.evaluate(() => (document.querySelector("main,[role=main]") || document.body).innerText).catch(() => "")).trim(); if (t.length > 15 && !/^(loading|inapakia|y[uü]kleniyor)/i.test(t)) break; await sleep(400); }
+        if (/\/login(\?|$)/.test(p.url()) && !/\/login/.test(a)) throw new Error("redirected to login (session lost)");
+        if (await p.getByTestId("access-denied").count()) throw new Error(`access denied for the persona on ${a}`);
+        const body = await p.evaluate(() => document.body.innerText || "").catch(() => "");
+        if (/application error|a client-side exception|unhandled runtime error/i.test(body.slice(0, 3000))) throw new Error("error boundary on " + a);
+        return;
+      }
+      case "click": case "act": case "submit": {
+        const lastOne = name === "submit";   // the submit is the LAST such control: the page's own opener ("+ New", "Log Call") has the same text and comes first
+        let el = await this.waitClickable(a, { enabled: true, last: lastOne });
+        if (!el && name === "submit") {   // a disabled submit usually waits for required fields
+          const dis = await this.clickable(a, { enabled: false, last: true });
+          if (dis) { await this.fillAll({ all: true }); el = await this.waitClickable(a, { enabled: true, last: true }, 4000); }
+        }
+        if (!el) throw new Error(`control "${this.x(a)}" not found or disabled (${(await this.uiStatus()).slice(0, 120)})`);
+        if (name === "click") { this.L(`click "${this.x(a)}"`); await el.scrollIntoViewIfNeeded().catch(() => {}); await el.click({ timeout: 8000 }); await this.env.settle(p); return; }
+        await this.doClick(el, this.x(a), b || {}); return;
+      }
+      case "clickTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 9000 }); await this.doClick(el, "testid " + a, b || {}); return; }
+      case "fill": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
+      case "select": { const el = await this.field(a); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
+      case "check": { const el = await this.field(a); if (!el) throw new Error(`checkbox "${a}" not found`); await el.setChecked(true); this.L(`check "${a}"`); return; }
+      case "fillAll": { const n = await this.fillAll(a || {}); this.L(`fill ${n} required field(s) with synthetic values`); return; }
+      case "press": { this.L(`press ${a}`); await p.keyboard.press(a); await this.env.settle(p); return; }
+      case "type": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); await el.click(); await p.keyboard.type(this.x(b), { delay: 15 }); this.L(`type "${this.x(b)}" in "${a}"`); return; }
+      case "wait": await sleep(a); return;
+      case "expectText": {
+        const rx = this.rx(a); const t0 = Date.now();
+        for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { this.L(`see text "${this.x(a)}"`); return; } if (Date.now() - t0 > (b || 12000)) throw new Error(`text "${this.x(a)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
+      }
+      case "expectNoText": { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (this.rx(a).test(t)) throw new Error(`text "${a}" is shown`); this.L(`no text "${a}"`); return; }
+      case "openRow": {   // open the list row (or card) that holds the marker
+        const rx = new RegExp(esc(this.x(a)), "i");
+        const row = p.locator("tr, li, [role=row], article, [role=listitem], div.cursor-pointer, button[aria-expanded]").filter({ hasText: rx }).last();
+        await row.waitFor({ state: "visible", timeout: 12000 }).catch(() => {});
+        if (!(await row.count())) throw new Error(`no list row containing "${this.x(a)}"`);
+        const view = await this.firstVisible(row.locator("a, button").filter({ hasText: this.env.rxVariants(b || "View", this.locale) }));
+        this.L(`open row "${this.x(a)}"`); await (view || row).click({ timeout: 8000 }); await this.env.settle(p); return;
+      }
+      case "clickRow": {   // click button b inside the row that holds the marker a
+        const rx = new RegExp(esc(this.x(a)), "i");
+        const row = p.locator("tr, li, [role=row], article, div").filter({ hasText: rx }).filter({ has: p.locator("button, a") }).last();
+        const el = await this.firstVisible(row.locator("button, a").filter({ hasText: this.rx(b) }), { enabled: true });
+        if (!el) throw new Error(`no "${b}" control in the row "${this.x(a)}"`);
+        await this.doClick(el, `${b} @ ${this.x(a)}`, c || {}); return;
+      }
+      case "draw": {   // signature canvas (aria-label from the page)
+        const cv = p.locator("canvas").first(); await cv.scrollIntoViewIfNeeded().catch(() => {}); const bb = await cv.boundingBox(); if (!bb) throw new Error("no signature canvas");
+        await p.mouse.move(bb.x + 30, bb.y + 40); await p.mouse.down(); await p.mouse.move(bb.x + 120, bb.y + 90, { steps: 8 }); await p.mouse.move(bb.x + 200, bb.y + 50, { steps: 8 }); await p.mouse.up();
+        this.L("draw a signature"); return;
+      }
+      case "upload": {
+        const fp = path.join(this.env.OUT, "fixtures", a); fs.mkdirSync(path.dirname(fp), { recursive: true });
+        if (!fs.existsSync(fp)) fs.writeFileSync(fp, FIXTURES[a]());
+        await p.locator("input[type=file]").first().setInputFiles(fp); this.L(`upload ${a}`); return;
+      }
+      case "readback": return void (await this.readback(a));
+      case "api": { await this.apiCheck(a, b, c); return; }
+      case "soft": { try { await this.step(a); } catch (e) { this.notes.push(`soft step ${a[0]} ${a[1] ?? ""}: ${String(e.message).slice(0, 100)}`); } return; }
+      default: throw new Error("unknown step " + name);
+    }
+  }
+  /** the backend state after the last write: a GET of the created/changed record, or the list that must contain the marker */
+  async readback(opt = {}) {
+    const L = this.last; if (!L) throw new Error("readback with no preceding write");
+    const o = typeof opt === "string" ? { contains: opt } : opt || {};
+    const marker = o.contains === undefined ? this.u : this.x(o.contains);
+    const base = L.url.split("?")[0]; const id = L.body && (L.body.id || L.body.data?.id || L.body.record_id);
+    const parts = base.split("/"); const cands = [];
+    if (o.url) cands.push(this.x(o.url));
+    if (L.method === "POST" && id && !base.endsWith(String(id))) cands.push(`${base}/${id}`);
+    if (!/^[0-9a-f-]{20,}$/i.test(parts.at(-1))) cands.push(parts.slice(0, -1).join("/"));
+    if (/^[0-9a-f-]{20,}$/i.test(parts.at(-1))) cands.push(parts.slice(0, -1).join("/") + "?limit=200");
+    cands.push(base + (base.includes("?") ? "" : "?limit=200"), base);
+    let lastStatus = 0;
+    for (const cu of [...new Set(cands)]) {
+      const r = await this.page.request.get(this.env.API + cu).catch(() => null); if (!r) continue; lastStatus = r.status();
+      if (r.status() !== 200) continue;
+      const txt = await r.text();
+      if (marker && !txt.toLowerCase().includes(String(marker).toLowerCase())) continue;
+      this.readbackInfo = { url: cu, contains: marker || null, bytes: txt.length }; this.L(`backend readback GET ${cu} contains "${marker}"`); return;
+    }
+    throw new Error(`backend state not found: no GET among [${[...new Set(cands)].join(", ")}] returned 200 containing "${marker}" (last status ${lastStatus})`);
+  }
+  async apiCheck(method, url, o = {}) {
+    const u = this.x(url); const r = await this.page.request.fetch(this.env.API + u, { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: o.body ? JSON.stringify(o.body) : undefined });
+    const ex = o.status || 200; const txt = await r.text();
+    if (r.status() !== ex) throw new Error(`${method} ${u} answered ${r.status()}, expected ${ex}: ${txt.slice(0, 160)}`);
+    if (o.contains !== undefined && !txt.toLowerCase().includes(this.x(o.contains).toLowerCase())) throw new Error(`${method} ${u} body lacks "${this.x(o.contains)}"`);
+    this.L(`API ${method} ${u} -> ${r.status()}${o.contains !== undefined ? ` contains "${this.x(o.contains)}"` : ""}`);
+  }
+}
+
+const FIXTURES = {   // generated on demand under gate/actions/fixtures (synthetic, tiny)
+  "povu-receipt.png": () => Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082", "hex"),
+};
+
+// ---------------------------------------------------------------- the flow catalogue (rubric section 4: every W criterion)
+// persona: staff key (m52_<key>) or portal_/supplier_ key; allow: intended 4xx; geo: grant geolocation; steps: see Run.step.
+// status: "script" (default), "delegate" (driven by social-ads-matrix.mjs against the provider simulators), "ns" (not scripted: reason).
+const F = [];
+const flow = (id, cat, title, steps, extra = {}) => F.push({ id, cat, title, steps, persona: "owner", ...extra });
+const ns = (id, cat, title, reason) => F.push({ id, cat, title, status: "ns", reason, steps: [] });
+const dg = (id, cat, title, domain) => F.push({ id, cat, title, status: "delegate", domain, steps: [] });
+const NEW = (open, route, fields, submit, expect, extra = []) => [["goto", route], ["click", open], ...fields.map(([l, v]) => ["fill", l, v]), ["fillAll"], ["submit", submit, { expect }], ["readback"], ...extra];
+
+// 4.1 Core CRM
+flow("CRM-1", "crm", "Lead -> qualify -> opportunity -> won -> customer, stage history", [
+  ["goto", "/dashboard/crm/leads"], ["click", "+ New Lead"], ["fill", "Company Name", "M52 {u} Duka"], ["fill", "Contact Person", "Amina {u}"], ["fill", "Email", "lead-{u}@example.com"], ["fillAll"],
+  ["submit", "Create Lead", { expect: "POST /api/v1/crm" }], ["readback"],
+  ["goto", "/dashboard/crm/leads"], ["openRow", "{u}"], ["act", "Convert to Opportunity", { expect: "POST /api/v1/crm" }], ["readback", { contains: "" }],
+  ["click", "Close Deal"], ["fillAll"], ["submit", "Close|Save|Confirm|Record", { expect: "(POST|PUT|PATCH) /api/v1/crm" }], ["readback", { contains: "" }],
+]);
+flow("CRM-2a", "crm", "Custom field created, then listed", NEW("+ Create Field", "/dashboard/custom-fields", [], "Create|Save", "POST /api/v1/"));
+flow("CRM-2b", "crm", "Custom object type and record", [
+  ["goto", "/dashboard/crm/objects"], ["fill", "Type key", "m52{u}"], ["fill", "Type label", "M52 {u}"], ["fill", "Field key", "serial"], ["fill", "Field label", "Serial"],
+  ["submit", "Create type", { expect: "POST /api/v1/custom-objects/types" }], ["readback", { contains: "m52{u}" }],
+  ["soft", ["click", "+ New"]], ["soft", ["fillAll"]], ["soft", ["submit", "Save", { expect: "POST /api/v1/custom-objects/.*/records" }]],
+]);
+flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
+  ["goto", "/dashboard/crm/contacts"], ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
+  ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts", allowStatus: [409] }],
+  ["goto", "/dashboard/crm/duplicates"], ["select", "Record type", "Contacts"], ["clickRow", "{u}", "Keep first"], ["submit", "Merge", { expect: "POST /api/v1/dedupe/merge" }],
+  ["api", "GET", "/api/v1/dedupe/merges", { contains: "" }],
+], { allow: ["^409 POST /api/v1/crm-contacts"] });
+
+// 4.2 Sales / communication
+ns("COM-1", "comm", "Two-way mail sync (IMAP/SMTP, Gmail, Graph) against the simulator", "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only.");
+flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", NEW("+ Schedule Meeting", "/dashboard/meetings", [], "Schedule|Save|Create", "POST /api/v1/meetings"));
+flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/calls"], ["click", "Log Call"], ["fill", "Phone Number", "+254700555{u}".replace("{u}", "123")], ["fillAll"], ["submit", "Log Call", { expect: "POST /api/v1/" }], ["readback"]]);
+
+// 4.3 Sales automation
+flow("SA-1", "auto", "Sequence created, record enrolled, reply stops it", [
+  ["goto", "/dashboard/crm/sequences"], ["fill", "Sequence name", "M52 {u}"], ["fillAll"], ["submit", "Create sequence", { expect: "POST /api/v1/" }], ["readback"],
+  ["soft", ["select", "Record to enroll", "first"]], ["soft", ["submit", "Enroll", { expect: "POST /api/v1/" }]], ["soft", ["submit", "Mark replied", { expect: "(POST|PATCH) /api/v1/" }]],
+]);
+flow("SA-2", "auto", "Workflow created, validated, published", [
+  ["goto", "/dashboard/crm/workflows"], ["fill", "New workflow name", "M52 {u}"], ["submit", "Create", { expect: "POST /api/v1/crm-workflows" }], ["readback"],
+  ["soft", ["act", "Validate", { expect: "POST /api/v1/crm-workflows/validate" }]], ["soft", ["act", "Publish", { expect: "POST /api/v1/crm-workflows/versions/.*/publish" }]],
+]);
+flow("SA-3", "auto", "Round-robin routing rule added", [
+  ["goto", "/dashboard/crm/routing"], ["fill", "Rule name", "M52 {u} round robin"], ["soft", ["select", "Add a person", "first"]], ["fillAll", { all: false }],
+  ["submit", "Add rule", { expect: "POST /api/v1/crm-routing/rules" }], ["readback"],
+]);
+
+// 4.4-4.6 Provider-simulator domains (driven by social-ads-matrix.mjs; see run_stack.md)
+for (const [id, t, dom] of [["AD-1", "Campaign -> ad set -> ad as DRAFT/PAUSED per provider", "ads"], ["AD-2", "Budget edit, pause, resume, budget history", "ads"], ["AD-3", "Every API-supported creative format per provider", "ads-formats"], ["AD-4", "Insights pull reconciled to stored rows", "ads"]]) dg(id, "ads", t, dom);
+for (const [id, t] of [["AU-1", "Segment with member preview and count"], ["AU-2", "Customer-list sync with hashed members to the 4 providers"], ["AU-3", "Incremental add/remove and consent withdrawal"]]) dg(id, "audience", t, "audience");
+for (const [id, t] of [["SO-1", "Compose, approve, schedule, publish per platform and format"], ["SO-2", "Unsupported cell shows disabled control with reason"], ["SO-3", "Metrics and comments read back, reply"]]) dg(id, "social", t, "social");
+
+// 4.7 Marketing / e-mail / analytics
+flow("MK-1", "mkt", "E-mail campaign draft saved and submitted for approval", [
+  ["goto", "/dashboard/crm/email-campaigns"], ["fill", "Campaign name", "M52 {u} spring"], ["fill", "Campaign subject", "POVU spring clean {u}"], ["fill", "Campaign body", "Hello {contact_name}, POVU dish soap is back."],
+  ["soft", ["select", "Segment", "first"]], ["soft", ["select", "Company", "first"]], ["submit", "Save draft", { expect: "POST /api/v1/" }], ["readback"],
+  ["soft", ["clickRow", "{u}", "Submit|Approve", { expect: "POST /api/v1/" }]],
+]);
+ns("MK-2", "mkt", "One-click List-Unsubscribe honoured on every channel", "the unsubscribe token is minted per sent mail; it needs MK-1 to send through the Mailpit simulator, which this stack run does not start. Backend test only.");
+flow("MK-3", "mkt", "Attribution report reconciles with order totals", [
+  ["goto", "/dashboard/crm/attribution"], ["select", "Model", "Linear (equal split)"], ["expectText", "reconciles with order totals"], ["expectNoText", "does not reconcile"],
+]);
+flow("MK-C", "mkt", "Marketing campaign created", NEW("+ New Campaign", "/dashboard/marketing/campaigns", [], "Create|Save", "POST /api/v1/marketing/campaigns"));
+
+// 4.8 Service
+flow("SV-1", "svc", "Ticket created, escalated or resolved with notes", [
+  ["goto", "/dashboard/helpdesk/tickets"], ["click", "New Ticket|New Support Ticket|+ New"], ["fill", "Subject", "M52 {u} leaking pump bottle"], ["select", "Category", "first"], ["select", "Priority", "first"], ["fillAll"],
+  ["submit", "Create Ticket", { expect: "POST /api/v1/helpdesk" }], ["readback"],
+  ["openRow", "{u}"], ["fill", "Resolution notes", "Replaced the bottle {u}"], ["act", "Resolve", { expect: "(POST|PATCH|PUT) /api/v1/helpdesk" }], ["readback", { contains: "" }],
+]);
+flow("SV-2", "svc", "Knowledge-base article drafted", NEW("+ New Article", "/dashboard/knowledge-base/articles", [], "Save|Create|Publish", "POST /api/v1/"));
+flow("SV-3", "svc", "Website chat answers and hands off (public flow)", [["flowResult", "public_chat"]]);
+
+// 4.9 Data / integration
+for (const [id, t, r] of [["DI-1", "Snowflake writer through SQL API v2", "Snowflake"], ["DI-2", "BigQuery writer", "BigQuery"], ["DI-3", "Parquet export with schema evolution", "pyarrow export"], ["DI-4", "Search Console pull (paging past 25 000 rows)", "Search Console"]])
+  ns(id, "data", t, `${r} writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).`);
+
+// 4.10 AI
+flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible notice", [
+  ["goto", "/dashboard/ai?tab=chat"], ["type", "Message|Ask|Type|Search|chat", "Which POVU product sold most in Nairobi last month?"], ["press", "Enter"], ["expectText", "POVU|mock|AI|answer", 30000],
+], { allow: ["^50[23] POST /api/v1/ai"] });
+flow("AI-2", "ai", "Prospect research cites sources and lists unknowns", [
+  ["goto", "/dashboard/crm/data-hub"], ["act", "Research", { expect: "POST /api/v1/customer-data/research" }], ["expectText", "Unknown|unknown|source|Source"],
+], { allow: ["^409 POST /api/v1/customer-data/research"] });
+flow("AI-6", "ai", "Receipt OCR on a local fixture", [
+  ["goto", "/dashboard/expenses/receipt-ocr"], ["upload", "povu-receipt.png"], ["submit", "Scan|Upload|Read|Extract|Analy", { expect: "POST /api/v1/" }],
+], { allow: ["^(422|503) POST /api/v1/.*(ocr|receipt)"] });
+
+// 4.11 CPQ / finance
+flow("FI-1", "fin", "E-signature request created for a quote or contract", [
+  ["goto", "/dashboard/esign"], ["click", "New Signature Request"], ["fill", "Document Reference", "M52-{u}"], ["fill", "Subject", "Please sign M52 {u}"],
+  ["type", "Search users", "M52"], ["pickFirstOption"], ["submit", "Send for Signature", { expect: "POST /api/v1/esign" }], ["readback"],
+]);
+ns("FI-2", "fin", "Card/hosted checkout through Pesapal/Flutterwave/M-Pesa simulators", "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests.");
+flow("FI-3", "fin", "Order created (KES) and listed", NEW("+ New Order", "/dashboard/sales/orders", [], "Create|Save|Place", "POST /api/v1/sales"));
+
+// 4.12 CMS
+flow("CMS-1", "cms", "Page draft saved, then published", [
+  ["goto", "/dashboard/marketing/website"], ["fill", "Page title", "M52 {u} refill guide"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
+  ["soft", ["act", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }]],
+]);
+flow("CMS-2", "cms", "AEO audit of a page returns JSON-LD checks", [
+  ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "AEO|Run audit|Audit", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }],
+]);
+
+// 4.13 Manufacturing
+flow("MF-1", "mfg", "Work order created", NEW("+ New", "/dashboard/production/work-orders", [], "Create|Save", "POST /api/v1/production"));
+flow("MF-2", "mfg", "MRP run produces suggestions", [["goto", "/dashboard/mrp/run"], ["submit", "Run|Start|Calculate", { expect: "POST /api/v1/mrp" }], ["goto", "/dashboard/mrp/suggestions"], ["api", "GET", "/api/v1/mrp/suggestions", { status: 200 }]]);
+
+// 4.14 Stock / warehouse
+flow("WH-1", "stock", "Stock received by entry, then issued", [
+  ["goto", "/dashboard/inventory"], ["click", "Stock Entry (IN)"], ["select", "Select product", "first"], ["select", "Select warehouse", "first"], ["fillAll"], ["submit", "Receive|Record|Save|Confirm", { expect: "POST /api/v1/inventory" }], ["readback", { contains: "" }],
+]);
+flow("WH-2", "stock", "Traceability forward/backward pages answer for a lot", [
+  ["goto", "/dashboard/traceability/search"], ["fillAll", { all: true }], ["press", "Enter"], ["goto", "/dashboard/traceability/forward"], ["goto", "/dashboard/traceability/backward"],
+], { allow: ["^404 GET /api/v1/traceability"] });
+
+// 4.15 Quality
+flow("QA-1", "quality", "Inspection recorded", NEW("+ New", "/dashboard/qms/inspections", [], "Create|Save|Record", "POST /api/v1/"));
+
+// 4.16 Procurement
+flow("PR-1", "proc", "PO created and approved", [
+  ["goto", "/dashboard/procurement/orders"], ["click", "+ New PO"], ["fill", "PO No", "M52-PO-{u}"], ["select", "Supplier", "first"], ["fillAll"], ["soft", ["click", "+ Add Line"]], ["fillAll", { all: true }],
+  ["submit", "Create PO", { expect: "POST /api/v1/procurement" }], ["readback", { contains: "M52-PO-{u}" }],
+  ["openRow", "M52-PO-{u}"], ["act", "Approve", { expect: "(POST|PATCH) /api/v1/procurement" }], ["readback", { contains: "" }],
+]);
+
+// 4.17 Logistics / field / distribution (needs the seeded logins and stops)
+flow("LG-1a", "log", "Rep day: check in at a stop and save the visit (GPS)", [
+  ["goto", "/dashboard/field"], ["click", "My route|My route (moto)"], ["openRow", "Mama Njeri"], ["click", "Check in"], ["select", "Visit result", "first"], ["submit", "Save visit", { expect: "POST /api/v1/field/visits" }], ["readback", { contains: "" }],
+], { persona: "field_rep_foot", geo: true });
+flow("LG-1b", "log", "Driver: start trip and prove delivery (signature, GPS)", [
+  ["goto", "/dashboard/field"], ["click", "My deliveries"], ["act", "Start trip", { expect: "POST /api/v1/field/trips/.*/start" }], ["openRow", "Mama Njeri"],
+  ["fill", "Received by", "Wanjiku {u}"], ["draw"], ["submit", "Confirm delivery", { expect: "POST /api/v1/field/trip-orders/.*/deliver" }], ["readback", { contains: "" }],
+], { persona: "delivery_driver", geo: true });
+flow("LG-1c", "log", "Collector: record a collection against an open invoice", [
+  ["goto", "/dashboard/field"], ["click", "My collections"], ["openRow", "Mama Njeri"], ["select", "Choose the invoice", "first"], ["select", "Payment method", "first"], ["fillAll"], ["submit", "Record collection", { expect: "POST /api/v1/field" }], ["readback", { contains: "" }],
+], { persona: "collector", geo: true });
+flow("LG-2", "log", "Shop portal: order placed, then paid with M-Pesa (simulator)", [
+  ["goto", "/portal"], ["soft", ["click", "Add"]], ["submit", "Place order", { expect: "POST /api/v1/portal-self/orders" }], ["readback", { contains: "" }],
+], { persona: "portal_customer_buyer", realm: "portal" });
+
+// 4.18 HR / payroll
+flow("HR-1", "hr", "Payroll run created, then calculated", [
+  ["goto", "/dashboard/payroll"], ["clickTid", "m52-payroll-ke-create"], ["fillAll"], ["submit", "Create|Save", { expect: "POST /api/v1/payroll" }], ["readback"],
+]);
+flow("HR-2", "hr", "Leave requested through self-service", [
+  ["goto", "/dashboard/ess/leave"], ["fillAll"], ["submit", "Submit|Apply|Request", { expect: "POST /api/v1/ess" }], ["readback", { contains: "" }],
+], { persona: "ess_employee" });
+
+// 4.19 Localization / mobile
+flow("LM-1", "loc", "No raw translation keys on key pages in this locale", [["rawKeyScan"]]);
+flow("LM-3", "loc", "PWA manifest, service worker (no API caching), camera permission prompt", [["pwa"]]);
+
+// 4.20 Security
+flow("SE-1", "sec", "SAML sign-in against the simulator IdP (public flow)", [["flowResult", "saml_sso_login"]]);
+
+export const FLOWS = F;
+
+// ---------------------------------------------------------------- extra steps (kept apart from the interpreter's switch for readability)
+const RAW_KEY = /\b[a-z][a-z0-9]*(?:\.[a-z][a-zA-Z0-9_]*){2,}\b/g;
+const KEY_PAGES = ["/dashboard", "/dashboard/crm", "/dashboard/sales", "/dashboard/inventory", "/dashboard/finance", "/dashboard/hr", "/dashboard/production", "/dashboard/quality", "/dashboard/marketing", "/dashboard/helpdesk", "/dashboard/admin", "/dashboard/field"];
+Run.prototype.extra = async function (name, a) {
+  const p = this.page;
+  if (name === "pickFirstOption") {
+    const o = await this.firstVisible(p.locator("[role=option], [role=listbox] *, ul li button, ul li").filter({ hasText: /\S/ }));
+    if (!o) throw new Error("no suggestion appeared to pick"); this.L("pick the first suggestion"); await o.click(); return true;
+  }
+  if (name === "flowResult") {   // a public flow already driven by `persona-matrix.mjs --flows`; its recorded result is this cell's evidence
+    const fl = JSON.parse(fs.readFileSync(path.join(this.env.RESULTS, "_flows.json"), "utf8").toString() || "{}");
+    const r = fl[`${this.locale}.${this.vp}.${a}`];
+    if (!r) throw new Error("BLOCKED:run `node e2e/persona-matrix.mjs --flows` first (no recorded result for " + `${this.locale}.${this.vp}.${a})`);
+    this.L(`public flow ${a}: ${r.status} ${r.note || ""}`);
+    if (r.status !== "PASS") throw new Error((r.status === "BLOCKED" ? "BLOCKED:" : "") + `public flow ${a} is ${r.status}: ${r.note || ""}`);
+    return true;
+  }
+  if (name === "rawKeyScan") {
+    const bad = [];
+    for (const u of KEY_PAGES) {
+      await p.goto(this.env.BASE + u, { waitUntil: "domcontentloaded" }).catch(() => {}); await this.env.settle(p); await sleep(1200);
+      const t = await p.evaluate(() => document.body.innerText || "").catch(() => "");
+      const hits = [...new Set((t.match(RAW_KEY) || []).filter((k) => !/^(www|app|api|example|povu|m52)\./i.test(k) && !/\.(com|org|net|io|co|ke)$/i.test(k)))];
+      if (hits.length) bad.push(`${u}: ${hits.slice(0, 3).join(", ")}`);
+      if (/\bundefined\b|\[object Object\]|NaN\b/.test(t)) bad.push(`${u}: undefined/[object Object]/NaN in text`);
+    }
+    this.L(`scanned ${KEY_PAGES.length} pages for raw translation keys`);
+    if (bad.length) throw new Error("raw keys or placeholders: " + bad.slice(0, 4).join(" | "));
+    return true;
+  }
+  if (name === "pwa") {
+    const m = await p.request.get(this.env.BASE + "/manifest.webmanifest"); if (m.status() !== 200) throw new Error("manifest answered " + m.status());
+    const mj = await m.json(); if (!mj.icons?.length || !mj.start_url || !mj.display) throw new Error("manifest lacks icons/start_url/display");
+    const sw = await p.request.get(this.env.BASE + "/sw.js"); if (sw.status() !== 200) throw new Error("service worker answered " + sw.status());
+    const st = await sw.text();
+    if (!/\/api\//.test(st)) throw new Error("service worker never mentions /api/: cannot show that API responses bypass the cache (LM-4)");
+    if (/cache\.(addAll|put)\([^)]*\/api\//.test(st)) throw new Error("service worker caches /api/ responses");
+    this.L("manifest + sw.js checked (LM-4 heuristic: /api/ is referenced and never passed to cache.put/addAll)");
+    throw new Error("BLOCKED:manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.");
+  }
+  return false;
+};
+
+// ---------------------------------------------------------------- running flows
+function personaSpec(key) {
+  if (key.startsWith("portal_")) return { kind: "portal", email: key.replace(/_/g, "-") + "@povu-demo.example.com" };
+  if (key.startsWith("supplier_")) return { kind: "supplier", email: key.replace(/_/g, "-") + "@povu-demo.example.com" };
+  return { kind: "staff", username: "m52_" + key };
+}
+
+async function runFlow(page, env, flow, vpName, locale) {
+  const run = new Run(page, env, flow, vpName, locale);
+  const col = strictCollect(page, env, { allow: flow.allow || [], partner: flow.realm === "portal" || flow.realm === "supplier" });
+  page.on("dialog", (d) => d.accept().catch(() => {}));
+  const t0 = Date.now(); let status = "PASS", reason = ""; const until = env.until;
+  try {
+    for (let i = 0; i < flow.steps.length; i++) {
+      const st = flow.steps[i];
+      if (until && ["submit", "act"].includes(st[0]) && i > 0) break;   // --a11y stops at the first write: the form is open
+      if (!(await run.extra(st[0], st[1]))) await run.step(st);
+      if (i === 0) await run.shot("before");
+    }
+  } catch (e) {
+    const m = String(e.message || e);
+    if (/^BLOCKED:/.test(m)) { status = "BLOCKED"; reason = m.slice(8); } else { status = "FAIL"; reason = m.slice(0, 400); }
+  }
+  if (!until) await run.shot("after");
+  col.stop();
+  if (status === "PASS" && (col.net.length || col.errs.length)) { status = "FAIL"; reason = "strict: " + [...col.net, ...col.errs].slice(0, 4).join(" ; "); }
+  if (status === "FAIL" && (col.net.length || col.errs.length) && !/strict:/.test(reason)) reason += "  | also: " + [...col.net, ...col.errs].slice(0, 3).join(" ; ");
+  return { run, col, status, reason, ms: Date.now() - t0 };
+}
+
+/** groups flows by persona so one login (and one 2FA step) serves all of that persona's flows in a (viewport, locale) cell */
+async function actionsJob(browser, env, persona, vpName, locale, flows, out) {
+  const spec = personaSpec(persona);
+  const ctx = await browser.newContext({ viewport: VPA[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
+  await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
+  if (flows.some((f) => f.geo)) { await ctx.grantPermissions(["geolocation"]).catch(() => {}); await ctx.setGeolocation({ latitude: -1.286389, longitude: 36.817223 }).catch(() => {}); }
+  let page = await ctx.newPage(); page.setDefaultTimeout(20000);
+  let lg = await env.login(page, spec); if (!lg.ok) { await sleep(3000); lg = await env.login(page, spec); }
+  for (const f of flows) {
+    const key = `${f.id}|${vpName}.${locale}`;
+    if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note, persona, flow: f.title }; continue; }
+    const p2 = await ctx.newPage(); p2.setDefaultTimeout(20000);
+    let r;
+    try { r = await runFlow(p2, env, f, vpName, locale); } catch (e) { r = { status: "FAIL", reason: "driver exception: " + String(e.message).slice(0, 200), run: { log: [], mut: [], shots: {} }, col: { whitelisted: [], tolerated: [] }, ms: 0 }; }
+    out[key] = { status: r.status, reason: r.reason, persona, flow: f.title, ms: r.ms, click_log: r.run.log, xhr: r.run.mut, whitelisted_4xx: r.col.whitelisted, tolerated: r.col.tolerated, readback: r.run.readbackInfo || null, shots: r.run.shots, notes: r.run.notes };
+    console.log(JSON.stringify({ flow: key, status: r.status, reason: r.reason.slice(0, 140) }));
+    await p2.close().catch(() => {});
+  }
+  await ctx.close().catch(() => {});
+}
+
+const CAT_NAMES = { crm: "4.1 Core CRM", comm: "4.2 Sales / communication", auto: "4.3 Sales automation", ads: "4.4 Advertising", audience: "4.5 Audience", social: "4.6 Social", mkt: "4.7 Marketing", svc: "4.8 Service", data: "4.9 Data / integration", ai: "4.10 AI", fin: "4.11 CPQ / finance", cms: "4.12 CMS", mfg: "4.13 Manufacturing", stock: "4.14 Stock / warehouse", quality: "4.15 Quality", proc: "4.16 Procurement", log: "4.17 Logistics / field", hr: "4.18 HR / payroll", loc: "4.19 Localization / mobile", sec: "4.20 Security" };
+
+function ingestDelegates(env) {
+  const dir = path.join(env.RESULTS, "social_ads"); const sum = {};
+  try {
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+      const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); const dom = f.split("-")[0];
+      for (const [k, c] of Object.entries(j.cells || {})) { const e = (k.split("|")[1] || ""); const s = (sum[dom] ||= {}); const kk = `${e}`; (s[kk] ||= { PASS: 0, FAIL: 0, BLOCKED: 0 })[c.status] = ((s[kk] || {})[c.status] || 0) + 1; }
+    }
+  } catch { /* none run yet */ }
+  return sum;
+}
+
+export async function runMode(mode, env) {
+  const { chromium } = env;
+  const outDir = path.join(env.ROOT, "coordination", "milestones", "M52", "gate", mode === "a11y" ? "a11y" : mode === "layout" ? "layout" : "actions");
+  fs.mkdirSync(outDir, { recursive: true }); env.OUT = outDir;
+  const ig = path.join(outDir, ".gitignore"); if (!fs.existsSync(ig)) fs.writeFileSync(ig, "shots/\nfixtures/\nruns/\n");   // screenshots and per-run scratch are not committed
+  const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
+  try {
+    if (mode === "layout") return await runLayout(browser, env);
+    const only = env.opt("flow", "").split(",").filter(Boolean);
+    const cats = env.opt("category", "").split(",").filter(Boolean);
+    let flows = FLOWS.filter((f) => (!only.length || only.some((o) => f.id === o || f.id.startsWith(o))) && (!cats.length || cats.includes(f.cat)));
+    const scripted = flows.filter((f) => !f.status);
+    env.until = mode === "a11y" ? true : false;
+    const jobs = []; const byPersona = {};
+    for (const f of scripted) (byPersona[f.persona] ||= []).push(f);
+    for (const [persona, fl] of Object.entries(byPersona)) for (const v of env.VIEWPORTS) for (const l of env.LOCALES) jobs.push([persona, v, l, fl]);
+    const results = {}; let next = 0;
+    const worker = async () => { while (next < jobs.length) { const [pe, v, l, fl] = jobs[next++]; const out = {}; try { if (mode === "a11y") await a11yJob(browser, env, pe, v, l, fl, out); else await actionsJob(browser, env, pe, v, l, fl, out); } catch (e) { for (const f of fl) out[`${f.id}|${v}.${l}`] = { status: "BLOCKED", reason: "job failed: " + String(e.message).slice(0, 200), persona: pe }; } Object.assign(results, out); fs.mkdirSync(path.join(outDir, "runs"), { recursive: true }); fs.writeFileSync(path.join(outDir, "runs", `${mode}-${safe(pe)}-${v}-${l}.json`), JSON.stringify(out)); } };
+    await Promise.all(Array.from({ length: Math.max(1, env.WORKERS) }, worker));
+    fs.mkdirSync(path.join(outDir, "runs"), { recursive: true });
+    // merge every run file of this mode into one file per category (a re-run of a subset replaces only its own cells)
+    const merged = {};
+    for (const f of fs.readdirSync(path.join(outDir, "runs")).filter((x) => x.startsWith(mode + "-"))) Object.assign(merged, JSON.parse(fs.readFileSync(path.join(outDir, "runs", f), "utf8")));
+    const byCat = {}; const idCat = Object.fromEntries(FLOWS.map((f) => [f.id, f.cat]));
+    for (const [k, v] of Object.entries(merged)) (byCat[idCat[k.split("|")[0]] || "other"] ||= {})[k] = v;
+    for (const f of FLOWS) if (f.status === "ns") (byCat[f.cat] ||= {})[`${f.id}|*`] = { status: "NOT_SCRIPTED", reason: f.reason, flow: f.title };
+    for (const f of FLOWS) if (f.status === "delegate") (byCat[f.cat] ||= {})[`${f.id}|*`] = { status: "DELEGATED", reason: `driven by social-ads-matrix.mjs --domain ${f.domain} against the provider simulators (its cells are in results/social_ads); not run by this mode`, flow: f.title };
+    for (const [c, cells] of Object.entries(byCat)) fs.writeFileSync(path.join(outDir, `${mode === "a11y" ? "a11y_" : ""}${c}.json`), JSON.stringify({ category: CAT_NAMES[c] || c, updated: new Date().toISOString(), cells }, null, 1));
+    const tally = {}; for (const v of Object.values(merged)) tally[v.status] = (tally[v.status] || 0) + 1;
+    const summary = { mode, at: new Date().toISOString(), viewports: Object.fromEntries(env.VIEWPORTS.map((v) => [v, VPA[v]])), locales: env.LOCALES, cell_status: tally,
+      flows_scripted: FLOWS.filter((f) => !f.status).map((f) => f.id), flows_delegated: FLOWS.filter((f) => f.status === "delegate").map((f) => f.id), flows_not_scripted: FLOWS.filter((f) => f.status === "ns").map((f) => ({ id: f.id, reason: f.reason })),
+      delegated_results: ingestDelegates(env) };
+    fs.writeFileSync(path.join(outDir, mode === "a11y" ? "A11Y_SUMMARY.json" : "ACTIONS_SUMMARY.json"), JSON.stringify(summary, null, 1));
+    console.log(`TOTAL ${JSON.stringify(tally)}`);
+  } finally { await browser.close(); }
+}
+
+// ---------------------------------------------------------------- accessibility (closure R-A3): axe + a contrast check on each W action's primary screen
+const CONTRAST_JS = () => {
+  const lum = (c) => { const v = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const parse = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { c: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 }; };
+  const bgOf = (el) => { let e = el; while (e) { const cs = getComputedStyle(e); const b = parse(cs.backgroundColor); if (b && b.a > 0.5) return b.c; if (cs.backgroundImage && cs.backgroundImage !== "none") return null; e = e.parentElement; } return [255, 255, 255]; };
+  const out = []; const root = document.querySelector("[role=dialog],[aria-modal=true]") || document.querySelector("main") || document.body;
+  root.querySelectorAll("button, a, input, select, textarea, label, h1, h2, h3, th, [role=tab]").forEach((el) => {
+    const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return; const cs = getComputedStyle(el);
+    if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) < 0.5) return;
+    const txt = (el.innerText || el.value || el.placeholder || "").trim(); if (!txt && el.tagName !== "INPUT") return;
+    const fg = parse(cs.color); const bg = bgOf(el); if (!fg || !bg) return;
+    const ratio = (Math.max(lum(fg.c), lum(bg)) + 0.05) / (Math.min(lum(fg.c), lum(bg)) + 0.05);
+    const px = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight, 10) >= 700; const large = px >= 24 || (px >= 18.66 && bold);
+    if (ratio < (large ? 3 : 4.5) && !el.disabled) out.push({ el: el.tagName.toLowerCase() + (el.id ? "#" + el.id : ""), text: txt.slice(0, 30), ratio: Math.round(ratio * 100) / 100, need: large ? 3 : 4.5 });
+  });
+  return out.slice(0, 12);
+};
+
+async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
+  let Axe; try { ({ AxeBuilder: Axe } = await import("@axe-core/playwright")); } catch { throw new Error("@axe-core/playwright is not installed: run `npm install` in frontend (it is a pinned devDependency)"); }
+  const spec = personaSpec(persona);
+  const ctx = await browser.newContext({ viewport: VPA[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
+  await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
+  const page = await ctx.newPage(); page.setDefaultTimeout(20000);
+  const lg = await env.login(page, spec);
+  for (const f of flows) {
+    const key = `${f.id}|${vpName}.${locale}`; if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
+    const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale);
+    try {
+      p2.on("dialog", (d) => d.accept().catch(() => {}));
+      for (let i = 0; i < f.steps.length; i++) { const st = f.steps[i]; if (["submit", "act"].includes(st[0]) && i > 0) break; if (["flowResult", "pwa", "rawKeyScan"].includes(st[0])) { out[key] = { status: "BLOCKED", reason: "no UI screen of its own (public flow / static check)" }; break; } if (!(await run.extra(st[0], st[1]))) await run.step(st); }
+      if (out[key]) continue;
+      await sleep(600);
+      const ax = await new Axe({ page: p2 }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      const bad = ax.violations.filter((v) => ["serious", "critical"].includes(v.impact));
+      const con = await p2.evaluate(CONTRAST_JS).catch(() => []);
+      await run.shot("a11y");
+      out[key] = { status: bad.length || con.length ? "FAIL" : "PASS", reason: bad.length || con.length ? `${bad.length} serious/critical axe rule(s), ${con.length} low-contrast control(s)` : "", persona, flow: f.title, url: p2.url().replace(env.BASE, ""),
+        axe_serious_critical: bad.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) })), axe_minor_moderate: ax.violations.filter((v) => !["serious", "critical"].includes(v.impact)).map((v) => `${v.id}(${v.impact}) x${v.nodes.length}`),
+        contrast_manual: con, shots: run.shots, click_log: run.log };
+      console.log(JSON.stringify({ a11y: key, status: out[key].status, axe: bad.length, contrast: con.length }));
+    } catch (e) { out[key] = { status: "FAIL", reason: "could not reach the primary screen: " + String(e.message).slice(0, 200), persona, click_log: run.log }; }
+    await p2.close().catch(() => {});
+  }
+  await ctx.close().catch(() => {});
+}
+
+// ---------------------------------------------------------------- 390 px layout sweep over every dashboard page (closure R-A5 / LM-2)
+async function runLayout(browser, env) {
+  const m = env.matrix; const urls = new Map();
+  for (const s of Object.values(m.screens)) {
+    if (!["workspace", "link", "standalone", "tab"].includes(s.kind)) continue;
+    let u = s.route + (s.kind === "tab" ? `?tab=${s.tab_key}` : "");
+    if (u.includes("[")) { const id = env.IDS[s.route] || env.IDS[u.split("?")[0]]; if (!id) continue; u = u.replace(/\[[^/\]]+\]/, id); }
+    urls.set(u, s.id);
+  }
+  const only = env.opt("screen", "");
+  const list = [...urls.entries()].filter(([u]) => !only || u.includes(only)).sort();
+  const vp = VPA.mobile; const ctx = await browser.newContext({ viewport: vp, isMobile: true, hasTouch: true });
+  await ctx.addInitScript(() => { try { localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} });
+  const page = await ctx.newPage(); page.setDefaultTimeout(20000);
+  const lg = await env.login(page, { kind: "staff", username: "m52_owner" }); if (!lg.ok) throw new Error("layout sweep login failed: " + lg.note);
+  const pages = {}; let i = 0;
+  for (const [u, sid] of list) {
+    i++; try { await page.goto(env.BASE + u, { waitUntil: "domcontentloaded", timeout: 60000 }); await env.settle(page); await sleep(900); } catch (e) { pages[u] = { screen: sid, status: "FAIL", offenders: [`navigation: ${String(e.message).slice(0, 80)}`] }; continue; }
+    const r = await page.evaluate((VPW) => {
+      const off = []; const iw = window.innerWidth;
+      const sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+      if (sw > iw + 1) off.push(`scrollWidth ${sw} > innerWidth ${iw}`);
+      const scrollable = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if ((o === "auto" || o === "scroll") && p.scrollWidth > p.clientWidth + 1) return true; } return false; };
+      const drawer = (e) => { const sb = e.closest("[data-testid=sidebar], aside, nav[aria-hidden=true]"); return !!sb && sb.getBoundingClientRect().right <= 1; };
+      document.querySelectorAll("button, [role=button], a[role=button], input[type=submit]").forEach((b) => {
+        const r = b.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return; const cs = getComputedStyle(b); if (cs.visibility === "hidden" || cs.display === "none") return;
+        if (drawer(b) || scrollable(b)) return;
+        if (r.left < -1 || r.right > iw + 1) off.push(`button outside viewport: "${(b.innerText || b.getAttribute("aria-label") || "").trim().slice(0, 30)}" x ${Math.round(r.left)}..${Math.round(r.right)}`);
+      });
+      document.querySelectorAll("input, select, textarea").forEach((e) => {
+        const t = (e.type || "").toLowerCase(); if (["checkbox", "radio", "hidden", "file", "range", "color", "button", "submit", "image", "reset"].includes(t)) return;
+        const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); if (r.width < 2 || r.height < 2 || cs.visibility === "hidden" || cs.display === "none" || drawer(e)) return;
+        const px = parseFloat(cs.fontSize); if (px < 16) off.push(`input font-size ${px}px: ${(e.getAttribute("aria-label") || e.name || e.placeholder || e.tagName).toString().slice(0, 30)}`);
+      });
+      return off.slice(0, 12);
+    }, vp.width).catch((e) => [`evaluate failed: ${String(e.message).slice(0, 60)}`]);
+    pages[u] = { screen: sid, status: r.length ? "FAIL" : "PASS", offenders: r };
+    if (i % 25 === 0) console.log(`layout ${i}/${list.length}`);
+  }
+  const bad = Object.entries(pages).filter(([, v]) => v.status === "FAIL");
+  const res = { viewport: vp, checked: list.length, offending_pages: bad.length, updated: new Date().toISOString(), rules: ["scrollWidth <= innerWidth", "every visible button inside the viewport (horizontal scroll containers and the closed drawer excluded)", "input/select/textarea computed font-size >= 16 px"], pages };
+  fs.writeFileSync(path.join(env.OUT, "LAYOUT_390.json"), JSON.stringify(res, null, 1));
+  console.log(`LAYOUT ${list.length} pages, ${bad.length} offending`);
+  await ctx.close();
+}

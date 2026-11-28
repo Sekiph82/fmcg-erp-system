@@ -31,7 +31,7 @@ FE = ROOT / "frontend" / "src"
 OUT = ROOT / "coordination" / "milestones" / "M52" / "personas"
 sys.path.insert(0, str(ROOT / "backend"))
 
-VIEWPORTS = {"desktop": "desktop (>=1280 px)", "mobile": "mobile 375x812"}
+VIEWPORTS = {"desktop": "desktop (>=1280 px)", "mobile": "phone 390x844 (emulated, touch; no physical device)"}
 LOCALES = ["en", "sw", "tr"]
 STATUSES = ["PENDING", "PASS", "FAIL", "BLOCKED", "NOT_APPLICABLE"]
 CELL_KEYS = [f"{v}.{l}" for v in VIEWPORTS for l in LOCALES]
@@ -338,6 +338,24 @@ WS_WORDS = {"CRM", "Marketing", "Finance", "Sales", "Procurement", "Logistics", 
             "Maintenance", "Utilities", "POS", "NPD", "Communication", "Shop Floor", "Field App", "Warehouses & WMS", "Analytics"}
 
 
+# Hand mapping for features the text heuristics miss or mis-map (T047 closure item 8). A list = the screens that carry the feature (replaces the
+# heuristic hits); a string = the task is not bound to a screen, with the reason.
+FEATURE_MANUAL_MAP = {
+    "M45.S01.T002": ["nav:crm#data-hub", "nav:crm#prospecting"],   # the heuristic hit was inventory#traceability (a label match); research is POST /customer-data/research on the CRM data hub
+    "M45.S01.T016": ["nav:admin#security"],                        # staff SSO settings: /dashboard/security/sso, a sub-page of Admin > Security; the sign-in button is on /login
+    "M46.S01.T005": ["nav:marketing#website", "nav:marketing#seo-pro"],
+    "M47.S01.T006": ["nav:marketing#website"],                     # public CMS rate limits, sitemap, experiments
+    "M47.S01.T007": ["nav:marketing#content-studio"],
+    "M48.S01.T015": "review-evidence task: independent review reports stored at the gate, no screen",
+    "M48.S01.T017": "test-harness defect (M20 test files hit the dev DB): backend tests only, no screen",
+    "M48.S01.T020": ["nav:marketing#ads", "nav:crm#ads"],           # TikTok minimum budget refused in the ads UI
+    "M48.S01.T021": ["nav:sales#quotes", "nav:my-approvals"],
+    "M49.S01.T014": ["nav:marketing#studio", "nav:my-approvals"],
+    "M50.S01.T013": ["nav:admin#security", "nav:integrations#sync", "nav:my-approvals"],
+    "M50.S01.T014": ["nav:crm#prospecting"],
+}
+
+
 def map_features(screens: dict, features: dict, ws_index: dict):
     """feature id -> list of (screen_id, basis). Bases: route (explicit /dashboard path), tab_ref (tab=key or quoted tab label
     next to an arrow), path (frontend/src path), label (a non-generic tab label appears as text)."""
@@ -378,6 +396,9 @@ def map_features(screens: dict, features: dict, ws_index: dict):
         for sid, s in screens.items():
             if s["kind"] == "workspace" and s["label"] in WS_WORDS and re.search(r'(?<![A-Za-z/])' + re.escape(s["label"]) + r'(?![A-Za-z])', head):
                 hits.setdefault(sid, "workspace_word")
+        man = FEATURE_MANUAL_MAP.get(fid)
+        if isinstance(man, list):
+            hits = {sid: "manual" for sid in man if sid in screens}
         fmap[fid] = hits
         for sid, basis in hits.items():
             screens[sid]["features"].append({"id": fid, "basis": basis})
@@ -688,6 +709,24 @@ PUBLIC_SCREENS = {
 }
 
 
+# M48/PERSONA_INVENTORY.md lists 92 identities (42 staff roles + 50); this matrix has 91 personas (42 + 49 external). Net difference: one identity.
+# How each differing inventory entry maps (T047 closure item 8).
+INVENTORY_RECONCILIATION = {
+    "inventory_identities": 92, "matrix_personas": 91, "difference": 1,
+    "explanation": "50 external inventory identities vs 49 external personas. P07 (account type CUSTOMER) is not its own persona: it is the account type of "
+                   "the six role personas portal_customer_* (P18-P23), so its screens and actions are covered there. X05 (company membership) is one "
+                   "inventory identity but three personas (ADMIN, USER, VIEWER); X06 (line-scoped production operator) and X07 (approver in My Approvals) "
+                   "have no persona of their own (see folded). 50 - 1 (P07 folded) - 2 (X06, X07 folded) + 2 (X05 split) = 49.",
+    "folded": {
+        "D P07 account type CUSTOMER": "portal_customer_owner..portal_customer_custom (M52.S02.T045.P18-P23)",
+        "X06 line-scoped production operator": "S.shop_floor_operator staff persona (menu, routes) + the --actions flow MF-3 (line scope refusal) in coordination/milestones/M52/gate/actions",
+        "X07 approver in My Approvals": "every staff persona with the my_approvals flag (row nav:my-approvals) + the --actions flows SA-4 / FI-4 (approver is not the creator)",
+        "X05 company membership": "split into company_member_admin / _user / _viewer (P14-P16)",
+    },
+    "unresolved": [],
+}
+
+
 # ====================================================================== rows
 def cells(status="PENDING"):
     return {k: status for k in CELL_KEYS}
@@ -708,6 +747,15 @@ class Persona:
 
 def needs_two_fa(perms):
     return any(p.startswith("finance.") for p in perms)
+
+
+def add_action_row(p, sid, perm, acts, hp):
+    ok = hp(perm) if "expr:" not in perm else None
+    ex = "ALLOW" if ok else ("DENY" if ok is False else "CHECK")
+    why = ("holds " if ok else "lacks ") + perm
+    if ex == "DENY" and or_group_member(perm, p.perms, p.flags):
+        ex, why = "NOT_APPLICABLE", f"lacks {perm} but holds a sibling right that the same flag ORs in (the control is rightly shown)"
+    p.add(f"{sid}::{perm}", sid, "action", ex, why, {"permission": perm, "controls": acts})
 
 
 def staff_rows(p: Persona, catalog, defects):
@@ -785,17 +833,13 @@ def staff_rows(p: Persona, catalog, defects):
             if tab_ok:
                 p.add(sid, sid, "route", "ALLOW", f"holds {tp or 'no tab permission'}" + (" (exact grant)" if s["exact"] else ""), extra)
                 for perm, acts in group_actions(s).items():
-                    ok = hp(perm) if "expr:" not in perm else None
-                    p.add(f"{sid}::{perm}", sid, "action", "ALLOW" if ok else ("DENY" if ok is False else "CHECK"),
-                          ("holds " if ok else "lacks ") + perm, {"permission": perm, "controls": acts})
+                    add_action_row(p, sid, perm, acts, hp)
             else:
                 p.add(sid, sid, "denied", "DENY", f"tab hidden: lacks {tp}" + (" as an exact (non-scoped) grant" if s["exact"] and hp(tp) else ""),
                       {"fallback": "?tab=<key> falls back to the first visible tab"})
         elif s["kind"] in ("workspace", "link") and ws_ok.get(sid):
             for perm, acts in group_actions(s).items():
-                ok = hp(perm) if "expr:" not in perm else None
-                p.add(f"{sid}::{perm}", sid, "action", "ALLOW" if ok else ("DENY" if ok is False else "CHECK"),
-                      ("holds " if ok else "lacks ") + perm, {"permission": perm, "controls": acts})
+                add_action_row(p, sid, perm, acts, hp)
         elif s["kind"] == "standalone":
             gp = s["page_permission"]
             ok = has_exact(perms, gp) if s["route"] in EXACT_PAGES else hp(gp)
@@ -803,9 +847,29 @@ def staff_rows(p: Persona, catalog, defects):
                   {"dynamic_route": "[" in s["route"]} if "[" in s["route"] else None)
             if ok:
                 for perm, acts in group_actions(s).items():
-                    ok2 = hp(perm) if "expr:" not in perm else None
-                    p.add(f"{sid}::{perm}", sid, "action", "ALLOW" if ok2 else ("DENY" if ok2 is False else "CHECK"),
-                          ("holds " if ok2 else "lacks ") + perm, {"permission": perm, "controls": acts})
+                    add_action_row(p, sid, perm, acts, hp)
+
+
+# Guards that only gate a data fetch or a data-dependent area: no control is hidden, so a DENY row cannot be asserted by a control's
+# absence. The driver asserts them through the API the page calls (200 with the right, 401/403 without). (file, permission) -> GET path.
+DATA_GATES = {
+    ("app/dashboard/crm/landing/page.tsx", "crm.view"): "/api/v1/crm/lead-forms",
+    ("app/dashboard/crm/landing/page.tsx", "crm.view_all"): "/api/v1/crm/lead-forms",
+    ("app/dashboard/crm/messaging-channels/page.tsx", "crm.edit_all"): "/api/v1/crm-channels/custom-channels",
+    ("app/dashboard/finance/page.tsx", "finance.export"): "/api/v1/finance/reports/cash-position",
+    ("app/dashboard/payroll/profiles/page.tsx", "hr.view"): "/api/v1/hr/employees/?limit=1",
+    ("app/dashboard/procurement/rfq/page.tsx", "suppliers.view"): "/api/v1/suppliers/?limit=1",
+    ("app/dashboard/shop-floor/terminal/page.tsx", "production.view"): "/api/v1/machine-ops/operators",
+    ("app/dashboard/van-sales/page.tsx", "field.supervise"): "/api/v1/van-sales/ai/recommendations?status=PENDING",
+    ("app/dashboard/van-sales/page.tsx", "logistics.edit"): "/api/v1/van-sales/ai/recommendations?status=PENDING",
+}
+# Permissions that one flag ORs together (or that alias each other, e.g. x.adjust / x.adjust_all): a persona that holds ANY member
+# can still see the control, so a DENY row for another member is not applicable (the UI and API rightly allow it).
+GATE_GROUPS = [
+    {"crm.view", "crm.view_all"}, {"field.supervise", "logistics.edit"}, {"inventory.adjust", "inventory.adjust_all"},
+    {"quality.view", "quality.view_all"}, {"quality.create", "quality.create_all"},
+    {"quality.view", "quality.view_all", "quality.gate_configure"}, {"quality.view_all", "quality.gate_configure"},
+]
 
 
 def group_actions(s):
@@ -814,8 +878,21 @@ def group_actions(s):
         perm = a["permission"]
         if not re.fullmatch(r'[a-z0-9_.|]+', perm):
             perm = "expr:" + perm
-        out[perm].append({"file": a["file"], "line": a["line"], "hint": a["hint"], "via": a["kind"]})
+        c = {"file": a["file"], "line": a["line"], "hint": a["hint"], "via": a["kind"]}
+        gate = DATA_GATES.get((a["file"], perm))
+        if gate and not a["hint"]:
+            c["probe"] = gate
+        out[perm].append(c)
     return out
+
+
+def or_group_member(perm, perms, flags):
+    """a persona holding another member of an OR group still reaches the control, so a DENY row for `perm` is not applicable"""
+    parts = set(perm.split("|"))
+    for g in GATE_GROUPS:
+        if parts & g and any(has_perm(perms, flags, x) for x in g if x not in parts):
+            return True
+    return False
 
 
 def ext_rows(p: Persona, ep, realm_screens):
@@ -1034,7 +1111,7 @@ def main():
     nolabel = {}
     for pid, p in personas.items():
         for r in p.rows:
-            if r["type"] == "action" and r.get("controls") and not any(c["hint"] for c in r["controls"]) and not r["permission"].startswith("expr:"):
+            if r["type"] == "action" and r.get("controls") and not any(c["hint"] or c.get("probe") for c in r["controls"]) and not r["permission"].startswith("expr:"):
                 for c in r["controls"]:
                     nolabel[(c["file"], c["line"], r["permission"])] = 1
     defects["action_guards_without_label_or_testid"] = [{"file": f, "line": ln, "permission": pm_} for (f, ln, pm_) in sorted(nolabel)]
@@ -1066,7 +1143,8 @@ def main():
             if any(sid in allowed_screens for sid in hits):
                 reach[fid].add(pid[2:])
     owner_only = {fid: sorted(v) for fid, v in reach.items() if len(v) <= 1}
-    unmapped = sorted(f for f in features if not fmap.get(f))
+    no_screen = {f: FEATURE_MANUAL_MAP[f] for f in features if isinstance(FEATURE_MANUAL_MAP.get(f), str)}
+    unmapped = sorted(f for f in features if not fmap.get(f) and f not in no_screen)
     feature_roles = {fid: sorted(v) for fid, v in reach.items()}
 
     # ---- totals ----
@@ -1107,6 +1185,8 @@ def main():
         "external_persona_defs": EXTERNAL_PERSONAS,
         "features": {fid: {"title": f["title"], "status": f["status"], "screens": fmap.get(fid, {})} for fid, f in features.items()},
         "feature_roles": feature_roles, "features_unmapped": unmapped, "features_reachable_by_at_most_one_role": owner_only,
+        "features_not_screen_bound": no_screen,
+        "inventory_reconciliation": INVENTORY_RECONCILIATION,
         "defect_candidates": {k: v for k, v in defects.items()},
         "unguarded_pages": unguarded, "orphan_unguarded_pages": orphan,
         "m40_menu_diff": m40,
@@ -1129,7 +1209,7 @@ def write_md(out, personas, ext_personas, defects, unguarded, orphan, m40, owner
     L.append("## How to drive a walkthrough from `matrix.json`\n")
     L.append("- `personas.<id>.rows[]`: one row per (screen or action). `expect` is ALLOW, DENY, CHECK or NOT_APPLICABLE; `reason` says why.\n"
              "- Every row has six `cells` (`desktop.en`, `desktop.sw`, `desktop.tr`, `mobile.en`, `mobile.sw`, `mobile.tr`), each starting at `PENDING`. Set a cell to `PASS`, `FAIL` or `BLOCKED`; NOT_APPLICABLE cells are preset.\n"
-             "- Viewports: desktop (>=1280 px) and mobile 375x812. Locales: en, sw, tr. What a cell must prove is in `meta.cell_checklists` (route, denied, action, action_denied, global).\n"
+             "- Viewports: desktop (>=1280 px) and phone 390x844 (emulated). Locales: en, sw, tr. What a cell must prove is in `meta.cell_checklists` (route, denied, action, action_denied, global).\n"
              "- `screens.<id>` carries the route, tab key, permission, source file, the controls (`actions`), the unguarded `subpages` to walk, and the mapped M43-M52 `features`.\n"
              "- Staff personas are `S.<role>`; external/operational personas are `M52.S02.T045.Pnn`.\n"
              "- Denied rows are not a sample: every workspace, standalone route and hidden tab the persona lacks is listed.\n")
@@ -1219,7 +1299,21 @@ def write_md(out, personas, ext_personas, defects, unguarded, orphan, m40, owner
     for fid, rl in list(owner_only.items())[:80]:
         L.append(f"- `{fid}` {features[fid]['title'][:80]} -> {rl or 'no role'}")
     L.append(f"\n### Features with no mapped screen ({len(unmapped)} of {len(features)})\n")
-    L.append("Backend-only, test-only or documentation tasks, plus rows whose text names no route or tab label. The coordinator should map these by hand at the gate; the list is in `matrix.json` (`features_unmapped`).")
+    L.append("Backend-only, test-only or documentation tasks, plus rows whose text names no route or tab label. They are mapped by hand in `FEATURE_MANUAL_MAP` (persona_matrix.py); what remains unmapped is in `matrix.json` (`features_unmapped`).")
+    nsb = out.get("features_not_screen_bound", {})
+    if nsb:
+        L.append(f"\n### Features that are not bound to a screen, by design ({len(nsb)})\n")
+        for fid, why in nsb.items():
+            L.append(f"- `{fid}`: {why}")
+    rc = out.get("inventory_reconciliation", {})
+    if rc:
+        L.append(f"\n### Inventory reconciliation: {rc['inventory_identities']} identities in M48/PERSONA_INVENTORY.md vs {rc['matrix_personas']} matrix personas\n")
+        L.append(rc["explanation"])
+        for k, v in rc["folded"].items():
+            L.append(f"- {k}: covered by {v}")
+    ng = sum(1 for p_ in personas.values() for r_ in p_.rows if r_["type"] == "action" and any(c.get("probe") for c in r_.get("controls", [])))
+    L.append(f"\n### Data-gate action rows asserted through the API ({ng})\n")
+    L.append("Guards that gate a data fetch (no control to hide) carry `controls[].probe`: the driver asserts GET <probe> answers 2xx with the right and 401/403 without it. See `DATA_GATES` in persona_matrix.py.")
     L.append("\n## Cross-check against the M40 sidebar sweep\n")
     diffs = {r: v for r, v in m40.items() if v["historical_only"] or v["current_only"]}
     L.append(f"{len(m40) - len(diffs)} of {len(m40)} roles show exactly the M40 sidebar. Differences (M40 only / current only):\n")

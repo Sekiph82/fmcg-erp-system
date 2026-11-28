@@ -49,6 +49,7 @@ class AudienceSyncMember(Base):
     email_sha256   = Column(String(64), primary_key=True)
     phone_sha256   = Column(String(64), nullable=True)      # E.164 with "+" (Google, TikTok)
     phone_sha256_np = Column(String(64), nullable=True)     # digits only (Meta)
+    email_sha256_google = Column(String(64), nullable=True)  # Google's own normalisation (gmail/googlemail dots removed); NULL = not computed yet
     state          = Column(String(14), nullable=False, default="PENDING_ADD")
     updated_at     = Column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
 

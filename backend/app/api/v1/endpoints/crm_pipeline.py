@@ -37,9 +37,11 @@ def _uuid(value: str):
     except ValueError:
         raise HTTPException(404, "Not found")
 
-CRM_VIEW_PERMISSIONS = ("crm.view", "crm.view_all", "crm.view_own_scope", "crm.view_own_region")
-CRM_CREATE_PERMISSIONS = ("crm.create", "crm.create_all", "crm.create_own_scope", "crm.create_own_region")
-CRM_EDIT_PERMISSIONS = ("crm.edit", "crm.edit_all", "crm.edit_own_scope", "crm.edit_own_region")
+# M52 CRM-4: *_own_team = the caller's sales_team access scopes (access_control aliases sales_team -> "team"); a team user sees, edits and exports only their team's records
+CRM_VIEW_PERMISSIONS = ("crm.view", "crm.view_all", "crm.view_own_scope", "crm.view_own_region", "crm.view_own_team")
+CRM_CREATE_PERMISSIONS = ("crm.create", "crm.create_all", "crm.create_own_scope", "crm.create_own_region", "crm.create_own_team")
+CRM_EDIT_PERMISSIONS = ("crm.edit", "crm.edit_all", "crm.edit_own_scope", "crm.edit_own_region", "crm.edit_own_team")
+CRM_EXPORT_PERMISSIONS = ("crm.export", "crm.export_all", "crm.export_own_scope", "crm.export_own_region", "crm.export_own_team")
 
 # Company-wide reads (aggregates, every record) and pipeline configuration. Scoped users
 # (*_own_scope / *_own_region) only reach records through the per-record scope checks below.
@@ -106,21 +108,42 @@ async def seed_default_stages(db: AsyncSession = Depends(get_db), _=Depends(requ
 
 # ── Records ───────────────────────────────────────────────────────────────────
 
+async def _list_records(db, user, record_type, status, assigned_rep_id, stage_id, temperature, skip, limit,
+                        cf_field, cf_value, cf_columns):
+    """Shared list for /records, /leads, /opportunities: scope-filtered rows, optional custom-field filter and list-view columns (CRM-2)."""
+    from app.services import custom_fields_service as cfs
+    try:
+        records = await svc.get_records(db, record_type=record_type, status=status,
+                                        assigned_rep_id=assigned_rep_id, stage_id=stage_id,
+                                        temperature=temperature, skip=skip, limit=limit,
+                                        cf_field=cf_field, cf_value=cf_value)
+    except cfs.CustomFieldFilterError as e:
+        raise HTTPException(422, str(e))
+    rows = [_record_read(record, user) for record in records if can_view_record(user, "crm", record)]
+    codes = [c.strip() for c in (cf_columns or "").split(",") if c.strip()][:20]
+    if codes and rows:
+        cols = await cfs.columns_for(db, "crm_record", [str(r.id) for r in rows], codes)
+        for r in rows:
+            r.custom_fields = cols.get(str(r.id), {})
+    return rows
+
+
 @router.get("/leads", response_model=List[CRMRecordRead])
 async def list_leads(
     status: Optional[str] = None,
     assigned_rep_id: Optional[str] = None,
     stage_id: Optional[str] = None,
     temperature: Optional[str] = None,
+    cf_field: Optional[str] = Query(None, max_length=100, description="custom field code to filter by (the field must be filterable)"),
+    cf_value: Optional[str] = Query(None, max_length=500),
+    cf_columns: Optional[str] = Query(None, max_length=1000, description="comma separated custom field codes returned as list-view columns"),
     skip: int = 0,
     limit: int = 100,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    records = await svc.get_records(db, record_type="LEAD", status=status,
-                                    assigned_rep_id=assigned_rep_id, stage_id=stage_id,
-                                    temperature=temperature, skip=skip, limit=limit)
-    return [_record_read(record, current_user) for record in records if can_view_record(current_user, "crm", record)]
+    return await _list_records(db, current_user, "LEAD", status, assigned_rep_id, stage_id, temperature,
+                               skip, limit, cf_field, cf_value, cf_columns)
 
 
 @router.post("/leads", response_model=CRMRecordRead, status_code=201)
@@ -140,15 +163,16 @@ async def list_opportunities(
     assigned_rep_id: Optional[str] = None,
     stage_id: Optional[str] = None,
     temperature: Optional[str] = None,
+    cf_field: Optional[str] = Query(None, max_length=100, description="custom field code to filter by (the field must be filterable)"),
+    cf_value: Optional[str] = Query(None, max_length=500),
+    cf_columns: Optional[str] = Query(None, max_length=1000, description="comma separated custom field codes returned as list-view columns"),
     skip: int = 0,
     limit: int = 100,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    records = await svc.get_records(db, record_type="OPPORTUNITY", status=status,
-                                    assigned_rep_id=assigned_rep_id, stage_id=stage_id,
-                                    temperature=temperature, skip=skip, limit=limit)
-    return [_record_read(record, current_user) for record in records if can_view_record(current_user, "crm", record)]
+    return await _list_records(db, current_user, "OPPORTUNITY", status, assigned_rep_id, stage_id, temperature,
+                               skip, limit, cf_field, cf_value, cf_columns)
 
 
 @router.post("/opportunities", response_model=CRMRecordRead, status_code=201)
@@ -169,15 +193,16 @@ async def list_all_records(
     assigned_rep_id: Optional[str] = None,
     stage_id: Optional[str] = None,
     temperature: Optional[str] = None,
+    cf_field: Optional[str] = Query(None, max_length=100, description="custom field code to filter by (the field must be filterable)"),
+    cf_value: Optional[str] = Query(None, max_length=500),
+    cf_columns: Optional[str] = Query(None, max_length=1000, description="comma separated custom field codes returned as list-view columns"),
     skip: int = 0,
     limit: int = 100,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    records = await svc.get_records(db, record_type=record_type, status=status,
-                                    assigned_rep_id=assigned_rep_id, stage_id=stage_id,
-                                    temperature=temperature, skip=skip, limit=limit)
-    return [_record_read(record, current_user) for record in records if can_view_record(current_user, "crm", record)]
+    return await _list_records(db, current_user, record_type, status, assigned_rep_id, stage_id, temperature,
+                               skip, limit, cf_field, cf_value, cf_columns)
 
 
 @router.post("/records", response_model=CRMRecordRead, status_code=201)
@@ -188,6 +213,77 @@ async def create_record(
 ):
     ensure_commercial_action_allowed(current_user, CRMRecord(**data.model_dump()), "create", "crm")
     return _record_read(await svc.create_record(db, data), current_user)
+
+
+class CRMBulkEdit(BaseModel):
+    ids: List[str] = Field(..., min_length=1, max_length=200)
+    changes: dict
+
+
+@router.post("/records/bulk-edit")
+async def bulk_edit_records(body: CRMBulkEdit, db: AsyncSession = Depends(get_db),
+                            current_user=Depends(require_any_permission(CRM_EDIT_PERMISSIONS))):
+    """M52 CRM-5: change owner / temperature / territory / next action / team on many records at once, all or nothing.
+    Every record is checked first (exists, status allows an edit, the caller's scope allows an edit of it and of the target team);
+    any failure answers 4xx naming the offending ids and NOTHING is written."""
+    ids = []
+    for raw in body.ids:
+        ids.append(_uuid(raw))
+    bad = [k for k in body.changes if k not in svc.BULK_EDIT_FIELDS]
+    if bad or not body.changes:
+        raise HTTPException(422, f"Bulk edit changes: choose from {', '.join(svc.BULK_EDIT_FIELDS)}" + (f"; not allowed: {', '.join(bad)}" if bad else ""))
+    rows = await svc.get_records_locked(db, ids)
+    missing = sorted(str(i) for i in set(ids) - {r.id for r in rows})
+    if missing:
+        await db.rollback()
+        raise HTTPException(404, {"error": "records_not_found", "ids": missing})
+    denied = []
+    for rec in rows:
+        try:
+            ensure_commercial_action_allowed(current_user, rec, "edit", "crm")
+            if "sales_team_id" in body.changes:   # moving a record into a team needs the right on the target team too
+                target = CRMRecord(sales_team_id=body.changes["sales_team_id"], status=rec.status)
+                ensure_commercial_action_allowed(current_user, target, "edit", "crm")
+        except HTTPException as e:
+            denied.append({"id": str(rec.id), "status": e.status_code})
+    if denied:
+        await db.rollback()
+        raise HTTPException(403, {"error": "bulk_edit_refused", "records": denied})
+    try:
+        data = CRMRecordUpdate(**body.changes)
+    except Exception as e:   # noqa: BLE001 - pydantic ValidationError: nothing was written yet
+        await db.rollback()
+        raise HTTPException(422, f"Invalid change: {str(e)[:200]}")
+    updates = data.model_dump(exclude_none=True)
+    for rec in rows:
+        for k, v in updates.items():
+            setattr(rec, k, v)
+    await db.commit()
+    return {"updated": len(rows), "ids": [str(r.id) for r in rows]}
+
+
+@router.get("/records/export")
+async def export_records(record_type: Optional[str] = None, db: AsyncSession = Depends(get_db),
+                         current_user=Depends(require_any_permission(CRM_EXPORT_PERMISSIONS))):
+    """M52 CRM-4: CSV of the records the caller may EXPORT (export right in the record's own team/region scope), nothing else."""
+    import csv
+    import io
+    from fastapi.responses import Response
+    from app.core.access_control import can_modify_record
+    rows = [r for r in await svc.get_records(db, record_type=record_type, skip=0, limit=10000)
+            if can_view_record(current_user, "crm", r) and can_modify_record(current_user, "crm", "export", r)]
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["id", "record_type", "company_name", "status", "sales_team_id", "assigned_rep_id"])
+    for r in rows:
+        w.writerow([str(r.id), getattr(r.record_type, "value", r.record_type), _csv_safe(r.company_name),
+                    getattr(r.status, "value", r.status), r.sales_team_id or "", r.assigned_rep_id or ""])
+    return Response(buf.getvalue(), media_type="text/csv", headers={"Content-Disposition": 'attachment; filename="crm-records.csv"'})
+
+
+def _csv_safe(v) -> str:
+    v = "" if v is None else str(v)
+    return "'" + v if v[:1] in ("=", "+", "-", "@", chr(9), chr(13)) else v   # spreadsheet formula injection
 
 
 @router.get("/records/{record_id}", response_model=CRMRecordRead)
@@ -412,17 +508,20 @@ async def check_duplicates(
 
 @router.get("/dashboard", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])
 async def get_dashboard(db: AsyncSession = Depends(get_db)):
-    return await svc.get_dashboard(db)
+    from app.core.response_cache import cached   # M52: user-independent aggregate, shared per company for a few seconds
+    return await cached("crm.dashboard", lambda: svc.get_dashboard(db))
 
 
 @router.get("/forecast", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])
 async def get_forecast(months_ahead: int = 6, pipeline_id: Optional[str] = None, db: AsyncSession = Depends(get_db)):
-    return await svc.get_forecast(db, months_ahead=months_ahead, pipeline_id=pipeline_id)
+    from app.core.response_cache import cached
+    return await cached("crm.forecast", lambda: svc.get_forecast(db, months_ahead=months_ahead, pipeline_id=pipeline_id), months_ahead, pipeline_id)
 
 
 @router.get("/reports/pipeline", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])
 async def pipeline_report(db: AsyncSession = Depends(get_db)):
-    return await svc.pipeline_report(db)
+    from app.core.response_cache import cached
+    return await cached("crm.pipeline_report", lambda: svc.pipeline_report(db))
 
 
 @router.get("/reports/win-loss", dependencies=[Depends(require_any_permission(CRM_BROAD_VIEW))])

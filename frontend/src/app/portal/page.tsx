@@ -9,6 +9,8 @@ import {
 } from "@/lib/portalSelf";
 import { MESSAGES, useI18n } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import PartnerChangePassword from "@/components/PartnerChangePassword";
+import { tx } from "@/lib/i18n/core";
 
 type Tab = "order" | "promotions" | "orders" | "statement" | "claims" | "support" | "feedback" | "points";
 interface ShopPromotion { code: string; name: string; valid_from: string; valid_to: string; only_for_you: boolean; offers: string[] }
@@ -30,6 +32,7 @@ export default function PartnerPortal() {
   // the HTTP status of the failed request; the message is translated at render time (server text is English)
   const [error, setError] = useState<{ status?: number } | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [showPw, setShowPw] = useState(false);
 
   const fail = useCallback((e: unknown) => {
     if (e instanceof PortalError && e.status === 401) { router.replace("/portal/login"); return; }
@@ -62,6 +65,7 @@ export default function PartnerPortal() {
         </div>
         <div className="flex flex-wrap items-center justify-end gap-3 shrink-0">
           <LanguageSwitcher />
+          <button onClick={() => setShowPw((v) => !v)} className="text-sm underline">{tx("Change password")}</button>
           <button onClick={signOut} className="text-sm underline">{t("common.signOut")}</button>
         </div>
       </header>
@@ -74,6 +78,7 @@ export default function PartnerPortal() {
       <div className="max-w-4xl mx-auto p-4 space-y-4">
         {error && <p role="alert" className="rounded-lg p-3 text-sm bg-red-50 border border-red-200 text-red-700">{err(error.status)}</p>}
         {info && !error && <p role="status" className="rounded-lg p-3 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800">{info}</p>}
+        {showPw && <PartnerChangePassword base="portal-self" onClose={() => setShowPw(false)} />}
         {!me.linked ? <p className="rounded-lg p-4 bg-amber-50 border border-amber-200 text-amber-800 text-sm">{t("portal.notLinked")}</p> : (<>
           {tab === "order" && <OrderTab me={me} fail={fail} onPlaced={(no) => { setInfo(t("portal.orderPlaced", { no })); setError(null); }} />}
           {tab === "promotions" && <PromotionsTab fail={fail} />}

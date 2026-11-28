@@ -51,8 +51,8 @@ NOT_EDITABLE = {"linkedin": "LinkedIn runSchedule.start is immutable (only the e
 REPORT_LEVEL = {"meta": "CAMPAIGN", "google": "CAMPAIGN", "linkedin": "ADSET", "tiktok": "CAMPAIGN"}
 WIZARD_NOT_OFFERED = {
     "meta": "Sales, Leads, App and Engagement objectives need a pixel, catalog, lead form or app: not offered.",
-    "google": "YouTube video campaigns cannot be created through the API; Performance Max / Demand Gen need asset groups: not offered.",
-    "linkedin": "Lead-gen, video and carousel formats need uploaded assets or forms: not offered.",
+    "google": "YouTube video campaigns, Performance Max (asset groups) and Demand Gen video ads are not offered; RSA, RDA and Demand Gen carousel are (see the creative formats list).",
+    "linkedin": "Lead-gen, message and conversation ads need forms or sender consent: not offered; carousel and single-video are built from a sponsored post (creative formats list).",
     "tiktok": "Sales, App and Lead objectives need pixels or apps (legacy manual flow ends 2027-01-01): not offered."}
 FIELDS = {
     "meta": [("page_id", "Facebook Page id", "text", True, "digits only"), ("link", "Link", "url", True, "https://povu-demo.test/allclean"),

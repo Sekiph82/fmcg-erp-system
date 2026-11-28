@@ -1,10 +1,13 @@
 "use client";
 // Van sales offline outbox: shows what this device still has to send for the van, and sends it via /sync.
 import { useCallback, useEffect, useState } from "react";
-import { vanSalesApi, readOutbox, writeOutbox, type Outbox } from "@/lib/van_sales";
+import { vanSalesApi, readOutbox, writeOutbox, setOutboxUser, type Outbox } from "@/lib/van_sales";
+import { useAuth } from "@/context/AuthContext";
 import { tx } from "@/lib/i18n/core";
 
 export function VanOutbox({ vanId, version = 0 }: { vanId: string; version?: number }) {
+  const { user } = useAuth();
+  setOutboxUser(user?.id);
   const [ob, setOb] = useState<Outbox>({ transactions: [], payments: [] });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);

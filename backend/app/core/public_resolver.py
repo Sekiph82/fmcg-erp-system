@@ -200,6 +200,7 @@ rule(r"^/public/data-sync/([^/]+)", _path("ds_syncs", "id"), "data sync id")
 rule(r"^/public/media-files/member/([^/]+)", _path("cms_media", "id"), "CMS media id")
 rule(r"^/webhooks/inbound/(.+)$", _path("webhook_inbound_endpoints", "endpoint_path"), "inbound endpoint path (globally unique)")
 rule(r"^/traceability/blockchain/public/([^/]+)", _path("trace_blockchain_anchors", "public_qr_token"), "QR token (globally unique)")
+rule(r"^/public/card-ipn/flutterwave$", _body("card_payments", "order_tracking_id", ("tx_ref",)), "Flutterwave tx_ref (= our tracking id, globally unique)")
 rule(r"^/public/card-ipn/", _query("card_payments", "order_tracking_id", "OrderTrackingId"), "Pesapal tracking id (globally unique)")
 rule(r"^/integrations/oauth/callback", _query("oauth_states", "state", "state"), "OAuth state (globally unique)")
 
@@ -274,6 +275,7 @@ def _by_secret(attr: str, token: str) -> Optional[uuid.UUID]:
     return hits[0] if len(hits) == 1 else None
 
 
+rule(r"^/integrations/mpesa/reversal-result$", _query("mpesa_transactions", "mpesa_request_id", "cid"), "CheckoutRequestID in the result URL we gave Daraja (?cid=)")
 rule(r"^/(integrations|sales|moto-sales)/mpesa/callback", _checkout, "CheckoutRequestID in the body, else the company holding that callback secret")
 
 

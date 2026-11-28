@@ -114,7 +114,7 @@ async def create(provider: str, acct: str, name: str) -> tuple[str, Optional[str
 
 
 async def add(provider: str, acct: str, ext: str, members: list[dict], name: str = "") -> tuple[str, Optional[str]]:
-    """members: [{"e": email hash, "p": phone hash (+E.164), "pn": phone hash (digits)}]. Returns (external id, request id)."""
+    """members: [{"e": email hash, "eg": Google-normalised email hash (optional), "p": phone hash (+E.164), "pn": phone hash (digits)}]. Returns (external id, request id)."""
     return await _members(provider, acct, ext, members, "ADD", name)
 
 
@@ -144,7 +144,7 @@ async def _members(provider: str, acct: str, ext: str, members: list[dict], acti
         for part in _chunks(members, GOOGLE_BATCH):
             ams = []
             for m in part:
-                ids = [{"emailAddress": m["e"]}] + ([{"phoneNumber": m["p"]}] if m.get("p") else [])
+                ids = [{"emailAddress": m.get("eg") or m["e"]}] + ([{"phoneNumber": m["p"]}] if m.get("p") else [])
                 am = {"userData": {"userIdentifiers": ids}}
                 if action == "ADD":
                     am["consent"] = {"adUserData": "CONSENT_GRANTED", "adPersonalization": "CONSENT_GRANTED"}

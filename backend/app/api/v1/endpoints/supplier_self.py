@@ -145,6 +145,11 @@ async def change_password(body: PasswordIn, response: Response, user: SPUser = D
         raise HTTPException(400, "Current password is incorrect.")
     if ext.check_password(body.new_password, user.password_hash)[0]:
         raise HTTPException(422, "Choose a password different from the current one.")
+    from app.core.password_policy import PasswordPolicyError, validate_password   # same rules as staff /users/me/change-password
+    try:
+        validate_password(body.new_password, username=user.email)
+    except PasswordPolicyError as e:
+        raise HTTPException(422, {"error": "password_policy_violation", "violations": e.violations})
     user.password_hash = hash_password(body.new_password)
     await db.commit()
     ext.issue(response, "supplier", user.id, user.password_hash)

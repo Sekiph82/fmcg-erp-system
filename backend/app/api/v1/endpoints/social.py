@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.access_control import has_any_permission, require_any_permission
 from app.core.deps import get_current_user, get_db
 from app.models.crm import SocialChannel, SocialItem, SocialPost
+from app.services import social_flows as fl
 from app.services import social_formats as sf
 from app.services import social_service as ss
 
@@ -102,7 +103,7 @@ async def set_listening(cid: uuid.UUID, enabled: bool, db: AsyncSession = Depend
 
 class Media(BaseModel):
     url: str = Field(max_length=1000)
-    kind: Literal["image", "video", "gif"]
+    kind: Literal["image", "video", "gif", "document"]
     alt_text: Optional[str] = Field(None, max_length=1000)
     thumbnail_url: Optional[str] = Field(None, max_length=1000, pattern=r"^https://\S+$")
     content_type: Optional[str] = Field(None, max_length=60)
@@ -141,7 +142,8 @@ class PostIn(BaseModel):
 FORMAT_OPTS = {"native_schedule", "title", "description", "tags", "category_id", "privacy_status", "publish_at", "made_for_kids",
                "thumbnail_url", "playlist_id", "share_to_feed", "cover_url", "thumb_offset_ms", "resumable", "article_title",
                "article_description", "article_thumbnail_url", "video_title", "photo_cover_index", "auto_add_music",
-               "video_cover_timestamp_ms", "brand_content_toggle", "brand_organic_toggle", "is_aigc"}
+               "video_cover_timestamp_ms", "brand_content_toggle", "brand_organic_toggle", "is_aigc", "poll_question", "poll_options",
+               "poll_duration"}
 
 
 async def _check_format(db, body: PostIn) -> None:
@@ -371,6 +373,16 @@ async def post_action(pid: uuid.UUID, action: str, db: AsyncSession = Depends(ge
             raise HTTPException(409, "Only a failed, approved post can be retried.")
         p.status = "APPROVED"
         ss.log(p, "RETRY", current_user.username)
+    elif action == "delete":                       # R-D14: remove the live post on the network, then record DELETED
+        ch = await db.get(SocialChannel, p.channel_id)
+        if ss.publish_route(ch.network) != "API":
+            raise HTTPException(409, f"Deleting needs SOCIAL_PUBLISHING_ENABLED and the {ch.network} token.")
+        try:
+            await fl.delete_published(db, ch, p)
+        except ss.SocialError as e:
+            raise HTTPException(409, str(e)) from None
+        except (ss.EgressBlocked, ss.httpx.HTTPError) as e:
+            raise HTTPException(502, f"Delete not confirmed: {e or type(e).__name__}") from None
     elif action == "export":
         ch = await db.get(SocialChannel, p.channel_id)
         if p.approved_version != p.version or p.status not in ("APPROVED", "FAILED", "EXPORTED"):

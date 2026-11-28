@@ -117,6 +117,8 @@ export function setApiMessageLocalizer(fn: (message: string) => string) { locali
 function localizeApiError(error: AxiosError) {
   const data = error.response?.data as { detail?: unknown } | undefined;
   if (!data || typeof data !== "object") return;
+  const fields = (data as { fields?: { message?: unknown }[] }).fields;   // 422 validation errors: one message per field
+  if (Array.isArray(fields)) for (const f of fields) if (f && typeof f.message === "string") f.message = localizeMessage(f.message);
   const d = data.detail;
   if (typeof d === "string") data.detail = localizeMessage(d);
   else if (d && typeof d === "object" && typeof (d as { message?: unknown }).message === "string") (d as { message: string }).message = localizeMessage((d as { message: string }).message);

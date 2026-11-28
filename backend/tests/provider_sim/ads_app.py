@@ -1,6 +1,10 @@
 """Local ad-platform simulator (M44.S01.T002–T005): synthetic Meta / Google Ads / LinkedIn / TikTok endpoints shaped
 like the documented APIs (paging, auth headers, version header, error envelopes, money units). Never a real platform.
 
+M52: creative formats (Meta carousel child_attachments / video_data, Google RDA / Demand Gen carousel, LinkedIn creative that
+references a sponsored Post, TikTok CAROUSEL_ADS), async video upload with status polling (Meta advideos, TikTok
+file/video/ad/upload), review states (Meta DISAPPROVED / WITH_ISSUES, TikTok AD_STATUS_AUDIT_DENY) and Retry-After on
+every provider's rate-limit answer. {"review": {...}, "video_polls": n, "video_fail": bool} in /_control.
 Control: POST /_control {"faults": {"meta": ["auth"|"rate"|"perm"|"unknown"|"lost"|"partial"], ...}} queues one-shot
 faults per provider; "unknown" = the write is applied but answered with a 5xx (outcome unknown), "lost" = 5xx and
 nothing applied, "partial" = Google partial failure. {"tiktok_page_cap": n} forces small /get/ pages.
@@ -33,7 +37,8 @@ def ads_sim_settings(base: str) -> dict:
 
 def create_ads_app() -> FastAPI:
     app = FastAPI(title="POVU ads simulator (synthetic, local only)")
-    st: dict = {"faults": {}, "calls": [], "objs": {}, "tt_page_cap": 1000}
+    st: dict = {"faults": {}, "calls": [], "objs": {}, "tt_page_cap": 1000, "review": {}, "video_polls": 2, "video_fail": False,
+                "tt_media": {}}
     seq = itertools.count(1001)
 
     def fault(p: str) -> Optional[str]:
@@ -55,6 +60,10 @@ def create_ads_app() -> FastAPI:
         body = await request.json()
         for k, v in (body.get("faults") or {}).items():
             st["faults"].setdefault(k, []).extend(v)
+        if "review" in body:        # {"meta": "DISAPPROVED" | "WITH_ISSUES", "tiktok": "reject"} decided on the 2nd ad read
+            st["review"].update(body["review"])
+        if "video_polls" in body:   # polls that still answer "processing" for an uploaded video
+            st["video_polls"], st["video_fail"] = int(body["video_polls"]), bool(body.get("video_fail"))
         if "tiktok_page_cap" in body:
             st["tt_page_cap"] = int(body["tiktok_page_cap"])
         return {"ok": True}
@@ -76,7 +85,10 @@ def create_ads_app() -> FastAPI:
         if authorization != f"Bearer {TOKENS['meta']}" or f == "auth":
             return meta_err(190, 401, "Error validating access token: Session has expired.")
         if f == "rate":
-            return meta_err(17, 400, "User request limit reached")
+            r = meta_err(17, 400, "User request limit reached")
+            r.headers["x-business-use-case-usage"] = json.dumps({"1001": [{"type": "ads_management", "call_count": 100,
+                                                                           "estimated_time_to_regain_access": 2}]})
+            return r
         if f == "perm":
             return meta_err(200, 403, "Permissions error")
         return None
@@ -125,8 +137,26 @@ def create_ads_app() -> FastAPI:
                     return "Invalid parameter: targeting"
             elif kind == "creative":
                 spec = json.loads(f.get("object_story_spec", "{}"))
-                if not spec.get("page_id") or not str(spec.get("link_data", {}).get("link", "")).startswith("https://"):
+                ld, vd = spec.get("link_data"), spec.get("video_data")
+                if not spec.get("page_id") or bool(ld) == bool(vd):
                     return "Invalid parameter: object_story_spec"
+                if ld and "child_attachments" in ld:        # carousel: 2-10 cards, each link + picture + name
+                    cards = ld["child_attachments"]
+                    if not 2 <= len(cards) <= 10 or any(not str(c.get("link", "")).startswith("https://")
+                                                        or not str(c.get("picture", "")).startswith("https://")
+                                                        or not c.get("name") for c in cards):
+                        return "Invalid parameter: child_attachments"
+                    if not str(ld.get("link", "")).startswith("https://"):
+                        return "Invalid parameter: object_story_spec"
+                elif ld:
+                    if not str(ld.get("link", "")).startswith("https://"):
+                        return "Invalid parameter: object_story_spec"
+                else:                                        # video_data: an uploaded, READY video + thumbnail + CTA
+                    vid = objs.get(str(vd.get("video_id")))
+                    if not vid or vid["kind"] != "video" or vid["polls"] < st["video_polls"] or st["video_fail"]:
+                        return "Invalid parameter: video_id is not a ready video"
+                    if not str(vd.get("image_url", "")).startswith("https://") or not (vd.get("call_to_action") or {}).get("type"):
+                        return "Invalid parameter: video_data"
             elif kind == "ad":
                 if (objs.get(f.get("adset_id")) or {}).get("kind") != "adset":
                     return "Invalid parameter: adset_id"
@@ -142,6 +172,17 @@ def create_ads_app() -> FastAPI:
 
     @app.post("/meta/{ver}/act_{acct}/{edge}")
     async def meta_create(ver: str, acct: str, edge: str, request: Request, authorization: Optional[str] = Header(None)):
+        if edge == "advideos":      # async upload by URL: the id comes back at once, the video processes afterwards
+            err = meta_gate(authorization)
+            if err:
+                return err
+            form = dict(await request.form())
+            st["calls"].append({"provider": "meta", "edge": edge, "form": form})
+            if not str(form.get("file_url", "")).startswith("https://") or not form.get("title"):
+                return meta_err(100, 400, "Invalid parameter: file_url")
+            vid = new_id("555")
+            st["objs"][vid] = {"kind": "video", "provider": "meta", "acct": acct, "polls": 0, "name": form["title"]}
+            return {"id": vid}
         if edge not in META_EDGES:
             return meta_err(100, 404, "Unknown edge")
         err = meta_gate(authorization, keep="unknown lost")
@@ -204,9 +245,19 @@ def create_ads_app() -> FastAPI:
         o = st["objs"].get(oid)
         if not o or o.get("provider") != "meta":
             return meta_err(100, 400, "Object does not exist")
+        if o["kind"] == "video":
+            o["polls"] += 1
+            vs = "error" if st["video_fail"] else "ready" if o["polls"] >= st["video_polls"] else "processing"
+            return {"id": oid, "status": {"video_status": vs}}
         o["reads"] += 1
         eff = "IN_PROCESS" if o["kind"] == "ad" and o["reads"] == 1 else o.get("status", "ACTIVE")
         out = {"id": oid, "name": o["name"], "status": o.get("status", "ACTIVE"), "effective_status": eff}
+        verdict = st["review"].get("meta")
+        if o["kind"] == "ad" and verdict and o["reads"] >= 2:        # the review finished: DISAPPROVED / WITH_ISSUES
+            out["effective_status"] = verdict
+            out["ad_review_feedback"] = {"global": {"1815001": "Ad violates Advertising Standards: unsubstantiated claim"}}
+            out["issues_info"] = [{"level": "AD", "error_code": 1815001, "error_summary": "Policy issue",
+                                   "error_message": "Unsubstantiated claim in the ad text", "error_type": "REVIEW"}]
         if o.get("daily_budget"):
             out["daily_budget"] = str(o["daily_budget"])
         out.update({k: o[k] for k in ("start_time", "end_time") if o.get(k)})     # M49 schedule read-back
@@ -223,7 +274,9 @@ def create_ads_app() -> FastAPI:
         if dev != DEV_TOKEN:
             return g_err(403, "PERMISSION_DENIED", "The developer token is not approved.")
         if f == "rate":
-            return g_err(429, "RESOURCE_EXHAUSTED", "Too many requests.")
+            r = JSONResponse([{"error": {"code": 429, "message": "Too many requests.", "status": "RESOURCE_EXHAUSTED",
+                                         "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "45s"}]}}], 429)
+            return r
         return None
 
     @app.post("/google/{ver}/customers/{cid}/googleAds:searchStream")
@@ -258,7 +311,9 @@ def create_ads_app() -> FastAPI:
         if kind == "campaign":
             if not exists(r.get("campaignBudget", ""), "campaign_budget"):
                 return "Resource was not found: campaignBudget"
-            if r.get("advertisingChannelType") != "SEARCH" or "manualCpc" not in r:
+            ch = r.get("advertisingChannelType")
+            if ch not in ("SEARCH", "DISPLAY", "DEMAND_GEN") or (ch == "DEMAND_GEN") != ("targetSpend" in r) \
+                    or (ch != "DEMAND_GEN" and "manualCpc" not in r):
                 return "Unsupported campaign settings"
             if any(o["kind"] == "campaign" and o.get("name") == r.get("name") for o in [*st["objs"].values(), *pending.values()]):
                 return "DUPLICATE_CAMPAIGN_NAME"
@@ -267,11 +322,40 @@ def create_ads_app() -> FastAPI:
         if kind == "ad_group_ad":
             if not exists(r.get("adGroup", ""), "ad_group"):
                 return "Resource was not found: adGroup"
-            rsa = (r.get("ad") or {}).get("responsiveSearchAd") or {}
-            hs, ds = rsa.get("headlines") or [], rsa.get("descriptions") or []
-            if not 3 <= len(hs) <= 15 or not 2 <= len(ds) <= 4 or any(len(h["text"]) > 30 for h in hs) \
-                    or any(len(d["text"]) > 90 for d in ds) or not (r["ad"].get("finalUrls") or [""])[0].startswith("https://"):
-                return "Responsive search ad is not valid"
+            ad = r.get("ad") or {}
+            grp = pending.get(r["adGroup"]) or st["objs"].get(r["adGroup"]) or {}
+            camp = pending.get(grp.get("campaign")) or st["objs"].get(grp.get("campaign")) or {}
+            ch = camp.get("advertisingChannelType")
+            if not (ad.get("finalUrls") or [""])[0].startswith("https://"):
+                return "Ad final URL is not valid"
+            asset = lambda a: isinstance(a, dict) and re.fullmatch(r"customers/\d+/assets/\d+", str(a.get("asset", "")))
+            if "responsiveDisplayAd" in ad:
+                if ch != "DISPLAY":
+                    return "Responsive display ads need a DISPLAY campaign"
+                d = ad["responsiveDisplayAd"]
+                if not (1 <= len(d.get("headlines") or []) <= 5 and 1 <= len(d.get("descriptions") or []) <= 5
+                        and 0 < len((d.get("longHeadline") or {}).get("text", "")) <= 90 and 0 < len(d.get("businessName", "")) <= 25
+                        and d.get("marketingImages") and d.get("squareMarketingImages")
+                        and all(asset(a) for a in d["marketingImages"] + d["squareMarketingImages"])
+                        and all(len(h["text"]) <= 30 for h in d["headlines"])):
+                    return "Responsive display ad is not valid"
+            elif "demandGenCarouselAd" in ad:
+                if ch != "DEMAND_GEN":
+                    return "Demand Gen carousel ads need a DEMAND_GEN campaign"
+                d = ad["demandGenCarouselAd"]
+                if not (2 <= len(d.get("carouselCards") or []) <= 10 and all(asset(c) for c in d["carouselCards"])
+                        and asset(d.get("logoImage")) and 0 < len(d.get("businessName", "")) <= 25
+                        and 0 < len(d.get("headline", "")) <= 40 and 0 < len(d.get("description", "")) <= 90
+                        and d.get("callToActionText")):
+                    return "Demand Gen carousel ad is not valid"
+            else:
+                if ch != "SEARCH":
+                    return "Responsive search ads need a SEARCH campaign"
+                rsa = ad.get("responsiveSearchAd") or {}
+                hs, ds = rsa.get("headlines") or [], rsa.get("descriptions") or []
+                if not 3 <= len(hs) <= 15 or not 2 <= len(ds) <= 4 or any(len(h["text"]) > 30 for h in hs) \
+                        or any(len(d["text"]) > 90 for d in ds):
+                    return "Responsive search ad is not valid"
         return None
 
     def g_rn(cid: str, coll: str, r: dict) -> str:
@@ -559,11 +643,42 @@ def create_ads_app() -> FastAPI:
         if token != TOKENS["tiktok"] or f == "auth":
             return tt(40105, "Access token has expired")
         if f == "rate":
-            return tt(40100, "Requests made too frequently")
+            return JSONResponse(tt(40100, "Requests made too frequently"), 429, headers={"Retry-After": "20"})
         return None
 
     def tt_objs(adv: str, kind: str) -> dict:
         return {k: o for k, o in st["objs"].items() if o.get("provider") == "tiktok" and o["adv"] == adv and o["kind"] == kind}
+
+    # M52 asset upload by URL: the id comes back at once and the file is listed by file/<media>/ad/info only once processed
+    @app.post("/tiktok/open_api/v1.3/file/{media}/ad/upload/")
+    async def tt_upload(media: str, request: Request, access_token: Optional[str] = Header(None)):
+        err = tt_gate(access_token)
+        if err:
+            return err
+        b = await request.json()
+        st["calls"].append({"provider": "tiktok", "upload": media, "json": b})
+        url = b.get("video_url" if media == "video" else "image_url", "")
+        if media not in ("video", "image") or b.get("upload_type") != "UPLOAD_BY_URL" or not str(url).startswith("https://") \
+                or not b.get("file_name") or not b.get("advertiser_id"):
+            return tt(40002, "Invalid parameters for upload")
+        mid = f"v{next(seq)}" if media == "video" else f"i{next(seq)}"
+        st["tt_media"][mid] = {"polls": 0, "media": media}
+        return tt(0, "OK", {f"{media}_id": mid})
+
+    @app.get("/tiktok/open_api/v1.3/file/{media}/ad/info/")
+    async def tt_media_info(media: str, advertiser_id: str = "", video_ids: str = "[]", image_ids: str = "[]",
+                            access_token: Optional[str] = Header(None)):
+        err = tt_gate(access_token)
+        if err:
+            return err
+        out = []
+        for mid in json.loads(video_ids if media == "video" else image_ids):
+            m = st["tt_media"].get(mid)
+            if m:
+                m["polls"] += 1
+                if m["polls"] >= st["video_polls"] and not st["video_fail"]:
+                    out.append({f"{media}_id": mid, "file_name": "povu-" + mid})
+        return tt(0, "OK", {"list": out})
 
     @app.post("/tiktok/open_api/v1.3/{kind}/create/")
     async def tt_create(kind: str, request: Request, access_token: Optional[str] = Header(None)):
@@ -582,7 +697,11 @@ def create_ads_app() -> FastAPI:
                    or not b.get("optimization_goal") or not b.get("billing_event") or not b.get("adgroup_name"))
         elif kind == "ad":
             c = (b.get("creatives") or [{}])[0]
-            bad = (b.get("adgroup_id") not in tt_objs(adv, "adgroup") or not c.get("video_id") or not c.get("identity_id")
+            fmt = c.get("ad_format")
+            media = (fmt == "SINGLE_VIDEO" and bool(c.get("video_id") and not c.get("image_ids"))) or (
+                fmt == "CAROUSEL_ADS" and 2 <= len(c.get("image_ids") or []) <= 35 and bool(c.get("music_id"))
+                and not c.get("video_id"))
+            bad = (b.get("adgroup_id") not in tt_objs(adv, "adgroup") or not media or not c.get("identity_id")
                    or not c.get("ad_text") or not str(c.get("landing_page_url", "")).startswith("https://"))
         else:
             return tt(40002, "Unknown object")
@@ -597,7 +716,7 @@ def create_ads_app() -> FastAPI:
         name = b.get(f"{kind}_name") or (b.get("creatives") or [{}])[0].get("ad_name")
         st["objs"][oid] = {"kind": kind, "provider": "tiktok", "adv": adv, "name": name,
                            "operation_status": b.get("operation_status", "ENABLE"), "budget": b.get("budget"),
-                           "campaign_id": b.get("campaign_id"), "adgroup_id": b.get("adgroup_id")}
+                           "campaign_id": b.get("campaign_id"), "adgroup_id": b.get("adgroup_id"), "reads": 0}
         if f == "unknown":
             return tt(50000, "System error")
         return tt(0, "OK", {"ad_ids": [oid]} if kind == "ad" else {f"{kind}_id": oid})
@@ -661,6 +780,15 @@ def create_ads_app() -> FastAPI:
             if o.get("budget") is not None:
                 row["budget"] = o["budget"]
             row.update({k: o[k] for k in ("schedule_start_time", "schedule_end_time") if o.get(k)})
+            if kind == "ad" and st["review"].get("tiktok"):       # review lifecycle: audit first, then deny or deliver
+                o["reads"] = o.get("reads", 0) + 1
+                if o["reads"] < 2:
+                    row["secondary_status"] = "AD_STATUS_AUDIT"
+                elif st["review"]["tiktok"] == "reject":
+                    row["secondary_status"] = "AD_STATUS_AUDIT_DENY"
+                    row["reject_reason"] = "Ad text contains a prohibited claim"
+                else:
+                    row["secondary_status"] = "AD_STATUS_DELIVERY_OK"
             rows.append(row)
         size = max(1, min(page_size, 1000, st["tt_page_cap"]))
         total_page = max(1, -(-len(rows) // size))
@@ -720,15 +848,45 @@ def create_ads_app() -> FastAPI:
 
     @app.post("/linkedin/rest/posts")
     async def li_post(request: Request, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
-        if authorization != f"Bearer {SOCIAL_TOKENS['linkedin']}":
+        ads_tok = authorization == f"Bearer {TOKENS['linkedin']}"           # sponsored (ads) posts use the ads token
+        if authorization != f"Bearer {SOCIAL_TOKENS['linkedin']}" and not ads_tok:
             return JSONResponse({"status": 401, "message": "Invalid access token"}, 401)
         if linkedin_version != LI_VERSION:
             return JSONResponse({"status": 426, "message": "Requested version is not active"}, 426)
         body = await request.json()
+        if "adContext" in body:         # M52: sponsored carousel / video Post (Posts API adContext.dscAdAccount, no feed distribution)
+            ctx, content = body["adContext"], body.get("content") or {}
+            carousel, media = content.get("carousel"), content.get("media")
+            ok = (ads_tok and body.get("author", "").startswith("urn:li:organization:") and body.get("lifecycleState") == "PUBLISHED"
+                  and str(ctx.get("dscAdAccount", "")).startswith("urn:li:sponsoredAccount:") and ctx.get("dscStatus") in ("ACTIVE", "INACTIVE")
+                  and (body.get("distribution") or {}).get("feedDistribution") == "NONE" and bool(carousel) != bool(media))
+            if ok and carousel:
+                cards = carousel.get("cards") or []
+                ok = 2 <= len(cards) <= 10 and all(str((c.get("media") or {}).get("id", "")).startswith("urn:li:image:")
+                                                    and str(c.get("landingPage", "")).startswith("https://") for c in cards)
+            elif ok:
+                ok = str(media.get("id", "")).startswith("urn:li:video:") and ctx.get("dscAdType") == "VIDEO"
+            if not ok:
+                return JSONResponse({"status": 422, "message": "Invalid sponsored post"}, 422)
+            urn = f"urn:li:share:{next(seq)}"
+            st["objs"][urn] = {"kind": "post", "provider": "linkedin-post", "polls": 0}
+            st["calls"].append({"provider": "linkedin", "sponsored_post": body})
+            return Response(status_code=201, headers={"x-restli-id": urn})
         if not body.get("author", "").startswith("urn:li:organization:") or len(body.get("commentary", "")) > 3000:
             return JSONResponse({"status": 422, "message": "Invalid post"}, 422)
         st["calls"].append({"provider": "linkedin", "json": body})
         return Response(status_code=201, headers={"x-restli-id": "urn:li:share:9001"})
+
+    @app.get("/linkedin/rest/posts/{urn}")
+    async def li_post_get(urn: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
+        if authorization != f"Bearer {TOKENS['linkedin']}":
+            return JSONResponse({"status": 401, "message": "Invalid access token"}, 401)
+        o = st["objs"].get(unquote(urn))
+        if not o or o["kind"] != "post":
+            return JSONResponse({"status": 404, "message": "Post not found"}, 404)
+        o["polls"] += 1
+        lc = "PUBLISH_FAILED" if st["video_fail"] else "PUBLISHED" if o["polls"] >= st["video_polls"] else "PUBLISH_REQUESTED"
+        return {"id": unquote(urn), "lifecycleState": lc}
 
     @app.post("/tiktok-social/v2/post/publish/video/init/")
     async def tt_post(request: Request, authorization: Optional[str] = Header(None)):

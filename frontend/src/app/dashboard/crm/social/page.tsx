@@ -25,6 +25,11 @@ const NETS = ["facebook", "instagram", "linkedin", "tiktok", "x", "youtube"];
 const err = (e: unknown) => { const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail; return typeof d === "string" ? d : tx("Request failed."); };
 const newKey = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 const IN_FLIGHT = ["SUBMITTING", "SUBMITTED", "PROCESSING", "UNKNOWN"];
+// Networks whose public API has no call that deletes a published post (reason shown on the disabled button).
+const NO_DELETE: Record<string, string> = lx(() => ({
+  instagram: tx("Instagram has no call that deletes published media: delete the post in the Instagram app."),
+  tiktok: tx("TikTok has no call that deletes a published video: delete it in the TikTok app."),
+}));
 const STATE_TEXT: Record<string, string> = { EXPORTED: "exported / delivered as a draft — not published", SUBMITTING: "submitting…", SUBMITTED: "submitted — not live yet", PROCESSING: "processing at the network — not live yet",
   UNKNOWN: "outcome unknown — reconciling", PUBLISHED: "published (confirmed by the network)", FAILED: "failed / rejected" };
 const STATE_CLS: Record<string, string> = { PUBLISHED: "bg-emerald-100 text-emerald-800", FAILED: "bg-red-100 text-red-800", UNKNOWN: "bg-amber-100 text-amber-800",
@@ -92,6 +97,10 @@ const FIELDS: FieldDef[] = lx(() => [
   { key: "article_description", label: tx("Article description"), type: "text", nets: "linkedin", fmts: ["link"] },
   { key: "article_thumbnail_url", label: tx("Article thumbnail image URL"), type: "text", nets: "linkedin", fmts: ["link"] },
   { key: "video_title", label: tx("Video title"), type: "text", nets: "linkedin", fmts: ["video"] },
+  { key: "title", label: tx("Document title (required, 1-100 characters)"), type: "text", nets: "linkedin", fmts: ["document"] },
+  { key: "poll_question", label: tx("Poll question (up to 140 characters)"), type: "text", nets: "linkedin", fmts: ["poll"] },
+  { key: "poll_options", label: tx("Poll options (2-4, comma separated, up to 30 characters each)"), type: "tags", nets: "linkedin", fmts: ["poll"] },
+  { key: "poll_duration", label: tx("Poll duration"), type: "select", nets: "linkedin", fmts: ["poll"], options: ["ONE_DAY", "THREE_DAYS", "SEVEN_DAYS", "FOURTEEN_DAYS"] },
   { key: "title", label: tx("YouTube title (1-100 characters)"), type: "text", nets: "youtube" },
   { key: "made_for_kids", label: tx("Made for kids?"), type: "select", nets: "youtube", options: ["", "no", "yes"], hint: tx("YouTube requires this declaration.") },
   { key: "privacy_status", label: tx("Visibility"), type: "select", nets: "youtube", options: ["private", "unlisted", "public"] },
@@ -131,7 +140,8 @@ function Insights({ post }: { post: Post }) {
     <details className="border rounded p-1" onToggle={(ev) => { if ((ev.target as HTMLDetailsElement).open && m === null && ok) call("get"); }}>
       <summary className="cursor-pointer">{tx("Metrics")}</summary>
       <button type="button" disabled={!ok} title={ok ? "" : tx("Only a post confirmed as published (with a network post id) has metrics.")} className="underline disabled:opacity-50 disabled:no-underline" onClick={() => call("post")}>{tx("Read from the network")}</button>
-      {!ok && <span className="ml-2 text-gray-500">{tx("Not published yet: nothing to read, and none is estimated.")}</span>}
+      {!ok && post.status === "PUBLISHED" && post.network === "tiktok" && <span className="ml-2 text-gray-500">{tx("TikTok gives a post id only for public, moderated posts. This post is private or in the inbox, so TikTok offers no metrics for it (blocked by design).")}</span>}
+      {!ok && !(post.status === "PUBLISHED" && post.network === "tiktok") && <span className="ml-2 text-gray-500">{tx("Not published yet: nothing to read, and none is estimated.")}</span>}
       {e && <p className="text-red-600">{e}</p>}
       {m && (m.length === 0 ? <p className="text-gray-500">{tx("No metrics stored yet.")}</p> : <ul>{m.map((x) => <li key={x.metric}>{x.metric}: <b>{x.value}</b> <span className="text-gray-400">({x.source}, {new Date(x.fetched_at).toLocaleString()})</span></li>)}</ul>)}
     </details>);
@@ -299,8 +309,11 @@ export default function SocialPage() {
                   {["SUBMITTED", "PROCESSING", "UNKNOWN"].includes(p.status) && p.provider_ref && <button className="underline" onClick={() => act(p, "refresh", tx("Status refreshed."))}>{tx("Refresh status")}</button>}
                   {p.status === "UNKNOWN" && (!p.provider_ref || p.provider_ref.startsWith("lookup:")) && <button className="underline" onClick={() => { if (window.confirm(tx("Did you check the channel and the post is NOT there?"))) act(p, "release", tx("Released: it can be submitted again.")); }}>{tx("Checked: not posted")}</button>}
                   {p.status === "FAILED" && p.approved && <button className="underline" onClick={() => act(p, "retry", tx("Will retry."))}>{tx("Retry")}</button>}
-                  {p.approved && p.route !== "API" && !["PUBLISHED", "EXPORTED", "CANCELLED"].includes(p.status) && <button className="underline" onClick={() => run(async () => { const r = await apiClient.post(`/api/v1/social/posts/${p.id}/export`); await navigator.clipboard?.writeText(r.data.text).catch(() => undefined); }, tx("Exported; text copied for manual posting."))}>{tx("Export for manual posting")}</button>}
-                  {!["PUBLISHED", "SUBMITTING", "UNKNOWN", "CANCELLED"].includes(p.status) && <button className="underline text-red-600"
+                  {p.approved && p.route !== "API" && !["PUBLISHED", "EXPORTED", "CANCELLED", "DELETED"].includes(p.status) && <button className="underline" onClick={() => run(async () => { const r = await apiClient.post(`/api/v1/social/posts/${p.id}/export`); await navigator.clipboard?.writeText(r.data.text).catch(() => undefined); }, tx("Exported; text copied for manual posting."))}>{tx("Export for manual posting")}</button>}
+                  {p.status === "PUBLISHED" && <button className="underline text-red-600 disabled:opacity-50 disabled:no-underline"
+                    disabled={p.route !== "API" || !!NO_DELETE[p.network]} title={NO_DELETE[p.network] ?? (p.route !== "API" ? tx("Publishing by API is not enabled for this network") : "")}
+                    onClick={() => { if (window.confirm(tx("This deletes the live post on {network}. Continue?", { network: p.network }))) act(p, "delete", tx("Deleted on the network.")); }}>{tx("Delete on the network")}</button>}
+                  {!["PUBLISHED", "SUBMITTING", "UNKNOWN", "CANCELLED", "DELETED"].includes(p.status) && <button className="underline text-red-600"
                     onClick={() => act(p, "cancel", IN_FLIGHT.includes(p.status) ? tx("Cancel requested at the network.") : "Cancelled.")}>{tx("Cancel")}</button>}
                 </div>
                 <details><summary className="cursor-pointer text-gray-500">{tx("History")}</summary><ul>{p.history.map((h, i) => <li key={i}>{new Date(h.at).toLocaleString()} · {h.event} {tx("· v")}{h.version} {h.detail}</li>)}</ul></details>

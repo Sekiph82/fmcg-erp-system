@@ -56,7 +56,7 @@ export function EnvelopeCard({ env, onChanged }: { env: ProviderEnvelope; onChan
           onClick={() => run(providerSignApi.reconcile(env.id), tx("Status read back from the provider."))}>{tx("Refresh / reconcile")}</button>}
         {env.can_cancel && <>
           <input aria-label={tx("Cancel reason")} className="border rounded px-1" placeholder={tx("Reason to cancel")} value={reason} onChange={(e) => setReason(e.target.value)} />
-          <button className="border rounded px-2 disabled:opacity-50" disabled={busy || !canCancel || reason.trim().length < 3}
+          <button data-testid="m52-esign-cancel" className="border rounded px-2 disabled:opacity-50" disabled={busy || !canCancel || reason.trim().length < 3}
             title={!canCancel ? tx("Needs esign.cancel (requester or e-signature admin)") : reason.trim().length < 3 ? tx("Give a reason") : ""}
             onClick={() => run(providerSignApi.cancel(env.id, reason.trim()), tx("Cancelled at the provider."))}>{tx("Cancel request")}</button></>}
       </div>
@@ -112,7 +112,7 @@ export function ProviderSignaturePanel({ sourceType, sourceId, sourceStatus }: {
         <input aria-label={tx("Signer e-mail")} type="email" className="border rounded px-1" placeholder="signer@example.com" value={form.signer_email} onChange={(e) => setForm({ ...form, signer_email: e.target.value })} />
         <label>{tx("Expires after")} <input aria-label={tx("Expiry days")} type="number" min={1} max={120} className="border rounded w-14 px-1" value={form.expire_days}
           onChange={(e) => setForm({ ...form, expire_days: Number(e.target.value) || 30 })} /> {tx("days")}</label>
-        <button className="border rounded px-2 py-1 bg-blue-600 text-white disabled:opacity-50" disabled={!!why || busy} title={why ?? ""} onClick={send}>{tx("Send for signature")}</button>
+        <button data-testid="m52-esign-request" className="border rounded px-2 py-1 bg-blue-600 text-white disabled:opacity-50" disabled={!!why || busy} title={why ?? ""} onClick={send}>{tx("Send for signature")}</button>
       </div>
       {why && <p className="text-gray-500">{why}</p>}
       {msg && <p role="status">{msg}</p>}

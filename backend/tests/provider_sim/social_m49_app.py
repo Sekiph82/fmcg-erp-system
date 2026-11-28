@@ -22,7 +22,7 @@ MB = 1024 * 1024
 VERIFIED = "https://cdn.povu-demo.test/videos/"
 CONTROL_KEYS = ("li_post_polls", "li_asset_polls", "li_outcome", "fb_polls", "fb_outcome", "publish_scheduled", "ig_quota", "ig_used",
                 "yt_unverified", "yt_quota", "yt_polls", "yt_outcome", "x_media_polls", "x_media_outcome", "x_rate", "comments",
-                "x_mentions", "metrics", "yt_publish_scheduled")
+                "x_mentions", "metrics", "yt_publish_scheduled", "li_rate", "x_user_remaining")
 
 
 def reset(st: dict) -> None:
@@ -30,7 +30,7 @@ def reset(st: dict) -> None:
               publish_scheduled=False, li_assets={}, li_posts={}, li_post_polls=0, li_asset_polls=1, li_outcome=None,
               yt_sess={}, yt_videos={}, yt_unverified=False, yt_quota=100, yt_inserts=0, yt_polls=1, yt_outcome=None,
               yt_publish_scheduled=False, x_media={}, x_media_polls=1, x_media_outcome=None, x_tweets=[], x_rate=100,
-              x_mentions=[], x_hidden=[], comments={}, deleted=[], hidden=[], replies=[],
+              x_mentions=[], x_hidden=[], comments={}, deleted=[], hidden=[], replies=[], li_rate=1000, x_user_remaining=None,
               metrics={"post_clicks": 12, "post_reactions_by_type_total": {"like": 5, "love": 2}, "reach": 340, "views": 512,
                        "likes": 40, "comments": 6, "impressionCount": 900, "clickCount": 31, "likeCount": 20, "commentCount": 4,
                        "shareCount": 2, "viewCount": "321", "like_count": 9, "retweet_count": 1, "reply_count": 2,
@@ -337,6 +337,31 @@ def register(app, st: dict, ctx: dict) -> None:
         st["li_assets"][urn] = {"kind": "image", "uploaded": False, "polls": st["li_asset_polls"], "outcome": st["li_outcome"]}
         return {"value": {"uploadUrl": f"{base(request)}/li-upload/{key}", "image": urn, "uploadUrlExpiresAt": 1893456000000}}
 
+    @app.post("/linkedin/rest/documents")
+    async def li_doc_init(request: Request, action: str = "", authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
+        err = li_gate(authorization, linkedin_version)
+        if err:
+            return err
+        owner = ((await request.json()).get("initializeUploadRequest") or {}).get("owner", "")
+        if action != "initializeUpload" or not owner.startswith("urn:li:organization:"):
+            return JSONResponse({"status": 400, "message": "Invalid initializeUpload request"}, 400)
+        key = f"D{run}{nxt()}"
+        urn = f"urn:li:document:{key}"
+        st["li_assets"][urn] = {"kind": "document", "uploaded": False, "polls": st["li_asset_polls"], "outcome": st["li_outcome"]}
+        return {"value": {"uploadUrl": f"{base(request)}/li-upload-doc/{key}", "document": urn, "uploadUrlExpiresAt": 1893456000000}}
+
+    @app.put("/li-upload-doc/{key}")
+    async def li_put_doc(key: str, request: Request):
+        a = st["li_assets"].get(f"urn:li:document:{key}")
+        if a is None or not (await request.body()):
+            return Response(status_code=400)
+        a["uploaded"] = True
+        return Response(status_code=201)
+
+    @app.get("/linkedin/rest/documents/{urn:path}")
+    async def li_doc_get(urn: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
+        return li_gate(authorization, linkedin_version) or asset_status(urn)
+
     @app.post("/linkedin/rest/videos")
     async def li_video(request: Request, action: str = "", authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
         err = li_gate(authorization, linkedin_version)
@@ -393,7 +418,7 @@ def register(app, st: dict, ctx: dict) -> None:
         a = st["li_assets"].get(urn)
         if a is None:
             return JSONResponse({"status": 404, "message": "not found"}, 404)
-        ready = a["uploaded"] if a["kind"] == "image" else a["finalized"]
+        ready = a["uploaded"] if a["kind"] in ("image", "document") else a["finalized"]
         if not ready:
             return {"id": urn, "status": "WAITING_UPLOAD"}
         if a["polls"] > 0:
@@ -421,12 +446,22 @@ def register(app, st: dict, ctx: dict) -> None:
             return JSONResponse({"status": 500, "message": "Internal Server Error"}, 500)
         if f == "perm":
             return JSONResponse({"status": 403, "message": "Not enough permissions to access: w_organization_social"}, 403)
+        if len(st["li_posts"]) >= st["li_rate"]:           # daily application / member throttle (documented 429)
+            return JSONResponse({"status": 429, "message": "Resource level throttle limit reached for day"}, 429)
         body = await request.json()
         if not body.get("author", "").startswith("urn:li:organization:") or len(body.get("commentary", "")) > 3000:
             return JSONResponse({"status": 422, "message": "Invalid post"}, 422)
         content = body.get("content") or {}
         ids = []
-        if "media" in content:
+        if "poll" in content:                                # Posts API poll: question <= 140, 2-4 options <= 30, fixed durations
+            pl = content["poll"]
+            opts = pl.get("options") or []
+            if (not 0 < len(pl.get("question", "")) <= 140 or not 2 <= len(opts) <= 4 or any(not 0 < len(o.get("text", "")) <= 30 for o in opts)
+                    or (pl.get("settings") or {}).get("duration") not in ("ONE_DAY", "THREE_DAYS", "SEVEN_DAYS", "FOURTEEN_DAYS")):
+                return JSONResponse({"status": 422, "message": "Invalid poll"}, 422)
+        elif "media" in content:
+            if str(content["media"].get("id", "")).startswith("urn:li:document:") and not content["media"].get("title"):
+                return JSONResponse({"status": 422, "message": "A document post needs a title"}, 422)
             ids = [content["media"].get("id")]
         elif "multiImage" in content:
             imgs = content["multiImage"].get("images") or []
@@ -448,6 +483,18 @@ def register(app, st: dict, ctx: dict) -> None:
         if f == "timeout":
             lose()
         return Response(status_code=201, headers={"x-restli-id": urn})
+
+    @app.delete("/linkedin/rest/posts/{urn:path}")
+    async def li_post_delete(urn: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None),
+                            x_restli_method: Optional[str] = Header(None)):
+        err = li_gate(authorization, linkedin_version)
+        if err:
+            return err
+        if x_restli_method != "DELETE" or urn not in st["li_posts"]:
+            return JSONResponse({"status": 404, "message": "not found"}, 404)
+        del st["li_posts"][urn]
+        st["deleted"].append(urn)
+        return Response(status_code=204)
 
     @app.get("/linkedin/rest/posts/{urn:path}")
     async def li_post_get(urn: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None)):
@@ -657,6 +704,17 @@ def register(app, st: dict, ctx: dict) -> None:
             item["statistics"] = {"viewCount": m["viewCount"], "likeCount": "9", "commentCount": "2"}
         return {"items": [item]}
 
+    @app.delete("/yt/youtube/v3/videos")
+    async def yt_video_delete(id: str = "", authorization: Optional[str] = Header(None)):
+        err = yt_auth(authorization)
+        if err:
+            return err
+        if id not in st["yt_videos"]:
+            return yt_err(404, "videoNotFound", "The video that you are trying to delete cannot be found.")
+        del st["yt_videos"][id]
+        st["deleted"].append(id)
+        return Response(status_code=204)
+
     @app.post("/yt/upload/youtube/v3/thumbnails/set")
     async def yt_thumb(videoId: str = "", authorization: Optional[str] = Header(None), request: Request = None):
         err = yt_auth(authorization)
@@ -794,7 +852,24 @@ def register(app, st: dict, ctx: dict) -> None:
         st["calls"].append({"provider": "x", "json": b, "id": tid})
         if f == "timeout":
             lose()
-        return JSONResponse({"data": {"id": tid, "text": text}}, 201)
+        left = st["x_rate"] - len(st["x_tweets"])
+        hdr = {"x-rate-limit-limit": str(st["x_rate"]), "x-rate-limit-remaining": str(left), "x-rate-limit-reset": "1893456000"}
+        if st["x_user_remaining"] is not None:             # 24-hour per-user limit headers (POST /2/tweets)
+            hdr.update({"x-user-limit-24hour-limit": "17", "x-user-limit-24hour-remaining": str(st["x_user_remaining"]),
+                        "x-user-limit-24hour-reset": "1893456000"})
+        return JSONResponse({"data": {"id": tid, "text": text}}, 201, headers=hdr)
+
+    @app.delete("/x/2/tweets/{tid}")
+    async def x_delete_tweet(tid: str, authorization: Optional[str] = Header(None)):
+        err = x_auth(authorization)
+        if err:
+            return err
+        row = next((t for t in st["x_tweets"] if t["id"] == tid), None)
+        if row is None:
+            return JSONResponse({"title": "Not Found", "status": 404, "detail": "tweet not found"}, 404)
+        st["x_tweets"].remove(row)
+        st["deleted"].append(tid)
+        return {"data": {"deleted": True}}
 
     @app.get("/x/2/users/{uid}/tweets")
     async def x_user_tweets(uid: str, authorization: Optional[str] = Header(None)):

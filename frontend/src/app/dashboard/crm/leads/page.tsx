@@ -6,6 +6,7 @@ import {
   STATUS_LABELS, STATUS_COLORS, TEMPERATURE_LABELS, TEMPERATURE_COLORS, SOURCE_LABELS,
 } from "@/lib/crm_pipeline";
 import { tx } from "@/lib/i18n/core";
+import { useCrmCustomFields, CrmCustomFieldControls, crmCfHeaders, crmCfCells } from "@/components/CrmCustomFieldControls";
 
 export default function LeadsPage() {
   const [records, setRecords] = useState<CRMRecord[]>([]);
@@ -16,17 +17,20 @@ export default function LeadsPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [form, setForm] = useState({ company_name: "", contact_person_name: "", contact_email: "", contact_phone: "", source_type: "MANUAL", notes: "" });
   const [saving, setSaving] = useState(false);
+  const cf = useCrmCustomFields();
+  const cfParams = JSON.stringify(cf.params);
 
   const load = useCallback(() => {
     setLoading(true);
     Promise.all([
-      crmApi.getLeads({ status: statusFilter || undefined, temperature: tempFilter || undefined }),
+      crmApi.getLeads({ status: statusFilter || undefined, temperature: tempFilter || undefined, ...cf.params }),
       crmApi.getStages(true),
     ]).then(([recs, stgs]) => {
       setRecords(recs);
       setStages(stgs);
     }).catch(console.error).finally(() => setLoading(false));
-  }, [statusFilter, tempFilter]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [statusFilter, tempFilter, cfParams]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -64,6 +68,7 @@ export default function LeadsPage() {
         </select>
         <span className="text-sm text-gray-500">{records.length} {tx("records")}</span>
       </div>
+      <CrmCustomFieldControls cf={cf} />
 
       {/* Table */}
       <div className="bg-white rounded-xl border shadow-sm overflow-x-auto">
@@ -79,15 +84,16 @@ export default function LeadsPage() {
               <th className="px-3 py-2 text-left">{tx("Score")}</th>
               <th className="px-3 py-2 text-left">{tx("Expected Rev")}</th>
               <th className="px-3 py-2 text-left">{tx("Status")}</th>
+              {crmCfHeaders(cf)}
               <th className="px-3 py-2 text-left">{tx("Actions")}</th>
             </tr>
           </thead>
           <tbody>
             {loading && (
-              <tr><td colSpan={10} className="px-3 py-6 text-center text-gray-400">{tx("Loading…")}</td></tr>
+              <tr><td colSpan={10 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("Loading…")}</td></tr>
             )}
             {!loading && records.length === 0 && (
-              <tr><td colSpan={10} className="px-3 py-6 text-center text-gray-400">{tx("No leads found")}</td></tr>
+              <tr><td colSpan={10 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("No leads found")}</td></tr>
             )}
             {records.map(rec => (
               <tr key={rec.id} className="border-b hover:bg-gray-50">
@@ -120,6 +126,7 @@ export default function LeadsPage() {
                     {STATUS_LABELS[rec.status]}
                   </span>
                 </td>
+                {crmCfCells(cf, rec)}
                 <td className="px-3 py-2">
                   <Link href={`/dashboard/crm/records/${rec.id}`}
                     className="text-blue-600 hover:underline text-xs">{tx("View")}</Link>

@@ -284,8 +284,22 @@ class SnowflakeWriter(Writer):
                                       "the batch is replayed next run (MERGE keeps it idempotent).")
                 await asyncio.sleep(POLL_INTERVAL)
                 r = await send(cl, "GET", f"{self.base}/api/v2/statements/{handle}", headers=headers)
-        if r.status_code == 200:
-            return r.json()
+            if r.status_code == 200:
+                out = r.json()
+                # M52 review DI-1: a large result comes in partitions; partition 0 is inline, the rest are fetched by number
+                parts = (out.get("resultSetMetaData") or {}).get("partitionInfo") or []
+                if len(parts) > 1:
+                    handle = out.get("statementHandle", "")
+                    if not _HANDLE.match(handle):
+                        raise ExportError("Snowflake returned a bad statement handle.")
+                    rows = list(out.get("data") or [])
+                    for n in range(1, len(parts)):
+                        pr = await send(cl, "GET", f"{self.base}/api/v2/statements/{handle}?partition={n}", headers=headers)
+                        if pr.status_code != 200:
+                            raise ExportError(f"Snowflake result partition {n} of {len(parts)} failed ({pr.status_code}); nothing was checkpointed.")
+                        rows.extend((pr.json() or {}).get("data") or [])
+                    out["data"] = rows
+                return out
         try:
             e = r.json()
         except ValueError:

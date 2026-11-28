@@ -196,11 +196,25 @@ def _live_flag() -> bool:
     return bool(getattr(settings, "CARD_PAYMENTS_LIVE_ENABLED", False))
 
 
-async def config(db: AsyncSession, lock: bool = False) -> Optional[CardProviderConfig]:
-    q = select(CardProviderConfig).where(CardProviderConfig.provider == "PESAPAL")
+async def config(db: AsyncSession, lock: bool = False, provider: str = "PESAPAL") -> Optional[CardProviderConfig]:
+    q = select(CardProviderConfig).where(CardProviderConfig.provider == provider)
     if lock:
         q = q.with_for_update().execution_options(populate_existing=True)
     return (await db.execute(q)).scalar_one_or_none()
+
+
+CARD_PROVIDERS = ("PESAPAL", "FLUTTERWAVE")
+
+
+async def active_provider(db: AsyncSession, requested: Optional[str] = None) -> str:
+    """The card provider a hosted checkout uses: the payer's/staff's choice when that provider is set up, else the first
+    set-up provider (Pesapal, then Flutterwave) whose mode is usable (LIVE / SIMULATED); else the requested or Pesapal one,
+    so start_checkout answers with that provider's own 'not available' reasons."""
+    order = ([requested] if requested in CARD_PROVIDERS else []) + [p for p in CARD_PROVIDERS if p != requested]
+    for name in order:
+        if mode(await config(db, provider=name)) in ("LIVE", "SIMULATED"):
+            return name
+    return requested if requested in CARD_PROVIDERS else "PESAPAL"
 
 
 def is_live(cfg: Optional[CardProviderConfig]) -> bool:
@@ -236,8 +250,11 @@ def disabled_reasons(cfg: Optional[CardProviderConfig]) -> list[str]:
     return out
 
 
-def provider(cfg: CardProviderConfig) -> Pesapal:
+def provider(cfg: CardProviderConfig):
     from app.services.webhook_service import _read_webhook_secret
+    if cfg.provider == "FLUTTERWAVE":                      # M52 R-E22: same PaymentProvider protocol, same settlement path
+        from app.services.flutterwave_adapter import Flutterwave
+        return Flutterwave(cfg.base_url, cfg.consumer_key, _read_webhook_secret(cfg.consumer_secret_stored) or "")
     return Pesapal(cfg.base_url, cfg.consumer_key, _read_webhook_secret(cfg.consumer_secret_stored) or "", cfg.ipn_id)
 
 
@@ -269,6 +286,32 @@ async def save_config(db: AsyncSession, user, environment: str, consumer_key: st
     cfg.live_active, cfg.live_requested_by_id, cfg.live_approved_by_id = False, None, None
     cfg.updated_by_id = user.id
     _audit(db, user, "CARD_PROVIDER_SAVED", "card_provider", "PESAPAL", {"environment": environment})
+    await db.flush()
+    return cfg
+
+
+async def save_flutterwave_config(db: AsyncSession, user, environment: str, public_key: str, secret_key: str,
+                                  base_url: Optional[str] = None) -> CardProviderConfig:
+    """Flutterwave v3 has one API host for test and live (the key prefix decides); webhooks are set in the Flutterwave dashboard
+    with the secret hash we keep in FLUTTERWAVE_SECRET_HASH, so there is nothing to register: ipn_id only marks it as ready."""
+    from urllib.parse import urlsplit
+    from app.services.flutterwave_adapter import FLW_BASE
+    from app.services.webhook_service import _store_webhook_secret
+    if environment not in ("SANDBOX", "LIVE"):
+        raise CardError(422, "Environment must be SANDBOX or LIVE.")
+    if base_url and base_url.rstrip("/") != FLW_BASE:
+        if egress_mode() == "live" or not _is_local_host(urlsplit(base_url).hostname or ""):
+            raise CardError(422, f"Only the official Flutterwave address ({FLW_BASE}) or a local simulator is allowed.")
+    cfg = await config(db, lock=True, provider="FLUTTERWAVE")
+    if cfg is None:
+        cfg = CardProviderConfig(provider="FLUTTERWAVE")
+        db.add(cfg)
+    cfg.environment, cfg.base_url = environment, (base_url or FLW_BASE).rstrip("/")
+    cfg.consumer_key, cfg.consumer_secret_stored = public_key.strip(), _store_webhook_secret(secret_key.strip())
+    cfg.ipn_id, cfg.ipn_url = "dashboard-webhook", f"{settings.PUBLIC_API_URL.rstrip('/')}/api/v1/public/card-ipn/flutterwave"
+    cfg.live_active, cfg.live_requested_by_id, cfg.live_approved_by_id = False, None, None
+    cfg.updated_by_id = user.id
+    _audit(db, user, "CARD_PROVIDER_SAVED", "card_provider", "FLUTTERWAVE", {"environment": environment})
     await db.flush()
     return cfg
 
@@ -315,7 +358,7 @@ def _audit(db: AsyncSession, user, event: str, target_type: str, target_id: Opti
 # ── checkout ─────────────────────────────────────────────────────────────────
 
 async def start_checkout(db: AsyncSession, link: PaymentLink, amount: Optional[Decimal], email: Optional[str],
-                         phone: Optional[str], user=None) -> CardPayment:
+                         phone: Optional[str], user=None, provider_name: str = "PESAPAL") -> CardPayment:
     """`link` must be locked by the caller (SELECT … FOR UPDATE). Returns the payment with the hosted redirect_url."""
     from app.models.sales import Customer, Invoice
     from app.services.payment_link_service import open_balance
@@ -323,7 +366,7 @@ async def start_checkout(db: AsyncSession, link: PaymentLink, amount: Optional[D
         raise CardError(409, "This payment link is not open for payment.")
     if link.expires_at <= _now():
         raise CardError(410, "This payment link has expired.")
-    cfg = await config(db)
+    cfg = await config(db, provider=provider_name)
     if mode(cfg) in ("NOT_CONFIGURED", "BLOCKED"):
         raise CardError(503, "Card payments are not available: " + " ".join(disabled_reasons(cfg)))
     inv = await db.get(Invoice, link.invoice_id, with_for_update=True, populate_existing=True)
@@ -346,8 +389,8 @@ async def start_checkout(db: AsyncSession, link: PaymentLink, amount: Optional[D
     cust = await db.get(Customer, inv.customer_id)
     email, phone = email or (cust.email if cust else None), phone or (cust.phone if cust else None)
     if not email and not phone:
-        raise CardError(422, "Pesapal needs the payer's e-mail or phone number.")
-    p = CardPayment(link_id=link.id, invoice_id=inv.id, simulated=cfg.environment != "LIVE", amount=amount, currency=inv.currency,
+        raise CardError(422, f"{provider_name.title()} needs the payer's e-mail or phone number.")
+    p = CardPayment(link_id=link.id, invoice_id=inv.id, provider=provider_name, simulated=cfg.environment != "LIVE", amount=amount, currency=inv.currency,
                     merchant_reference=f"POVU-{inv.invoice_no}-{secrets.token_hex(4).upper()}"[-50:],
                     created_by_id=getattr(user, "id", None))
     db.add(p)
@@ -406,7 +449,7 @@ async def refresh(db: AsyncSession, payment_id, *, notified: bool = False, force
         if strict and not await _final(db, p):
             raise NotVerified()
         return p
-    cfg = await config(db)
+    cfg = await config(db, provider=p.provider)
     if cfg is None:
         raise CardError(503, "Card payments are not set up.")
     s = await provider(cfg).status(p.order_tracking_id)
@@ -591,13 +634,16 @@ async def decide_refund(db: AsyncSession, user, refund_id, approve: bool) -> Car
         _audit(db, user, "CARD_REFUND_REJECTED", "card_refund", str(r.id), {})
         return r
     p = await _lock(db, CardPayment, r.card_payment_id)
-    cfg = await config(db)
+    cfg = await config(db, provider=p.provider)
     if cfg is None:
         raise CardError(503, "Card payments are not set up.")
     try:
         ok, msg = await provider(cfg).refund(confirmation_code=p.confirmation_code, amount=r.amount,
                                              username=user.email or str(user.id), remarks=r.reason)
         r.status, r.provider_message = ("SUBMITTED" if ok else "FAILED"), msg
+        if ok and p.provider == "FLUTTERWAVE" and msg.startswith("completed"):   # Flutterwave answers the refund synchronously
+            p.status = "REVERSED"
+            await _reverse(db, p)
     except ProviderUnknown as e:
         r.status, r.provider_message = "UNKNOWN", f"{e} Refresh the payment status to see whether it was reversed."
     _audit(db, user, "CARD_REFUND_APPROVED", "card_refund", str(r.id), {"status": r.status})

@@ -66,10 +66,30 @@ def _dec(v) -> Decimal:
 
 
 def _retry_after(r: httpx.Response) -> Optional[int]:
+    """Seconds to wait before retrying (M52 R-B10), from what each provider documents: the Retry-After header (LinkedIn and
+    generic 429s), Meta's X-Business-Use-Case-Usage estimated_time_to_regain_access (minutes), Google's RetryInfo.retryDelay."""
     try:
         return int(r.headers.get("Retry-After", ""))
     except ValueError:
-        return None
+        pass
+    try:
+        usage = json.loads(r.headers.get("x-business-use-case-usage") or "{}")
+        mins = [int(e["estimated_time_to_regain_access"]) for v in usage.values() for e in v
+                if isinstance(e, dict) and e.get("estimated_time_to_regain_access")]
+        if mins:
+            return max(mins) * 60
+    except (ValueError, TypeError, AttributeError):
+        pass
+    try:
+        body = r.json()
+        err = (body[0] if isinstance(body, list) and body else body).get("error") or {}
+        for d in err.get("details") or []:
+            delay = d.get("retryDelay") if isinstance(d, dict) else None
+            if delay:
+                return int(float(str(delay).rstrip("s")))
+    except (ValueError, TypeError, AttributeError, IndexError):
+        pass
+    return None
 
 
 class Adapter:
@@ -413,6 +433,20 @@ def hash_email(email: Optional[str]) -> Optional[str]:
     return sha256_hex(e) if "@" in e else None
 
 
+def hash_email_google(email: Optional[str]) -> Optional[str]:
+    """Google Customer Match / conversions: besides trim + lowercase, periods before the @ are removed for gmail.com and
+    googlemail.com (https://support.google.com/google-ads/answer/7474263, "Normalize and hash"). Used for conversion uploads,
+    where the clear address is available, and by audience sync (stored per member as email_sha256_google, next to the shared
+    hash that stays the identity and suppression key)."""
+    e = (email or "").strip().lower()
+    if "@" not in e:
+        return None
+    local, _, domain = e.rpartition("@")
+    if domain in ("gmail.com", "googlemail.com"):
+        local = local.replace(".", "")
+    return sha256_hex(f"{local}@{domain}")
+
+
 def hash_phone(phone: Optional[str], plus: bool) -> Optional[str]:
     from app.services.customer_data_service import norm_phone
     p = norm_phone(phone)
@@ -423,8 +457,8 @@ def hash_phone(phone: Optional[str], plus: bool) -> Optional[str]:
 
 def _google_ids(email: Optional[str], phone: Optional[str]) -> list[dict]:
     out = []
-    if hash_email(email):
-        out.append({"hashedEmail": hash_email(email)})
+    if hash_email_google(email):
+        out.append({"hashedEmail": hash_email_google(email)})
     if hash_phone(phone, plus=True):
         out.append({"hashedPhoneNumber": hash_phone(phone, plus=True)})
     return out
@@ -635,7 +669,7 @@ LEVELS = {"meta": ("CAMPAIGN", "ADSET", "CREATIVE", "AD"), "google": ("BUDGET", 
 STATUS_LEVELS = ("CAMPAIGN", "ADSET", "AD")              # every provider: these carry a pause/active status
 BUDGET_LEVEL = {"meta": "CAMPAIGN", "google": "BUDGET", "linkedin": "ADSET", "tiktok": "CAMPAIGN"}
 # Only objectives whose full tree can be built from documented fields without pixels, apps or lead forms.
-OBJECTIVES = {"meta": ("OUTCOME_AWARENESS", "OUTCOME_TRAFFIC"), "google": ("SEARCH",),
+OBJECTIVES = {"meta": ("OUTCOME_AWARENESS", "OUTCOME_TRAFFIC"), "google": ("SEARCH", "DISPLAY", "DEMAND_GEN"),
               "linkedin": ("BRAND_AWARENESS", "WEBSITE_VISIT"), "tiktok": ("REACH", "TRAFFIC")}
 LEVEL_LABEL = {"meta": {"CAMPAIGN": "Campaign", "ADSET": "Ad set", "CREATIVE": "Ad creative", "AD": "Ad"},
                "google": {"BUDGET": "Campaign budget", "CAMPAIGN": "Search campaign", "ADSET": "Ad group",
@@ -710,46 +744,12 @@ def budget_problems(provider: str, budget: Decimal, currency: str) -> list[str]:
 
 def check_spec(provider: str, objective: str, spec: dict, budget: Decimal, currency: str) -> list[str]:
     """Local checks of documented limits before anything is sent (the only check where no validate-only exists)."""
-    import re
     p: list[str] = []
     if objective not in OBJECTIVES[provider]:
         p.append(f"Objective {objective} is not offered for {provider}; supported: {', '.join(OBJECTIVES[provider])}.")
-    if provider == "meta":
-        if not str(spec.get("page_id", "")).isdigit():
-            p.append("Meta needs the Facebook Page id the ad runs from.")
-        if not _https(spec.get("link")):
-            p.append("Meta link must be an https URL.")
-        if not str(spec.get("message") or "").strip():
-            p.append("Meta ad text (message) is required.")
-        if not re.fullmatch(r"[A-Za-z]{2}", str(spec.get("country", ""))):
-            p.append("Meta targeting needs a 2-letter country code.")
-    elif provider == "google":
-        hs, ds = spec.get("headlines") or [], spec.get("descriptions") or []
-        if not 3 <= len(hs) <= 15 or any(not h or len(h) > 30 for h in hs):
-            p.append("Responsive search ads need 3–15 headlines of at most 30 characters.")
-        if not 2 <= len(ds) <= 4 or any(not d or len(d) > 90 for d in ds):
-            p.append("Responsive search ads need 2–4 descriptions of at most 90 characters.")
-        if not _https(spec.get("final_url")):
-            p.append("Google final URL must be an https URL.")
-        if _dec(spec.get("cpc_bid")) <= 0:
-            p.append("Google manual CPC bid must be positive.")
-    elif provider == "linkedin":
-        if not re.fullmatch(r"urn:li:(share|ugcPost):\d+", str(spec.get("share_urn", ""))):
-            p.append("LinkedIn creative needs an existing post URN (urn:li:share:… or urn:li:ugcPost:…).")
-        if not re.fullmatch(r"urn:li:geo:\d+", str(spec.get("geo_urn", ""))):
-            p.append("LinkedIn targeting needs a location URN (urn:li:geo:…).")
-        if _dec(spec.get("unit_cost")) <= 0:
-            p.append("LinkedIn bid (unit cost) must be positive.")
-    elif provider == "tiktok":
-        locs = spec.get("location_ids") or []
-        if not locs or any(not str(x).isdigit() for x in locs):
-            p.append("TikTok ad group needs location ids.")
-        if not str(spec.get("video_id") or "").strip() or not str(spec.get("identity_id") or "").strip():
-            p.append("TikTok ads need an uploaded video_id and an identity_id (asset prerequisites).")
-        if not str(spec.get("ad_text") or "").strip() or len(str(spec.get("ad_text") or "")) > 100:
-            p.append("TikTok ad text is required (at most 100 characters).")
-        if not _https(spec.get("landing_page_url")):
-            p.append("TikTok landing page must be an https URL.")
+    from app.services.ads_creatives import format_problems     # creative formats live in ads_creatives (M52 R-B7)
+    if objective in OBJECTIVES[provider]:
+        p += format_problems(provider, objective, spec)
     return p + budget_problems(provider, Decimal(budget), currency)
 
 
@@ -826,8 +826,8 @@ class MetaBuild:
                     "targeting": json.dumps({"geo_locations": {"countries": [str(s.get("country", "")).upper()]}}),
                     "start_time": f"{s.get('start_date') or date.today().isoformat()}T00:00:00+0300"}
         elif level == "CREATIVE":
-            data = {"name": x["name"], "object_story_spec": json.dumps({"page_id": str(s.get("page_id")), "link_data": {
-                "link": s.get("link"), "message": s.get("message"), "name": s.get("headline") or ""}})}
+            from app.services.ads_creatives import meta_story_spec
+            data = {"name": x["name"], "object_story_spec": json.dumps(meta_story_spec(s))}
         else:
             data = {"name": x["name"], "adset_id": x["ids"]["ADSET"], "status": "PAUSED",
                     "creative": json.dumps({"creative_id": x["ids"]["CREATIVE"]})}
@@ -848,13 +848,15 @@ class MetaBuild:
 
     def read(self, level: str, pid: str, x: dict) -> Req:
         f = "id,name,status" if level == "CREATIVE" else "id,name,status,effective_status" + (
-            ",daily_budget" if level == "CAMPAIGN" else "")
+            ",daily_budget" if level == "CAMPAIGN" else ",ad_review_feedback,issues_info" if level == "AD" else "")
         return Req("GET", self.a._url(pid), params={"fields": f})
 
     def parse_read(self, level: str, body: dict, x: dict) -> dict:
+        from app.services.ads_creatives import review_state
         b = body.get("daily_budget")
         return {"status": body.get("effective_status") or body.get("status"), "configured": body.get("status"),
-                "budget_ok": None if b in (None, "") else int(b) == minor_units(x["budget"], x["currency"])}
+                "budget_ok": None if b in (None, "") else int(b) == minor_units(x["budget"], x["currency"]),
+                "review": review_state("meta", body) if level == "AD" else None}
 
     def find(self, level: str, x: dict) -> Req:
         return Req("GET", self.a._url(f"act_{x['account']}/{self.EDGE[level]}"), params={
@@ -897,12 +899,24 @@ class GoogleBuild:
             c = {"name": x["name"], "status": "PAUSED", "advertisingChannelType": "SEARCH", "campaignBudget": ids["BUDGET"],
                  "manualCpc": {}, "networkSettings": {"targetGoogleSearch": True, "targetSearchNetwork": False,
                                                        "targetContentNetwork": False, "targetPartnerSearchNetwork": False}}
+            if x["objective"] != "SEARCH":     # M52 R-B7: Display (RDA) and Demand Gen channels
+                from app.services.ads_creatives import google_campaign_extra
+                c.pop("manualCpc"), c.pop("networkSettings")
+                c.update(google_campaign_extra(x))
             if self._version() >= 20:     # EU political-advertising declaration required for new campaigns (v20+)
                 c["containsEuPoliticalAdvertising"] = "DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING"
             return c
         if level == "ADSET":
-            return {"name": x["name"], "campaign": ids["CAMPAIGN"], "status": "PAUSED", "type": "SEARCH_STANDARD",
-                    "cpcBidMicros": self._micros(s.get("cpc_bid"))}
+            g = {"name": x["name"], "campaign": ids["CAMPAIGN"], "status": "PAUSED", "type": "SEARCH_STANDARD",
+                 "cpcBidMicros": self._micros(s.get("cpc_bid"))}
+            if x["objective"] != "SEARCH":
+                from app.services.ads_creatives import google_adgroup
+                g = {k: v for k, v in g.items() if k not in ("type", "cpcBidMicros")}
+                g.update(google_adgroup(x, self._micros))
+            return g
+        if x["objective"] != "SEARCH":
+            from app.services.ads_creatives import google_ad
+            return {"adGroup": ids["ADSET"], "status": "PAUSED", "ad": google_ad(x)}
         return {"adGroup": ids["ADSET"], "status": "PAUSED", "ad": {
             "finalUrls": [s.get("final_url")], "responsiveSearchAd": {
                 "headlines": [{"text": h} for h in s.get("headlines") or []],
@@ -1070,10 +1084,9 @@ class TikTokBuild:
             if x["objective"] == "TRAFFIC":
                 body["promotion_type"] = "WEBSITE"
         else:
-            body = {"advertiser_id": adv, "adgroup_id": x["ids"]["ADSET"], "operation_status": "DISABLE", "creatives": [{
-                "ad_name": x["name"], "ad_format": "SINGLE_VIDEO", "video_id": s.get("video_id"),
-                "identity_type": "CUSTOMIZED_USER", "identity_id": s.get("identity_id"), "ad_text": s.get("ad_text"),
-                "call_to_action": "LEARN_MORE", "landing_page_url": s.get("landing_page_url")}]}
+            from app.services.ads_creatives import tiktok_creative
+            body = {"advertiser_id": adv, "adgroup_id": x["ids"]["ADSET"], "operation_status": "DISABLE",
+                    "creatives": [tiktok_creative(x)]}
         return Req("POST", self._url(f"{self.KIND[level]}/create/"), json=body)
 
     def parse_create(self, level: str, data: dict, headers) -> str:
@@ -1100,8 +1113,10 @@ class TikTokBuild:
         row = (data.get("list") or [{}])[0]
         st = row.get("operation_status")
         sec = row.get("secondary_status")
+        from app.services.ads_creatives import review_state
         return {"status": f"{st} ({sec})" if sec else st, "configured": st,
-                "budget_ok": None if row.get("budget") is None else _dec(row["budget"]) == x["budget"]}
+                "budget_ok": None if row.get("budget") is None else _dec(row["budget"]) == x["budget"],
+                "review": review_state("tiktok", row) if level == "AD" else None}
 
     def find(self, level: str, x: dict, page: int = 1) -> Req:
         k = self.KIND[level]

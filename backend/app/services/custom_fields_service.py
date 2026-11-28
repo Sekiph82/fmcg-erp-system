@@ -1,5 +1,6 @@
 from __future__ import annotations
 import re
+import json
 import ast
 import operator
 from datetime import datetime
@@ -235,6 +236,61 @@ async def get_entity_fields(db: AsyncSession, entity_type: str) -> List[CustomFi
         .order_by(CustomFieldDefinition.display_order, CustomFieldDefinition.field_label)
     )
     return result.scalars().all()
+
+
+# ── Filter / list-view columns (CRM-2) ────────────────────────────────────────
+
+class CustomFieldFilterError(ValueError):
+    """The field is unknown, inactive or not marked filterable."""
+
+
+async def entity_ids_matching(db: AsyncSession, entity_type: str, field_code: str, value: str):
+    """Sub-select of entity ids whose custom field ``field_code`` matches ``value``. Honours filterable_flag (the definition's switch)."""
+    from sqlalchemy import Text, cast
+    f = (await db.execute(select(CustomFieldDefinition).where(and_(
+        CustomFieldDefinition.entity_type == entity_type, CustomFieldDefinition.field_code == field_code,
+        CustomFieldDefinition.active_flag == True)))).scalars().first()
+    if f is None or not f.filterable_flag or f.sensitive_flag:
+        raise CustomFieldFilterError(f"Custom field '{field_code}' is not available as a filter")
+    V, ft = CustomFieldValue, f.field_type
+    if ft in (FieldType.NUMBER, FieldType.DECIMAL, FieldType.CURRENCY):
+        try:
+            cond = V.value_number == float(value)
+        except ValueError:
+            raise CustomFieldFilterError(f"'{value}' is not a number")
+    elif ft == FieldType.BOOLEAN:
+        cond = V.value_boolean == (str(value).lower() in ("1", "true", "yes"))
+    elif ft in (FieldType.DATE, FieldType.DATETIME):
+        try:
+            d = datetime.fromisoformat(value).date()
+        except ValueError:
+            raise CustomFieldFilterError(f"'{value}' is not an ISO date")
+        cond = func.date(V.value_date) == d
+    elif ft == FieldType.MULTI_SELECT:
+        cond = cast(V.value_json, Text).contains(json.dumps(value), autoescape=True)
+    elif ft == FieldType.SELECT:
+        cond = V.value_text == value
+    else:
+        cond = V.value_text.icontains(value, autoescape=True)
+    return select(V.entity_id).where(V.custom_field_id == f.custom_field_id, cond)
+
+
+async def columns_for(db: AsyncSession, entity_type: str, entity_ids: List[str], codes: List[str]) -> dict:
+    """{entity_id: {field_code: display_value}} for the requested list-view columns (active, non-sensitive fields only)."""
+    if not entity_ids or not codes:
+        return {}
+    fields = [f for f in await get_entity_fields(db, entity_type) if f.field_code in codes and not f.sensitive_flag]
+    if not fields:
+        return {}
+    by_id = {f.custom_field_id: f for f in fields}
+    rows = (await db.execute(select(CustomFieldValue).where(and_(
+        CustomFieldValue.entity_id.in_([str(i) for i in entity_ids]),
+        CustomFieldValue.custom_field_id.in_(list(by_id)))))).scalars().all()
+    out: dict = {}
+    for v in rows:
+        f = by_id[v.custom_field_id]
+        out.setdefault(v.entity_id, {})[f.field_code] = _display_value(_extract_value(v, f.field_type), f)
+    return out
 
 
 # ── Values ────────────────────────────────────────────────────────────────────

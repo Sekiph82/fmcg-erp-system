@@ -10,7 +10,7 @@ from app.core.callback_security import verify_mpesa_callback
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_
 
-from app.core.deps import get_current_user, get_db
+from app.core.deps import get_current_user, get_db, require_permission
 from app.services import discount_approval_service as disc
 from pydantic import BaseModel as _PydBaseModel, Field as _PydField
 from app.core.access_control import (
@@ -261,10 +261,12 @@ def _build_invoice_detail(inv: Invoice) -> InvoiceDetailRead:
 @router.get("/customers/", response_model=List[CustomerRead])
 async def list_customers(
     active_only: bool = False,
+    limit: int = Query(200, ge=1, le=1000),    # M52: the endpoint used to ignore paging (always 200 rows, 180 KB)
+    skip: int = Query(0, ge=0),
     db: AsyncSession = Depends(get_db),
     current_user=Depends(require_any_permission(SALES_VIEW_PERMISSIONS)),
 ):
-    customers = await crud.list_customers(db, active_only=active_only)
+    customers = await crud.list_customers(db, active_only=active_only, limit=limit, offset=skip)
     if not _has_broad_sales_view(current_user):
         customers = [customer for customer in customers if _can_view_customer(current_user, customer)]
     from app.services import sensitive_service as sens
@@ -732,6 +734,20 @@ async def mpesa_callback(
     return {"ResultCode": 0, "ResultDesc": "Accepted"}
 
 
+class MpesaReversalIn(_PydBaseModel):
+    amount: Optional[Decimal] = _PydField(None, gt=0)
+    reason: str = _PydField(..., min_length=3, max_length=255)
+
+
+@router.post("/mpesa/transactions/{tx_id}/reversal", status_code=201, dependencies=[Depends(require_permission("finance", "approve"))])
+async def reverse_mpesa_payment(tx_id: uuid.UUID, body: MpesaReversalIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """M52 R-E22: refund a completed M-Pesa payment through the Daraja Reversal API; the result arrives on the reversal-result callback."""
+    from app.services import mpesa_reversal_service
+    rev = await mpesa_reversal_service.request_reversal(db, tx_id, body.amount, body.reason, current_user.id)
+    await db.commit()
+    return {"id": str(rev.id), "status": rev.status, "amount": str(rev.amount), "message": rev.result_desc}
+
+
 @router.get("/orders/{so_id}/mpesa/transactions", response_model=List[MpesaTransactionRead])
 async def list_mpesa_transactions(
     so_id: uuid.UUID,
@@ -797,28 +813,27 @@ async def sales_summary(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    sos = await crud.list_sos(db)
-    invs = await crud.list_invoices(db)
+    # M52: set-based (was: load 100 orders with lines/products and 100 invoices with payments and add them up in Python, so the
+    # totals only covered the newest 100 rows). Now counts/sums are over every row; user-independent, so cached per company for a few seconds.
+    from app.core.response_cache import cached
+    return await cached("sales.reports.summary", lambda: _sales_summary(db))
 
-    total_orders = len(sos)
-    confirmed_orders = sum(
-        1 for so in sos
-        if so.status not in (SOStatus.DRAFT, SOStatus.CANCELLED)
-    )
-    total_order_value = sum(
-        sum(
-            l.ordered_quantity * l.unit_price * (1 - l.discount_pct) * (1 + l.tax_rate)
-            for l in so.lines
-        )
-        for so in sos
-        if so.status not in (SOStatus.CANCELLED,)
-    ) or Decimal("0")
 
-    active_invs = [i for i in invs if i.status != InvoiceStatus.CANCELLED]
-    total_invoiced = sum(i.total_amount for i in active_invs) or Decimal("0")
-    total_collected = sum(i.paid_amount for i in active_invs) or Decimal("0")
+async def _sales_summary(db: AsyncSession) -> SalesSummary:
+    total_orders, confirmed_orders = (await db.execute(select(
+        func.count(SalesOrder.id),
+        func.count(SalesOrder.id).filter(SalesOrder.status.notin_([SOStatus.DRAFT, SOStatus.CANCELLED])),
+    ))).one()
+    total_order_value = (await db.execute(
+        select(func.coalesce(func.sum(SOLine.ordered_quantity * SOLine.unit_price * (1 - SOLine.discount_pct) * (1 + SOLine.tax_rate)), 0))
+        .join(SalesOrder, SalesOrder.id == SOLine.so_id).where(SalesOrder.status != SOStatus.CANCELLED)
+    )).scalar_one() or Decimal("0")
+    total_invoiced, total_collected, overdue_count = (await db.execute(
+        select(func.coalesce(func.sum(Invoice.total_amount), 0), func.coalesce(func.sum(Invoice.paid_amount), 0),
+               func.count(Invoice.id).filter(Invoice.status == InvoiceStatus.OVERDUE))
+        .where(Invoice.status != InvoiceStatus.CANCELLED)
+    )).one()
     outstanding = max(total_invoiced - total_collected, Decimal("0"))
-    overdue_count = sum(1 for i in active_invs if i.status == InvoiceStatus.OVERDUE)
 
     return SalesSummary(
         total_orders=total_orders,

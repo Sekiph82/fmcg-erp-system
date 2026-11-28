@@ -14,7 +14,9 @@ export async function partnerFetch<T>(base: "portal-self" | "supplier-self", pat
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const d = (body as { detail?: unknown }).detail;
-    const msg = typeof d === "string" ? d : Array.isArray(d) ? d.map((x) => (x as { msg?: string }).msg).join("; ") : "Request failed.";
+    const violations = (d as { violations?: unknown } | undefined)?.violations;   // password policy: {error, violations: string[]}
+    const msg = typeof d === "string" ? d : Array.isArray(d) ? d.map((x) => (x as { msg?: string }).msg).join("; ")
+      : Array.isArray(violations) ? violations.join(" ") : "Request failed.";
     throw new PortalError(res.status, msg);
   }
   return body as T;

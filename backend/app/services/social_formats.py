@@ -71,7 +71,10 @@ FORMATS: dict[str, dict[str, dict]] = {
         "video": _f("Video", media=(1, 1), kinds=("video",), text=3000, min_sec=3, max_sec=1800, max_bytes=500 * MB,
                     note="Videos API; 500 MB is the safe limit (LinkedIn's pages disagree)."),
         "carousel": _no("Carousel", "LinkedIn: organic carousel is not supported (sponsored only). Use Multi-image."),
-        "document": _f("Document (PDF/PPT)", ok=False, schedule="none", reason="The Documents API exists, but this release does not build it (not requested for POVU). Post manually."),
+        "document": _f("Document (PDF, PPT, DOC)", media=(1, 1), kinds=("document",), text=3000, max_bytes=100 * MB, doc=True,
+                       note="Documents API (initializeUpload, PUT, status AVAILABLE) then Posts API content.media with a title. PDF, PPT(X), DOC(X), up to 100 MB and 300 pages."),
+        "poll": _f("Poll", text=3000, poll=True,
+                   note="Posts API content.poll: question up to 140 characters, 2 to 4 options of up to 30 characters, duration 1, 3, 7 or 14 days; no media."),
     },
     "tiktok": {
         "text": _no("Text post", "TikTok has no text-only endpoint."),
@@ -104,6 +107,11 @@ FORMATS: dict[str, dict[str, dict]] = {
     },
 }
 
+DOC_TYPES = ("application/pdf", "application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+             "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+POLL_DAYS = {"ONE_DAY": 1, "THREE_DAYS": 3, "SEVEN_DAYS": 7, "FOURTEEN_DAYS": 14}
+
+
 def infer_format(network: str, media: list[dict], link: Optional[str]) -> Optional[str]:
     kinds = [m.get("kind") for m in media]
     if network == "x":
@@ -126,7 +134,9 @@ SCHEDULING = {"facebook": "Facebook native scheduling (scheduled_publish_time, 1
 INSIGHTS = {"facebook": (True, "GET /{post}/insights (read_insights + pages_read_engagement; Page ANALYZE task)"),
             "instagram": (True, "GET /{media}/insights (instagram_manage_insights)"),
             "linkedin": (True, "organizationalEntityShareStatistics (rw_organization_admin, organic, lifetime per post)"),
-            "tiktok": (True, "Display API POST /v2/video/query/ (video.list scope; UNVERIFIED in the matrix)"),
+            "tiktok": (True, "Display API POST /v2/video/query/ (video.list scope) for PUBLIC posts only: TikTok returns a post id "
+                              "(publicaly_available_post_id, Content Posting API 'Get Post Status') only after a post is public and moderated, "
+                              "so a private (SELF_ONLY) or inbox post has no id and no metrics read exists for it (BLOCKED by design)."),
             "youtube": (True, "videos.list statistics (1 quota unit)"),
             "x": (True, "public_metrics on GET /2/tweets (UNVERIFIED in the matrix)")}
 # moderation per network: op -> (available, reason or note, verified)
@@ -176,10 +186,14 @@ def capabilities(network: str, channel_opts: Optional[dict] = None) -> dict:
         notes.append("YouTube API project is treated as unverified: uploads are forced to private until the project is verified "
                      "(Google lifted this on 2026-11-02 per the matrix; the safe default stays until the owner confirms).")
     if network == "x":
+        notes.append(f"Publish quota: at most {cfg('X_POSTS_PER_DAY', 17)} posts per day (X_POSTS_PER_DAY; 17 is the lowest documented per-user 24 hour limit). "
+                     "Posting also stops when X's x-user-limit-24hour-remaining or x-rate-limit-remaining header reports none left.")
         notes.append("Activation note: X API is pay-per-use ($0.015 per post, $0.20 per post with a URL, $0.005 per post read). "
                      "Enable only after the owner funds credits and approves the cap.")
     if network == "linkedin":
         notes.append("Community Management API is a vetted product (Development tier, then Standard tier after a screencast review).")
+        notes.append(f"Publish quota: at most {cfg('LINKEDIN_POSTS_PER_DAY', 150)} posts per day (LINKEDIN_POSTS_PER_DAY; LinkedIn's per-member daily post limit, "
+                     "UNVERIFIED figure). A 429 from LinkedIn stops posting until it resets at midnight UTC.")
     if network == "instagram" and o.get("ig_login", "instagram") != "facebook":
         notes.append("Resumable video upload (rupload) exists only on the Facebook Login path; this channel uses a public video_url.")
     fm = [{"key": k, "label": s["label"], "available": s["available"], "reason": s["reason"], "verified": s["verified"],
@@ -247,6 +261,8 @@ def validate(network: str, fmt: str, text: str, media: list[dict], link: Optiona
             out.append(f"Media {i} must be JPEG on {network}.")
         if spec.get("photo") and m.get("content_type") and m["content_type"] not in ("image/jpeg", "image/webp"):
             out.append(f"Media {i} must be JPEG or WebP for TikTok photo posts.")
+        if spec.get("doc") and m.get("content_type") and m["content_type"] not in DOC_TYPES:
+            out.append(f"Media {i} must be a PDF, PowerPoint or Word file for a LinkedIn document post.")
         if spec.get("short") and m.get("width") and m.get("height") and m["width"] > m["height"]:
             out.append("A YouTube Short must be square or vertical.")
         if m.get("alt_text") and (not spec["alt"] or len(m["alt_text"]) > 1000):
@@ -283,6 +299,16 @@ def validate(network: str, fmt: str, text: str, media: list[dict], link: Optiona
         out += _yt_problems(fopts, scheduled_at, channel_opts, now)
     if network == "linkedin" and fmt == "link" and not (fopts.get("article_title") or "").strip():
         out.append("A LinkedIn link post needs an article title (LinkedIn does not read the page).")
+    if network == "linkedin" and fmt == "document" and not 0 < len((fopts.get("title") or "").strip()) <= 100:
+        out.append("A LinkedIn document post needs a title of 1-100 characters.")
+    if network == "linkedin" and fmt == "poll":
+        opts = [str(o).strip() for o in fopts.get("poll_options") or []]
+        if not 0 < len((fopts.get("poll_question") or "").strip()) <= 140:
+            out.append("A LinkedIn poll needs a question of 1-140 characters.")
+        if not 2 <= len(opts) <= 4 or any(not o or len(o) > 30 for o in opts):
+            out.append("A LinkedIn poll needs 2-4 options of 1-30 characters.")
+        if (fopts.get("poll_duration") or "THREE_DAYS") not in POLL_DAYS:
+            out.append("A LinkedIn poll lasts ONE_DAY, THREE_DAYS, SEVEN_DAYS or FOURTEEN_DAYS.")
     if network == "tiktok" and fmt.startswith("photo") and not (fopts.get("title") or text.strip()):
         out.append("TikTok photo posts need a title.")
     return out

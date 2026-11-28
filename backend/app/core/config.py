@@ -244,6 +244,7 @@ class Settings(BaseSettings):
     SERVICE_AGENT_SAFETY_PER_IP_HOUR: int = 3
     ADS_LIVE_MUTATIONS: bool = False             # M48.S01.T001–T004 live ad mutations
     CARD_PAYMENTS_LIVE_ENABLED: bool = False     # M48.S01.T010 Pesapal live money
+    FLUTTERWAVE_SECRET_HASH: str = ""            # M52 R-E22: the "secret hash" set on the Flutterwave dashboard webhook; sent back as the verif-hash header
     WAREHOUSE_LIVE_ENABLED: bool = False         # M48.S01.T007/T008 Snowflake/BigQuery live sync
     ESIGN_LIVE_ENABLED: bool = False             # M48.S01.T009 DocuSign/Adobe Sign live sending
     META_PAGE_ACCESS_TOKEN: str = ""             # Facebook Page + Instagram professional account (Graph API)
@@ -302,6 +303,11 @@ class Settings(BaseSettings):
     MPESA_CALLBACK_URL: str = "https://yourapp.example.com/api/v1/integrations/mpesa/callback"
     # Shared secret appended to MPESA_CALLBACK_URL as ?token=...; callbacks without it are rejected.
     MPESA_CALLBACK_SECRET: str = ""
+    # Daraja Reversal API (M52 R-E22): initiator name and its SecurityCredential (the initiator password RSA-encrypted with Safaricom's
+    # certificate, base64) are created in the Daraja portal; blank = reversals are refused with a clear message.
+    MPESA_INITIATOR_NAME: str = ""
+    MPESA_SECURITY_CREDENTIAL: str = ""
+    MPESA_REVERSAL_RESULT_URL: str = ""      # https://<host>/api/v1/integrations/mpesa/reversal-result (the ?token= and &cid= parts are appended)
     # Meta app secret used to verify X-Hub-Signature-256 on WhatsApp webhooks.
     WHATSAPP_APP_SECRET: str = ""
     # Meta WhatsApp Cloud API sender for customer notices (set from Integrations → Provider keys or .env)
@@ -351,6 +357,11 @@ class Settings(BaseSettings):
     OPENAI_MODEL: str = "gpt-4o"
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-flash-latest"
+    # Vendor base URLs: point at the local LLM simulator (tests/provider_sim/llm_app.py) in dev/test; still subject to PROVIDER_EGRESS.
+    ANTHROPIC_BASE_URL: str = "https://api.anthropic.com"
+    OPENAI_BASE_URL: str = "https://api.openai.com/v1"
+    GEMINI_BASE_URL: str = "https://generativelanguage.googleapis.com"
+    AI_HTTP_TIMEOUT_S: float = 60.0
     AI_MAX_TOKENS: int = 16000
     AI_TEMPERATURE: float = 0.3             # lower = more deterministic for structured outputs
 

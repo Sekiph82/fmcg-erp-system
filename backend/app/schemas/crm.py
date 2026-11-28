@@ -232,6 +232,7 @@ class CRMRecordRead(BaseModel):
     created_by: Optional[str] = None
     notes: Optional[str] = None
     access: Optional[CommercialAccessHint] = None
+    custom_fields: Optional[dict] = None          # CRM-2: only the list-view columns asked for (?cf_columns=code,code)
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 

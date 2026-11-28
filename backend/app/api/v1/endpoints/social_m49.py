@@ -103,6 +103,8 @@ async def insights_refresh(pid: uuid.UUID, db: AsyncSession = Depends(get_db), c
     if p is None:
         raise HTTPException(404, "Post not found")
     ch = await db.get(SocialChannel, p.channel_id)
+    if p.status == "PUBLISHED" and not p.external_post_id and ch.network == "tiktok":
+        raise HTTPException(409, fl.TIKTOK_NO_METRICS)
     if p.status != "PUBLISHED" or not p.external_post_id:
         raise HTTPException(409, "Only a post confirmed as published (with a network post id) has metrics.")
     if ss.publish_route(ch.network) != "API":

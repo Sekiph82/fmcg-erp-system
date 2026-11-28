@@ -7,6 +7,7 @@ import {
   STATUS_LABELS, STATUS_COLORS, TEMPERATURE_LABELS, TEMPERATURE_COLORS,
 } from "@/lib/crm_pipeline";
 import { tx } from "@/lib/i18n/core";
+import { useCrmCustomFields, CrmCustomFieldControls, crmCfHeaders, crmCfCells } from "@/components/CrmCustomFieldControls";
 
 export default function OpportunitiesPage() {
   const [records, setRecords] = useState<CRMRecord[]>([]);
@@ -21,15 +22,18 @@ export default function OpportunitiesPage() {
     expected_revenue: "", expected_close_date: "", assigned_rep_id: "", stage_id: "", notes: "",
   });
   const [saving, setSaving] = useState(false);
+  const cf = useCrmCustomFields();
+  const cfParams = JSON.stringify(cf.params);
 
   const load = useCallback(() => {
     setLoading(true);
     Promise.all([
-      crmApi.getOpportunities({ status: statusFilter || undefined, stage_id: stageFilter || undefined }),
+      crmApi.getOpportunities({ status: statusFilter || undefined, stage_id: stageFilter || undefined, ...cf.params }),
       crmApi.getStages(true),
     ]).then(([recs, stgs]) => { setRecords(recs); setStages(stgs); })
       .catch(console.error).finally(() => setLoading(false));
-  }, [statusFilter, stageFilter]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [statusFilter, stageFilter, cfParams]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -89,6 +93,7 @@ export default function OpportunitiesPage() {
         </select>
         <span className="text-sm text-gray-500">{records.length} {tx("records")}</span>
       </div>
+      <CrmCustomFieldControls cf={cf} />
 
       {/* Table */}
       <div className="bg-white rounded-xl border shadow-sm overflow-x-auto">
@@ -105,12 +110,13 @@ export default function OpportunitiesPage() {
               <th className="px-3 py-2 text-left">{tx("Close Date")}</th>
               <th className="px-3 py-2 text-left">{tx("Rep")}</th>
               <th className="px-3 py-2 text-left">{tx("Status")}</th>
+              {crmCfHeaders(cf)}
               <th className="px-3 py-2 text-left">{tx("Actions")}</th>
             </tr>
           </thead>
           <tbody>
-            {loading && <tr><td colSpan={11} className="px-3 py-6 text-center text-gray-400">{tx("Loading…")}</td></tr>}
-            {!loading && records.length === 0 && <tr><td colSpan={11} className="px-3 py-6 text-center text-gray-400">{tx("No opportunities found")}</td></tr>}
+            {loading && <tr><td colSpan={11 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("Loading…")}</td></tr>}
+            {!loading && records.length === 0 && <tr><td colSpan={11 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("No opportunities found")}</td></tr>}
             {records.map(rec => {
               const weighted = ((rec.expected_revenue || 0) * (rec.probability_pct || 0) / 100);
               return (
@@ -135,6 +141,7 @@ export default function OpportunitiesPage() {
                       {STATUS_LABELS[rec.status]}
                     </span>
                   </td>
+                  {crmCfCells(cf, rec)}
                   <td className="px-3 py-2">
                     <Link href={`/dashboard/crm/records/${rec.id}`} className="text-blue-600 hover:underline text-xs">{tx("View")}</Link>
                   </td>

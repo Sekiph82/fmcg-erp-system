@@ -347,6 +347,16 @@ async def mpesa_callback(
     return {"ResultCode": 0, "ResultDesc": "Accepted"}
 
 
+@router.post("/mpesa/reversal-result", status_code=200,
+             dependencies=[Depends(rl.limit_dep("mpesa_cb", 3000)), Depends(verify_mpesa_callback)])
+async def mpesa_reversal_result(request: Request, db: AsyncSession = Depends(get_db)):
+    """M52 R-E22: Daraja Reversal API result / timeout. Idempotent; an unknown conversation is acknowledged and ignored."""
+    from app.services import mpesa_reversal_service
+    await mpesa_reversal_service.handle_result(db, await request.json())
+    await db.commit()
+    return {"ResultCode": 0, "ResultDesc": "Accepted"}
+
+
 @router.get("/mpesa/config",
             dependencies=[Depends(require_permission("integrations", "view"))])
 async def mpesa_config_status():

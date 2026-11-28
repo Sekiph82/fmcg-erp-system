@@ -253,7 +253,7 @@ export function QualityGateWorkspace() {
         </p>
       )}
 
-      <section className="space-y-3" aria-labelledby="gate-audit-heading">
+      <section data-testid="m52-quality-view-quality-view-all-quality-gate-configure" className="space-y-3" aria-labelledby="gate-audit-heading">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 id="gate-audit-heading" className="text-lg font-semibold text-gray-900">{tx("Recent gate evaluations")}</h3>

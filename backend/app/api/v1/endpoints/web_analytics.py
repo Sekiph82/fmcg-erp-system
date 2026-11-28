@@ -22,7 +22,8 @@ router = APIRouter(dependencies=[Depends(require_any_permission(READ))])
 
 @router.get("/summary")
 async def summary(days: int = Query(30, ge=1, le=400), db: AsyncSession = Depends(get_db)):
-    return await wa.summary(db, days)
+    from app.core.response_cache import cached   # M52: SQL aggregates over the event table, user-independent
+    return await cached("web_analytics.summary", lambda: wa.summary(db, days), days)
 
 
 @router.get("/funnel")

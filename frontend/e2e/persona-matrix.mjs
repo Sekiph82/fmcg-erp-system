@@ -24,6 +24,15 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { strictCollect, makeVariants, runMode, notificationsRow, globalSearchRow, changePasswordRow } from "./m52-actions.mjs";
+
+// M52 gate modes (see m52-actions.mjs and coordination/milestones/M52/personas/run_stack.md):
+//   --actions  every W action of every rubric category as a scripted UI flow that submits and reads the backend state back -> gate/actions/
+//   --a11y     axe (WCAG 2 A/AA, serious+critical) and a contrast check on the primary screen of each action          -> gate/a11y/
+//   --layout   390 px sweep over every dashboard page: no sideways scroll, no off-screen button, inputs >= 16 px         -> gate/layout/
+//   --audit    join matrix cells with results: unaccounted applicable cells, orphaned result keys (--prune drops them)
+// Every mode and the matrix itself fail on ANY non-2xx response (404 and non-/api/v1 paths included) and any console error unless the
+// row whitelists an intended 4xx (personas/allow4xx.json: { "<row id regex>": ["^404 GET /path"] }).
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
@@ -45,7 +54,7 @@ const SCREEN = opt("screen", "");
 const LIMIT = Number(opt("limit", "0"));
 const SETTLE_MS = Number(opt("settle-ms", "2500"));
 if (!PASSWORD) { console.error("M52_PERSONA_PASSWORD is required"); process.exit(2); }
-const VP = { desktop: { width: 1280, height: 800 }, mobile: { width: 375, height: 812 } };
+const VP = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };   // phone = 390 px (rubric LM-2); emulation only, no physical device
 
 // ---------------------------------------------------------------- tiny TOTP (RFC 6238, SHA-1, 30 s, 6 digits)
 function b32(s) { const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits = ""; for (const c of s.replace(/=+$/, "").toUpperCase()) bits += A.indexOf(c).toString(2).padStart(5, "0"); const out = []; for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(out); }
@@ -71,7 +80,7 @@ function loginSpec(pid) {
   if (k === "portal") return { kind: "portal", email: d.email };
   if (k === "supplier") return { kind: "supplier", email: d.email };
   if (k === "staff_link" || k === "staff_perms" || k === "company_access" || k === "staff_role") return { kind: "staff", username: d.username, twofa: false };
-  if (d.key === "mcp_client") return { kind: "staff", username: "m52_api_client_pat", twofa: false };   // the MCP token is minted by a staff login
+  if (d.key === "mcp_client") return { kind: "staff", username: "m52_mcp_client", twofa: false };   // its own role-less login for the shell/DENY rows; the MCP token itself is minted through m52_api_client_pat (tokenSession)
   return { kind: "none" };
 }
 const needs2fa = (pid) => ["owner", "admin"].includes(pid.slice(2)) || matrix.personas[pid].rows.some((r) => r.id.endsWith("global:two_factor") && r.expect === "ALLOW");
@@ -142,13 +151,12 @@ function rowUrl(pid, row) {
   return { url: null, screen: null };
 }
 
-async function collect(page) {
-  const net = [], errs = [];
-  const onResp = (r) => { const u = r.url(); if (r.status() === 401 && /\/api\/v1\/auth\/(me|refresh)$/.test(u)) return; /* the shared provider probes the staff session on every page */ if (u.startsWith(API) && (r.status() === 401 || r.status() === 403 || r.status() >= 500)) net.push(`${r.status()} ${r.request().method()} ${u.replace(API, "")}`.slice(0, 160)); };
-  const onErr = (e) => errs.push(String(e.message || e).slice(0, 200));
-  page.on("response", onResp); page.on("pageerror", onErr);
-  return { net, errs, stop: () => { page.off("response", onResp); page.off("pageerror", onErr); } };
-}
+// Strict (M52 closure item 3): EVERY response >= 400 from the app or API origin (404 and non-/api/v1 paths included), every failed request,
+// every uncaught error and every console.error is recorded. `allow` = regexes over "STATUS METHOD /path" the row whitelists as an intended 4xx.
+const ALLOW_FILE = (() => { try { return JSON.parse(fs.readFileSync(path.join(PERS, "allow4xx.json"), "utf8")); } catch { return {}; } })();
+const allowFor = (rowId) => Object.entries(ALLOW_FILE).filter(([rx]) => new RegExp(rx).test(rowId || "")).flatMap(([, v]) => v);
+const ENV = { BASE, API, settle: (p) => settle(p), rxVariants: null, login: (p, s) => login(p, s) };
+function collect(page, opts = {}) { return strictCollect(page, ENV, opts); }
 
 const BOUNDARY_RE = /application error|a client-side exception|something went wrong|unhandled runtime error|internal server error/i;
 
@@ -215,7 +223,7 @@ async function sweep(page, mobile) {
 }
 
 async function checkAllow(page, pid, row, url, ctx, opts) {
-  const col = await collect(page);
+  const col = await collect(page, { allow: allowFor(row.id) });
   const t0 = Date.now();
   let status = "PASS", why = [];
   try {
@@ -245,11 +253,11 @@ async function checkAllow(page, pid, row, url, ctx, opts) {
   col.stop();
   if (col.net.length) { status = "FAIL"; why.push("network: " + col.net.slice(0, 3).join("; ")); }
   if (col.errs.length) { status = "FAIL"; why.push("uncaught: " + col.errs.slice(0, 2).join("; ")); }
-  return { status, why, ms: Date.now() - t0 };
+  return { status, why, ms: Date.now() - t0, tolerated: col.tolerated, whitelisted: col.whitelisted };
 }
 
 async function checkDeny(page, pid, row, url, screen) {
-  const col = await collect(page);
+  const col = await collect(page, { allow: [/^(401|403|404) /, /^console /] });   // a refused page may answer 401/403/404 and log it: that IS the denial
   const t0 = Date.now(); let status = "PASS", why = [];
   try {
     if (screen && screen.kind === "tab") {
@@ -282,12 +290,108 @@ async function checkDeny(page, pid, row, url, screen) {
 const PORTAL_TAB_INDEX = { "home:order": 0, "tab:promotions": 1, "tab:orders": 2, "tab:statement": 3, "tab:claims": 4, "tab:support": 5, "tab:feedback": 6, "tab:points": 7 };
 const SUPPLIER_TAB_INDEX = { "tab:pos": 0, "tab:docs": 1, "tab:payments": 2 };
 
+/** ALLOW action rows of the customer and supplier portals: click through the real UI, SUBMIT, then read the state back through the portal API (closure item 1) */
+async function partnerAction(page, realm, sid, ctx) {
+  const clicks = []; const L = (s) => clicks.push(`${clicks.length + 1}. ${s}`); const loc = ctx.locale;
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const apiBase = realm === "portal" ? "/api/v1/portal-self" : "/api/v1/supplier-self";
+  const write = async (what, fn, rx = /\/(portal|supplier)-self\//) => {
+    L(what);
+    const w = page.waitForResponse((r) => rx.test(r.url()) && !["GET", "HEAD", "OPTIONS"].includes(r.request().method()) && !/\/auth\/login/.test(r.url()), { timeout: 25000 }).catch(() => null);
+    await fn(); const r = await w;
+    if (!r) throw new Error(`no backend write after: ${what} (UI: ${(await page.locator("[role=alert], [role=status], .text-red-600, .text-red-700, .bg-red-50").allInnerTexts().catch(() => [])).join(" | ").slice(0, 160)})`);
+    if (r.status() >= 400) throw new Error(`${r.request().method()} ${r.url().replace(API, "")} answered ${r.status()}: ${(await r.text()).slice(0, 160)}`);
+    return { status: r.status(), url: r.url().replace(API, ""), body: await r.json().catch(() => ({})) };
+  };
+  const readback = async (p_, needle) => {
+    const r = await page.request.get(API + p_); const txt = await r.text();
+    if (r.status() !== 200 || (needle && !txt.includes(needle))) throw new Error(`readback GET ${p_} -> ${r.status()}, "${needle}" ${txt.includes(needle) ? "found" : "not found"}`);
+    L(`backend readback GET ${p_} contains "${needle}"`);
+  };
+  const out = (ok, why) => ({ status: ok ? "PASS" : "FAIL", why: ok ? [] : [why], clicks });
+  const home = realm === "portal" ? "/portal" : "/supplier"; const tabs = () => page.locator("main nav[aria-label] button");
+  const tab = async (i) => { const tb = tabs(); if ((await tb.count()) <= i) throw new Error(`tab ${i} missing`); await tb.nth(i).click(); await settle(page); L(`open tab ${i}`); };
+  const open = async () => { await page.goto(BASE + home, { waitUntil: "domcontentloaded" }); await settle(page); await decided(page); };
+  try {
+    if (sid === "act:sign_out") {
+      await open();
+      await write("click Sign out", () => page.locator("header button, button").filter({ hasText: /sign ?out|log ?out|toka|ondoka|çıkış/i }).first().click(), /\/auth\/logout/);
+      await page.waitForURL(/\/login/, { timeout: 15000 });
+      await page.goto(BASE + home, { waitUntil: "domcontentloaded" }); await settle(page); await sleep(1500);
+      const me = await page.request.get(API + apiBase + "/me");
+      return out(/\/login/.test(page.url()) && me.status() === 401, `after sign-out the protected page is ${page.url()} and /me answered ${me.status()}`);
+    }
+    if (realm === "portal") {
+      await open();
+      if (sid === "act:change_password") return { status: "BLOCKED", why: ["the portal has no signed-in change-password control (only the invitation link /portal/activate sets a password): a real gap to fix, or to mark N/A in the matrix"], clicks };
+      if (sid === "act:place_order" || sid === "act:reorder") {
+        if (sid === "act:reorder") {
+          await tab(2); const first = page.locator("main button[aria-expanded], main ul li button, main li button").first(); await first.click(); L("open the first order");
+          await page.getByRole("button", { name: new RegExp(esc(ptr(loc, "portal.orders.again")), "i") }).first().click({ timeout: 8000 }); L("click Order again"); await settle(page);
+        } else {
+          const q = page.locator("section input[type=number]:not([disabled])").first(); await q.waitFor({ timeout: 15000 }); await q.fill("2"); L("set quantity 2 on the first product");
+        }
+        const place = page.getByRole("button", { name: new RegExp(esc(ptr(loc, "portal.cart.place")), "i") }).first();
+        const w = await write("click Place order", () => place.click({ timeout: 8000 }), /\/portal-self\/orders/);
+        await readback(apiBase + "/orders", String(w.body.order_no || w.body.so_no || w.body.id));
+        return out(true, "");
+      }
+      if (sid === "act:pay_mpesa") {
+        await tab(2); const first = page.locator("main button[aria-expanded], main ul li button, main li button").first(); await first.click(); L("open the first order");
+        const w = await write("click Pay with M-Pesa", () => page.getByRole("button", { name: new RegExp(esc(ptr(loc, "portal.orders.payMpesa")), "i") }).first().click({ timeout: 8000 }), /mpesa/i);
+        return out([200, 201, 202].includes(w.status), `M-Pesa request answered ${w.status}`);
+      }
+      if (sid === "act:submit_claim") {
+        await tab(4); const f = page.locator("form[aria-label]").first(); await f.locator("textarea").fill("Two bottles arrived leaking (synthetic M52 claim " + Date.now().toString(36) + ")"); L("fill the claim text");
+        const w = await write("click Submit claim", () => page.getByRole("button", { name: new RegExp(esc(ptr(loc, "portal.claim.submit")), "i") }).click(), /\/claims/);
+        await readback(apiBase + "/claims", String(w.body.claim_no || w.body.id)); return out(true, "");
+      }
+      if (sid === "act:create_ticket") {
+        await tab(5); const f = page.locator("form[aria-label]").first(); const subj = "M52 ticket " + Date.now().toString(36);
+        await f.locator("input").first().fill(subj); await f.locator("textarea").first().fill("The pump on my POVU hand-wash bottle does not dispense (synthetic)"); L("fill subject and description");
+        const w = await write("click Open ticket", () => f.locator("button").last().click(), /\/tickets/);
+        await readback(apiBase + "/tickets", String(w.body.ticket_no || subj)); return out(true, "");
+      }
+    } else {
+      await open();
+      if (sid === "act:acknowledge_po" || sid === "act:propose_eta") {
+        await page.locator("main button").filter({ hasText: /M52-PO|PO/ }).first().click({ timeout: 10000 }); L("open the first purchase order"); await settle(page);
+        if (sid === "act:acknowledge_po") {
+          await page.getByLabel("Response").selectOption("ACCEPTED"); L("choose Accept");
+          const w = await write("click Send response", () => page.getByRole("button", { name: "Send response" }).click(), /acknowledg|respond|response/i);
+          return out([200, 201].includes(w.status), `response answered ${w.status}`);
+        }
+        const d = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+        await page.getByLabel("New delivery date").fill(d); await page.getByLabel("Reason for new date").fill("Packaging resin delayed at the port (synthetic)"); L(`propose ${d}`);
+        const w = await write("click Propose date", () => page.getByRole("button", { name: "Propose date" }).click(), /eta|reschedul|propos/i);
+        return out([200, 201].includes(w.status), `proposal answered ${w.status}`);
+      }
+      if (sid === "act:upload_document") {
+        await tab(1); const name = `m52-cert-${Date.now().toString(36)}.pdf`;
+        const pdf = Buffer.from("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n");
+        await page.locator("input[type=file]").setInputFiles({ name, mimeType: "application/pdf", buffer: pdf }); L(`choose ${name}`);
+        await write("click Upload", () => page.getByRole("button", { name: "Upload" }).click(), /documents|upload/i);
+        await readback(apiBase + "/documents", name); return out(true, "");
+      }
+    }
+  } catch (e) { return { status: "FAIL", why: [String(e.message).slice(0, 300)], clicks }; }
+  return null;
+}
+
 async function partnerRow(page, spec, row, ctx) {
   const m = /^[^|]+\|ext:(portal|supplier):(.*)$/.exec(row.id); if (!m) return null;
   const [, realm, sid] = m; const t0 = Date.now(); let status = "PASS", why = [];
-  const col = await collect(page);
+  const col = await collect(page, { partner: true, allow: row.expect === "DENY" ? [/^(401|403|404) /, /^console /] : allowFor(row.id) });
   try {
     const home = realm === "portal" ? "/portal" : "/supplier";
+    if (row.expect === "ALLOW" && row.type === "action") {
+      const pa = await partnerAction(page, realm, sid, ctx);
+      if (pa) {
+        col.stop(); const net = col.net.filter((n) => !/ \/api\/v1\/auth\/(me|refresh)$/.test(n));
+        if (pa.status === "PASS" && (net.length || col.errs.length)) return { status: "FAIL", why: ["strict: " + [...net, ...col.errs].slice(0, 3).join("; ")], ms: Date.now() - t0, clicks: pa.clicks };
+        return { status: pa.status, why: pa.why, ms: Date.now() - t0, clicks: pa.clicks, tolerated: col.tolerated, whitelisted: col.whitelisted };
+      }
+    }
     if (row.expect === "ALLOW" && row.type === "route") {
       if (sid === "login" || sid === "activate") { // anonymous pages: use a clean page without the session
         const c2 = await page.context().browser().newContext(); const p2 = await c2.newPage();
@@ -344,6 +448,7 @@ async function partnerRow(page, spec, row, ctx) {
 // ---------------------------------------------------------------- catalogs, ids, tokens, action evidence (shared across workers)
 const CAT = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "frontend", "src", "lib", "i18n", "messages", "staff_ui.json"), "utf8")); } catch { return {}; } })();
 const tr = (locale, s) => (CAT[locale] && CAT[locale][s]) || s;
+ENV.rxVariants = makeVariants(CAT); ENV.RESULTS = RESULTS; ENV.ROOT = ROOT; ENV.matrix = matrix; ENV.opt = opt; ENV.chromium = chromium; ENV.flag = flag;
 const PCAT = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "frontend", "src", "lib", "i18n", "messages", "portal.json"), "utf8")); } catch { return {}; } })();   // portal.* keys (customer portal)
 const ptr = (locale, key) => (PCAT[locale] && PCAT[locale][key]) || (PCAT.en && PCAT.en[key]) || key;
 // One translated word can serve several English labels (sw "Futa" = Delete = Clear = Del; tr "Onayla" = Approve = Confirm = Acknowledge): a hit on such a word may be a different control.
@@ -397,40 +502,74 @@ async function resolveId(page, pattern) {
 }
 
 // ---------------------------------------------------------------- action rows -> the button sweep
+/** GET a data endpoint the guard protects (guards that hide no control): 2xx with the right, 401/403 without it */
+async function probeRow(page, r, probe, t0) {
+  const base = (st, why) => ({ status: st, why: [why], ms: Date.now() - t0 });
+  const resp = await page.request.get(API + probe).catch(() => null);
+  if (!resp) return base("FAIL", `no answer from GET ${probe}`);
+  if (r.expect === "ALLOW") return resp.status() < 300 ? base("PASS", `GET ${probe} answered ${resp.status()} (data gate, no control to hide)`) : base("FAIL", `GET ${probe} answered ${resp.status()} although the persona holds ${r.permission}`);
+  return [401, 403].includes(resp.status()) ? base("PASS", `GET ${probe} refused with ${resp.status()} (data gate, no control to hide)`) : base("FAIL", `GET ${probe} answered ${resp.status()} without ${r.permission}`);
+}
+
+/** the guarded control is often behind a row, a panel or a tab: open them in turn (reads only) until the control shows */
+async function revealControl(page, scan, url) {
+  const attempts = [
+    async () => { const row = page.locator("main tbody tr, main [role=row]:not(:first-child), main [role=listitem], main li").first(); if (!(await row.count())) return false; const a = row.locator("a, button").first(); await ((await a.count()) ? a : row).click({ timeout: 3000 }); return true; },
+    async () => { const b = page.locator("main button[aria-expanded=false]").first(); if (!(await b.count())) return false; await b.click({ timeout: 3000 }); return true; },
+    async () => { const tabs = page.locator("main [role=tab][aria-selected=false]"); const n = Math.min(await tabs.count(), 4); for (let i = 0; i < n; i++) { await tabs.nth(i).click({ timeout: 3000 }).catch(() => {}); await sleep(500); const s = await scan(); if (s.enabled) return true; } return false; },
+  ];
+  for (const open of attempts) {
+    try { if (!(await open())) continue; } catch { continue; }
+    await sleep(700); const s = await scan(); if (s.enabled) return s;
+    await page.keyboard.press("Escape").catch(() => {});
+  }
+  try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); } catch { /* the next row navigates again */ }
+  return null;
+}
+
 async function actionRow(page, pid, r, url, locale, vpName) {
-  const t0 = Date.now(); const hint = r.controls?.find((c) => c.hint)?.hint;
+  const t0 = Date.now(); const hint = r.controls?.find((c) => c.hint)?.hint; const probe = r.controls?.find((c) => c.probe)?.probe;
   const base = (st, why, extra = {}) => ({ status: st, why: why ? [why] : [], ms: Date.now() - t0, ...extra });
-  if (!hint) return base("BLOCKED", "no label or data-testid next to the guard in source (listed in MATRIX.md: action guards without label)");
   if (r.expect === "CHECK") return base("BLOCKED", "permission is a runtime expression");
+  if (!hint && probe) return await probeRow(page, r, probe, t0);
+  if (!hint) return base("BLOCKED", "no label, data-testid or API probe next to the guard in source (listed in MATRIX.md: action guards without label)");
   const screenKey = `${r.screen}|${hint}`;   // a label seen on desktop counts for mobile too
-  if (page.url().indexOf(url.split("?")[0]) < 0 || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); } catch { /* checked below */ } }
+  if (page.url().indexOf(url.split("?")[0]) < 0 || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page, 15000); } catch { /* checked below */ } }
   const isTid = hint.startsWith("testid:");
   const label = isTid ? hint.slice(7) : tr(locale, hint);
-  const loc = isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label });
-  const n = await loc.count();
-  let visible = 0, enabled = 0, firstEnabled = null;
-  for (let i = 0; i < Math.min(n, 8); i++) {
-    const el = loc.nth(i);
-    if (!(await el.isVisible().catch(() => false))) continue;
-    visible++;
-    const dis = await el.evaluate((e) => e.disabled || e.getAttribute("aria-disabled") === "true").catch(() => true);
-    if (!dis) { enabled++; if (firstEnabled === null) firstEnabled = i; }
-  }
+  const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
+  const scan = async () => {
+    const loc = mkLoc(); const n = await loc.count(); let visible = 0, enabled = 0, firstEnabled = null;
+    for (let i = 0; i < Math.min(n, 8); i++) {
+      const el = loc.nth(i);
+      if (!(await el.isVisible().catch(() => false))) continue;
+      visible++;
+      const dis = await el.evaluate((e) => e.disabled || e.getAttribute("aria-disabled") === "true" || !!e.closest("button:disabled")).catch(() => true);
+      if (!dis) { enabled++; if (firstEnabled === null) firstEnabled = i; }
+    }
+    return { loc, visible, enabled, firstEnabled };
+  };
+  let s = await scan();
   if (r.expect === "ALLOW") {
-    if (!enabled) return base("BLOCKED", visible ? "label found but disabled (may need data or a selected row)" : `label "${label}" not found on the screen (hint may be a heading, or the control sits behind another click)`);
+    if (!s.enabled) { const rv = await revealControl(page, scan, url); if (rv) s = rv; }
+    if (!s.enabled) return base("BLOCKED", s.visible ? "label found but disabled even after opening a row, a panel and the tabs (the page needs data the seed lacks)" : `label "${label}" not found on the screen after opening the first row, a panel and each tab (the seed lacks the record that shows it, or the hint is a heading)`);
     SEEN[screenKey] = true;
-    if (!isTid && SKIP_RE.test(label)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked");
-    const sw = await sweepOne(page, loc.nth(firstEnabled));
+    if (!isTid && SKIP_RE.test(label)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked (its flow is in --actions)");
+    const sw = await sweepOne(page, s.loc.nth(s.firstEnabled));
     return base(sw.opened ? "PASS" : "ACTION_VISIBLE_ONLY", sw.opened ? "" : "visible and enabled; click opened no dialog/form (direct action or navigation), nothing submitted", { opened: sw.opened, mutationsAborted: sw.blocked });
   }
-  // DENY: the control must be absent or disabled; only meaningful when an ALLOW persona saw the same label
-  if (!SEEN[screenKey]) return base("BLOCKED", "no ALLOW run has shown this label yet, so absence proves nothing (run an ALLOW persona of the same screen first)");
-  if (enabled) {
+  // DENY: the control must be absent or disabled. A stable data-testid proves absence once the screen has rendered (the id exists in the source on a
+  // control gated by exactly this permission); a label needs an ALLOW sighting first, because a translated label might simply never match.
+  if (isTid) {
+    const t = await mainText(page);
+    if (await page.getByTestId("access-denied").count() || isBlank(t)) return base("BLOCKED", "the screen did not render for this persona, so the absence of the control proves nothing");
+  } else if (!SEEN[screenKey]) return base("BLOCKED", "no ALLOW run has shown this label yet, so absence proves nothing (run an ALLOW persona of the same screen first)");
+  if (s.enabled) {
     const same = isTid ? [] : sameWord(locale, label, hint);
     if (same.length) return base("BLOCKED", `"${label}" is also the ${locale} text of ${same.slice(0, 4).map((k) => `"${k}"`).join(", ")}: an enabled control with that word may be a different one; the en run decides this row`);
     return base("FAIL", `control "${label}" is visible and enabled without the right`);
   }
-  return base("PASS", visible ? "present but disabled" : "hidden");
+  return base("PASS", s.visible ? "present but disabled" : (isTid ? "hidden (testid absent)" : "hidden"));
 }
 
 async function sweepOne(page, locator) {
@@ -518,6 +657,79 @@ async function offlineCheck(page, ctx, spec, hasVan) {
   return { status: recovered ? "PASS" : "FAIL", why: [obs.join("; ") + " (no action queued: the field app sends each action when online; queue behaviour recorded, not exercised)"], ms: Date.now() - t0 };
 }
 
+/** Field-app actions that SUBMIT (closure item 6): check in, order, collect, M-Pesa STK, start trip, proof of delivery. Geolocation is granted to the context; the signature is drawn on the real canvas. */
+async function fieldAct(page, sid, ctx) {
+  const clicks = []; const L = (s) => clicks.push(`${clicks.length + 1}. ${s}`); const loc = ctx.locale;
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); const rxOf = (k) => new RegExp(esc(tr(loc, k).split("{")[0].split("·")[0].trim() || k), "i");
+  const write = async (what, fn, rx) => {
+    L(what);
+    const w = page.waitForResponse((r) => rx.test(r.url()) && !["GET", "HEAD", "OPTIONS"].includes(r.request().method()), { timeout: 25000 }).catch(() => null);
+    await fn(); const r = await w;
+    if (!r) throw new Error(`no backend write after: ${what} (UI: ${(await page.locator("[role=alert], [role=status], .text-red-600, .text-red-700, .bg-red-50").allInnerTexts().catch(() => [])).join(" | ").slice(0, 160)})`);
+    if (r.status() >= 400) throw new Error(`${r.request().method()} ${r.url().replace(API, "")} answered ${r.status()}: ${(await r.text()).slice(0, 160)}`);
+    return { status: r.status(), body: await r.json().catch(() => ({})) };
+  };
+  const readback = async (p_, needles) => {
+    const r = await page.request.get(API + p_); const txt = await r.text(); const hit = needles.filter(Boolean).find((n) => txt.includes(String(n)));
+    if (r.status() !== 200 || !hit) throw new Error(`readback GET ${p_} -> ${r.status()}, none of [${needles.filter(Boolean).join(", ")}] found`);
+    L(`backend readback GET ${p_} contains "${hit}"`);
+  };
+  const out = (ok, why) => ({ status: ok ? "PASS" : "FAIL", why: ok ? [] : [why], clicks });
+  const home = async () => { await page.goto(BASE + "/dashboard/field", { waitUntil: "domcontentloaded" }); await settle(page); await decided(page); L("open /dashboard/field"); };
+  const openTab = async (key) => { const b = page.locator("main nav[aria-label] button").filter({ hasText: rxOf(key) }).first(); if (await b.count()) { await b.click(); await settle(page); L(`open tab "${key}"`); } };
+  const openStop = async () => { const b = page.locator("main button[aria-expanded]").first(); await b.waitFor({ timeout: 12000 }); await b.click(); await sleep(500); L("open the first stop"); };
+  const mode = async (i) => { await page.locator("[role=tab]").nth(i).click(); await sleep(400); };
+  try {
+    await home();
+    if (sid === "act:check_in") {
+      await openTab("My route"); await openStop(); await mode(0);
+      await page.getByLabel(rxOf("Visit result")).selectOption({ index: 0 }); L("choose the first visit result");
+      const w = await write("click Save visit", () => page.getByRole("button", { name: rxOf("Save visit") }).click(), /\/field\/visits$/);
+      await readback("/api/v1/field/today", [w.body.id, "NO_ORDER", "no order"]); return out(true, "");
+    }
+    if (sid === "act:take_order") {
+      await openTab("My route"); await openStop(); await mode(2);
+      const s = page.getByLabel(rxOf("Search products")).first(); await s.fill("POVU"); await sleep(900); L("search products: POVU");
+      const q = page.locator("input[type=number]:visible").first(); await q.fill("2"); L("quantity 2 on the first product");
+      const w = await write("click Send order", () => page.getByRole("button", { name: rxOf("Send order") }).click(), /\/field\/orders$/);
+      await readback("/api/v1/sales/orders?limit=20", [w.body.order_no, w.body.id]); return out(true, "");
+    }
+    if (sid === "act:collect_at_stop" || sid === "act:record_collection") {
+      if (sid === "act:collect_at_stop") { await openTab("My route"); await openStop(); await mode(3); } else { await openTab("My collections"); await openStop(); }
+      await page.getByLabel(rxOf("Choose the invoice")).selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice to collect against (the seed has none for this customer)"); }); L("choose the first open invoice");
+      await page.getByLabel(rxOf("Payment method")).selectOption({ index: 0 }).catch(() => {});
+      const amt = page.getByLabel(rxOf("Amount")).first(); if (!(await amt.inputValue())) await amt.fill("100"); L("amount 100");
+      const w = await write("click Record collection", () => page.getByRole("button", { name: rxOf("Record collection") }).click(), /\/field\/collections$/);
+      await readback("/api/v1/field/collections", [w.body.id, w.body.receipt_no]); return out(true, "");
+    }
+    if (sid === "act:mpesa_stk") {
+      await openTab("My route"); await openStop(); await mode(3);
+      await page.getByLabel(rxOf("Choose the invoice")).selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice for the STK push"); });
+      await page.getByLabel(rxOf("Customer phone")).fill("0700123456"); L("customer phone 0700123456");
+      const w = await write("click Send M-Pesa request", () => page.getByRole("button", { name: rxOf("Send M-Pesa request") }).click(), /\/stk$/);
+      return out(w.status === 201, `STK answered ${w.status}`);
+    }
+    if (sid === "act:start_trip" || sid === "act:pod") {
+      await openTab("My deliveries");
+      const startBtn = page.getByRole("button", { name: rxOf("Start trip") }).first();
+      if (sid === "act:start_trip" || (await startBtn.count())) {
+        await write("click Start trip", () => startBtn.click({ timeout: 8000 }), /\/trips\/.*\/start$/);
+        await readback("/api/v1/field/trips", ["IN_TRANSIT"]);
+        if (sid === "act:start_trip") return out(true, "");
+      }
+      const rb = page.getByLabel(rxOf("Received by")).first();
+      for (const b of await page.locator("main button[aria-expanded]").all()) { if (await rb.isVisible().catch(() => false)) break; await b.click().catch(() => {}); await sleep(400); }
+      await rb.waitFor({ state: "visible", timeout: 8000 }); await rb.fill("Wanjiku Test"); L("received by Wanjiku Test");
+      const cv = page.locator("canvas").first(); const bb = await cv.boundingBox(); if (!bb) throw new Error("no signature canvas");
+      await page.mouse.move(bb.x + 30, bb.y + 40); await page.mouse.down(); await page.mouse.move(bb.x + 140, bb.y + 90, { steps: 8 }); await page.mouse.move(bb.x + 220, bb.y + 50, { steps: 8 }); await page.mouse.up(); L("draw the signature");
+      const w = await write("click Confirm delivery", () => page.getByRole("button", { name: rxOf("Confirm delivery") }).click(), /\/trip-orders\/.*\/deliver$/);
+      await readback("/api/v1/field/trips", ["DELIVERED"]); return out(true, "");
+    }
+    if (sid === "act:van_stock") return { status: "BLOCKED", why: ["van load/sell runs on /dashboard/van-sales (stock load, POS sale): its flow is not scripted in this driver"], clicks };
+  } catch (e) { return { status: "FAIL", why: [String(e.message).slice(0, 300)], clicks }; }
+  return null;
+}
+
 // ---------------------------------------------------------------- field / ess shell rows
 async function fieldRow(page, spec, r, ctx) {
   const m = /\|ext:(field|ess):(.*)$/.exec(r.id); if (!m) return null;
@@ -537,6 +749,9 @@ async function fieldRow(page, spec, r, ctx) {
       await tabs.nth(idx).click(); await settle(page);
       const txt = await mainText(page);
       return { status: txt.length > 15 ? "PASS" : "FAIL", why: txt.length > 15 ? [] : ["empty tab"], ms: Date.now() - t0 };
+    }
+    if (r.expect === "ALLOW" && ["act:check_in", "act:take_order", "act:collect_at_stop", "act:record_collection", "act:mpesa_stk", "act:start_trip", "act:pod", "act:van_stock"].includes(sid)) {
+      const fa = await fieldAct(page, sid, ctx); if (fa) return { ...fa, ms: Date.now() - t0 };
     }
     const modeIdx = { "act:check_in": 0, "act:shelf_check": 1, "act:take_order": 2, "act:collect_at_stop": 3 }[sid];
     if (modeIdx !== undefined) {
@@ -562,7 +777,7 @@ async function fieldRow(page, spec, r, ctx) {
       return { status: n <= order.length ? "PASS" : "FAIL", why: [`the ${sid === "act:record_collection" ? "collect" : "trips"} tab is absent (${n} tabs, ${order.length} expected), so its actions are unreachable`], ms: Date.now() - t0 };
     }
     if (sid === "act:mpesa_stk" || sid === "act:van_stock" || sid === "act:start_trip" || sid === "act:pod" || sid === "act:record_collection")
-      return { status: "BLOCKED", why: ["needs seeded stop/trip data and a submit; walk by hand (never auto-submitted)"], ms: 0 };
+      return { status: "BLOCKED", why: ["a DENY row here is asserted by the tab being absent (above); nothing to submit"], ms: 0 };
   }
   return null;
 }
@@ -580,7 +795,7 @@ async function publicRow(browser, r, locale, vpName) {
     if (r.expect === "ALLOW") res = await checkAllow(page, "pub", r, route, { sweepEnabled: false }, { sweep: false });
     else {
       route = route.replace(/<[^>]+>/g, "m52-no-such-token");
-      const col = await collect(page); let status = "PASS"; const why = [];
+      const col = await collect(page, { allow: [/^(400|404|410|422) /, /^console /] }); let status = "PASS"; const why = [];   // an unknown token IS refused with a 4xx
       await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); col.stop();
       const body = await page.evaluate(() => document.body.innerText || "");
       const left = /\/login/.test(page.url()) || !page.url().includes(route.split("?")[0].replace(/\/+$/, ""));
@@ -660,25 +875,32 @@ async function tokenRow(page, spec, r, ctx) {
   return null;
 }
 
+async function tokenSession(browser, holder) {
+  if (holder.page) return holder.page;
+  const c = await browser.newContext({ viewport: VP.desktop }); const p = await c.newPage(); p.setDefaultTimeout(20000);
+  const lg = await login(p, { kind: "staff", username: "m52_api_client_pat" });
+  if (!lg.ok) throw new Error("token session login failed: " + lg.note);
+  holder.page = p; holder.ctx = c; return p;
+}
+
 // ---------------------------------------------------------------- one job = persona x locale x viewport
 async function runJob(browser, pid, locale, vpName, results) {
   const spec = loginSpec(pid);
   const persona = matrix.personas[pid];
   const cellKey = `${vpName}.${locale}`;
   const store = results;
-  const GLOBAL_OK = ["global:login", "global:home", "global:menu", "global:two_factor", "global:locale_switch", "global:logout_session", "global:offline"];
+  const GLOBAL_OK = ["global:login", "global:home", "global:menu", "global:two_factor", "global:locale_switch", "global:logout_session", "global:offline", "global:notifications", "global:global_search", "global:change_password"];
   let wantRows = persona.rows.filter((r) => r.expect !== "NOT_APPLICABLE").filter((r) => !SCREEN || r.id.includes(SCREEN))
     .filter((r) => !r.id.includes("|global:") || GLOBAL_OK.some((g) => r.id.endsWith(g)));
-  if (["mcp_client", "sso_user"].includes(extDefs[pid]?.key)) wantRows = wantRows.filter((r) => /\|special:/.test(r.id));   // it signs in as api_client_pat only to mint a token: the staff shell rows are not its own
-  const order = (r) => (r.id.endsWith("global:logout_session") ? 3 : r.id.endsWith("global:locale_switch") ? 2 : r.id.endsWith("global:offline") ? 1 : 0);
+  const order = (r) => (r.id.endsWith("global:logout_session") || r.id.endsWith("act:sign_out") ? 3 : r.id.endsWith("global:change_password") ? 2.5 : r.id.endsWith("global:locale_switch") ? 2 : r.id.endsWith("global:offline") ? 1 : 0);
   wantRows = wantRows.map((r, i) => [r, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map((x) => x[0]);
   const todo = wantRows.filter((r) => { const prev = store.cells[`${r.id}|${cellKey}`]; if (flag("force") || !prev) return true; if (flag("retry") && prev.status !== "PASS" && prev.status !== "ACTION_VISIBLE_ONLY") return true; return false; });
   const rows = LIMIT ? todo.slice(0, LIMIT) : todo;
   if (!rows.length) return { pid, locale, vpName, ran: 0 };
   const stats = {};
   const bump = (s) => { stats[s] = (stats[s] || 0) + 1; };
-  const save = (r, res, extra = {}) => { store.cells[`${r.id}|${cellKey}`] = { status: res.status, reason: res.why?.join(" | ") || "", ms: res.ms, ...extra }; bump(res.status); };
-  let ctx = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile", deviceScaleFactor: 1 });
+  const save = (r, res, extra = {}) => { store.cells[`${r.id}|${cellKey}`] = { status: res.status, reason: res.why?.join(" | ") || "", ms: res.ms, ...(res.tolerated?.length ? { tolerated: res.tolerated.slice(0, 5) } : {}), ...(res.whitelisted?.length ? { whitelisted_4xx: res.whitelisted.slice(0, 5) } : {}), ...(res.clicks ? { click_log: res.clicks } : {}), ...extra }; bump(res.status); };
+  let ctx = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile", deviceScaleFactor: 1, permissions: ["geolocation"], geolocation: { latitude: -1.286389, longitude: 36.817223 } });
   await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); } catch (e) {} try { localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
   let page = await ctx.newPage(); page.setDefaultTimeout(20000);
   let lg = await login(page, spec);
@@ -687,7 +909,7 @@ async function runJob(browser, pid, locale, vpName, results) {
     for (const r of rows) { if (/\|pub:/.test(r.id)) continue; save(r, { status: "BLOCKED", why: ["login failed: " + lg.note] }); }
     saveResults(pid, store); await ctx.close(); return { pid, locale, vpName, ran: rows.length, ...stats, loginFailed: lg.note };
   }
-  let n = 0;
+  let n = 0; const tok = {};   // lazily opened session of the token-minting persona (m52_api_client_pat) for mcp_client
   for (const r of rows) {
     let cx = null, res = null, shot = null; const rid = r.id.split("|").slice(1).join("|");
     if (spec.kind === "none" && !/\|pub:/.test(r.id)) { save(r, { status: "BLOCKED", why: ["no login: this persona has none (its link or session is created by the flow it describes)"], ms: 0 }); continue; }
@@ -710,8 +932,11 @@ async function runJob(browser, pid, locale, vpName, results) {
       else if (rid === "global:locale_switch") res = await localeSwitch(page, locale, spec);
       else if (rid === "global:logout_session") res = await logoutCheck(page, vpName, spec, locale);
       else if (rid === "global:offline") res = await offlineCheck(page, ctx, spec, extDefs[pid]?.caps?.includes("van"));
+      else if (rid === "global:notifications") res = spec.kind === "staff" ? await notificationsRow(page, ENV, vpName, locale) : { status: "BLOCKED", why: ["staff shell only"], ms: 0 };
+      else if (rid === "global:global_search") res = spec.kind === "staff" ? await globalSearchRow(page, ENV, persona, matrix, locale) : { status: "BLOCKED", why: ["staff shell only"], ms: 0 };
+      else if (rid === "global:change_password") res = spec.kind === "staff" ? await changePasswordRow(page, ENV) : { status: "BLOCKED", why: ["staff shell only"], ms: 0 };
       else if (/\|pub:/.test(r.id)) res = await publicRow(browser, r, locale, vpName);
-      else if (/\|special:/.test(r.id)) res = await tokenRow(page, spec, r, cx);
+      else if (/\|special:/.test(r.id)) res = await tokenRow(extDefs[pid]?.key === "mcp_client" ? await tokenSession(browser, tok) : page, spec, r, cx);
       else if (/\|ext:(field|ess):/.test(r.id)) res = await fieldRow(page, spec, r, cx);
       else if (spec.kind === "portal" || spec.kind === "supplier") res = await partnerRow(page, spec, r, cx);
       else if (r.id.includes("::") && (r.type === "action" || r.type === "action_denied")) {
@@ -748,7 +973,7 @@ async function runJob(browser, pid, locale, vpName, results) {
     if (++n % 10 === 0) { saveResults(pid, store); flushShared(); }
   }
   saveResults(pid, store); flushShared();
-  await ctx.close().catch(() => {});
+  await ctx.close().catch(() => {}); if (tok.ctx) await tok.ctx.close().catch(() => {});
   return { pid, locale, vpName, ran: n, ...stats };
 }
 
@@ -914,9 +1139,79 @@ async function runFlows(browser, locale, vpName) {
     if (r.blocked) return { status: "BLOCKED", note: r.blocked };
     return { ok: !r.signedIn && !r.session && /password|authenticator|break-glass|privileged/i.test(r.err || ""), note: r.error || `refused with "${(r.err || "").slice(0, 110)}"; session left=${r.session}` };
   });
+  // ---- closure item 6: the token links the owner listed (signature, payment, document viewer, one-to-one video) ----
+  await flow("quote_link_sign", async (page) => {
+    const u = T("/d/[token]"); if (!u) return { status: "BLOCKED", note: "no quote link fixture (re-run seed_personas.py; fixture quote_link)" };
+    await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
+    const email = `signer-${rand(6)}@example.com`;
+    const named = page.locator("input[aria-label]:not([type=email]):not([inputmode=numeric])").first();
+    if (!(await named.count())) return { ok: false, note: "no signer name field on the quote page (is the quote offered for signature?)" };
+    await named.fill("Wanjiku Test"); await page.locator("input[type=email]").first().fill(email);
+    const send = page.locator("[inputmode=numeric]").first().locator("xpath=preceding::button[1]");
+    const [codeResp] = await Promise.all([page.waitForResponse((r) => /signer-code/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), send.click()]);
+    if (codeResp.status() !== 200 && codeResp.status() !== 202) return { ok: false, note: `send code answered ${codeResp.status()}` };
+    let code = "";
+    try { code = execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_outbox_code.py"), email], { env: process.env, encoding: "utf8", timeout: 30000 }).trim(); } catch { /* no mail */ }
+    if (!/^\d{6}$/.test(code)) return { status: "BLOCKED", note: "the signer code mail is not in the local visitor outbox (m51_visitor_mail_outbox): the code cannot be read without a mail simulator" };
+    await page.locator("[inputmode=numeric]").first().fill(code); await page.locator("input[type=checkbox]").first().check();
+    const [dec] = await Promise.all([page.waitForResponse((r) => /\/decision$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("button.bg-emerald-600").first().click()]);
+    await page.reload({ waitUntil: "load" }); await settle(page);
+    const body = await page.evaluate(() => document.body.innerText);
+    return { ok: dec.status() === 200 && /accepted|signed|kubaliwa|kabul/i.test(body), note: `decision ${dec.status()}; page after reload: ${body.slice(0, 80).replace(/\s+/g, " ")}` };
+  });
+  await flow("docs_viewer", async (page) => {
+    const u = T("/docs/[token]"); if (!u) return { status: "BLOCKED", note: "no document link fixture (quote_link)" };
+    const [view] = await Promise.all([page.waitForResponse((r) => /\/view$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }).catch(() => null), page.goto(BASE + u, { waitUntil: "load" })]); await settle(page);
+    const body = await page.evaluate(() => document.body.innerText);
+    return { ok: body.trim().length > 20 && !!view && view.status() < 300, note: `view recorded ${view ? view.status() : "no request"}; text ${body.slice(0, 60).replace(/\s+/g, " ")}` };
+  });
+  await flow("pay_link_mpesa", async (page) => {
+    const u = T("/pay/[token]"); if (!u) return { status: "BLOCKED", note: "no payment-link fixture (fixture payment_link)" };
+    await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
+    const phone = page.locator("[inputmode=tel]").first(); if (!(await phone.count())) return { ok: false, note: "no phone field: " + (await page.evaluate(() => document.body.innerText)).slice(0, 80) };
+    await phone.fill("0700123456");
+    const [resp] = await Promise.all([page.waitForResponse((r) => /\/mpesa$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("button.bg-green-600").first().click()]);
+    await sleep(500);
+    const msg = await page.locator("[role=status]").first().innerText().catch(() => "");
+    return { ok: resp.status() === 200 && msg.length > 3, note: `M-Pesa request ${resp.status()}; message "${msg.slice(0, 80)}"` };
+  });
+  await flow("video_message_view", async (page) => {
+    const u = T("/v/[token]"); if (!u) return { status: "BLOCKED", note: "no video link fixture (fixture video_message)" };
+    const [meta] = await Promise.all([page.waitForResponse((r) => /\/public\/video\/[^/]+$/.test(r.url()) && r.request().method() === "GET", { timeout: 20000 }).catch(() => null), page.goto(BASE + u, { waitUntil: "load" })]); await settle(page);
+    const body = await page.evaluate(() => document.body.innerText);
+    const bad = await page.request.get(API + "/api/v1/public/video/m52-no-such-token");
+    return { ok: !!meta && meta.status() === 200 && /POVU intro/.test(body) && [404, 410].includes(bad.status()), note: `metadata ${meta ? meta.status() : "none"}; unknown token ${bad.status()}; page "${body.slice(0, 50).replace(/\s+/g, " ")}"` };
+  });
+}
+
+/** T047 closure items 1-2: join every applicable matrix cell with results/*.json. Prints the cells with no result and the result keys that no longer exist in the matrix; --prune deletes the orphans. */
+function auditCoverage(prune) {
+  let applicable = 0, covered = 0; const missing = {}, orphans = {}, status = {};
+  for (const pid of Object.keys(matrix.personas)) {
+    const res = loadResults(pid); const want = new Set();
+    for (const row of matrix.personas[pid].rows) for (const k of Object.keys(row.cells)) { if (row.expect === "NOT_APPLICABLE" || row.cells[k] === "NOT_APPLICABLE") continue; want.add(`${row.id}|${k}`); }
+    applicable += want.size;
+    for (const k of want) {
+      const c = res.cells[k];
+      if (c) { covered++; status[c.status] = (status[c.status] || 0) + 1; } else { const g = k.split("|").slice(1, 2).join("").replace(/::.*$/, "").replace(/\[.*$/, ""); (missing[pid] ||= {})[g] = (missing[pid]?.[g] || 0) + 1; }
+    }
+    const orph = Object.keys(res.cells).filter((k) => !want.has(k));
+    if (orph.length) { orphans[pid] = orph; if (prune) { for (const k of orph) delete res.cells[k]; saveResults(pid, res); } }
+  }
+  const nm = Object.values(missing).reduce((s, g) => s + Object.values(g).reduce((a, b) => a + b, 0), 0), no = Object.values(orphans).reduce((s, g) => s + g.length, 0);
+  const out = { at: new Date().toISOString(), applicable_cells: applicable, with_result: covered, without_result: nm, orphan_result_keys: no, orphans_pruned: !!prune, status_of_covered: status, personas_with_missing: Object.keys(missing).length, missing_by_persona_and_screen: missing, orphan_keys: orphans };
+  const dir = path.join(ROOT, "coordination", "milestones", "M52", "gate", "actions"); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "COVERAGE_AUDIT.json"), JSON.stringify(out, null, 1));
+  console.log(`applicable ${applicable}; with result ${covered}; WITHOUT result ${nm}; orphan result keys ${no}${prune ? " (deleted)" : ""}; statuses ${JSON.stringify(status)}`);
+  console.log("closure target: without_result = 0, orphan_result_keys = 0");
 }
 
 async function main() {
+  if (flag("audit")) { auditCoverage(flag("prune")); return; }
+  if (flag("actions") || flag("a11y") || flag("layout")) {
+    ENV.IDS = IDS; ENV.LOCALES = LOCALES; ENV.VIEWPORTS = VIEWPORTS; ENV.WORKERS = WORKERS;
+    await runMode(flag("actions") ? "actions" : flag("a11y") ? "a11y" : "layout", ENV); return;
+  }
   if (flag("flows")) {
     const b = await chromium.launch();
     for (const l of LOCALES) for (const v of VIEWPORTS) {
@@ -926,7 +1221,7 @@ async function main() {
     }
     await b.close(); return;
   }
-  const ids = personaIds();
+  const ids = personaIds().sort((a, b) => (b === "S.owner") - (a === "S.owner"));   // the owner first: every DENY action row needs an ALLOW sighting of its label
   if (!ids.length) { console.error("no persona matches", FILTER); process.exit(2); }
   const browser = await chromium.launch();
   const jobs = [];

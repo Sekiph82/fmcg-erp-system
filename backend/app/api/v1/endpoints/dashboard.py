@@ -139,6 +139,22 @@ async def get_dashboard_summary(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    # M52: the ~30 queries run once per company per few seconds (single flight); the per-user permission filter below runs on every request
+    from app.core.response_cache import cached
+    production, inventory, sales, mpesa, logistics, alerts = await cached("dashboard.summary", lambda: _summary_sections(db))
+    allowed = {module: has_any_permission(current_user, codes) for module, codes in SECTION_PERMISSIONS.items()}
+    return DashboardSummary(
+        generated_at=datetime.now(timezone.utc).isoformat(),
+        production=production if allowed["production"] else None,
+        inventory=inventory if allowed["inventory"] else None,
+        sales=sales if allowed["sales"] else None,
+        mpesa=mpesa if allowed["finance"] else None,
+        logistics=logistics if allowed["logistics"] else None,
+        alerts=[a for a in alerts if allowed.get(a.module, False)],
+    )
+
+
+async def _summary_sections(db: AsyncSession):
     today = _today()
     seven_days_ago = today - timedelta(days=6)
     week_end = today + timedelta(days=7)
@@ -644,18 +660,8 @@ async def get_dashboard_summary(
     severity_order = {"critical": 0, "medium": 1, "low": 2}
     alerts.sort(key=lambda a: severity_order.get(a.severity, 3))
 
-    # Role gate: each section/alert is returned only to holders of its module permission.
-    # ponytail: sections are computed then dropped; skip the queries if this endpoint gets slow.
-    allowed = {module: has_any_permission(current_user, codes) for module, codes in SECTION_PERMISSIONS.items()}
-    return DashboardSummary(
-        generated_at=datetime.now(timezone.utc).isoformat(),
-        production=production if allowed["production"] else None,
-        inventory=inventory if allowed["inventory"] else None,
-        sales=sales if allowed["sales"] else None,
-        mpesa=mpesa if allowed["finance"] else None,
-        logistics=logistics if allowed["logistics"] else None,
-        alerts=[a for a in alerts if allowed.get(a.module, False)],
-    )
+    # Role gate (each section/alert only for holders of its module permission) is applied by the caller, per request.
+    return production, inventory, sales, mpesa, logistics, alerts
 
 
 # ── My work today (M39.S03.T002): each user's own queues, by the permissions they hold ───────────────────────────

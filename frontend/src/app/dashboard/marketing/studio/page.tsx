@@ -201,7 +201,7 @@ function StudioWorkspace() {
           <input aria-label={tx("Campaign name")} placeholder={tx("Name, e.g. POVU AllClean spring")} className="border rounded px-1 py-1" value={nc.name} onChange={(e) => setNc({ ...nc, name: e.target.value })} />
           <input aria-label={tx("Start date")} type="date" className="border rounded px-1 py-1" value={nc.start} onChange={(e) => setNc({ ...nc, start: e.target.value })} />
           <input aria-label={tx("End date")} type="date" className="border rounded px-1 py-1" value={nc.end} onChange={(e) => setNc({ ...nc, end: e.target.value })} /></div>
-        <div className="flex items-center gap-2"><button className="bg-indigo-600 text-white rounded px-3 py-1 disabled:opacity-50" disabled={!!createReason} onClick={create}>{tx("Create campaign")}</button>
+        <div className="flex items-center gap-2"><button data-testid="m52-campaigns-create" className="bg-indigo-600 text-white rounded px-3 py-1 disabled:opacity-50" disabled={!!createReason} onClick={create}>{tx("Create campaign")}</button>
           {createReason && <span className="text-gray-500">{createReason}</span>}</div></>}
     </section>}
 
@@ -211,7 +211,7 @@ function StudioWorkspace() {
           <b className="text-sm">{s.campaign.name}</b><Badge tone="idle">{s.campaign.code}</Badge><Badge tone="idle">{s.campaign.status}</Badge>
           <Badge tone={s.campaign.approval_status === "APPROVED" ? "ok" : "warn"}>{tx("campaign approval")} {s.campaign.approval_status}</Badge>
           <span className="text-gray-500">{s.campaign.start_date} → {s.campaign.end_date}</span>
-          <button className="ml-auto border rounded px-3 py-1 disabled:opacity-50" disabled={!!approveReason} title={approveReason}
+          <button data-testid="m52-campaigns-approve" className="ml-auto border rounded px-3 py-1 disabled:opacity-50" disabled={!!approveReason} title={approveReason}
             onClick={() => apiClient.post(`/api/v1/marketing/campaigns/${cid}/approve`).then(() => { setMsg(tx("Campaign approved.")); reload(); }).catch((e) => setMsg(err(e)))}>{tx("Approve campaign")}</button>
           {approveReason && <span className="text-gray-500">{approveReason}</span>}
           {sel && <Link className="underline" href={`/dashboard/marketing/campaigns/${cid}`}>{tx("Open campaign record")}</Link>}

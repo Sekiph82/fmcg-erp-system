@@ -73,7 +73,7 @@ async def eligible_members(db: AsyncSession, audience: MarketingAudience) -> dic
         e = ads.hash_email(email)
         if not e or (email or "").strip().lower() not in ok or e in sup:
             continue
-        out[e] = {"e": e, "p": ads.hash_phone(phone, plus=True), "pn": ads.hash_phone(phone, plus=False), "cid": str(cid),
+        out[e] = {"e": e, "eg": ads.hash_email_google(email), "p": ads.hash_phone(phone, plus=True), "pn": ads.hash_phone(phone, plus=False), "cid": str(cid),
                   "email": (email or "").strip().lower()}
     return out
 
@@ -174,14 +174,39 @@ async def decide(db: AsyncSession, sync: AudienceSync, user, ok: bool) -> None:
     _audit(db, user, "audience_sync.decided", sync.id, {"ok": ok, "hash": sync.approval_hash[:12]})
 
 
+async def _fill_google(db: AsyncSession, sync: AudienceSync, have: dict[str, AudienceSyncMember]) -> None:
+    """Google only: rows sent before the per-provider variant existed have no Google hash. Recompute it from the audience's
+    current e-mail addresses (the shared hash is the lookup key); an address no longer in the audience keeps the shared hash,
+    which is identical for every address except a dotted gmail/googlemail one."""
+    if sync.provider != "google":
+        return
+    todo = [m for m in have.values() if m.email_sha256_google is None]
+    if not todo:
+        return
+    known = {}
+    for e in (await db.execute(select(MarketingAudienceMember.email).where(MarketingAudienceMember.audience_id == sync.audience_id))).scalars():
+        if ads.hash_email(e):
+            known[ads.hash_email(e)] = ads.hash_email_google(e)
+    for m in todo:
+        m.email_sha256_google = known.get(m.email_sha256, m.email_sha256)
+    await db.flush()
+
+
+def _rm(m: AudienceSyncMember) -> dict:
+    return {"e": m.email_sha256, "eg": m.email_sha256_google, "p": m.phone_sha256, "pn": m.phone_sha256_np}
+
+
 async def _set_members(db: AsyncSession, sync: AudienceSync, rows: list[dict], state: str) -> None:
     have = await sent_members(db, sync)
     for r in rows:
         m = have.get(r["e"])
         if m is None:
-            db.add(AudienceSyncMember(sync_id=sync.id, email_sha256=r["e"], phone_sha256=r.get("p"), phone_sha256_np=r.get("pn"), state=state))
+            db.add(AudienceSyncMember(sync_id=sync.id, email_sha256=r["e"], email_sha256_google=r.get("eg"), phone_sha256=r.get("p"),
+                                      phone_sha256_np=r.get("pn"), state=state))
         else:
             m.state = state
+            if r.get("eg") and m.email_sha256_google is None:
+                m.email_sha256_google = r["eg"]
 
 
 def _tt_quota(sync: AudienceSync) -> None:
@@ -239,6 +264,7 @@ async def _run(db: AsyncSession, sync: AudienceSync, user) -> dict:
         _tt_quota(sync)
     await _set_members(db, sync, d["add"], "PENDING_ADD")
     have = await sent_members(db, sync)
+    await _fill_google(db, sync, have)
     for h in d["remove"]:
         have[h].state = "PENDING_REMOVE"
     _audit(db, user, "audience_sync.run", sync.id, {"mode": mode, "transport": transport, "add": len(d["add"]), "remove": len(d["remove"])})
@@ -248,7 +274,7 @@ async def _run(db: AsyncSession, sync: AudienceSync, user) -> dict:
         have[a["e"]] = (await sent_members(db, sync))[a["e"]]
         have[a["e"]].state = "REMOVED"
     d["add"] = [a for a in d["add"] if a["e"] not in sup]
-    rm = [{"e": h, "p": have[h].phone_sha256, "pn": have[h].phone_sha256_np} for h in d["remove"]]
+    rm = [_rm(have[h]) for h in d["remove"]]
     try:
         if transport == "offline":
             sync.external_id = sync.external_id or f"SIM-AUD-{sync.id.hex[:12]}"
@@ -333,6 +359,7 @@ async def reconcile(db: AsyncSession, sync: AudienceSync, user) -> dict:
         if transport == "offline":
             raise Refused(409, "Simulation sent nothing: there is nothing to reconcile.")
         have = await sent_members(db, sync)
+        await _fill_google(db, sync, have)
         if not sync.external_id:
             sync.external_id = await ad.find(sync.provider, acct.external_id, sync.name)
             if not sync.external_id:
@@ -340,8 +367,8 @@ async def reconcile(db: AsyncSession, sync: AudienceSync, user) -> dict:
                 sync.last_error = "Not found on read-back: nothing was created (or the platform has no lookup; check its ads manager)."
                 await db.commit()
                 return {"status": sync.status, "resent": 0}
-        pend_add = [{"e": h, "p": m.phone_sha256, "pn": m.phone_sha256_np} for h, m in have.items() if m.state == "PENDING_ADD"]
-        pend_rm = [{"e": h, "p": m.phone_sha256, "pn": m.phone_sha256_np} for h, m in have.items() if m.state == "PENDING_REMOVE"]
+        pend_add = [_rm(m) for m in have.values() if m.state == "PENDING_ADD"]
+        pend_rm = [_rm(m) for m in have.values() if m.state == "PENDING_REMOVE"]
         try:
             if pend_add:
                 sync.external_id, job = await ad.add(sync.provider, acct.external_id, sync.external_id, pend_add, sync.name)
@@ -490,7 +517,8 @@ async def _purge(db: AsyncSession, s: AudienceSync, only: Optional[str] = None) 
                     s.status, s.provider_status = "DELETED", "deleted to honour a consent withdrawal (list would drop below 1,000)"
                     r["result"] = "AUDIENCE DELETED (TikTok cannot shrink below 1,000)"
                 else:
-                    await ad.remove(s.provider, acct.external_id, s.external_id, [{"e": h, "p": m.phone_sha256, "pn": m.phone_sha256_np}])
+                    await _fill_google(db, s, {h: m})
+                    await ad.remove(s.provider, acct.external_id, s.external_id, [_rm(m)])
                     r["result"] = "REMOVED"
             m.state = "REMOVED"
         except (AdsError, EgressBlocked) as e:

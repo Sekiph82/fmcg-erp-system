@@ -2,7 +2,8 @@
 import { EntityPicker } from "@/components/EntityPicker";
 import { useState } from "react";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
-import { vanSalesApi, readOutbox, writeOutbox, isOffline } from "@/lib/van_sales";
+import { vanSalesApi, readOutbox, writeOutbox, isOffline, setOutboxUser } from "@/lib/van_sales";
+import { useAuth } from "@/context/AuthContext";
 import { newRef } from "@/lib/field";
 import { VanOutbox } from "@/components/van-sales/VanOutbox";
 import { useSearchParams } from "next/navigation";
@@ -26,6 +27,8 @@ function calcLine(l: PosLine) {
 }
 
 export default function POSPage() {
+  const { user: authUser } = useAuth();
+  setOutboxUser(authUser?.id);
   const sp = useSearchParams();
   const vanId = sp.get("van_id") ?? "";
   const qc = useQueryClient();
