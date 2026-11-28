@@ -1181,3 +1181,43 @@ async def ai_putaway_efficiency(
         "generated_at": _now().isoformat(),
     }
 
+
+
+# ── FEFO on scanned outbound picks (M52 WH-1) ─────────────────────────────────
+
+FEFO_OVERRIDE_PERMISSIONS = ("inventory.approve", "inventory.approve_all", "quality.approve", "quality.approve_all")
+
+
+async def enforce_fefo_pick(db: AsyncSession, task, location_id, user, override_reason: Optional[str]) -> None:
+    """Refuse a scanned pick of a later-expiry lot while an earlier unexpired, unblocked lot of the product is
+    available in the warehouse. A reason plus an approving permission overrides it and is written to the FEFO audit."""
+    from app.core.access_control import has_any_permission
+    from app.models.shelf_life import FEFOAuditLog, FEFOContext
+
+    if not task.fefo_enforced:
+        return
+    avail = (Stock.warehouse_id == task.warehouse_id, Stock.product_id == task.product_id,
+             Stock.is_blocked.is_(False), Stock.quantity_available > 0)
+    if task.lot_id:
+        picked = await db.get(Lot, task.lot_id)
+    else:
+        picked = (await db.execute(select(Lot).join(Stock, Stock.lot_id == Lot.id).where(
+            *avail, Stock.location_id == location_id).order_by(Lot.expiry_date.asc().nulls_last()).limit(1))).scalar_one_or_none()
+    if picked is None or picked.expiry_date is None:
+        return
+    earlier = (await db.execute(select(Lot).join(Stock, Stock.lot_id == Lot.id).where(
+        *avail, Lot.id != picked.id, Lot.is_quarantine.is_(False), Lot.expiry_date >= date.today(),
+        Lot.expiry_date < picked.expiry_date).order_by(Lot.expiry_date).limit(1))).scalar_one_or_none()
+    if earlier is None:
+        return
+    reason = (override_reason or "").strip()
+    if not reason:
+        raise HTTPException(409, "FEFO: an earlier-expiry lot is available. Pick it first or give an override reason.")
+    if not has_any_permission(user, FEFO_OVERRIDE_PERMISSIONS):
+        raise HTTPException(403, "A FEFO override needs inventory or quality approval rights.")
+    db.add(FEFOAuditLog(
+        context=FEFOContext.sales_shipment if task.shipment_id else FEFOContext.warehouse_pick,
+        reference_doc=task.task_no, reference_doc_type="picking_task", product_id=task.product_id,
+        warehouse_id=task.warehouse_id, recommended_lot_id=earlier.id, actual_lot_id=picked.id,
+        recommended_expiry=earlier.expiry_date, actual_expiry=picked.expiry_date, is_fefo_compliant=False,
+        override_reason=reason, override_approved_by_id=user.id, picked_by_id=user.id, quantity=task.requested_qty))

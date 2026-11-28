@@ -119,7 +119,7 @@ async def test_receive_produce_release_dispatch_quality_gates_end_to_end():
     today = date.today()
     async with AsyncSessionLocal() as db:
         await _assert_task_database(db)
-        operator, qa_head = await _users(db, s, "op", "qa")
+        operator, qa_head, releaser = await _users(db, s, "op", "qa", "rel")
         supplier = Supplier(code=f"M35-SUP-{s}", name=f"Synthetic supplier {s}")
         customer = Customer(code=f"M35-C-{s}", name=f"Synthetic customer {s}", channel=CustomerChannel.WHOLESALE)
         raw_wh = Warehouse(code=f"M35-RAW-{s}", name=f"Synthetic raw {s}", warehouse_type=WarehouseType.RAW_MATERIAL)
@@ -180,7 +180,7 @@ async def test_receive_produce_release_dispatch_quality_gates_end_to_end():
         db.add(grn_line)
         await db.commit()
         ids = SimpleNamespace(grn=grn.id, grn_line=grn_line.id, po=po.id, material=material.id, product=product.id,
-                              raw_wh=raw_wh.id, fg_wh=fg_wh.id, recipe=recipe.id, op=operator.id, qa=qa_head.id,
+                              raw_wh=raw_wh.id, fg_wh=fg_wh.id, recipe=recipe.id, op=operator.id, qa=qa_head.id, rel=releaser.id,
                               customer=customer.id, incoming=incoming.id, release_t=release_t.id, process_t=process_t.id)
 
         with pytest.raises(HTTPException, match="no accepted, passed inspection"):
@@ -288,12 +288,12 @@ async def test_receive_produce_release_dispatch_quality_gates_end_to_end():
         await make_decision(db, await db.get(QCInspection, fg_insp_id), QCDecision.ACCEPT, ids.qa,
                             "Synthetic FG accepted", False, False)
         await db.commit()
-        await release_qc_quarantine(db, await db.get(QCInspection, fg_insp_id), ids.qa, "FG release")
+        await release_qc_quarantine(db, await db.get(QCInspection, fg_insp_id), ids.rel, "FG release")
         await db.commit()
         assert (await db.get(Stock, fg_stock_id)).is_blocked is False
 
         # ── CoA: prepared by operator, issued by QA head (not the preparer) ───
-        lot_status = await release_lot(db, fg_lot_id, ids.qa, "Synthetic QA lot release")
+        lot_status = await release_lot(db, fg_lot_id, ids.rel, "Synthetic QA lot release")
         await db.commit()
         assert getattr(lot_status.release_status, "value", lot_status.release_status) == "RELEASED"
         assert lot_status.hold_flag is False

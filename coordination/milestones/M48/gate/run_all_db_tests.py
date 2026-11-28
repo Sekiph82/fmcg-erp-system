@@ -286,6 +286,8 @@ def run_one(plan: dict, template: str, timeout: int) -> dict:
         res["summary"], res["counts"] = summarize(out)
         res["rc"] = p.returncode
         res["skip_reasons"] = [ln.strip() for ln in out.splitlines() if ln.startswith("SKIPPED")]
+        if p.returncode:
+            res["failure_tail"] = "\n".join(ln for ln in out.splitlines() if ln.startswith(("E ", "FAILED", "ERROR")) or (".py:" in ln and "::" not in ln and "Deprecat" not in ln and "Warning" not in ln and "site-packages" not in ln))[-4000:]
         c = res["counts"]
         if p.returncode == 0 and c.get("passed", 0) > 0:
             res["status"] = "PASS"

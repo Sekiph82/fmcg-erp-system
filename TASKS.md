@@ -3938,6 +3938,15 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     - **One frozen SHA for all gate evidence.**
     - BOM conversion: the import controls (`m52-bom-import`) are visible to roles without `bom.import` (24 cells, verify run 14). Hide them in the UI; the backend must keep refusing.
     - Verified fixed: the /api/v1 prefix (BOM detail now PASS); malformed ids answer 422.
+  - **Real-defects batch done 2026-11-28 (owner chose "real defects only"); evidence `coordination/milestones/M52/gate/15_t019_tests.txt`, 12/12 DB files + 57 no-DB PASS:**
+    - Payroll: SHIF 2.75% with a KES 300 minimum from 2024-10; NSSF tiers dated (Feb-2024 7,000/36,000; Feb-2025 8,000/72,000). Figures to be re-confirmed against the official notices at activation.
+    - QC: four-eyes lot release; self-release gives 409, with a new test.
+    - FEFO enforced on scanned picks, with an audited override.
+    - CMS media is scanned by ClamAV; an infected file gives 422.
+    - AI endpoints answer 503 with a notice instead of 500, and `AI_SEND_*` name masking is wired.
+    - BOM import controls are gated by `bom.import`.
+    - graphql-core 3.2.12 is pinned.
+  - **Still open (owner decision: rubric items deferred):** R-A UI action evidence and axe; R-B advertising formats; R-C hash vectors; R-D social formats and quotas; LLM HTTP simulator; faster-whisper; Flutterwave and M-Pesa refund; dependency rescan artefact; T014/T047 re-scoring.
   - **Acceptance:** rerun T014/T047 on a single frozen SHA; every category at or above its threshold.
 
 ## M52.S02 — Mandatory exhaustive staff-role and external-persona mobile/desktop acceptance (not a sample)

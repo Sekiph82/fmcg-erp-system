@@ -103,3 +103,27 @@ async def test_clamav_quarantines_infected_and_releases_clean(tmp_path, monkeypa
             assert r.status_code == 200 and r.content == PDF                           # CLEAN files are released to staff
     finally:
         app.dependency_overrides.pop(get_current_user, None)
+
+
+@pytest.mark.asyncio
+async def test_cms_media_upload_is_malware_scanned(tmp_path, monkeypatch):
+    """M52 CMS-4: /cms/media runs the ClamAV scan; an infected upload is refused and nothing is stored."""
+    from app.core.config import settings
+    from app.main import app
+
+    host, port = CLAMAV.split(":")
+    monkeypatch.setattr(settings, "MEDIA_STORAGE_PATH", str(tmp_path))
+    monkeypatch.setattr(settings, "DOCUMENT_CLAMAV_HOST", host)
+    monkeypatch.setattr(settings, "DOCUMENT_CLAMAV_PORT", int(port))
+    editor = SimpleNamespace(id=uuid.uuid4(), username="cms-editor", email="e@example.com", full_name="E", is_superuser=False,
+                             is_active=True, access_scopes=[], roles=[SimpleNamespace(name="r", is_active=True, access_scopes=[],
+                             permissions=[SimpleNamespace(code="marketing.edit", module="marketing", action="edit", is_active=True),
+                             SimpleNamespace(code="marketing.view", module="marketing", action="view", is_active=True)])])
+    app.dependency_overrides[get_current_user] = lambda: editor
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+            bad = await c.post("/api/v1/cms/media", data={"title": "POVU promo"}, files={"file": ("promo.mp3", _eicar(), "audio/mpeg")})
+            assert bad.status_code == 422 and "malware" in bad.text, bad.text
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
+    assert not [f for f in tmp_path.iterdir() if re.fullmatch(r"[0-9a-f]{32}", f.name)]    # the infected file is removed

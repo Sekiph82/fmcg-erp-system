@@ -208,6 +208,29 @@ def _calc_nhif(gross: Decimal, tiers: List[KeNhifTier]) -> Decimal:
     return D("1700")
 
 
+# Dated statutory rules (employee side). Sources: Social Health Insurance Act 2023 (SHIF 2.75 % of gross, minimum
+# KES 300, in force from 1 Oct 2024, replacing NHIF); NSSF Act 2013 Tiers (Legal Notice, Feb 2025 rates: LEL KES 8,000,
+# UEL KES 72,000, 6 % employee and 6 % employer; the Feb 2024 year-1 rates were LEL 7,000 / UEL 36,000).
+# Figures follow the NSSF/SHA/KRA published rate notices; re-verify against the current gazette before each tax year.
+SHIF_RATE, SHIF_MIN = D("0.0275"), D("300")
+SHIF_FROM = (2024, 10)
+NSSF_RATE = D("0.06")
+NSSF_LIMITS = [((2025, 2), D("8000"), D("72000")), ((2024, 2), D("7000"), D("36000"))]  # newest first
+
+
+def calc_shif(gross: Decimal) -> Decimal:
+    """SHIF: 2.75 % of gross salary, at least KES 300 a month."""
+    return max(_round(gross * SHIF_RATE), SHIF_MIN)
+
+
+def nssf_split(gross: Decimal, period: tuple[int, int]) -> tuple[Decimal, Decimal]:
+    """(Tier I, Tier II) employee NSSF for the period: 6 % up to the LEL, then 6 % from the LEL up to the UEL.
+    Periods before Feb 2024 use the Feb 2024 limits (ponytail: pre-2024 flat KES 200 not modelled)."""
+    lel, uel = next(((l, u) for start, l, u in NSSF_LIMITS if period >= start), NSSF_LIMITS[-1][1:])
+    pay = max(gross, ZERO)
+    return _round(min(pay, lel) * NSSF_RATE), _round(max(min(pay, uel) - lel, ZERO) * NSSF_RATE)
+
+
 async def calculate_employee(
     db: AsyncSession,
     profile: EmployeePayrollProfile,
@@ -215,6 +238,7 @@ async def calculate_employee(
     overtime_pay: Decimal = ZERO,
     other_deductions: Decimal = ZERO,
     unpaid_leave: tuple[int, int] = (0, 0),
+    period_month: Optional[int] = None,
 ) -> dict:
     """Calculate Kenya statutory deductions for one employee. `unpaid_leave` = (unpaid working days, working days in
     the period): approved unpaid leave reduces basic pay pro rata, before tax and statutory deductions."""
@@ -236,17 +260,9 @@ async def calculate_employee(
 
     gross = basic + housing + transport + other_allow + _round(overtime_pay)
 
-    # NSSF (employee contribution)
-    if nssf_rate:
-        if nssf_rate.is_percentage:
-            nssf_emp = _round(gross * nssf_rate.rate_value)
-            if nssf_rate.max_amount:
-                nssf_emp = min(nssf_emp, nssf_rate.max_amount)
-        else:
-            nssf_emp = _round(nssf_rate.rate_value)
-    else:
-        nssf_emp = _round(gross * D("0.06"))
-        nssf_emp = min(nssf_emp, D("4320"))  # UEL KES 72,000 × 6 % (from Feb 2025)
+    # NSSF (employee contribution): dated Tier I + Tier II, not the flat seeded rate
+    period = (tax_year, period_month or 12)
+    nssf_emp = sum(nssf_split(gross, period), ZERO)
 
     # Taxable income = gross - NSSF
     taxable = max(gross - nssf_emp, ZERO)
@@ -267,7 +283,11 @@ async def calculate_employee(
     paye_net = _round(max(paye_gross - personal_relief, ZERO))
 
     # NHIF
-    nhif = _calc_nhif(gross, nhif_tiers) if nhif_tiers else D("1700")
+    # SHIF from Oct 2024 (stored in the nhif_amount column); NHIF tiers before that
+    if period >= SHIF_FROM:
+        nhif = calc_shif(gross)
+    else:
+        nhif = _calc_nhif(gross, nhif_tiers) if nhif_tiers else D("1700")
 
     # Housing/AHL Levy
     if ahl_rate and ahl_rate.is_percentage:
@@ -306,7 +326,7 @@ async def calculate_employee(
             },
             "deductions": {
                 "PAYE": float(paye_net),
-                "NHIF": float(nhif),
+                ("SHIF" if period >= SHIF_FROM else "NHIF"): float(nhif),
                 "NSSF (Employee)": float(nssf_emp),
                 "Housing Levy (AHL)": float(ahl),
                 "Other Deductions": float(other_deductions),
@@ -449,7 +469,8 @@ async def calculate_payroll_run(
     unpaid, working_days = await unpaid_leave_days(db, run.period_year, run.period_month)
     for profile in profiles:
         calc = await calculate_employee(db, profile, ty,
-                                        unpaid_leave=(unpaid.get(profile.employee_id, 0), working_days))
+                                        unpaid_leave=(unpaid.get(profile.employee_id, 0), working_days),
+                                        period_month=run.period_month)
         line = KePayrollLine(
             run_id=run.id,
             employee_id=profile.employee_id,

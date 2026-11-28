@@ -1430,6 +1430,12 @@ async def release_lot(db: AsyncSession, lot_id: uuid.UUID,
         db, FINISHED_GOODS_GATE_TARGET_MODULE, FINISHED_GOODS_RELEASE_GATE_TRIGGER_EVENT
     )
     inspections = await _lock_lot_quality_inspections(db, [lot_id])
+    # Segregation of duties (M52 QA-2): whoever inspected or decided a lot's inspection cannot release that lot.
+    if released_by_id is not None and any(
+        released_by_id in (i.inspector_id, i.decided_by_id) for i in inspections
+    ):
+        from fastapi import HTTPException
+        raise HTTPException(status_code=409, detail="You cannot release a lot you inspected or decided yourself.")
     lot_result = await db.execute(select(Lot).where(Lot.id == lot_id).with_for_update())
     lot = lot_result.scalar_one_or_none()
     if lot is None:

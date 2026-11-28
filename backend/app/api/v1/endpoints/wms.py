@@ -1240,6 +1240,7 @@ class ScanPickIn(BaseModel):
     item_code: str = Field(min_length=1, max_length=100)
     picked_qty: Decimal = Field(ge=0, le=Decimal("1000000"))
     short_reason: Optional[str] = Field(default=None, max_length=500)
+    fefo_override_reason: Optional[str] = Field(default=None, max_length=500)
 
 
 class ScanPutawayIn(BaseModel):
@@ -1292,6 +1293,7 @@ async def scan_confirm_pick(task_id: uuid.UUID, body: ScanPickIn, db: AsyncSessi
     p = task.product
     if not _item_matches(body.item_code, p.barcode if p else None, p.sku if p else None):
         raise HTTPException(422, "Scanned item is not the product of this task (scan the product barcode).")
+    await svc.enforce_fefo_pick(db, task, loc.id, current_user, body.fefo_override_reason)
     if body.picked_qty > task.requested_qty:
         raise HTTPException(422, "Picked quantity is more than requested.")
     if body.picked_qty < task.requested_qty and not (body.short_reason or "").strip():

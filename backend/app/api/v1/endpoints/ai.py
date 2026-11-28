@@ -26,6 +26,17 @@ from app.services import ai_service as svc
 router = APIRouter()
 
 
+AI_UNAVAILABLE_NOTICE = "The AI service is temporarily unavailable (provider timeout, rate limit or error). Please try again shortly."
+
+
+def _ai_unavailable(exc: Exception) -> HTTPException:
+    """M52 AI-5: a provider timeout / 429 / error is a clear 503 with a notice, never a 500 carrying the raw error."""
+    import logging
+
+    logging.getLogger(__name__).warning("AI provider call failed: %s", type(exc).__name__)
+    return HTTPException(503, AI_UNAVAILABLE_NOTICE, headers={"Retry-After": "30"})
+
+
 def _ai_provider_name() -> str:
     from app.services.ai_provider import get_ai_provider
 
@@ -147,7 +158,7 @@ async def generate_predictions(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"AI prediction failed: {str(e)}")
+        raise _ai_unavailable(e)
 
 
 @router.get("/predictions/")
@@ -208,7 +219,7 @@ async def generate_recommendations(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"AI recommendation failed: {str(e)}")
+        raise _ai_unavailable(e)
 
 
 @router.get("/recommendations/")
@@ -289,7 +300,7 @@ async def simulate_scenario(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"AI scenario simulation failed: {str(e)}")
+        raise _ai_unavailable(e)
 
 
 @router.get("/scenarios/")
@@ -344,7 +355,7 @@ async def generate_formulation(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"AI formulation generation failed: {str(e)}")
+        raise _ai_unavailable(e)
 
 
 @router.get("/formulations/")
@@ -569,7 +580,7 @@ async def chat(
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(500, f"Chat failed: {str(e)}")
+        raise _ai_unavailable(e)
 
 
 # ── Deterministic Forecast Baseline ──────────────────────────────────────────

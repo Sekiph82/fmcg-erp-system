@@ -75,6 +75,12 @@ async def store(upload: UploadFile) -> tuple[str, str, int, str]:
     finally:
         if not f.closed:
             await asyncio.to_thread(f.close)
+    from app.services.document_storage_service import scan_document
+
+    scan = (await scan_document(path)).status   # M52 CMS-4: same ClamAV gate as m51_storage, fail closed when configured
+    if scan == "INFECTED" or (scan == "SCAN_ERROR" and settings.DOCUMENT_CLAMAV_HOST.strip()):
+        path.unlink(missing_ok=True)
+        raise HTTPException(422, "The file was rejected by the malware scanner (or the scanner is unavailable); try again.")
     mime = sniff(head, ext)
     if mime is None or mime != EXT[ext] and not (ext == ".m4v" and mime == "video/mp4"):
         path.unlink(missing_ok=True)

@@ -1,0 +1,21 @@
+# T019 real-defect batch tests, 2026-11-28T22:55:23+03:00
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+57 passed, 1 skipped, 76 warnings in 16.73s
+[1/12] PASS             test_m10_s02_t004_lot_hold_release_transaction_db.py: 2 passed, 1 warning in 5.99s
+[2/12] FAIL             test_m27_s02_t003_finished_goods_release_gate_db.py: 1 failed, 1 warning in 6.73s
+[3/12] FAIL             test_m27_s02_t004_dispatch_gate_db.py: 1 failed, 1 warning in 7.10s
+[4/12] PASS             test_m27_s03_t001_hold_quarantine_db.py: 1 passed, 1 warning in 6.58s
+[5/12] PASS             test_m27_s03_t004_gate_audit_db.py: 3 passed, 8 warnings in 6.79s
+[6/12] FAIL             test_m35_s06_t003_receive_to_dispatch_db.py: 1 failed, 1 passed, 19 warnings in 9.02s
+[7/12] FAIL             test_m38_clamav_scan_db.py: 1 failed, 1 passed, 78 warnings in 19.56s
+[8/12] PASS             test_m38_s06_scan_pick_putaway_db.py: 3 passed, 76 warnings in 19.43s
+[9/12] PASS             test_m39_payroll_gl_db.py: 10 passed, 3 warnings in 7.43s
+[10/12] FAIL             test_m47_s01_t002_integrated_flow.py: 1 failed, 4 passed, 81 warnings in 20.55s
+[11/12] FAIL             test_m52_s01_t013_integrated_regression.py: 1 failed, 3 passed, 78 warnings in 20.72s
+[12/12] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 131 warnings in 198.74s (0:03:18)
+TOTAL files=12 FAIL=6 PASS=6
+
+# Rerun after test fixes (2026-11-28). The 6 failures were the new four-eyes release rule (tests inspected and released with one user) and a CMS test user missing marketing.view.
+m27_s02_t003: 2 passed (incl. new four-eyes test); m27_s02_t004: 1 passed; m35_s06_t003: 2 passed; m38_clamav: 2 passed (EICAR on CMS media gives 422); m47_s01_t002: 5 passed; m52_s01_t013: 4 passed.
+Already passing in run 1: m10_t004, m27_s03_t001, m27_s03_t004, m38_s06 FEFO (3), m39 payroll GL (10), m52 t017 tenancy (45). No-DB: 57 passed.

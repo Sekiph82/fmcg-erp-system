@@ -127,6 +127,36 @@ def _strip_pii_fields(obj: Any) -> Any:
     return obj
 
 
+# (label, single-name keys, list keys) per party kind
+_CUSTOMER_KEYS = ("Customer", frozenset({"customer_name", "customer", "client_name", "debtor_name"}),
+                  frozenset({"customers", "top_customers", "overdue_customers", "customer_names"}))
+_SUPPLIER_KEYS = ("Supplier", frozenset({"supplier_name", "supplier", "vendor_name", "creditor_name"}),
+                  frozenset({"suppliers", "top_suppliers", "vendors", "supplier_names"}))
+
+
+def _mask_party_names(obj: Any, rules: list) -> Any:
+    """Recursively replace customer / supplier names with neutral labels (AI_SEND_*_NAMES_TO_LLM = False)."""
+    if isinstance(obj, list):
+        return [_mask_party_names(i, rules) for i in obj]
+    if not isinstance(obj, dict):
+        return obj
+    out = {}
+    for k, v in obj.items():
+        kl = k.lower()
+        hit = next((r for r in rules if kl in r[1] or kl in r[2]), None)
+        if hit and isinstance(v, str):
+            out[k] = f"[{hit[0].upper()}]"
+        elif hit and isinstance(v, list):
+            out[k] = [
+                {**_mask_party_names(i, rules), "name": f"{hit[0]} #{n}"} if isinstance(i, dict) and "name" in i
+                else f"{hit[0]} #{n}" if isinstance(i, str) else _mask_party_names(i, rules)
+                for n, i in enumerate(v, 1)
+            ]
+        else:
+            out[k] = _mask_party_names(v, rules)
+    return out
+
+
 def mask_sensitive_context(context: dict) -> dict:
     """
     Apply masking to ERP context before sending to external LLM.
@@ -134,6 +164,7 @@ def mask_sensitive_context(context: dict) -> dict:
     Controlled by settings:
       AI_SEND_PRODUCT_NAMES_TO_LLM   — product names in low_stock_items
       AI_SEND_FINANCIAL_TOTALS_TO_LLM — revenue/receivables aggregates
+      AI_SEND_CUSTOMER_NAMES_TO_LLM / AI_SEND_SUPPLIER_NAMES_TO_LLM — party names anywhere in the context
 
     Always strips PII fields (email, phone, tax IDs, bank accounts).
     Always strips API keys and secrets.
@@ -165,6 +196,10 @@ def mask_sensitive_context(context: dict) -> dict:
                 k: "[MASKED]" if k in _financial_keys else v
                 for k, v in sales.items()
             }
+
+    # Customer / supplier names (AI_SEND_CUSTOMER_NAMES_TO_LLM, AI_SEND_SUPPLIER_NAMES_TO_LLM)
+    rules = ([] if settings.AI_SEND_CUSTOMER_NAMES_TO_LLM else [_CUSTOMER_KEYS]) +             ([] if settings.AI_SEND_SUPPLIER_NAMES_TO_LLM else [_SUPPLIER_KEYS])
+    masked = _mask_party_names(masked, rules)
 
     # Always strip PII
     masked = _strip_pii_fields(masked)

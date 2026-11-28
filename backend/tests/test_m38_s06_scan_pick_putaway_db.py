@@ -189,3 +189,67 @@ async def test_shipment_picking_reaches_the_warehouse_floor():
         assert sh.status == ShipmentStatus.PICKING                 # the short line still waits for the office
         picked = {float(l.quantity): l.is_picked for l in (await db.execute(select(ShipmentLine).where(ShipmentLine.shipment_id == ids.sh))).scalars()}
         assert picked == {12.0: True, 5.0: False}
+
+
+@pytest.mark.asyncio
+async def test_scan_pick_enforces_fefo_with_audited_override():
+    """M52 WH-1: a scanned pick of a later-expiry lot is refused while an earlier unexpired lot is available; an
+    override needs a reason and approval rights and is written to the FEFO audit."""
+    from datetime import date, timedelta
+
+    from app.main import app
+    from app.models.inventory import Lot
+    from app.models.shelf_life import FEFOAuditLog
+
+    s = uuid.uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        assert (await db.execute(select(func.current_database()))).scalar_one() == os.environ[TASK_DB_NAME_ENV]
+        pk = User(email=f"pk-{s}@example.com", username=f"pk{s}", full_name="Picker", hashed_password="x")
+        wh = Warehouse(code=f"W-{s}", name="WH", warehouse_type=list(WarehouseType)[0])
+        prod = Product(sku=f"SKU-{s}", barcode=f"BC{s}", name="POVU AllClean 1 L", category=ProductCategory.HOUSEHOLD)
+        db.add_all([pk, wh, prod])
+        await db.flush()
+        z = WarehouseZone(warehouse_id=wh.id, code=f"Z-{s}", name="Zone", zone_type=list(ZoneType)[0])
+        db.add(z)
+        await db.flush()
+        loc_a, loc_b = (StorageLocation(zone_id=z.id, code=c, name=c, barcode=f"{c}-{s}") for c in ("F-01", "F-02"))
+        db.add_all([loc_a, loc_b])
+        await db.flush()
+        early = Lot(lot_number=f"E-{s}", product_id=prod.id, expiry_date=date.today() + timedelta(days=30))
+        late = Lot(lot_number=f"L-{s}", product_id=prod.id, expiry_date=date.today() + timedelta(days=200))
+        db.add_all([early, late])
+        await db.flush()
+        for lot, loc in ((early, loc_a), (late, loc_b)):
+            db.add(Stock(stock_type=StockType.PRODUCT, warehouse_id=wh.id, product_id=prod.id, lot_id=lot.id, location_id=loc.id,
+                         quantity_on_hand=Decimal("10"), quantity_available=Decimal("10")))
+        late_task = PickingTask(task_no=f"PKL-{s}", warehouse_id=wh.id, product_id=prod.id, lot_id=late.id,
+                                from_location_id=loc_b.id, requested_qty=Decimal("5"))
+        early_task = PickingTask(task_no=f"PKE-{s}", warehouse_id=wh.id, product_id=prod.id, lot_id=early.id,
+                                 from_location_id=loc_a.id, requested_qty=Decimal("5"))
+        db.add_all([late_task, early_task])
+        await db.commit()
+        ids = SimpleNamespace(late=late_task.id, early=early_task.id, loc_b=loc_b.barcode, loc_a=loc_a.barcode, uid=pk.id)
+        picker = _as(pk, "inventory.dispatch_all")
+        approver = _as(pk, "inventory.dispatch_all", "inventory.approve")
+
+    body = {"item_code": f"BC{s}", "picked_qty": "5"}
+    late_url = f"{W}/picking/tasks/{ids.late}/scan-confirm"
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+            app.dependency_overrides[get_current_user] = lambda: picker
+            refused = await c.post(late_url, json={**body, "location_code": ids.loc_b})
+            assert refused.status_code == 409, refused.text                                   # earlier lot available
+            no_right = await c.post(late_url, json={**body, "location_code": ids.loc_b, "fefo_override_reason": "customer asked"})
+            assert no_right.status_code == 403, no_right.text                                 # reason alone is not enough
+            app.dependency_overrides[get_current_user] = lambda: approver
+            ok = await c.post(late_url, json={**body, "location_code": ids.loc_b, "fefo_override_reason": "customer asked for this lot"})
+            assert ok.status_code == 200, ok.text
+            app.dependency_overrides[get_current_user] = lambda: picker
+            first = await c.post(f"{W}/picking/tasks/{ids.early}/scan-confirm", json={**body, "location_code": ids.loc_a})
+            assert first.status_code == 200, first.text                                       # the earliest lot needs no override
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
+    async with AsyncSessionLocal() as db:
+        logs = (await db.execute(select(FEFOAuditLog).where(FEFOAuditLog.reference_doc == f"PKL-{s}"))).scalars().all()
+        assert len(logs) == 1 and logs[0].is_fefo_compliant is False and logs[0].override_approved_by_id == ids.uid
+        assert logs[0].override_reason == "customer asked for this lot"

@@ -155,11 +155,13 @@ export default function ConversionProfilePage() {
         <div className="flex items-center gap-2">
           <PermissionGuard permission="bom.import">
             <PermissionGuard permission="bom.import_template">
-              <ImportModal module="conversion_profiles" onSuccess={() => qc.invalidateQueries({ queryKey: ["bom-conversions"] })} />
+              <span data-testid="m52-bom-import">
+                <ImportModal module="conversion_profiles" onSuccess={() => qc.invalidateQueries({ queryKey: ["bom-conversions"] })} />
+              </span>
             </PermissionGuard>
           </PermissionGuard>
           <PermissionGuard permission="bom.export">
-            <button data-testid="m52-bom-import" type="button" onClick={exportProfiles} disabled={exporting} className="px-3 py-2 border border-gray-200 text-gray-600 text-sm rounded-lg hover:bg-gray-50 disabled:opacity-40">
+            <button data-testid="m52-bom-export" type="button" onClick={exportProfiles} disabled={exporting} className="px-3 py-2 border border-gray-200 text-gray-600 text-sm rounded-lg hover:bg-gray-50 disabled:opacity-40">
               {exporting ? tx("Exporting…") : tx("Export CSV")}
             </button>
           </PermissionGuard>

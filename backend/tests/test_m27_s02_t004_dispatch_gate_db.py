@@ -115,7 +115,10 @@ async def test_dispatch_is_atomic_until_linked_finished_goods_qc_passes():
             code=f"M27-T004-W-{suffix}", name=f"Synthetic dispatch warehouse {suffix}",
             warehouse_type=WarehouseType.FINISHED_GOODS,
         )
+        releaser = User(email=f"m27-t004-rel-{suffix}@example.invalid", username=f"m27t004rel{suffix}",
+            full_name="Synthetic releaser", hashed_password="synthetic-test-only-not-a-credential")   # four-eyes: not the inspector
         db.add_all([user, customer, product, warehouse])
+        db.add(releaser)
         await db.flush()
 
         recipe = Recipe(
@@ -193,6 +196,7 @@ async def test_dispatch_is_atomic_until_linked_finished_goods_qc_passes():
         await db.flush()
 
         user_id, order_id, lot_id = user.id, order.id, lot.id
+        releaser_id = releaser.id
         product_id, warehouse_id = product.id, warehouse.id
         lot_number, batch_no = lot.lot_number, order.batch_no
         shipment_id, shipment_line_id, stock_id = shipment.id, shipment_line.id, stock.id
@@ -221,7 +225,7 @@ async def test_dispatch_is_atomic_until_linked_finished_goods_qc_passes():
         assert (await db.get(Stock, stock_id)).is_blocked is True
         await _accept_template_inspection(db, inspection_id, user_id)
         inspection = await db.get(QCInspection, inspection_id)
-        await release_qc_quarantine(db, inspection, user_id, "Finished-goods release accepted")
+        await release_qc_quarantine(db, inspection, releaser_id, "Finished-goods release accepted")
         await db.commit()
 
         shipment = await db.get(Shipment, shipment_id)

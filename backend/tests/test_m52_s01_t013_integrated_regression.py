@@ -204,6 +204,7 @@ async def test_lead_to_cash_through_manufacturing_and_recall(monkeypatch):
         qa_id = await _actor(db, "quality.view", "quality.approve", "consumer_complaints.create", "consumer_complaints.view",
                              name="POVU QA Head")
         op_id = await _actor(db, name="POVU Operator")
+        rel_id = await _actor(db, "quality.approve", name="POVU QA Releaser")   # four-eyes: not the inspector/decider
         drv_id = await _actor(db, "sales.view", "sales.create", name="POVU Driver")
 
         def acct(tag, name, typ):
@@ -390,9 +391,9 @@ async def test_lead_to_cash_through_manufacturing_and_recall(monkeypatch):
             await db.commit()
             await make_decision(db, await db.get(QCInspection, insp_id), QCDecision.ACCEPT, qa_id, "POVU FG accepted", False, False)
             await db.commit()
-        await release_qc_quarantine(db, await db.get(QCInspection, insp_ids[0]), qa_id, "FG release")
+        await release_qc_quarantine(db, await db.get(QCInspection, insp_ids[0]), rel_id, "FG release")
         await db.commit()
-        await release_lot(db, fg_lot_id, qa_id, "POVU QA lot release")
+        await release_lot(db, fg_lot_id, rel_id, "POVU QA lot release")
         await db.commit()
         fg_stock = await db.get(Stock, fg_stock_id)
         await db.refresh(fg_stock)

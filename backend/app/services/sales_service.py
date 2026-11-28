@@ -558,11 +558,13 @@ async def create_floor_pick_tasks(db: AsyncSession, shipment: Shipment) -> int:
                                             Stock.quantity_available > 0)
         if line.lot_id:
             q = q.where(Stock.lot_id == line.lot_id)
-        bin_id = (await db.execute(q.order_by(Stock.quantity_available.desc()).limit(1))).scalar()
+        from app.models.inventory import Lot
+        q = q.outerjoin(Lot, Lot.id == Stock.lot_id)   # FEFO: earliest-expiry bin first, then most stock
+        bin_id = (await db.execute(q.order_by(Lot.expiry_date.asc().nulls_last(), Stock.quantity_available.desc()).limit(1))).scalar()
         db.add(PickingTask(task_no=task_no, warehouse_id=shipment.warehouse_id,
                            shipment_id=shipment.id, product_id=line.product_id, lot_id=line.lot_id,
                            from_location_id=bin_id, requested_qty=line.quantity, unit=line.unit or "PCS",
-                           status=PickingTaskStatus.PENDING, fefo_enforced=False))
+                           status=PickingTaskStatus.PENDING, fefo_enforced=True))
         made += 1
     return made
 
