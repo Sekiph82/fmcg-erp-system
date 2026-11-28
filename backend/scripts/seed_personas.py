@@ -57,7 +57,7 @@ DB_URL = RAW_URL if "+asyncpg" in RAW_URL else RAW_URL.replace("postgresql://", 
 os.environ["DATABASE_URL"] = DB_URL
 os.environ.setdefault("SEED_INITIAL_ADMIN", "false")     # we create our own logins; no default admin
 
-from sqlalchemy import delete, func, insert, select          # noqa: E402
+from sqlalchemy import delete, func, insert, select, text    # noqa: E402
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine  # noqa: E402
 
 import persona_matrix as pm                                    # noqa: E402
@@ -152,6 +152,8 @@ async def ensure_custom_role(db: AsyncSession, key: str, perms: list[str]) -> st
 async def fixtures(db: AsyncSession) -> dict:
     """shared POVU demo records the links point at"""
     company = await get_or_create(db, Company, {"short_code": "POVU-KE"}, {"name": "POVU Demo Kenya Ltd", "country": "Kenya", "base_currency": "KES", "is_active": True})
+    global _PERSONA_COMPANY
+    _PERSONA_COMPANY = company.id
     wh = await get_or_create(db, Warehouse, {"code": "M52-WH-1"}, {"name": "POVU Demo Main Warehouse", "warehouse_type": WarehouseType.FINISHED_GOODS,
                                                                     "city": "Nairobi", "country": "Kenya", "company_id": company.id})
     shops = []
@@ -324,7 +326,17 @@ async def ensure(db: AsyncSession, model, marker: dict, values: dict | None = No
         row = model(**v, **_fill(model, v))
         db.add(row)
         await db.flush()
+    # M52 gate: fixtures must live in the personas' company (POVU-KE). Tables whose ORM model has no company_id would otherwise take the
+    # platform default company and row level security would hide them ("BOM not found").
+    if _PERSONA_COMPANY and getattr(row, "id", None) is not None:
+        tbl = model.__table__.name
+        has = (await db.execute(text("SELECT 1 FROM information_schema.columns WHERE table_name = :t AND column_name = 'company_id'"), {"t": tbl})).first()
+        if has:
+            await db.execute(text(f'UPDATE "{tbl}" SET company_id = :c WHERE id = :i'), {"c": _PERSONA_COMPANY, "i": row.id})
     return row
+
+
+_PERSONA_COMPANY = None   # set by fixtures()
 
 
 async def seed_saml(db: AsyncSession) -> str:

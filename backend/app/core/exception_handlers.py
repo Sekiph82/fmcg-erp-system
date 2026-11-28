@@ -97,6 +97,13 @@ def register_handlers(app: FastAPI) -> None:
                          "detail": "This record belongs to another company. Switch company to work on it.",
                          "path": request.url.path, "correlation_id": correlation.get_id()},
             )
+        if "invalid input syntax for type uuid" in str(getattr(exc, "orig", exc)) or "invalid UUID" in str(getattr(exc, "orig", exc)):
+            # M52 gate: many routes take ids as `str`; a malformed id is a client error, never a 500
+            return JSONResponse(
+                status_code=422,
+                content={"error": "unprocessable_entity", "code": "invalid_identifier", "detail": "The identifier in the request is not valid.",
+                         "path": request.url.path, "correlation_id": correlation.get_id()},
+            )
         return await unhandled_exception_handler(request, exc)
 
     @app.exception_handler(IntegrityError)
