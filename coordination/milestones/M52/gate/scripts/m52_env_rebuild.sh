@@ -3,7 +3,7 @@
 set -eu
 export MSYS_NO_PATHCONV=1
 SP=${GATE_WORK_DIR:-$HOME/.m52_gate}
-ROOT=$(cd "$(dirname "$0")/../../../../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/../../../../.." && (pwd -W 2>/dev/null || pwd))
 mkdir -p "$SP"
 if [ ! -x "$SP/gatevenv/Scripts/python" ]; then
   python -m venv "$SP/gatevenv"
