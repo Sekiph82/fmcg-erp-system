@@ -16,7 +16,12 @@ a date, never edited to fit a result.
   endpoint class over the steady-state window (warm-up excluded). Errors = transport failures + HTTP 5xx + 429/timeouts + any
   non-expected 4xx; counted against the error budget.
 
-## Budgets per endpoint class
+## Owner decision 2026-11-29: development-machine threshold, server measurement mandatory before go-live
+
+- **For the shared development machine** (app, Postgres and the load driver on one 16-thread host), the owner approves this acceptance threshold for M52: **25 concurrent users, p95 ≤ 1.5 s for every endpoint class except reports (≤ 2.5 s), and 0 errors.**
+- **The production budgets below stay the target.** They **must be measured on the real production-class server**, with the load driver on a separate host, **before go-live** (TASKS.md M47.S02.T011). Go-live is blocked until that evidence exists or the owner accepts a documented exception.
+
+## Budgets per endpoint class (production target)
 
 Seed volume for the budgets (T001 target): 100k contacts, 25k customers, 250k orders (+500k lines) and 250k invoices,
 500k stock movements + 500k web events (1m events), 50k CRM records / 500k CRM activities, 10k jobs.
