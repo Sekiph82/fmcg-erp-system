@@ -456,25 +456,25 @@ export function fmtKES(v: number): string {
 // ── API client ─────────────────────────────────────────────────────────────────
 
 export const bomApi = {
-  dashboard: () => apiClient.get<BOMDashboard>("/bom/dashboard").then((r) => r.data),
+  dashboard: () => apiClient.get<BOMDashboard>("/api/v1/bom/dashboard").then((r) => r.data),
 
   // BOM CRUD
-  create:  (body: Partial<BOMSummary>) => apiClient.post<BOMSummary>("/bom", body).then((r) => r.data),
+  create:  (body: Partial<BOMSummary>) => apiClient.post<BOMSummary>("/api/v1/bom", body).then((r) => r.data),
   list:    (params?: { bom_type?: string; lifecycle?: string; product_id?: string }) => {
     const qs = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v) as [string, string][]).toString();
-    return apiClient.get<BOMSummary[]>(`/bom${qs ? `?${qs}` : ""}`).then((r) => r.data);
+    return apiClient.get<BOMSummary[]>(`/api/v1/bom${qs ? `?${qs}` : ""}`).then((r) => r.data);
   },
-  get:     (id: string) => apiClient.get<BOMOut>(`/bom/${id}`).then((r) => r.data),
-  update:  (id: string, body: Partial<BOMSummary>) => apiClient.patch<BOMSummary>(`/bom/${id}`, body).then((r) => r.data),
-  clone:   (id: string, newVersion: string) => apiClient.post<BOMSummary>(`/bom/${id}/clone?${new URLSearchParams({ new_version: newVersion }).toString()}`, {}).then((r) => r.data),
-  advance: (id: string) => apiClient.post<BOMSummary>(`/bom/${id}/advance`, {}).then((r) => r.data),
-  archive: (id: string) => apiClient.post<BOMSummary>(`/bom/${id}/archive`, {}).then((r) => r.data),
+  get:     (id: string) => apiClient.get<BOMOut>(`/api/v1/bom/${id}`).then((r) => r.data),
+  update:  (id: string, body: Partial<BOMSummary>) => apiClient.patch<BOMSummary>(`/api/v1/bom/${id}`, body).then((r) => r.data),
+  clone:   (id: string, newVersion: string) => apiClient.post<BOMSummary>(`/api/v1/bom/${id}/clone?${new URLSearchParams({ new_version: newVersion }).toString()}`, {}).then((r) => r.data),
+  advance: (id: string) => apiClient.post<BOMSummary>(`/api/v1/bom/${id}/advance`, {}).then((r) => r.data),
+  archive: (id: string) => apiClient.post<BOMSummary>(`/api/v1/bom/${id}/archive`, {}).then((r) => r.data),
 
   // Lines
-  addLine:    (bomId: string, body: Partial<BOMLineOut>) => apiClient.post<BOMLineOut>(`/bom/${bomId}/lines`, body).then((r) => r.data),
-  listLines:  (bomId: string) => apiClient.get<BOMLineOut[]>(`/bom/${bomId}/lines`).then((r) => r.data),
-  updateLine: (lineId: string, body: Partial<BOMLineOut>) => apiClient.patch<BOMLineOut>(`/bom/lines/${lineId}`, body).then((r) => r.data),
-  deleteLine: (lineId: string) => apiClient.delete(`/bom/lines/${lineId}`).then((r) => r.data),
+  addLine:    (bomId: string, body: Partial<BOMLineOut>) => apiClient.post<BOMLineOut>(`/api/v1/bom/${bomId}/lines`, body).then((r) => r.data),
+  listLines:  (bomId: string) => apiClient.get<BOMLineOut[]>(`/api/v1/bom/${bomId}/lines`).then((r) => r.data),
+  updateLine: (lineId: string, body: Partial<BOMLineOut>) => apiClient.patch<BOMLineOut>(`/api/v1/bom/lines/${lineId}`, body).then((r) => r.data),
+  deleteLine: (lineId: string) => apiClient.delete(`/api/v1/bom/lines/${lineId}`).then((r) => r.data),
 
   // Explosion
   explode: (id: string, targetQty?: number, substitutionRequestIds: string[] = [], contextReference?: string) => {
@@ -483,63 +483,63 @@ export const bomApi = {
     substitutionRequestIds.forEach((requestId) => params.append("substitution_request_ids", requestId));
     if (contextReference) params.set("substitution_context_reference", contextReference);
     const query = params.toString();
-    return apiClient.get<ExplosionResult>(`/bom/${id}/explode${query ? `?${query}` : ""}`).then((r) => r.data);
+    return apiClient.get<ExplosionResult>(`/api/v1/bom/${id}/explode${query ? `?${query}` : ""}`).then((r) => r.data);
   },
 
   // Scaling
   scale: (id: string, targetQty: number) =>
-    apiClient.post<ScalingResult>(`/bom/${id}/scale`, { target_qty: targetQty }).then((r) => r.data),
+    apiClient.post<ScalingResult>(`/api/v1/bom/${id}/scale`, { target_qty: targetQty }).then((r) => r.data),
 
   // Costing
-  costing: (id: string) => apiClient.get<CostingResult>(`/bom/${id}/costing`).then((r) => r.data),
+  costing: (id: string) => apiClient.get<CostingResult>(`/api/v1/bom/${id}/costing`).then((r) => r.data),
 
   // Compliance
-  compliance: (id: string) => apiClient.get<ComplianceSummary>(`/bom/${id}/compliance-summary`).then((r) => r.data),
+  compliance: (id: string) => apiClient.get<ComplianceSummary>(`/api/v1/bom/${id}/compliance-summary`).then((r) => r.data),
 
   // Compare
-  compare: (id: string, otherId: string) => apiClient.get<Record<string, unknown>>(`/bom/${id}/compare/${otherId}`),
+  compare: (id: string, otherId: string) => apiClient.get<Record<string, unknown>>(`/api/v1/bom/${id}/compare/${otherId}`),
 
   // AI
-  runAI:    (id: string) => apiClient.post<{ total: number }>(`/bom/${id}/run-ai`, {}).then((r) => r.data),
-  listAI:   (id: string) => apiClient.get<BOMAIRecOut[]>(`/bom/${id}/ai-recommendations`).then((r) => r.data),
+  runAI:    (id: string) => apiClient.post<{ total: number }>(`/api/v1/bom/${id}/run-ai`, {}).then((r) => r.data),
+  listAI:   (id: string) => apiClient.get<BOMAIRecOut[]>(`/api/v1/bom/${id}/ai-recommendations`).then((r) => r.data),
   actionAI: (recId: string, status: BOMRecStatus) =>
-    apiClient.post<BOMAIRecOut>(`/bom/ai-recommendations/${recId}/action`, { status }).then((r) => r.data),
+    apiClient.post<BOMAIRecOut>(`/api/v1/bom/ai-recommendations/${recId}/action`, { status }).then((r) => r.data),
 
   // Yield configs
-  addYield:    (id: string, body: Partial<YieldConfigOut>) => apiClient.post<YieldConfigOut>(`/bom/${id}/yield-configs`, body).then((r) => r.data),
-  listYield:   (id: string) => apiClient.get<YieldConfigOut[]>(`/bom/${id}/yield-configs`).then((r) => r.data),
+  addYield:    (id: string, body: Partial<YieldConfigOut>) => apiClient.post<YieldConfigOut>(`/api/v1/bom/${id}/yield-configs`, body).then((r) => r.data),
+  listYield:   (id: string) => apiClient.get<YieldConfigOut[]>(`/api/v1/bom/${id}/yield-configs`).then((r) => r.data),
 
   // Substitute groups
   createGroup:  (body: { group_name: string; policy: string; notes?: string }) =>
-    apiClient.post<SubstGroupOut>("/bom/substitute-groups", body).then((r) => r.data),
-  listGroups:   () => apiClient.get<SubstGroupOut[]>("/bom/substitute-groups").then((r) => r.data),
+    apiClient.post<SubstGroupOut>("/api/v1/bom/substitute-groups", body).then((r) => r.data),
+  listGroups:   () => apiClient.get<SubstGroupOut[]>("/api/v1/bom/substitute-groups").then((r) => r.data),
   addSubstitute:(body: Partial<SubstituteOut & { group_id: string }>) =>
-    apiClient.post<SubstituteOut>("/bom/substitutes", body).then((r) => r.data),
-  substitutionLines: (groupId: string) => apiClient.get<SubstitutionLineOption[]>(`/bom/substitute-groups/${groupId}/lines`).then((r) => r.data),
-  substitutionRequests: () => apiClient.get<SubstitutionRequestOut[]>("/bom/substitution-requests").then((r) => r.data),
+    apiClient.post<SubstituteOut>("/api/v1/bom/substitutes", body).then((r) => r.data),
+  substitutionLines: (groupId: string) => apiClient.get<SubstitutionLineOption[]>(`/api/v1/bom/substitute-groups/${groupId}/lines`).then((r) => r.data),
+  substitutionRequests: () => apiClient.get<SubstitutionRequestOut[]>("/api/v1/bom/substitution-requests").then((r) => r.data),
   createSubstitutionRequest: (body: {
     bom_id: string; bom_line_id: string; substitute_id: string; target_qty: number;
     context_reference: string; reason: string; shortage_evidence_reference?: string;
-  }) => apiClient.post<SubstitutionRequestOut>("/bom/substitution-requests", body).then((r) => r.data),
+  }) => apiClient.post<SubstitutionRequestOut>("/api/v1/bom/substitution-requests", body).then((r) => r.data),
   decideSubstitution: (id: string, role: "planner" | "quality", body: { decision: "APPROVED" | "REJECTED"; reason: string }) =>
-    apiClient.post<SubstitutionRequestOut>(`/bom/substitution-requests/${id}/${role}-decision`, body).then((r) => r.data),
+    apiClient.post<SubstitutionRequestOut>(`/api/v1/bom/substitution-requests/${id}/${role}-decision`, body).then((r) => r.data),
 
   // Conversion profiles
   createConversion: (body: ConversionProfileCreate) =>
-    apiClient.post<ConversionProfileOut>("/bom/conversion-profiles", body).then((r) => r.data),
+    apiClient.post<ConversionProfileOut>("/api/v1/bom/conversion-profiles", body).then((r) => r.data),
   listConversions:  (asOfDate?: string) => apiClient.get<ConversionProfileOut[]>(
-    "/bom/conversion-profiles",
+    "/api/v1/bom/conversion-profiles",
     { params: asOfDate ? { as_of_date: asOfDate } : undefined },
   ).then((r) => r.data),
   calcConversion:   (profileId: string, sourceQty: number, sourceUom?: string, asOfDate?: string) =>
     apiClient.post<ConversionCalcResult>(
-      `/bom/conversion-profiles/${profileId}/calculate`,
+      `/api/v1/bom/conversion-profiles/${profileId}/calculate`,
       {},
       { params: { source_qty: sourceQty, ...(sourceUom ? { source_uom: sourceUom } : {}), ...(asOfDate ? { as_of_date: asOfDate } : {}) } },
     ).then((r) => r.data),
   packageComponents: (profileId: string, targetQty: number, targetUom?: string, asOfDate?: string) =>
     apiClient.get<PackageComponentCalcResult>(
-      `/bom/conversion-profiles/${profileId}/package-components`,
+      `/api/v1/bom/conversion-profiles/${profileId}/package-components`,
       { params: { target_qty: targetQty, ...(targetUom ? { target_uom: targetUom } : {}), ...(asOfDate ? { as_of_date: asOfDate } : {}) } },
     ).then((r) => r.data),
 };

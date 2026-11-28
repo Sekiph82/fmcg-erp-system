@@ -311,73 +311,73 @@ export const chemTreatmentApi = {
   // KPIs
   kpis: (filters: Partial<ChemTreatmentFilters>) =>
     apiClient
-      .get<ChemicalKPIs>("/chemical-treatment/kpis", { params: filters })
+      .get<ChemicalKPIs>("/api/v1/chemical-treatment/kpis", { params: filters })
       .then((r) => r.data),
 
   // Chemical master
   chemicals: (params?: { chemical_category?: string; is_active?: boolean; search?: string }) =>
     apiClient
-      .get<WaterTreatmentChemical[]>("/chemical-treatment/chemicals", { params })
+      .get<WaterTreatmentChemical[]>("/api/v1/chemical-treatment/chemicals", { params })
       .then((r) => r.data),
 
   chemicalOptions: () =>
     apiClient
-      .get<ChemicalOption[]>("/chemical-treatment/chemicals/options")
+      .get<ChemicalOption[]>("/api/v1/chemical-treatment/chemicals/options")
       .then((r) => r.data),
 
   getChemical: (id: string) =>
     apiClient
-      .get<WaterTreatmentChemical>(`/chemical-treatment/chemicals/${id}`)
+      .get<WaterTreatmentChemical>(`/api/v1/chemical-treatment/chemicals/${id}`)
       .then((r) => r.data),
 
   createChemical: (data: WaterTreatmentChemicalCreate) =>
     apiClient
-      .post<WaterTreatmentChemical>("/chemical-treatment/chemicals", data)
+      .post<WaterTreatmentChemical>("/api/v1/chemical-treatment/chemicals", data)
       .then((r) => r.data),
 
   updateChemical: (id: string, data: WaterTreatmentChemicalUpdate) =>
     apiClient
-      .patch<WaterTreatmentChemical>(`/chemical-treatment/chemicals/${id}`, data)
+      .patch<WaterTreatmentChemical>(`/api/v1/chemical-treatment/chemicals/${id}`, data)
       .then((r) => r.data),
 
   deleteChemical: (id: string) =>
-    apiClient.delete(`/chemical-treatment/chemicals/${id}`),
+    apiClient.delete(`/api/v1/chemical-treatment/chemicals/${id}`),
 
   // Treatment records
   records: (filters: ChemTreatmentFilters) =>
     apiClient
-      .get<TreatmentRecord[]>("/chemical-treatment/records", { params: filters })
+      .get<TreatmentRecord[]>("/api/v1/chemical-treatment/records", { params: filters })
       .then((r) => r.data),
 
   getRecord: (id: string) =>
     apiClient
-      .get<TreatmentRecord>(`/chemical-treatment/records/${id}`)
+      .get<TreatmentRecord>(`/api/v1/chemical-treatment/records/${id}`)
       .then((r) => r.data),
 
   createRecord: (data: TreatmentRecordCreate) =>
     apiClient
-      .post<TreatmentRecord>("/chemical-treatment/records", data)
+      .post<TreatmentRecord>("/api/v1/chemical-treatment/records", data)
       .then((r) => r.data),
 
   updateRecord: (id: string, data: TreatmentRecordUpdate) =>
     apiClient
-      .patch<TreatmentRecord>(`/chemical-treatment/records/${id}`, data)
+      .patch<TreatmentRecord>(`/api/v1/chemical-treatment/records/${id}`, data)
       .then((r) => r.data),
 
   deleteRecord: (id: string) =>
-    apiClient.delete(`/chemical-treatment/records/${id}`),
+    apiClient.delete(`/api/v1/chemical-treatment/records/${id}`),
 
   // Assets dropdown
   assets: () =>
     apiClient
       .get<{ id: string; asset_no: string; name: string; utility_type: string }[]>(
-        "/chemical-treatment/assets"
+        "/api/v1/chemical-treatment/assets"
       )
       .then((r) => r.data),
 };
 
 export const downloadChemicalTreatmentCsv = async (filters: ChemTreatmentFilters) => {
-  const response = await apiClient.get("/chemical-treatment/records/export/csv", {
+  const response = await apiClient.get("/api/v1/chemical-treatment/records/export/csv", {
     params: filters,
     responseType: "blob",
   });

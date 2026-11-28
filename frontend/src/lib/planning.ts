@@ -218,48 +218,48 @@ export function fmtMins(mins: number): string {
 // ── API client ─────────────────────────────────────────────────────────────────
 
 export const planningApi = {
-  dashboard: () => apiClient.get<PlanningDashboard>("/planning/dashboard").then((r) => r.data),
+  dashboard: () => apiClient.get<PlanningDashboard>("/api/v1/planning/dashboard").then((r) => r.data),
 
   // Scenarios
-  createScenario: (body: Partial<ScenarioOut>) => apiClient.post<ScenarioOut>("/planning/scenarios", body).then((r) => r.data),
-  listScenarios:  (status?: string) => apiClient.get<ScenarioSummary[]>(`/planning/scenarios${status ? `?status=${status}` : ""}`).then((r) => r.data),
-  getScenario:    (id: string) => apiClient.get<ScenarioOut>(`/planning/scenarios/${id}`).then((r) => r.data),
-  updateScenario: (id: string, body: Partial<ScenarioOut>) => apiClient.patch<ScenarioOut>(`/planning/scenarios/${id}`, body).then((r) => r.data),
-  activateScenario: (id: string) => apiClient.post<ScenarioOut>(`/planning/scenarios/${id}/activate`, {}).then((r) => r.data),
-  lockScenario:   (id: string) => apiClient.post<ScenarioOut>(`/planning/scenarios/${id}/lock`, {}).then((r) => r.data),
+  createScenario: (body: Partial<ScenarioOut>) => apiClient.post<ScenarioOut>("/api/v1/planning/scenarios", body).then((r) => r.data),
+  listScenarios:  (status?: string) => apiClient.get<ScenarioSummary[]>(`/api/v1/planning/scenarios${status ? `?status=${status}` : ""}`).then((r) => r.data),
+  getScenario:    (id: string) => apiClient.get<ScenarioOut>(`/api/v1/planning/scenarios/${id}`).then((r) => r.data),
+  updateScenario: (id: string, body: Partial<ScenarioOut>) => apiClient.patch<ScenarioOut>(`/api/v1/planning/scenarios/${id}`, body).then((r) => r.data),
+  activateScenario: (id: string) => apiClient.post<ScenarioOut>(`/api/v1/planning/scenarios/${id}/activate`, {}).then((r) => r.data),
+  lockScenario:   (id: string) => apiClient.post<ScenarioOut>(`/api/v1/planning/scenarios/${id}/lock`, {}).then((r) => r.data),
 
   // Calculate (run scheduling engine)
-  calculate: (id: string) => apiClient.post<{ total_ops: number; scheduled: number; blocked: number }>(`/planning/scenarios/${id}/calculate`, {}).then((r) => r.data),
+  calculate: (id: string) => apiClient.post<{ total_ops: number; scheduled: number; blocked: number }>(`/api/v1/planning/scenarios/${id}/calculate`, {}).then((r) => r.data),
 
   // Operations
   listOps: (scenarioId: string, status?: string) =>
-    apiClient.get<OpQueueOut[]>(`/planning/scenarios/${scenarioId}/operations${status ? `?status=${status}` : ""}`).then((r) => r.data),
+    apiClient.get<OpQueueOut[]>(`/api/v1/planning/scenarios/${scenarioId}/operations${status ? `?status=${status}` : ""}`).then((r) => r.data),
 
   // Capacity board
-  capacityBoard: (scenarioId: string) => apiClient.get<CapacityBoard>(`/planning/scenarios/${scenarioId}/capacity`).then((r) => r.data),
+  capacityBoard: (scenarioId: string) => apiClient.get<CapacityBoard>(`/api/v1/planning/scenarios/${scenarioId}/capacity`).then((r) => r.data),
 
   // Bottlenecks
-  listBottlenecks: (scenarioId: string) => apiClient.get<BottleneckOut[]>(`/planning/scenarios/${scenarioId}/bottlenecks`).then((r) => r.data),
-  resolveBottleneck: (bnId: string) => apiClient.post<BottleneckOut>(`/planning/bottlenecks/${bnId}/resolve`, {}).then((r) => r.data),
+  listBottlenecks: (scenarioId: string) => apiClient.get<BottleneckOut[]>(`/api/v1/planning/scenarios/${scenarioId}/bottlenecks`).then((r) => r.data),
+  resolveBottleneck: (bnId: string) => apiClient.post<BottleneckOut>(`/api/v1/planning/bottlenecks/${bnId}/resolve`, {}).then((r) => r.data),
 
   // AI
-  runAI:    (scenarioId: string) => apiClient.post<{ total: number }>(`/planning/scenarios/${scenarioId}/run-ai`, {}).then((r) => r.data),
-  listAI:   (scenarioId: string) => apiClient.get<AIRecOut[]>(`/planning/scenarios/${scenarioId}/ai-recommendations`).then((r) => r.data),
+  runAI:    (scenarioId: string) => apiClient.post<{ total: number }>(`/api/v1/planning/scenarios/${scenarioId}/run-ai`, {}).then((r) => r.data),
+  listAI:   (scenarioId: string) => apiClient.get<AIRecOut[]>(`/api/v1/planning/scenarios/${scenarioId}/ai-recommendations`).then((r) => r.data),
   actionAI: (recId: string, status: PlanningRecStatus) =>
-    apiClient.post<AIRecOut>(`/planning/ai-recommendations/${recId}/action`, { status }).then((r) => r.data),
+    apiClient.post<AIRecOut>(`/api/v1/planning/ai-recommendations/${recId}/action`, { status }).then((r) => r.data),
 
   // Simulations
   createSim:  (scenarioId: string, body: { sim_name: string; description?: string; changes: Record<string, unknown>[] }) =>
-    apiClient.post<SimulationOut>(`/planning/scenarios/${scenarioId}/simulations`, body).then((r) => r.data),
-  computeSim: (simId: string) => apiClient.post<SimulationOut>(`/planning/simulations/${simId}/compute`, {}).then((r) => r.data),
-  publishSim: (simId: string) => apiClient.post<SimulationOut>(`/planning/simulations/${simId}/publish`, {}).then((r) => r.data),
-  listSims:   (scenarioId: string) => apiClient.get<SimulationOut[]>(`/planning/scenarios/${scenarioId}/simulations`).then((r) => r.data),
+    apiClient.post<SimulationOut>(`/api/v1/planning/scenarios/${scenarioId}/simulations`, body).then((r) => r.data),
+  computeSim: (simId: string) => apiClient.post<SimulationOut>(`/api/v1/planning/simulations/${simId}/compute`, {}).then((r) => r.data),
+  publishSim: (simId: string) => apiClient.post<SimulationOut>(`/api/v1/planning/simulations/${simId}/publish`, {}).then((r) => r.data),
+  listSims:   (scenarioId: string) => apiClient.get<SimulationOut[]>(`/api/v1/planning/scenarios/${scenarioId}/simulations`).then((r) => r.data),
 
   // Calendars
-  createCalendar: (body: Record<string, unknown>) => apiClient.post("/planning/calendars", body).then((r) => r.data),
-  listCalendars:  (wcId?: string) => apiClient.get(`/planning/calendars${wcId ? `?work_center_id=${wcId}` : ""}`).then((r) => r.data),
+  createCalendar: (body: Record<string, unknown>) => apiClient.post("/api/v1/planning/calendars", body).then((r) => r.data),
+  listCalendars:  (wcId?: string) => apiClient.get(`/api/v1/planning/calendars${wcId ? `?work_center_id=${wcId}` : ""}`).then((r) => r.data),
 
   // Changeover matrix
-  createChangeover: (body: Record<string, unknown>) => apiClient.post("/planning/changeover-matrix", body).then((r) => r.data),
-  listChangeover:   (wcId?: string) => apiClient.get<ChangeoverRow[]>(`/planning/changeover-matrix${wcId ? `?work_center_id=${wcId}` : ""}`).then((r) => r.data),
+  createChangeover: (body: Record<string, unknown>) => apiClient.post("/api/v1/planning/changeover-matrix", body).then((r) => r.data),
+  listChangeover:   (wcId?: string) => apiClient.get<ChangeoverRow[]>(`/api/v1/planning/changeover-matrix${wcId ? `?work_center_id=${wcId}` : ""}`).then((r) => r.data),
 };
