@@ -14,7 +14,7 @@ from app.services import crm_engagement_service as engagement
 router = APIRouter()
 
 
-@router.get("", dependencies=[Depends(require_any_permission(("crm.view", "crm.view_all", "marketing.view")))])   # marketing reads engagement (own scope unless crm.view_all)
+@router.get("", dependencies=[Depends(require_any_permission(("crm.view", "crm.view_all")))])
 async def engagement_summary(days: int = Query(30, ge=1, le=365), db: AsyncSession = Depends(get_db),
                              current_user=Depends(get_current_user)):
     since = datetime.now(timezone.utc) - timedelta(days=days)
