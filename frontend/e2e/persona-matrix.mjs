@@ -87,7 +87,7 @@ const CANCEL_RE = /^(cancel|close|dismiss|ghairi|funga|sitisha|iptal|kapat|vazge
 // never click: anything that saves, sends, deletes, approves, pays, publishes, syncs, runs, imports or signs out (en/sw/tr).
 const SKIP_RE = /(delete|remove|archive|reject|approve|submit|send|publish|post\b|pay\b|charge|refund|sync|import|run\b|generate|execute|activate|deactivate|disable|enable|revoke|reset|cancel|void|confirm|save|log ?out|sign ?out|download|export|upload|schedule|launch|start|stop|pause|resume|close|futa|ondoa|kataa|idhinisha|tuma|chapisha|lipa|hifadhi|thibitisha|toka|pakua|sil|kald[iı]r|reddet|onayla|g[öo]nder|yay[ıi]nla|[öo]de|kaydet|[çc][ıi]k[ıi][şs]|indir|d[ıi]şa|içe|ba[şs]lat|durdur)/i;
 
-const TOTP_QUEUE = new Map(), TOTP_LAST = new Map();   // per TOTP secret: tail of the code-step queue, last 30 s window a code was submitted in
+
 
 async function login(page, spec) {
   if (spec.kind === "none") return { ok: true, note: "anonymous" };
@@ -105,20 +105,17 @@ async function login(page, spec) {
       // Every job of one persona (3 locales x 2 viewports, up to 6 in parallel) signs in with the SAME secret and each code is accepted once:
       // queue the code step per secret and give each job its own 30 s window, so none runs out of attempts (owner/admin 2FA refusals blocked 543 cells and,
       // with them, the ALLOW sightings that every DENY action row needs).
-      const prev = TOTP_QUEUE.get(TOTP_SEED) || Promise.resolve();
-      let release; TOTP_QUEUE.set(TOTP_SEED, new Promise((res) => { release = res; }));
-      await prev;
+      // The server has no TOTP replay protection (a code is valid for +-30 s), so jobs need no queue: queueing made the pending 2FA
+      // session expire while waiting. Under load the verify call can be slow, so wait long for the redirect; retry with a fresh code
+      // only when the page shows a refusal.
       let passed = false;
-      try {
-        for (let attempt = 0; attempt < 6 && !passed; attempt++) {
-          const win = () => Math.floor(Date.now() / 30000);
-          if (attempt > 0 || win() <= (TOTP_LAST.get(TOTP_SEED) ?? -1)) await page.waitForTimeout(30000 - (Date.now() % 30000) + 1500);
-          const used = win();
-          await page.locator("#code").fill(totp(TOTP_SEED));
-          await page.locator("form button[type=submit]").click();
-          try { await page.waitForURL(/\/dashboard/, { timeout: 15000 }); passed = true; TOTP_LAST.set(TOTP_SEED, used); } catch { TOTP_LAST.set(TOTP_SEED, used); /* next window */ }
-        }
-      } finally { release(); }
+      for (let attempt = 0; attempt < 3 && !passed; attempt++) {
+        if (attempt > 0) await page.waitForTimeout(2000);
+        await settle(page);
+        await page.locator("#code").fill(totp(TOTP_SEED));
+        await page.locator("form button[type=submit]").click();
+        try { await page.waitForURL(/\/dashboard/, { timeout: 60000 }); passed = true; } catch { /* refused or slow: fresh code */ }
+      }
       if (!passed) return { ok: false, note: "2FA code refused" };
       return { ok: /\/dashboard/.test(page.url()), note: page.url(), twofa: true };
     }
@@ -226,8 +223,13 @@ async function checkAllow(page, pid, row, url, ctx, opts) {
     await settle(page);
     const finalUrl = page.url();
     if (/\/login(\?|$)/.test(finalUrl) && !/\/login/.test(url)) { status = "FAIL"; why.push("redirected to login (session lost)"); }
-    const body = await page.evaluate(() => document.body.innerText || "");
-    if (BOUNDARY_RE.test(body.slice(0, 4000))) { status = "FAIL"; why.push("error boundary text"); }
+    let body = await page.evaluate(() => document.body.innerText || "");
+    if (/Failed to load chunk|ChunkLoadError|Loading chunk \S+ failed/i.test(body)) {   // static asset fetch lost under load: reload once
+      await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+      await settle(page);
+      body = await page.evaluate(() => document.body.innerText || "");
+    }
+    if (BOUNDARY_RE.test(body.slice(0, 4000))) { status = "FAIL"; why.push("error boundary text: " + body.slice(0, 160).replace(/\s+/g, " ")); }
     const dec = await decided(page);
     if (dec.denied) { status = "FAIL"; why.push("access-denied shown for an ALLOW row"); }
     if (!dec.denied && isBlank(dec.txt)) { status = "FAIL"; why.push(dec.txt ? `main region still "${dec.txt.slice(0, 30)}" after 20 s` : "empty main region"); }
