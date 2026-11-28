@@ -58,14 +58,12 @@
   "BLOCKED": 6
  },
  "M52.S02.T045.P16": {
-  "PASS": 521,
-  "BLOCKED": 6,
-  "FAIL": 7
+  "PASS": 528,
+  "BLOCKED": 6
  },
  "M52.S02.T045.P17": {
-  "PASS": 867,
-  "BLOCKED": 42,
-  "FAIL": 3
+  "PASS": 876,
+  "BLOCKED": 42
  },
  "M52.S02.T045.P18": {
   "PASS": 78
@@ -188,8 +186,8 @@
   "ACTION_VISIBLE_ONLY": 6
  },
  "S.ceo": {
-  "PASS": 1868,
-  "BLOCKED": 395,
+  "PASS": 1869,
+  "BLOCKED": 394,
   "ACTION_VISIBLE_ONLY": 21,
   "FAIL": 2
  },
@@ -208,8 +206,8 @@
   "BLOCKED": 192
  },
  "S.coo": {
-  "PASS": 1748,
-  "BLOCKED": 377,
+  "PASS": 1750,
+  "BLOCKED": 375,
   "ACTION_VISIBLE_ONLY": 39,
   "FAIL": 2
  },
@@ -227,15 +225,14 @@
   "BLOCKED": 244
  },
  "S.digital_marketing_manager": {
-  "PASS": 1201,
-  "BLOCKED": 122,
-  "FAIL": 3,
-  "ACTION_VISIBLE_ONLY": 6
+  "PASS": 1204,
+  "BLOCKED": 116,
+  "ACTION_VISIBLE_ONLY": 12
  },
  "S.ecommerce_manager": {
-  "PASS": 1267,
-  "BLOCKED": 138,
-  "FAIL": 5
+  "PASS": 1268,
+  "BLOCKED": 160,
+  "ACTION_VISIBLE_ONLY": 12
  },
  "S.factory_manager": {
   "PASS": 1066,
@@ -261,21 +258,18 @@
   "ACTION_VISIBLE_ONLY": 24
  },
  "S.hr_manager": {
-  "PASS": 741,
+  "PASS": 744,
   "BLOCKED": 30,
-  "ACTION_VISIBLE_ONLY": 24,
-  "FAIL": 3
+  "ACTION_VISIBLE_ONLY": 24
  },
  "S.logistics_officer": {
-  "PASS": 725,
-  "BLOCKED": 90,
-  "ACTION_VISIBLE_ONLY": 12,
-  "FAIL": 7
+  "PASS": 728,
+  "BLOCKED": 94,
+  "ACTION_VISIBLE_ONLY": 12
  },
  "S.maintenance_technician": {
   "PASS": 616,
-  "BLOCKED": 72,
-  "FAIL": 2
+  "BLOCKED": 74
  },
  "S.marketing_manager": {
   "PASS": 1346,
@@ -283,10 +277,10 @@
   "ACTION_VISIBLE_ONLY": 14
  },
  "S.owner": {
-  "PASS": 2414,
-  "BLOCKED": 546,
-  "ACTION_VISIBLE_ONLY": 126,
-  "FAIL": 4
+  "PASS": 2416,
+  "BLOCKED": 540,
+  "ACTION_VISIBLE_ONLY": 132,
+  "FAIL": 2
  },
  "S.payroll_officer": {
   "PASS": 654,
@@ -295,8 +289,7 @@
  },
  "S.planner": {
   "PASS": 1108,
-  "BLOCKED": 102,
-  "FAIL": 2
+  "BLOCKED": 110
  },
  "S.procurement_manager": {
   "PASS": 678,
@@ -324,10 +317,9 @@
   "FAIL": 2
  },
  "S.quality_officer": {
-  "PASS": 911,
-  "BLOCKED": 96,
-  "ACTION_VISIBLE_ONLY": 12,
-  "FAIL": 7
+  "PASS": 914,
+  "BLOCKED": 106,
+  "ACTION_VISIBLE_ONLY": 12
  },
  "S.read_only_auditor": {
   "PASS": 1408,
@@ -341,13 +333,11 @@
  },
  "S.sales_manager": {
   "PASS": 1142,
-  "BLOCKED": 126,
-  "FAIL": 4
+  "BLOCKED": 130
  },
  "S.sales_order_desk": {
-  "PASS": 1119,
-  "BLOCKED": 120,
-  "FAIL": 3
+  "PASS": 1126,
+  "BLOCKED": 122
  },
  "S.scoped_finance_manager": {
   "PASS": 630,
@@ -372,13 +362,11 @@
  },
  "S.warehouse_operator": {
   "PASS": 602,
-  "BLOCKED": 64,
-  "FAIL": 4,
+  "BLOCKED": 68,
   "ACTION_VISIBLE_ONLY": 2
  },
  "S.warehouse_picker": {
-  "PASS": 509,
-  "FAIL": 1,
+  "PASS": 510,
   "BLOCKED": 6
  }
 }

@@ -11,7 +11,7 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 - Current Milestone: M52 (M48, M49, M50 ACCEPTED 2026-11-26; M51 ACCEPTED 2026-11-27)
 - Current Sprint: M52.S01
 - Current Task: M52.S01 batch (T001–T014)
-- Current Task Status: M52 GATE EXECUTED 2026-11-28 — software gates pass; T014 scoring, the residual persona cells and T047 are open (coordination/milestones/M52/gate/GATE_REPORT.md).
+- Current Task Status: M52 NOT DONE (2026-11-28). Software gates pass, but the independent rubric scoring (T014) and matrix closure (T047) FAIL. Remediation batch M52.S01.T019 is open (coordination/milestones/M52/gate/12_quality_scores.md, 13_matrix_closure.md).
 - Next Task/Action: Claude autonomously executes all 60 audit recommendations plus mandatory full persona/mobile acceptance, fixes any newly verified software defect and closes M48–M52 only through consolidated milestone gates. No real company accounts or factory needed. After M52 acceptance and synchronization, continue autonomously with M53–M55 POVU CONNECT.
 - Required Actor: CLAUDE (sole active autonomous task runner and tracker writer)
 - Tracking Repository: Sekiph82/fmcg-erp-system
@@ -3831,6 +3831,7 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
   - **Acceptance at milestone gate:** Manual actual app scenario with each relevant role plus DB assertions, production GL is generated with approved synthetic rules and balanced; no unbooked transaction hidden, no duplicate invoice/payment, returns/recall reconcile.
   - **Required evidence:** source/migration/API/UI/permissions and docs as applicable, actual local app manual click log with screenshots, tests prepared now/run at major gate, official contracts for external adapters; synthetic data only, future activation separately. Update TASKS.md and Project Status immediately after task, [v] pending gate, then autonomously select next task. Never [x] before PASS.
 - [~] M52.S01.T014 — Independent final HubSpot comparison and quality gate (audit recommendation 60/60)
+  - Independent scoring 2026-11-28 (Opus; coordination/milestones/M52/gate/12_quality_scores.md): **FAIL**. All 20 categories are below threshold under the strict rubric (missing UI action proof counts as FAIL). Even counting every UI check as PASS, only Procurement reaches its threshold. HubSpot owner-selected rows: 14 green, 9 red (09, 12, 13, 14, 15, 16, 22, 28, 35, 40). Remediation is M52.S01.T019.
   - NOT DONE: category scoring per QUALITY_RUBRIC has not been run. Known blockers: p95 under load (category 20); residual persona cells. See coordination/milestones/M52/gate/GATE_REPORT.md §8.
   - **Implementation:** Re-audit current official supported capabilities and native POVU use cases, all original 60 findings and owner-selected original 40 rows, all software-ready public integrations. Require evidence-based quality rubric, no unsupported API or real account as failure; identify and fix every actual software defect. Do not claim parity by task count or average over critical failures.
   - **Acceptance at milestone gate:** Separate reviewer, exact-SHA acceptance, all selected rows green/blue for applicable public software scope, category targets met under rubric, full combined regressions, exhaustive M52.S02 matrix and sync; any failure creates remediation tasks and prevents DONE.
@@ -3917,6 +3918,27 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     - R8 (weak tests): replace `grants >= 0` with the expected count; finance/accounts must return 200 with no B data; add tests that erp_app cannot write the resolver keys or call app_platform_config_put with another key.
     - R9 (DB failure): test_m49_s01_t012_marketing_studio, the viewer gets 403 instead of 200; diagnose and fix the fixture company access or the app.
   - Fixes written 2026-11-27 (not yet run; the coordinator retests once in the gate): migration 0091 + ensure_app_role.py (R1 DML revoked and allow-list hard-coded, R2 typed lookup, R4 REVOKE CREATE and pg_catalog search_path with qualified names); R3 auth_impersonations.company_id pins the session and the ceiling spans every company in the target's access; R5 vapid read filters company_id IS NULL and the key is reserved in the config CRUD; R6 _by_secret uses the default company's .env secrets; R7 query_status releases the lock around the Daraja call and re-checks PENDING; R8 exact grants count, finance/coa 200 with no company-B account, 4 new T018 tests; R9 cause was the test fixture (make_user inherited the task's active company A from seed() for user_role.company_id, so roles were narrowed away in the default company): make_user now stamps user_role with the same company as the access row. docs/MULTI_COMPANY.md updated.
+
+- [ ] M52.S01.T019 — Rubric remediation batch (from the T014/T047 independent review 2026-11-28)
+  - Scope (full list: `coordination/milestones/M52/gate/12_quality_scores.md` §6, items R-A to R-H, 25 testable items; plus `13_matrix_closure.md` §8):
+    - **R-A, UI evidence:** action-completion mode in the driver (submits on the synthetic DB, asserts the row); every non-2xx XHR counts as FAIL; axe/contrast; localized backend refusals; 390 px sweep; current user guides.
+    - **R-B, advertising:** carousel and video creatives, provider review/rejection states, async video upload, Retry-After shown in the UI.
+    - **R-C, audience:** hash test vectors per provider.
+    - **R-D, social:** TikTok metrics, X/LinkedIn quotas, per-provider state tests, LinkedIn Document/Poll.
+    - **R-E, real functional defects:**
+      - payroll: SHIF 2.75% and NSSF Feb-2025 tiers;
+      - QC: inspector self-release refused;
+      - warehouse: FEFO on scanned picks;
+      - CMS: media upload ClamAV scan;
+      - AI: endpoints fall back instead of 500, LLM HTTP simulator, `AI_SEND_*` privacy masking wired;
+      - faster-whisper;
+      - payments: Flutterwave adapter, M-Pesa refund;
+      - dependencies: rescan.
+    - **R-F to R-H:** test-gap closures and evidence (see the file).
+    - **One frozen SHA for all gate evidence.**
+    - BOM conversion: the import controls (`m52-bom-import`) are visible to roles without `bom.import` (24 cells, verify run 14). Hide them in the UI; the backend must keep refusing.
+    - Verified fixed: the /api/v1 prefix (BOM detail now PASS); malformed ids answer 422.
+  - **Acceptance:** rerun T014/T047 on a single frozen SHA; every category at or above its threshold.
 
 ## M52.S02 — Mandatory exhaustive staff-role and external-persona mobile/desktop acceptance (not a sample)
 - [x] M52.S02.T001 — Derive current role inventory from seeded roles, permission definitions, actual test DB, navigation/routes, field application role variants and external auth realms. Reconcile baseline 42 staff-role identifiers from coordination/milestones/M40/role_menus/summary.json: owner, admin, ceo, coo, cfo, cto, cmo, data_manager, finance_manager, sales_manager, procurement_officer, warehouse_operator, production_supervisor, quality_officer, logistics_officer, maintenance_technician, hr_manager, company_admin, factory_manager, warehouse_manager, production_manager, quality_manager, procurement_manager, regional_sales_manager, scoped_finance_manager, scoped_hr_manager, read_only_auditor, shop_floor_operator, field_auditor, field_supervisor, warehouse_picker, accountant, payroll_officer, planner, sales_order_desk, marketing_manager, field_marketing_agent, brand_manager, trade_marketing_manager, digital_marketing_manager, ecommerce_manager, crm_manager. Do not cap at 42. Add every new/current role and any distinct scope variants that change screens, e.g. company/branch/territory/warehouse/production-line/department scopes. Enumerate nonstaff identities separately: distributor/dealer, shop/retailer/customer, supplier, field rep/pre-seller, moto rider/van seller, driver, collector, field controller, merchandiser, employee ESS, technician and any other actual app persona/realm; deduplicate only with evidence of identical role and screens. Include anonymous visitor, public book/chat/forms, customer signature/payment and member where applicable. Create individual stable persona IDs, synthetic least-privilege logins, realistic assigned scopes/fixtures, expected menu/action permissions and routes for each. Update TASKS.md immediately, tests at gate only.
@@ -4022,6 +4044,7 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     - Marketing Studio: the finance budget approval.
     - Defects fixed: the CRM workspace required crm.view, hiding the marketing Calendar for marketing-only roles; the conflict warning repeated about 100 times; an untranslated Studio label.
 - [~] M52.S02.T047 — Matrix closure: independent reviewer validates each current persona, screen/action, desktop/mobile/locale coverage, screenshot/click evidence and defect remediation; compare actual inventory count to covered count, zero unaccounted cells, report excluded scope with reason. Do not claim physical device acceptance from viewport tests. All selected M43–M52 workflows accessible only to relevant roles, no generic owner-only check. Update TASKS.md immediately.
+  - Independent closure 2026-11-28 (13_matrix_closure.md): **FAIL**. 64,476 applicable cells, 2,610 without a result; about 6,060 BLOCKED cells are real coverage gaps. The driver ignored 404s and non-/api calls, so the PASS counts for planning, logs and BOM were inflated (fixed in 695d8e2, re-verification pending). The button sweep runs in EN only. 10 actions remain, listed in §8 of that file.
   - Matrix closure: an independent reviewer validation of the coverage is still pending; covered vs total cell counts are in 10_persona_summary.json.
 
 ## M52.S03 — Consolidated milestone gate and synchronization

@@ -1,0 +1,16 @@
+candidate beced5a 2026-11-28T21:59:33+03:00
+NOTICE:  database "m52_walk" does not exist, skipping
+role erp_app ready (owner: postgres)
+fixture signed_media: ok
+fixture saml_config: ok
+persona seed done: {'staff': 42, 'external_login': 34, 'external_walkthrough': 15, 'twofa': 14, 'twofa_missing_seed': 0}
+next build exit 0
+== final rerun 2026-11-28T22:02:22+03:00
+{"pid":"M52.S02.T045.P17","locale":"sw","vpName":"desktop","ran":9,"PASS":2,"BLOCKED":7}
+{"pid":"M52.S02.T045.P17","locale":"tr","vpName":"desktop","ran":8,"BLOCKED":7,"PASS":1}
+{"pid":"M52.S02.T045.P17","locale":"sw","vpName":"mobile","ran":10,"PASS":3,"BLOCKED":7}
+{"pid":"M52.S02.T045.P17","locale":"tr","vpName":"mobile","ran":8,"BLOCKED":7,"PASS":1}
+TOTAL {"BLOCKED":3346,"ACTION_VISIBLE_ONLY":24,"FAIL":16,"PASS":42}
+matrix.json updated
+== done 2026-11-28T22:25:06+03:00
+teardown done
