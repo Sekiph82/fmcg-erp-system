@@ -1,0 +1,371 @@
+{
+ "head": "6015611",
+ "previous_head": "77d8057",
+ "average": 8.32,
+ "threshold": 9.0,
+ "note": "Independent read-only review (Opus). Ads, social and audience are reported against 9.0: the owner accepted 9.0 on simulators. Open gaps are the reviewer's, shortened. No category is at threshold.",
+ "categories": [
+  {
+   "name": "Smart CRM",
+   "previous": 8.0,
+   "score": 8.7,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Flows driven only as owner; role-scoped CRM UI unverified (persona matrix not re-run)",
+    "CRM-1..3 not re-run on latest build; dropped from HEAD actions/crm.json",
+    "Bulk edit of team and territory is API-only",
+    "a11y en only",
+    "G15 dedupe test run not committed"
+   ]
+  },
+  {
+   "name": "Satış yönetimi",
+   "previous": 7.7,
+   "score": 8.4,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Quota, forecast and pipeline screens not driven in the UI",
+    "Owner persona only; persona matrix not re-run",
+    "a11y en only",
+    "G01 DB run log not committed"
+   ]
+  },
+  {
+   "name": "Satış otomasyonu",
+   "previous": 7.7,
+   "score": 8.7,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Owner persona only",
+    "Not re-run on latest build (G18/G19 changed the auth path)",
+    "a11y sw/tr not measured"
+   ]
+  },
+  {
+   "name": "E-posta ve takvim entegrasyonu",
+   "previous": 8.2,
+   "score": 8.5,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "COM-1 shared mailbox / two-way sync still NOT_SCRIPTED (mail simulators not in the stack run)",
+    "Owner persona only",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "Telefon ve görüşme yönetimi",
+   "previous": 7.1,
+   "score": 7.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Whisper optional, not in the production image; quality measured only on a synthetic tone",
+    "Click-to-call and Twilio simulator call not driven in the UI",
+    "Live Twilio activation-only",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "Reklam yönetimi",
+   "previous": 8.4,
+   "score": 8.4,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Ad-format rows of the regenerated matrix never run in the UI (matrix unchanged since 4714ec4)",
+    "No sw cells",
+    "No reporting/insights UI cell",
+    "a11y not measured (AD-1..4)",
+    "PMax and Demand Gen video still disabled",
+    "Live provider accounts (owner open item)"
+   ]
+  },
+  {
+   "name": "Hedef kitle yönetimi",
+   "previous": 8.9,
+   "score": 8.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "No sw cells; matrix not re-run",
+    "a11y not measured (AU-1..3)",
+    "Live provider accounts (owner open item)"
+   ]
+  },
+  {
+   "name": "Sosyal medya otomasyonu",
+   "previous": 8.5,
+   "score": 8.6,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "New formats and quotas never ran in the UI matrix",
+    "No sw cells",
+    "a11y not measured (SO-1..3)",
+    "Live provider accounts (owner open item)"
+   ]
+  },
+  {
+   "name": "E-posta pazarlaması",
+   "previous": 7.9,
+   "score": 8.4,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "MK-2 unsubscribe UI NOT_SCRIPTED (no Mailpit in the stack run)",
+    "No actual send clicked (MK-1 stops at approval)",
+    "test_m36_s02_t005_campaigns_db.py not run after G14",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "Web analitiği",
+   "previous": 7.4,
+   "score": 8.1,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "GSC pull not scripted in the UI; truncation note not checked in a browser",
+    "Dashboards beyond attribution not driven",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "Müşteri hizmetleri",
+   "previous": 8.1,
+   "score": 8.7,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "SV-1 has no backend read-back",
+    "Owner persona only; SV-1/3 not re-run on latest build",
+    "a11y sw/tr not measured; SV-3 a11y BLOCKED"
+   ]
+  },
+  {
+   "name": "AI Prospecting",
+   "previous": 7.5,
+   "score": 8.2,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "No dedicated prospecting-agent UI flow",
+    "Run log for G11 not committed",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "AI müşteri araştırması",
+   "previous": 7.4,
+   "score": 8.3,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "AI-2 has no backend read-back",
+    "Not re-run at HEAD",
+    "a11y sw/tr not measured"
+   ]
+  },
+  {
+   "name": "Veri zenginleştirme",
+   "previous": 7.3,
+   "score": 7.6,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Enrichment never clicked in the UI",
+    "Enrichment screens not axe-measured",
+    "PDL licence/live account (owner open item)"
+   ]
+  },
+  {
+   "name": "AI müşteri hizmetleri",
+   "previous": 7.9,
+   "score": 8.5,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "AI-1 runs on the mock-provider fallback in the UI, not the HTTP simulator",
+    "Owner persona only",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "AI Agent Builder",
+   "previous": 7.6,
+   "score": 7.7,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Agent builder never clicked in the UI",
+    "Agent builder screen not axe-measured"
+   ]
+  },
+  {
+   "name": "AI yönetişim ve maliyet kontrolü",
+   "previous": 7.8,
+   "score": 8.1,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "No UI action evidence for the cost dashboard",
+    "Not axe-measured",
+    "G09 run log not committed"
+   ]
+  },
+  {
+   "name": "Veri yönetimi ve entegrasyon",
+   "previous": 8.2,
+   "score": 8.3,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "DI-1..DI-4 wizards (Snowflake, BigQuery, Parquet, GSC) NOT_SCRIPTED: simulators not in the stack run",
+    "Data-sync screens not axe-measured"
+   ]
+  },
+  {
+   "name": "Advanced CPQ",
+   "previous": 8.1,
+   "score": 8.4,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "FI-2 card/Flutterwave/refund UI NOT_SCRIPTED; no reversal UI checked",
+    "The 84/84 public flows claim has no committed file",
+    "PDF: Turkish letters lose their marks (no embedded font)",
+    "Live payment accounts (owner open item)"
+   ]
+  },
+  {
+   "name": "CMS altyapısı",
+   "previous": 8.1,
+   "score": 8.6,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Owner persona only (approval by a second role not driven)",
+    "Not re-run on latest build",
+    "a11y sw/tr not measured"
+   ]
+  },
+  {
+   "name": "Görsel web sitesi tasarımı",
+   "previous": 7.8,
+   "score": 8.4,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Conflict message not checked in a browser",
+    "Layout-editor drag/edit not driven beyond CMS-1",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "Blog ve SEO",
+   "previous": 7.7,
+   "score": 8.1,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Blog publish not clicked in the UI",
+    "SEO truncation note not checked in a browser",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "AI içerik üretimi",
+   "previous": 7.6,
+   "score": 7.7,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Content generation never clicked in the UI or on mobile",
+    "Content studio not axe-measured"
+   ]
+  },
+  {
+   "name": "Çok dilli arayüz",
+   "previous": 7.9,
+   "score": 8.3,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Localized-refusals spec never run",
+    "a11y only in en",
+    "No sw cells in the social/ads matrix",
+    "PDF Turkish glyphs need an embedded font",
+    "Kiswahili native review (owner open item)"
+   ]
+  },
+  {
+   "name": "AEO yazılım altyapısı",
+   "previous": 7.5,
+   "score": 8.2,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "CMS-2 has no backend read-back",
+    "No AEO-specific HTTP-simulator test",
+    "a11y en only"
+   ]
+  },
+  {
+   "name": "Mobil uygulama ve kullanıcı deneyimi",
+   "previous": 6.9,
+   "score": 7.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Full persona matrix not re-run: 46,238 of 64,242 cells without a result",
+    "LM-3 install/push/camera BLOCKED; PWA prompt never seen in a browser",
+    "Physical phone measurement (owner open item)",
+    "Mobile a11y en only"
+   ]
+  },
+  {
+   "name": "Güvenlik ve veri izolasyonu",
+   "previous": 8.8,
+   "score": 8.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "Auth snapshot: role/company revocation lags up to 10 s per worker for GETs; G18 run not committed",
+    "Persona and RBAC matrix not re-run after G08/G18/G19",
+    "Frontend npm tree not in the OSV rescan",
+    "Login, MFA and session screens not axe-measured"
+   ]
+  },
+  {
+   "name": "Performans ve ölçeklenebilirlik",
+   "previous": 7.2,
+   "score": 8.2,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "25 users, one worker: list, crm and write p95 over the per-class budget",
+    "100 users, one worker: 6 of 8 classes over",
+    "No four-worker run at HEAD; integrity checks not re-run; full DB suite not re-run after the 0092 fix",
+    "Host not idle during the runs",
+    "Production-class server measurement (owner open item)"
+   ]
+  },
+  {
+   "name": "Üretim, MES, finans, depo ve diğer ERP modülleri",
+   "previous": 8.1,
+   "score": 8.5,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "open_gaps": [
+    "BOM seed and /bom/[id] not re-verified after R01",
+    "trade-spend [id] strict re-run not committed",
+    "Persona matrix not re-run",
+    "a11y en only"
+   ]
+  }
+ ]
+}
