@@ -15,6 +15,7 @@ import { useUnsavedChangesContext } from "@/context/UnsavedChangesContext";
 import { PostingRulesFirstLogin } from "./PostingRulesFirstLogin";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { CompanySwitcher } from "./CompanySwitcher";
+import { PwaInstallPrompt } from "./PwaInstallPrompt";
 import { useI18n, enableTx } from "@/lib/i18n";
 import { tx } from "@/lib/i18n/core";
 
@@ -96,6 +97,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-gray-900">{tx("Skip to main content")}</a>
       <PostingRulesFirstLogin />
+      <PwaInstallPrompt />
       <Sidebar mobileOpen={mobileOpen} onMobileClose={closeMobile} onOpenSearch={openPalette} />
 
       {/* Right column: mobile top bar + main content */}
