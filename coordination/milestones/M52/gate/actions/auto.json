@@ -1,19 +1,19 @@
 {
  "category": "4.3 Sales automation",
- "updated": "2026-11-29T11:03:51.338Z",
+ "updated": "2026-11-29T20:11:13.162Z",
  "cells": {
   "SA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 21233,
+   "ms": 20590,
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 pfththc",
+    "2. fill \"Sequence name\" = M52 8zob6f2",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create sequence\"",
-    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"pfththc\""
+    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"8zob6f2\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/sequences"
@@ -22,8 +22,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "pfththc",
-    "bytes": 253
+    "contains": "8zob6f2",
+    "bytes": 1781
    },
    "shots": {
     "before": "shots/SA-1/desktop-en-before.jpg",
@@ -40,12 +40,12 @@
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 21390,
+   "ms": 20808,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 pg9x3op",
+    "2. fill \"New workflow name\" = M52 90487gb",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/b2dc92a2-b3b6-4c5a-b8e4-e71e04d5d84e contains \"pg9x3op\""
+    "4. backend readback GET /api/v1/crm-workflows/19d90ca6-c297-4fa7-8031-7aa08576b41e contains \"90487gb\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows"
@@ -53,8 +53,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/b2dc92a2-b3b6-4c5a-b8e4-e71e04d5d84e",
-    "contains": "pg9x3op",
+    "url": "/api/v1/crm-workflows/19d90ca6-c297-4fa7-8031-7aa08576b41e",
+    "contains": "90487gb",
     "bytes": 126
    },
    "shots": {
@@ -71,14 +71,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 3457,
+   "ms": 2979,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 pgqgfns round robin",
+    "2. fill \"Rule name\" = M52 90kb916 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"pgqgfns\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"90kb916\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -87,8 +87,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "pgqgfns",
-    "bytes": 256
+    "contains": "90kb916",
+    "bytes": 1786
    },
    "shots": {
     "before": "shots/SA-3/desktop-en-before.jpg",
@@ -101,13 +101,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 20822,
+   "ms": 20860,
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 ple6mfk",
+    "2. fill \"Sequence name\" = M52 950lxiz",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create sequence\"",
-    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"ple6mfk\""
+    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"950lxiz\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/sequences"
@@ -116,8 +116,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "ple6mfk",
-    "bytes": 511
+    "contains": "950lxiz",
+    "bytes": 2039
    },
    "shots": {
     "before": "shots/SA-1/desktop-sw-before.jpg",
@@ -134,12 +134,12 @@
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 21045,
+   "ms": 21208,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 plua15z",
+    "2. fill \"New workflow name\" = M52 95gqhzz",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/26416ed1-cf3d-4af5-b660-c6453930e241 contains \"plua15z\""
+    "4. backend readback GET /api/v1/crm-workflows/5a4c9370-8b43-4b09-88fd-32d9d6f57c96 contains \"95gqhzz\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows"
@@ -147,8 +147,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/26416ed1-cf3d-4af5-b660-c6453930e241",
-    "contains": "plua15z",
+    "url": "/api/v1/crm-workflows/5a4c9370-8b43-4b09-88fd-32d9d6f57c96",
+    "contains": "95gqhzz",
     "bytes": 126
    },
    "shots": {
@@ -165,14 +165,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 3439,
+   "ms": 3495,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 pmajvy3 round robin",
+    "2. fill \"Rule name\" = M52 95x4pmu round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"pmajvy3\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"95x4pmu\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -181,8 +181,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "pmajvy3",
-    "bytes": 511
+    "contains": "95x4pmu",
+    "bytes": 2041
    },
    "shots": {
     "before": "shots/SA-3/desktop-sw-before.jpg",
@@ -195,13 +195,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 21476,
+   "ms": 20955,
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 pqyuox3",
+    "2. fill \"Sequence name\" = M52 9ap9djz",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create sequence\"",
-    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"pqyuox3\""
+    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"9ap9djz\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/sequences"
@@ -210,8 +210,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "pqyuox3",
-    "bytes": 765
+    "contains": "9ap9djz",
+    "bytes": 2293
    },
    "shots": {
     "before": "shots/SA-1/desktop-tr-before.jpg",
@@ -228,12 +228,12 @@
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 21262,
+   "ms": 21127,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 prfgb41",
+    "2. fill \"New workflow name\" = M52 9b5gkpx",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/864d9d3b-a856-4274-b476-091912be562c contains \"prfgb41\""
+    "4. backend readback GET /api/v1/crm-workflows/bf410f5a-5ba0-4c59-8c1b-0f0e0da2760e contains \"9b5gkpx\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows"
@@ -241,8 +241,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/864d9d3b-a856-4274-b476-091912be562c",
-    "contains": "prfgb41",
+    "url": "/api/v1/crm-workflows/bf410f5a-5ba0-4c59-8c1b-0f0e0da2760e",
+    "contains": "9b5gkpx",
     "bytes": 126
    },
    "shots": {
@@ -259,14 +259,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 3378,
+   "ms": 3592,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 prvw4e8 round robin",
+    "2. fill \"Rule name\" = M52 9blsmpk round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"prvw4e8\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"9blsmpk\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -275,8 +275,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "prvw4e8",
-    "bytes": 766
+    "contains": "9blsmpk",
+    "bytes": 2296
    },
    "shots": {
     "before": "shots/SA-3/desktop-tr-before.jpg",
@@ -289,13 +289,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 20527,
+   "ms": 21553,
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 pwdc1vv",
+    "2. fill \"Sequence name\" = M52 9g8a5mc",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create sequence\"",
-    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"pwdc1vv\""
+    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"9g8a5mc\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/sequences"
@@ -304,8 +304,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "pwdc1vv",
-    "bytes": 1017
+    "contains": "9g8a5mc",
+    "bytes": 2545
    },
    "shots": {
     "before": "shots/SA-1/mobile-en-before.jpg",
@@ -322,12 +322,12 @@
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 20712,
+   "ms": 21040,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 pwt7atx",
+    "2. fill \"New workflow name\" = M52 9goyk6h",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/4a3ba95b-5683-4295-b575-4410bfe6e143 contains \"pwt7atx\""
+    "4. backend readback GET /api/v1/crm-workflows/3cde690e-6db2-4014-92d8-4eac0bbef81f contains \"9goyk6h\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows"
@@ -335,8 +335,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/4a3ba95b-5683-4295-b575-4410bfe6e143",
-    "contains": "pwt7atx",
+    "url": "/api/v1/crm-workflows/3cde690e-6db2-4014-92d8-4eac0bbef81f",
+    "contains": "9goyk6h",
     "bytes": 126
    },
    "shots": {
@@ -353,14 +353,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 2944,
+   "ms": 3197,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 px97po2 round robin",
+    "2. fill \"Rule name\" = M52 9h58hho round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"px97po2\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"9h58hho\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -369,8 +369,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "px97po2",
-    "bytes": 1021
+    "contains": "9h58hho",
+    "bytes": 2551
    },
    "shots": {
     "before": "shots/SA-3/mobile-en-before.jpg",
@@ -383,13 +383,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 20758,
+   "ms": 20751,
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 q1npzyc",
+    "2. fill \"Sequence name\" = M52 9llb1wt",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create sequence\"",
-    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"q1npzyc\""
+    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"9llb1wt\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/sequences"
@@ -398,8 +398,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "q1npzyc",
-    "bytes": 1275
+    "contains": "9llb1wt",
+    "bytes": 2803
    },
    "shots": {
     "before": "shots/SA-1/mobile-sw-before.jpg",
@@ -416,12 +416,12 @@
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 21490,
+   "ms": 21709,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 q23rrix",
+    "2. fill \"New workflow name\" = M52 9m1cj2m",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/be07457c-0185-45a1-ad0e-27d2542efc34 contains \"q23rrix\""
+    "4. backend readback GET /api/v1/crm-workflows/0d1db6b8-a1d7-4bc0-86ae-4a67232145b5 contains \"9m1cj2m\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows"
@@ -429,8 +429,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/be07457c-0185-45a1-ad0e-27d2542efc34",
-    "contains": "q23rrix",
+    "url": "/api/v1/crm-workflows/0d1db6b8-a1d7-4bc0-86ae-4a67232145b5",
+    "contains": "9m1cj2m",
     "bytes": 126
    },
    "shots": {
@@ -447,14 +447,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 3362,
+   "ms": 3359,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 q2kdrm7 round robin",
+    "2. fill \"Rule name\" = M52 9mi4qf3 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"q2kdrm7\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"9mi4qf3\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -463,8 +463,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "q2kdrm7",
-    "bytes": 1276
+    "contains": "9mi4qf3",
+    "bytes": 2806
    },
    "shots": {
     "before": "shots/SA-3/mobile-sw-before.jpg",
@@ -477,13 +477,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 20860,
+   "ms": 20823,
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 q73z01i",
+    "2. fill \"Sequence name\" = M52 9r13nec",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create sequence\"",
-    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"q73z01i\""
+    "5. backend readback GET /api/v1/crm/sequences?limit=200 contains \"9r13nec\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/sequences"
@@ -492,8 +492,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "q73z01i",
-    "bytes": 1529
+    "contains": "9r13nec",
+    "bytes": 3057
    },
    "shots": {
     "before": "shots/SA-1/mobile-tr-before.jpg",
@@ -510,12 +510,12 @@
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 20820,
+   "ms": 21291,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 q7k3ozm",
+    "2. fill \"New workflow name\" = M52 9rh77iq",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/32fce4d4-ddaf-4a1c-ba34-6c0beba79403 contains \"q7k3ozm\""
+    "4. backend readback GET /api/v1/crm-workflows/8661c8d9-0ad5-4e04-9119-3f58ed151e9b contains \"9rh77iq\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows"
@@ -523,8 +523,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/32fce4d4-ddaf-4a1c-ba34-6c0beba79403",
-    "contains": "q7k3ozm",
+    "url": "/api/v1/crm-workflows/8661c8d9-0ad5-4e04-9119-3f58ed151e9b",
+    "contains": "9rh77iq",
     "bytes": 126
    },
    "shots": {
@@ -541,14 +541,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 3575,
+   "ms": 3807,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 q8075wl round robin",
+    "2. fill \"Rule name\" = M52 9rxoair round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"q8075wl\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"9rxoair\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -557,8 +557,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "q8075wl",
-    "bytes": 1531
+    "contains": "9rxoair",
+    "bytes": 3061
    },
    "shots": {
     "before": "shots/SA-3/mobile-tr-before.jpg",

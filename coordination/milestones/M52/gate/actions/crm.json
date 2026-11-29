@@ -1,13 +1,127 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-11-29T14:07:28.519Z",
+ "updated": "2026-11-29T20:11:13.161Z",
  "cells": {
+  "CRM-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "ms": 16049,
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 8yiht3w Duka",
+    "4. fill \"Contact Person\" = Amina 8yiht3w",
+    "5. fill \"Email\" = lead-8yiht3w@example.com",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Lead\"",
+    "8. backend readback GET /api/v1/crm/leads?limit=200 contains \"8yiht3w\"",
+    "9. open /dashboard/crm/leads",
+    "10. open row \"8yiht3w\"",
+    "11. click \"Convert to Opportunity\"",
+    "12. fill \"Expected Revenue\" = 5000",
+    "13. fill 1 required field(s) with synthetic values",
+    "14. click \"Convert\"",
+    "15. backend readback GET /api/v1/crm/records/973d26c4-ea7b-4cd5-aea0-d5d54db1a8a3 contains \"OPPORTUNITY\"",
+    "16. click \"Close Deal\"",
+    "17. click \"Mark as Won\"",
+    "18. fill 4 required field(s) with synthetic values",
+    "19. click \"Confirm Won\"",
+    "20. backend readback GET /api/v1/crm/records/973d26c4-ea7b-4cd5-aea0-d5d54db1a8a3 contains \"WON\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm/leads",
+    "200 POST /api/v1/crm/records/973d26c4-ea7b-4cd5-aea0-d5d54db1a8a3/convert-to-opportunity",
+    "200 POST /api/v1/crm/records/973d26c4-ea7b-4cd5-aea0-d5d54db1a8a3/close-won"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/crm/records/973d26c4-ea7b-4cd5-aea0-d5d54db1a8a3",
+    "contains": "WON",
+    "bytes": 1464
+   },
+   "shots": {
+    "before": "shots/CRM-1/desktop-en-before.jpg",
+    "after": "shots/CRM-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2a|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "ms": 3723,
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 8yuwvax field",
+    "5. click \"Next\"",
+    "6. click \"Next\"",
+    "7. click \"Create Field\"",
+    "8. backend readback GET /api/v1/custom-fields?limit=200 contains \"8yuwvax\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/custom-fields"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-fields?limit=200",
+    "contains": "8yuwvax",
+    "bytes": 4369
+   },
+   "shots": {
+    "before": "shots/CRM-2a/desktop-en-before.jpg",
+    "after": "shots/CRM-2a/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2b|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "ms": 20894,
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m528yxteet",
+    "4. fill \"Type label\" = M52 8yxteet",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial",
+    "7. click \"Create type\"",
+    "8. backend readback GET /api/v1/custom-objects/types?limit=200 contains \"m528yxteet\"",
+    "9. fill 0 required field(s) with synthetic values"
+   ],
+   "xhr": [
+    "201 POST /api/v1/custom-objects/types"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-objects/types?limit=200",
+    "contains": "m528yxteet",
+    "bytes": 1849
+   },
+   "shots": {
+    "before": "shots/CRM-2b/desktop-en-before.jpg",
+    "after": "shots/CRM-2b/desktop-en-after.jpg"
+   },
+   "notes": [
+    "soft step click + New: control \"+ New\" not found or disabled (Object type created. | )",
+    "soft step submit Save: control \"Save\" not found or disabled (Object type created. | )"
+   ]
+  },
   "CRM-5|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Bulk edit: temperature set on all listed leads at once",
-   "ms": 3865,
+   "ms": 2762,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. check \"Select all\"",
@@ -27,12 +141,162 @@
    },
    "notes": []
   },
+  "CRM-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "ms": 4703,
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup 8zg4kwg",
+    "3. fill \"E-mail\" = dup-8zg4kwg@example.com",
+    "4. click \"Add contact\"",
+    "5. fill \"Full name\" = M52 Dup 8zg4kwg",
+    "6. fill \"E-mail\" = dup2-8zg4kwg@example.com",
+    "7. click \"Add contact\"",
+    "8. open /dashboard/crm/duplicates",
+    "9. select \"Record type\" = Contacts",
+    "10. see text \"8zg4kwg\"",
+    "11. click \"Keep first @ 8zg4kwg\"",
+    "12. click \"Merge\"",
+    "13. API GET /api/v1/dedupe/merges -> 200 contains \"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm-contacts",
+    "201 POST /api/v1/crm-contacts",
+    "200 POST /api/v1/dedupe/preview",
+    "200 POST /api/v1/dedupe/merge"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-3/desktop-en-before.jpg",
+    "after": "shots/CRM-3/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "ms": 17134,
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 93tazx1 Duka",
+    "4. fill \"Contact Person\" = Amina 93tazx1",
+    "5. fill \"Email\" = lead-93tazx1@example.com",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Lead\"",
+    "8. backend readback GET /api/v1/crm/leads?limit=200 contains \"93tazx1\"",
+    "9. open /dashboard/crm/leads",
+    "10. open row \"93tazx1\"",
+    "11. click \"Convert to Opportunity\"",
+    "12. fill \"Expected Revenue\" = 5000",
+    "13. fill 1 required field(s) with synthetic values",
+    "14. click \"Convert\"",
+    "15. backend readback GET /api/v1/crm/records/740562d5-2560-4164-bfb4-70f87ab990c4 contains \"OPPORTUNITY\"",
+    "16. click \"Close Deal\"",
+    "17. click \"Mark as Won\"",
+    "18. fill 4 required field(s) with synthetic values",
+    "19. click \"Confirm Won\"",
+    "20. backend readback GET /api/v1/crm/records/740562d5-2560-4164-bfb4-70f87ab990c4 contains \"WON\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm/leads",
+    "200 POST /api/v1/crm/records/740562d5-2560-4164-bfb4-70f87ab990c4/convert-to-opportunity",
+    "200 POST /api/v1/crm/records/740562d5-2560-4164-bfb4-70f87ab990c4/close-won"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/crm/records/740562d5-2560-4164-bfb4-70f87ab990c4",
+    "contains": "WON",
+    "bytes": 1464
+   },
+   "shots": {
+    "before": "shots/CRM-1/desktop-sw-before.jpg",
+    "after": "shots/CRM-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2a|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "ms": 3845,
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 946k03m field",
+    "5. click \"Next\"",
+    "6. click \"Next\"",
+    "7. click \"Create Field\"",
+    "8. backend readback GET /api/v1/custom-fields?limit=200 contains \"946k03m\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/custom-fields"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-fields?limit=200",
+    "contains": "946k03m",
+    "bytes": 4993
+   },
+   "shots": {
+    "before": "shots/CRM-2a/desktop-sw-before.jpg",
+    "after": "shots/CRM-2a/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2b|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "ms": 20859,
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52949jwkk",
+    "4. fill \"Type label\" = M52 949jwkk",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial",
+    "7. click \"Create type\"",
+    "8. backend readback GET /api/v1/custom-objects/types?limit=200 contains \"m52949jwkk\"",
+    "9. fill 0 required field(s) with synthetic values"
+   ],
+   "xhr": [
+    "201 POST /api/v1/custom-objects/types"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-objects/types?limit=200",
+    "contains": "m52949jwkk",
+    "bytes": 2113
+   },
+   "shots": {
+    "before": "shots/CRM-2b/desktop-sw-before.jpg",
+    "after": "shots/CRM-2b/desktop-sw-after.jpg"
+   },
+   "notes": [
+    "soft step click + New: control \"+ New\" not found or disabled (Aina ya kitu imeundwa. | )",
+    "soft step submit Save: control \"Save\" not found or disabled (Aina ya kitu imeundwa. | )"
+   ]
+  },
   "CRM-5|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Bulk edit: temperature set on all listed leads at once",
-   "ms": 3773,
+   "ms": 3246,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. check \"Select all\"",
@@ -52,12 +316,162 @@
    },
    "notes": []
   },
+  "CRM-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "ms": 4834,
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup 94s7m9g",
+    "3. fill \"E-mail\" = dup-94s7m9g@example.com",
+    "4. click \"Add contact\"",
+    "5. fill \"Full name\" = M52 Dup 94s7m9g",
+    "6. fill \"E-mail\" = dup2-94s7m9g@example.com",
+    "7. click \"Add contact\"",
+    "8. open /dashboard/crm/duplicates",
+    "9. select \"Record type\" = Wawasiliani",
+    "10. see text \"94s7m9g\"",
+    "11. click \"Keep first @ 94s7m9g\"",
+    "12. click \"Merge\"",
+    "13. API GET /api/v1/dedupe/merges -> 200 contains \"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm-contacts",
+    "201 POST /api/v1/crm-contacts",
+    "200 POST /api/v1/dedupe/preview",
+    "200 POST /api/v1/dedupe/merge"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-3/desktop-sw-before.jpg",
+    "after": "shots/CRM-3/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "ms": 18687,
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 99fqztv Duka",
+    "4. fill \"Contact Person\" = Amina 99fqztv",
+    "5. fill \"Email\" = lead-99fqztv@example.com",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Lead\"",
+    "8. backend readback GET /api/v1/crm/leads?limit=200 contains \"99fqztv\"",
+    "9. open /dashboard/crm/leads",
+    "10. open row \"99fqztv\"",
+    "11. click \"Convert to Opportunity\"",
+    "12. fill \"Expected Revenue\" = 5000",
+    "13. fill 1 required field(s) with synthetic values",
+    "14. click \"Convert\"",
+    "15. backend readback GET /api/v1/crm/records/a4990234-68c8-4551-a1ba-e76fd064005e contains \"OPPORTUNITY\"",
+    "16. click \"Close Deal\"",
+    "17. click \"Mark as Won\"",
+    "18. fill 4 required field(s) with synthetic values",
+    "19. click \"Confirm Won\"",
+    "20. backend readback GET /api/v1/crm/records/a4990234-68c8-4551-a1ba-e76fd064005e contains \"WON\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm/leads",
+    "200 POST /api/v1/crm/records/a4990234-68c8-4551-a1ba-e76fd064005e/convert-to-opportunity",
+    "200 POST /api/v1/crm/records/a4990234-68c8-4551-a1ba-e76fd064005e/close-won"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/crm/records/a4990234-68c8-4551-a1ba-e76fd064005e",
+    "contains": "WON",
+    "bytes": 1464
+   },
+   "shots": {
+    "before": "shots/CRM-1/desktop-tr-before.jpg",
+    "after": "shots/CRM-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2a|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "ms": 4220,
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 99u7iar field",
+    "5. click \"Next\"",
+    "6. click \"Next\"",
+    "7. click \"Create Field\"",
+    "8. backend readback GET /api/v1/custom-fields?limit=200 contains \"99u7iar\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/custom-fields"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-fields?limit=200",
+    "contains": "99u7iar",
+    "bytes": 5617
+   },
+   "shots": {
+    "before": "shots/CRM-2a/desktop-tr-before.jpg",
+    "after": "shots/CRM-2a/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2b|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "ms": 20718,
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m5299xhzc6",
+    "4. fill \"Type label\" = M52 99xhzc6",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial",
+    "7. click \"Create type\"",
+    "8. backend readback GET /api/v1/custom-objects/types?limit=200 contains \"m5299xhzc6\"",
+    "9. fill 0 required field(s) with synthetic values"
+   ],
+   "xhr": [
+    "201 POST /api/v1/custom-objects/types"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-objects/types?limit=200",
+    "contains": "m5299xhzc6",
+    "bytes": 2377
+   },
+   "shots": {
+    "before": "shots/CRM-2b/desktop-tr-before.jpg",
+    "after": "shots/CRM-2b/desktop-tr-after.jpg"
+   },
+   "notes": [
+    "soft step click + New: control \"+ New\" not found or disabled (Nesne türü oluşturuldu. | )",
+    "soft step submit Save: control \"Save\" not found or disabled (Nesne türü oluşturuldu. | )"
+   ]
+  },
   "CRM-5|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Bulk edit: temperature set on all listed leads at once",
-   "ms": 4271,
+   "ms": 3244,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. check \"Select all\"",
@@ -77,12 +491,162 @@
    },
    "notes": []
   },
+  "CRM-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "ms": 5519,
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup 9ag21bc",
+    "3. fill \"E-mail\" = dup-9ag21bc@example.com",
+    "4. click \"Add contact\"",
+    "5. fill \"Full name\" = M52 Dup 9ag21bc",
+    "6. fill \"E-mail\" = dup2-9ag21bc@example.com",
+    "7. click \"Add contact\"",
+    "8. open /dashboard/crm/duplicates",
+    "9. select \"Record type\" = Kişiler",
+    "10. see text \"9ag21bc\"",
+    "11. click \"Keep first @ 9ag21bc\"",
+    "12. click \"Merge\"",
+    "13. API GET /api/v1/dedupe/merges -> 200 contains \"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm-contacts",
+    "201 POST /api/v1/crm-contacts",
+    "200 POST /api/v1/dedupe/preview",
+    "200 POST /api/v1/dedupe/merge"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-3/desktop-tr-before.jpg",
+    "after": "shots/CRM-3/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "ms": 17324,
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 9f13j4i Duka",
+    "4. fill \"Contact Person\" = Amina 9f13j4i",
+    "5. fill \"Email\" = lead-9f13j4i@example.com",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Lead\"",
+    "8. backend readback GET /api/v1/crm/leads?limit=200 contains \"9f13j4i\"",
+    "9. open /dashboard/crm/leads",
+    "10. open row \"9f13j4i\"",
+    "11. click \"Convert to Opportunity\"",
+    "12. fill \"Expected Revenue\" = 5000",
+    "13. fill 1 required field(s) with synthetic values",
+    "14. click \"Convert\"",
+    "15. backend readback GET /api/v1/crm/records/d03bed3b-0d6a-4a59-ba38-1a0191f026f5 contains \"OPPORTUNITY\"",
+    "16. click \"Close Deal\"",
+    "17. click \"Mark as Won\"",
+    "18. fill 4 required field(s) with synthetic values",
+    "19. click \"Confirm Won\"",
+    "20. backend readback GET /api/v1/crm/records/d03bed3b-0d6a-4a59-ba38-1a0191f026f5 contains \"WON\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm/leads",
+    "200 POST /api/v1/crm/records/d03bed3b-0d6a-4a59-ba38-1a0191f026f5/convert-to-opportunity",
+    "200 POST /api/v1/crm/records/d03bed3b-0d6a-4a59-ba38-1a0191f026f5/close-won"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/crm/records/d03bed3b-0d6a-4a59-ba38-1a0191f026f5",
+    "contains": "WON",
+    "bytes": 1464
+   },
+   "shots": {
+    "before": "shots/CRM-1/mobile-en-before.jpg",
+    "after": "shots/CRM-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2a|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "ms": 4078,
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 9feidpj field",
+    "5. click \"Next\"",
+    "6. click \"Next\"",
+    "7. click \"Create Field\"",
+    "8. backend readback GET /api/v1/custom-fields?limit=200 contains \"9feidpj\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/custom-fields"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-fields?limit=200",
+    "contains": "9feidpj",
+    "bytes": 6241
+   },
+   "shots": {
+    "before": "shots/CRM-2a/mobile-en-before.jpg",
+    "after": "shots/CRM-2a/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2b|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "ms": 20877,
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m529fhpjal",
+    "4. fill \"Type label\" = M52 9fhpjal",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial",
+    "7. click \"Create type\"",
+    "8. backend readback GET /api/v1/custom-objects/types?limit=200 contains \"m529fhpjal\"",
+    "9. fill 0 required field(s) with synthetic values"
+   ],
+   "xhr": [
+    "201 POST /api/v1/custom-objects/types"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-objects/types?limit=200",
+    "contains": "m529fhpjal",
+    "bytes": 2641
+   },
+   "shots": {
+    "before": "shots/CRM-2b/mobile-en-before.jpg",
+    "after": "shots/CRM-2b/mobile-en-after.jpg"
+   },
+   "notes": [
+    "soft step click + New: control \"+ New\" not found or disabled (Object type created. | )",
+    "soft step submit Save: control \"Save\" not found or disabled (Object type created. | )"
+   ]
+  },
   "CRM-5|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Bulk edit: temperature set on all listed leads at once",
-   "ms": 3291,
+   "ms": 2888,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. check \"Select all\"",
@@ -102,12 +666,162 @@
    },
    "notes": []
   },
+  "CRM-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "ms": 4835,
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup 9g04bdb",
+    "3. fill \"E-mail\" = dup-9g04bdb@example.com",
+    "4. click \"Add contact\"",
+    "5. fill \"Full name\" = M52 Dup 9g04bdb",
+    "6. fill \"E-mail\" = dup2-9g04bdb@example.com",
+    "7. click \"Add contact\"",
+    "8. open /dashboard/crm/duplicates",
+    "9. select \"Record type\" = Contacts",
+    "10. see text \"9g04bdb\"",
+    "11. click \"Keep first @ 9g04bdb\"",
+    "12. click \"Merge\"",
+    "13. API GET /api/v1/dedupe/merges -> 200 contains \"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm-contacts",
+    "201 POST /api/v1/crm-contacts",
+    "200 POST /api/v1/dedupe/preview",
+    "200 POST /api/v1/dedupe/merge"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-3/mobile-en-before.jpg",
+    "after": "shots/CRM-3/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "ms": 16326,
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 9keq7gp Duka",
+    "4. fill \"Contact Person\" = Amina 9keq7gp",
+    "5. fill \"Email\" = lead-9keq7gp@example.com",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Lead\"",
+    "8. backend readback GET /api/v1/crm/leads?limit=200 contains \"9keq7gp\"",
+    "9. open /dashboard/crm/leads",
+    "10. open row \"9keq7gp\"",
+    "11. click \"Convert to Opportunity\"",
+    "12. fill \"Expected Revenue\" = 5000",
+    "13. fill 1 required field(s) with synthetic values",
+    "14. click \"Convert\"",
+    "15. backend readback GET /api/v1/crm/records/49616331-6a3f-4dcc-93b0-f3ef8bd58803 contains \"OPPORTUNITY\"",
+    "16. click \"Close Deal\"",
+    "17. click \"Mark as Won\"",
+    "18. fill 4 required field(s) with synthetic values",
+    "19. click \"Confirm Won\"",
+    "20. backend readback GET /api/v1/crm/records/49616331-6a3f-4dcc-93b0-f3ef8bd58803 contains \"WON\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm/leads",
+    "200 POST /api/v1/crm/records/49616331-6a3f-4dcc-93b0-f3ef8bd58803/convert-to-opportunity",
+    "200 POST /api/v1/crm/records/49616331-6a3f-4dcc-93b0-f3ef8bd58803/close-won"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/crm/records/49616331-6a3f-4dcc-93b0-f3ef8bd58803",
+    "contains": "WON",
+    "bytes": 1464
+   },
+   "shots": {
+    "before": "shots/CRM-1/mobile-sw-before.jpg",
+    "after": "shots/CRM-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2a|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "ms": 3791,
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 9krcsji field",
+    "5. click \"Next\"",
+    "6. click \"Next\"",
+    "7. click \"Create Field\"",
+    "8. backend readback GET /api/v1/custom-fields?limit=200 contains \"9krcsji\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/custom-fields"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-fields?limit=200",
+    "contains": "9krcsji",
+    "bytes": 6865
+   },
+   "shots": {
+    "before": "shots/CRM-2a/mobile-sw-before.jpg",
+    "after": "shots/CRM-2a/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2b|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "ms": 21599,
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m529kubcqt",
+    "4. fill \"Type label\" = M52 9kubcqt",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial",
+    "7. click \"Create type\"",
+    "8. backend readback GET /api/v1/custom-objects/types?limit=200 contains \"m529kubcqt\"",
+    "9. fill 0 required field(s) with synthetic values"
+   ],
+   "xhr": [
+    "201 POST /api/v1/custom-objects/types"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-objects/types?limit=200",
+    "contains": "m529kubcqt",
+    "bytes": 2905
+   },
+   "shots": {
+    "before": "shots/CRM-2b/mobile-sw-before.jpg",
+    "after": "shots/CRM-2b/mobile-sw-after.jpg"
+   },
+   "notes": [
+    "soft step click + New: control \"+ New\" not found or disabled (Aina ya kitu imeundwa. | )",
+    "soft step submit Save: control \"Save\" not found or disabled (Aina ya kitu imeundwa. | )"
+   ]
+  },
   "CRM-5|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Bulk edit: temperature set on all listed leads at once",
-   "ms": 5718,
+   "ms": 2978,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. check \"Select all\"",
@@ -127,12 +841,162 @@
    },
    "notes": []
   },
+  "CRM-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "ms": 4829,
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup 9ldc5a2",
+    "3. fill \"E-mail\" = dup-9ldc5a2@example.com",
+    "4. click \"Add contact\"",
+    "5. fill \"Full name\" = M52 Dup 9ldc5a2",
+    "6. fill \"E-mail\" = dup2-9ldc5a2@example.com",
+    "7. click \"Add contact\"",
+    "8. open /dashboard/crm/duplicates",
+    "9. select \"Record type\" = Wawasiliani",
+    "10. see text \"9ldc5a2\"",
+    "11. click \"Keep first @ 9ldc5a2\"",
+    "12. click \"Merge\"",
+    "13. API GET /api/v1/dedupe/merges -> 200 contains \"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm-contacts",
+    "201 POST /api/v1/crm-contacts",
+    "200 POST /api/v1/dedupe/preview",
+    "200 POST /api/v1/dedupe/merge"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-3/mobile-sw-before.jpg",
+    "after": "shots/CRM-3/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "ms": 16324,
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 9pufpbs Duka",
+    "4. fill \"Contact Person\" = Amina 9pufpbs",
+    "5. fill \"Email\" = lead-9pufpbs@example.com",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Lead\"",
+    "8. backend readback GET /api/v1/crm/leads?limit=200 contains \"9pufpbs\"",
+    "9. open /dashboard/crm/leads",
+    "10. open row \"9pufpbs\"",
+    "11. click \"Convert to Opportunity\"",
+    "12. fill \"Expected Revenue\" = 5000",
+    "13. fill 1 required field(s) with synthetic values",
+    "14. click \"Convert\"",
+    "15. backend readback GET /api/v1/crm/records/4b2248cc-904b-4efb-bb07-ceb2b8b38d3b contains \"OPPORTUNITY\"",
+    "16. click \"Close Deal\"",
+    "17. click \"Mark as Won\"",
+    "18. fill 4 required field(s) with synthetic values",
+    "19. click \"Confirm Won\"",
+    "20. backend readback GET /api/v1/crm/records/4b2248cc-904b-4efb-bb07-ceb2b8b38d3b contains \"WON\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm/leads",
+    "200 POST /api/v1/crm/records/4b2248cc-904b-4efb-bb07-ceb2b8b38d3b/convert-to-opportunity",
+    "200 POST /api/v1/crm/records/4b2248cc-904b-4efb-bb07-ceb2b8b38d3b/close-won"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/crm/records/4b2248cc-904b-4efb-bb07-ceb2b8b38d3b",
+    "contains": "WON",
+    "bytes": 1464
+   },
+   "shots": {
+    "before": "shots/CRM-1/mobile-tr-before.jpg",
+    "after": "shots/CRM-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2a|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "ms": 3998,
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 9q726z2 field",
+    "5. click \"Next\"",
+    "6. click \"Next\"",
+    "7. click \"Create Field\"",
+    "8. backend readback GET /api/v1/custom-fields?limit=200 contains \"9q726z2\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/custom-fields"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-fields?limit=200",
+    "contains": "9q726z2",
+    "bytes": 7489
+   },
+   "shots": {
+    "before": "shots/CRM-2a/mobile-tr-before.jpg",
+    "after": "shots/CRM-2a/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-2b|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "ms": 20866,
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m529qa6fpm",
+    "4. fill \"Type label\" = M52 9qa6fpm",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial",
+    "7. click \"Create type\"",
+    "8. backend readback GET /api/v1/custom-objects/types?limit=200 contains \"m529qa6fpm\"",
+    "9. fill 0 required field(s) with synthetic values"
+   ],
+   "xhr": [
+    "201 POST /api/v1/custom-objects/types"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/custom-objects/types?limit=200",
+    "contains": "m529qa6fpm",
+    "bytes": 3169
+   },
+   "shots": {
+    "before": "shots/CRM-2b/mobile-tr-before.jpg",
+    "after": "shots/CRM-2b/mobile-tr-after.jpg"
+   },
+   "notes": [
+    "soft step click + New: control \"+ New\" not found or disabled (Nesne türü oluşturuldu. | )",
+    "soft step submit Save: control \"Save\" not found or disabled (Nesne türü oluşturuldu. | )"
+   ]
+  },
   "CRM-5|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Bulk edit: temperature set on all listed leads at once",
-   "ms": 4336,
+   "ms": 3711,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. check \"Select all\"",
@@ -149,6 +1013,42 @@
    "shots": {
     "before": "shots/CRM-5/mobile-tr-before.jpg",
     "after": "shots/CRM-5/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-3|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "ms": 4834,
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup 9qt7cqw",
+    "3. fill \"E-mail\" = dup-9qt7cqw@example.com",
+    "4. click \"Add contact\"",
+    "5. fill \"Full name\" = M52 Dup 9qt7cqw",
+    "6. fill \"E-mail\" = dup2-9qt7cqw@example.com",
+    "7. click \"Add contact\"",
+    "8. open /dashboard/crm/duplicates",
+    "9. select \"Record type\" = Kişiler",
+    "10. see text \"9qt7cqw\"",
+    "11. click \"Keep first @ 9qt7cqw\"",
+    "12. click \"Merge\"",
+    "13. API GET /api/v1/dedupe/merges -> 200 contains \"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/crm-contacts",
+    "201 POST /api/v1/crm-contacts",
+    "200 POST /api/v1/dedupe/preview",
+    "200 POST /api/v1/dedupe/merge"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-3/mobile-tr-before.jpg",
+    "after": "shots/CRM-3/mobile-tr-after.jpg"
    },
    "notes": []
   }

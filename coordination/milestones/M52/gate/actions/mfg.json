@@ -1,24 +1,24 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-11-29T11:03:51.340Z",
+ "updated": "2026-11-29T20:11:13.165Z",
  "cells": {
   "MF-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Work order created",
-   "ms": 3789,
+   "ms": 3166,
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-piiryyy",
+    "3. fill \"Order No *\" = M52-WO-927tff0",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2590-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2590-03-04T17:00",
+    "7. fill \"Scheduled Start *\" = 2592-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2592-03-04T17:00",
     "9. click \"Create Order\"",
-    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-piiryyy\""
+    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-927tff0\""
    ],
    "xhr": [
     "201 POST /api/v1/production/orders/"
@@ -27,8 +27,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/production/orders",
-    "contains": "M52-WO-piiryyy",
-    "bytes": 837
+    "contains": "M52-WO-927tff0",
+    "bytes": 5853
    },
    "shots": {
     "before": "shots/MF-1/desktop-en-before.jpg",
@@ -41,7 +41,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "MRP run produces suggestions",
-   "ms": 4223,
+   "ms": 3421,
    "click_log": [
     "1. open /dashboard/mrp/run",
     "2. click \"Run|Start|Calculate\"",
@@ -65,18 +65,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Work order created",
-   "ms": 4017,
+   "ms": 3836,
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-po37k4h",
+    "3. fill \"Order No *\" = M52-WO-97nyxzw",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2645-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2645-03-04T17:00",
+    "7. fill \"Scheduled Start *\" = 2288-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2288-03-04T17:00",
     "9. click \"Create Order\"",
-    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-po37k4h\""
+    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-97nyxzw\""
    ],
    "xhr": [
     "201 POST /api/v1/production/orders/"
@@ -85,8 +85,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/production/orders",
-    "contains": "M52-WO-po37k4h",
-    "bytes": 1673
+    "contains": "M52-WO-97nyxzw",
+    "bytes": 6689
    },
    "shots": {
     "before": "shots/MF-1/desktop-sw-before.jpg",
@@ -99,7 +99,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "MRP run produces suggestions",
-   "ms": 3512,
+   "ms": 3533,
    "click_log": [
     "1. open /dashboard/mrp/run",
     "2. click \"Run|Start|Calculate\"",
@@ -123,18 +123,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Work order created",
-   "ms": 4145,
+   "ms": 3551,
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-ptlaapt",
+    "3. fill \"Order No *\" = M52-WO-9dcq5gc",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2389-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2389-03-04T17:00",
+    "7. fill \"Scheduled Start *\" = 2128-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2128-03-04T17:00",
     "9. click \"Create Order\"",
-    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-ptlaapt\""
+    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-9dcq5gc\""
    ],
    "xhr": [
     "201 POST /api/v1/production/orders/"
@@ -143,8 +143,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/production/orders",
-    "contains": "M52-WO-ptlaapt",
-    "bytes": 2509
+    "contains": "M52-WO-9dcq5gc",
+    "bytes": 7525
    },
    "shots": {
     "before": "shots/MF-1/desktop-tr-before.jpg",
@@ -157,7 +157,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "MRP run produces suggestions",
-   "ms": 3172,
+   "ms": 3036,
    "click_log": [
     "1. open /dashboard/mrp/run",
     "2. click \"Run|Start|Calculate\"",
@@ -181,18 +181,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Work order created",
-   "ms": 3113,
+   "ms": 3443,
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-pyx99wd",
+    "3. fill \"Order No *\" = M52-WO-9itoxft",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2545-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2545-03-04T17:00",
+    "7. fill \"Scheduled Start *\" = 2237-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2237-03-04T17:00",
     "9. click \"Create Order\"",
-    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-pyx99wd\""
+    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-9itoxft\""
    ],
    "xhr": [
     "201 POST /api/v1/production/orders/"
@@ -201,8 +201,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/production/orders",
-    "contains": "M52-WO-pyx99wd",
-    "bytes": 3345
+    "contains": "M52-WO-9itoxft",
+    "bytes": 8361
    },
    "shots": {
     "before": "shots/MF-1/mobile-en-before.jpg",
@@ -215,7 +215,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "MRP run produces suggestions",
-   "ms": 2818,
+   "ms": 2908,
    "click_log": [
     "1. open /dashboard/mrp/run",
     "2. click \"Run|Start|Calculate\"",
@@ -239,18 +239,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Work order created",
-   "ms": 3497,
+   "ms": 3993,
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-q4aq9bz",
+    "3. fill \"Order No *\" = M52-WO-9o7er0k",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2451-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2451-03-04T17:00",
+    "7. fill \"Scheduled Start *\" = 2456-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2456-03-04T17:00",
     "9. click \"Create Order\"",
-    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-q4aq9bz\""
+    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-9o7er0k\""
    ],
    "xhr": [
     "201 POST /api/v1/production/orders/"
@@ -259,8 +259,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/production/orders",
-    "contains": "M52-WO-q4aq9bz",
-    "bytes": 4181
+    "contains": "M52-WO-9o7er0k",
+    "bytes": 9197
    },
    "shots": {
     "before": "shots/MF-1/mobile-sw-before.jpg",
@@ -273,7 +273,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "MRP run produces suggestions",
-   "ms": 3822,
+   "ms": 3040,
    "click_log": [
     "1. open /dashboard/mrp/run",
     "2. click \"Run|Start|Calculate\"",
@@ -297,18 +297,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Work order created",
-   "ms": 3513,
+   "ms": 3498,
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-q9pvwwu",
+    "3. fill \"Order No *\" = M52-WO-9tnb5q2",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2610-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2610-03-04T17:00",
+    "7. fill \"Scheduled Start *\" = 2830-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2830-03-04T17:00",
     "9. click \"Create Order\"",
-    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-q9pvwwu\""
+    "10. backend readback GET /api/v1/production/orders contains \"M52-WO-9tnb5q2\""
    ],
    "xhr": [
     "201 POST /api/v1/production/orders/"
@@ -317,8 +317,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/production/orders",
-    "contains": "M52-WO-q9pvwwu",
-    "bytes": 5017
+    "contains": "M52-WO-9tnb5q2",
+    "bytes": 10033
    },
    "shots": {
     "before": "shots/MF-1/mobile-tr-before.jpg",
@@ -331,7 +331,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "MRP run produces suggestions",
-   "ms": 3020,
+   "ms": 3619,
    "click_log": [
     "1. open /dashboard/mrp/run",
     "2. click \"Run|Start|Calculate\"",

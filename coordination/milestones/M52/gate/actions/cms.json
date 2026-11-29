@@ -1,32 +1,32 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-11-29T11:03:51.339Z",
+ "updated": "2026-11-29T20:11:13.165Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 28146,
+   "ms": 27370,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 phv99vl refill guide",
+    "2. fill \"New page title\" = M52 91l4yhe refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-phv99vl",
+    "5. fill \"Slug\" = m52-91l4yhe",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/d9bb6c07-98d0-4b05-87b1-c524353dd688?limit=200 contains \"m52-phv99vl\"",
+    "7. backend readback GET /api/v1/cms/pages/f29126ab-7008-4988-add1-2ece98ab3e6b?limit=200 contains \"m52-91l4yhe\"",
     "8. click \"Publish\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/d9bb6c07-98d0-4b05-87b1-c524353dd688"
+    "200 PATCH /api/v1/cms/pages/f29126ab-7008-4988-add1-2ece98ab3e6b"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/d9bb6c07-98d0-4b05-87b1-c524353dd688?limit=200",
-    "contains": "m52-phv99vl",
+    "url": "/api/v1/cms/pages/f29126ab-7008-4988-add1-2ece98ab3e6b?limit=200",
+    "contains": "m52-91l4yhe",
     "bytes": 697
    },
    "shots": {
@@ -42,7 +42,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2232,
+   "ms": 1947,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -50,7 +50,7 @@
     "4. see text \"checks met\""
    ],
    "xhr": [
-    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+    "200 GET /api/v1/cms/pages/356c45ec-7974-4e87-85c4-09bbd4fb12e8/aeo-audit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -66,26 +66,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 28616,
+   "ms": 28171,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 pnexr7e refill guide",
+    "2. fill \"New page title\" = M52 96zz3wu refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-pnexr7e",
+    "5. fill \"Slug\" = m52-96zz3wu",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/1e5343a4-99d2-4f61-89e5-d873274b9eea?limit=200 contains \"m52-pnexr7e\"",
+    "7. backend readback GET /api/v1/cms/pages/050caafb-3e08-4d88-bf9c-71419d150dc0?limit=200 contains \"m52-96zz3wu\"",
     "8. click \"Publish\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/1e5343a4-99d2-4f61-89e5-d873274b9eea"
+    "200 PATCH /api/v1/cms/pages/050caafb-3e08-4d88-bf9c-71419d150dc0"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/1e5343a4-99d2-4f61-89e5-d873274b9eea?limit=200",
-    "contains": "m52-pnexr7e",
+    "url": "/api/v1/cms/pages/050caafb-3e08-4d88-bf9c-71419d150dc0?limit=200",
+    "contains": "m52-96zz3wu",
     "bytes": 697
    },
    "shots": {
@@ -101,7 +101,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2741,
+   "ms": 2825,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -109,7 +109,7 @@
     "4. see text \"checks met\""
    ],
    "xhr": [
-    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+    "200 GET /api/v1/cms/pages/356c45ec-7974-4e87-85c4-09bbd4fb12e8/aeo-audit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -125,26 +125,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27540,
+   "ms": 28350,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 psxxzti refill guide",
+    "2. fill \"New page title\" = M52 9cozvqp refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-psxxzti",
+    "5. fill \"Slug\" = m52-9cozvqp",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/b5eedede-4ded-4fc4-8be9-bcb3c904045f?limit=200 contains \"m52-psxxzti\"",
+    "7. backend readback GET /api/v1/cms/pages/46ee6aaa-280c-46d3-b227-dadb0a782e33?limit=200 contains \"m52-9cozvqp\"",
     "8. click \"Publish\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/b5eedede-4ded-4fc4-8be9-bcb3c904045f"
+    "200 PATCH /api/v1/cms/pages/46ee6aaa-280c-46d3-b227-dadb0a782e33"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/b5eedede-4ded-4fc4-8be9-bcb3c904045f?limit=200",
-    "contains": "m52-psxxzti",
+    "url": "/api/v1/cms/pages/46ee6aaa-280c-46d3-b227-dadb0a782e33?limit=200",
+    "contains": "m52-9cozvqp",
     "bytes": 697
    },
    "shots": {
@@ -160,7 +160,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2612,
+   "ms": 2318,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -168,7 +168,7 @@
     "4. see text \"checks met\""
    ],
    "xhr": [
-    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+    "200 GET /api/v1/cms/pages/356c45ec-7974-4e87-85c4-09bbd4fb12e8/aeo-audit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -184,26 +184,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27475,
+   "ms": 27389,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 pyaeko6 refill guide",
+    "2. fill \"New page title\" = M52 9i6yxlm refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-pyaeko6",
+    "5. fill \"Slug\" = m52-9i6yxlm",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/3375237a-c1da-433f-b232-c5c730ed836f?limit=200 contains \"m52-pyaeko6\"",
+    "7. backend readback GET /api/v1/cms/pages/dcea7cfa-b9a1-4285-9e78-112376d0968f?limit=200 contains \"m52-9i6yxlm\"",
     "8. click \"Publish\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/3375237a-c1da-433f-b232-c5c730ed836f"
+    "200 PATCH /api/v1/cms/pages/dcea7cfa-b9a1-4285-9e78-112376d0968f"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/3375237a-c1da-433f-b232-c5c730ed836f?limit=200",
-    "contains": "m52-pyaeko6",
+    "url": "/api/v1/cms/pages/dcea7cfa-b9a1-4285-9e78-112376d0968f?limit=200",
+    "contains": "m52-9i6yxlm",
     "bytes": 697
    },
    "shots": {
@@ -219,7 +219,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2062,
+   "ms": 1974,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -227,7 +227,7 @@
     "4. see text \"checks met\""
    ],
    "xhr": [
-    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+    "200 GET /api/v1/cms/pages/356c45ec-7974-4e87-85c4-09bbd4fb12e8/aeo-audit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -243,26 +243,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27936,
+   "ms": 27745,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 q3n4dhj refill guide",
+    "2. fill \"New page title\" = M52 9njxqmf refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-q3n4dhj",
+    "5. fill \"Slug\" = m52-9njxqmf",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/754a1a2e-a683-4ec2-8f6c-e4ed04eb9c36?limit=200 contains \"m52-q3n4dhj\"",
+    "7. backend readback GET /api/v1/cms/pages/bf794ffb-f1d4-4dd7-8d5e-3d57667af5c2?limit=200 contains \"m52-9njxqmf\"",
     "8. click \"Publish\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/754a1a2e-a683-4ec2-8f6c-e4ed04eb9c36"
+    "200 PATCH /api/v1/cms/pages/bf794ffb-f1d4-4dd7-8d5e-3d57667af5c2"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/754a1a2e-a683-4ec2-8f6c-e4ed04eb9c36?limit=200",
-    "contains": "m52-q3n4dhj",
+    "url": "/api/v1/cms/pages/bf794ffb-f1d4-4dd7-8d5e-3d57667af5c2?limit=200",
+    "contains": "m52-9njxqmf",
     "bytes": 697
    },
    "shots": {
@@ -278,7 +278,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2577,
+   "ms": 2594,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -286,7 +286,7 @@
     "4. see text \"checks met\""
    ],
    "xhr": [
-    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+    "200 GET /api/v1/cms/pages/356c45ec-7974-4e87-85c4-09bbd4fb12e8/aeo-audit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -302,26 +302,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27525,
+   "ms": 27572,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 q92ljxj refill guide",
+    "2. fill \"New page title\" = M52 9szzxu1 refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-q92ljxj",
+    "5. fill \"Slug\" = m52-9szzxu1",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/440faccf-abdf-4084-9ec6-76a6150699cf?limit=200 contains \"m52-q92ljxj\"",
+    "7. backend readback GET /api/v1/cms/pages/0207b812-697e-40e1-a79e-4ed0ec23638f?limit=200 contains \"m52-9szzxu1\"",
     "8. click \"Publish\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/440faccf-abdf-4084-9ec6-76a6150699cf"
+    "200 PATCH /api/v1/cms/pages/0207b812-697e-40e1-a79e-4ed0ec23638f"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/440faccf-abdf-4084-9ec6-76a6150699cf?limit=200",
-    "contains": "m52-q92ljxj",
+    "url": "/api/v1/cms/pages/0207b812-697e-40e1-a79e-4ed0ec23638f?limit=200",
+    "contains": "m52-9szzxu1",
     "bytes": 697
    },
    "shots": {
@@ -337,7 +337,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2563,
+   "ms": 2555,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -345,7 +345,7 @@
     "4. see text \"checks met\""
    ],
    "xhr": [
-    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+    "200 GET /api/v1/cms/pages/356c45ec-7974-4e87-85c4-09bbd4fb12e8/aeo-audit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],

@@ -1,0 +1,90 @@
+{
+ "category": "4.14 Stock / warehouse",
+ "updated": "2026-11-29T14:03:55.231Z",
+ "cells": {
+  "WH-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WH-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "WH-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "url": "/dashboard/traceability/backward",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WH-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ]
+  },
+  "WH-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WH-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "WH-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "url": "/dashboard/traceability/backward",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WH-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ]
+  }
+ }
+}

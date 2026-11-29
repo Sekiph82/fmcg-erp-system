@@ -1,0 +1,753 @@
+{
+ "category": "4.1 Core CRM",
+ "updated": "2026-11-29T20:20:32.814Z",
+ "cells": {
+  "CRM-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 wn8wy8m Duka",
+    "4. fill \"Contact Person\" = Amina wn8wy8m",
+    "5. fill \"Email\" = lead-wn8wy8m@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 wncxr4y field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52wngvbej",
+    "4. fill \"Type label\" = M52 wngvbej",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup wnmvu4f",
+    "3. fill \"E-mail\" = dup-wnmvu4f@example.com"
+   ]
+  },
+  "CRM-1|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 9yl1n9e Duka",
+    "4. fill \"Contact Person\" = Amina 9yl1n9e",
+    "5. fill \"Email\" = lead-9yl1n9e@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 9yo06ou field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m529ys0omj",
+    "4. fill \"Type label\" = M52 9ys0omj",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup 9ywi9qa",
+    "3. fill \"E-mail\" = dup-9ywi9qa@example.com"
+   ]
+  },
+  "CRM-1|desktop.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 a4enef9 Duka",
+    "4. fill \"Contact Person\" = Amina a4enef9",
+    "5. fill \"Email\" = lead-a4enef9@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|desktop.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 a4i2f26 field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|desktop.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52a4ligto",
+    "4. fill \"Type label\" = M52 a4ligto",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|desktop.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|desktop.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup a4q1x8w",
+    "3. fill \"E-mail\" = dup-a4q1x8w@example.com"
+   ]
+  },
+  "CRM-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 wq01067 Duka",
+    "4. fill \"Contact Person\" = Amina wq01067",
+    "5. fill \"Email\" = lead-wq01067@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 wq3kybl field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52wq8ifa5",
+    "4. fill \"Type label\" = M52 wq8ifa5",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup wqdl9vc",
+    "3. fill \"E-mail\" = dup-wqdl9vc@example.com"
+   ]
+  },
+  "CRM-1|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 a10xwyg Duka",
+    "4. fill \"Contact Person\" = Amina a10xwyg",
+    "5. fill \"Email\" = lead-a10xwyg@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 a13osdu field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52a176o92",
+    "4. fill \"Type label\" = M52 a176o92",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup a1bjn3u",
+    "3. fill \"E-mail\" = dup-a1bjn3u@example.com"
+   ]
+  },
+  "CRM-1|mobile.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 a6uhj5y Duka",
+    "4. fill \"Contact Person\" = Amina a6uhj5y",
+    "5. fill \"Email\" = lead-a6uhj5y@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 a6x8d1d field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|mobile.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52a71at25",
+    "4. fill \"Type label\" = M52 a71at25",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|mobile.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup a75im1e",
+    "3. fill \"E-mail\" = dup-a75im1e@example.com"
+   ]
+  }
+ }
+}

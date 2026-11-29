@@ -1,0 +1,450 @@
+{
+ "category": "4.17 Logistics / field",
+ "updated": "2026-11-29T20:20:32.813Z",
+ "cells": {
+  "LG-1c|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "collector",
+   "flow": "Collector: record a collection against an open invoice",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1c/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. select \"Invoice\" = M52-INV-0001 · due 2026-11-29 · USD 3,360",
+    "4. select \"Payment method\" = Cash",
+    "5. fill \"Amount\" = 1",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "LG-1c|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "collector",
+   "flow": "Collector: record a collection against an open invoice",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1c/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360",
+    "4. select \"Payment method\" = Fedha Taslimu",
+    "5. fill \"Amount\" = 1",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "LG-1c|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "collector",
+   "flow": "Collector: record a collection against an open invoice",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1c/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-11-29 · USD 3,360",
+    "4. select \"Payment method\" = Nakit",
+    "5. fill \"Amount\" = 1",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "LG-1c|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "collector",
+   "flow": "Collector: record a collection against an open invoice",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1c/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. select \"Invoice\" = M52-INV-0001 · due 2026-11-29 · USD 3,360",
+    "4. select \"Payment method\" = Cash",
+    "5. fill \"Amount\" = 1",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "LG-1c|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "collector",
+   "flow": "Collector: record a collection against an open invoice",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1c/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360",
+    "4. select \"Payment method\" = Fedha Taslimu",
+    "5. fill \"Amount\" = 1",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "LG-1c|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "collector",
+   "flow": "Collector: record a collection against an open invoice",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1c/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-11-29 · USD 3,360",
+    "4. select \"Payment method\" = Nakit",
+    "5. fill \"Amount\" = 1",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "LG-1b|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "delivery_driver",
+   "flow": "Driver: start trip and prove delivery (signature, GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1b/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture reset: m52_reset_driver_trip.py",
+    "2. open /dashboard/field"
+   ]
+  },
+  "LG-1b|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "delivery_driver",
+   "flow": "Driver: start trip and prove delivery (signature, GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1b/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture reset: m52_reset_driver_trip.py",
+    "2. open /dashboard/field"
+   ]
+  },
+  "LG-1b|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "delivery_driver",
+   "flow": "Driver: start trip and prove delivery (signature, GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1b/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture reset: m52_reset_driver_trip.py",
+    "2. open /dashboard/field"
+   ]
+  },
+  "LG-1b|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "delivery_driver",
+   "flow": "Driver: start trip and prove delivery (signature, GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1b/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture reset: m52_reset_driver_trip.py",
+    "2. open /dashboard/field"
+   ]
+  },
+  "LG-1b|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "delivery_driver",
+   "flow": "Driver: start trip and prove delivery (signature, GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1b/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture reset: m52_reset_driver_trip.py",
+    "2. open /dashboard/field"
+   ]
+  },
+  "LG-1b|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "delivery_driver",
+   "flow": "Driver: start trip and prove delivery (signature, GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1b/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. fixture reset: m52_reset_driver_trip.py",
+    "2. open /dashboard/field"
+   ]
+  },
+  "LG-1a|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_rep_foot",
+   "flow": "Rep day: check in at a stop and save the visit (GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1a/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. click \"Check in\"",
+    "4. select \"Visit result\" = Visited, no order"
+   ]
+  },
+  "LG-1a|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_rep_foot",
+   "flow": "Rep day: check in at a stop and save the visit (GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1a/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. click \"Check in\"",
+    "4. select \"Visit result\" = Imetembelewa, hakuna agizo"
+   ]
+  },
+  "LG-1a|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_rep_foot",
+   "flow": "Rep day: check in at a stop and save the visit (GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1a/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. click \"Check in\"",
+    "4. select \"Visit result\" = Ziyaret edildi, sipariş yok"
+   ]
+  },
+  "LG-1a|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_rep_foot",
+   "flow": "Rep day: check in at a stop and save the visit (GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1a/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. click \"Check in\"",
+    "4. select \"Visit result\" = Visited, no order"
+   ]
+  },
+  "LG-1a|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_rep_foot",
+   "flow": "Rep day: check in at a stop and save the visit (GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1a/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. click \"Check in\"",
+    "4. select \"Visit result\" = Imetembelewa, hakuna agizo"
+   ]
+  },
+  "LG-1a|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_rep_foot",
+   "flow": "Rep day: check in at a stop and save the visit (GPS)",
+   "url": "/dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-1a/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/field",
+    "2. open row \"Mama Njeri\"",
+    "3. click \"Check in\"",
+    "4. select \"Visit result\" = Ziyaret edildi, sipariş yok"
+   ]
+  },
+  "LG-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal",
+    "2. fill \"Quantity of\" = 2"
+   ]
+  },
+  "LG-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal",
+    "2. fill \"Quantity of\" = 2"
+   ]
+  },
+  "LG-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal",
+    "2. fill \"Quantity of\" = 2"
+   ]
+  },
+  "LG-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal",
+    "2. fill \"Quantity of\" = 2"
+   ]
+  },
+  "LG-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal",
+    "2. fill \"Quantity of\" = 2"
+   ]
+  },
+  "LG-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal",
+    "2. fill \"Quantity of\" = 2"
+   ]
+  }
+ }
+}

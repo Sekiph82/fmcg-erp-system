@@ -1,0 +1,108 @@
+{
+ "mode": "a11y",
+ "at": "2026-11-29T20:15:58.255Z",
+ "viewports": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ "locales": [
+  "sw"
+ ],
+ "cell_status": {
+  "PASS": 88,
+  "BLOCKED": 16,
+  "FAIL": 44
+ },
+ "flows_scripted": [
+  "CRM-1",
+  "CRM-2a",
+  "CRM-2b",
+  "CRM-5",
+  "CRM-3",
+  "COM-2",
+  "COM-3",
+  "SA-1",
+  "SA-2",
+  "SA-3",
+  "MK-1",
+  "MK-3",
+  "MK-C",
+  "SV-1",
+  "SV-2",
+  "SV-3",
+  "AI-1",
+  "AI-2",
+  "FI-1",
+  "FI-3",
+  "CMS-1",
+  "CMS-2",
+  "MF-1",
+  "MF-2",
+  "WH-1",
+  "WH-2",
+  "QA-1",
+  "PR-1",
+  "LG-1a",
+  "LG-1b",
+  "LG-1c",
+  "LG-2",
+  "HR-1",
+  "HR-2",
+  "LM-1",
+  "LM-3",
+  "SE-1"
+ ],
+ "flows_delegated": [
+  "AD-1",
+  "AD-2",
+  "AD-3",
+  "AD-4",
+  "AU-1",
+  "AU-2",
+  "AU-3",
+  "SO-1",
+  "SO-2",
+  "SO-3"
+ ],
+ "flows_not_scripted": [
+  {
+   "id": "COM-1",
+   "reason": "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only."
+  },
+  {
+   "id": "MK-2",
+   "reason": "the unsubscribe token is minted per sent mail; it needs MK-1 to send through the Mailpit simulator, which this stack run does not start. Backend test only."
+  },
+  {
+   "id": "DI-1",
+   "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
+  },
+  {
+   "id": "DI-2",
+   "reason": "BigQuery writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
+  },
+  {
+   "id": "DI-3",
+   "reason": "pyarrow export writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
+  },
+  {
+   "id": "DI-4",
+   "reason": "Search Console writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
+  },
+  {
+   "id": "AI-6",
+   "reason": "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API."
+  },
+  {
+   "id": "FI-2",
+   "reason": "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests."
+  }
+ ],
+ "delegated_results": {}
+}

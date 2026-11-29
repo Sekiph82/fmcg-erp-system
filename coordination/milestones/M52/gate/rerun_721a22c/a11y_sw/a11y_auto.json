@@ -1,0 +1,258 @@
+{
+ "category": "4.3 Sales automation",
+ "updated": "2026-11-29T20:15:58.250Z",
+ "cells": {
+  "SA-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/sequences",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/sequences",
+    "2. fill \"Sequence name\" = M52 wnv13nj",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 wnx9k6a"
+   ]
+  },
+  "SA-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 wnzglw0 round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/sequences",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/sequences",
+    "2. fill \"Sequence name\" = M52 9z3ldnp",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 9z5si9w"
+   ]
+  },
+  "SA-3|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 9z7pgza round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/sequences",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/sequences",
+    "2. fill \"Sequence name\" = M52 wqlpk6f",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 wqo049z"
+   ]
+  },
+  "SA-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 wqq8brp round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/sequences",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/sequences",
+    "2. fill \"Sequence name\" = M52 a1iz8ql",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 a1l33j0"
+   ]
+  },
+  "SA-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 a1mynay round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  }
+ }
+}

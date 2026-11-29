@@ -1,0 +1,84 @@
+{
+ "category": "4.13 Manufacturing",
+ "updated": "2026-11-29T14:03:55.229Z",
+ "cells": {
+  "MF-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Work order created",
+   "url": "/dashboard/production?tab=orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/production/work-orders",
+    "2. click \"+ New Order\"",
+    "3. fill \"Order No *\" = M52-WO-woxbrgp",
+    "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
+    "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
+    "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
+    "7. fill \"Scheduled Start *\" = 2813-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2813-03-04T17:00"
+   ]
+  },
+  "MF-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "MRP run produces suggestions",
+   "url": "/dashboard/mrp/run",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/mrp/run"
+   ]
+  },
+  "MF-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Work order created",
+   "url": "/dashboard/production?tab=orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/production/work-orders",
+    "2. click \"+ New Order\"",
+    "3. fill \"Order No *\" = M52-WO-wro3d9s",
+    "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
+    "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
+    "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
+    "7. fill \"Scheduled Start *\" = 2756-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2756-03-04T17:00"
+   ]
+  },
+  "MF-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "MRP run produces suggestions",
+   "url": "/dashboard/mrp/run",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/mrp/run"
+   ]
+  }
+ }
+}

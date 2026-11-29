@@ -1,0 +1,21 @@
+{
+ "category": "4.5 Audience",
+ "updated": "2026-11-29T20:20:32.820Z",
+ "cells": {
+  "AU-1|*": {
+   "status": "DELEGATED",
+   "reason": "driven by social-ads-matrix.mjs --domain audience against the provider simulators (its cells are in results/social_ads); not run by this mode",
+   "flow": "Segment with member preview and count"
+  },
+  "AU-2|*": {
+   "status": "DELEGATED",
+   "reason": "driven by social-ads-matrix.mjs --domain audience against the provider simulators (its cells are in results/social_ads); not run by this mode",
+   "flow": "Customer-list sync with hashed members to the 4 providers"
+  },
+  "AU-3|*": {
+   "status": "DELEGATED",
+   "reason": "driven by social-ads-matrix.mjs --domain audience against the provider simulators (its cells are in results/social_ads); not run by this mode",
+   "flow": "Incremental add/remove and consent withdrawal"
+  }
+ }
+}

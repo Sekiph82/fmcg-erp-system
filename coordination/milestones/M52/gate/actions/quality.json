@@ -1,19 +1,19 @@
 {
  "category": "4.15 Quality",
- "updated": "2026-11-29T11:03:51.340Z",
+ "updated": "2026-11-29T20:11:13.167Z",
  "cells": {
   "QA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3125,
+   "ms": 3211,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"pivz6uy\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"92j805r\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -22,8 +22,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "pivz6uy",
-    "bytes": 836
+    "contains": "92j805r",
+    "bytes": 5850
    },
    "shots": {
     "before": "shots/QA-1/desktop-en-before.jpg",
@@ -36,13 +36,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 4152,
+   "ms": 3257,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"pogmgok\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"981bx9j\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -51,8 +51,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "pogmgok",
-    "bytes": 1676
+    "contains": "981bx9j",
+    "bytes": 6690
    },
    "shots": {
     "before": "shots/QA-1/desktop-sw-before.jpg",
@@ -65,13 +65,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2972,
+   "ms": 3073,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"ptxrrwe\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"9dp4igx\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -80,8 +80,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "ptxrrwe",
-    "bytes": 2508
+    "contains": "9dp4igx",
+    "bytes": 7522
    },
    "shots": {
     "before": "shots/QA-1/desktop-tr-before.jpg",
@@ -94,13 +94,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3082,
+   "ms": 2827,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"pz8svya\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"9j5fk0h\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -109,8 +109,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "pz8svya",
-    "bytes": 3343
+    "contains": "9j5fk0h",
+    "bytes": 8357
    },
    "shots": {
     "before": "shots/QA-1/mobile-en-before.jpg",
@@ -123,13 +123,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2976,
+   "ms": 2823,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"q4n6vy6\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"9ojk889\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -138,8 +138,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "q4n6vy6",
-    "bytes": 4183
+    "contains": "9ojk889",
+    "bytes": 9197
    },
    "shots": {
     "before": "shots/QA-1/mobile-sw-before.jpg",
@@ -152,13 +152,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 2929,
+   "ms": 2888,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"qa25mt8\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"9tzdhqj\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -167,8 +167,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "qa25mt8",
-    "bytes": 5015
+    "contains": "9tzdhqj",
+    "bytes": 10029
    },
    "shots": {
     "before": "shots/QA-1/mobile-tr-before.jpg",

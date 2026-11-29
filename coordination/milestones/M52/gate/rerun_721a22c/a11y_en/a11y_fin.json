@@ -1,0 +1,89 @@
+{
+ "category": "4.11 CPQ / finance",
+ "updated": "2026-11-29T14:03:55.226Z",
+ "cells": {
+  "FI-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "url": "/dashboard/esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/FI-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-wom8z80",
+    "4. fill \"Subject\" = Please sign M52 wom8z80",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion"
+   ]
+  },
+  "FI-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "url": "/dashboard/sales/orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/FI-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "FI-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "url": "/dashboard/esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/FI-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-wrd1u3g",
+    "4. fill \"Subject\" = Please sign M52 wrd1u3g",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion"
+   ]
+  },
+  "FI-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "url": "/dashboard/sales/orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/FI-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "FI-2|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests.",
+   "flow": "Card/hosted checkout through Pesapal/Flutterwave/M-Pesa simulators"
+  }
+ }
+}

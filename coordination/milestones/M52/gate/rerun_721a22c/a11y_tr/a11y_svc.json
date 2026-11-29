@@ -1,0 +1,342 @@
+{
+ "category": "4.8 Service",
+ "updated": "2026-11-29T20:20:32.816Z",
+ "cells": {
+  "SV-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 woa9yej leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = LOW",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 wocxjq0 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap wocxjq0"
+   ]
+  },
+  "SV-3|desktop.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "SV-1|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 9zh1ny0 leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Chini",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-2|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 9zjg3eh refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 9zjg3eh"
+   ]
+  },
+  "SV-3|desktop.sw": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "SV-1|desktop.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 a5av0o9 leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Düşük",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-2|desktop.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 a5d9jr2 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap a5d9jr2"
+   ]
+  },
+  "SV-3|desktop.tr": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "SV-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 wr0415p leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = LOW",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 wr3mofb refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap wr3mofb"
+   ]
+  },
+  "SV-3|mobile.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "SV-1|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 a1visk5 leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Chini",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-2|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 a1yc0qy refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap a1yc0qy"
+   ]
+  },
+  "SV-3|mobile.sw": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "SV-1|mobile.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 a7pjc17 leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Düşük",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-2|mobile.tr": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Bildirimler\"][aria-label=\"Bildirimler\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 a7rtd60 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap a7rtd60"
+   ]
+  },
+  "SV-3|mobile.tr": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  }
+ }
+}

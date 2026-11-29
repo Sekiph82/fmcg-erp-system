@@ -1,0 +1,22 @@
+{
+ "category": "4.19 Localization / mobile",
+ "updated": "2026-11-29T14:03:55.234Z",
+ "cells": {
+  "LM-1|desktop.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "LM-3|desktop.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "LM-1|mobile.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "LM-3|mobile.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  }
+ }
+}

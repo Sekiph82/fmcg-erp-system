@@ -1,0 +1,198 @@
+{
+ "category": "4.2 Sales / communication",
+ "updated": "2026-11-29T20:15:58.250Z",
+ "cells": {
+  "COM-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 wnp1sfk meeting",
+    "4. fill \"Date & Time *\" = 2404-03-04T10:00"
+   ]
+  },
+  "COM-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 wnrxu1b call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "COM-2|desktop.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".text-slate-500[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 9yyid9k meeting",
+    "4. fill \"Date & Time *\" = 2652-03-04T10:00"
+   ]
+  },
+  "COM-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 9z104yc call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "COM-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 wqfrjtc meeting",
+    "4. fill \"Date & Time *\" = 2660-03-04T10:00"
+   ]
+  },
+  "COM-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 wqil21e call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "COM-2|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 a1dh39j meeting",
+    "4. fill \"Date & Time *\" = 2427-03-04T10:00"
+   ]
+  },
+  "COM-3|mobile.sw": {
+   "status": "FAIL",
+   "reason": "1 serious/critical axe rule(s), 0 low-contrast control(s)",
+   "persona": "owner",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": [
+      ".hover\\:bg-white\\/10[title=\"Arifa\"][aria-label=\"Arifa\"] > .absolute.-top-0\\.5.-right-0\\.5"
+     ]
+    }
+   ],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 a1gdd5r call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "COM-1|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only.",
+   "flow": "Two-way mail sync (IMAP/SMTP, Gmail, Graph) against the simulator"
+  }
+ }
+}
