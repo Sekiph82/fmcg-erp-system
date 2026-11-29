@@ -59,3 +59,17 @@ def test_designed_mail_unsubscribe_and_tracking():
     assert "/public/t/c/" in tracked and "/public/t/o/" in tracked and "/unsubscribe?t=" in tracked
     inv = CRMOutboundMessage(id=uuid.uuid4(), to_email="buyer@povu-demo.test", purpose="INVOICE")
     assert "/unsubscribe" not in eng.with_unsubscribe(inv, "<html><body>x</body></html>")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("name", [None, "", "POVU AllClean launch"])
+async def test_preview_does_not_need_a_design_name(name):
+    """M52 R04: the editor previews an unnamed draft; saving still requires a name."""
+    from pydantic import ValidationError
+    from app.api.v1.endpoints import email_designs as ep
+
+    payload = {"document": _doc()} if name is None else {"name": name, "document": _doc()}
+    res = await ep.preview(ep.PreviewIn(**payload))
+    assert res.status_code == 200 and b"<html" in res.body.lower()
+    with pytest.raises(ValidationError):
+        ep.DesignIn(name="", document=_doc())

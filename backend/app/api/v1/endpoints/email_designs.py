@@ -110,8 +110,12 @@ async def new_version(design_id: uuid.UUID, db: AsyncSession = Depends(get_db), 
     return _out(n)
 
 
+class PreviewIn(DesignIn):
+    name: Optional[str] = Field(None, max_length=150)   # an unnamed draft still previews; the name is not rendered
+
+
 @router.post("/preview", response_class=HTMLResponse)
-async def preview(body: DesignIn):
+async def preview(body: PreviewIn):
     """Render an unsaved document with sample values (the editor's live preview)."""
     doc, _ = _clean(body)
     return HTMLResponse(eds.render_html(doc, SAMPLE, body.preheader or ""),
