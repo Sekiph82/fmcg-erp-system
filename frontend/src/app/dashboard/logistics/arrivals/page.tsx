@@ -273,7 +273,7 @@ export default function ArrivalsPage() {
             <div className="bg-white rounded-lg border">
               <div className="px-5 py-3 border-b flex items-center justify-between">
                 <h2 className="font-semibold text-gray-800">{tx("KRA Customs Clearance —")} {selectedShipment?.shipment_no}</h2>
-                {!clearance && canCreateClearance && <Button onClick={() => setShowNewClearance(true)}>{tx("Open Clearance")}</Button>}
+                {!clearance && canCreateClearance && <Button data-testid="m52-logistics-create" onClick={() => setShowNewClearance(true)}>{tx("Open Clearance")}</Button>}
                 {clearance && <Badge label={clearance.status} variant={clearanceBadge(clearance.status)} />}
               </div>
               {!canViewClearance ? <p className="px-5 py-8 text-center text-gray-500">{tx("You need logistics.view permission to see customs clearance.")}</p> : clLoading ? <p className="px-5 py-8 text-center text-gray-400">{tx("Loading…")}</p> : clearance ? (
@@ -297,7 +297,7 @@ export default function ArrivalsPage() {
       )}
 
       {!selectedId && (
-        <div data-testid="m52-logistics-create" className="bg-white rounded-lg border p-12 text-center text-gray-400">{tx("Select a shipment to manage arrival and customs clearance")}</div>
+        <div className="bg-white rounded-lg border p-12 text-center text-gray-400">{tx("Select a shipment to manage arrival and customs clearance")}</div>
       )}
 
       {showNewClearance && selectedId && (

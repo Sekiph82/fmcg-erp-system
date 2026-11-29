@@ -4068,7 +4068,7 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     - [x] R03 Change-password: a wrong current password now answers 400. The old 401 made the frontend treat the session as expired. New test test_m52_change_password_status.py. Tests: no-DB 2266 passed / 0 failed; impersonation DB file PASS (the partner change-password test is in the no-DB suite).
     - [x] R04 Email-designer preview 422: the preview no longer requires a design name (it is not rendered); saving still does. Fixed in the API, so no frontend change. Test added to test_m44_s01_t001_email_designer.py. Tests: no-DB 2269 passed / 0 failed; 3 email-design DB files PASS.
     - [x] R05 Developer page: the OpenAPI Docs and ReDoc links now point to the API origin (they were relative and 404 on the frontend). Assertion added to e2e/m20-developer-portal.mocked.spec.ts. Tests: tsc 0 errors, eslint clean, that browser spec passed, next build OK.
-    - [ ] R06 Logistics arrivals create testid on the empty-state div
+    - [x] R06 Logistics arrivals: the create testid moved from the always-shown empty box to the Open Clearance button gated by logistics.create. New unit test tests/unit/m52-action-testid-gating.test.mjs. next-env.d.ts no longer points at a deleted gate build folder. Tests: unit test passed, tsc 0 errors, eslint clean, next build OK. Not re-run in the persona matrix yet.
     - [ ] R07 Persona seed: marketing promotion fixture, per-combo quote links, quote signer email; driver pay amount
 
 ## M52.S03 — Consolidated milestone gate and synchronization
