@@ -421,16 +421,39 @@ async def _adapter(db: AsyncSession, provider: str, mode: Optional[str] = None):
 
 # ── immutable snapshot of the approved source ────────────────────────────────
 
+_PDF_FALLBACK = str.maketrans({"ı": "i", "İ": "I", "ğ": "g", "Ğ": "G", "ş": "s", "Ş": "S"})   # Turkish letters WinAnsi lacks
+
+
+def _pdf_text(s: str) -> str:
+    """Text the built-in Helvetica (WinAnsi) can show. A letter it lacks becomes its base letter (the Turkish letters above,
+    other accented letters through Unicode decomposition) instead of "?"; only what still cannot be shown becomes "?".
+    ponytail: no embedded font, so those letters lose their marks in the snapshot; embed a TrueType font if exact glyphs are required."""
+    import unicodedata
+    out = []
+    for ch in s.translate(_PDF_FALLBACK):
+        try:
+            ch.encode("cp1252")
+            out.append(ch)
+        except UnicodeEncodeError:
+            base = "".join(c for c in unicodedata.normalize("NFKD", ch) if not unicodedata.combining(c))
+            try:
+                base.encode("cp1252")
+                out.append(base or "?")
+            except UnicodeEncodeError:
+                out.append("?")
+    return "".join(out)
+
+
 def _pdf(lines: list[str]) -> bytes:
-    """Deterministic plain-text PDF (Helvetica, A4), 50 lines per page."""
+    """Deterministic plain-text PDF (Helvetica with WinAnsi encoding, A4), 50 lines per page."""
     def esc(s: str) -> str:
-        return s.encode("latin-1", "replace").decode("latin-1").replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        return _pdf_text(s).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
     pages = [lines[i:i + 50] for i in range(0, max(len(lines), 1), 50)]
-    objs = ["<< /Type /Catalog /Pages 2 0 R >>", "", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>", "", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
     kids = []
     for pg in pages:
         stream = "BT /F1 10 Tf 14 TL 50 800 Td " + " ".join(f"({esc(l)}) '" for l in pg) + " ET"
-        objs.append(f"<< /Length {len(stream.encode('latin-1'))} >>\nstream\n{stream}\nendstream")
+        objs.append(f"<< /Length {len(stream.encode('cp1252'))} >>\nstream\n{stream}\nendstream")
         objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {len(objs)} 0 R >>")
         kids.append(f"{len(objs)} 0 R")
     objs[1] = f"<< /Type /Pages /Kids [{' '.join(kids)}] /Count {len(kids)} >>"
@@ -438,7 +461,7 @@ def _pdf(lines: list[str]) -> bytes:
     offsets = []
     for i, o in enumerate(objs, start=1):
         offsets.append(len(out))
-        out += f"{i} 0 obj\n{o}\nendobj\n".encode("latin-1")
+        out += f"{i} 0 obj\n{o}\nendobj\n".encode("cp1252")
     xref = len(out)
     out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
     out += "".join(f"{o:010d} 00000 n \n" for o in offsets).encode()
