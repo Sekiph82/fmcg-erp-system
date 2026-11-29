@@ -1,0 +1,1306 @@
+[
+ {
+  "category": "Smart CRM",
+  "threshold": 9.0,
+  "old_weighted": 7.0,
+  "W": 8.5,
+  "U": 6.5,
+  "C": 8.5,
+  "R": 7.5,
+  "E": 8.0,
+  "weighted": 8.0,
+  "closed_gaps": [
+   {
+    "gap": "Team scope missing",
+    "evidence": "backend/tests/test_m52_rf_crm4_team_scope.py (6 tests: list/detail 403/export per team) - no-DB, in coordination/milestones/M52/gate/rerun_99b7d0b/02_backend_suite_nodb.txt (2268 passed, 0 failed, 942 skipped)"
+   },
+   {
+    "gap": "No CRM bulk edit",
+    "evidence": "backend/app/api/v1/endpoints/crm_pipeline.py:223 POST /records/bulk-edit; backend/tests/test_m52_rf_crm5_bulk_edit.py (7 tests, all-or-nothing, scope, whitelist) - no-DB suite"
+   },
+   {
+    "gap": "No custom-field filter/list test",
+    "evidence": "backend/tests/test_m52_rf_crm2_custom_fields.py::test_crm_records_filter_by_custom_field_and_list_columns - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md; UI: frontend/src/components/CrmCustomFieldControls.tsx"
+   },
+   {
+    "gap": "No post-merge activity/audit check",
+    "evidence": "backend/tests/test_m52_rf_crm3_merge_history.py (customer and contact merge keep activities/history/audit) - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "UI action evidence (old: actions not clicked to completion)",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Bulk edit has no UI (new)",
+    "what_is_missing": "The bulk-edit endpoint has no frontend client: no 'bulk' in frontend/src/lib/crm_pipeline.ts or the CRM list pages. Only reachable through the API.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "All four backend gaps are closed with tests that pass in committed runs. The UI score stays where it was: no CRM action was completed in a committed UI run."
+ },
+ {
+  "category": "Satış yönetimi",
+  "threshold": 9.0,
+  "old_weighted": 7.5,
+  "W": 8.0,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 7.5,
+  "weighted": 7.7,
+  "closed_gaps": [
+   {
+    "gap": "Quota and forecast values not reconciled in any test (old review missed existing tests)",
+    "evidence": "backend/tests/test_m43_s01_t007_quotas_db.py::test_attainment_currency_and_categories and backend/tests/test_m36_s02_sales_intelligence_db.py::test_scoring_forecast_and_funnel_against_source_records - both PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md. Reconciliation depth inferred from the test names and the docstring, not traced line by line."
+   },
+   {
+    "gap": "Pipeline amount not reconciled",
+    "evidence": "backend/tests/test_m43_s01_t011_pipelines_db.py::test_two_pipelines_scope_forecast_and_funnel - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md (inferred from the name)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "UI action evidence (old: actions not clicked to completion)",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Set-based sales summary has no test (new)",
+    "what_is_missing": "4714ec4 rewrote /sales/reports/summary as set-based SQL with a per-company response cache (backend/app/api/v1/endpoints/sales.py _sales_summary). No test references _sales_summary or the reports summary totals, so the new totals are unverified against the source rows.",
+    "dimension": "C",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "Both old backend gaps were already covered at the 27-28 Nov review; the old review missed them."
+ },
+ {
+  "category": "Satış otomasyonu",
+  "threshold": 9.0,
+  "old_weighted": 7.0,
+  "W": 8.0,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 8.0,
+  "E": 7.5,
+  "weighted": 7.7,
+  "closed_gaps": [
+   {
+    "gap": "Sequence stop on bounce untested",
+    "evidence": "backend/tests/test_m52_rf_sa1_sequence_bounce.py (hard bounce stops it; a forged bounce changes nothing) - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "Skipping unavailable owner untested",
+    "evidence": "backend/tests/test_m52_rf_sa3_routing_unavailable.py - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "CRM workflow crash/resume untested",
+    "evidence": "backend/tests/test_m52_rf_sa5_workflow_crash_resume.py::test_interrupted_run_resumes_once - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "UI action evidence (old: actions not clicked to completion)",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "Backend is closed. Only the UI evidence and the axe run remain."
+ },
+ {
+  "category": "E-posta ve takvim entegrasyonu",
+  "threshold": 9.0,
+  "old_weighted": 7.9,
+  "W": 8.5,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 8.5,
+  "E": 8.0,
+  "weighted": 8.2,
+  "closed_gaps": [
+   {
+    "gap": "IMAP/SMTP path monkeypatched, never reaches a simulator",
+    "evidence": "backend/tests/provider_sim/mailbox_imap_smtp_app.py + backend/tests/test_m52_rf_com1_mailbox_wire.py (STARTTLS before credentials, UID validity, SMTP send, unreachable server) - no-DB, no skip marker, in coordination/milestones/M52/gate/rerun_99b7d0b/02_backend_suite_nodb.txt (2268 passed, 0 failed, 942 skipped)"
+   },
+   {
+    "gap": "CRM_GUIDE stale",
+    "evidence": "docs/user-manual/current/02_sales_communication.md (4714ec4)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Shared mailbox not clicked in the UI",
+    "what_is_missing": "COM-1 is listed under flows_not_scripted in gate/actions/ACTIONS_SUMMARY.json: 'needs the mail simulators wired into the backend phase'. No UI evidence.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No mobile action evidence",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "Live Gmail/Graph accounts are activation-only, an accepted limit."
+ },
+ {
+  "category": "Telefon ve görüşme yönetimi",
+  "threshold": 9.0,
+  "old_weighted": 6.9,
+  "W": 7.0,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 6.5,
+  "weighted": 7.1,
+  "closed_gaps": [],
+  "open_gaps": [
+   {
+    "gap": "faster-whisper local transcription",
+    "what_is_missing": "The code and the pin exist (backend/requirements-media.txt faster-whisper==1.1.1, optional, not in the image). backend/tests/test_m52_re21_local_whisper.py starts with pytest.importorskip('faster_whisper') and skips if the model is not cached. No committed run shows it passing: the 05_docker_image.txt build does not install requirements-media. Needs: a run with faster-whisper installed and its log committed.",
+    "dimension": "E",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Click-to-call not clicked in the UI",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "Live Twilio is activation-only. The whisper code is committed now, but there is still no evidence that it runs, so the score barely moves."
+ },
+ {
+  "category": "Reklam yönetimi",
+  "threshold": 9.5,
+  "old_weighted": 7.6,
+  "W": 8.5,
+  "U": 7.5,
+  "C": 9.0,
+  "R": 8.5,
+  "E": 8.0,
+  "weighted": 8.4,
+  "closed_gaps": [
+   {
+    "gap": "One creative type per provider",
+    "evidence": "backend/app/services/ads_creatives.py FORMATS: Meta link/carousel/video; Google RSA/RDA/Demand Gen carousel; LinkedIn existing post/CAROUSEL/SINGLE_VIDEO; TikTok SINGLE_VIDEO/CAROUSEL_ADS. backend/tests/test_m52_ads_creative_formats.py 29 tests - PASS in coordination/milestones/M52/gate/rerun_6e9e91c/02_db_targeted.txt"
+   },
+   {
+    "gap": "No review rejection (DISAPPROVED) path",
+    "evidence": "test_m52_ads_creative_formats.py::test_meta_review_pending_then_final_with_reason, ::test_tiktok_review_rejection_secondary_status_and_reason; the UI shows the review state (frontend/src/app/dashboard/marketing/ads/campaigns/page.tsx:315, data-testid ads-review)"
+   },
+   {
+    "gap": "No async video upload",
+    "evidence": "test_m52_ads_creative_formats.py::test_tiktok_video_and_image_upload_poll_to_ready_then_carousel_uses_them, ::test_failed_video_processing_is_reported_not_hidden, ::test_meta_video_ad_needs_a_ready_uploaded_video"
+   },
+   {
+    "gap": "Retry-After not shown in the UI (code and backend test only)",
+    "evidence": "campaigns/page.tsx:61-119 (data-testid ads-retry-after); test_m52_ads_creative_formats.py::test_endpoint_failure_body_and_header_both_carry_retry_after. The UI cell is still unrun, see open gaps."
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "New ad-format rows never ran in the UI matrix",
+    "what_is_missing": "backend/scripts/m52_social_ads_matrix.py now generates ads-formats rows (formats, async assets, review, Retry-After). The ba0f1ca gate log shows 3174 cells: 1864 PASS, 1306 PENDING, and the social-ads steps failed with connection refused. The committed SOCIAL_ADS_MATRIX.json is still the a72aa07 one (1872 cells, en/tr only, no format rows).",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No reporting UI cell",
+    "what_is_missing": "The SAM ads operations (account_add ... write_below_standard_tier) have no reporting/insights operation, and the generator adds none.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No sw locale in the SAM",
+    "what_is_missing": "SOCIAL_ADS_MATRIX.json cells are desktop.en/desktop.tr/mobile.en/mobile.tr only.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Formats that stay disabled",
+    "what_is_missing": "Google Performance Max, Demand Gen video, Meta Collection and LinkedIn Message ads are disabled with an official reason (ads_creatives.py FORMATS). PMax and Demand Gen video could be built against the simulator. TikTok Spark Ads needs the creator's authorization code (external).",
+    "dimension": "W",
+    "effort": "L",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No live provider accounts",
+    "what_is_missing": "Only simulators are used; live spend and review are out of scope until activation.",
+    "dimension": "W",
+    "effort": "L",
+    "needs_owner_or_external": true
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "The backend gaps are closed. Reaching the 9.5 threshold needs the UI matrix rows run and committed, sw added, and a reporting cell."
+ },
+ {
+  "category": "Hedef kitle yönetimi",
+  "threshold": 9.5,
+  "old_weighted": 8.7,
+  "W": 9.0,
+  "U": 8.0,
+  "C": 9.5,
+  "R": 9.0,
+  "E": 8.5,
+  "weighted": 8.9,
+  "closed_gaps": [
+   {
+    "gap": "Provider-documented hash test vectors missing",
+    "evidence": "backend/tests/vectors/audience_hash_vectors.json (Meta documented john_smith digest, Google, LinkedIn, TikTok) + backend/tests/test_m52_audience_hash_vectors.py (7 tests, no skip marker) - no-DB suite coordination/milestones/M52/gate/rerun_99b7d0b/02_backend_suite_nodb.txt (2268 passed, 0 failed, 942 skipped)"
+   },
+   {
+    "gap": "Phone normalisation differs per provider and is unverified",
+    "evidence": "audience_hash_vectors.json phone vectors (E.164 digits, Kenyan 07xx to 2547xx); test_adapter_output_equals_the_vector, ::test_every_provider_and_field_has_a_vector; Google gmail-dot rule: ::test_gmail_dots_google_only_and_googlemail_alias"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "No sw locale in the SAM",
+    "what_is_missing": "Audience cells run in en/tr only (SOCIAL_ADS_MATRIX.json).",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No live provider accounts",
+    "what_is_missing": "Simulators only.",
+    "dimension": "W",
+    "effort": "L",
+    "needs_owner_or_external": true
+   }
+  ],
+  "notes": "Close to threshold. The gaps left are sw and a11y measurement."
+ },
+ {
+  "category": "Sosyal medya otomasyonu",
+  "threshold": 9.5,
+  "old_weighted": 8.1,
+  "W": 8.5,
+  "U": 8.0,
+  "C": 9.0,
+  "R": 8.5,
+  "E": 8.5,
+  "weighted": 8.5,
+  "closed_gaps": [
+   {
+    "gap": "TikTok metrics BLOCKED",
+    "evidence": "Reclassified as a documented limit: backend/tests/test_m52_social_state_machines.py::test_tiktok_metrics_are_declared_blocked_by_design_with_the_official_source and ::test_tiktok_private_post_metrics_refused_with_the_documented_reason"
+   },
+   {
+    "gap": "LinkedIn Document/Poll not built",
+    "evidence": "test_m52_social_state_machines.py::test_linkedin_document_post_uploads_waits_for_available_then_posts_with_title, ::test_linkedin_poll_post_sends_the_documented_poll_body - PASS in coordination/milestones/M52/gate/rerun_6e9e91c/02_db_targeted.txt"
+   },
+   {
+    "gap": "No X and LinkedIn publishing quota",
+    "evidence": "::test_x_publish_quota_from_our_limit_and_from_the_24h_header, ::test_linkedin_daily_throttle_429_stops_further_posts_without_calling_linkedin"
+   },
+   {
+    "gap": "LinkedIn/YouTube/X delete/retry state-machine tests missing",
+    "evidence": "::test_linkedin_state_machine_success_pending_fail_retry_delete, ::test_youtube_..., ::test_x_..., ::test_facebook_..., ::test_instagram_... (13 tests, PASS in rerun_6e9e91c)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "No TikTok delete/retry state-machine test",
+    "what_is_missing": "test_m52_social_state_machines.py has state machines for LinkedIn, YouTube, X, Facebook and Instagram; TikTok is covered only for metrics refusal. test_m49_s01_t009 has no TikTok delete/retry test either.",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "New formats and quotas never ran in the UI matrix",
+    "what_is_missing": "The regenerated SAM rows (LinkedIn Document/Poll, quotas) are PENDING in the ba0f1ca run; the committed SAM is from a72aa07.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No sw locale in the SAM",
+    "what_is_missing": "en/tr only.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No live provider accounts",
+    "what_is_missing": "Simulators only.",
+    "dimension": "W",
+    "effort": "L",
+    "needs_owner_or_external": true
+   }
+  ],
+  "notes": "The backend gaps are closed. The threshold is 9.5, so the UI matrix rerun with sw is needed."
+ },
+ {
+  "category": "E-posta pazarlaması",
+  "threshold": 9.0,
+  "old_weighted": 7.0,
+  "W": 8.5,
+  "U": 6.5,
+  "C": 8.5,
+  "R": 7.0,
+  "E": 8.0,
+  "weighted": 7.9,
+  "closed_gaps": [
+   {
+    "gap": "No send-open-click-bounce chained metric test",
+    "evidence": "backend/tests/test_m52_rf_mk1_campaign_chain.py::test_campaign_send_open_click_bounce_metrics - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "No bounced/complained recheck at send time",
+    "evidence": "backend/tests/test_m52_rf_mk4_send_time_suppression.py - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "SMS/WhatsApp unsubscribe unverified",
+    "evidence": "backend/tests/test_m52_rf_mk2_sms_optout.py (3) and test_m52_rf_mk2_whatsapp_consent.py::test_whatsapp_opt_out_blocks_every_outbound_path - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md; backend/app/services/sms_consent.py"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "No evidence for SMTP failure followed by retry",
+    "what_is_missing": "No test sends through a failing SMTP server and checks that the outbox retries (attempts/next_attempt_at) then delivers or dead-letters. test_m52_rf_com1_mailbox_wire only checks for a clear error; the deliverability tests cover complaints.",
+    "dimension": "R",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Single send not clicked in the UI; unsubscribe UI not driven",
+    "what_is_missing": "MK-2 is in flows_not_scripted (needs Mailpit in the stack run). UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "Three of the five old gaps are closed with DB evidence."
+ },
+ {
+  "category": "Web analitiği",
+  "threshold": 9.0,
+  "old_weighted": 7.3,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.5,
+  "weighted": 7.4,
+  "closed_gaps": [
+   {
+    "gap": "No current user guide",
+    "evidence": "docs/user-manual/current/07_marketing_email_analytics.md (4714ec4)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Analytics dashboards not verified at action level in the UI",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "GSC paging tested with only 48 rows",
+    "what_is_missing": "backend/tests/test_m51_s01_t003_gsc.py:87 still asserts 48 rows; there is no test past the 25,000-row page.",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Müşteri hizmetleri",
+  "threshold": 9.0,
+  "old_weighted": 7.4,
+  "W": 8.5,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 7.5,
+  "weighted": 8.1,
+  "closed_gaps": [
+   {
+    "gap": "Portal reply reopening a resolved ticket untested",
+    "evidence": "backend/tests/test_m52_rf_sv1_portal_reply_reopens.py - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "NPS not in the chain (old review missed an existing test)",
+    "evidence": "backend/tests/test_m47_s01_t002_integrated_flow.py step 13 (NPS for the delivered order, NPSResponse asserted) - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "No proof of a single escalation after restart",
+    "evidence": "backend/tests/test_m52_rf_sv5_sla_escalation_once.py::test_sla_breach_notifies_once_across_restart_and_racing_ticks - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "UI action evidence (old: actions not clicked to completion)",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "AI Prospecting",
+  "threshold": 9.0,
+  "old_weighted": 7.2,
+  "W": 7.5,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 7.5,
+  "weighted": 7.5,
+  "closed_gaps": [
+   {
+    "gap": "Real Anthropic/OpenAI/Gemini adapter path never ran against a simulator",
+    "evidence": "backend/tests/provider_sim/llm_app.py + backend/tests/test_m52_re20_llm_http_sim.py (the provider classes POST the vendor HTTP shapes through provider_client; success, 429 with Retry-After, timeout, malformed) - no-DB suite coordination/milestones/M52/gate/rerun_99b7d0b/02_backend_suite_nodb.txt (2268 passed, 0 failed, 942 skipped)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Prospecting flow not run end to end on the HTTP simulator",
+    "what_is_missing": "test_m52_re20 exercises the provider classes directly. backend/tests/test_m50_s01_t001_prospecting_agent.py still uses the scripted simulator provider (inferred; not traced line by line).",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No mobile UI evidence",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "AI müşteri araştırması",
+  "threshold": 9.0,
+  "old_weighted": 7.3,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.5,
+  "weighted": 7.4,
+  "closed_gaps": [
+   {
+    "gap": "LLM summary of research results unverified on the real adapter path",
+    "evidence": "Not applicable: backend/app/services/m50_research_service.py does not call an LLM (Brave search, safe_fetch, extract_facts, reconcile). There is nothing to verify; no score credit given."
+   },
+   {
+    "gap": "Guide",
+    "evidence": "docs/user-manual/current/10_ai.md:25"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "UI action evidence (old: actions not clicked to completion)",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Veri zenginleştirme",
+  "threshold": 9.0,
+  "old_weighted": 7.3,
+  "W": 7.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.3,
+  "closed_gaps": [],
+  "open_gaps": [
+   {
+    "gap": "Enrichment not clicked end to end in the UI",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Guide does not state the conflict-merge rules for enriched fields",
+    "what_is_missing": "docs/user-manual/current/10_ai.md:57 and 05_audience_management.md mention enrichment, but not which value wins when an enriched field conflicts with an existing one.",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "PDL licence/account",
+    "what_is_missing": "Activation needs the owner's account and a licence basis.",
+    "dimension": "W",
+    "effort": "S",
+    "needs_owner_or_external": true
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "No change since the last scoring."
+ },
+ {
+  "category": "AI müşteri hizmetleri",
+  "threshold": 9.0,
+  "old_weighted": 7.6,
+  "W": 8.0,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 7.5,
+  "weighted": 7.9,
+  "closed_gaps": [
+   {
+    "gap": "LLM path not run with the real adapters on a simulator",
+    "evidence": "backend/tests/test_m52_re20_llm_http_sim.py::test_failures_end_in_the_503_notice (3 providers x timeout/malformed/rate_limit end in the /ai 503 notice)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "No automatic retry outside the agent paths",
+    "what_is_missing": "generate_with_retry is used only in agent_service.py:586 and m51_aeo_service.py:198. The /ai endpoints in backend/app/api/v1/endpoints/ai.py answer 503 without retrying.",
+    "dimension": "R",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No mobile evidence",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "AI Agent Builder",
+  "threshold": 9.0,
+  "old_weighted": 7.4,
+  "W": 8.0,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 7.5,
+  "weighted": 7.6,
+  "closed_gaps": [
+   {
+    "gap": "Real LLM adapter path without a simulator",
+    "evidence": "test_m52_re20_llm_http_sim.py; agent_service.py:586 uses generate_with_retry, which test_429_carries_retry_after covers"
+   },
+   {
+    "gap": "No current user guide",
+    "evidence": "docs/user-manual/current/10_ai.md (agents, versions, second-person publish)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Agent builder not verified at action level in the UI",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "AI yönetişim ve maliyet kontrolü",
+  "threshold": 9.0,
+  "old_weighted": 7.8,
+  "W": 8.0,
+  "U": 6.5,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 8.0,
+  "weighted": 7.8,
+  "closed_gaps": [
+   {
+    "gap": "Guide",
+    "evidence": "docs/user-manual/current/10_ai.md"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Per-provider token accounting not verified on the simulator",
+    "what_is_missing": "test_m52_re20 asserts that the simulator's usage is parsed (prompt_tokens/completion_tokens > 0). No test settles the AI budget ledger from simulator-reported usage per provider; test_m50_s01_t008 uses the scripted provider.",
+    "dimension": "C",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No UI action evidence for the cost dashboard",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Veri yönetimi ve entegrasyon",
+  "threshold": 9.0,
+  "old_weighted": 7.6,
+  "W": 8.5,
+  "U": 6.5,
+  "C": 9.0,
+  "R": 8.5,
+  "E": 8.0,
+  "weighted": 8.2,
+  "closed_gaps": [
+   {
+    "gap": "Snowflake partitionInfo never read",
+    "evidence": "backend/tests/test_m52_rf_di1_snowflake_partitions.py (4 tests: all partitions in order, failing partition aborts) - no-DB suite"
+   },
+   {
+    "gap": "No Parquet schema-evolution test",
+    "evidence": "backend/tests/test_m52_rf_di3_parquet_schema_evolution.py (4 tests) - no-DB suite"
+   },
+   {
+    "gap": "Outbound webhook HMAC header not verified at delivery",
+    "evidence": "backend/tests/test_m52_rf_di5_webhook_hmac_header.py (HMAC of the delivered body, rotation, no spoofing) - no-DB suite"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "BigQuery wizard not clicked",
+    "what_is_missing": "DI-1..DI-4 are flows_not_scripted in ACTIONS_SUMMARY.json: the stack run does not start the Snowflake/BigQuery/GSC simulators.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "All three backend gaps are closed. The di1/di3/di5 files have no skip markers, so they run in the 2268-pass suite (verified by grep, not by a per-test log)."
+ },
+ {
+  "category": "Advanced CPQ",
+  "threshold": 9.0,
+  "old_weighted": 7.1,
+  "W": 8.5,
+  "U": 6.5,
+  "C": 8.5,
+  "R": 8.5,
+  "E": 8.0,
+  "weighted": 8.1,
+  "closed_gaps": [
+   {
+    "gap": "No Flutterwave adapter/simulator",
+    "evidence": "backend/app/services/flutterwave_adapter.py, backend/tests/provider_sim/flutterwave_app.py, backend/tests/test_m52_re22_flutterwave.py 8 tests - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "No M-Pesa refund/reversal",
+    "evidence": "backend/app/services/mpesa_reversal_service.py, migration 0092, backend/tests/test_m52_re22_mpesa_reversal.py 3 tests - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "KES/USD split not tested in order-to-cash",
+    "evidence": "test_m52_re22_flutterwave.py::test_kes_and_usd_order_to_cash_settle_in_their_own_currency"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Card/Flutterwave/refund not driven in the UI",
+    "what_is_missing": "FI-2 is in flows_not_scripted (payment simulators are not in the stack run); only the M-Pesa pay link ran (pay_link_mpesa PASS in the uncommitted ba0f1ca log). No UI for the reversal endpoint was checked.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Live payment accounts",
+    "what_is_missing": "Daraja/Flutterwave/Pesapal live keys are activation-only.",
+    "dimension": "W",
+    "effort": "L",
+    "needs_owner_or_external": true
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "CMS altyapısı",
+  "threshold": 9.0,
+  "old_weighted": 7.9,
+  "W": 8.5,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 8.0,
+  "weighted": 8.1,
+  "closed_gaps": [
+   {
+    "gap": "No CMS error/restore (R) evidence (old review missed existing tests)",
+    "evidence": "backend/tests/test_m46_s01_content_hub.py::test_cms_staging_approval_publish_rollback_seo (page rollback to version 1) and backend/tests/test_m51_s01_t010_storage.py (backup, lose bytes, hash-verified restore, media.backup.restored audit) - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "Guide",
+    "evidence": "docs/user-manual/current/12_cms_seo_aeo.md"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "CMS actions not clicked end to end in the UI",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Görsel web sitesi tasarımı",
+  "threshold": 9.0,
+  "old_weighted": 7.7,
+  "W": 8.0,
+  "U": 7.5,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 7.5,
+  "weighted": 7.8,
+  "closed_gaps": [
+   {
+    "gap": "Undo (partial)",
+    "evidence": "Version rollback is tested: backend/tests/test_m51_s01_t001_layout_editor.py:136 POST /cms/pages/{id}/rollback. Concurrent-edit conflict recovery is still open."
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "No concurrent-edit conflict recovery",
+    "what_is_missing": "No test in test_m51_s01_t001_layout_editor.py or test_m51_s01_t011_review_fixes.py has two editors saving the same layout (stale version, 409 or merge).",
+    "dimension": "R",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No mobile editing evidence",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Blog ve SEO",
+  "threshold": 9.0,
+  "old_weighted": 7.7,
+  "W": 8.0,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 8.0,
+  "weighted": 7.7,
+  "closed_gaps": [
+   {
+    "gap": "Guide",
+    "evidence": "docs/user-manual/current/12_cms_seo_aeo.md"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "GSC paging not tested past the 25,000-row limit",
+    "what_is_missing": "test_m51_s01_t003_gsc.py:87 uses 48 rows.",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Blog publish not clicked in the UI",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "AI içerik üretimi",
+  "threshold": 9.0,
+  "old_weighted": 7.4,
+  "W": 8.0,
+  "U": 7.0,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.6,
+  "closed_gaps": [
+   {
+    "gap": "Text generation never ran with the real LLM adapters on a simulator",
+    "evidence": "test_m52_re20_llm_http_sim.py (content_studio_service calls the same providers)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Content generation not verified on mobile",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Çok dilli arayüz",
+  "threshold": 9.0,
+  "old_weighted": 7.3,
+  "W": 8.0,
+  "U": 7.5,
+  "C": 8.0,
+  "R": 7.5,
+  "E": 8.0,
+  "weighted": 7.9,
+  "closed_gaps": [
+   {
+    "gap": "Backend system/refusal texts mostly English f-strings",
+    "evidence": "frontend/src/lib/i18n/messages/backend_messages.json (3561 keys, 4714ec4), backend/scripts/backend_message_inventory.py, backend/tests/test_m52_backend_message_catalog.py (every backend text catalogued; sw/tr with the same placeholders) - no-DB suite"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "PDF/export not localized",
+    "what_is_missing": "M52/I18N_REVIEW_NOTE.md still says 'exports and PDFs' are not localized. No locale handling in the PDF/export services was found.",
+    "dimension": "W",
+    "effort": "L",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No sw in the SAM",
+    "what_is_missing": "SOCIAL_ADS_MATRIX.json is en/tr only.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Localized refusals spec never run",
+    "what_is_missing": "frontend/e2e/m52-backend-refusals-localized.mocked.spec.ts says 'Run by the coordinator (not run by the author)'. No committed result; rerun_6e9e91c/03_frontend.txt ran only the unit tests (11 pass).",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Native-speaker review of the sw/tr catalogues",
+    "what_is_missing": "I18N_REVIEW_NOTE.md: the catalogues are machine-assisted and need one Kiswahili and one Turkish reviewer.",
+    "dimension": "U",
+    "effort": "L",
+    "needs_owner_or_external": true
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "AEO yazılım altyapısı",
+  "threshold": 9.0,
+  "old_weighted": 7.3,
+  "W": 8.0,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.0,
+  "weighted": 7.5,
+  "closed_gaps": [
+   {
+    "gap": "LLM-based part has no simulator on the real adapter path",
+    "evidence": "m51_aeo_service.py:198 uses generate_with_retry through the provider classes that test_m52_re20_llm_http_sim.py covers. No AEO-specific HTTP-simulator test (inferred)."
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "AEO outputs not verified at action level in the UI",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Mobil uygulama ve kullanıcı deneyimi",
+  "threshold": 9.0,
+  "old_weighted": 6.8,
+  "W": 6.5,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 6.5,
+  "weighted": 6.9,
+  "closed_gaps": [],
+  "open_gaps": [
+   {
+    "gap": "No install flow (beforeinstallprompt)",
+    "what_is_missing": "No match for beforeinstallprompt in frontend/src.",
+    "dimension": "W",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No 390 px horizontal-overflow sweep",
+    "what_is_missing": "The layout mode crashed in the ba0f1ca gate (06_t047_gate.log '== layout' error at m52-actions.mjs:758); gate/layout/ holds only .gitignore.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "No install/push/camera click evidence",
+    "what_is_missing": "frontend/e2e/lm3-install-push-camera.spec.ts exists but says '(run later, authenticated project)'. No committed result.",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Offline outbox per user: code without a test",
+    "what_is_missing": "4714ec4 keys the outbox per user and van (frontend/src/lib/van_sales.ts setOutboxUser, VanOutbox.tsx). No unit test covers two users on one device.",
+    "dimension": "C",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Field cells BLOCKED",
+    "what_is_missing": "Full persona matrix rerun. ba0f1ca gate (gate/rerun_ba0f1ca/06_t047_gate.log, NOT committed) stopped: 64,242 applicable cells, 18,004 with a result (189 FAIL), 46,238 without a result; R01-R07 fixes are not re-verified in the matrix.",
+    "dimension": "U",
+    "effort": "L",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Physical device acceptance",
+    "what_is_missing": "Viewport emulation only; no physical device testing (known limit).",
+    "dimension": "U",
+    "effort": "L",
+    "needs_owner_or_external": true
+   }
+  ],
+  "notes": "Lowest category. Most items are still code without evidence or not built."
+ },
+ {
+  "category": "Güvenlik ve veri izolasyonu",
+  "threshold": 9.0,
+  "old_weighted": 8.5,
+  "W": 9.0,
+  "U": 8.0,
+  "C": 9.0,
+  "R": 9.0,
+  "E": 8.5,
+  "weighted": 8.8,
+  "closed_gaps": [
+   {
+    "gap": "No rate-limit proof on every public route (Redis test skipped)",
+    "evidence": "backend/tests/test_m52_rf_se2_public_rate_limit_sweep.py (strict sweep of all public routes, real 429 + Retry-After through Redis). It failed in the 4714ec4 no-DB run (so Redis was present) and passes in rerun_99b7d0b/02_backend_suite_nodb.txt (2268 passed, 0 failed)."
+   },
+   {
+    "gap": "No committed rescan for graphql-core HIGH",
+    "evidence": "coordination/milestones/M52/sbom/osv-rescan-final.json (2026-11-29, 116 packages, vulnerable [])"
+   },
+   {
+    "gap": "Populated DB downgrade does not return to 0081",
+    "evidence": "backend/tests/test_m52_rf_se4_populated_downgrade.py - PASS in rerun_6e9e91c and rerun_99b7d0b/02_db_targeted.txt; coordination/milestones/M52/gate/scripts/m52_populated_downgrade.sh"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "Closest category. The only gap left is the a11y measurement. Note: the OSV rescan covers backend/requirements.txt only, not the frontend npm tree."
+ },
+ {
+  "category": "Performans ve ölçeklenebilirlik",
+  "threshold": 9.0,
+  "old_weighted": 6.9,
+  "W": 7.0,
+  "U": 6.5,
+  "C": 8.0,
+  "R": 7.0,
+  "E": 7.5,
+  "weighted": 7.2,
+  "closed_gaps": [
+   {
+    "gap": "Response cache not committed",
+    "evidence": "backend/app/core/response_cache.py + backend/tests/test_m52_response_cache.py (7 tests: per-company keys, single-flight, TTL) - no-DB suite"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "No re-measurement after the cache",
+    "what_is_missing": "docs/PERFORMANCE_BUDGETS.md:63 still records p95 1.9-3.7 s at 25 users and 15% stress timeouts; the file has not changed since 1de05b6 and no newer load_driver run.json is committed.",
+    "dimension": "E",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Stress error budget exceeded",
+    "what_is_missing": "15% timeouts at 250 users; no fix measured.",
+    "dimension": "R",
+    "effort": "L",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Production-server measurement before go-live",
+    "what_is_missing": "Owner-mandated (M47.S02.T011); needs the production-class server.",
+    "dimension": "E",
+    "effort": "L",
+    "needs_owner_or_external": true
+   }
+  ],
+  "notes": ""
+ },
+ {
+  "category": "Üretim, MES, finans, depo ve diğer ERP modülleri",
+  "threshold": 9.0,
+  "old_weighted": 7.8,
+  "W": 8.5,
+  "U": 7.0,
+  "C": 8.5,
+  "R": 8.0,
+  "E": 7.5,
+  "weighted": 8.1,
+  "closed_gaps": [
+   {
+    "gap": "MRP shortfall to PR/PO untested",
+    "evidence": "backend/tests/test_m52_rf_mf2_mrp_shortfall_to_pr.py (one PR, idempotent conversion) - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "LG-3 (collection self-confirm)",
+    "evidence": "backend/tests/test_m52_rf_lg3_collection_self_confirm.py - PASS in coordination/milestones/M52/gate/rerun_4714ec4/02_db_tests_full_report.md"
+   },
+   {
+    "gap": "BOM static routes shadowed / chemical KPI 500 (found after the scoring)",
+    "evidence": "R01 backend/tests/test_m52_route_shadowing.py, R02 backend/tests/test_m52_chemical_kpi_scope.py (TASKS.md: no-DB 2265 pass, DB PASS)"
+   }
+  ],
+  "open_gaps": [
+   {
+    "gap": "BOM seed and /bom/[id] not re-verified",
+    "what_is_missing": "14_persona_bom_verify.log (f32c3e4) had 24 FAIL (the import controls, gated in 265b0db). R01 changed the BOM routes. No later committed BOM matrix run.",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "trade-spend [id] network error",
+    "what_is_missing": "13_matrix_closure.md:116 says 'resolved only after' a strict-XHR rerun. No such committed run.",
+    "dimension": "E",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "LG-4 outbox per user without a test",
+    "what_is_missing": "See Mobil: van_sales.ts setOutboxUser has no test.",
+    "dimension": "C",
+    "effort": "S",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Field/POD actions not clicked",
+    "what_is_missing": "UI action-completion evidence. The only action-mode run (T047 gate on ba0f1ca, gate/actions/ACTIONS_SUMMARY.json, NOT committed) has 222/222 cells BLOCKED (frontend unreachable, ERR_CONNECTION_REFUSED after the persona step crashed). R07's 'flows 84/84 PASS' and 'cto+marketing_manager 575 PASS' have no committed log. Needs: a committed action-mode run with PASS cells for this category's flows. LG-1a..c and LG-2 are among the BLOCKED cells.",
+    "dimension": "U",
+    "effort": "M",
+    "needs_owner_or_external": false
+   },
+   {
+    "gap": "Accessibility measurement (axe/contrast)",
+    "what_is_missing": "axe/contrast measurement. a11y run (gate/a11y/A11Y_SUMMARY.json, NOT committed) is 74/74 BLOCKED: '@axe-core/playwright is not installed'. Needs: npm install of the pinned devDependency, then a committed a11y run.",
+    "dimension": "U",
+    "effort": "S",
+    "needs_owner_or_external": false
+   }
+  ],
+  "notes": "Payroll SHIF/NSSF figures are to be re-confirmed against the official notices at activation (owner)."
+ }
+]
