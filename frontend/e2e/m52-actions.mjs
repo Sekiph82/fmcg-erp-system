@@ -439,6 +439,10 @@ flow("CRM-2b", "crm", "Custom object type and record", [
   ["submit", "Create type", { expect: "POST /api/v1/custom-objects/types" }], ["readback", { contains: "m52{u}" }],
   ["soft", ["click", "+ New"]], ["soft", ["fillAll"]], ["soft", ["submit", "Save", { expect: "POST /api/v1/custom-objects/.*/records" }]],
 ]);
+flow("CRM-5", "crm", "Bulk edit: temperature set on all listed leads at once", [
+  ["goto", "/dashboard/crm/leads"], ["check", "Select all"], ["select", "Set temperature", "Hot"],
+  ["submit", "Apply to selected", { expect: "POST /api/v1/crm/records/bulk-edit" }], ["api", "GET", "/api/v1/crm/leads?temperature=HOT", { status: 200, contains: "HOT" }],
+]);
 flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
   ["goto", "/dashboard/crm/contacts"], ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
   ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup2-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],

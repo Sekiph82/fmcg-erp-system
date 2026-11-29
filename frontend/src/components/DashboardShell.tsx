@@ -103,10 +103,10 @@ export function DashboardShell({ children }: DashboardShellProps) {
       {/* Right column: mobile top bar + main content */}
       <div className="flex flex-1 flex-col overflow-hidden min-w-0" data-theme="dark">
         {/* Mobile top bar */}
-        <header className="flex h-[52px] shrink-0 items-center gap-3 border-b border-cyan-500/[0.15] bg-[#020c18] px-4 lg:hidden" style={{boxShadow: '0 1px 0 rgba(0,212,255,0.08)' }}>
+        <header className="flex h-[52px] shrink-0 items-center gap-1.5 border-b border-cyan-500/[0.15] bg-[#020c18] px-2 lg:hidden" style={{boxShadow: '0 1px 0 rgba(0,212,255,0.08)' }}>
           <button
             onClick={openMobile}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 transition-colors"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 transition-colors"
             aria-label={t("staff.shell.openNavigation")}
           >
             <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -128,7 +128,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
           {/* Mobile search button */}
           <button
             onClick={openPalette}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 transition-colors"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 transition-colors"
             aria-label={t("staff.shell.openSearch")}
           >
             <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">

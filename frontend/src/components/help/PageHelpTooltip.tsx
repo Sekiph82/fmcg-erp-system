@@ -48,7 +48,7 @@ export function PageHelpTooltip({ topic, className = "" }: Props) {
         onClick={() => setOpen((v) => !v)}
         onFocus={() => { cancelClose(); setOpen(true); }}
         onBlur={scheduleClose}
-        className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-300 bg-white/80 text-gray-400 text-sm font-semibold hover:border-gray-400 hover:bg-gray-50 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-400/50 transition-colors"
+        className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-400 bg-white text-gray-700 text-sm font-semibold hover:border-gray-500 hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-400/50 transition-colors"
       >
         ?
       </button>

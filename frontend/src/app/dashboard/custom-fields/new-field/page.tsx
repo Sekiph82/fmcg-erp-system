@@ -242,7 +242,7 @@ export default function NewFieldPage() {
           <div className="bg-white border rounded-lg p-5 space-y-3">
             <h2 className="font-semibold text-gray-800 text-sm">{tx("Validation Rules (optional)")}</h2>
             <div className="flex gap-2">
-              <select className="border rounded px-2 py-1.5 text-sm" value={newRule.type}
+              <select aria-label={tx("Rule type")} className="border rounded px-2 py-1.5 text-sm" value={newRule.type}
                 onChange={e => setNewRule({ ...newRule, type: e.target.value as ValidationRuleType })}>
                 {RULE_TYPES.map(r => <option key={r} value={r}>{r.replace("_", " ")}</option>)}
               </select>

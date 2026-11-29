@@ -4077,6 +4077,11 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
       - action completion: 210 PASS, 6 BLOCKED, 0 FAIL of 216 (36 flows x 6 combos). The 6 BLOCKED are LM-3: install, push and camera need a real device.
       - accessibility (en, desktop + mobile): 58 PASS, 6 FAIL, 8 BLOCKED (no screen of their own). The 6 FAIL: an unnamed select on the custom-field wizard, a low-contrast chip on e-sign, the help button contrast on inventory. Fixed in the next commit; re-run pending.
       - 390 px layout sweep: 384 pages checked, 384 FAIL, all for one reason: the mobile header search button sits 3 px off screen. Fixed in the next commit; re-run pending.
+      Re-run after the fixes (fresh stacks built from the working tree of this commit; gate/a11y, gate/layout, gate/actions):
+      - accessibility (en, desktop + mobile): 66 PASS, 0 FAIL, 8 BLOCKED (no screen of their own). Fixed: unnamed select on the custom-field wizard, signer chip and its remove button on e-sign, page-help button contrast.
+      - 390 px layout sweep: 384 PASS of 384 (mobile header spacing reduced so the search button stays on screen).
+      - public flows 84 PASS of 84; new flow CRM-5 (bulk edit, verifies G13 in the browser) and WH-1, PR-1: 18 PASS of 18 cells. The earlier PR-1 mobile.tr failure did not recur. The full 36-flow action run was not repeated on this build.
+      - Not measured: accessibility in sw/tr, and the full persona matrix.
     - Owner decisions 2026-11-29 (score targets): ads, social media and audience are accepted at 9.0 on simulators. Open items, to be brought as far as simulators allow and then left: (1) production-server performance measurement (mandatory before go-live), (2) physical phone measurement (owner connects the phone when asked), (3) Kiswahili native review (the owner reviews Turkish), (4) live payment account parts of Advanced CPQ, (5) live licence parts of data enrichment.
     - Category gaps from 17_rescore_77d8057.json, one task at a time:
       - [x] G01 Sales: set-based /sales/reports/summary verified against source rows (test_m52_sales_summary_set_based.py: cancelled rows excluded, drafts not confirmed, discount and tax per line). DB test PASS on a disposable database.

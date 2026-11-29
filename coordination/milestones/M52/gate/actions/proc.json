@@ -1,35 +1,35 @@
 {
  "category": "4.16 Procurement",
- "updated": "2026-11-29T11:03:51.341Z",
+ "updated": "2026-11-29T14:07:28.522Z",
  "cells": {
   "PR-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 22021,
+   "ms": 23078,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-piyfonj",
+    "3. fill \"PO No\" = M52-PO-wu6c5e2",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
     "7. fill 3 required field(s) with synthetic values",
     "8. click \"Create PO\"",
-    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-piyfonj\"",
-    "10. open row \"M52-PO-piyfonj\"",
+    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-wu6c5e2\"",
+    "10. open row \"M52-PO-wu6c5e2\"",
     "11. click \"Approve\"",
-    "12. backend readback GET /api/v1/procurement/po/735b9c14-5f97-45e7-b364-c5654c567278 contains \"\""
+    "12. backend readback GET /api/v1/procurement/po/03224a31-2096-476b-aecd-abd29a2f2331 contains \"\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/735b9c14-5f97-45e7-b364-c5654c567278/approve"
+    "200 POST /api/v1/procurement/po/03224a31-2096-476b-aecd-abd29a2f2331/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/procurement/po/735b9c14-5f97-45e7-b364-c5654c567278",
+    "url": "/api/v1/procurement/po/03224a31-2096-476b-aecd-abd29a2f2331",
     "contains": null,
     "bytes": 1039
    },
@@ -44,29 +44,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 21861,
+   "ms": 22403,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-pojuvxz",
+    "3. fill \"PO No\" = M52-PO-wux2dy9",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
     "7. fill 3 required field(s) with synthetic values",
     "8. click \"Create PO\"",
-    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-pojuvxz\"",
-    "10. open row \"M52-PO-pojuvxz\"",
+    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-wux2dy9\"",
+    "10. open row \"M52-PO-wux2dy9\"",
     "11. click \"Approve\"",
-    "12. backend readback GET /api/v1/procurement/po/9521c9d3-49a1-4f1d-805d-0ff5edb0e865 contains \"\""
+    "12. backend readback GET /api/v1/procurement/po/99427979-2809-4694-83b3-1c77b56be9a0 contains \"\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/9521c9d3-49a1-4f1d-805d-0ff5edb0e865/approve"
+    "200 POST /api/v1/procurement/po/99427979-2809-4694-83b3-1c77b56be9a0/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/procurement/po/9521c9d3-49a1-4f1d-805d-0ff5edb0e865",
+    "url": "/api/v1/procurement/po/99427979-2809-4694-83b3-1c77b56be9a0",
     "contains": null,
     "bytes": 1044
    },
@@ -81,29 +81,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 21467,
+   "ms": 22512,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-pu03dc4",
+    "3. fill \"PO No\" = M52-PO-wvp92fb",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
     "7. fill 3 required field(s) with synthetic values",
     "8. click \"Create PO\"",
-    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-pu03dc4\"",
-    "10. open row \"M52-PO-pu03dc4\"",
+    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-wvp92fb\"",
+    "10. open row \"M52-PO-wvp92fb\"",
     "11. click \"Approve\"",
-    "12. backend readback GET /api/v1/procurement/po/c62e63a3-74c9-4ab8-9904-d8150f20885b contains \"\""
+    "12. backend readback GET /api/v1/procurement/po/50a9bab6-4b69-4bf6-be9e-bff24b79a5af contains \"\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/c62e63a3-74c9-4ab8-9904-d8150f20885b/approve"
+    "200 POST /api/v1/procurement/po/50a9bab6-4b69-4bf6-be9e-bff24b79a5af/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/procurement/po/c62e63a3-74c9-4ab8-9904-d8150f20885b",
+    "url": "/api/v1/procurement/po/50a9bab6-4b69-4bf6-be9e-bff24b79a5af",
     "contains": null,
     "bytes": 1041
    },
@@ -118,29 +118,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 20909,
+   "ms": 22282,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-pzb7jqd",
+    "3. fill \"PO No\" = M52-PO-wwfixku",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
     "7. fill 3 required field(s) with synthetic values",
     "8. click \"Create PO\"",
-    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-pzb7jqd\"",
-    "10. open row \"M52-PO-pzb7jqd\"",
+    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-wwfixku\"",
+    "10. open row \"M52-PO-wwfixku\"",
     "11. click \"Approve\"",
-    "12. backend readback GET /api/v1/procurement/po/37407c1d-ea5e-4a45-a731-b15c6ed76ba2 contains \"\""
+    "12. backend readback GET /api/v1/procurement/po/609a5860-0c9c-477e-884c-7daafdd5c67f contains \"\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/37407c1d-ea5e-4a45-a731-b15c6ed76ba2/approve"
+    "200 POST /api/v1/procurement/po/609a5860-0c9c-477e-884c-7daafdd5c67f/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/procurement/po/37407c1d-ea5e-4a45-a731-b15c6ed76ba2",
+    "url": "/api/v1/procurement/po/609a5860-0c9c-477e-884c-7daafdd5c67f",
     "contains": null,
     "bytes": 1039
    },
@@ -155,29 +155,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 21373,
+   "ms": 22633,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-q4pin1q",
+    "3. fill \"PO No\" = M52-PO-wx84wwh",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
     "7. fill 3 required field(s) with synthetic values",
     "8. click \"Create PO\"",
-    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-q4pin1q\"",
-    "10. open row \"M52-PO-q4pin1q\"",
+    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-wx84wwh\"",
+    "10. open row \"M52-PO-wx84wwh\"",
     "11. click \"Approve\"",
-    "12. backend readback GET /api/v1/procurement/po/e2df0cb2-3135-4fb4-b636-6492c1438e27 contains \"\""
+    "12. backend readback GET /api/v1/procurement/po/e8b93a40-65dd-4912-856b-3bf4d0d722f1 contains \"\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/e2df0cb2-3135-4fb4-b636-6492c1438e27/approve"
+    "200 POST /api/v1/procurement/po/e8b93a40-65dd-4912-856b-3bf4d0d722f1/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/procurement/po/e2df0cb2-3135-4fb4-b636-6492c1438e27",
+    "url": "/api/v1/procurement/po/e8b93a40-65dd-4912-856b-3bf4d0d722f1",
     "contains": null,
     "bytes": 1044
    },
@@ -192,29 +192,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "PO created and approved",
-   "ms": 21339,
+   "ms": 21702,
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-qa4g4v4",
+    "3. fill \"PO No\" = M52-PO-wxziq6h",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
     "7. fill 3 required field(s) with synthetic values",
     "8. click \"Create PO\"",
-    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-qa4g4v4\"",
-    "10. open row \"M52-PO-qa4g4v4\"",
+    "9. backend readback GET /api/v1/procurement/po contains \"M52-PO-wxziq6h\"",
+    "10. open row \"M52-PO-wxziq6h\"",
     "11. click \"Approve\"",
-    "12. backend readback GET /api/v1/procurement/po/96e22436-0be8-40a2-9908-013c2d211ace contains \"\""
+    "12. backend readback GET /api/v1/procurement/po/c638b63a-26d1-484a-8e45-aef09890ecde contains \"\""
    ],
    "xhr": [
     "201 POST /api/v1/procurement/po/",
-    "200 POST /api/v1/procurement/po/96e22436-0be8-40a2-9908-013c2d211ace/approve"
+    "200 POST /api/v1/procurement/po/c638b63a-26d1-484a-8e45-aef09890ecde/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/procurement/po/96e22436-0be8-40a2-9908-013c2d211ace",
+    "url": "/api/v1/procurement/po/c638b63a-26d1-484a-8e45-aef09890ecde",
     "contains": null,
     "bytes": 1041
    },

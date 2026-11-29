@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-11-29T11:03:51.342Z",
+ "at": "2026-11-29T14:07:28.532Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,13 +17,13 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 210,
-  "BLOCKED": 6
+  "PASS": 48
  },
  "flows_scripted": [
   "CRM-1",
   "CRM-2a",
   "CRM-2b",
+  "CRM-5",
   "CRM-3",
   "COM-2",
   "COM-3",

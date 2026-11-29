@@ -4,8 +4,8 @@
   "height": 844
  },
  "checked": 384,
- "offending_pages": 384,
- "updated": "2026-11-29T11:22:47.731Z",
+ "offending_pages": 0,
+ "updated": "2026-11-29T12:51:13.552Z",
  "rules": [
   "scrollWidth <= innerWidth",
   "every visible button inside the viewport (horizontal scroll containers and the closed drawer excluded)",
@@ -14,2691 +14,1923 @@
  "pages": {
   "/dashboard": {
    "screen": "nav:dashboard",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin": {
    "screen": "nav:admin",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=approvals": {
    "screen": "nav:admin#approvals",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=companies": {
    "screen": "nav:admin#companies",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=custom-fields": {
    "screen": "nav:admin#custom-fields",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=import-history": {
    "screen": "nav:admin#import-history",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=logs": {
    "screen": "nav:admin#logs",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=mobile": {
    "screen": "nav:admin#mobile",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=permissions": {
    "screen": "nav:admin#permissions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=roles": {
    "screen": "nav:admin#roles",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=security": {
    "screen": "nav:admin#security",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=system-config": {
    "screen": "nav:admin#system-config",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/admin?tab=users": {
    "screen": "nav:admin#users",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai": {
    "screen": "nav:ai",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=agents": {
    "screen": "nav:ai#agents",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=chat": {
    "screen": "nav:ai#chat",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=compliance": {
    "screen": "nav:ai#compliance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=dashboard": {
    "screen": "nav:ai#dashboard",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=evals": {
    "screen": "nav:ai#evals",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=formulations": {
    "screen": "nav:ai#formulations",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=governance": {
    "screen": "nav:ai#governance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=logs": {
    "screen": "nav:ai#logs",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=nl-command": {
    "screen": "nav:ai#nl-command",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=predictions": {
    "screen": "nav:ai#predictions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=recommendations": {
    "screen": "nav:ai#recommendations",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ai?tab=scenarios": {
    "screen": "nav:ai#scenarios",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics": {
    "screen": "nav:analytics",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=finance": {
    "screen": "nav:analytics#finance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=inventory": {
    "screen": "nav:analytics#inventory",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=overview": {
    "screen": "nav:analytics#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=payments": {
    "screen": "nav:analytics#payments",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=procurement": {
    "screen": "nav:analytics#procurement",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=production": {
    "screen": "nav:analytics#production",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=report-builder": {
    "screen": "nav:analytics#report-builder",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=reports": {
    "screen": "nav:analytics#reports",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/analytics?tab=sales": {
    "screen": "nav:analytics#sales",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/bom": {
    "screen": "nav:bom",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/bom/5d50bc25-4b63-4d91-99bb-a805120c8776": {
+  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d": {
    "screen": "page:/dashboard/bom/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/bom/5d50bc25-4b63-4d91-99bb-a805120c8776/compliance": {
+  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d/compliance": {
    "screen": "page:/dashboard/bom/[id]/compliance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/bom/5d50bc25-4b63-4d91-99bb-a805120c8776/costing": {
+  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d/costing": {
    "screen": "page:/dashboard/bom/[id]/costing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/bom/5d50bc25-4b63-4d91-99bb-a805120c8776/explode": {
+  "/dashboard/bom/f1f715e8-1b7b-4a32-bf46-e7ac29e0380d/explode": {
    "screen": "page:/dashboard/bom/[id]/explode",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/bom?tab=compare": {
    "screen": "nav:bom#compare",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/bom?tab=conversion": {
    "screen": "nav:bom#conversion",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/bom?tab=list": {
    "screen": "nav:bom#list",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/bom?tab=substitutes": {
    "screen": "nav:bom#substitutes",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication": {
    "screen": "nav:communication",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=calendar": {
    "screen": "nav:communication#calendar",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=calls": {
    "screen": "nav:communication#calls",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=chatter": {
    "screen": "nav:communication#chatter",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=email": {
    "screen": "nav:communication#email",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=meetings": {
    "screen": "nav:communication#meetings",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=messages": {
    "screen": "nav:communication#messages",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=notifications": {
    "screen": "nav:communication#notifications",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/communication?tab=whatsapp": {
    "screen": "nav:communication#whatsapp",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/compliance": {
    "screen": "nav:compliance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/compliance?tab=gs1": {
    "screen": "nav:compliance#gs1",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/compliance?tab=regulatory-certs": {
    "screen": "nav:compliance#regulatory-certs",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm": {
    "screen": "nav:crm",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=abm": {
    "screen": "nav:crm#abm",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=activities": {
    "screen": "nav:crm#activities",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=addin-sessions": {
    "screen": "nav:crm#addin-sessions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=ads": {
    "screen": "nav:crm#ads",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=ai-access": {
    "screen": "nav:crm#ai-access",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=attribution": {
    "screen": "nav:crm#attribution",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=audiences": {
    "screen": "nav:crm#audiences",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=automation": {
    "screen": "nav:crm#automation",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=channels": {
    "screen": "nav:crm#channels",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=contacts": {
    "screen": "nav:crm#contacts",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=data-hub": {
    "screen": "nav:crm#data-hub",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=data-sync": {
    "screen": "nav:crm#data-sync",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=duplicates": {
    "screen": "nav:crm#duplicates",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=email-campaigns": {
    "screen": "nav:crm#email-campaigns",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=email-designer": {
    "screen": "nav:crm#email-designer",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=engagement": {
    "screen": "nav:crm#engagement",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=forecast": {
    "screen": "nav:crm#forecast",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=funnel": {
    "screen": "nav:crm#funnel",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=inbox": {
    "screen": "nav:crm#inbox",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=insights": {
    "screen": "nav:crm#insights",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=landing": {
    "screen": "nav:crm#landing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=lead-forms": {
    "screen": "nav:crm#lead-forms",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=leads": {
    "screen": "nav:crm#leads",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=loyalty": {
    "screen": "nav:crm#loyalty",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=nps": {
    "screen": "nav:crm#nps",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=objects": {
    "screen": "nav:crm#objects",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=opportunities": {
    "screen": "nav:crm#opportunities",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=outbox": {
    "screen": "nav:crm#outbox",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=overview": {
    "screen": "nav:crm#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=pipeline": {
    "screen": "nav:crm#pipeline",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=platform-depth": {
    "screen": "nav:crm#platform-depth",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=playbooks": {
    "screen": "nav:crm#playbooks",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=prospecting": {
    "screen": "nav:crm#prospecting",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=quotas": {
    "screen": "nav:crm#quotas",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=routing": {
    "screen": "nav:crm#routing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=sales-docs": {
    "screen": "nav:crm#sales-docs",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=scoring": {
    "screen": "nav:crm#scoring",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=sensitive": {
    "screen": "nav:crm#sensitive",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=sequences": {
    "screen": "nav:crm#sequences",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=social": {
    "screen": "nav:crm#social",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=stages": {
    "screen": "nav:crm#stages",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=success": {
    "screen": "nav:crm#success",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=surveys": {
    "screen": "nav:crm#surveys",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=territory": {
    "screen": "nav:crm#territory",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=views": {
    "screen": "nav:crm#views",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=web-analytics": {
    "screen": "nav:crm#web-analytics",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=win-loss": {
    "screen": "nav:crm#win-loss",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=workflows": {
    "screen": "nav:crm#workflows",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/crm?tab=workspace": {
    "screen": "nav:crm#workspace",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/documents": {
    "screen": "nav:documents",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/documents/0a9259db-e7c3-4088-be1e-f81f7db457f7": {
+  "/dashboard/documents/f6fe65ea-081c-4e84-8644-9986d775b3fa": {
    "screen": "page:/dashboard/documents/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/documents/new": {
    "screen": "page:/dashboard/documents/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/documents?tab=compliance": {
    "screen": "nav:documents#compliance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/documents?tab=documents": {
    "screen": "nav:documents#documents",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/documents?tab=esign": {
    "screen": "nav:documents#esign",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/documents?tab=expiring": {
    "screen": "nav:documents#expiring",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/documents?tab=knowledge-base": {
    "screen": "nav:documents#knowledge-base",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/esign/signatures": {
    "screen": "page:/dashboard/esign/signatures",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/ess": {
    "screen": "nav:my-hr",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/field": {
    "screen": "nav:field",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance": {
    "screen": "nav:finance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=accounting": {
    "screen": "nav:finance#accounting",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=bank-api": {
    "screen": "nav:finance#bank-api",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=bank-recon": {
    "screen": "nav:finance#bank-recon",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=budget": {
    "screen": "nav:finance#budget",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=cashbook": {
    "screen": "nav:finance#cashbook",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=costing": {
    "screen": "nav:finance#costing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=dimensions": {
    "screen": "nav:finance#dimensions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=dunning": {
    "screen": "nav:finance#dunning",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=etims": {
    "screen": "nav:finance#etims",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=exchange-rates": {
    "screen": "nav:finance#exchange-rates",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=expenses": {
    "screen": "nav:finance#expenses",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=fixed-assets": {
    "screen": "nav:finance#fixed-assets",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=invoice-match": {
    "screen": "nav:finance#invoice-match",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=mpesa": {
    "screen": "nav:finance#mpesa",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=overview": {
    "screen": "nav:finance#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=posting-rules": {
    "screen": "nav:finance#posting-rules",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=receivables": {
    "screen": "nav:finance#receivables",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=tax": {
    "screen": "nav:finance#tax",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/finance?tab=vat-returns": {
    "screen": "nav:finance#vat-returns",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/help": {
    "screen": "nav:help",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk": {
    "screen": "nav:helpdesk",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=all": {
    "screen": "nav:helpdesk#all",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=escalated": {
    "screen": "nav:helpdesk#escalated",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=open": {
    "screen": "nav:helpdesk#open",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=pipelines": {
    "screen": "nav:helpdesk#pipelines",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=service": {
    "screen": "nav:helpdesk#service",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=service-agent": {
    "screen": "nav:helpdesk#service-agent",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=sla": {
    "screen": "nav:helpdesk#sla",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/helpdesk?tab=tickets": {
    "screen": "nav:helpdesk#tickets",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr": {
    "screen": "nav:hr",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr/employees/cards": {
    "screen": "page:/dashboard/hr/employees/cards",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=appraisals": {
    "screen": "nav:hr#appraisals",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=attendance": {
    "screen": "nav:hr#attendance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=employees": {
    "screen": "nav:hr#employees",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=ess": {
    "screen": "nav:hr#ess",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=expenses": {
    "screen": "nav:hr#expenses",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=leave": {
    "screen": "nav:hr#leave",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=overview": {
    "screen": "nav:hr#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=payroll": {
    "screen": "nav:hr#payroll",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=recruitment": {
    "screen": "nav:hr#recruitment",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=shifts": {
    "screen": "nav:hr#shifts",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=timesheets": {
    "screen": "nav:hr#timesheets",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/hr?tab=training": {
    "screen": "nav:hr#training",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations": {
    "screen": "nav:integrations",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=barcode": {
    "screen": "nav:integrations#barcode",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=console": {
    "screen": "nav:integrations#console",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=developer": {
    "screen": "nav:integrations#developer",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=logs": {
    "screen": "nav:integrations#logs",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=marketing-sync": {
    "screen": "nav:integrations#marketing-sync",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=marketplace": {
    "screen": "nav:integrations#marketplace",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=mpesa": {
    "screen": "nav:integrations#mpesa",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=overview": {
    "screen": "nav:integrations#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=provider-keys": {
    "screen": "nav:integrations#provider-keys",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=sync": {
    "screen": "nav:integrations#sync",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/integrations?tab=webhooks": {
    "screen": "nav:integrations#webhooks",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory": {
    "screen": "nav:inventory",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory?tab=cycle-count": {
    "screen": "nav:inventory#cycle-count",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory?tab=movements": {
    "screen": "nav:inventory#movements",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory?tab=serials": {
    "screen": "nav:inventory#serials",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory?tab=shelf-life": {
    "screen": "nav:inventory#shelf-life",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory?tab=stock": {
    "screen": "nav:inventory#stock",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory?tab=traceability": {
    "screen": "nav:inventory#traceability",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/inventory?tab=valuation": {
    "screen": "nav:inventory#valuation",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/knowledge-base/articles/new": {
    "screen": "page:/dashboard/knowledge-base/articles/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/logistics": {
    "screen": "nav:logistics",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/logistics?tab=arrivals": {
    "screen": "nav:logistics#arrivals",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/logistics?tab=containers": {
    "screen": "nav:logistics#containers",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/logistics?tab=documents": {
    "screen": "nav:logistics#documents",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/logistics?tab=fleet": {
    "screen": "nav:logistics#fleet",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/logistics?tab=overview": {
    "screen": "nav:logistics#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/logistics?tab=shipments": {
    "screen": "nav:logistics#shipments",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance": {
    "screen": "nav:maintenance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance/my-work": {
    "screen": "nav:my-jobs",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance?tab=assets": {
    "screen": "nav:maintenance#assets",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance?tab=breakdowns": {
    "screen": "nav:maintenance#breakdowns",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance?tab=overview": {
    "screen": "nav:maintenance#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance?tab=plans": {
    "screen": "nav:maintenance#plans",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance?tab=predictive": {
    "screen": "nav:maintenance#predictive",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance?tab=reports": {
    "screen": "nav:maintenance#reports",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/maintenance?tab=spares": {
    "screen": "nav:maintenance#spares",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing": {
    "screen": "nav:marketing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/ads/20f561e4-4869-4a10-b5a2-3cec78f1e5f6": {
+  "/dashboard/marketing/ads/d9d007f3-5c22-41b1-b203-75e41e7e7fa8": {
    "screen": "page:/dashboard/marketing/ads/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/ads/new": {
    "screen": "page:/dashboard/marketing/ads/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/brand-spend/044fa2f6-881b-429c-9709-3a12f393dd37": {
+  "/dashboard/marketing/brand-spend/d968d2e4-9e42-4836-9377-ad0ef8c24afb": {
    "screen": "page:/dashboard/marketing/brand-spend/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/brand-spend/new": {
    "screen": "page:/dashboard/marketing/brand-spend/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/campaigns/a9742326-b3f8-4b05-9426-1a280acf4b04": {
+  "/dashboard/marketing/campaigns/8043b9cf-08df-46a6-803e-9e379560e23b": {
    "screen": "page:/dashboard/marketing/campaigns/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/campaigns/new": {
    "screen": "page:/dashboard/marketing/campaigns/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/crm": {
    "screen": "page:/dashboard/marketing/crm",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/crm/followup": {
    "screen": "page:/dashboard/marketing/crm/followup",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/ecommerce/stores": {
    "screen": "page:/dashboard/marketing/ecommerce/stores",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/influencers/d1f3a503-0137-403a-845f-728ba686105a": {
+  "/dashboard/marketing/influencers/b947724d-3121-42d2-8b9a-77f2d9a8eccd": {
    "screen": "page:/dashboard/marketing/influencers/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/influencers/new": {
    "screen": "page:/dashboard/marketing/influencers/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/promotions/c90e5c6b-f734-4bde-92b2-27907026a66a": {
+  "/dashboard/marketing/promotions/1ff224cd-a9a6-49f4-bdea-6b16d574c91d": {
    "screen": "page:/dashboard/marketing/promotions/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/promotions/new": {
    "screen": "page:/dashboard/marketing/promotions/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/segments/b0ea9988-b81b-4e8c-9e05-5209ca125390": {
+  "/dashboard/marketing/segments/c5160835-5fa3-40f2-80e5-db49759a8d8f": {
    "screen": "page:/dashboard/marketing/segments/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/segments/new": {
    "screen": "page:/dashboard/marketing/segments/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/social-media/25b6bb87-2839-47dc-8562-9b4c32eabba7": {
+  "/dashboard/marketing/social-media/9cf1e3f1-6934-4dfa-b0d9-0317fd8fb158": {
    "screen": "page:/dashboard/marketing/social-media/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/social-media/new": {
    "screen": "page:/dashboard/marketing/social-media/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/surveys": {
    "screen": "page:/dashboard/marketing/surveys",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/surveys/new": {
    "screen": "page:/dashboard/marketing/surveys/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/trade-spend/4017ced5-4d4a-4331-993d-a154ba72302d": {
+  "/dashboard/marketing/trade-spend/5549e917-1205-40e7-94f3-9518a77a2648": {
    "screen": "page:/dashboard/marketing/trade-spend/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/trade-spend/new": {
    "screen": "page:/dashboard/marketing/trade-spend/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/marketing/visits/1d69afef-7f7f-4420-8406-e342689caab0": {
+  "/dashboard/marketing/visits/6f2929c0-ba9e-4c90-8d2a-7f7b36f696f3": {
    "screen": "page:/dashboard/marketing/visits/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing/visits/new": {
    "screen": "page:/dashboard/marketing/visits/new",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=ads": {
    "screen": "nav:marketing#ads",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=analytics": {
    "screen": "nav:marketing#analytics",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=brand-spend": {
    "screen": "nav:marketing#brand-spend",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=campaigns": {
    "screen": "nav:marketing#campaigns",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=content-studio": {
    "screen": "nav:marketing#content-studio",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=ecommerce": {
    "screen": "nav:marketing#ecommerce",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=influencers": {
    "screen": "nav:marketing#influencers",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=market-intel": {
    "screen": "nav:marketing#market-intel",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=media-studio": {
    "screen": "nav:marketing#media-studio",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=members-media": {
    "screen": "nav:marketing#members-media",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=overview": {
    "screen": "nav:marketing#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=promotions": {
    "screen": "nav:marketing#promotions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=promotions-schemes": {
    "screen": "nav:marketing#promotions-schemes",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=segments": {
    "screen": "nav:marketing#segments",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=seo-pro": {
    "screen": "nav:marketing#seo-pro",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=social-media": {
    "screen": "nav:marketing#social-media",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=studio": {
    "screen": "nav:marketing#studio",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=tpm": {
    "screen": "nav:marketing#tpm",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=trade-spend": {
    "screen": "nav:marketing#trade-spend",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=visits": {
    "screen": "nav:marketing#visits",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/marketing?tab=website": {
    "screen": "nav:marketing#website",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/materials": {
    "screen": "nav:materials",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/materials?tab=materials": {
    "screen": "nav:materials#materials",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/my-approvals": {
    "screen": "nav:my-approvals",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/npd": {
    "screen": "nav:npd",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/npd/f01f7fe3-7a6d-4063-afce-8686e2484133": {
+  "/dashboard/npd/3cbe723a-aebf-4c6b-8cc2-246bd0e7c9f5": {
    "screen": "page:/dashboard/npd/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/npd?tab=npd": {
    "screen": "nav:npd#npd",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/payroll": {
    "screen": "nav:payroll",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/payroll/runs/e99b8686-a4c2-434d-95e1-ed6e47a78d47": {
+  "/dashboard/payroll/runs/0b809442-dd70-4acc-ba03-3b868b242f14": {
    "screen": "page:/dashboard/payroll/runs/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/payroll?tab=overview": {
    "screen": "nav:payroll#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/payroll?tab=profiles": {
    "screen": "nav:payroll#profiles",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/payroll?tab=reports": {
    "screen": "nav:payroll#reports",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning": {
    "screen": "nav:planning",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=advanced": {
    "screen": "nav:planning#advanced",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=bottlenecks": {
    "screen": "nav:planning#bottlenecks",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=capacity": {
    "screen": "nav:planning#capacity",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=changeover": {
    "screen": "nav:planning#changeover",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=kanban": {
    "screen": "nav:planning#kanban",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=mps": {
    "screen": "nav:planning#mps",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=mrp": {
    "screen": "nav:planning#mrp",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=schedule": {
    "screen": "nav:planning#schedule",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/planning?tab=simulation": {
    "screen": "nav:planning#simulation",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/pos": {
    "screen": "nav:pos",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/pos?tab=pos": {
    "screen": "nav:pos#pos",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/pos?tab=sales": {
    "screen": "nav:pos#sales",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/pos?tab=sessions": {
    "screen": "nav:pos#sessions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement": {
    "screen": "nav:procurement",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=blanket-agreements": {
    "screen": "nav:procurement#blanket-agreements",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=deliveries": {
    "screen": "nav:procurement#deliveries",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=landed-cost": {
    "screen": "nav:procurement#landed-cost",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=orders": {
    "screen": "nav:procurement#orders",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=purchase-requests": {
    "screen": "nav:procurement#purchase-requests",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=reorder-policies": {
    "screen": "nav:procurement#reorder-policies",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=rfq": {
    "screen": "nav:procurement#rfq",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=subcontracting": {
    "screen": "nav:procurement#subcontracting",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=suggestions": {
    "screen": "nav:procurement#suggestions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=supplier-portal": {
    "screen": "nav:procurement#supplier-portal",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/procurement?tab=suppliers": {
    "screen": "nav:procurement#suppliers",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production": {
    "screen": "nav:production",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=batch-lots": {
    "screen": "nav:production#batch-lots",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=costing": {
    "screen": "nav:production#costing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=downtime": {
    "screen": "nav:production#downtime",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=execution": {
    "screen": "nav:production#execution",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=labor": {
    "screen": "nav:production#labor",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=machine-ops": {
    "screen": "nav:production#machine-ops",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=material-flow": {
    "screen": "nav:production#material-flow",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=oee": {
    "screen": "nav:production#oee",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=orders": {
    "screen": "nav:production#orders",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=plans": {
    "screen": "nav:production#plans",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=projects": {
    "screen": "nav:production#projects",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=quality-control": {
    "screen": "nav:production#quality-control",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=reports": {
    "screen": "nav:production#reports",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=routing": {
    "screen": "nav:production#routing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=scheduling": {
    "screen": "nav:production#scheduling",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=time-tracking": {
    "screen": "nav:production#time-tracking",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=variance": {
    "screen": "nav:production#variance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=warehouse-links": {
    "screen": "nav:production#warehouse-links",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=waste-yield": {
    "screen": "nav:production#waste-yield",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=wip": {
    "screen": "nav:production#wip",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/production?tab=work-centers": {
    "screen": "nav:production#work-centers",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/products": {
    "screen": "nav:products",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/products?tab=products": {
    "screen": "nav:products#products",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/qms/calibration": {
    "screen": "page:/dashboard/qms/calibration",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality": {
    "screen": "nav:quality",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=allergen": {
    "screen": "nav:quality#allergen",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=brand-assets": {
    "screen": "nav:quality#brand-assets",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=certificates": {
    "screen": "nav:quality#certificates",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=consumer-complaints": {
    "screen": "nav:quality#consumer-complaints",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=gates": {
    "screen": "nav:quality#gates",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=inspections": {
    "screen": "nav:quality#inspections",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=parameters": {
    "screen": "nav:quality#parameters",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=qa-governance": {
    "screen": "nav:quality#qa-governance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=qms": {
    "screen": "nav:quality#qms",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/quality?tab=reports": {
    "screen": "nav:quality#reports",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/recipes": {
    "screen": "nav:recipes",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
-  "/dashboard/recipes/d8762045-acfc-44e0-98c6-327fc61b3d60": {
+  "/dashboard/recipes/faf37968-44f1-46e8-991d-d280e2f651d4": {
    "screen": "page:/dashboard/recipes/[id]",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/recipes?tab=recipes": {
    "screen": "nav:recipes#recipes",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/reports/finance": {
    "screen": "page:/dashboard/reports/finance",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/reports/inventory": {
    "screen": "page:/dashboard/reports/inventory",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/reports/payments": {
    "screen": "page:/dashboard/reports/payments",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/reports/procurement": {
    "screen": "page:/dashboard/reports/procurement",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/reports/production": {
    "screen": "page:/dashboard/reports/production",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/reports/sales": {
    "screen": "page:/dashboard/reports/sales",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales": {
    "screen": "nav:sales",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=collections": {
    "screen": "nav:sales#collections",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=commissions": {
    "screen": "nav:sales#commissions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=contracts": {
    "screen": "nav:sales#contracts",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=customers": {
    "screen": "nav:sales#customers",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=delivery": {
    "screen": "nav:sales#delivery",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=distributors": {
    "screen": "nav:sales#distributors",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=dynamic-pricing": {
    "screen": "nav:sales#dynamic-pricing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=field-sales": {
    "screen": "nav:sales#field-sales",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=invoices": {
    "screen": "nav:sales#invoices",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=margin": {
    "screen": "nav:sales#margin",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=orders": {
    "screen": "nav:sales#orders",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=overview": {
    "screen": "nav:sales#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=portal": {
    "screen": "nav:sales#portal",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=price-lists": {
    "screen": "nav:sales#price-lists",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=pricing": {
    "screen": "nav:sales#pricing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=quotes": {
    "screen": "nav:sales#quotes",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=recurring": {
    "screen": "nav:sales#recurring",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=reports": {
    "screen": "nav:sales#reports",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=returns": {
    "screen": "nav:sales#returns",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=secondary": {
    "screen": "nav:sales#secondary",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=shipments": {
    "screen": "nav:sales#shipments",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/sales?tab=van-sales": {
    "screen": "nav:sales#van-sales",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/shop-floor": {
    "screen": "nav:shop-floor",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/shop-floor?tab=downtime": {
    "screen": "nav:shop-floor#downtime",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/shop-floor?tab=handover": {
    "screen": "nav:shop-floor#handover",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/shop-floor?tab=overview": {
    "screen": "nav:shop-floor#overview",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/shop-floor?tab=queue": {
    "screen": "nav:shop-floor#queue",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/shop-floor?tab=supervisor": {
    "screen": "nav:shop-floor#supervisor",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/shop-floor?tab=terminal": {
    "screen": "nav:shop-floor#terminal",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/suppliers": {
    "screen": "nav:suppliers",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/suppliers?tab=suppliers": {
    "screen": "nav:suppliers#suppliers",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management": {
    "screen": "nav:utility-management",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=alarm-center": {
    "screen": "nav:utility-management#alarm-center",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=alarm-rules": {
    "screen": "nav:utility-management#alarm-rules",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=assets": {
    "screen": "nav:utility-management#assets",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=billing": {
    "screen": "nav:utility-management#billing",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=chemical-treatment": {
    "screen": "nav:utility-management#chemical-treatment",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=compressor": {
    "screen": "nav:utility-management#compressor",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=devices": {
    "screen": "nav:utility-management#devices",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=electricity": {
    "screen": "nav:utility-management#electricity",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=esg": {
    "screen": "nav:utility-management#esg",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=integration": {
    "screen": "nav:utility-management#integration",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=iot": {
    "screen": "nav:utility-management#iot",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=kpi-center": {
    "screen": "nav:utility-management#kpi-center",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=machine-utility": {
    "screen": "nav:utility-management#machine-utility",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=readings": {
    "screen": "nav:utility-management#readings",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=reports": {
    "screen": "nav:utility-management#reports",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=soft-water": {
    "screen": "nav:utility-management#soft-water",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=solar": {
    "screen": "nav:utility-management#solar",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=steam": {
    "screen": "nav:utility-management#steam",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=transactions": {
    "screen": "nav:utility-management#transactions",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=wastewater": {
    "screen": "nav:utility-management#wastewater",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/utility-management?tab=water": {
    "screen": "nav:utility-management#water",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/warehouse-floor": {
    "screen": "nav:warehouse-floor",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/warehouses": {
    "screen": "nav:warehouses",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/warehouses?tab=warehouses": {
    "screen": "nav:warehouses#warehouses",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   },
   "/dashboard/warehouses?tab=wms": {
    "screen": "nav:warehouses#wms",
-   "status": "FAIL",
-   "offenders": [
-    "button outside viewport: \"Open search\" x 375..393"
-   ]
+   "status": "PASS",
+   "offenders": []
   }
  }
 }

@@ -1,23 +1,16 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-11-29T11:08:16.198Z",
+ "updated": "2026-11-29T14:03:55.231Z",
  "cells": {
   "WH-1|desktop.en": {
-   "status": "FAIL",
-   "reason": "0 serious/critical axe rule(s), 1 low-contrast control(s)",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
    "url": "/dashboard/inventory",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": [
-    {
-     "el": "button",
-     "text": "?",
-     "ratio": 3.01,
-     "need": 4.5
-    }
-   ],
+   "contrast_manual": [],
    "shots": {
     "a11y": "shots/WH-1/desktop-en-a11y.jpg"
    },
@@ -52,21 +45,14 @@
    ]
   },
   "WH-1|mobile.en": {
-   "status": "FAIL",
-   "reason": "0 serious/critical axe rule(s), 1 low-contrast control(s)",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
    "url": "/dashboard/inventory",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": [
-    {
-     "el": "button",
-     "text": "?",
-     "ratio": 3.01,
-     "need": 4.5
-    }
-   ],
+   "contrast_manual": [],
    "shots": {
     "a11y": "shots/WH-1/mobile-en-a11y.jpg"
    },

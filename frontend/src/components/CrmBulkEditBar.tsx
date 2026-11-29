@@ -34,8 +34,8 @@ export function CrmBulkEditBar({ ids, onDone, onClear }: { ids: string[]; onDone
       <div className="w-56 text-xs text-gray-600">{tx("Owner")}
         <EntityPicker kind="user" label={tx("Owner")} value={form.owner} onChange={(id) => setForm((f) => ({ ...f, owner: id || "" }))} placeholder={tx("(no change)")} />
       </div>
-      <label className="text-xs text-gray-600">{tx("Temperature")}
-        <select aria-label={tx("Temperature")} className="block rounded-lg border px-2 py-1.5 text-sm" value={form.temperature} onChange={(e) => setForm((f) => ({ ...f, temperature: e.target.value }))}>
+      <label className="text-xs text-gray-600">{tx("Set temperature")}
+        <select aria-label={tx("Set temperature")} className="block rounded-lg border px-2 py-1.5 text-sm" value={form.temperature} onChange={(e) => setForm((f) => ({ ...f, temperature: e.target.value }))}>
           <option value="">{tx("(no change)")}</option>
           {Object.entries(TEMPERATURE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>

@@ -284,12 +284,13 @@ function CreateModal({ onClose }: { onClose: () => void }) {
               {selectedSigners.map((s) => (
                 <span
                   key={s.id}
-                  className="inline-flex items-center gap-1 text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full"
+                  className="inline-flex items-center gap-1 text-xs bg-blue-700 text-white px-2 py-0.5 rounded-full"
                 >
                   {s.full_name}
                   <button
                     onClick={() => setSelectedSigners((prev) => prev.filter((x) => x.id !== s.id))}
-                    className="text-blue-500 hover:text-blue-700"
+                    aria-label={tx("Remove {name}", { name: s.full_name })}
+                    className="text-white hover:text-blue-100"
                   >
                     ×
                   </button>
