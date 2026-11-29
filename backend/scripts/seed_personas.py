@@ -493,12 +493,22 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
 
     async def quote_link():
         q = await ensure(db, M["Quotation"], {"quote_no": "M52-Q-0001"}, {"customer_id": fx["shops"][0].id, "quote_date": today})
+        # offered for signature: SENT, with one POVU line and totals (a DRAFT without lines cannot be signed on /d)
+        await ensure(db, M["QuotationLine"], {"quote_id": q.id, "line_no": 1}, {"description": "POVU lemon dish soap 750 ml", "qty": Decimal("12"),
+                                                                                 "unit_price": Decimal("280"), "line_total": Decimal("3360")})
+        q.status, q.total_amount, q.tax_amount, q.grand_total, q.valid_until = M["Quotation"].status.type.enum_class.SENT, Decimal("3360"), Decimal("0"), Decimal("3360"), today + _td(days=30)
         tok = _ss.token_urlsafe(24)
         await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})   # POVU-KE, like the quotation/order it points at
         db.add(M["CRMDocumentLink"](quotation_id=q.id, token_hash=sha(tok), label="M52 walkthrough", created_at=now, expires_at=now + _td(days=14)))
         await db.flush()
         tokens["/d/[token]"] = f"/d/{tok}"
-        tokens["/docs/[token]"] = f"/docs/{tok}"
+        # /docs/[token] is the sales-document share link (DocShareLink), not the quote link: an APPROVED customer-facing SALES_DOCUMENT
+        from app.models.documents import DocumentCategory, DocumentStatus
+        sd = await ensure(db, M["Document"], {"title": "M52 POVU product catalogue 2026"}, {"category": DocumentCategory.SALES_DOCUMENT})
+        sd.category, sd.status, sd.confidentiality_level, sd.is_latest = DocumentCategory.SALES_DOCUMENT, DocumentStatus.APPROVED, "CUSTOMER", True
+        dtok = _ss.token_urlsafe(32)
+        await ensure(db, M["DocShareLink"], {"token_hash": sha(dtok)}, {"document_id": sd.id, "label": "M52 walkthrough", "expires_at": now + _td(days=14)})
+        tokens["/docs/[token]"] = f"/docs/{dtok}"
 
     async def deal_plan():
         rec = await ensure(db, M["CRMRecord"], {"company_name": "M52 Baraka Supermarkets"})
@@ -544,6 +554,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     async def pay_link():
         so = await ensure(db, M["SalesOrder"], {"order_no": "M52-SO-0001"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
         inv = await ensure(db, M["Invoice"], {"invoice_no": "M52-INV-0001"}, {"so_id": so.id, "customer_id": fx["shops"][0].id, "invoice_date": today, "due_date": today})
+        inv.status, inv.subtotal, inv.total_amount, inv.paid_amount = M["Invoice"].status.type.enum_class.ISSUED, Decimal("3360"), Decimal("3360"), Decimal("0")   # an open balance to pay
         tok = _ss.token_urlsafe(24)
         v = {"token_hash": sha(tok), "invoice_id": inv.id, "currency": "KES", "expires_at": now + _td(days=14)}
         await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})   # POVU-KE, like the quotation/order it points at
