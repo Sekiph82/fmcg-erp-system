@@ -126,7 +126,7 @@ export default function TPMPromotionDetailPage() {
           {promo.budget_lines.length === 0 ? (
             <div className="liquid-glass p-8 text-center text-gray-400 text-sm">{tx("No budget lines configured.")}</div>
           ) : (
-            <div className="glass-table overflow-x-auto">
+            <div className="glass-table overflow-x-auto" tabIndex={0}>
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-blue-900/30">

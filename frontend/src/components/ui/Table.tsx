@@ -18,7 +18,7 @@ export function Table<T>({ columns, data, keyField, emptyMessage = tx("No record
   const getKey = (row: T) =>
     typeof keyField === "function" ? keyField(row) : String(row[keyField]);
   return (
-    <div className="glass-table overflow-x-auto">
+    <div className="glass-table overflow-x-auto" tabIndex={0} role="region" aria-label={tx("Table")}>
       <table className="min-w-full divide-y divide-gray-200 text-sm">
         <thead>
           <tr>

@@ -107,7 +107,7 @@ export default function AllocationRunPage() {
               <p className="text-lg font-bold text-green-400 mt-1">{fmtCcy(result.total_allocated)}</p>
             </div>
           </div>
-          <div className="glass-table overflow-x-auto">
+          <div className="glass-table overflow-x-auto" tabIndex={0}>
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-blue-900/30">

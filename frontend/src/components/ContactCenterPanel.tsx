@@ -110,9 +110,9 @@ export function ContactCenterPanel() {
             <form className="space-y-1 mt-1" onSubmit={(e) => { e.preventDefault(); run(() => apiClient.post("/api/v1/calls/cc/queues", { ...q, member_user_ids: q.members }), tx("Queue saved.")); }}>
               <input className="border rounded px-2 py-1 w-full" placeholder={tx("Queue name")} value={q.name} onChange={(e) => setQ({ ...q, name: e.target.value })} required />
               <div className="flex gap-1 flex-wrap">
-                <select className="border rounded px-1" value={q.direction} onChange={(e) => setQ({ ...q, direction: e.target.value })}><option>INBOUND</option><option>OUTBOUND</option></select>
-                <select className="border rounded px-1" value={q.strategy} onChange={(e) => setQ({ ...q, strategy: e.target.value })}><option>LONGEST_IDLE</option><option>RING_ALL</option></select>
-                <select className="border rounded px-1" value={q.overflow} onChange={(e) => setQ({ ...q, overflow: e.target.value })}>
+                <select aria-label={tx("Direction")} className="border rounded px-1" value={q.direction} onChange={(e) => setQ({ ...q, direction: e.target.value })}><option>INBOUND</option><option>OUTBOUND</option></select>
+                <select aria-label={tx("Strategy")} className="border rounded px-1" value={q.strategy} onChange={(e) => setQ({ ...q, strategy: e.target.value })}><option>LONGEST_IDLE</option><option>RING_ALL</option></select>
+                <select aria-label={tx("Overflow")} className="border rounded px-1" value={q.overflow} onChange={(e) => setQ({ ...q, overflow: e.target.value })}>
                   <option>CALLBACK</option><option disabled={!ok("voicemail")}>VOICEMAIL</option>
                 </select>
               </div>
@@ -152,17 +152,17 @@ export function ContactCenterPanel() {
 
         <div className={box}>
           <div className="text-sm font-semibold">{tx("Live call: transfer and outcome")}</div>
-          <select className="border rounded px-2 py-1 text-xs w-full" value={tr.call} onChange={(e) => { setTr({ ...tr, call: e.target.value }); setDisp({ ...disp, call: e.target.value }); }}>
+          <select aria-label={tx("Call")} className="border rounded px-2 py-1 text-xs w-full" value={tr.call} onChange={(e) => { setTr({ ...tr, call: e.target.value }); setDisp({ ...disp, call: e.target.value }); }}>
             <option value="">{tx("Choose a call")}</option>
             {live.map((c) => <option key={c.id} value={c.id}>{c.call_ref} · {c.direction} · {c.phone_number} · {c.status ?? "-"}</option>)}
           </select>
           {callable.length === 0 && <p className="text-xs text-gray-500">{tx("Transfer works on live inbound calls placed through the carrier (")}{cap("cold_transfer").reason ?? tx("none right now")}).</p>}
           <div className="flex flex-wrap gap-1 items-center text-xs">
-            <select className="border rounded px-1" value={tr.kind} onChange={(e) => setTr({ ...tr, kind: e.target.value })}>
+            <select aria-label={tx("Transfer type")} className="border rounded px-1" value={tr.kind} onChange={(e) => setTr({ ...tr, kind: e.target.value })}>
               <option value="COLD" disabled={!ok("cold_transfer")}>{tx("Cold")}</option>
               <option value="WARM" disabled={!ok("warm_transfer")}>{tx("Warm (announced)")}</option>
             </select>
-            <select className="border rounded px-1" value={tr.user} onChange={(e) => setTr({ ...tr, user: e.target.value })}>
+            <select aria-label={tx("Transfer to")} className="border rounded px-1" value={tr.user} onChange={(e) => setTr({ ...tr, user: e.target.value })}>
               <option value="">{tx("Agent...")}</option>{available.map((a) => <option key={a.user_id} value={a.user_id}>{a.name}</option>)}
             </select>
             <input className="border rounded px-1 w-32" placeholder={tx("or number")} value={tr.number} onChange={(e) => setTr({ ...tr, number: e.target.value })} />
@@ -178,7 +178,7 @@ export function ContactCenterPanel() {
             </div>
           ))}
           <div className="flex gap-1 items-center text-xs border-t pt-2">
-            <select className="border rounded px-1" value={disp.code} onChange={(e) => setDisp({ ...disp, code: e.target.value })}>{DISPOSITIONS.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}</select>
+            <select aria-label={tx("Call outcome")} className="border rounded px-1" value={disp.code} onChange={(e) => setDisp({ ...disp, code: e.target.value })}>{DISPOSITIONS.map((d) => <option key={d} value={d}>{enumLabel(d)}</option>)}</select>
             <input className="border rounded px-1 flex-1" placeholder={tx("note")} maxLength={500} value={disp.note} onChange={(e) => setDisp({ ...disp, note: e.target.value })} />
             <button className={btn} disabled={!disp.call} onClick={() => run(() => apiClient.put(`/api/v1/calls/cc/calls/${disp.call}/disposition`, { code: disp.code, note: disp.note || null }), tx("Outcome saved."))}>{tx("Save outcome")}</button>
           </div>

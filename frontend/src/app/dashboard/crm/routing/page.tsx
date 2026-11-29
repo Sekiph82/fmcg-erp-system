@@ -44,7 +44,7 @@ export default function CRMRoutingPage() {
             conditions: { source_type: rule.source_type || null, sales_region_id: rule.sales_region_id || null } }), tx("Rule added.")); }}>
           <input required className="border rounded px-2 py-1 w-full" placeholder={tx("Rule name")} value={rule.name} onChange={(e) => setRule({ ...rule, name: e.target.value })} />
           <div className="flex gap-1">
-            <select className="border rounded px-1" value={rule.method} onChange={(e) => setRule({ ...rule, method: e.target.value })}>
+            <select aria-label={tx("Method")} className="border rounded px-1" value={rule.method} onChange={(e) => setRule({ ...rule, method: e.target.value })}>
               <option value="ROUND_ROBIN">{tx("Round robin")}</option><option value="WEIGHTED">{tx("Weighted")}</option><option value="FIXED">{tx("Fixed")}</option></select>
             <input type="number" className="border rounded px-1 w-16" aria-label={tx("Priority")} value={rule.priority} onChange={(e) => setRule({ ...rule, priority: +e.target.value })} />
           </div>

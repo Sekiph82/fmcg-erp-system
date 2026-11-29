@@ -197,7 +197,7 @@ export function CoachingPanel() {
         <button className="border rounded px-2">{tx("Create")}</button></form>
       <form className="grid grid-cols-2 gap-1" onSubmit={(e) => { e.preventDefault();
         run(() => apiClient.post(`/api/v1/calls/playlists/${clip.playlist_id}/clips`, { call_id: clip.call_id, start_s: clip.start_s, end_s: clip.end_s, note: clip.note || null }), tx("Clip added.")); }}>
-        <select required className="border rounded px-1 col-span-2" value={clip.playlist_id} onChange={(e) => setClip({ ...clip, playlist_id: e.target.value })}>
+        <select required aria-label={tx("Playlist")} className="border rounded px-1 col-span-2" value={clip.playlist_id} onChange={(e) => setClip({ ...clip, playlist_id: e.target.value })}>
           <option value="">{tx("Playlist…")}</option>{lists.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
         <input required className="border rounded px-1 col-span-2" placeholder={tx("Call id (consented, transcribed)")} value={clip.call_id} onChange={(e) => setClip({ ...clip, call_id: e.target.value })} />
         <label>{tx("From (s)")}<input type="number" min={0} className="border rounded px-1 w-full" value={clip.start_s} onChange={(e) => setClip({ ...clip, start_s: +e.target.value })} /></label>

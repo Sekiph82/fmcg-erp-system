@@ -114,7 +114,7 @@ export default function CostCentersPage() {
         <span className="text-xs text-gray-400">{filtered.length} {tx("cost centers")}</span>
       </div>
 
-      <div className="glass-table overflow-x-auto">
+      <div className="glass-table overflow-x-auto" tabIndex={0}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-blue-900/30">

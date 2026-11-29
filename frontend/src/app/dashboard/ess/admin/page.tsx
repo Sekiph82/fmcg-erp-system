@@ -56,7 +56,7 @@ export default function HRAdminPage() {
       </div>
 
       {tab === "leave" && (
-        <div className="glass-table">
+        <div className="glass-table" tabIndex={0}>
           <table className="w-full text-sm">
             <thead><tr className="border-b border-white/[0.07]">
               {[tx("Ref"), tx("Employee"), tx("Dates"), "Days", tx("Reason"), tx("Actions")].map((h) => (
@@ -84,7 +84,7 @@ export default function HRAdminPage() {
       )}
 
       {tab === "requests" && (
-        <div className="glass-table">
+        <div className="glass-table" tabIndex={0}>
           <table className="w-full text-sm">
             <thead><tr className="border-b border-white/[0.07]">
               {[tx("Ref"), tx("Type"), tx("Subject"), tx("Actions")].map((h) => (

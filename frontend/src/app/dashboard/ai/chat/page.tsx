@@ -103,7 +103,7 @@ export default function ERPChatPage() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto space-y-4 mb-4">
+      <div className="flex-1 overflow-y-auto space-y-4 mb-4" tabIndex={0}>
         {messages.length === 0 && (
           <div className="text-center py-12">
             <div className="text-4xl mb-3">💬</div>

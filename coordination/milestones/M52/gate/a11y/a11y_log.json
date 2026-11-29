@@ -1,0 +1,86 @@
+{
+ "category": "4.17 Logistics / field",
+ "updated": "2026-11-29T07:43:55.856Z",
+ "cells": {
+  "LG-1c|desktop.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: control \"My collections\" not found or disabled (owes KES 3,360 | )",
+   "persona": "collector",
+   "click_log": [
+    "1. open /dashboard/field"
+   ]
+  },
+  "LG-1c|mobile.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: control \"My collections\" not found or disabled (owes KES 3,360 | )",
+   "persona": "collector",
+   "click_log": [
+    "1. open /dashboard/field"
+   ]
+  },
+  "LG-1b|desktop.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: control \"My deliveries\" not found or disabled ()",
+   "persona": "delivery_driver",
+   "click_log": [
+    "1. open /dashboard/field"
+   ]
+  },
+  "LG-1b|mobile.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: control \"My deliveries\" not found or disabled ()",
+   "persona": "delivery_driver",
+   "click_log": [
+    "1. open /dashboard/field"
+   ]
+  },
+  "LG-1a|desktop.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: control \"My route|My route (moto)\" not found or disabled (owes KES 3,360 | )",
+   "persona": "field_rep_foot",
+   "click_log": [
+    "1. open /dashboard/field"
+   ]
+  },
+  "LG-1a|mobile.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: control \"My route|My route (moto)\" not found or disabled (owes KES 3,360 | )",
+   "persona": "field_rep_foot",
+   "click_log": [
+    "1. open /dashboard/field"
+   ]
+  },
+  "LG-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal"
+   ]
+  },
+  "LG-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "portal_customer_buyer",
+   "flow": "Shop portal: order placed, then paid with M-Pesa (simulator)",
+   "url": "/portal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LG-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /portal"
+   ]
+  }
+ }
+}

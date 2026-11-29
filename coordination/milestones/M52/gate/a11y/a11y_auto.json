@@ -1,0 +1,114 @@
+{
+ "category": "4.3 Sales automation",
+ "updated": "2026-11-29T07:43:55.859Z",
+ "cells": {
+  "SA-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/sequences",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/sequences",
+    "2. fill \"Sequence name\" = M52 j0tzg0o",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 j0vujxi"
+   ]
+  },
+  "SA-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 j0xrkes round robin",
+    "3. select \"Add a person\" = first",
+    "4. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "SA-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/sequences",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/sequences",
+    "2. fill \"Sequence name\" = M52 j425fo6",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 j43x67q"
+   ]
+  },
+  "SA-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 j463uj6 round robin",
+    "3. select \"Add a person\" = first",
+    "4. fill 2 required field(s) with synthetic values"
+   ]
+  }
+ }
+}

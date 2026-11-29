@@ -42,7 +42,7 @@ export default function ApprovalQueuePage() {
       </div>
 
       {loading ? <p className="text-slate-500 text-sm">{tx("Loading…")}</p> : (
-        <div className="glass-table">
+        <div className="glass-table" tabIndex={0}>
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-white/[0.07]">

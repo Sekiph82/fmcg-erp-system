@@ -141,7 +141,7 @@ function CollapseToggle({ collapsed, onToggle }: { collapsed: boolean; onToggle:
     <button
       onClick={onToggle}
       title={collapsed ? t("staff.shell.expandSidebar") : t("staff.shell.collapseSidebar")}
-      className="flex h-7 w-7 items-center justify-center rounded-md text-slate-600 hover:bg-white/[0.07] hover:text-slate-300 transition-colors"
+      className="flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-white/[0.07] hover:text-slate-300 transition-colors"
     >
       <svg className="h-[15px] w-[15px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         {collapsed ? (
@@ -181,7 +181,7 @@ function StandaloneLink({
             "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200",
             active
               ? "bg-cyan-500/[0.15] text-cyan-300 border border-cyan-500/[0.35]"
-              : "text-slate-500 hover:bg-white/[0.06] hover:text-slate-300 border border-transparent",
+              : "text-slate-400 hover:bg-white/[0.06] hover:text-slate-300 border border-transparent",
           ].join(" ")}
           style={active ? { boxShadow: "0 0 14px rgba(0,180,255,0.35)" } : undefined}
         >
@@ -207,7 +207,7 @@ function StandaloneLink({
         textShadow: "0 0 8px rgba(0,200,255,0.35)",
       } : undefined}
     >
-      <span className={active ? "text-cyan-300 shrink-0" : "text-slate-500 shrink-0"}>{entry.icon}</span>
+      <span className={active ? "text-cyan-300 shrink-0" : "text-slate-400 shrink-0"}>{entry.icon}</span>
       <span className="truncate" title={label}>{label}</span>
     </Link>
   );
@@ -250,13 +250,13 @@ function SectionAccordion({
           "group/sec flex w-full items-center gap-2 rounded-lg px-2.5 py-[6px] pl-[14px] text-left transition-all duration-150",
           hasActiveChild
             ? "text-slate-300 hover:bg-white/[0.03]"
-            : "text-slate-500 hover:bg-white/[0.03] hover:text-slate-400",
+            : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-400",
         ].join(" ")}
       >
         <span
           className={[
             "shrink-0 transition-colors",
-            hasActiveChild ? "text-indigo-400" : "text-slate-600 group-hover/sec:text-slate-500",
+            hasActiveChild ? "text-indigo-400" : "text-slate-400 group-hover/sec:text-slate-500",
           ].join(" ")}
         >
           {section.icon}
@@ -301,7 +301,7 @@ function SectionAccordion({
                     "text-[11.5px] leading-snug rounded-r-lg transition-all duration-150",
                     active
                       ? "border-cyan-400 bg-cyan-500/[0.10] text-cyan-100 font-medium"
-                      : "border-transparent text-slate-500 hover:bg-white/[0.045] hover:text-slate-300",
+                      : "border-transparent text-slate-400 hover:bg-white/[0.045] hover:text-slate-300",
                   ].join(" ")}
                   style={active ? {
                     boxShadow: "inset 3px 0 10px rgba(0,180,255,0.15), -1px 0 12px rgba(0,180,255,0.25)",
@@ -385,7 +385,7 @@ function ClusterAccordion({
             "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200",
             hasActiveChild
               ? "bg-cyan-500/[0.14] text-cyan-300 border border-cyan-500/[0.30]"
-              : "text-slate-500 hover:bg-white/[0.06] hover:text-slate-300 border border-transparent",
+              : "text-slate-400 hover:bg-white/[0.06] hover:text-slate-300 border border-transparent",
           ].join(" ")}
           style={hasActiveChild ? { boxShadow: "0 0 12px rgba(0,180,255,0.30)" } : undefined}
         >
@@ -407,14 +407,14 @@ function ClusterAccordion({
           "group/cl flex w-full items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-left transition-all duration-150",
           hasActiveChild
             ? "text-slate-200 hover:bg-white/[0.04]"
-            : "text-slate-500 hover:bg-white/[0.04] hover:text-slate-300",
+            : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-300",
         ].join(" ")}
       >
         {/* Cluster icon */}
         <span
           className={[
             "shrink-0 transition-colors",
-            hasActiveChild ? "text-indigo-400" : "text-slate-600 group-hover/cl:text-slate-400",
+            hasActiveChild ? "text-indigo-400" : "text-slate-400 group-hover/cl:text-slate-400",
           ].join(" ")}
         >
           {clusterIcon}
@@ -472,7 +472,7 @@ function ClusterAccordion({
                     textShadow: "0 0 8px rgba(0,200,255,0.30)",
                   } : undefined}
                 >
-                  <span className={active ? "text-cyan-300 shrink-0" : "text-slate-500 shrink-0"}>{ws.icon}</span>
+                  <span className={active ? "text-cyan-300 shrink-0" : "text-slate-400 shrink-0"}>{ws.icon}</span>
                   <span className="truncate" title={wsLabel}>{wsLabel}</span>
                 </Link>
               );
@@ -656,7 +656,7 @@ export function Sidebar({ mobileOpen, onMobileClose, onOpenSearch }: SidebarProp
               </div>
               <div className="min-w-0 leading-none">
                 <p className="text-[13px] font-semibold text-white tracking-tight truncate">{tx("POVU ERP")}</p>
-                <p className="text-[10px] text-slate-500 tracking-wide mt-[3px] truncate">{t("staff.shell.tagline")}</p>
+                <p className="text-[10px] text-slate-300 tracking-wide mt-[3px] truncate">{t("staff.shell.tagline")}</p>
               </div>
             </div>
             <CollapseToggle collapsed={collapsed} onToggle={toggleCollapsed} />
@@ -669,13 +669,13 @@ export function Sidebar({ mobileOpen, onMobileClose, onOpenSearch }: SidebarProp
         <div className="px-2 pt-2 pb-1 shrink-0">
           <button
             onClick={onOpenSearch}
-            className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-slate-500 hover:text-slate-300 hover:bg-white/[0.05] border border-white/[0.06] transition-all text-[12px] group"
+            className="w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-slate-300 hover:text-slate-100 hover:bg-white/[0.05] border border-white/[0.06] transition-all text-[12px] group"
           >
-            <svg className="h-3.5 w-3.5 shrink-0 text-slate-600 group-hover:text-slate-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-slate-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <span className="flex-1 text-left truncate">{t("staff.shell.search")}</span>
-            <kbd className="text-[9px] font-mono bg-white/[0.04] border border-white/[0.07] rounded px-1 py-0.5 text-slate-600 shrink-0">⌘K</kbd>
+            <kbd className="text-[9px] font-mono bg-white/[0.04] border border-white/[0.07] rounded px-1 py-0.5 text-slate-300 shrink-0">⌘K</kbd>
           </button>
         </div>
       )}
@@ -684,7 +684,7 @@ export function Sidebar({ mobileOpen, onMobileClose, onOpenSearch }: SidebarProp
           <Tooltip label={t("staff.shell.searchShortcut")}>
             <button
               onClick={onOpenSearch}
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-white/[0.06] hover:text-slate-300 border border-transparent transition-all"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-white/[0.06] hover:text-slate-300 border border-transparent transition-all"
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -761,7 +761,7 @@ export function Sidebar({ mobileOpen, onMobileClose, onOpenSearch }: SidebarProp
               <button
                 onClick={logout}
                 aria-label={t("common.signOut")}
-                className="flex h-7 w-7 items-center justify-center rounded-md text-slate-600 hover:bg-white/[0.06] hover:text-red-400 transition-colors"
+                className="flex h-7 w-7 items-center justify-center rounded-md text-slate-400 hover:bg-white/[0.06] hover:text-red-400 transition-colors"
               >
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
@@ -779,14 +779,14 @@ export function Sidebar({ mobileOpen, onMobileClose, onOpenSearch }: SidebarProp
             <Avatar name={user?.full_name ?? "?"} />
             <div className="min-w-0 flex-1 leading-none">
               <p className="text-[12px] font-semibold text-slate-300 truncate">{user?.full_name ?? "—"}</p>
-              <p className="text-[11px] text-slate-600 mt-[3px] truncate">{user?.email ?? ""}</p>
+              <p className="text-[11px] text-slate-400 mt-[3px] truncate">{user?.email ?? ""}</p>
             </div>
             <NotificationBell compact />
             <button
               onClick={logout}
               title={t("common.signOut")}
               aria-label={t("common.signOut")}
-              className="shrink-0 rounded-md p-[5px] text-slate-600 hover:bg-white/[0.07] hover:text-red-400 transition-colors"
+              className="shrink-0 rounded-md p-[5px] text-slate-400 hover:bg-white/[0.07] hover:text-red-400 transition-colors"
             >
               <svg className="h-[14px] w-[14px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}

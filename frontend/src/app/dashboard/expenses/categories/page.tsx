@@ -60,7 +60,7 @@ export default function CategoriesPage() {
         </div>
       )}
 
-      <div className="glass-table">
+      <div className="glass-table" tabIndex={0}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/[0.07]">

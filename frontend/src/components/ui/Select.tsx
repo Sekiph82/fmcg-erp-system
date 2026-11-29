@@ -21,6 +21,7 @@ export function Select({ label, error, options, className, id, ...props }: Selec
           className
         )}
         {...props}
+        aria-label={props["aria-label"] ?? (label ? undefined : options[0]?.label)}   // an unlabelled filter is named by its first ("All ...") option
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>

@@ -1,0 +1,136 @@
+{
+ "category": "4.1 Core CRM",
+ "updated": "2026-11-29T07:43:55.858Z",
+ "cells": {
+  "CRM-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 j0f7hcc Duka",
+    "4. fill \"Contact Person\" = Amina j0f7hcc",
+    "5. fill \"Email\" = lead-j0f7hcc@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2b|desktop.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: field \"Type key\" not found",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/crm/objects"
+   ]
+  },
+  "CRM-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup j0ml2qb",
+    "3. fill \"E-mail\" = dup-j0ml2qb@example.com"
+   ]
+  },
+  "CRM-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 j3pbbka Duka",
+    "4. fill \"Contact Person\" = Amina j3pbbka",
+    "5. fill \"Email\" = lead-j3pbbka@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2b|mobile.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: field \"Type key\" not found",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/crm/objects"
+   ]
+  },
+  "CRM-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup j3vf8wn",
+    "3. fill \"E-mail\" = dup-j3vf8wn@example.com"
+   ]
+  }
+ }
+}

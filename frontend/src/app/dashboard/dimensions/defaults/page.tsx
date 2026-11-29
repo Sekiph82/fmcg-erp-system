@@ -101,7 +101,7 @@ export default function DefaultRulesPage() {
         </div>
       )}
 
-      <div className="glass-table overflow-x-auto">
+      <div className="glass-table overflow-x-auto" tabIndex={0}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-blue-900/30">

@@ -103,7 +103,7 @@ export function EntityPicker({ kind, value, onChange, placeholder, required, lab
       )}
       {open && (
         <ul id={listId} role="listbox" className="absolute z-50 mt-1 w-full max-h-60 overflow-auto rounded border bg-white shadow-lg text-sm">
-          {shown.length === 0 ? <li className="px-3 py-2 text-gray-400">{tx("No matches")}</li> : shown.map((r) => (
+          {shown.length === 0 ? <li role="option" aria-selected={false} aria-disabled="true" className="px-3 py-2 text-gray-400">{tx("No matches")}</li> : shown.map((r) => (
             <li key={s(r.id)} role="option" aria-selected={s(r.id) === value}
               onMouseDown={(e) => { e.preventDefault(); pick(r); }}
               className="px-3 py-2 cursor-pointer hover:bg-blue-50">

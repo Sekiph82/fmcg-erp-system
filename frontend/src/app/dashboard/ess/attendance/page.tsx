@@ -61,7 +61,7 @@ export default function AttendancePage() {
 
       {msg && <p role="status" className="text-sm text-amber-300">{msg}</p>}
 
-      <div className="glass-table">
+      <div className="glass-table" tabIndex={0}>
         <table className="w-full text-sm">
           <thead><tr className="border-b border-white/[0.07]">
             {[tx("Date"), tx("Status"), tx("Check In"), tx("Check Out"), tx("Hours"), tx("Late (min)"), tx("Notes")].map((h) => (

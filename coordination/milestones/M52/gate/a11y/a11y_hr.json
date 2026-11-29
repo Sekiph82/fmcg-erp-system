@@ -1,0 +1,58 @@
+{
+ "category": "4.18 HR / payroll",
+ "updated": "2026-11-29T07:43:55.857Z",
+ "cells": {
+  "HR-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ess_employee",
+   "flow": "Leave requested through self-service",
+   "url": "/dashboard/ess/leave",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ess/leave",
+    "2. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "HR-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ess_employee",
+   "flow": "Leave requested through self-service",
+   "url": "/dashboard/ess/leave",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ess/leave",
+    "2. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "HR-1|desktop.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: no backend response matching a write after clicking \"testid m52-payroll-ke-create\" (UI text: 0 | )",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/payroll",
+    "2. click \"testid m52-payroll-ke-create\""
+   ]
+  },
+  "HR-1|mobile.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: no backend response matching a write after clicking \"testid m52-payroll-ke-create\" (UI text: 0 | )",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/payroll",
+    "2. click \"testid m52-payroll-ke-create\""
+   ]
+  }
+ }
+}

@@ -35,7 +35,7 @@ export default function RecruitmentReportsPage() {
       </div>
 
       {loading ? <p className="text-slate-500 text-sm">{tx("Loading…")}</p> : (
-        <div className="glass-table">
+        <div className="glass-table" tabIndex={0}>
           {tab === "pipeline" && Array.isArray(data) && (
             <table className="w-full text-sm">
               <thead><tr className="border-b border-white/[0.07]">

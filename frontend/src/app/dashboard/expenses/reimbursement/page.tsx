@@ -36,7 +36,7 @@ export default function ReimbursementPage() {
 
       {msg && <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">{msg}</div>}
 
-      <div className="glass-table">
+      <div className="glass-table" tabIndex={0}>
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-white/[0.07]">

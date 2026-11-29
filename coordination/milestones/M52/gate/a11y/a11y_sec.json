@@ -1,0 +1,14 @@
+{
+ "category": "4.20 Security",
+ "updated": "2026-11-29T07:43:55.863Z",
+ "cells": {
+  "SE-1|desktop.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  },
+  "SE-1|mobile.en": {
+   "status": "BLOCKED",
+   "reason": "no UI screen of its own (public flow / static check)"
+  }
+ }
+}

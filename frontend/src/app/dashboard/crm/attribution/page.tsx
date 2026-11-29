@@ -49,7 +49,7 @@ export default function CRMAttributionPage() {
             {rep.totals.journeys} {tx("journeys ·")} {rep.totals.customers_with_orders} {tx("paying customers ·")} {rep.totals.orders} {tx("orders ·")} {money(rep.totals.revenue)}
             <span className={`ml-2 text-xs ${rep.reconciled ? "text-emerald-700" : "text-red-700"}`}>{rep.reconciled ? tx("✓ reconciles with order totals") : tx("⚠ does not reconcile")}</span>
           </p>
-          <div className="bg-white rounded-xl border overflow-x-auto">
+          <div className="bg-white rounded-xl border overflow-x-auto" tabIndex={0}>
             <table className="w-full text-sm">
               <thead><tr className="text-left text-xs text-gray-500"><th className="p-2">{tx("Source")}</th><th>{tx("Journeys")}</th><th>{tx("Leads")}</th><th>{tx("Opportunities")}</th><th>{tx("Won")}</th><th>{tx("Paying customers")}</th><th>{tx("Orders")}</th><th>{tx("Repeat")}</th><th className="pr-2">{tx("Revenue")}</th></tr></thead>
               <tbody>

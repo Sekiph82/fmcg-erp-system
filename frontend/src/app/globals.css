@@ -453,6 +453,10 @@
   box-shadow:           0 0 20px rgba(99,102,241,0.58), 0 0 40px rgba(139,92,246,0.30) !important;
 }
 
+/* M52 a11y (WCAG 1.4.3): white text on green/emerald 500-600 is 2.3-3.8:1; the 700 shade gives >= 5:1 */
+.bg-green-600, .bg-green-500     { background-color: #15803d !important; }
+.bg-emerald-600, .bg-emerald-500 { background-color: #047857 !important; }
+
 [data-theme="dark"] .bg-green-600:hover,
 [data-theme="dark"] .bg-green-500:hover {
   box-shadow:           0 0 20px rgba(34,197,94,0.50), 0 0 40px rgba(34,197,94,0.24) !important;

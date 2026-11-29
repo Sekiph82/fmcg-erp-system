@@ -1,0 +1,64 @@
+{
+ "category": "4.14 Stock / warehouse",
+ "updated": "2026-11-29T07:43:55.862Z",
+ "cells": {
+  "WH-1|desktop.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: select \"Select product\" not found",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\""
+   ]
+  },
+  "WH-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "url": "/dashboard/traceability/backward",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WH-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ]
+  },
+  "WH-1|mobile.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: select \"Select product\" not found",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\""
+   ]
+  },
+  "WH-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "url": "/dashboard/traceability/backward",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WH-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ]
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "category": "4.4 Advertising",
+ "updated": "2026-11-29T07:43:55.864Z",
+ "cells": {
+  "AD-1|*": {
+   "status": "DELEGATED",
+   "reason": "driven by social-ads-matrix.mjs --domain ads against the provider simulators (its cells are in results/social_ads); not run by this mode",
+   "flow": "Campaign -> ad set -> ad as DRAFT/PAUSED per provider"
+  },
+  "AD-2|*": {
+   "status": "DELEGATED",
+   "reason": "driven by social-ads-matrix.mjs --domain ads against the provider simulators (its cells are in results/social_ads); not run by this mode",
+   "flow": "Budget edit, pause, resume, budget history"
+  },
+  "AD-3|*": {
+   "status": "DELEGATED",
+   "reason": "driven by social-ads-matrix.mjs --domain ads-formats against the provider simulators (its cells are in results/social_ads); not run by this mode",
+   "flow": "Every API-supported creative format per provider"
+  },
+  "AD-4|*": {
+   "status": "DELEGATED",
+   "reason": "driven by social-ads-matrix.mjs --domain ads against the provider simulators (its cells are in results/social_ads); not run by this mode",
+   "flow": "Insights pull reconciled to stored rows"
+  }
+ }
+}

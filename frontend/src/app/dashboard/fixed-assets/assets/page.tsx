@@ -56,7 +56,7 @@ export default function FAAssetListPage() {
       </div>
 
       {/* Table */}
-      <div className="glass-table overflow-x-auto">
+      <div className="glass-table overflow-x-auto" tabIndex={0}>
         <table className="min-w-full text-sm">
           <thead>
             <tr>

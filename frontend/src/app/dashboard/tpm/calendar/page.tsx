@@ -79,7 +79,7 @@ export default function TPMCalendarPage() {
       {isLoading ? (
         <div className="text-gray-400 text-center py-10">{tx("Loading…")}</div>
       ) : (
-        <div className="glass-table overflow-x-auto">
+        <div className="glass-table overflow-x-auto" tabIndex={0}>
           <table className="w-full text-sm min-w-[900px]">
             <thead>
               <tr className="border-b border-blue-900/30">

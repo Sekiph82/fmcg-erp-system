@@ -1,0 +1,85 @@
+{
+ "category": "4.2 Sales / communication",
+ "updated": "2026-11-29T07:43:55.858Z",
+ "cells": {
+  "COM-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill 1 required field(s) with synthetic values"
+   ]
+  },
+  "COM-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "COM-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill 1 required field(s) with synthetic values"
+   ]
+  },
+  "COM-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "COM-1|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only.",
+   "flow": "Two-way mail sync (IMAP/SMTP, Gmail, Graph) against the simulator"
+  }
+ }
+}

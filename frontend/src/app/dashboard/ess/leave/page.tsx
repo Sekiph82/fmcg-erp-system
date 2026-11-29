@@ -85,7 +85,7 @@ export default function LeaveManagementPage() {
 
       <div>
         <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-2">{tx("Leave History")}</p>
-        <div className="glass-table">
+        <div className="glass-table" tabIndex={0}>
           <table className="w-full text-sm">
             <thead><tr className="border-b border-white/[0.07]">
               {[tx("Ref"), tx("Type"), tx("From"), tx("To"), "Days", tx("Status"), tx("Actions")].map((h) => (

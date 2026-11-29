@@ -1,0 +1,58 @@
+{
+ "category": "4.12 CMS",
+ "updated": "2026-11-29T07:43:55.861Z",
+ "cells": {
+  "CMS-1|desktop.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: field \"Slug\" not found",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"Page title\" = M52 j2f6bey refill guide"
+   ]
+  },
+  "CMS-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\""
+   ]
+  },
+  "CMS-1|mobile.en": {
+   "status": "FAIL",
+   "reason": "could not reach the primary screen: field \"Slug\" not found",
+   "persona": "owner",
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"Page title\" = M52 j5ma8jm refill guide"
+   ]
+  },
+  "CMS-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\""
+   ]
+  }
+ }
+}

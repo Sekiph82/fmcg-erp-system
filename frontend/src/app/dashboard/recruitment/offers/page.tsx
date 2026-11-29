@@ -79,7 +79,7 @@ export default function OffersPage() {
         </div>
       )}
 
-      <div className="glass-table">
+      <div className="glass-table" tabIndex={0}>
         <table className="w-full text-sm">
           <thead><tr className="border-b border-white/[0.07]">
             {[tx("Offer Code"), tx("Requisition"), "Salary", tx("Joining"), tx("Expiry"), tx("Status"), tx("Actions")].map((h) => (

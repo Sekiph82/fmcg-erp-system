@@ -56,12 +56,12 @@ export default function LeadsPage() {
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 items-center">
-        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
+        <select aria-label={tx("Status")} value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
           className="text-sm border rounded-lg px-2 py-1.5">
           <option value="">{tx("All Statuses")}</option>
           {Object.entries(STATUS_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
-        <select value={tempFilter} onChange={e => setTempFilter(e.target.value)}
+        <select aria-label={tx("Temperature")} value={tempFilter} onChange={e => setTempFilter(e.target.value)}
           className="text-sm border rounded-lg px-2 py-1.5">
           <option value="">{tx("All Temperatures")}</option>
           {Object.entries(TEMPERATURE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -154,7 +154,7 @@ export default function LeadsPage() {
             <input placeholder={tx("Phone")} value={form.contact_phone}
               onChange={e => setForm(f => ({ ...f, contact_phone: e.target.value }))}
               className="w-full border rounded-lg px-3 py-2 text-sm" />
-            <select value={form.source_type}
+            <select aria-label={tx("Source")} value={form.source_type}
               onChange={e => setForm(f => ({ ...f, source_type: e.target.value }))}
               className="w-full border rounded-lg px-3 py-2 text-sm">
               {Object.entries(SOURCE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
