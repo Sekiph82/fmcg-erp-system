@@ -562,7 +562,8 @@ Provide a clear, data-grounded answer. If the ERP data doesn't contain enough in
                               {"message": message}, user_id)
     resp = None
     try:
-        resp = await provider.generate_text(prompt, system=safe_system)
+        from app.services.ai_provider import generate_interactive
+        resp = await generate_interactive(provider, prompt, system=safe_system)
         await _finish_request(db, req, resp, {"answer": resp.text})
         await db.commit()
 

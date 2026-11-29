@@ -82,7 +82,7 @@ class BaseAIProvider(ABC):
             full_prompt = f"{prompt}\n\nYou MUST respond with valid JSON only. No explanations. No markdown. Just raw JSON.\n\nSchema hint:\n{schema_hint}"
         else:
             full_prompt = f"{prompt}\n\nYou MUST respond with valid JSON only. No explanations. No markdown. Just raw JSON."
-        resp = await self.generate_text(full_prompt, system=system)
+        resp = await generate_interactive(self, full_prompt, system=system)
         obj = resp.parse_json()
         return obj, resp
 
@@ -429,7 +429,8 @@ def _retry_after_s(exc: Exception) -> Optional[float]:
 
 
 async def generate_with_retry(provider: BaseAIProvider, prompt: str, system: Optional[str] = None, *, max_attempts: int = 4,
-                              base_delay: float = 1.0, sleep=None, on_attempt=None, before_attempt=None) -> AIResponse:
+                              base_delay: float = 1.0, sleep=None, on_attempt=None, before_attempt=None,
+                              max_sleep: Optional[float] = None) -> AIResponse:
     """provider.generate_text with retries on 429/5xx/overloaded. Waits Retry-After when the provider sent it, else
     exponential back-off (capped at MAX_RETRY_SLEEP_S). on_attempt(attempt, status, retry_after, response_or_None) is
     called for every attempt (used for measured usage logs); before_attempt() is awaited before every attempt and may
@@ -456,9 +457,18 @@ async def generate_with_retry(provider: BaseAIProvider, prompt: str, system: Opt
             cls = RateLimited if status == 429 else ProviderError
             last = cls(f"Provider returned {status} ({type(e).__name__})", status, ra, attempt)
             if attempt < max_attempts:
-                await sleep(min(MAX_RETRY_SLEEP_S, ra if ra is not None else base_delay * 2 ** (attempt - 1)))
+                wait = min(MAX_RETRY_SLEEP_S, ra if ra is not None else base_delay * 2 ** (attempt - 1))
+                if max_sleep is not None and wait > max_sleep:   # a waiting user gets the notice now, not after a long sleep
+                    break
+                await sleep(wait)
     assert last is not None
     raise last
+
+
+async def generate_interactive(provider: BaseAIProvider, prompt: str, system: Optional[str] = None, *, sleep=None) -> AIResponse:
+    """For a person waiting on the screen: one quick second try on a transient provider error (429/5xx/overloaded), never a long
+    wait. If the provider asks for more than a few seconds, the error is raised at once and the endpoint answers 503 + Retry-After."""
+    return await generate_with_retry(provider, prompt, system, max_attempts=2, base_delay=0.5, max_sleep=3.0, sleep=sleep)
 
 
 class ScriptedHTTPError(Exception):
