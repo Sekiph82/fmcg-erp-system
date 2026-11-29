@@ -358,8 +358,11 @@ async def get_chemical_kpis(
     treatment_area:    Optional[str]  = None,
     date_from:         Optional[date] = None,
     date_to:           Optional[date] = None,
+    supplier_id:       Optional[UUID] = None,
 ) -> ChemicalKPIs:
     clauses = []
+    if supplier_id:   # the shared list scope (_scope) passes it; the KPI block filters like the record list
+        clauses.append(TreatmentChemicalRecord.supplier_id == supplier_id)
     if asset_id:
         clauses.append(TreatmentChemicalRecord.asset_id == asset_id)
     if chemical_id:
@@ -389,15 +392,9 @@ async def get_chemical_kpis(
             ).label("total_cost"),
             func.sum(TreatmentChemicalRecord.water_treated_m3).label("total_water_m3"),
             func.sum(TreatmentChemicalRecord.steam_produced_ton).label("total_steam_ton"),
-            func.sum(
-                func.cast(TreatmentChemicalRecord.overdose_flag, func.Integer.__class__)
-            ).label("overdose_count"),
-            func.sum(
-                func.cast(TreatmentChemicalRecord.underdose_flag, func.Integer.__class__)
-            ).label("underdose_count"),
-            func.sum(
-                func.cast(TreatmentChemicalRecord.is_anomaly, func.Integer.__class__)
-            ).label("anomaly_count"),
+            func.count().filter(TreatmentChemicalRecord.overdose_flag.is_(True)).label("overdose_count"),
+            func.count().filter(TreatmentChemicalRecord.underdose_flag.is_(True)).label("underdose_count"),
+            func.count().filter(TreatmentChemicalRecord.is_anomaly.is_(True)).label("anomaly_count"),
         ).where(where)
     )).one()
 
