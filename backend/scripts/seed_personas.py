@@ -435,6 +435,15 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
             row = M["Recipe"](product_id=prod.id, version="1.0", name="POVU lemon dish soap base")
             db.add(row); await db.flush()
         ids["/dashboard/recipes/[id]"] = str(row.id)
+        # MF-1 (work order creation) needs a product with an APPROVED recipe: the order form lists only approved recipes
+        from app.models.recipe import RecipeStatus
+        dish = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml"})
+        if not dish.selling_price:   # LG-2: the shop portal lists only products that have a price
+            dish.selling_price = Decimal("250.00"); await db.flush()
+        await ensure(db, M["Recipe"], {"product_id": dish.id, "version": "M52-A"}, {"name": "POVU lemon dish soap production recipe", "status": RecipeStatus.APPROVED})
+
+    async def leave_type():   # HR-2: the self-service leave form lists the active leave types; none exist on a fresh database
+        await ensure(db, M["ESSLeaveType"], {"type_code": "M52-ANNUAL"}, {"type_name": "Annual leave", "annual_entitlement_days": 21})
 
     async def lead_form():
         r = await ensure(db, M["CRMLeadForm"], {"slug": "m52-povu-newsletter"}, {"name": "M52 POVU newsletter", "title": "Get POVU cleaning tips", "active_flag": True})
@@ -635,7 +644,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      ("pack_qr", pack_qr), ("payment_link", pay_link)):
         await step(name, fn)
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
-                     ("lead_form", lead_form), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media)):
+                     ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media)):
         await step(name, fn)
     return ids, tokens, report
 

@@ -149,6 +149,20 @@ export function makeVariants(CAT) {
     return new RegExp([...parts].map(esc).join("|"), "i");
   };
 }
+let PORTAL_CAT = null;
+/** portal.json: English value (placeholders such as {name} removed) -> the locale's text with the same placeholders removed; returns a regex source or "" */
+function portalVariants(root, label, locale) {
+  PORTAL_CAT ||= JSON.parse(fs.readFileSync(path.join(root, "frontend", "src", "lib", "i18n", "messages", "portal.json"), "utf8"));
+  const strip = (s) => s.replace(/\{[^}]*\}/g, "").replace(/\s+/g, " ").replace(/[\s*…:.]+$/g, "").trim().toLowerCase();
+  const out = new Set();
+  for (const a of String(label).split("|").map((s) => s.trim()).filter(Boolean)) {
+    for (const [k, v] of Object.entries(PORTAL_CAT.en || {})) {
+      const tr = (PORTAL_CAT[locale] || {})[k];
+      if (tr && strip(v) === strip(a) && strip(tr)) out.add(esc(strip(tr)));
+    }
+  }
+  return [...out].join("|");
+}
 const plus = (n) => { const d = new Date(TODAY); d.setDate(d.getDate() + n); return d; };
 
 class Run {
@@ -159,7 +173,12 @@ class Run {
   }
   x(s) { return typeof s === "string" ? s.replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 800))) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused)
   L(s) { this.log.push(`${this.log.length + 1}. ${s}`); }
-  rx(label) { return this.env.rxVariants(this.x(label), this.locale); }
+  rx(label) {
+    const base = this.env.rxVariants(this.x(label), this.locale);
+    if (this.flow.realm !== "portal" || this.locale === "en") return base;
+    const extra = portalVariants(this.env.ROOT, this.x(label), this.locale);   // the shop portal has its own catalogue (portal.json, dotted keys)
+    return extra ? new RegExp(base.source + "|" + extra, "i") : base;
+  }
   /** the open dialog (last one), else main, else body */
   async scope() {
     const dlg = this.page.locator("[role=dialog]:visible, [aria-modal=true]:visible, .fixed.inset-0:visible").last();
@@ -205,8 +224,11 @@ class Run {
   async setValue(el, value) {
     const tag = await el.evaluate((e) => e.tagName.toLowerCase());
     if (tag === "select") {
-      const opts = await el.evaluate((e) => [...e.options].map((o) => ({ v: o.value, t: o.textContent.trim(), d: o.disabled })));
-      if (value === "first" || value === undefined) { const o = opts.find((x) => x.v && !x.d); if (!o) throw new Error("select has no selectable option"); await el.selectOption(o.v); return o.t; }
+      const readOpts = () => el.evaluate((e) => [...e.options].map((o) => ({ v: o.value, t: o.textContent.trim(), d: o.disabled })));
+      let opts = await readOpts();
+      if (value === "first" || value === undefined) {   // options often arrive from an async list call: wait for them
+        for (let i = 0; i < 20 && !opts.some((x) => x.v && !x.d); i++) { await sleep(400); opts = await readOpts(); }
+        const o = opts.find((x) => x.v && !x.d); if (!o) throw new Error("select has no selectable option"); await el.selectOption(o.v); return o.t; }
       const want = this.x(value); const o = opts.find((x) => x.t === want || x.v === want) || opts.find((x) => this.env.rxVariants(want, this.locale).test(x.t));
       if (!o) throw new Error(`option "${want}" not in select (${opts.map((x) => x.t).slice(0, 6).join(" | ")})`);
       await el.selectOption(o.v); return o.t;
@@ -262,7 +284,7 @@ class Run {
   respMatches(r, expect) {
     const rq = r.request(), m = rq.method(), u = r.url();
     if (!u.includes("/api/v1/")) return false;
-    if (/\/(auth\/|notifications|web-analytics\/(event|collect)|audit|unread|presence)/.test(u)) return false;
+    if (/\/(auth\/|notifications|web-analytics\/(event|collect)|\/audit(?:[\/?]|$)|unread|presence)/.test(u)) return false;   // "audit" = the audit-log route, not "aeo-audit"
     if (!expect) return !["GET", "HEAD", "OPTIONS"].includes(m);
     const mm = /^\(?((?:GET|POST|PUT|PATCH|DELETE)(?:\|(?:GET|POST|PUT|PATCH|DELETE))*)\)?\s+(.*)$/.exec(expect);
     const methods = mm ? mm[1].split("|") : null; const pat = mm ? mm[2] : expect;
@@ -403,26 +425,34 @@ const NEW = (open, route, fields, submit, expect, extra = []) => [["goto", route
 flow("CRM-1", "crm", "Lead -> qualify -> opportunity -> won -> customer, stage history", [
   ["goto", "/dashboard/crm/leads"], ["click", "+ New Lead"], ["fill", "Company Name", "M52 {u} Duka"], ["fill", "Contact Person", "Amina {u}"], ["fill", "Email", "lead-{u}@example.com"], ["fillAll"],
   ["submit", "Create Lead", { expect: "POST /api/v1/crm" }], ["readback"],
-  ["goto", "/dashboard/crm/leads"], ["openRow", "{u}"], ["act", "Convert to Opportunity", { expect: "POST /api/v1/crm" }], ["readback", { contains: "" }],
-  ["click", "Close Deal"], ["fillAll"], ["submit", "Close|Save|Confirm|Record", { expect: "(POST|PUT|PATCH) /api/v1/crm" }], ["readback", { contains: "" }],
+  ["goto", "/dashboard/crm/leads"], ["openRow", "{u}"], ["click", "Convert to Opportunity"], ["fill", "Expected Revenue", "5000"], ["fillAll", { all: true }],
+  ["submit", "Convert", { expect: "POST /api/v1/crm/records/.*/convert-to-opportunity" }], ["readback", { contains: "OPPORTUNITY" }],
+  ["click", "Close Deal"], ["click", "Mark as Won"], ["fillAll", { all: true }],
+  ["submit", "Confirm Won", { expect: "POST /api/v1/crm/records/.*/close-won" }], ["readback", { contains: "WON" }],
 ]);
-flow("CRM-2a", "crm", "Custom field created, then listed", NEW("+ Create Field", "/dashboard/custom-fields", [], "Create|Save", "POST /api/v1/"));
+flow("CRM-2a", "crm", "Custom field created, then listed", [   // 3-step wizard: module + label, flags, review
+  ["goto", "/dashboard/custom-fields"], ["click", "+ Create Field"], ["select", "Module / Entity Type", "first"], ["fill", "Field Label", "M52 {u} field"], ["click", "Next"], ["click", "Next"],
+  ["submit", "Create Field", { expect: "POST /api/v1/custom-fields" }], ["readback"],
+]);
 flow("CRM-2b", "crm", "Custom object type and record", [
-  ["goto", "/dashboard/crm/objects"], ["click", "Define a new object type"], ["fill", "Type key", "m52{u}"], ["fill", "Type label", "M52 {u}"], ["fill", "Field key", "serial"], ["fill", "Field label", "Serial"],
+  ["goto", "/dashboard/crm/objects"], ["click", "Define a new object type (CRM administrators)"], ["fill", "Type key", "m52{u}"], ["fill", "Type label", "M52 {u}"], ["fill", "Field key", "serial"], ["fill", "Field label", "Serial"],
   ["submit", "Create type", { expect: "POST /api/v1/custom-objects/types" }], ["readback", { contains: "m52{u}" }],
   ["soft", ["click", "+ New"]], ["soft", ["fillAll"]], ["soft", ["submit", "Save", { expect: "POST /api/v1/custom-objects/.*/records" }]],
 ]);
 flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
   ["goto", "/dashboard/crm/contacts"], ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
-  ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts", allowStatus: [409] }],
-  ["goto", "/dashboard/crm/duplicates"], ["select", "Record type", "Contacts"], ["clickRow", "{u}", "Keep first"], ["submit", "Merge", { expect: "POST /api/v1/dedupe/merge" }],
+  ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup2-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
+  ["goto", "/dashboard/crm/duplicates"], ["select", "Record type", "Contacts"], ["expectText", "{u}", 45000], ["clickRow", "{u}", "Keep first"], ["submit", "Merge", { expect: "POST /api/v1/dedupe/merge" }],
   ["api", "GET", "/api/v1/dedupe/merges", { contains: "" }],
-], { allow: ["^409 POST /api/v1/crm-contacts"] });
+]);
 
 // 4.2 Sales / communication
 ns("COM-1", "comm", "Two-way mail sync (IMAP/SMTP, Gmail, Graph) against the simulator", "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only.");
-flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", NEW("+ Schedule Meeting", "/dashboard/meetings", [], "Schedule|Save|Create", "POST /api/v1/meetings"));
-flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/calls"], ["click", "Log Call"], ["fill", "Phone Number", "+254700555{u}".replace("{u}", "123")], ["fillAll"], ["submit", "Log Call", { expect: "POST /api/v1/" }], ["readback"]]);
+flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", [   // the modal's labels are not bound to its inputs, so fillAll cannot see the required ones: fill them by label
+  ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{yr}-03-04T10:00"],
+  ["submit", "Schedule Meeting", { expect: "POST /api/v1/meetings" }], ["readback"],
+]);
+flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/calls"], ["click", "Log Call"], ["fill", "Phone Number", "+254700555123"], ["fill", "Notes", "M52 {u} call summary"], ["check", "The other person agreed to this call being recorded"], ["fill", "How consent was given", "verbal at call start"], ["submit", "Log Call", { expect: "POST /api/v1/" }], ["readback"]]);
 
 // 4.3 Sales automation
 flow("SA-1", "auto", "Sequence created, record enrolled, reply stops it", [
@@ -434,8 +464,8 @@ flow("SA-2", "auto", "Workflow created, validated, published", [
   ["soft", ["act", "Validate", { expect: "POST /api/v1/crm-workflows/validate" }]], ["soft", ["act", "Publish", { expect: "POST /api/v1/crm-workflows/versions/.*/publish" }]],
 ]);
 flow("SA-3", "auto", "Round-robin routing rule added", [
-  ["goto", "/dashboard/crm/routing"], ["fill", "Rule name", "M52 {u} round robin"], ["soft", ["select", "Add a person", "first"]], ["fillAll", { all: false }],
-  ["submit", "Add rule", { expect: "POST /api/v1/crm-routing/rules" }], ["readback"],
+  ["goto", "/dashboard/crm/routing"], ["fill", "Rule name", "M52 {u} round robin"], ["type", "Add a person", "M52"], ["pickFirstOption"],
+  ["act", "Add rule", { expect: "POST /api/v1/crm-routing/rules" }], ["readback"],
 ]);
 
 // 4.4-4.6 Provider-simulator domains (driven by social-ads-matrix.mjs; see run_stack.md)
@@ -446,12 +476,12 @@ for (const [id, t] of [["SO-1", "Compose, approve, schedule, publish per platfor
 // 4.7 Marketing / e-mail / analytics
 flow("MK-1", "mkt", "E-mail campaign draft saved and submitted for approval", [
   ["goto", "/dashboard/crm/email-campaigns"], ["fill", "Campaign name", "M52 {u} spring"], ["fill", "Campaign subject", "POVU spring clean {u}"], ["fill", "Campaign body", "Hello {contact_name}, POVU dish soap is back."],
-  ["soft", ["select", "Segment", "first"]], ["soft", ["select", "Company", "first"]], ["submit", "Save draft", { expect: "POST /api/v1/" }], ["readback"],
-  ["soft", ["clickRow", "{u}", "Submit|Approve", { expect: "POST /api/v1/" }]],
+  ["select", "Segment", "first"], ["select", "Company", "POVU Demo Kenya Ltd"], ["submit", "Save draft", { expect: "POST /api/v1/" }], ["readback"],
+  ["clickRow", "{u}", "Request approval", { expect: "POST /api/v1/crm/email-campaigns/.*/approval/request" }], ["expectText", "Sent for approval"], ["readback", { url: "/api/v1/crm/email-campaigns", contains: "PENDING" }],
 ]);
 ns("MK-2", "mkt", "One-click List-Unsubscribe honoured on every channel", "the unsubscribe token is minted per sent mail; it needs MK-1 to send through the Mailpit simulator, which this stack run does not start. Backend test only.");
 flow("MK-3", "mkt", "Attribution report reconciles with order totals", [
-  ["goto", "/dashboard/crm/attribution"], ["select", "Model", "Linear (equal split)"], ["expectText", "reconciles with order totals"], ["expectNoText", "does not reconcile"],
+  ["goto", "/dashboard/crm/attribution"], ["select", "Model", "Linear (equal split)"], ["expectText", "✓ reconciles with order totals"], ["expectNoText", "⚠ does not reconcile"],
 ]);
 flow("MK-C", "mkt", "Marketing campaign created", NEW("+ New Campaign", "/dashboard/marketing/campaigns", [], "Create|Save", "POST /api/v1/marketing/campaigns"));
 
@@ -461,7 +491,10 @@ flow("SV-1", "svc", "Ticket created, escalated or resolved with notes", [
   ["submit", "Create Ticket", { expect: "POST /api/v1/helpdesk" }], ["readback"],
   ["openRow", "{u}"], ["fill", "Resolution notes", "Replaced the bottle {u}"], ["act", "Resolve", { expect: "(POST|PATCH|PUT) /api/v1/helpdesk" }], ["readback", { contains: "" }],
 ]);
-flow("SV-2", "svc", "Knowledge-base article drafted", NEW("+ New Article", "/dashboard/knowledge-base/articles", [], "Save|Create|Publish", "POST /api/v1/"));
+flow("SV-2", "svc", "Knowledge-base article drafted", [   // the editor's labels are not bound to its inputs; "Save Draft" stays a draft
+  ["goto", "/dashboard/knowledge-base/articles"], ["click", "+ New Article"], ["fill", "e.g. How to create a Purchase Order", "M52 {u} refill guide"], ["fill", "Summary", "How to refill POVU dish soap {u}"],
+  ["submit", "Save Draft", { expect: "POST /api/v1/kb/articles" }], ["readback"],
+]);
 flow("SV-3", "svc", "Website chat answers and hands off (public flow)", [["flowResult", "public_chat"]]);
 
 // 4.9 Data / integration
@@ -470,17 +503,17 @@ for (const [id, t, r] of [["DI-1", "Snowflake writer through SQL API v2", "Snowf
 
 // 4.10 AI
 flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible notice", [
-  ["goto", "/dashboard/ai?tab=chat"], ["type", "Message|Ask|Type|Search|chat", "Which POVU product sold most in Nairobi last month?"], ["press", "Enter"], ["expectText", "POVU|mock|AI|answer", 30000],
+  ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }], ["expectNoText", "Thinking…"], ["expectText", "Mock mode"],
 ], { allow: ["^50[23] POST /api/v1/ai"] });
 flow("AI-2", "ai", "Prospect research cites sources and lists unknowns", [
-  ["goto", "/dashboard/crm/data-hub"], ["act", "Research", { expect: "POST /api/v1/customer-data/research" }], ["expectText", "Unknown|unknown|source|Source"],
+  ["goto", "/dashboard/crm/data-hub"], ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri", { expect: "POST /api/v1/customer-data/research/" }], ["expectText", "Sourced values"],
 ], { allow: ["^409 POST /api/v1/customer-data/research"] });
 ns("AI-6", "ai", "Receipt OCR on a local fixture", "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.");
 
 // 4.11 CPQ / finance
 flow("FI-1", "fin", "E-signature request created for a quote or contract", [
   ["goto", "/dashboard/esign"], ["click", "+ New Request"], ["fill", "Document Reference", "M52-{u}"], ["fill", "Subject", "Please sign M52 {u}"],
-  ["type", "Search users", "M52"], ["pickFirstOption"], ["submit", "Send for Signature", { expect: "POST /api/v1/esign" }], ["readback"],
+  ["type", "Search users by name...", "M52"], ["pickFirstOption"], ["submit", "Send for Signature", { expect: "POST /api/v1/esign" }], ["readback"],
 ]);
 ns("FI-2", "fin", "Card/hosted checkout through Pesapal/Flutterwave/M-Pesa simulators", "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests.");
 flow("FI-3", "fin", "Order created (KES) and listed", NEW("+ New Order", "/dashboard/sales/orders", [], "Create|Save|Place", "POST /api/v1/sales"));
@@ -491,16 +524,23 @@ flow("CMS-1", "cms", "Page draft saved, then published", [
   ["soft", ["act", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }]],
 ]);
 flow("CMS-2", "cms", "AEO audit of a page returns JSON-LD checks", [
-  ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "AEO|Run audit|Audit", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }],
+  ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "Run AEO check", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }], ["expectText", "checks met"],
 ]);
 
 // 4.13 Manufacturing
-flow("MF-1", "mfg", "Work order created", NEW("+ New", "/dashboard/production/work-orders", [], "Create|Save", "POST /api/v1/production"));
+flow("MF-1", "mfg", "Work order created", [
+  ["goto", "/dashboard/production/work-orders"], ["click", "+ New Order"], ["fill", "Order No *", "M52-WO-{u}"], ["select", "Product *", "M52-DS-750"], ["select", "Recipe (Approved) *", "first"], ["select", "FG Target Warehouse *", "first"],
+  ["fill", "Scheduled Start *", "{yr}-03-04T08:00"], ["fill", "Scheduled End *", "{yr}-03-04T17:00"],
+  ["submit", "Create Order", { expect: "POST /api/v1/production" }], ["readback", { contains: "M52-WO-{u}" }],
+]);
 flow("MF-2", "mfg", "MRP run produces suggestions", [["goto", "/dashboard/mrp/run"], ["submit", "Run|Start|Calculate", { expect: "POST /api/v1/mrp" }], ["goto", "/dashboard/mrp/suggestions"], ["api", "GET", "/api/v1/mrp/suggestions", { status: 200 }]]);
 
 // 4.14 Stock / warehouse
 flow("WH-1", "stock", "Stock received by entry, then issued", [
-  ["goto", "/dashboard/inventory"], ["click", "Stock Entry (IN)"], ["type", "Product", "POVU"], ["pickFirstOption"], ["select", "Warehouse", "first"], ["fillAll"], ["submit", "Receive|Record|Save|Confirm", { expect: "POST /api/v1/inventory" }], ["readback", { contains: "" }],
+  ["goto", "/dashboard/inventory"], ["click", "Stock Entry (IN)"], ["type", "Product", "M52-DS-750"], ["pickFirstOption"], ["select", "Warehouse *", "first"], ["fill", "Quantity *", "100"], ["fillAll"],
+  ["submit", "Receive Stock", { expect: "POST /api/v1/inventory" }], ["readback", { url: "/api/v1/inventory/movements?limit=200", contains: "$id" }],
+  ["click", "Stock Issue (OUT)"], ["type", "Product", "M52-DS-750"], ["pickFirstOption"], ["select", "Warehouse *", "first"], ["fill", "Quantity *", "1"], ["fillAll"],
+  ["submit", "Issue Stock", { expect: "POST /api/v1/inventory" }], ["readback", { url: "/api/v1/inventory/movements?limit=200", contains: "$id" }],
 ]);
 flow("WH-2", "stock", "Traceability forward/backward pages answer for a lot", [
   ["goto", "/dashboard/traceability/search"], ["fillAll", { all: true }], ["press", "Enter"], ["goto", "/dashboard/traceability/forward"], ["goto", "/dashboard/traceability/backward"],
@@ -528,7 +568,7 @@ flow("LG-1c", "log", "Collector: record a collection against an open invoice", [
   ["goto", "/dashboard/field"], ["openRow", "Mama Njeri"], ["select", "Invoice", "first"], ["select", "Payment method", "first"], ["fill", "Amount", "1"], ["fillAll"], ["submit", "Record collection", { expect: "POST /api/v1/field/collections" }], ["readback", { url: "/api/v1/field/collections", contains: "$id" }],
 ], { persona: "collector", geo: true });
 flow("LG-2", "log", "Shop portal: order placed, then paid with M-Pesa (simulator)", [
-  ["goto", "/portal"], ["soft", ["click", "Add"]], ["submit", "Place order", { expect: "POST /api/v1/portal-self/orders" }], ["readback", { contains: "" }],
+  ["goto", "/portal"], ["fill", "Quantity of", "2"], ["submit", "Place order", { expect: "POST /api/v1/portal-self/orders" }], ["readback", { contains: "$id" }],
 ], { persona: "portal_customer_buyer", realm: "portal" });
 
 // 4.18 HR / payroll
@@ -537,7 +577,8 @@ flow("HR-1", "hr", "Payroll run created, then calculated", [
   ["openRow", "{yr}", "Open"], ["clickTid", "m52-payroll-ke-create", { expect: "POST /api/v1/payroll-ke/runs/.*/calculate" }], ["readback", { contains: "CALCULATED" }],
 ]);
 flow("HR-2", "hr", "Leave requested through self-service", [
-  ["goto", "/dashboard/ess/leave"], ["fillAll"], ["submit", "Submit|Apply|Request", { expect: "POST /api/v1/ess" }], ["readback", { contains: "" }],
+  ["goto", "/dashboard/ess/leave"], ["click", "+ Apply Leave"], ["select", "Leave Type", "first"], ["fill", "Start Date", "{yr}-03-04"], ["fill", "End Date", "{yr}-03-07"], ["fill", "Reason", "M52 {u} family visit"],
+  ["submit", "Submit Request", { expect: "POST /api/v1/ess-self/leave" }], ["expectText", "Leave request submitted"], ["api", "GET", "/api/v1/ess-self/leave", { contains: "M52 {u} family visit" }],
 ], { persona: "ess_employee" });
 
 // 4.19 Localization / mobile
@@ -589,9 +630,18 @@ Run.prototype.extra = async function (name, a) {
     const mj = await m.json(); if (!mj.icons?.length || !mj.start_url || !mj.display) throw new Error("manifest lacks icons/start_url/display");
     const sw = await p.request.get(this.env.BASE + "/sw.js"); if (sw.status() !== 200) throw new Error("service worker answered " + sw.status());
     const st = await sw.text();
-    if (!/\/api\//.test(st)) throw new Error("service worker never mentions /api/: cannot show that API responses bypass the cache (LM-4)");
+    // LM-4: the worker bypasses the API either by naming /api/ or, as ours does, by an ALLOWLIST: only GET, only same-origin, only the prefixes of isCacheableAsset()
     if (/cache\.(addAll|put)\([^)]*\/api\//.test(st)) throw new Error("service worker caches /api/ responses");
-    this.L("manifest + sw.js checked (LM-4 heuristic: /api/ is referenced and never passed to cache.put/addAll)");
+    const named = /\/api\//.test(st);
+    const allow = /function isCacheableAsset\(url\)\s*\{([^}]*)\}/.exec(st);
+    const prefixes = allow ? [...allow[1].matchAll(/startsWith\("([^"]+)"\)/g)].map((m) => m[1]) : [];
+    if (!named) {
+      if (!prefixes.length) throw new Error("service worker neither mentions /api/ nor limits caching to an allowlist of asset prefixes: cannot show that API responses bypass the cache (LM-4)");
+      if (prefixes.some((x) => /api/i.test(x) || x === "/")) throw new Error("service worker allowlist is too wide: " + prefixes.join(", "));
+      if (!/request\.method\s*!==\s*"GET"\)\s*return/.test(st)) throw new Error("service worker does not skip non-GET requests");
+      if (!/url\.origin\s*!==\s*self\.location\.origin\)\s*return/.test(st)) throw new Error("service worker does not skip cross-origin (API) requests");
+    }
+    this.L(`manifest + sw.js checked (LM-4: ${named ? "/api/ is named and never passed to cache.put/addAll" : "caching limited to " + prefixes.join(", ") + "; non-GET and cross-origin requests skipped"})`);
     throw new Error("BLOCKED:manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.");
   }
   return false;
