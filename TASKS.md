@@ -4067,7 +4067,7 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     - [x] R02 Chemical treatment KPI 500: the KPI function rejected the supplier filter, and its flag counts used an invalid SQL cast, so the endpoint failed on every call. Both fixed. New test test_m52_chemical_kpi_scope.py (contract + DB counts per supplier). Tests: no-DB 2265 passed / 0 failed; DB test PASS.
     - [x] R03 Change-password: a wrong current password now answers 400. The old 401 made the frontend treat the session as expired. New test test_m52_change_password_status.py. Tests: no-DB 2266 passed / 0 failed; impersonation DB file PASS (the partner change-password test is in the no-DB suite).
     - [x] R04 Email-designer preview 422: the preview no longer requires a design name (it is not rendered); saving still does. Fixed in the API, so no frontend change. Test added to test_m44_s01_t001_email_designer.py. Tests: no-DB 2269 passed / 0 failed; 3 email-design DB files PASS.
-    - [ ] R05 Developer page /docs and /redoc links point to the frontend origin (404)
+    - [x] R05 Developer page: the OpenAPI Docs and ReDoc links now point to the API origin (they were relative and 404 on the frontend). Assertion added to e2e/m20-developer-portal.mocked.spec.ts. Tests: tsc 0 errors, eslint clean, that browser spec passed, next build OK.
     - [ ] R06 Logistics arrivals create testid on the empty-state div
     - [ ] R07 Persona seed: marketing promotion fixture, per-combo quote links, quote signer email; driver pay amount
 

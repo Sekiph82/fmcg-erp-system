@@ -105,6 +105,13 @@ test("synthetic Developer Portal states remain readable and errors stay safe", a
   await expect(page.getByRole("heading", { name: "Developer Portal" })).toBeVisible();
   await expect(page.getByText("Recorded calls (30d)")).toBeVisible();
   await expect(page.getByRole("link", { name: /API Keys/ })).toBeVisible();
+  // M52 R05: the API docs live on the API origin, not on the frontend (a relative /docs is a 404 there)
+  for (const [name, path] of [["OpenAPI Docs", "/docs"], ["ReDoc", "/redoc"]] as const) {
+    const href = await page.getByRole("link", { name: new RegExp(name) }).getAttribute("href");
+    expect(href).toMatch(/^https?:\/\//);
+    expect(new URL(href!).origin).not.toBe(new URL(page.url()).origin);
+    expect(new URL(href!).pathname).toBe(path);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
   await page.screenshot({ path: "test-results/m20-current-developer-portal-mobile.png", fullPage: true });
 

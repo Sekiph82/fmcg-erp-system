@@ -10,6 +10,7 @@ import {
   PartnerUsageAnalytics,
 } from "@/lib/api_portal_api";
 import { tx } from "@/lib/i18n/core";
+import { API_ORIGIN } from "@/lib/api";
 
 export default function DeveloperPortalPage() {
   const [dash, setDash] = useState<DevPortalDashboard | null>(null);
@@ -52,8 +53,8 @@ export default function DeveloperPortalPage() {
     { href: "/dashboard/developer/applications", label: tx("API Applications"), desc: tx("Register and manage API client applications") },
     { href: "/dashboard/developer/keys", label: tx("API Keys"), desc: tx("Generate and manage API keys") },
     { href: "/dashboard/developer/graphql", label: tx("GraphQL Layer"), desc: tx("GraphQL schema info and status") },
-    { href: "/docs", label: tx("OpenAPI Docs"), desc: tx("Interactive Swagger UI"), external: true },
-    { href: "/redoc", label: tx("ReDoc"), desc: tx("Alternative API documentation"), external: true },
+    { href: `${API_ORIGIN}/docs`, label: tx("OpenAPI Docs"), desc: tx("Interactive Swagger UI"), external: true },
+    { href: `${API_ORIGIN}/redoc`, label: tx("ReDoc"), desc: tx("Alternative API documentation"), external: true },
     { href: "/dashboard/webhooks", label: tx("Webhooks"), desc: tx("Event subscriptions and deliveries") },
     { href: "/dashboard/integrations", label: tx("Integrations Hub"), desc: tx("Connector marketplace overview") },
   ];
