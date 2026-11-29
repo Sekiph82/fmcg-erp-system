@@ -72,6 +72,26 @@ def pair_score(a: dict, b: dict) -> tuple[float, list[str]]:
     return round(min(1.0, s), 3), reasons
 
 
+FULL_BLOCK, WINDOW = 200, 20
+
+
+def block_pairs(group: list[dict]):
+    """Pairs to score inside one block. Up to FULL_BLOCK records: every pair. A larger block (a common name prefix such as "povu")
+    is sorted by name and each record is compared with its next WINDOW neighbours (sorted-neighbourhood), so the cost stays
+    bounded and records past the first 200 are still examined. Before M52 a large block was simply cut at 200 records.
+    ponytail: near-duplicates whose names sort more than WINDOW apart in a large block are found only through their phone,
+    tax or e-mail block; widen WINDOW or add a phonetic key if that proves too weak."""
+    if len(group) <= FULL_BLOCK:
+        for i, a in enumerate(group):
+            for b in group[i + 1:]:
+                yield a, b
+        return
+    ordered = sorted(group, key=lambda r: (r["n"], str(r["id"])))
+    for i, a in enumerate(ordered):
+        for b in ordered[i + 1:i + 1 + WINDOW]:
+            yield a, b
+
+
 async def candidates(db: AsyncSession, entity: str, threshold: float = 0.7, limit: int = 200) -> list[dict]:
     M = _model(entity)
     if entity == "customer":
@@ -90,16 +110,15 @@ async def candidates(db: AsyncSession, entity: str, threshold: float = 0.7, limi
     dismissed = {(d.a_id, d.b_id) for d in (await db.execute(select(DuplicateDismissal).where(DuplicateDismissal.entity == entity))).scalars()}
     seen, out = set(), []
     for group in blocks.values():
-        for i, a in enumerate(group[:200]):
-            for b in group[i + 1:200]:
-                k = tuple(sorted((a["id"], b["id"]), key=str))
-                if k in seen or k in dismissed or a["id"] == b["id"]:
-                    continue
-                seen.add(k)
-                sc, why = pair_score(a, b)
-                if sc >= threshold:
-                    out.append({"a_id": str(k[0]), "b_id": str(k[1]), "a": a["label"] if a["id"] == k[0] else b["label"],
-                                "b": b["label"] if b["id"] == k[1] else a["label"], "score": sc, "reasons": why})
+        for a, b in block_pairs(group):
+            k = tuple(sorted((a["id"], b["id"]), key=str))
+            if k in seen or k in dismissed or a["id"] == b["id"]:
+                continue
+            seen.add(k)
+            sc, why = pair_score(a, b)
+            if sc >= threshold:
+                out.append({"a_id": str(k[0]), "b_id": str(k[1]), "a": a["label"] if a["id"] == k[0] else b["label"],
+                            "b": b["label"] if b["id"] == k[1] else a["label"], "score": sc, "reasons": why})
     return sorted(out, key=lambda x: -x["score"])[:limit]
 
 
