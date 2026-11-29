@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-11-29T07:43:55.860Z",
+ "updated": "2026-11-29T11:08:16.195Z",
  "cells": {
   "AI-1|desktop.en": {
    "status": "PASS",
@@ -16,9 +16,7 @@
    },
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
-    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Message|Ask|Type|Search|chat\"",
-    "3. press Enter",
-    "4. see text \"POVU|mock|AI|answer\""
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ]
   },
   "AI-2|desktop.en": {
@@ -34,15 +32,10 @@
     "a11y": "shots/AI-2/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/data-hub"
-   ]
-  },
-  "AI-6|desktop.en": {
-   "status": "FAIL",
-   "reason": "could not reach the primary screen: locator.setInputFiles: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=file]').first()\u001b[22m\n",
-   "persona": "owner",
-   "click_log": [
-    "1. open /dashboard/expenses/receipt-ocr"
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter"
    ]
   },
   "AI-1|mobile.en": {
@@ -59,9 +52,7 @@
    },
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
-    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Message|Ask|Type|Search|chat\"",
-    "3. press Enter",
-    "4. see text \"POVU|mock|AI|answer\""
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ]
   },
   "AI-2|mobile.en": {
@@ -77,16 +68,16 @@
     "a11y": "shots/AI-2/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/data-hub"
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter"
    ]
   },
-  "AI-6|mobile.en": {
-   "status": "FAIL",
-   "reason": "could not reach the primary screen: locator.setInputFiles: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=file]').first()\u001b[22m\n",
-   "persona": "owner",
-   "click_log": [
-    "1. open /dashboard/expenses/receipt-ocr"
-   ]
+  "AI-6|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.",
+   "flow": "Receipt OCR on a local fixture"
   }
  }
 }

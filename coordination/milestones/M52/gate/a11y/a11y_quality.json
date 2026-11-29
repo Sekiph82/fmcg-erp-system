@@ -1,21 +1,41 @@
 {
  "category": "4.15 Quality",
- "updated": "2026-11-29T07:43:55.862Z",
+ "updated": "2026-11-29T11:08:16.198Z",
  "cells": {
   "QA-1|desktop.en": {
-   "status": "FAIL",
-   "reason": "could not reach the primary screen: control \"+ New\" not found or disabled ()",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
+   "flow": "Inspection recorded",
+   "url": "/dashboard/quality",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/QA-1/desktop-en-a11y.jpg"
+   },
    "click_log": [
-    "1. open /dashboard/qms/inspections"
+    "1. open /dashboard/quality",
+    "2. click \"+ New Inspection\"",
+    "3. fill 2 required field(s) with synthetic values"
    ]
   },
   "QA-1|mobile.en": {
-   "status": "FAIL",
-   "reason": "could not reach the primary screen: control \"+ New\" not found or disabled ()",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
+   "flow": "Inspection recorded",
+   "url": "/dashboard/quality",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/QA-1/mobile-en-a11y.jpg"
+   },
    "click_log": [
-    "1. open /dashboard/qms/inspections"
+    "1. open /dashboard/quality",
+    "2. click \"+ New Inspection\"",
+    "3. fill 2 required field(s) with synthetic values"
    ]
   }
  }

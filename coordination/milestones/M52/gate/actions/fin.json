@@ -1,0 +1,377 @@
+{
+ "category": "4.11 CPQ / finance",
+ "updated": "2026-11-29T11:03:51.339Z",
+ "cells": {
+  "FI-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "ms": 4339,
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-phhc8bd",
+    "4. fill \"Subject\" = Please sign M52 phhc8bd",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion",
+    "7. click \"Send for Signature\"",
+    "8. backend readback GET /api/v1/esign/requests/74a50d53-7c60-465b-8d24-e03de253ffbe contains \"phhc8bd\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/esign/requests"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/esign/requests/74a50d53-7c60-465b-8d24-e03de253ffbe",
+    "contains": "phhc8bd",
+    "bytes": 1376
+   },
+   "shots": {
+    "before": "shots/FI-1/desktop-en-before.jpg",
+    "after": "shots/FI-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "ms": 13571,
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values",
+    "4. click \"Create|Save|Place\"",
+    "5. backend readback GET /api/v1/sales/orders contains \"phkqktj\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/sales/orders/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/sales/orders",
+    "contains": "phkqktj",
+    "bytes": 17062
+   },
+   "shots": {
+    "before": "shots/FI-3/desktop-en-before.jpg",
+    "after": "shots/FI-3/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "ms": 3828,
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-pn1qvkx",
+    "4. fill \"Subject\" = Please sign M52 pn1qvkx",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion",
+    "7. click \"Send for Signature\"",
+    "8. backend readback GET /api/v1/esign/requests/22608a0b-d802-47d5-b249-df25a6689a87 contains \"pn1qvkx\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/esign/requests"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/esign/requests/22608a0b-d802-47d5-b249-df25a6689a87",
+    "contains": "pn1qvkx",
+    "bytes": 1376
+   },
+   "shots": {
+    "before": "shots/FI-1/desktop-sw-before.jpg",
+    "after": "shots/FI-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "ms": 13178,
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values",
+    "4. click \"Create|Save|Place\"",
+    "5. backend readback GET /api/v1/sales/orders contains \"pn4qikz\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/sales/orders/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/sales/orders",
+    "contains": "pn4qikz",
+    "bytes": 18256
+   },
+   "shots": {
+    "before": "shots/FI-3/desktop-sw-before.jpg",
+    "after": "shots/FI-3/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "ms": 3563,
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-psl8yse",
+    "4. fill \"Subject\" = Please sign M52 psl8yse",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion",
+    "7. click \"Send for Signature\"",
+    "8. backend readback GET /api/v1/esign/requests/cc8a8984-2ddc-4926-9078-96eeb5853035 contains \"psl8yse\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/esign/requests"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/esign/requests/cc8a8984-2ddc-4926-9078-96eeb5853035",
+    "contains": "psl8yse",
+    "bytes": 1376
+   },
+   "shots": {
+    "before": "shots/FI-1/desktop-tr-before.jpg",
+    "after": "shots/FI-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "ms": 12808,
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values",
+    "4. click \"Create|Save|Place\"",
+    "5. backend readback GET /api/v1/sales/orders contains \"pso12aq\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/sales/orders/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/sales/orders",
+    "contains": "pso12aq",
+    "bytes": 19445
+   },
+   "shots": {
+    "before": "shots/FI-3/desktop-tr-before.jpg",
+    "after": "shots/FI-3/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "ms": 3060,
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-pxxon5m",
+    "4. fill \"Subject\" = Please sign M52 pxxon5m",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion",
+    "7. click \"Send for Signature\"",
+    "8. backend readback GET /api/v1/esign/requests/7d3c0c3f-3186-496f-a5b3-99a5ba0c837a contains \"pxxon5m\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/esign/requests"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/esign/requests/7d3c0c3f-3186-496f-a5b3-99a5ba0c837a",
+    "contains": "pxxon5m",
+    "bytes": 1376
+   },
+   "shots": {
+    "before": "shots/FI-1/mobile-en-before.jpg",
+    "after": "shots/FI-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "ms": 13346,
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values",
+    "4. click \"Create|Save|Place\"",
+    "5. backend readback GET /api/v1/sales/orders contains \"py02sgu\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/sales/orders/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/sales/orders",
+    "contains": "py02sgu",
+    "bytes": 20631
+   },
+   "shots": {
+    "before": "shots/FI-3/mobile-en-before.jpg",
+    "after": "shots/FI-3/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "ms": 3470,
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-q3a6mq4",
+    "4. fill \"Subject\" = Please sign M52 q3a6mq4",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion",
+    "7. click \"Send for Signature\"",
+    "8. backend readback GET /api/v1/esign/requests/2fac6e6a-7ba6-452f-bae0-9e972b81cbfc contains \"q3a6mq4\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/esign/requests"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/esign/requests/2fac6e6a-7ba6-452f-bae0-9e972b81cbfc",
+    "contains": "q3a6mq4",
+    "bytes": 1376
+   },
+   "shots": {
+    "before": "shots/FI-1/mobile-sw-before.jpg",
+    "after": "shots/FI-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "ms": 13211,
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values",
+    "4. click \"Create|Save|Place\"",
+    "5. backend readback GET /api/v1/sales/orders contains \"q3cw8ft\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/sales/orders/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/sales/orders",
+    "contains": "q3cw8ft",
+    "bytes": 21825
+   },
+   "shots": {
+    "before": "shots/FI-3/mobile-sw-before.jpg",
+    "after": "shots/FI-3/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature request created for a quote or contract",
+   "ms": 3453,
+   "click_log": [
+    "1. open /dashboard/esign",
+    "2. click \"+ New Request\"",
+    "3. fill \"Document Reference\" = M52-q8pp966",
+    "4. fill \"Subject\" = Please sign M52 q8pp966",
+    "5. type \"M52\" in \"Search users by name...\"",
+    "6. pick the first suggestion",
+    "7. click \"Send for Signature\"",
+    "8. backend readback GET /api/v1/esign/requests/852827b7-320a-4cf4-abe2-b1e509ac114c contains \"q8pp966\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/esign/requests"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/esign/requests/852827b7-320a-4cf4-abe2-b1e509ac114c",
+    "contains": "q8pp966",
+    "bytes": 1376
+   },
+   "shots": {
+    "before": "shots/FI-1/mobile-tr-before.jpg",
+    "after": "shots/FI-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-3|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Order created (KES) and listed",
+   "ms": 13178,
+   "click_log": [
+    "1. open /dashboard/sales/orders",
+    "2. click \"+ New Order\"",
+    "3. fill 2 required field(s) with synthetic values",
+    "4. click \"Create|Save|Place\"",
+    "5. backend readback GET /api/v1/sales/orders contains \"q8sebb2\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/sales/orders/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/sales/orders",
+    "contains": "q8sebb2",
+    "bytes": 23014
+   },
+   "shots": {
+    "before": "shots/FI-3/mobile-tr-before.jpg",
+    "after": "shots/FI-3/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "FI-2|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests.",
+   "flow": "Card/hosted checkout through Pesapal/Flutterwave/M-Pesa simulators"
+  }
+ }
+}

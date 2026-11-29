@@ -1,0 +1,120 @@
+{
+ "category": "4.20 Security",
+ "updated": "2026-11-29T11:03:51.341Z",
+ "cells": {
+  "SE-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 80,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/desktop-en-before.jpg",
+    "after": "shots/SE-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "SE-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 80,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/desktop-sw-before.jpg",
+    "after": "shots/SE-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "SE-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 64,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/desktop-tr-before.jpg",
+    "after": "shots/SE-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "SE-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 64,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/mobile-en-before.jpg",
+    "after": "shots/SE-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "SE-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 72,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/mobile-sw-before.jpg",
+    "after": "shots/SE-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "SE-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 66,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/mobile-tr-before.jpg",
+    "after": "shots/SE-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  }
+ }
+}

@@ -1,0 +1,396 @@
+{
+ "category": "4.14 Stock / warehouse",
+ "updated": "2026-11-29T11:03:51.340Z",
+ "cells": {
+  "WH-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "ms": 4926,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values",
+    "8. click \"Receive Stock\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"7902042d-cc18-41a1-9e38-ef17e2b65225\"",
+    "10. click \"Stock Issue (OUT)\"",
+    "11. type \"M52-DS-750\" in \"Product\"",
+    "12. pick the first suggestion",
+    "13. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "14. fill \"Quantity *\" = 1",
+    "15. fill 0 required field(s) with synthetic values",
+    "16. click \"Issue Stock\"",
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"2f89be87-7382-4988-a45a-ced10aa4a742\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry",
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/inventory/movements?limit=200",
+    "contains": "2f89be87-7382-4988-a45a-ced10aa4a742",
+    "bytes": 1495
+   },
+   "shots": {
+    "before": "shots/WH-1/desktop-en-before.jpg",
+    "after": "shots/WH-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "ms": 3981,
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WH-2/desktop-en-before.jpg",
+    "after": "shots/WH-2/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "ms": 5147,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values",
+    "8. click \"Receive Stock\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"64f39d63-7bb8-42e0-b5fc-3abd78f7a6d9\"",
+    "10. click \"Stock Issue (OUT)\"",
+    "11. type \"M52-DS-750\" in \"Product\"",
+    "12. pick the first suggestion",
+    "13. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "14. fill \"Quantity *\" = 1",
+    "15. fill 0 required field(s) with synthetic values",
+    "16. click \"Issue Stock\"",
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"6e6a0143-6e17-45e5-9755-906d77bd8901\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry",
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/inventory/movements?limit=200",
+    "contains": "6e6a0143-6e17-45e5-9755-906d77bd8901",
+    "bytes": 2989
+   },
+   "shots": {
+    "before": "shots/WH-1/desktop-sw-before.jpg",
+    "after": "shots/WH-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "ms": 4529,
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WH-2/desktop-sw-before.jpg",
+    "after": "shots/WH-2/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "ms": 4636,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values",
+    "8. click \"Receive Stock\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"889ff602-d1dd-4c60-be4c-d92492e82268\"",
+    "10. click \"Stock Issue (OUT)\"",
+    "11. type \"M52-DS-750\" in \"Product\"",
+    "12. pick the first suggestion",
+    "13. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "14. fill \"Quantity *\" = 1",
+    "15. fill 0 required field(s) with synthetic values",
+    "16. click \"Issue Stock\"",
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"bf3aca80-9547-4461-b5f7-f12e54273ec0\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry",
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/inventory/movements?limit=200",
+    "contains": "bf3aca80-9547-4461-b5f7-f12e54273ec0",
+    "bytes": 4483
+   },
+   "shots": {
+    "before": "shots/WH-1/desktop-tr-before.jpg",
+    "after": "shots/WH-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "ms": 4073,
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WH-2/desktop-tr-before.jpg",
+    "after": "shots/WH-2/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "ms": 5206,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values",
+    "8. click \"Receive Stock\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"a85ee9d7-b814-4ee7-b626-690b78622c34\"",
+    "10. click \"Stock Issue (OUT)\"",
+    "11. type \"M52-DS-750\" in \"Product\"",
+    "12. pick the first suggestion",
+    "13. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "14. fill \"Quantity *\" = 1",
+    "15. fill 0 required field(s) with synthetic values",
+    "16. click \"Issue Stock\"",
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"5dc5dc78-77ea-4839-a96c-f0bbf73bbe64\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry",
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/inventory/movements?limit=200",
+    "contains": "5dc5dc78-77ea-4839-a96c-f0bbf73bbe64",
+    "bytes": 5977
+   },
+   "shots": {
+    "before": "shots/WH-1/mobile-en-before.jpg",
+    "after": "shots/WH-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "ms": 3662,
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WH-2/mobile-en-before.jpg",
+    "after": "shots/WH-2/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "ms": 4650,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values",
+    "8. click \"Receive Stock\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"4431d533-d671-4dbb-bfcd-5a6d3fb295ca\"",
+    "10. click \"Stock Issue (OUT)\"",
+    "11. type \"M52-DS-750\" in \"Product\"",
+    "12. pick the first suggestion",
+    "13. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "14. fill \"Quantity *\" = 1",
+    "15. fill 0 required field(s) with synthetic values",
+    "16. click \"Issue Stock\"",
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"9c900e93-c657-4b11-b735-21f969676411\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry",
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/inventory/movements?limit=200",
+    "contains": "9c900e93-c657-4b11-b735-21f969676411",
+    "bytes": 7471
+   },
+   "shots": {
+    "before": "shots/WH-1/mobile-sw-before.jpg",
+    "after": "shots/WH-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "ms": 4022,
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WH-2/mobile-sw-before.jpg",
+    "after": "shots/WH-2/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "ms": 4604,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values",
+    "8. click \"Receive Stock\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"77a27c2c-169d-48f0-998a-e7faa9a8df7c\"",
+    "10. click \"Stock Issue (OUT)\"",
+    "11. type \"M52-DS-750\" in \"Product\"",
+    "12. pick the first suggestion",
+    "13. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "14. fill \"Quantity *\" = 1",
+    "15. fill 0 required field(s) with synthetic values",
+    "16. click \"Issue Stock\"",
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"b1e298eb-b05d-451e-b530-a28624c5595d\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry",
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/inventory/movements?limit=200",
+    "contains": "b1e298eb-b05d-451e-b530-a28624c5595d",
+    "bytes": 8965
+   },
+   "shots": {
+    "before": "shots/WH-1/mobile-tr-before.jpg",
+    "after": "shots/WH-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "WH-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Traceability forward/backward pages answer for a lot",
+   "ms": 4602,
+   "click_log": [
+    "1. open /dashboard/traceability/search",
+    "2. fill 8 required field(s) with synthetic values",
+    "3. press Enter",
+    "4. open /dashboard/traceability/forward",
+    "5. open /dashboard/traceability/backward"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WH-2/mobile-tr-before.jpg",
+    "after": "shots/WH-2/mobile-tr-after.jpg"
+   },
+   "notes": []
+  }
+ }
+}

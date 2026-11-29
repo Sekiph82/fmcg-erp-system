@@ -1,0 +1,317 @@
+{
+ "category": "4.10 AI",
+ "updated": "2026-11-29T11:03:51.339Z",
+ "cells": {
+  "AI-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3644,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/desktop-en-before.jpg",
+    "after": "shots/AI-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "ms": 2577,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter",
+    "5. click \"Mama Njeri\"",
+    "6. see text \"Sourced values\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/customer-data/research/fa06b59b-499f-4490-8348-c72e94fd366a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2/desktop-en-before.jpg",
+    "after": "shots/AI-2/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3864,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/desktop-sw-before.jpg",
+    "after": "shots/AI-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "ms": 2545,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter",
+    "5. click \"Mama Njeri\"",
+    "6. see text \"Sourced values\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/customer-data/research/fa06b59b-499f-4490-8348-c72e94fd366a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2/desktop-sw-before.jpg",
+    "after": "shots/AI-2/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3435,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/desktop-tr-before.jpg",
+    "after": "shots/AI-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "ms": 2391,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter",
+    "5. click \"Mama Njeri\"",
+    "6. see text \"Sourced values\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/customer-data/research/fa06b59b-499f-4490-8348-c72e94fd366a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2/desktop-tr-before.jpg",
+    "after": "shots/AI-2/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3317,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/mobile-en-before.jpg",
+    "after": "shots/AI-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "ms": 2189,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter",
+    "5. click \"Mama Njeri\"",
+    "6. see text \"Sourced values\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/customer-data/research/fa06b59b-499f-4490-8348-c72e94fd366a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2/mobile-en-before.jpg",
+    "after": "shots/AI-2/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 4100,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/mobile-sw-before.jpg",
+    "after": "shots/AI-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "ms": 2327,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter",
+    "5. click \"Mama Njeri\"",
+    "6. see text \"Sourced values\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/customer-data/research/fa06b59b-499f-4490-8348-c72e94fd366a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2/mobile-sw-before.jpg",
+    "after": "shots/AI-2/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "ms": 3403,
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "3. click \"Send\"",
+    "4. no text \"Thinking…\"",
+    "5. see text \"Mock mode\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1/mobile-tr-before.jpg",
+    "after": "shots/AI-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "ms": 2306,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter",
+    "5. click \"Mama Njeri\"",
+    "6. see text \"Sourced values\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/customer-data/research/fa06b59b-499f-4490-8348-c72e94fd366a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2/mobile-tr-before.jpg",
+    "after": "shots/AI-2/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-6|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.",
+   "flow": "Receipt OCR on a local fixture"
+  }
+ }
+}

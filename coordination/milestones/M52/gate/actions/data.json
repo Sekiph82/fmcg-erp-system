@@ -1,0 +1,26 @@
+{
+ "category": "4.9 Data / integration",
+ "updated": "2026-11-29T11:03:51.341Z",
+ "cells": {
+  "DI-1|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
+   "flow": "Snowflake writer through SQL API v2"
+  },
+  "DI-2|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "BigQuery writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
+   "flow": "BigQuery writer"
+  },
+  "DI-3|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "pyarrow export writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
+   "flow": "Parquet export with schema evolution"
+  },
+  "DI-4|*": {
+   "status": "NOT_SCRIPTED",
+   "reason": "Search Console writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
+   "flow": "Search Console pull (paging past 25 000 rows)"
+  }
+ }
+}

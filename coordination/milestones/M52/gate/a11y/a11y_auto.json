@@ -1,6 +1,6 @@
 {
  "category": "4.3 Sales automation",
- "updated": "2026-11-29T07:43:55.859Z",
+ "updated": "2026-11-29T11:08:16.194Z",
  "cells": {
   "SA-1|desktop.en": {
    "status": "PASS",
@@ -16,7 +16,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 j0tzg0o",
+    "2. fill \"Sequence name\" = M52 qezwomt",
     "3. fill 2 required field(s) with synthetic values"
    ]
   },
@@ -34,7 +34,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 j0vujxi"
+    "2. fill \"New workflow name\" = M52 qf1uw5t"
    ]
   },
   "SA-3|desktop.en": {
@@ -51,9 +51,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 j0xrkes round robin",
-    "3. select \"Add a person\" = first",
-    "4. fill 2 required field(s) with synthetic values"
+    "2. fill \"Rule name\" = M52 qf3rdit round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
    ]
   },
   "SA-1|mobile.en": {
@@ -70,7 +70,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 j425fo6",
+    "2. fill \"Sequence name\" = M52 qh99wny",
     "3. fill 2 required field(s) with synthetic values"
    ]
   },
@@ -88,7 +88,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 j43x67q"
+    "2. fill \"New workflow name\" = M52 qhb8l5i"
    ]
   },
   "SA-3|mobile.en": {
@@ -105,9 +105,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 j463uj6 round robin",
-    "3. select \"Add a person\" = first",
-    "4. fill 2 required field(s) with synthetic values"
+    "2. fill \"Rule name\" = M52 qhd4nrc round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
    ]
   }
  }

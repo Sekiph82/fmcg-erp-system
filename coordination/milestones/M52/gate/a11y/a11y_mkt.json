@@ -1,6 +1,6 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-11-29T07:43:55.859Z",
+ "updated": "2026-11-29T11:08:16.194Z",
  "cells": {
   "MK-1|desktop.en": {
    "status": "PASS",
@@ -16,11 +16,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 j0zovfr spring",
-    "3. fill \"Campaign subject\" = POVU spring clean j0zovfr",
+    "2. fill \"Campaign name\" = M52 qf62o2q spring",
+    "3. fill \"Campaign subject\" = POVU spring clean qf62o2q",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
-    "6. select \"Company\" = POVU"
+    "6. select \"Company\" = POVU Demo Kenya Ltd"
    ]
   },
   "MK-3|desktop.en": {
@@ -38,8 +38,8 @@
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
-    "3. see text \"reconciles with order totals\"",
-    "4. no text \"does not reconcile\""
+    "3. see text \"✓ reconciles with order totals\"",
+    "4. no text \"⚠ does not reconcile\""
    ]
   },
   "MK-C|desktop.en": {
@@ -74,11 +74,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 j47xqn4 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean j47xqn4",
+    "2. fill \"Campaign name\" = M52 qhfdq9v spring",
+    "3. fill \"Campaign subject\" = POVU spring clean qhfdq9v",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
-    "6. select \"Company\" = POVU"
+    "6. select \"Company\" = POVU Demo Kenya Ltd"
    ]
   },
   "MK-3|mobile.en": {
@@ -96,8 +96,8 @@
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
-    "3. see text \"reconciles with order totals\"",
-    "4. no text \"does not reconcile\""
+    "3. see text \"✓ reconciles with order totals\"",
+    "4. no text \"⚠ does not reconcile\""
    ]
   },
   "MK-C|mobile.en": {

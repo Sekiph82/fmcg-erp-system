@@ -1,14 +1,34 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-11-29T07:43:55.862Z",
+ "updated": "2026-11-29T11:08:16.198Z",
  "cells": {
   "WH-1|desktop.en": {
    "status": "FAIL",
-   "reason": "could not reach the primary screen: select \"Select product\" not found",
+   "reason": "0 serious/critical axe rule(s), 1 low-contrast control(s)",
    "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [
+    {
+     "el": "button",
+     "text": "?",
+     "ratio": 3.01,
+     "need": 4.5
+    }
+   ],
+   "shots": {
+    "a11y": "shots/WH-1/desktop-en-a11y.jpg"
+   },
    "click_log": [
     "1. open /dashboard/inventory",
-    "2. click \"Stock Entry (IN)\""
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values"
    ]
   },
   "WH-2|desktop.en": {
@@ -33,11 +53,31 @@
   },
   "WH-1|mobile.en": {
    "status": "FAIL",
-   "reason": "could not reach the primary screen: select \"Select product\" not found",
+   "reason": "0 serious/critical axe rule(s), 1 low-contrast control(s)",
    "persona": "owner",
+   "flow": "Stock received by entry, then issued",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [
+    {
+     "el": "button",
+     "text": "?",
+     "ratio": 3.01,
+     "need": 4.5
+    }
+   ],
+   "shots": {
+    "a11y": "shots/WH-1/mobile-en-a11y.jpg"
+   },
    "click_log": [
     "1. open /dashboard/inventory",
-    "2. click \"Stock Entry (IN)\""
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 100",
+    "7. fill 0 required field(s) with synthetic values"
    ]
   },
   "WH-2|mobile.en": {

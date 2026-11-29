@@ -1,0 +1,360 @@
+{
+ "category": "4.12 CMS",
+ "updated": "2026-11-29T11:03:51.339Z",
+ "cells": {
+  "CMS-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Page draft saved, then published",
+   "ms": 28146,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 phv99vl refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-phv99vl",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/d9bb6c07-98d0-4b05-87b1-c524353dd688?limit=200 contains \"m52-phv99vl\"",
+    "8. click \"Publish\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/d9bb6c07-98d0-4b05-87b1-c524353dd688"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/d9bb6c07-98d0-4b05-87b1-c524353dd688?limit=200",
+    "contains": "m52-phv99vl",
+    "bytes": 697
+   },
+   "shots": {
+    "before": "shots/CMS-1/desktop-en-before.jpg",
+    "after": "shots/CMS-1/desktop-en-after.jpg"
+   },
+   "notes": [
+    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
+   ]
+  },
+  "CMS-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "ms": 2232,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\"",
+    "3. click \"Run AEO check\"",
+    "4. see text \"checks met\""
+   ],
+   "xhr": [
+    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2/desktop-en-before.jpg",
+    "after": "shots/CMS-2/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Page draft saved, then published",
+   "ms": 28616,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 pnexr7e refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-pnexr7e",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/1e5343a4-99d2-4f61-89e5-d873274b9eea?limit=200 contains \"m52-pnexr7e\"",
+    "8. click \"Publish\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/1e5343a4-99d2-4f61-89e5-d873274b9eea"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/1e5343a4-99d2-4f61-89e5-d873274b9eea?limit=200",
+    "contains": "m52-pnexr7e",
+    "bytes": 697
+   },
+   "shots": {
+    "before": "shots/CMS-1/desktop-sw-before.jpg",
+    "after": "shots/CMS-1/desktop-sw-after.jpg"
+   },
+   "notes": [
+    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
+   ]
+  },
+  "CMS-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "ms": 2741,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\"",
+    "3. click \"Run AEO check\"",
+    "4. see text \"checks met\""
+   ],
+   "xhr": [
+    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2/desktop-sw-before.jpg",
+    "after": "shots/CMS-2/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Page draft saved, then published",
+   "ms": 27540,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 psxxzti refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-psxxzti",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/b5eedede-4ded-4fc4-8be9-bcb3c904045f?limit=200 contains \"m52-psxxzti\"",
+    "8. click \"Publish\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/b5eedede-4ded-4fc4-8be9-bcb3c904045f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/b5eedede-4ded-4fc4-8be9-bcb3c904045f?limit=200",
+    "contains": "m52-psxxzti",
+    "bytes": 697
+   },
+   "shots": {
+    "before": "shots/CMS-1/desktop-tr-before.jpg",
+    "after": "shots/CMS-1/desktop-tr-after.jpg"
+   },
+   "notes": [
+    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
+   ]
+  },
+  "CMS-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "ms": 2612,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\"",
+    "3. click \"Run AEO check\"",
+    "4. see text \"checks met\""
+   ],
+   "xhr": [
+    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2/desktop-tr-before.jpg",
+    "after": "shots/CMS-2/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Page draft saved, then published",
+   "ms": 27475,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 pyaeko6 refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-pyaeko6",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/3375237a-c1da-433f-b232-c5c730ed836f?limit=200 contains \"m52-pyaeko6\"",
+    "8. click \"Publish\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/3375237a-c1da-433f-b232-c5c730ed836f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/3375237a-c1da-433f-b232-c5c730ed836f?limit=200",
+    "contains": "m52-pyaeko6",
+    "bytes": 697
+   },
+   "shots": {
+    "before": "shots/CMS-1/mobile-en-before.jpg",
+    "after": "shots/CMS-1/mobile-en-after.jpg"
+   },
+   "notes": [
+    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
+   ]
+  },
+  "CMS-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "ms": 2062,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\"",
+    "3. click \"Run AEO check\"",
+    "4. see text \"checks met\""
+   ],
+   "xhr": [
+    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2/mobile-en-before.jpg",
+    "after": "shots/CMS-2/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Page draft saved, then published",
+   "ms": 27936,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 q3n4dhj refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-q3n4dhj",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/754a1a2e-a683-4ec2-8f6c-e4ed04eb9c36?limit=200 contains \"m52-q3n4dhj\"",
+    "8. click \"Publish\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/754a1a2e-a683-4ec2-8f6c-e4ed04eb9c36"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/754a1a2e-a683-4ec2-8f6c-e4ed04eb9c36?limit=200",
+    "contains": "m52-q3n4dhj",
+    "bytes": 697
+   },
+   "shots": {
+    "before": "shots/CMS-1/mobile-sw-before.jpg",
+    "after": "shots/CMS-1/mobile-sw-after.jpg"
+   },
+   "notes": [
+    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
+   ]
+  },
+  "CMS-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "ms": 2577,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\"",
+    "3. click \"Run AEO check\"",
+    "4. see text \"checks met\""
+   ],
+   "xhr": [
+    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2/mobile-sw-before.jpg",
+    "after": "shots/CMS-2/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Page draft saved, then published",
+   "ms": 27525,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 q92ljxj refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-q92ljxj",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/440faccf-abdf-4084-9ec6-76a6150699cf?limit=200 contains \"m52-q92ljxj\"",
+    "8. click \"Publish\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/440faccf-abdf-4084-9ec6-76a6150699cf"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/440faccf-abdf-4084-9ec6-76a6150699cf?limit=200",
+    "contains": "m52-q92ljxj",
+    "bytes": 697
+   },
+   "shots": {
+    "before": "shots/CMS-1/mobile-tr-before.jpg",
+    "after": "shots/CMS-1/mobile-tr-after.jpg"
+   },
+   "notes": [
+    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
+   ]
+  },
+  "CMS-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AEO audit of a page returns JSON-LD checks",
+   "ms": 2563,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. open row \"POVU\"",
+    "3. click \"Run AEO check\"",
+    "4. see text \"checks met\""
+   ],
+   "xhr": [
+    "200 GET /api/v1/cms/pages/e745c02b-89bd-46af-b792-c3e0eab97858/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2/mobile-tr-before.jpg",
+    "after": "shots/CMS-2/mobile-tr-after.jpg"
+   },
+   "notes": []
+  }
+ }
+}

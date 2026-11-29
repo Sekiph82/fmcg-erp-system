@@ -1,6 +1,6 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-11-29T07:43:55.858Z",
+ "updated": "2026-11-29T11:08:16.193Z",
  "cells": {
   "COM-2|desktop.en": {
    "status": "PASS",
@@ -17,7 +17,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill 1 required field(s) with synthetic values"
+    "3. fill \"Title *\" = M52 qeusp16 meeting",
+    "4. fill \"Date & Time *\" = 2190-03-04T10:00"
    ]
   },
   "COM-3|desktop.en": {
@@ -36,7 +37,9 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill 0 required field(s) with synthetic values"
+    "4. fill \"Notes\" = M52 qexbssi call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
    ]
   },
   "COM-2|mobile.en": {
@@ -54,7 +57,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill 1 required field(s) with synthetic values"
+    "3. fill \"Title *\" = M52 qh3wrbl meeting",
+    "4. fill \"Date & Time *\" = 2277-03-04T10:00"
    ]
   },
   "COM-3|mobile.en": {
@@ -73,7 +77,9 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill 0 required field(s) with synthetic values"
+    "4. fill \"Notes\" = M52 qh6osns call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
    ]
   },
   "COM-1|*": {
