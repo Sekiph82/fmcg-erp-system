@@ -1,6 +1,6 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-11-29T14:03:55.223Z",
+ "updated": "2026-11-29T21:06:43.994Z",
  "cells": {
   "MK-1|desktop.en": {
    "status": "PASS",
@@ -16,8 +16,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 wo211c8 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean wo211c8",
+    "2. fill \"Campaign name\" = M52 bsesq9i spring",
+    "3. fill \"Campaign subject\" = POVU spring clean bsesq9i",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
@@ -60,6 +60,122 @@
     "3. fill 2 required field(s) with synthetic values"
    ]
   },
+  "MK-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-mail campaign draft saved and submitted for approval",
+   "url": "/dashboard/crm/email-campaigns",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/email-campaigns",
+    "2. fill \"Campaign name\" = M52 bezmoqa spring",
+    "3. fill \"Campaign subject\" = POVU spring clean bezmoqa",
+    "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
+    "5. select \"Segment\" = M52 Nairobi duka owners (0)",
+    "6. select \"Company\" = POVU Demo Kenya Ltd"
+   ]
+  },
+  "MK-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Attribution report reconciles with order totals",
+   "url": "/dashboard/crm/attribution",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/attribution",
+    "2. select \"Model\" = Mstari (mgawanyo sawa)",
+    "3. see text \"✓ reconciles with order totals\"",
+    "4. no text \"⚠ does not reconcile\""
+   ]
+  },
+  "MK-C|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Marketing campaign created",
+   "url": "/dashboard/marketing/campaigns/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-C/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/campaigns",
+    "2. click \"+ New Campaign\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "MK-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-mail campaign draft saved and submitted for approval",
+   "url": "/dashboard/crm/email-campaigns",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/email-campaigns",
+    "2. fill \"Campaign name\" = M52 blhqwoi spring",
+    "3. fill \"Campaign subject\" = POVU spring clean blhqwoi",
+    "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
+    "5. select \"Segment\" = M52 Nairobi duka owners (0)",
+    "6. select \"Company\" = POVU Demo Kenya Ltd"
+   ]
+  },
+  "MK-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Attribution report reconciles with order totals",
+   "url": "/dashboard/crm/attribution",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-3/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/attribution",
+    "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
+    "3. see text \"✓ reconciles with order totals\"",
+    "4. no text \"⚠ does not reconcile\""
+   ]
+  },
+  "MK-C|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Marketing campaign created",
+   "url": "/dashboard/marketing/campaigns/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-C/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/campaigns",
+    "2. click \"+ New Campaign\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
   "MK-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -74,8 +190,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 wqst88f spring",
-    "3. fill \"Campaign subject\" = POVU spring clean wqst88f",
+    "2. fill \"Campaign name\" = M52 buzk6hn spring",
+    "3. fill \"Campaign subject\" = POVU spring clean buzk6hn",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
@@ -111,6 +227,122 @@
    "contrast_manual": [],
    "shots": {
     "a11y": "shots/MK-C/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/campaigns",
+    "2. click \"+ New Campaign\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "MK-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-mail campaign draft saved and submitted for approval",
+   "url": "/dashboard/crm/email-campaigns",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/email-campaigns",
+    "2. fill \"Campaign name\" = M52 bhmzafc spring",
+    "3. fill \"Campaign subject\" = POVU spring clean bhmzafc",
+    "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
+    "5. select \"Segment\" = M52 Nairobi duka owners (0)",
+    "6. select \"Company\" = POVU Demo Kenya Ltd"
+   ]
+  },
+  "MK-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Attribution report reconciles with order totals",
+   "url": "/dashboard/crm/attribution",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/attribution",
+    "2. select \"Model\" = Mstari (mgawanyo sawa)",
+    "3. see text \"✓ reconciles with order totals\"",
+    "4. no text \"⚠ does not reconcile\""
+   ]
+  },
+  "MK-C|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Marketing campaign created",
+   "url": "/dashboard/marketing/campaigns/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-C/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/campaigns",
+    "2. click \"+ New Campaign\"",
+    "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "MK-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-mail campaign draft saved and submitted for approval",
+   "url": "/dashboard/crm/email-campaigns",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/email-campaigns",
+    "2. fill \"Campaign name\" = M52 boh0vum spring",
+    "3. fill \"Campaign subject\" = POVU spring clean boh0vum",
+    "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
+    "5. select \"Segment\" = M52 Nairobi duka owners (0)",
+    "6. select \"Company\" = POVU Demo Kenya Ltd"
+   ]
+  },
+  "MK-3|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Attribution report reconciles with order totals",
+   "url": "/dashboard/crm/attribution",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-3/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/attribution",
+    "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
+    "3. see text \"✓ reconciles with order totals\"",
+    "4. no text \"⚠ does not reconcile\""
+   ]
+  },
+  "MK-C|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Marketing campaign created",
+   "url": "/dashboard/marketing/campaigns/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MK-C/mobile-tr-a11y.jpg"
    },
    "click_log": [
     "1. open /dashboard/marketing/campaigns",

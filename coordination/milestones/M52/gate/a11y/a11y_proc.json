@@ -1,6 +1,6 @@
 {
  "category": "4.16 Procurement",
- "updated": "2026-11-29T14:03:55.233Z",
+ "updated": "2026-11-29T21:06:43.997Z",
  "cells": {
   "PR-1|desktop.en": {
    "status": "PASS",
@@ -17,7 +17,51 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-wpdhrvs",
+    "3. fill \"PO No\" = M52-PO-btmsqvc",
+    "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
+    "5. fill 2 required field(s) with synthetic values",
+    "6. click \"+ Add Line\"",
+    "7. fill 3 required field(s) with synthetic values"
+   ]
+  },
+  "PR-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PO created and approved",
+   "url": "/dashboard/procurement/orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PR-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/procurement/orders",
+    "2. click \"+ New PO\"",
+    "3. fill \"PO No\" = M52-PO-bgadh7d",
+    "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
+    "5. fill 2 required field(s) with synthetic values",
+    "6. click \"+ Add Line\"",
+    "7. fill 3 required field(s) with synthetic values"
+   ]
+  },
+  "PR-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PO created and approved",
+   "url": "/dashboard/procurement/orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PR-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/procurement/orders",
+    "2. click \"+ New PO\"",
+    "3. fill \"PO No\" = M52-PO-bn2bgk5",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
@@ -39,7 +83,51 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-ws5j2nv",
+    "3. fill \"PO No\" = M52-PO-bw4he9c",
+    "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
+    "5. fill 2 required field(s) with synthetic values",
+    "6. click \"+ Add Line\"",
+    "7. fill 3 required field(s) with synthetic values"
+   ]
+  },
+  "PR-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PO created and approved",
+   "url": "/dashboard/procurement/orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PR-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/procurement/orders",
+    "2. click \"+ New PO\"",
+    "3. fill \"PO No\" = M52-PO-biuzfvj",
+    "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
+    "5. fill 2 required field(s) with synthetic values",
+    "6. click \"+ Add Line\"",
+    "7. fill 3 required field(s) with synthetic values"
+   ]
+  },
+  "PR-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PO created and approved",
+   "url": "/dashboard/procurement/orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PR-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/procurement/orders",
+    "2. click \"+ New PO\"",
+    "3. fill \"PO No\" = M52-PO-bpsc251",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",

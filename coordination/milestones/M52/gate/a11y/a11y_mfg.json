@@ -1,6 +1,6 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-11-29T14:03:55.229Z",
+ "updated": "2026-11-29T21:06:43.996Z",
  "cells": {
   "MF-1|desktop.en": {
    "status": "PASS",
@@ -17,12 +17,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-woxbrgp",
+    "3. fill \"Order No *\" = M52-WO-bt8jqij",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2813-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2813-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2255-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2255-03-04T17:00"
    ]
   },
   "MF-2|desktop.en": {
@@ -36,6 +36,84 @@
    "contrast_manual": [],
    "shots": {
     "a11y": "shots/MF-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/mrp/run"
+   ]
+  },
+  "MF-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Work order created",
+   "url": "/dashboard/production?tab=orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/production/work-orders",
+    "2. click \"+ New Order\"",
+    "3. fill \"Order No *\" = M52-WO-bfv9o4c",
+    "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
+    "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
+    "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
+    "7. fill \"Scheduled Start *\" = 2896-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2896-03-04T17:00"
+   ]
+  },
+  "MF-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "MRP run produces suggestions",
+   "url": "/dashboard/mrp/run",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/mrp/run"
+   ]
+  },
+  "MF-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Work order created",
+   "url": "/dashboard/production?tab=orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/production/work-orders",
+    "2. click \"+ New Order\"",
+    "3. fill \"Order No *\" = M52-WO-bmiselw",
+    "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
+    "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
+    "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
+    "7. fill \"Scheduled Start *\" = 2856-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2856-03-04T17:00"
+   ]
+  },
+  "MF-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "MRP run produces suggestions",
+   "url": "/dashboard/mrp/run",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-2/desktop-tr-a11y.jpg"
    },
    "click_log": [
     "1. open /dashboard/mrp/run"
@@ -56,12 +134,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-wro3d9s",
+    "3. fill \"Order No *\" = M52-WO-bvrfcj4",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2756-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2756-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2564-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2564-03-04T17:00"
    ]
   },
   "MF-2|mobile.en": {
@@ -75,6 +153,84 @@
    "contrast_manual": [],
    "shots": {
     "a11y": "shots/MF-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/mrp/run"
+   ]
+  },
+  "MF-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Work order created",
+   "url": "/dashboard/production?tab=orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/production/work-orders",
+    "2. click \"+ New Order\"",
+    "3. fill \"Order No *\" = M52-WO-big5k2c",
+    "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
+    "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
+    "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
+    "7. fill \"Scheduled Start *\" = 2504-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2504-03-04T17:00"
+   ]
+  },
+  "MF-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "MRP run produces suggestions",
+   "url": "/dashboard/mrp/run",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/mrp/run"
+   ]
+  },
+  "MF-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Work order created",
+   "url": "/dashboard/production?tab=orders",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/production/work-orders",
+    "2. click \"+ New Order\"",
+    "3. fill \"Order No *\" = M52-WO-bpdat6f",
+    "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
+    "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
+    "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
+    "7. fill \"Scheduled Start *\" = 2379-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2379-03-04T17:00"
+   ]
+  },
+  "MF-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "MRP run produces suggestions",
+   "url": "/dashboard/mrp/run",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-2/mobile-tr-a11y.jpg"
    },
    "click_log": [
     "1. open /dashboard/mrp/run"

@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-11-29T14:03:55.219Z",
+ "updated": "2026-11-29T21:06:43.993Z",
  "cells": {
   "CRM-1|desktop.en": {
    "status": "PASS",
@@ -17,9 +17,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 wn8wy8m Duka",
-    "4. fill \"Contact Person\" = Amina wn8wy8m",
-    "5. fill \"Email\" = lead-wn8wy8m@example.com",
+    "3. fill \"Company Name\" = M52 brj9goe Duka",
+    "4. fill \"Contact Person\" = Amina brj9goe",
+    "5. fill \"Email\" = lead-brj9goe@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -39,7 +39,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 wncxr4y field",
+    "4. fill \"Field Label\" = M52 brnb994 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -59,8 +59,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52wngvbej",
-    "4. fill \"Type label\" = M52 wngvbej",
+    "3. fill \"Type key\" = m52brrft24",
+    "4. fill \"Type label\" = M52 brrft24",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -97,8 +97,206 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup wnmvu4f",
-    "3. fill \"E-mail\" = dup-wnmvu4f@example.com"
+    "2. fill \"Full name\" = M52 Dup brxegep",
+    "3. fill \"E-mail\" = dup-brxegep@example.com"
+   ]
+  },
+  "CRM-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 be4ovec Duka",
+    "4. fill \"Contact Person\" = Amina be4ovec",
+    "5. fill \"Email\" = lead-be4ovec@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 be86zwi field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52becnxxj",
+    "4. fill \"Type label\" = M52 becnxxj",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup beiclu9",
+    "3. fill \"E-mail\" = dup-beiclu9@example.com"
+   ]
+  },
+  "CRM-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 bkikevh Duka",
+    "4. fill \"Contact Person\" = Amina bkikevh",
+    "5. fill \"Email\" = lead-bkikevh@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 bkmwytj field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52bksoc8h",
+    "4. fill \"Type label\" = M52 bksoc8h",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup bkzgzz5",
+    "3. fill \"E-mail\" = dup-bkzgzz5@example.com"
    ]
   },
   "CRM-1|mobile.en": {
@@ -116,9 +314,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 wq01067 Duka",
-    "4. fill \"Contact Person\" = Amina wq01067",
-    "5. fill \"Email\" = lead-wq01067@example.com",
+    "3. fill \"Company Name\" = M52 bu7qrb4 Duka",
+    "4. fill \"Contact Person\" = Amina bu7qrb4",
+    "5. fill \"Email\" = lead-bu7qrb4@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -138,7 +336,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 wq3kybl field",
+    "4. fill \"Field Label\" = M52 buberie field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -158,8 +356,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52wq8ifa5",
-    "4. fill \"Type label\" = M52 wq8ifa5",
+    "3. fill \"Type key\" = m52bufkwvo",
+    "4. fill \"Type label\" = M52 bufkwvo",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -196,8 +394,206 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup wqdl9vc",
-    "3. fill \"E-mail\" = dup-wqdl9vc@example.com"
+    "2. fill \"Full name\" = M52 Dup bukbr2v",
+    "3. fill \"E-mail\" = dup-bukbr2v@example.com"
+   ]
+  },
+  "CRM-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 bgve6tm Duka",
+    "4. fill \"Contact Person\" = Amina bgve6tm",
+    "5. fill \"Email\" = lead-bgve6tm@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 bgyzcov field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52bh2np8e",
+    "4. fill \"Type label\" = M52 bh2np8e",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup bh7p82e",
+    "3. fill \"E-mail\" = dup-bh7p82e@example.com"
+   ]
+  },
+  "CRM-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 bnob1xo Duka",
+    "4. fill \"Contact Person\" = Amina bnob1xo",
+    "5. fill \"Email\" = lead-bnob1xo@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 bnrj8lq field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52bnvi5i0",
+    "4. fill \"Type label\" = M52 bnvi5i0",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-5|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Bulk edit: temperature set on all listed leads at once",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. check \"Select all\"",
+    "3. select \"Set temperature\" = Hot"
+   ]
+  },
+  "CRM-3|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup bo18r2w",
+    "3. fill \"E-mail\" = dup-bo18r2w@example.com"
    ]
   }
  }

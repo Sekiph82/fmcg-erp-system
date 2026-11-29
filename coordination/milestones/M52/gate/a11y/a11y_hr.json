@@ -1,6 +1,6 @@
 {
  "category": "4.18 HR / payroll",
- "updated": "2026-11-29T14:03:55.218Z",
+ "updated": "2026-11-29T21:06:43.992Z",
  "cells": {
   "HR-2|desktop.en": {
    "status": "PASS",
@@ -18,9 +18,51 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2866-03-04",
-    "5. fill \"End Date\" = 2866-03-07",
-    "6. fill \"Reason\" = M52 wtol4la family visit"
+    "4. fill \"Start Date\" = 2478-03-04",
+    "5. fill \"End Date\" = 2478-03-07",
+    "6. fill \"Reason\" = M52 bxgbh4q family visit"
+   ]
+  },
+  "HR-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ess_employee",
+   "flow": "Leave requested through self-service",
+   "url": "/dashboard/ess/leave",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ess/leave",
+    "2. click \"+ Apply Leave\"",
+    "3. select \"Leave Type\" = Annual leave",
+    "4. fill \"Start Date\" = 2231-03-04",
+    "5. fill \"End Date\" = 2231-03-07",
+    "6. fill \"Reason\" = M52 bk8xrqb family visit"
+   ]
+  },
+  "HR-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ess_employee",
+   "flow": "Leave requested through self-service",
+   "url": "/dashboard/ess/leave",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ess/leave",
+    "2. click \"+ Apply Leave\"",
+    "3. select \"Leave Type\" = Annual leave",
+    "4. fill \"Start Date\" = 2442-03-04",
+    "5. fill \"End Date\" = 2442-03-07",
+    "6. fill \"Reason\" = M52 br82cdy family visit"
    ]
   },
   "HR-2|mobile.en": {
@@ -39,9 +81,51 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2551-03-04",
-    "5. fill \"End Date\" = 2551-03-07",
-    "6. fill \"Reason\" = M52 wtt0jur family visit"
+    "4. fill \"Start Date\" = 2678-03-04",
+    "5. fill \"End Date\" = 2678-03-07",
+    "6. fill \"Reason\" = M52 bxk2e2q family visit"
+   ]
+  },
+  "HR-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ess_employee",
+   "flow": "Leave requested through self-service",
+   "url": "/dashboard/ess/leave",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ess/leave",
+    "2. click \"+ Apply Leave\"",
+    "3. select \"Leave Type\" = Annual leave",
+    "4. fill \"Start Date\" = 2888-03-04",
+    "5. fill \"End Date\" = 2888-03-07",
+    "6. fill \"Reason\" = M52 bkd3id0 family visit"
+   ]
+  },
+  "HR-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ess_employee",
+   "flow": "Leave requested through self-service",
+   "url": "/dashboard/ess/leave",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-2/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ess/leave",
+    "2. click \"+ Apply Leave\"",
+    "3. select \"Leave Type\" = Annual leave",
+    "4. fill \"Start Date\" = 2279-03-04",
+    "5. fill \"End Date\" = 2279-03-07",
+    "6. fill \"Reason\" = M52 brcmbcj family visit"
    ]
   },
   "HR-1|desktop.en": {
@@ -59,7 +143,43 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2345"
+    "3. fill \"Year\" = 2523"
+   ]
+  },
+  "HR-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll run created, then calculated",
+   "url": "/dashboard/payroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/payroll",
+    "2. click \"New Payroll Run\"",
+    "3. fill \"Year\" = 2257"
+   ]
+  },
+  "HR-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll run created, then calculated",
+   "url": "/dashboard/payroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/payroll",
+    "2. click \"New Payroll Run\"",
+    "3. fill \"Year\" = 2785"
    ]
   },
   "HR-1|mobile.en": {
@@ -77,7 +197,43 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2837"
+    "3. fill \"Year\" = 2843"
+   ]
+  },
+  "HR-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll run created, then calculated",
+   "url": "/dashboard/payroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/payroll",
+    "2. click \"New Payroll Run\"",
+    "3. fill \"Year\" = 2839"
+   ]
+  },
+  "HR-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll run created, then calculated",
+   "url": "/dashboard/payroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/HR-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/payroll",
+    "2. click \"New Payroll Run\"",
+    "3. fill \"Year\" = 2215"
    ]
   }
  }

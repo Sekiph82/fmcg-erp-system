@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-11-29T14:03:55.225Z",
+ "updated": "2026-11-29T21:06:43.995Z",
  "cells": {
   "AI-1|desktop.en": {
    "status": "PASS",
@@ -38,6 +38,78 @@
     "4. press Enter"
    ]
   },
+  "AI-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ]
+  },
+  "AI-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter"
+   ]
+  },
+  "AI-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ]
+  },
+  "AI-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter"
+   ]
+  },
   "AI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -66,6 +138,78 @@
    "contrast_manual": [],
    "shots": {
     "a11y": "shots/AI-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter"
+   ]
+  },
+  "AI-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ]
+  },
+  "AI-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Customer search\" = Mama Njeri",
+    "3. press Tab",
+    "4. press Enter"
+   ]
+  },
+  "AI-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answers (mock provider fallback) with a visible notice",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/ai?tab=chat",
+    "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ]
+  },
+  "AI-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Prospect research cites sources and lists unknowns",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2/mobile-tr-a11y.jpg"
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",

@@ -1,6 +1,6 @@
 {
  "mode": "a11y",
- "at": "2026-11-29T14:03:55.240Z",
+ "at": "2026-11-29T21:06:43.999Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -15,8 +15,8 @@
   "en"
  ],
  "cell_status": {
-  "PASS": 66,
-  "BLOCKED": 8
+  "PASS": 198,
+  "BLOCKED": 24
  },
  "flows_scripted": [
   "CRM-1",
@@ -103,5 +103,94 @@
    "reason": "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests."
   }
  ],
- "delegated_results": {}
+ "delegated_results": {
+  "ads": {
+   "desktop.en": {
+    "PASS": 171,
+    "FAIL": 4,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 169,
+    "FAIL": 6,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 174,
+    "FAIL": 11,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 158,
+    "FAIL": 8,
+    "BLOCKED": 0
+   }
+  },
+  "audience": {
+   "desktop.en": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  },
+  "social": {
+   "desktop.en": {
+    "PASS": 768,
+    "FAIL": 25,
+    "BLOCKED": 21
+   },
+   "mobile.en": {
+    "PASS": 715,
+    "FAIL": 26,
+    "BLOCKED": 18
+   },
+   "desktop.tr": {
+    "PASS": 722,
+    "FAIL": 25,
+    "BLOCKED": 18
+   },
+   "mobile.tr": {
+    "PASS": 722,
+    "FAIL": 25,
+    "BLOCKED": 20
+   }
+  },
+  "studio": {
+   "desktop.en": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.tr": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  }
+ }
 }

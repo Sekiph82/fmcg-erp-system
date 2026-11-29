@@ -133,7 +133,7 @@ export function NotificationBell({ compact = false }: Props) {
           />
         </svg>
         {count > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-[14px] flex items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white px-0.5 leading-none">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[14px] h-[14px] flex items-center justify-center rounded-full bg-red-700 text-[9px] font-bold text-white px-0.5 leading-none">
             {count > 99 ? "99+" : count}
           </span>
         )}
