@@ -265,6 +265,12 @@ async def seed_supplier(db: AsyncSession, ep: dict):
                                "primary_contact_name": ep["name"][:190], "primary_contact_email": ep["email"], "can_view_prices": True, "can_view_payment": True})
     await get_or_create(db, SPUser, {"email": ep["email"]}, {"account_id": acct.id, "full_name": ep["name"][:190], "login_identifier": ep["email"], "password_hash": PW_HASH,
                         "role_type": SPUserRole[login["role"]], "is_active": True})
+    # Same as seed_portal: the supplier, its portal account and users live in POVU-KE with the POs the seed links to them
+    # (tr_company_refs refuses a POVU-KE purchase order pointing at a platform-company supplier).
+    from sqlalchemy import text
+    for tbl, col, val in (("suppliers", "id", sup.id), ("sp_accounts", "id", acct.id), ("sp_users", "account_id", acct.id)):
+        await db.execute(text(f"UPDATE {tbl} SET company_id = :c WHERE {col} = :v"), {"c": _PERSONA_COMPANY, "v": val})
+    await db.flush()
 
 
 async def seed_public(db: AsyncSession, fx: dict) -> dict:
@@ -323,6 +329,8 @@ async def ensure(db: AsyncSession, model, marker: dict, values: dict | None = No
     row = (await db.execute(select(model).filter_by(**marker).limit(1))).scalars().first()
     if row is None:
         v = {**marker, **(values or {})}
+        if _PERSONA_COMPANY:   # insert straight into POVU-KE: tr_company_refs refuses a platform-company row pointing at a POVU-KE customer
+            await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})   # before add: execute autoflushes
         row = model(**v, **_fill(model, v))
         db.add(row)
         await db.flush()
@@ -486,6 +494,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     async def quote_link():
         q = await ensure(db, M["Quotation"], {"quote_no": "M52-Q-0001"}, {"customer_id": fx["shops"][0].id, "quote_date": today})
         tok = _ss.token_urlsafe(24)
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})   # POVU-KE, like the quotation/order it points at
         db.add(M["CRMDocumentLink"](quotation_id=q.id, token_hash=sha(tok), label="M52 walkthrough", created_at=now, expires_at=now + _td(days=14)))
         await db.flush()
         tokens["/d/[token]"] = f"/d/{tok}"
@@ -537,6 +546,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         inv = await ensure(db, M["Invoice"], {"invoice_no": "M52-INV-0001"}, {"so_id": so.id, "customer_id": fx["shops"][0].id, "invoice_date": today, "due_date": today})
         tok = _ss.token_urlsafe(24)
         v = {"token_hash": sha(tok), "invoice_id": inv.id, "currency": "KES", "expires_at": now + _td(days=14)}
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})   # POVU-KE, like the quotation/order it points at
         db.add(M["PaymentLink"](**v, **_fill(M["PaymentLink"], v))); await db.flush()
         tokens["/pay/[token]"] = f"/pay/{tok}"
 
@@ -577,7 +587,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         media = await ensure(db, M["CmsMedia"], {"title": "Video message: M52 POVU intro"}, {"kind": "VIDEO", "mime": "video/mp4", "size": 1024, "sha256": sha("m52 video"),
                                                                                          "storage_path": "m52/povu-intro.mp4", "captions": {}, "public": False, "created_by": "m52_owner"})
         v = {"media_id": media.id, "title": "POVU intro", "contact_email": "buyer@example.com", "contact_name": "Amina Test", "token_hash": sha(tok), "expires_at": now + _td(days=14)}
-        db.add(M["SalesVideoMessage"](**v, **_fill(M["SalesVideoMessage"], v))); await db.flush()
+        await ensure(db, M["SalesVideoMessage"], {"token_hash": v.pop("token_hash")}, v)   # ensure: same company (POVU-KE) as its media
         tokens["/v/[token]"] = f"/v/{tok}"
 
     async def esign_ready_quote():
