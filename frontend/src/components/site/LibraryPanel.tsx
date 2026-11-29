@@ -7,7 +7,7 @@ import BlockEditor from "./BlockEditor";
 import type { Block } from "./SiteBlocks";
 
 type Item = { id: string; key: string; kind: string; name: string; status: string; live_version_id: string | null; submitted_by: string | null; approved_by: string | null };
-type Detail = Item & { draft: any; versions: { version: number; note: string | null; approved_by: string | null; published_by: string; published_at: string; live: boolean }[] };
+type Detail = Item & { updated_at?: string | null; draft: any; versions: { version: number; note: string | null; approved_by: string | null; published_by: string; published_at: string; live: boolean }[] };
 type Brand = { brand: string; brand_source: string; assets: { asset_ref: string; name: string; type: string }[]; tokens: any; email_theme: Record<string, string> };
 const err = (e: unknown) => { const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail; return typeof d === "string" ? d : "Something went wrong."; };
 const COLORS = ["brand", "text", "background", "accent", "muted", "surface", "onbrand"];
@@ -82,7 +82,7 @@ export default function LibraryPanel({ siteId, locales, say }: { siteId: string;
             <option value="">default (all languages)</option>{locales.map((l) => <option key={l} value={l}>{l} only</option>)}</select></label>}
           <BlockEditor key={`${sel.id}-${loc}`} blocks={blocks} onChange={setBlocks} siteId={siteId} locale={loc || undefined} kind={sel.kind} /></>}
       <div className="flex flex-wrap gap-2 text-xs pt-2 border-t">
-        <button className="bg-indigo-600 text-white rounded px-3 py-1" onClick={() => apiClient.patch(`${base}/components/${sel.id}`, { draft }).then((r) => { say(r.data.warnings?.length ? `Saved. ${r.data.warnings.join(" ")}` : "Draft saved (not live until published)."); load(); open(sel.id); }).catch((e) => say(err(e)))}>Save draft</button>
+        <button className="bg-indigo-600 text-white rounded px-3 py-1" onClick={() => apiClient.patch(`${base}/components/${sel.id}`, { draft, base_updated_at: sel.updated_at }).then((r) => { say(r.data.warnings?.length ? `Saved. ${r.data.warnings.join(" ")}` : "Draft saved (not live until published)."); load(); open(sel.id); }).catch((e) => say(err(e)))}>Save draft</button>
         {["DRAFT", "PUBLISHED", "APPROVED"].includes(sel.status) && <button className="border rounded px-3 py-1" onClick={() => act("submit")}>Submit for review</button>}
         {sel.status === "IN_REVIEW" && <><button className="border rounded px-3 py-1 bg-green-50" onClick={() => act("approve", { ok: true })}>Approve</button>
           <button className="border rounded px-3 py-1" onClick={() => act("approve", { ok: false, note: "Changes needed" })}>Send back</button></>}

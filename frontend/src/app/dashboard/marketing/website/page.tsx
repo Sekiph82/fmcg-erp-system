@@ -12,7 +12,7 @@ import { enumLabel } from "@/lib/enum-labels";
 type Site = { id: string; key: string; name: string; locales: string[]; default_locale: string; domain: string | null; domain_status: string; theme: Theme; nav: { label: string; path: string }[]; require_approval: boolean; local_url: string };
 type Page = { id: string; title: string; path: string; slug: string; kind: string; locale: string; status: string; access: string; access_list_id: string | null; live_version: number | null;
   translation_state: string; parent_id: string | null; table_id: string | null; author: string | null; category: string | null; tags: string[]; submitted_by: string | null; approved_by: string | null };
-type Detail = Page & { draft: { blocks: Block[]; seo: any }; versions: { version: number; title: string; note: string | null; published_by: string; published_at: string; live: boolean }[];
+type Detail = Page & { updated_at?: string | null; draft: { blocks: Block[]; seo: any }; versions: { version: number; title: string; note: string | null; published_by: string; published_at: string; live: boolean }[];
   translations: { id: string; locale: string; path: string; status: string; translation_state: string }[] };
 const err = (e: unknown) => { const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail; return typeof d === "string" ? d : Array.isArray(d) ? String(d[0]?.msg ?? tx("Invalid input")) : typeof (d as { detail?: unknown })?.detail === "string" ? (d as { detail: string }).detail : tx("Something went wrong."); };
 const LOC = ["en", "sw", "tr"];
@@ -69,7 +69,8 @@ function Editor({ id, site, pages, acls, tables, reload, say }: { id: string; si
     let draft: object = { blocks, seo, ...(Object.keys(lay).length ? { layout: lay } : {}) };
     if (json !== null) { try { draft = JSON.parse(json); } catch { say(tx("The JSON is not valid.")); return; } }
     return apiClient.patch(`/api/v1/cms/pages/${id}`, { title: meta.title, slug: meta.slug, draft, author: meta.author, category: meta.category,
-      tags: meta.tags.split(",").map((t) => t.trim()).filter(Boolean), parent_id: meta.parent_id || null })
+      tags: meta.tags.split(",").map((t) => t.trim()).filter(Boolean), parent_id: meta.parent_id || null,
+      base_updated_at: d.updated_at })   // refused (409) if someone else saved this page since it was opened
       .then((r) => { say(r.data.warnings?.length ? tx("Saved. {warnings}", { warnings: r.data.warnings.join(" ") }) : tx("Draft saved (not live until published).")); setJson(null); load(); reload(); }).catch((e) => say(err(e)));
   };
   const setAccess = (access: string, access_list_id: string | null) => apiClient.patch(`/api/v1/cms/pages/${id}`, { access, ...(access_list_id ? { access_list_id } : {}) }).then(() => { load(); reload(); }).catch((e) => say(err(e)));

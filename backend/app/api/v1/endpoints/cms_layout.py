@@ -7,6 +7,7 @@ Every state change is audited (module "content"). Nothing here stores or renders
 from __future__ import annotations
 
 import uuid
+from datetime import datetime
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -72,6 +73,7 @@ class ComponentIn(BaseModel):
     kind: Optional[str] = None
     preset: Optional[str] = Field(None, max_length=40)
     draft: Optional[dict] = None
+    base_updated_at: Optional[datetime] = None   # the updated_at the editor loaded (stale saves are refused with 409)
 
 
 @router.post("/sites/{site_id}/components", status_code=201)
@@ -116,6 +118,7 @@ async def update_component(cid: uuid.UUID, b: ComponentIn, db: AsyncSession = De
     _need(user, EDIT)
     c = await _get(db, CmsComponent, cid)
     await db.refresh(c, with_for_update=True)
+    cms_ep._refuse_stale_save(b.base_updated_at, c.updated_at, c.updated_by, "library item")
     warn: list[str] = []
     try:
         if b.draft is not None:

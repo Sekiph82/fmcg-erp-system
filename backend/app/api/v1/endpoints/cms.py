@@ -11,6 +11,7 @@ import csv
 import io
 import re
 import uuid
+from datetime import datetime
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
@@ -53,6 +54,15 @@ def _site_out(s: CmsSite) -> dict:
     return {"id": str(s.id), "key": s.key, "name": s.name, "default_locale": s.default_locale, "locales": s.locales,
             "domain": s.domain, "domain_status": s.domain_status, "theme": cms.validate_theme(s.theme or {}), "nav": s.nav,
             "require_approval": s.require_approval, "local_url": f"/site/{s.key}"}
+
+
+def _refuse_stale_save(base: Optional[datetime], current: Optional[datetime], by: Optional[str], what: str) -> None:
+    """Optimistic check for editors: `base` is the updated_at the editor loaded. If the row changed since, the save is refused
+    (409) instead of silently overwriting the other person's work. A client that sends no base keeps the old behaviour."""
+    if base is not None and current is not None and base != current:
+        who = by or "Someone else"
+        raise HTTPException(409, f"{who} saved this {what} after you opened it. Your changes were NOT saved: "
+                                 "copy what you need, reload to get their version, then apply your changes again.")
 
 
 def _page_out(p: CmsPage, live: Optional[CmsPageVersion] = None) -> dict:
@@ -169,6 +179,7 @@ class PageIn(BaseModel):
     author: Optional[str] = Field(None, max_length=120)
     category: Optional[str] = Field(None, max_length=80)
     tags: Optional[list[str]] = None
+    base_updated_at: Optional[datetime] = None   # the updated_at the editor loaded: a save over someone else's newer save is refused (409)
 
 
 async def _repath(db: AsyncSession, p: CmsPage) -> None:
@@ -275,6 +286,8 @@ async def page(page_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
 async def update_page(page_id: uuid.UUID, b: PageIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     _need(user, APPROVE if b.model_fields_set <= {"access", "access_list_id"} else EDIT)   # access alone is an approver change
     p = await _get(db, CmsPage, page_id)
+    await db.refresh(p, with_for_update=True)       # two editors saving at once are checked one after the other
+    _refuse_stale_save(b.base_updated_at, p.updated_at, p.updated_by, "page")
     try:
         warnings = await _apply_page(db, p, b, user)
     except cms.CmsError as e:

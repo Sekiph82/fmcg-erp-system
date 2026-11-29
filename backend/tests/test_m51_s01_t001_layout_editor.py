@@ -142,3 +142,43 @@ async def test_nested_layout_edit_approve_publish_public_css_rollback():
         assert sp["blocks"][0]["css"]["desktop"]["paddingTop"] == 40
         audit = (await ca.get(f"/api/v1/cms/pages/{pid}/seo-audit")).json()
         assert not any(f["code"] == "h1" for f in audit["findings"])
+
+
+@DB
+@pytest.mark.asyncio
+async def test_two_editors_saving_the_same_page_and_library_item_stale_save_is_refused():
+    """M52 G10: the editor sends the updated_at it loaded. A save over a newer save by someone else is refused (409) and nothing of
+    the first editor's work is overwritten; after a reload the second editor can save. No base = the old behaviour (API clients)."""
+    from app.db.session import AsyncSessionLocal
+    a, b, _ = await people()
+    async with AsyncSessionLocal() as db:
+        a2 = await _user(db, ("marketing.view", "marketing.create", "marketing.edit"), "author2")
+        await db.commit()
+    async with client() as c1, client() as c2, client() as cb:
+        await login(c1, a)
+        await login(c2, a2)
+        await login(cb, b)
+        sid = (await cb.post("/api/v1/cms/sites", json={"name": "POVU Home Care", "key": f"povu{uuid.uuid4().hex[:5]}", "locales": ["en"]})).json()["id"]
+        pid = (await c1.post("/api/v1/cms/pages", json={"site_id": sid, "title": "POVU refill guide", "slug": "refill",
+                                                         "draft": {"blocks": [{"type": "text", "text": "v0"}]}})).json()["id"]
+        opened1 = (await c1.get(f"/api/v1/cms/pages/{pid}")).json()["updated_at"]          # both editors open the same version
+        opened2 = (await c2.get(f"/api/v1/cms/pages/{pid}")).json()["updated_at"]
+        assert opened1 == opened2
+        first = await c1.patch(f"/api/v1/cms/pages/{pid}", json={"draft": {"blocks": [{"type": "text", "text": "from editor one"}]}, "base_updated_at": opened1})
+        assert first.status_code == 200 and first.json()["updated_at"] != opened1
+        stale = await c2.patch(f"/api/v1/cms/pages/{pid}", json={"draft": {"blocks": [{"type": "text", "text": "from editor two"}]}, "base_updated_at": opened2})
+        assert stale.status_code == 409 and "NOT saved" in stale.json()["detail"] and a in stale.json()["detail"]     # says who saved
+        now = (await c2.get(f"/api/v1/cms/pages/{pid}")).json()
+        assert now["draft"]["blocks"][0]["text"] == "from editor one"                      # editor one's work is intact
+        again = await c2.patch(f"/api/v1/cms/pages/{pid}", json={"draft": {"blocks": [{"type": "text", "text": "two, after reload"}]}, "base_updated_at": now["updated_at"]})
+        assert again.status_code == 200
+        assert (await c1.patch(f"/api/v1/cms/pages/{pid}", json={"title": "POVU refill guide 2"})).status_code == 200   # no base: not checked
+
+        cid = (await c1.post(f"/api/v1/cms-layout/sites/{sid}/components", json={"name": "Promo strip", "key": f"promo{uuid.uuid4().hex[:4]}", "kind": "SECTION",
+                                                                             "draft": {"blocks": [{"type": "text", "text": "v0"}]}})).json()
+        base = (await c2.get(f"/api/v1/cms-layout/components/{cid['id']}")).json()["updated_at"]
+        ok = await c1.patch(f"/api/v1/cms-layout/components/{cid['id']}", json={"draft": {"blocks": [{"type": "text", "text": "one"}]}, "base_updated_at": base})
+        assert ok.status_code == 200
+        late = await c2.patch(f"/api/v1/cms-layout/components/{cid['id']}", json={"draft": {"blocks": [{"type": "text", "text": "two"}]}, "base_updated_at": base})
+        assert late.status_code == 409 and "library item" in late.json()["detail"]
+        assert (await c2.get(f"/api/v1/cms-layout/components/{cid['id']}")).json()["draft"]["blocks"][0]["text"] == "one"
