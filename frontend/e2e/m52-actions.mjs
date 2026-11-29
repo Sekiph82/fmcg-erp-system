@@ -110,7 +110,7 @@ export async function globalSearchRow(page, env, persona, matrix, locale) {
 
 export async function changePasswordRow(page, env) {
   const t0 = Date.now();
-  const col = strictCollect(page, env, { allow: [/^(400|401|403|422) POST \/api\/v1\/auth\/change-password/] });
+  const col = strictCollect(page, env, { allow: [/^(400|401|403|422) POST \/api\/v1\/users\/me\/change-password/] });
   try {
     await page.goto(env.BASE + "/auth/change-password", { waitUntil: "domcontentloaded" }); await env.settle(page);
     if (/\/login/.test(page.url())) return { status: "FAIL", why: ["redirected to login: the change-password screen needs the session"], ms: Date.now() - t0 };
@@ -122,7 +122,7 @@ export async function changePasswordRow(page, env) {
     const mism = (await page.locator("form").innerText()).length > 0 && (await page.locator("[class*=red]").count()) > 0;
     // 2) a wrong current password is refused by the API (intended 4xx, whitelisted), the password is never changed
     await cf.fill("M52-Synthetic-Pw-9!a");
-    const [resp] = await Promise.all([page.waitForResponse((r) => /\/auth\/change-password/.test(r.url()), { timeout: 20000 }).catch(() => null), page.locator("form button[type=submit]").click()]);
+    const [resp] = await Promise.all([page.waitForResponse((r) => /\/users\/me\/change-password/.test(r.url()), { timeout: 20000 }).catch(() => null), page.locator("form button[type=submit]").click()]);
     await sleep(500);
     const refused = resp && [400, 401, 403, 422].includes(resp.status());
     const msgShown = (await page.locator("[class*=red]").allInnerTexts().catch(() => [])).join(" ").trim().length > 3;

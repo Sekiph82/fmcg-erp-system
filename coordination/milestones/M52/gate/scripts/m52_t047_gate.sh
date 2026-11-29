@@ -15,8 +15,9 @@ PW="Povu-Walk-$(date +%s)x"; export M52_PERSONA_PASSWORD="$PW" M52_PERSONA_TOTP_
 OWNER=postgresql+asyncpg://postgres@127.0.0.1:25432/m52_walk
 APPDB="postgresql+asyncpg://erp_app:$APP_DB_PASSWORD@127.0.0.1:25432/m52_walk"
 step() { echo "== $1 $(date -Iseconds)"; }
-killport() { for p in "$@"; do for pid in $(netstat -ano | grep ":$p .*LISTEN" | awk '{print $5}' | sort -u); do taskkill //F //PID $pid >/dev/null 2>&1; done; done; }
+killport() { for p in "$@"; do for pid in $(netstat -ano | grep ":$p .*LISTEN" | awk '{print $5}' | sort -u); do taskkill /F /T /PID $pid >/dev/null 2>&1; done; done; }
 killport 3252 8262 9440 8765 8766
+sleep 2; netstat -ano | grep -E ":(3252|8262|9440|8765|8766) .*LISTEN" && { echo "PORT STILL IN USE: an old server would answer the tests, abort"; exit 1; }
 
 step "matrix regen"; PYTHONIOENCODING=utf-8 python backend/scripts/persona_matrix.py 2>&1 | tail -2
 docker exec m49-gate-pg psql -U postgres -qc "DROP DATABASE IF EXISTS m52_walk WITH (FORCE)" -c "CREATE DATABASE m52_walk TEMPLATE m52_tmpl"
@@ -36,6 +37,8 @@ NEXT_DIST_DIR=.next-m52walk NEXT_PUBLIC_API_URL=http://localhost:8262 npx next b
 NEXT_DIST_DIR=.next-m52walk NEXT_PUBLIC_API_URL=http://localhost:8262 npx next start --port 3252 > "$SP/fe_walk.log" 2>&1 & FE=$!
 sleep 15
 export E2E_BASE_URL=http://localhost:3252 E2E_API_URL=http://localhost:8262 DATABASE_URL=$OWNER M52_REDIS_CONTAINER=m52walk-redis
+export M52_BACKEND_LOG="$(cygpath -w "$SP/be_walk.log")"   # dev delivery mode logs the quote signer code; the driver reads it there
+grep -aq "error while attempting to bind" "$SP/be_walk.log" && { echo "BACKEND DID NOT START (port busy), abort"; exit 1; }
 M="node e2e/persona-matrix.mjs"
 step "flows";        $M --flows --locale en,sw,tr --viewport desktop,mobile 2>&1 | tail -5
 step "matrix";       $M --persona all --locale en,sw,tr --viewport desktop,mobile --workers 6 --merge-matrix 2>&1 | tail -5

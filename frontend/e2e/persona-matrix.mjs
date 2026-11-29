@@ -1141,9 +1141,10 @@ async function runFlows(browser, locale, vpName) {
   });
   // ---- closure item 6: the token links the owner listed (signature, payment, document viewer, one-to-one video) ----
   await flow("quote_link_sign", async (page) => {
-    const u = T("/d/[token]"); if (!u) return { status: "BLOCKED", note: "no quote link fixture (re-run seed_personas.py; fixture quote_link)" };
+    // one quote per locale x viewport (a signed quote cannot be signed again); the code only goes to an address on file for the customer
+    const u = T(`/d/[token]#${locale}.${vpName}`) || T("/d/[token]"); if (!u) return { status: "BLOCKED", note: "no quote link fixture (re-run seed_personas.py; fixture quote_link)" };
     await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
-    const email = `signer-${rand(6)}@example.com`;
+    const email = T("quote_signer_email") || `signer-${rand(6)}@example.com`;
     const named = page.locator("input[aria-label]:not([type=email]):not([inputmode=numeric])").first();
     if (!(await named.count())) return { ok: false, note: "no signer name field on the quote page (is the quote offered for signature?)" };
     await named.fill("Wanjiku Test"); await page.locator("input[type=email]").first().fill(email);
@@ -1152,7 +1153,13 @@ async function runFlows(browser, locale, vpName) {
     if (codeResp.status() !== 200 && codeResp.status() !== 202) return { ok: false, note: `send code answered ${codeResp.status()}` };
     let code = "";
     try { code = execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_outbox_code.py"), email], { env: process.env, encoding: "utf8", timeout: 30000 }).trim(); } catch { /* no mail */ }
-    if (!/^\d{6}$/.test(code)) return { status: "BLOCKED", note: "the signer code mail is not in the local visitor outbox (m51_visitor_mail_outbox): the code cannot be read without a mail simulator" };
+    if (!/^\d{6}$/.test(code) && process.env.M52_BACKEND_LOG) {   // dev delivery mode logs the code instead of mailing it
+      await sleep(800);
+      const marker = `[DEV SIGNER CODE] To=${email} code=`.toLowerCase();
+      const log = fs.readFileSync(process.env.M52_BACKEND_LOG, "utf8"), at = log.toLowerCase().lastIndexOf(marker);
+      if (at >= 0) code = log.slice(at + marker.length, at + marker.length + 6);
+    }
+    if (!/^\d{6}$/.test(code)) return { status: "BLOCKED", note: "the signer code is neither in the local visitor outbox nor in the backend log (M52_BACKEND_LOG): it cannot be read without a mail simulator" };
     await page.locator("[inputmode=numeric]").first().fill(code); await page.locator("input[type=checkbox]").first().check();
     const [dec] = await Promise.all([page.waitForResponse((r) => /\/decision$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("button.bg-emerald-600").first().click()]);
     await page.reload({ waitUntil: "load" }); await settle(page);
@@ -1166,10 +1173,12 @@ async function runFlows(browser, locale, vpName) {
     return { ok: body.trim().length > 20 && !!view && view.status() < 300, note: `view recorded ${view ? view.status() : "no request"}; text ${body.slice(0, 60).replace(/\s+/g, " ")}` };
   });
   await flow("pay_link_mpesa", async (page) => {
-    const u = T("/pay/[token]"); if (!u) return { status: "BLOCKED", note: "no payment-link fixture (fixture payment_link)" };
+    const u = T(`/pay/[token]#${locale}.${vpName}`) || T("/pay/[token]"); if (!u) return { status: "BLOCKED", note: "no payment-link fixture (fixture payment_link)" };
     await page.goto(BASE + u, { waitUntil: "load" }); await settle(page);
     const phone = page.locator("[inputmode=tel]").first(); if (!(await phone.count())) return { ok: false, note: "no phone field: " + (await page.evaluate(() => document.body.innerText)).slice(0, 80) };
     await phone.fill("0700123456");
+    const amt = page.locator("[inputmode=decimal]").first();   // partial payment: a pending attempt reserves its amount, so six runs share one invoice
+    if (await amt.count()) await amt.fill("100");
     const [resp] = await Promise.all([page.waitForResponse((r) => /\/mpesa$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), page.locator("button.bg-green-600").first().click()]);
     await sleep(500);
     const msg = await page.locator("[role=status]").first().innerText().catch(() => "");

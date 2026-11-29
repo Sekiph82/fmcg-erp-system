@@ -26,6 +26,8 @@ const BLANK: Doc = { theme: { brand_color: "#1D4ED8", text_color: "#111827", bac
   blocks: [NEW.heading, NEW.text, NEW.button, NEW.footer] };
 const FIELDS: Record<string, string[]> = { heading: ["text"], text: ["text"], image: ["url", "alt", "href"], button: ["label", "href"],
   product: ["name", "size", "price", "image_url"], spacer: ["height"], footer: ["text"], divider: [] };
+// A new image or button starts with the "https://" placeholder: the live preview leaves it out until the link is typed (saving still validates it).
+const previewable = (d: Doc): Doc => ({ ...d, blocks: d.blocks.filter((b) => !["url", "href", "image_url"].some((k) => b[k] === "https://")) });
 const err = (e: unknown) => {
   let data = (e as { response?: { data?: unknown } }).response?.data;
   if (typeof data === "string") { try { data = JSON.parse(data); } catch { /* not JSON */ } }  // preview uses responseType text
@@ -48,7 +50,7 @@ export default function EmailDesignerPage() {
   useEffect(() => { load(); apiClient.get("/api/v1/marketing-assets").then((r) => setAssets(r.data)).catch(() => setAssets([])); }, [load]);
   useEffect(() => {
     const t = setTimeout(() => {
-      apiClient.post("/api/v1/email-designs/preview", { name, preheader: pre, document: doc }, { responseType: "text" })
+      apiClient.post("/api/v1/email-designs/preview", { name, preheader: pre, document: previewable(doc) }, { responseType: "text" })
         .then((r) => { setHtml(r.data); setMsg(null); }).catch((e) => setMsg(err(e)));
     }, 400);
     return () => clearTimeout(t);

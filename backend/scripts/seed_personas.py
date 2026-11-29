@@ -407,7 +407,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         cols = lambda n: M[n].__table__.columns
         note = lambda n, txt: {"notes": txt} if "notes" in cols(n) else ({"description": txt} if "description" in cols(n) else {})
         spec = [("Campaign", {"campaign_code": "M52-CMP-01"}, {"campaign_name": "POVU spring clean", "start_date": today, "end_date": next_year}, "/dashboard/marketing/campaigns/[id]"),
-                ("Promotion", {"code": "M52-PRM-01"}, {"name": "POVU 2-for-1 dish soap", "start_date": today, "end_date": next_year}, "/dashboard/marketing/promotions/[id]"),
+                ("MarketingPromotion", {"promotion_code": "M52-PRM-01"}, {"promotion_name": "POVU 2-for-1 dish soap", "start_date": today, "end_date": next_year}, "/dashboard/marketing/promotions/[id]"),   # mkt_promotions: the table /marketing/promotions reads
                 ("CustomerSegment", {"segment_name": "M52 Nairobi duka owners"}, {}, "/dashboard/marketing/segments/[id]"),
                 ("Influencer", {"influencer_name": "M52 Wanjiru Home Tips"}, {}, "/dashboard/marketing/influencers/[id]"),
                 ("TradeSpend", note("TradeSpend", "M52 POVU shelf display"), {}, "/dashboard/marketing/trade-spend/[id]"),
@@ -502,6 +502,19 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         db.add(M["CRMDocumentLink"](quotation_id=q.id, token_hash=sha(tok), label="M52 walkthrough", created_at=now, expires_at=now + _td(days=14)))
         await db.flush()
         tokens["/d/[token]"] = f"/d/{tok}"
+        tokens["quote_signer_email"] = fx["shops"][0].email   # signer codes go only to an address on file for the quoted customer
+        for loc in ("en", "sw", "tr"):   # one SENT quote + link per locale x viewport for --flows (a decided quote cannot be signed again)
+            for vp in ("desktop", "mobile"):
+                qn = f"M52-Q-0001-{loc}-{vp[0]}"
+                qq = await ensure(db, M["Quotation"], {"quote_no": qn}, {"customer_id": fx["shops"][0].id, "quote_date": today})
+                await ensure(db, M["QuotationLine"], {"quote_id": qq.id, "line_no": 1}, {"description": "POVU lemon dish soap 750 ml", "qty": Decimal("12"),
+                                                                                          "unit_price": Decimal("280"), "line_total": Decimal("3360")})
+                qq.status, qq.total_amount, qq.tax_amount, qq.grand_total, qq.valid_until = q.status, q.total_amount, q.tax_amount, q.grand_total, q.valid_until
+                t2 = _ss.token_urlsafe(24)
+                await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})
+                db.add(M["CRMDocumentLink"](quotation_id=qq.id, token_hash=sha(t2), label=f"M52 flows {loc}.{vp}", created_at=now, expires_at=now + _td(days=14)))
+                await db.flush()
+                tokens[f"/d/[token]#{loc}.{vp}"] = f"/d/{t2}"
         # /docs/[token] is the sales-document share link (DocShareLink), not the quote link: an APPROVED customer-facing SALES_DOCUMENT
         from app.models.documents import DocumentCategory, DocumentStatus
         sd = await ensure(db, M["Document"], {"title": "M52 POVU product catalogue 2026"}, {"category": DocumentCategory.SALES_DOCUMENT})
@@ -560,6 +573,11 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})   # POVU-KE, like the quotation/order it points at
         db.add(M["PaymentLink"](**v, **_fill(M["PaymentLink"], v))); await db.flush()
         tokens["/pay/[token]"] = f"/pay/{tok}"
+        for combo in ("en.desktop", "en.mobile", "sw.desktop", "sw.mobile", "tr.desktop", "tr.mobile"):   # a link takes 5 attempts an hour: one link per --flows run
+            t2 = _ss.token_urlsafe(24)
+            v2 = {"token_hash": sha(t2), "invoice_id": inv.id, "currency": "KES", "expires_at": now + _td(days=14)}
+            db.add(M["PaymentLink"](**v2, **_fill(M["PaymentLink"], v2))); await db.flush()
+            tokens[f"/pay/[token]#{combo}"] = f"/pay/{t2}"
 
 
     # ---- M52 gate (closure items 5-6): data the action sweep, the --actions flows and the field/POD, portal and supplier rows need ----
