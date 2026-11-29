@@ -27,6 +27,7 @@ export PUBLIC_API_URL=http://localhost:8262 PUBLIC_APP_URL=http://localhost:3252
 python -m uvicorn tests.provider_sim.saml_idp_m50_app:app --port 9440 > "$SP/idp.log" 2>&1 & IDP=$!
 sleep 5
 DATABASE_URL=$OWNER python scripts/seed_personas.py > "$SP/seed.log" 2>&1 || { echo "SEED FAILED"; tail -5 "$SP/seed.log"; kill $IDP; exit 1; }; tail -3 "$SP/seed.log"
+grep -a ": ERROR" "$SP/seed.log" && { echo "SEED FIXTURE ERRORS: results would be invalid, abort"; kill $IDP; exit 1; }
 docker rm -f -v m52walk-redis >/dev/null 2>&1; docker run -d --name m52walk-redis -p 127.0.0.1:46380:6379 redis:7-alpine >/dev/null
 export REDIS_URL=redis://127.0.0.1:46380/0 PROVIDER_EGRESS=local BACKEND_CORS_ORIGINS='["http://localhost:3252","http://127.0.0.1:3252"]'
 DATABASE_URL="$APPDB" TRUSTED_PROXIES=127.0.0.1/32 python -m uvicorn app.main:app --port 8262 --host 127.0.0.1 > "$SP/be_walk.log" 2>&1 & BE=$!
