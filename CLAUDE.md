@@ -1,8 +1,8 @@
-# ACTIVE OWNER DIRECTIVE — 2026-11-25: follow root TASKS.md "Binding autonomous execution protocol — 2026-11-25" (milestone-batched work, consolidated milestone gate, accountless pre-factory development).
+# ACTIVE OWNER DIRECTIVE — 2026-11-29: one task at a time. Implement a single task, run every test covering it (own tests, touched-module DB tests, no-DB suite, frontend tsc/eslint/build, targeted persona cells), fix until green, commit+push, mark TASKS.md, then the next task. The 2026-11-25 milestone-batched gate protocol is superseded.
 
 # OWNER DIRECTIVE — 2026-11-10
 
-Claude owns the entire remaining FMCG ERP backlog. Read `coordination/CLAUDE_AUTONOMOUS_EXECUTION_POLICY.md`, root `TASKS.md`, and `AGENTS.md` before implementation. The legacy H!veAI .hiveai adapter instructions below are superseded; do not create/read/update .hiveai state. Do not wait for ChatGPT approval or task-by-task prompts. Use milestone-batched comprehensive tests and independent audits. Preserve owner changes, work only on existing main checkout, and update TASKS.md honestly.
+Claude owns the entire remaining FMCG ERP backlog. Read `coordination/CLAUDE_AUTONOMOUS_EXECUTION_POLICY.md`, root `TASKS.md`, and `AGENTS.md` before implementation. The legacy H!veAI .hiveai adapter instructions below are superseded; do not create/read/update .hiveai state. Do not wait for ChatGPT approval or task-by-task prompts. Test each task fully on its own before the next (2026-11-29 directive). Preserve owner changes, work only on existing main checkout, and update TASKS.md honestly.
 
 ---
 
