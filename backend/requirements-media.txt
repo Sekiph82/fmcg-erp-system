@@ -10,3 +10,5 @@ piper-tts==1.3.0
 # faster-whisper is MIT-licensed (CTranslate2 backend MIT, onnxruntime MIT). The Whisper "small" weights it downloads once into the
 # Hugging Face cache are MIT (OpenAI Whisper release); re-check the model card before swapping in a different checkpoint.
 faster-whisper==1.1.1
+# faster-whisper 1.1.1 calls av.open(metadata_errors=...), which newer PyAV releases no longer accept (TypeError with av 19.0.2).
+av==13.1.0

@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import tempfile
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -150,15 +149,16 @@ def _norm_openai(body: dict, requested: str) -> dict:
 
 
 def _local_run(audio: bytes, language: str) -> dict:
+    import io
+
     from faster_whisper import WhisperModel
-    with tempfile.NamedTemporaryFile(suffix=".audio") as f:
-        f.write(audio)
-        f.flush()
-        segments, info = WhisperModel("small", device="cpu", compute_type="int8").transcribe(
-            f.name, language=None if language == "auto" else language)
-        return {"language": info.language, "model": "faster-whisper-small",
-                "segments": [{"start": s.start, "end": s.end, "speaker": None, "text": s.text.strip(),
-                              "avg_logprob": s.avg_logprob, "no_speech_prob": s.no_speech_prob} for s in segments]}
+    # the audio is decoded from memory: a named temporary file cannot be reopened while it is open on Windows (Errno 13),
+    # and nothing needs to touch the disk
+    segments, info = WhisperModel("small", device="cpu", compute_type="int8").transcribe(
+        io.BytesIO(audio), language=None if language == "auto" else language)
+    return {"language": info.language, "model": "faster-whisper-small",
+            "segments": [{"start": s.start, "end": s.end, "speaker": None, "text": s.text.strip(),
+                          "avg_logprob": s.avg_logprob, "no_speech_prob": s.no_speech_prob} for s in segments]}
 
 
 async def _run_engine(engine: str, audio: bytes, url: str, language: str, diarize: bool) -> dict:

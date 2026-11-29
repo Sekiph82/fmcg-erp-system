@@ -1,0 +1,4 @@
+# local faster-whisper transcription test, 2026-11-29T17:55:16+03:00, Windows host, faster-whisper 1.1.1, av 13.1.0, model small (486 MB, Hugging Face cache)
+tests/test_m52_re21_local_whisper.py::test_local_engine_reports_available PASSED [ 50%]
+tests/test_m52_re21_local_whisper.py::test_local_transcription_runs_on_synthetic_audio PASSED [100%]
+============================== 2 passed in 6.52s ==============================
