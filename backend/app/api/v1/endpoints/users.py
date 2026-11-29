@@ -370,7 +370,7 @@ async def change_own_password(
     from app.core.security import verify_password
 
     if not verify_password(data.current_password, current_user.hashed_password):
-        raise HTTPException(status_code=401, detail="Current password is incorrect")
+        raise HTTPException(status_code=400, detail="Current password is incorrect")
 
     try:
         validate_password(data.new_password, username=current_user.username)

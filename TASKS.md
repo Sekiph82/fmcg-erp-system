@@ -4065,7 +4065,7 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
   - Remediation from the ba0f1ca persona run (owner 2026-11-29: one task at a time, each fully tested). The run stopped in its matrix step: 6,867 PASS, 99 FAIL.
     - [x] R01 Route shadowing: 15 static or partly static routes (commit 089b772 message says 22 by mistake) could not be reached behind an earlier `{id}` route. Fixed in BOM, MRP, machine-ops, price-lists, recurring-orders, contracts, timesheets and notifications with `{id:uuid}`. Custom-fields and service-desk now register their generic routes last. New regression test: test_m52_route_shadowing.py, which walks all nested routes. Test mount guards are fixed for FastAPI 0.165 nested routers. The authz inventory treats `{x:uuid}` as `{x}`. Tests: no-DB 2264 passed / 0 failed; 14 touched-module DB files PASS.
     - [x] R02 Chemical treatment KPI 500: the KPI function rejected the supplier filter, and its flag counts used an invalid SQL cast, so the endpoint failed on every call. Both fixed. New test test_m52_chemical_kpi_scope.py (contract + DB counts per supplier). Tests: no-DB 2265 passed / 0 failed; DB test PASS.
-    - [ ] R03 Change-password wrong current password returns 401 instead of 400
+    - [x] R03 Change-password: a wrong current password now answers 400. The old 401 made the frontend treat the session as expired. New test test_m52_change_password_status.py. Tests: no-DB 2266 passed / 0 failed; impersonation and partner change-password DB files PASS.
     - [ ] R04 Email-designer preview 422 (empty name)
     - [ ] R05 Developer page /docs and /redoc links point to the frontend origin (404)
     - [ ] R06 Logistics arrivals create testid on the empty-state div
