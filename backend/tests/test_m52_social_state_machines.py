@@ -270,6 +270,34 @@ async def test_instagram_state_machine_success_pending_fail_retry_and_delete_rul
         assert (await drive(db, pid))["status"] == "PUBLISHED"
 
 
+# ── TikTok (G02) ────────────────────────────────────────────────────────────────────────────
+
+@DB
+@pytest.mark.asyncio
+async def test_tiktok_state_machine_success_pending_fail_retry_and_delete_rule(sim):
+    from app.db.session import AsyncSessionLocal
+    SELF = {"privacy_level": "SELF_ONLY", "consent": True}
+    ctl(sim, processing_polls=2)
+    async with AsyncSessionLocal() as db:
+        pid, _ = await make_post(db, "tiktok", fmt="video", media=[VID], tiktok=SELF)
+        out = await act(db, pid, "submit")
+        assert out["status"] in ("SUBMITTED", "PROCESSING") and out["external_post_id"] is None    # pending: a publish_id is not a post
+        out = await drive(db, pid, 8)
+        assert out["status"] == "PUBLISHED"                                                        # success
+        with pytest.raises(HTTPException) as e:                                                   # delete: the Content Posting API has no such call
+            await act(db, pid, "delete")
+        assert e.value.status_code == 409 and "no call that deletes" in e.value.detail
+        assert (await drive(db, pid, 1))["status"] == "PUBLISHED"                                  # the refused delete changed nothing
+        ctl(sim, processing_polls=0, next_outcome={"status": "FAILED", "fail_reason": "spam_risk_text"})
+        pid, _ = await make_post(db, "tiktok", fmt="video", media=[VID], tiktok=SELF)
+        await act(db, pid, "submit")
+        assert (await drive(db, pid))["status"] == "FAILED"                                        # fail
+        ctl(sim, next_outcome=None)
+        assert (await act(db, pid, "retry"))["status"] == "APPROVED"                               # retry
+        await act(db, pid, "submit")
+        assert (await drive(db, pid))["status"] == "PUBLISHED"
+
+
 # ── TikTok metrics (R-D12) ──────────────────────────────────────────────────────────────────────
 
 @DB

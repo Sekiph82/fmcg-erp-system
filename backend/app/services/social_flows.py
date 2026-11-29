@@ -816,10 +816,12 @@ DELETE_UNSUPPORTED = {
 async def delete_published(db, ch: SocialChannel, post: SocialPost) -> None:
     """Delete the live post through the network's documented call, then record DELETED. Only after the provider confirms."""
     n, pid = ch.network, post.external_post_id
-    if post.status != "PUBLISHED" or not pid:
+    if post.status != "PUBLISHED":
         raise SocialError("Only a post confirmed as published has something to delete on the network.", "not_published")
-    if n in DELETE_UNSUPPORTED:
+    if n in DELETE_UNSUPPORTED:   # before the id check: a private TikTok post is published but has no public post id
         raise SocialError(DELETE_UNSUPPORTED[n], "delete_unsupported")
+    if not pid:
+        raise SocialError("Only a post confirmed as published has something to delete on the network.", "not_published")
     async with provider_client() as c:
         if n == "facebook":                                            # DELETE /{post-id}
             ss._ok(await c.delete(ss._graph(pid), headers=ss._meta_h()), "facebook")
