@@ -568,6 +568,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         so = await ensure(db, M["SalesOrder"], {"order_no": "M52-SO-0001"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
         inv = await ensure(db, M["Invoice"], {"invoice_no": "M52-INV-0001"}, {"so_id": so.id, "customer_id": fx["shops"][0].id, "invoice_date": today, "due_date": today})
         inv.status, inv.subtotal, inv.total_amount, inv.paid_amount = M["Invoice"].status.type.enum_class.ISSUED, Decimal("3360"), Decimal("3360"), Decimal("0")   # an open balance to pay
+        await db.execute(text("UPDATE cash_collections SET status = 'CANCELLED' WHERE invoice_id = :i AND status IN ('PENDING', 'DEPOSITED')"), {"i": inv.id})   # collections a walk recorded awaiting finance no longer use the balance up
         tok = _ss.token_urlsafe(24)
         v = {"token_hash": sha(tok), "invoice_id": inv.id, "currency": "KES", "expires_at": now + _td(days=14)}
         await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})   # POVU-KE, like the quotation/order it points at
@@ -593,7 +594,11 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                 continue
             so = await ensure(db, M["SalesOrder"], {"order_no": f"M52-SO-TRIP-{key}"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
             shp = await ensure(db, M["Shipment"], {"shipment_no": f"M52-SHP-{key}"}, {"so_id": so.id, "warehouse_id": fx["warehouse"].id, "scheduled_date": today})
-            await ensure(db, M["TripOrder"], {"trip_id": trip.id, "shipment_id": shp.id}, {"delivery_sequence": 1})
+            to = await ensure(db, M["TripOrder"], {"trip_id": trip.id, "shipment_id": shp.id}, {"delivery_sequence": 1})
+            # the driver walk consumes its stop (trip started, proof of delivery saved): put trip and stop back so the walk can be repeated
+            from app.models.delivery import ProofOfDelivery, TripOrderStatus
+            await db.execute(delete(ProofOfDelivery).where(ProofOfDelivery.trip_order_id == to.id))
+            to.status, trip.status, trip.departed_at, trip.returned_at = TripOrderStatus.PENDING, TripStatus.PLANNED, None, None
 
     async def partner_orders():
         """an open invoice (portal: pay with M-Pesa, order again) and an ordered purchase order (supplier: acknowledge, propose a date) per partner login"""
@@ -691,6 +696,11 @@ async def main():
         await db.flush()
         tokens = await seed_public(db, fx)
         owner_user = await one(db, User, username="m52_owner")
+        # the owner administers POVU-KE: the signer picker (e-signature) and the users list show only the users a company ADMIN may manage
+        owner_acc = await one(db, UserCompanyAccess, user_id=owner_user.id, company_id=fx["company"].id)
+        if owner_acc is not None:
+            owner_acc.role = CompanyUserRole.ADMIN
+            await db.flush()
         ids, more_tokens, report = await seed_data_fixtures(db, fx, {"owner": owner_user})
         tokens.update(more_tokens)
         report["saml_config"] = await seed_saml(db)

@@ -157,7 +157,7 @@ class Run {
     this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
     this.log = []; this.mut = []; this.last = null; this.notes = []; this.shots = {};
   }
-  x(s) { return typeof s === "string" ? s.replace(/\{u\}/g, this.u) : s; }
+  x(s) { return typeof s === "string" ? s.replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 800))) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused)
   L(s) { this.log.push(`${this.log.length + 1}. ${s}`); }
   rx(label) { return this.env.rxVariants(this.x(label), this.locale); }
   /** the open dialog (last one), else main, else body */
@@ -359,8 +359,8 @@ class Run {
   async readback(opt = {}) {
     const L = this.last; if (!L) throw new Error("readback with no preceding write");
     const o = typeof opt === "string" ? { contains: opt } : opt || {};
-    const marker = o.contains === undefined ? this.u : this.x(o.contains);
     const base = L.url.split("?")[0]; const id = L.body && (L.body.id || L.body.data?.id || L.body.record_id);
+    const marker = o.contains === undefined ? this.u : o.contains === "$id" ? id : this.x(o.contains);   // "$id": the id the write returned
     const parts = base.split("/"); const cands = [];
     if (o.url) cands.push(this.x(o.url));
     if (L.method === "POST" && id && !base.endsWith(String(id))) cands.push(`${base}/${id}`);
@@ -408,7 +408,7 @@ flow("CRM-1", "crm", "Lead -> qualify -> opportunity -> won -> customer, stage h
 ]);
 flow("CRM-2a", "crm", "Custom field created, then listed", NEW("+ Create Field", "/dashboard/custom-fields", [], "Create|Save", "POST /api/v1/"));
 flow("CRM-2b", "crm", "Custom object type and record", [
-  ["goto", "/dashboard/crm/objects"], ["fill", "Type key", "m52{u}"], ["fill", "Type label", "M52 {u}"], ["fill", "Field key", "serial"], ["fill", "Field label", "Serial"],
+  ["goto", "/dashboard/crm/objects"], ["click", "Define a new object type"], ["fill", "Type key", "m52{u}"], ["fill", "Type label", "M52 {u}"], ["fill", "Field key", "serial"], ["fill", "Field label", "Serial"],
   ["submit", "Create type", { expect: "POST /api/v1/custom-objects/types" }], ["readback", { contains: "m52{u}" }],
   ["soft", ["click", "+ New"]], ["soft", ["fillAll"]], ["soft", ["submit", "Save", { expect: "POST /api/v1/custom-objects/.*/records" }]],
 ]);
@@ -475,13 +475,11 @@ flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible noti
 flow("AI-2", "ai", "Prospect research cites sources and lists unknowns", [
   ["goto", "/dashboard/crm/data-hub"], ["act", "Research", { expect: "POST /api/v1/customer-data/research" }], ["expectText", "Unknown|unknown|source|Source"],
 ], { allow: ["^409 POST /api/v1/customer-data/research"] });
-flow("AI-6", "ai", "Receipt OCR on a local fixture", [
-  ["goto", "/dashboard/expenses/receipt-ocr"], ["upload", "povu-receipt.png"], ["submit", "Scan|Upload|Read|Extract|Analy", { expect: "POST /api/v1/" }],
-], { allow: ["^(422|503) POST /api/v1/.*(ocr|receipt)"] });
+ns("AI-6", "ai", "Receipt OCR on a local fixture", "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.");
 
 // 4.11 CPQ / finance
 flow("FI-1", "fin", "E-signature request created for a quote or contract", [
-  ["goto", "/dashboard/esign"], ["click", "New Signature Request"], ["fill", "Document Reference", "M52-{u}"], ["fill", "Subject", "Please sign M52 {u}"],
+  ["goto", "/dashboard/esign"], ["click", "+ New Request"], ["fill", "Document Reference", "M52-{u}"], ["fill", "Subject", "Please sign M52 {u}"],
   ["type", "Search users", "M52"], ["pickFirstOption"], ["submit", "Send for Signature", { expect: "POST /api/v1/esign" }], ["readback"],
 ]);
 ns("FI-2", "fin", "Card/hosted checkout through Pesapal/Flutterwave/M-Pesa simulators", "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests.");
@@ -489,7 +487,7 @@ flow("FI-3", "fin", "Order created (KES) and listed", NEW("+ New Order", "/dashb
 
 // 4.12 CMS
 flow("CMS-1", "cms", "Page draft saved, then published", [
-  ["goto", "/dashboard/marketing/website"], ["fill", "Page title", "M52 {u} refill guide"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
+  ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill guide"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["expectText", "Slug"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
   ["soft", ["act", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }]],
 ]);
 flow("CMS-2", "cms", "AEO audit of a page returns JSON-LD checks", [
@@ -502,14 +500,14 @@ flow("MF-2", "mfg", "MRP run produces suggestions", [["goto", "/dashboard/mrp/ru
 
 // 4.14 Stock / warehouse
 flow("WH-1", "stock", "Stock received by entry, then issued", [
-  ["goto", "/dashboard/inventory"], ["click", "Stock Entry (IN)"], ["select", "Select product", "first"], ["select", "Select warehouse", "first"], ["fillAll"], ["submit", "Receive|Record|Save|Confirm", { expect: "POST /api/v1/inventory" }], ["readback", { contains: "" }],
+  ["goto", "/dashboard/inventory"], ["click", "Stock Entry (IN)"], ["type", "Product", "POVU"], ["pickFirstOption"], ["select", "Warehouse", "first"], ["fillAll"], ["submit", "Receive|Record|Save|Confirm", { expect: "POST /api/v1/inventory" }], ["readback", { contains: "" }],
 ]);
 flow("WH-2", "stock", "Traceability forward/backward pages answer for a lot", [
   ["goto", "/dashboard/traceability/search"], ["fillAll", { all: true }], ["press", "Enter"], ["goto", "/dashboard/traceability/forward"], ["goto", "/dashboard/traceability/backward"],
 ], { allow: ["^404 GET /api/v1/traceability"] });
 
 // 4.15 Quality
-flow("QA-1", "quality", "Inspection recorded", NEW("+ New", "/dashboard/qms/inspections", [], "Create|Save|Record", "POST /api/v1/"));
+flow("QA-1", "quality", "Inspection recorded", NEW("+ New Inspection", "/dashboard/quality", [], "Create Inspection", "POST /api/v1/quality/inspections"));
 
 // 4.16 Procurement
 flow("PR-1", "proc", "PO created and approved", [
@@ -520,14 +518,14 @@ flow("PR-1", "proc", "PO created and approved", [
 
 // 4.17 Logistics / field / distribution (needs the seeded logins and stops)
 flow("LG-1a", "log", "Rep day: check in at a stop and save the visit (GPS)", [
-  ["goto", "/dashboard/field"], ["click", "My route|My route (moto)"], ["openRow", "Mama Njeri"], ["click", "Check in"], ["select", "Visit result", "first"], ["submit", "Save visit", { expect: "POST /api/v1/field/visits" }], ["readback", { contains: "" }],
+  ["goto", "/dashboard/field"], ["openRow", "Mama Njeri"], ["click", "Check in"], ["select", "Visit result", "first"], ["submit", "Save visit", { expect: "POST /api/v1/field/visits" }], ["readback", { url: "/api/v1/field/today", contains: "$id" }],
 ], { persona: "field_rep_foot", geo: true });
 flow("LG-1b", "log", "Driver: start trip and prove delivery (signature, GPS)", [
-  ["goto", "/dashboard/field"], ["click", "My deliveries"], ["act", "Start trip", { expect: "POST /api/v1/field/trips/.*/start" }], ["openRow", "Mama Njeri"],
-  ["fill", "Received by", "Wanjiku {u}"], ["draw"], ["submit", "Confirm delivery", { expect: "POST /api/v1/field/trip-orders/.*/deliver" }], ["readback", { contains: "" }],
+  ["fixture", "m52_reset_driver_trip.py"], ["goto", "/dashboard/field"], ["act", "Start trip", { expect: "POST /api/v1/field/trips/.*/start" }], ["openRow", "Mama Njeri"],
+  ["fill", "Received by", "Wanjiku {u}"], ["draw"], ["submit", "Confirm delivery", { expect: "POST /api/v1/field/trip-orders/.*/deliver" }], ["readback", { url: "/api/v1/field/trips", contains: "DELIVERED" }],
 ], { persona: "delivery_driver", geo: true });
 flow("LG-1c", "log", "Collector: record a collection against an open invoice", [
-  ["goto", "/dashboard/field"], ["click", "My collections"], ["openRow", "Mama Njeri"], ["select", "Choose the invoice", "first"], ["select", "Payment method", "first"], ["fillAll"], ["submit", "Record collection", { expect: "POST /api/v1/field" }], ["readback", { contains: "" }],
+  ["goto", "/dashboard/field"], ["openRow", "Mama Njeri"], ["select", "Invoice", "first"], ["select", "Payment method", "first"], ["fill", "Amount", "1"], ["fillAll"], ["submit", "Record collection", { expect: "POST /api/v1/field/collections" }], ["readback", { url: "/api/v1/field/collections", contains: "$id" }],
 ], { persona: "collector", geo: true });
 flow("LG-2", "log", "Shop portal: order placed, then paid with M-Pesa (simulator)", [
   ["goto", "/portal"], ["soft", ["click", "Add"]], ["submit", "Place order", { expect: "POST /api/v1/portal-self/orders" }], ["readback", { contains: "" }],
@@ -535,7 +533,8 @@ flow("LG-2", "log", "Shop portal: order placed, then paid with M-Pesa (simulator
 
 // 4.18 HR / payroll
 flow("HR-1", "hr", "Payroll run created, then calculated", [
-  ["goto", "/dashboard/payroll"], ["clickTid", "m52-payroll-ke-create"], ["fillAll"], ["submit", "Create|Save", { expect: "POST /api/v1/payroll" }], ["readback"],
+  ["goto", "/dashboard/payroll"], ["click", "New Payroll Run"], ["fill", "Year", "{yr}"], ["submit", "Create Run", { expect: "POST /api/v1/payroll-ke/runs" }], ["readback", { contains: "{yr}" }],
+  ["openRow", "{yr}", "Open"], ["clickTid", "m52-payroll-ke-create", { expect: "POST /api/v1/payroll-ke/runs/.*/calculate" }], ["readback", { contains: "CALCULATED" }],
 ]);
 flow("HR-2", "hr", "Leave requested through self-service", [
   ["goto", "/dashboard/ess/leave"], ["fillAll"], ["submit", "Submit|Apply|Request", { expect: "POST /api/v1/ess" }], ["readback", { contains: "" }],
@@ -556,8 +555,13 @@ const KEY_PAGES = ["/dashboard", "/dashboard/crm", "/dashboard/sales", "/dashboa
 Run.prototype.extra = async function (name, a) {
   const p = this.page;
   if (name === "pickFirstOption") {
-    const o = await this.firstVisible(p.locator("[role=option], [role=listbox] *, ul li button, ul li").filter({ hasText: /\S/ }));
+    let o = null;   // the suggestions arrive after a debounced search: wait for them
+    for (let i = 0; i < 16 && !o; i++) { o = await this.firstVisible(p.locator("[role=option], [role=listbox] *, ul li button, ul li, div.overflow-y-auto > button").filter({ hasText: /\S/ })); if (!o) await sleep(400); }
     if (!o) throw new Error("no suggestion appeared to pick"); this.L("pick the first suggestion"); await o.click(); return true;
+  }
+  if (name === "fixture") {   // test-only fixture reset (a script in backend/scripts), e.g. a trip that one walk consumes
+    execFileSync("python", [path.join(this.env.ROOT || path.resolve("..") , "backend", "scripts", a)], { env: process.env, encoding: "utf8", timeout: 30000 });
+    this.L(`fixture reset: ${a}`); return true;
   }
   if (name === "flowResult") {   // a public flow already driven by `persona-matrix.mjs --flows`; its recorded result is this cell's evidence
     const fl = JSON.parse(fs.readFileSync(path.join(this.env.RESULTS, "_flows.json"), "utf8").toString() || "{}");
