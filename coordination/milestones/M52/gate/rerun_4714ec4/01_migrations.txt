@@ -1,0 +1,35 @@
+# M52 gate migrations, candidate 4714ec4, 2026-11-29T00:51:35+03:00
+## empty -> head (template m52_tmpl)
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0092 -> 20261202_0093, M52 MK-2 + AU-7 follow-up.
+ 20261202_0093
+
+tables: 1020
+rls tables: 977
+## populated round trip: m51_tmpl (0081, seeded) -> head -> 0087 -> head
+NOTICE:  database "m52_mig" does not exist, skipping
+ERROR:  template database "m51_tmpl" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+before (customers/products/users): 
+asyncpg.exceptions.InvalidCatalogNameError: database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+upgrade head ->  counts 
+asyncpg.exceptions.InvalidCatalogNameError: database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+downgrade 20261202_0087 ->  counts 
+asyncpg.exceptions.InvalidCatalogNameError: database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+upgrade head ->  counts 
+asyncpg.exceptions.InvalidCatalogNameError: database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+downgrade 20261202_0087 ->  counts 
+asyncpg.exceptions.InvalidCatalogNameError: database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+upgrade head ->  counts 
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "m52_mig" does not exist
+null company_id rows in customers: 
+ERROR:  database "m52_mig" does not exist

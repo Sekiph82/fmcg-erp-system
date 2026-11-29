@@ -1,0 +1,9 @@
+# candidate 6e9e91c
+tsc exit 0
+eslint(errors only) exit 0
+ℹ pass 11
+ℹ fail 0
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+next build exit 0

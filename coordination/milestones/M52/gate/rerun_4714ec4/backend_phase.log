@@ -1,0 +1,65 @@
+NOTICE:  database "m52_tmpl" does not exist, skipping
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0092 -> 20261202_0093, M52 MK-2 + AU-7 follow-up.
+ 20261202_0093
+
+env ready
+candidate 4714ec4 2026-11-29T00:51:18+03:00
+Unable to find image 'axllent/mailpit:latest' locally
+latest: Pulling from axllent/mailpit
+2a720a9adef0: Pulling fs layer
+e17b83dd19bb: Pulling fs layer
+881fc932939e: Pulling fs layer
+881fc932939e: Already exists
+2a720a9adef0: Download complete
+44136fa355b3: Already exists
+3c5288d0b4c5: Download complete
+e17b83dd19bb: Download complete
+e17b83dd19bb: Pull complete
+2a720a9adef0: Pull complete
+Digest: sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+Status: Downloaded newer image for axllent/mailpit:latest
+Unable to find image 'eclipse-mosquitto:2' locally
+2: Pulling from library/eclipse-mosquitto
+40cc4d8ff6b8: Pulling fs layer
+b1ab620b6ebe: Pulling fs layer
+881fc932939e: Pulling fs layer
+881fc932939e: Already exists
+40cc4d8ff6b8: Download complete
+b1ab620b6ebe: Download complete
+6bb94c33e40e: Download complete
+b1e26ab1d8ee: Download complete
+40cc4d8ff6b8: Pull complete
+b1ab620b6ebe: Pull complete
+Digest: sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+Status: Downloaded newer image for eclipse-mosquitto:2
+Unable to find image 'clamav/clamav:stable' locally
+stable: Pulling from clamav/clamav
+76e65b8f07c0: Pulling fs layer
+881fc932939e: Pulling fs layer
+048866fb281b: Pulling fs layer
+eeb47531e8f6: Pulling fs layer
+d4a5bc6b1888: Pulling fs layer
+717cb5abf50f: Pulling fs layer
+124f346536ca: Pulling fs layer
+0887f08a1750: Pulling fs layer
+881fc932939e: Already exists
+eeb47531e8f6: Download complete
+0887f08a1750: Download complete
+124f346536ca: Download complete
+048866fb281b: Download complete
+717cb5abf50f: Download complete
+d4a5bc6b1888: Download complete
+55d5e0dec23a: Download complete
+124f346536ca: Pull complete
+5f529de3bc14: Download complete
+d4a5bc6b1888: Pull complete
+eeb47531e8f6: Pull complete
+0887f08a1750: Pull complete
+048866fb281b: Pull complete
+717cb5abf50f: Pull complete
+76e65b8f07c0: Download complete
+76e65b8f07c0: Pull complete
+Digest: sha256:64e30c0bf976198024deb3dc6d5cfe2485fb969c0f73549ba0fdb364b9469614
+Status: Downloaded newer image for clamav/clamav:stable
+gate script done 2026-11-29T02:33:30+03:00
+BACKEND PHASE DONE 2026-11-29T02:33:30+03:00

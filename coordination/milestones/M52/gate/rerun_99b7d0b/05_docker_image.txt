@@ -1,0 +1,9 @@
+# candidate 99b7d0b 2026-11-29T03:59:53+03:00
+sha256:fe20ed5dc8c9644ec86ea4f06075feaab25ec0ebd8b439b72457c4829dbd4e76
+build exit 0
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data
+fastapi 0.165.0 cryptography 50.0.2
+image size 3.86GB
+image removed (only this gate image; other projects' images and build cache untouched)
+compose prod config exit 0

@@ -1,0 +1,67 @@
+[1/65] PASS             test_m08_s03_t003_qc_finance_closure.py: 26 passed, 12 warnings in 9.77s
+[2/65] PASS             test_m25_s02_t002_volume_migration_db.py: 1 passed in 1.02s
+[3/65] PASS             test_m25_s02_t003_landed_cost_actuals.py: 4 passed, 1 warning in 7.75s
+[4/65] PASS             test_m25_s02_t004_currency_rates.py: 8 passed, 1 warning in 6.28s
+[5/65] PASS             test_m31_s01_t001_api_client_registry.py: 4 passed, 77 warnings in 76.70s (0:01:16)
+[6/65] PASS             test_m31_s01_t002_credential_lifecycle.py: 2 passed, 79 warnings in 71.13s (0:01:11)
+[7/65] PASS             test_m31_s01_t003_scope_rate_policy.py: 2 passed, 83 warnings in 18.84s
+[8/65] PASS             test_m31_s01_t004_partner_audit_usage.py: 2 passed, 80 warnings in 16.27s
+[9/65] PASS             test_m31_s02_t002_event_schema_governance_db.py: 4 passed, 76 warnings in 14.62s
+[10/65] PASS             test_m31_s02_t003_event_idempotency_db.py: 3 passed, 76 warnings in 13.15s
+[11/65] PASS             test_m31_s02_t004_transactional_outbox_db.py: 2 passed, 76 warnings in 13.15s
+[12/65] PASS             test_m31_s03_t003_dead_letter_replay_db.py: 3 passed, 1 warning in 5.51s
+[13/65] PASS             test_m31_s03_t004_webhook_secret_rotation_db.py: 2 passed, 1 warning in 5.78s
+[14/65] PASS             test_m31_s04_t003_failure_replay_idempotency_db.py: 2 passed, 1 warning in 7.44s
+[15/65] PASS             test_m34_s01_t001_sourcing_event.py: 11 passed, 1 warning in 113.13s (0:01:53)
+[16/65] PASS             test_m34_s01_t002_rfq_bids.py: 3 passed, 1 warning in 6.99s
+[17/65] PASS             test_m34_s01_t003_rfq_evaluation_matrix.py: 4 passed, 1 warning in 5.89s
+[18/65] PASS             test_m34_s01_t004_rfq_award_approval.py: 3 passed, 1 warning in 5.94s
+[19/65] PASS             test_m34_s02_t001_bpa_governance.py: 3 passed, 1 warning in 5.58s
+[20/65] PASS             test_m34_s02_t002_bpa_price_breaks.py: 3 passed, 1 warning in 5.97s
+[21/65] PASS             test_m34_s02_t003_bpa_release_orders.py: 3 passed, 1 warning in 6.55s
+[22/65] PASS             test_m34_s02_t004_contract_consumption.py: 2 passed, 2 warnings in 7.77s
+[23/65] PASS             test_m34_s03_t003_supplier_governance_db.py: 2 passed, 1 warning in 5.23s
+[24/65] PASS             test_m34_s03_t004_supplier_capa_db.py: 2 passed, 8 warnings in 6.08s
+[25/65] PASS             test_m34_s04_t001_invoice_match_db.py: 5 passed, 16 warnings in 7.30s
+[26/65] PASS             test_m34_s04_t002_tolerance_exception_db.py: 7 passed, 19 warnings in 7.68s
+[27/65] PASS             test_m34_s04_t003_landed_cost_linkage_db.py: 5 passed, 1 warning in 7.03s
+[28/65] PASS             test_m34_s04_t004_purchase_invoice_posting_db.py: 9 passed, 13 warnings in 9.61s
+[29/65] PASS             test_m34_s05_t001_sourcing_workflow_db.py: 2 passed, 76 warnings in 18.29s
+[30/65] PASS             test_m34_s05_t002_supplier_scorecard_db.py: 2 passed, 76 warnings in 19.36s
+[31/65] PASS             test_m34_s05_t003_three_way_finance_workflow_db.py: 1 passed, 79 warnings in 17.96s
+[32/65] PASS             test_m48_s01_t001_meta_ads.py: 13 passed, 91 warnings in 36.93s
+[33/65] PASS             test_m48_s01_t002_google_ads.py: 7 passed, 81 warnings in 26.59s
+[34/65] PASS             test_m48_s01_t003_linkedin_ads.py: 6 passed, 81 warnings in 22.05s
+[35/65] PASS             test_m48_s01_t004_tiktok_ads.py: 7 passed, 83 warnings in 26.00s
+[36/65] PASS             test_m48_s01_t005_social_publish_state.py: 11 passed, 1 warning in 7.86s
+[37/65] PASS             test_m48_s01_t006_brand_context.py: 6 passed, 5 warnings in 7.61s
+[38/65] PASS             test_m48_s01_t007_snowflake.py: 12 passed, 78 warnings in 21.71s
+[39/65] PASS             test_m48_s01_t008_bigquery.py: 10 passed, 1 warning in 6.87s
+[40/65] PASS             test_m48_s01_t009_esign_providers.py: 11 passed, 88 warnings in 25.61s
+[41/65] PASS             test_m48_s01_t010_card_payments.py: 10 passed, 76 warnings in 25.47s
+[42/65] PASS             test_m48_s01_t013_mobile_admin_permissions.py: 1 passed, 83 warnings in 20.67s
+[43/65] PASS             test_m48_s01_t014_scan_flows.py: 3 passed, 84 warnings in 19.24s
+[44/65] PASS             test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py: 5 passed, 87 warnings in 19.56s
+[45/65] PASS             test_m48_s01_t021_discount_levels.py: 1 passed, 9 warnings in 7.21s
+[46/65] PASS             test_m48_s01_t022_consent_outbound.py: 7 passed, 1 warning in 7.23s
+[47/65] PASS             test_m48_s01_t023_crm_authz_ai.py: 7 passed, 2 warnings in 6.79s
+[48/65] PASS             test_m48_s01_t024_field_persona.py: 4 passed, 87 warnings in 18.08s
+[49/65] PASS             test_m49_s01_t001_recurring_meetings.py: 16 passed, 1 warning in 26.64s
+[50/65] PASS             test_m49_s01_t002_calendar_webhooks.py: 18 passed, 1 warning in 28.35s
+[51/65] PASS             test_m49_s01_t003_shared_mailboxes.py: 5 passed, 1 warning in 12.91s
+[52/65] PASS             test_m49_s01_t004_contact_center.py: 14 passed, 28 warnings in 20.20s
+[53/65] PASS             test_m49_s01_t005_transcription.py: 11 passed, 15 warnings in 17.47s
+[54/65] PASS             test_m49_s01_t006_ads_lifecycle.py: 5 passed, 87 warnings in 46.94s
+[55/65] PASS             test_m49_s01_t007_facebook_instagram.py: 10 passed, 1 warning in 8.96s
+[56/65] PASS             test_m49_s01_t008_linkedin.py: 8 passed, 1 warning in 8.37s
+[57/65] PASS             test_m49_s01_t009_youtube_x_tiktok.py: 11 passed, 1 warning in 9.27s
+[58/65] PASS             test_m49_s01_t010_listening_moderation.py: 8 passed, 1 warning in 7.67s
+[59/65] PASS             test_m49_s01_t011_audience_lifecycle.py: 7 passed, 92 warnings in 47.11s
+[60/65] PASS             test_m49_s01_t012_marketing_studio.py: 2 passed, 80 warnings in 23.16s
+[61/65] PASS             test_m49_s01_t013_review_fixes.py: 26 passed, 95 warnings in 33.62s
+[62/65] PASS             test_m52_ads_creative_formats.py: 29 passed in 4.16s
+[63/65] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed, 2 warnings in 94.26s (0:01:34)
+[64/65] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 131 warnings in 183.04s (0:03:03)
+[65/65] PASS             test_m52_social_state_machines.py: 13 passed, 1 warning in 10.17s
+TOTAL files=65 PASS=65
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261129_032839.md

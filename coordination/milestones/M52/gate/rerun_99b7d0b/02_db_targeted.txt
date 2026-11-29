@@ -1,0 +1,44 @@
+[1/42] PASS             test_m25_s02_t002_volume_migration_db.py: 1 passed in 0.75s
+[2/42] PASS             test_m25_s02_t003_landed_cost_actuals.py: 4 passed, 1 warning in 5.33s
+[3/42] PASS             test_m25_s02_t004_currency_rates.py: 8 passed, 1 warning in 5.00s
+[4/42] PASS             test_m27_s01_t001_gate_definition_db.py: 7 passed, 8 warnings in 6.25s
+[5/42] PASS             test_m27_s02_t001_receiving_gate_db.py: 2 passed, 1 warning in 5.49s
+[6/42] PASS             test_m27_s02_t002_production_gate_db.py: 1 passed, 1 warning in 5.85s
+[7/42] PASS             test_m27_s02_t003_finished_goods_release_gate_db.py: 2 passed, 76 warnings in 15.25s
+[8/42] PASS             test_m27_s02_t004_dispatch_gate_db.py: 1 passed, 1 warning in 5.50s
+[9/42] PASS             test_m27_s03_t001_hold_quarantine_db.py: 1 passed, 1 warning in 5.36s
+[10/42] PASS             test_m27_s03_t002_waiver_approval_db.py: 1 passed, 1 warning in 5.50s
+[11/42] PASS             test_m27_s03_t003_ncr_capa_db.py: 1 passed, 1 warning in 5.15s
+[12/42] PASS             test_m27_s03_t004_gate_audit_db.py: 3 passed, 8 warnings in 6.26s
+[13/42] PASS             test_m27_s04_t002_cross_module_blocking_db.py: 1 passed, 1 warning in 5.03s
+[14/42] PASS             test_m31_s01_t001_api_client_registry.py: 4 passed, 77 warnings in 65.91s (0:01:05)
+[15/42] PASS             test_m31_s01_t002_credential_lifecycle.py: 2 passed, 79 warnings in 64.66s (0:01:04)
+[16/42] PASS             test_m31_s01_t003_scope_rate_policy.py: 2 passed, 83 warnings in 16.16s
+[17/42] PASS             test_m31_s01_t004_partner_audit_usage.py: 2 passed, 80 warnings in 17.63s
+[18/42] PASS             test_m31_s02_t002_event_schema_governance_db.py: 4 passed, 76 warnings in 13.65s
+[19/42] PASS             test_m31_s02_t003_event_idempotency_db.py: 3 passed, 76 warnings in 13.51s
+[20/42] PASS             test_m31_s02_t004_transactional_outbox_db.py: 2 passed, 76 warnings in 13.55s
+[21/42] PASS             test_m31_s03_t003_dead_letter_replay_db.py: 3 passed, 1 warning in 5.36s
+[22/42] PASS             test_m31_s03_t004_webhook_secret_rotation_db.py: 2 passed, 1 warning in 5.37s
+[23/42] PASS             test_m31_s04_t003_failure_replay_idempotency_db.py: 2 passed, 1 warning in 7.48s
+[24/42] PASS             test_m34_s01_t001_sourcing_event.py: 11 passed, 1 warning in 112.83s (0:01:52)
+[25/42] PASS             test_m34_s01_t002_rfq_bids.py: 3 passed, 1 warning in 6.90s
+[26/42] PASS             test_m34_s01_t003_rfq_evaluation_matrix.py: 4 passed, 1 warning in 6.18s
+[27/42] PASS             test_m34_s01_t004_rfq_award_approval.py: 3 passed, 1 warning in 6.41s
+[28/42] PASS             test_m34_s02_t001_bpa_governance.py: 3 passed, 1 warning in 6.69s
+[29/42] PASS             test_m34_s02_t002_bpa_price_breaks.py: 3 passed, 1 warning in 6.66s
+[30/42] PASS             test_m34_s02_t003_bpa_release_orders.py: 3 passed, 1 warning in 6.23s
+[31/42] PASS             test_m34_s02_t004_contract_consumption.py: 2 passed, 2 warnings in 7.09s
+[32/42] PASS             test_m34_s03_t003_supplier_governance_db.py: 2 passed, 1 warning in 5.26s
+[33/42] PASS             test_m34_s03_t004_supplier_capa_db.py: 2 passed, 8 warnings in 5.86s
+[34/42] PASS             test_m34_s04_t001_invoice_match_db.py: 5 passed, 16 warnings in 6.92s
+[35/42] PASS             test_m34_s04_t002_tolerance_exception_db.py: 7 passed, 19 warnings in 8.35s
+[36/42] PASS             test_m34_s04_t003_landed_cost_linkage_db.py: 5 passed, 1 warning in 7.85s
+[37/42] PASS             test_m34_s04_t004_purchase_invoice_posting_db.py: 9 passed, 13 warnings in 9.70s
+[38/42] PASS             test_m34_s05_t001_sourcing_workflow_db.py: 2 passed, 76 warnings in 18.45s
+[39/42] PASS             test_m34_s05_t002_supplier_scorecard_db.py: 2 passed, 76 warnings in 16.81s
+[40/42] PASS             test_m34_s05_t003_three_way_finance_workflow_db.py: 1 passed, 79 warnings in 18.94s
+[41/42] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed, 2 warnings in 92.85s (0:01:32)
+[42/42] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 131 warnings in 181.70s (0:03:01)
+TOTAL files=42 PASS=42
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261129_035912.md
