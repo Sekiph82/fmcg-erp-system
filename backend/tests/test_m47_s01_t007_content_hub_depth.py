@@ -6,6 +6,7 @@ mock → DRAFT creative the DAM refuses until approved); one-to-many remix insid
 bundles (export live pages → dry run → import as drafts into another site key); video poster + trim with ffmpeg
 (NOT_AVAILABLE when missing; a real run on a generated clip when ffmpeg is installed). Synthetic POVU data only.
 """
+from fastapi.routing import iter_route_contexts
 import io
 import json
 import os
@@ -47,7 +48,7 @@ def _png() -> bytes:
 
 def _mount_poster_public():
     from app.main import app
-    if not any(getattr(r, "path", "") == "/api/v1/public/cms/media/{media_id}/poster" for r in app.routes):
+    if not any(getattr(r, "path", "") == "/api/v1/public/cms/media/{media_id}/poster" for r in iter_route_contexts(app.routes)):
         from app.api.v1.endpoints.cms_poster_public import router   # the coordinator registers it in module_registry
         app.include_router(router, prefix="/api/v1/public/cms")
 

@@ -45,7 +45,7 @@ async def create_template(
     return await svc.create_template(db, payload, user_id=None)
 
 
-@router.get("/{template_id}", response_model=SubscriptionTemplateOut)
+@router.get("/{template_id:uuid}", response_model=SubscriptionTemplateOut)
 async def get_template(template_id: UUID, db: AsyncSession = Depends(get_db)):
     t = await svc.get_template(db, template_id)
     if not t:
@@ -53,7 +53,7 @@ async def get_template(template_id: UUID, db: AsyncSession = Depends(get_db)):
     return t
 
 
-@router.patch("/{template_id}", response_model=SubscriptionTemplateOut)
+@router.patch("/{template_id:uuid}", response_model=SubscriptionTemplateOut)
 async def update_template(
     template_id: UUID,
     payload: SubscriptionTemplateUpdate,
@@ -67,7 +67,7 @@ async def update_template(
 
 # ── Status transitions ────────────────────────────────────────────────────────
 
-@router.post("/{template_id}/activate", response_model=SubscriptionTemplateOut)
+@router.post("/{template_id:uuid}/activate", response_model=SubscriptionTemplateOut)
 async def activate(template_id: UUID, db: AsyncSession = Depends(get_db)):
     t = await svc.get_template(db, template_id)
     if not t:
@@ -75,7 +75,7 @@ async def activate(template_id: UUID, db: AsyncSession = Depends(get_db)):
     return await svc.activate_template(db, t, user_id=None)
 
 
-@router.post("/{template_id}/cancel", response_model=SubscriptionTemplateOut)
+@router.post("/{template_id:uuid}/cancel", response_model=SubscriptionTemplateOut)
 async def cancel(template_id: UUID, db: AsyncSession = Depends(get_db)):
     t = await svc.get_template(db, template_id)
     if not t:
@@ -83,7 +83,7 @@ async def cancel(template_id: UUID, db: AsyncSession = Depends(get_db)):
     return await svc.cancel_template(db, t)
 
 
-@router.post("/{template_id}/archive", response_model=SubscriptionTemplateOut)
+@router.post("/{template_id:uuid}/archive", response_model=SubscriptionTemplateOut)
 async def archive(template_id: UUID, db: AsyncSession = Depends(get_db)):
     t = await svc.get_template(db, template_id)
     if not t:
@@ -93,7 +93,7 @@ async def archive(template_id: UUID, db: AsyncSession = Depends(get_db)):
 
 # ── Pause / Skip / Resume ─────────────────────────────────────────────────────
 
-@router.post("/{template_id}/pause", response_model=PauseSkipOut, status_code=201)
+@router.post("/{template_id:uuid}/pause", response_model=PauseSkipOut, status_code=201)
 async def pause(
     template_id: UUID,
     payload: PauseSkipCreate,
@@ -105,7 +105,7 @@ async def pause(
     return await svc.add_pause_skip(db, t, payload, user_id=None)
 
 
-@router.post("/{template_id}/skip-cycle", response_model=PauseSkipOut, status_code=201)
+@router.post("/{template_id:uuid}/skip-cycle", response_model=PauseSkipOut, status_code=201)
 async def skip_cycle(
     template_id: UUID,
     payload: PauseSkipCreate,
@@ -119,7 +119,7 @@ async def skip_cycle(
     return await svc.add_pause_skip(db, t, payload, user_id=None)
 
 
-@router.post("/{template_id}/resume", response_model=PauseSkipOut, status_code=201)
+@router.post("/{template_id:uuid}/resume", response_model=PauseSkipOut, status_code=201)
 async def resume(
     template_id: UUID,
     payload: PauseSkipCreate,
@@ -132,14 +132,14 @@ async def resume(
     return await svc.add_pause_skip(db, t, payload, user_id=None)
 
 
-@router.get("/{template_id}/pause-history", response_model=List[PauseSkipOut])
+@router.get("/{template_id:uuid}/pause-history", response_model=List[PauseSkipOut])
 async def pause_history(template_id: UUID, db: AsyncSession = Depends(get_db)):
     return await svc.list_pause_skips(db, template_id)
 
 
 # ── Order Generation ──────────────────────────────────────────────────────────
 
-@router.post("/{template_id}/generate-now", response_model=GenerationLogOut, status_code=201)
+@router.post("/{template_id:uuid}/generate-now", response_model=GenerationLogOut, status_code=201)
 async def generate_now(
     template_id: UUID,
     req: Optional[GenerateNowRequest] = None,
@@ -152,7 +152,7 @@ async def generate_now(
     return await svc.generate_order(db, t, target, req, user_id=None, system_initiated=False)
 
 
-@router.get("/{template_id}/generation-log", response_model=List[GenerationLogOut])
+@router.get("/{template_id:uuid}/generation-log", response_model=List[GenerationLogOut])
 async def generation_log(
     template_id: UUID,
     skip: int = 0,
@@ -277,7 +277,7 @@ async def billing_pending(db: AsyncSession = Depends(get_db)):
     return pending
 
 
-@router.post("/{template_id}/billing/generate-invoice")
+@router.post("/{template_id:uuid}/billing/generate-invoice")
 async def generate_invoice_from_subscription(
     template_id: UUID,
     body: dict,

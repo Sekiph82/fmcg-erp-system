@@ -2,6 +2,7 @@
 
 Personas log in over httpx ASGITransport; synthetic POVU data only.
 """
+from fastapi.routing import iter_route_contexts
 import os
 import uuid
 
@@ -23,7 +24,7 @@ async def _dispose_engine():
 def client():
     from app.api.v1.endpoints.cms_layout import router
     from app.main import app
-    if not any(getattr(r, "path", "").startswith("/api/v1/cms-layout") for r in app.routes):
+    if not any(getattr(r, "path", "").startswith("/api/v1/cms-layout") for r in iter_route_contexts(app.routes)):
         app.include_router(router, prefix="/api/v1/cms-layout")      # until module_registry carries the route
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://erp.test")
 

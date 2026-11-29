@@ -190,7 +190,7 @@ async def forecast_accuracy(
     ]
 
 
-@router.get("/forecasts/{forecast_id}", response_model=ForecastOut)
+@router.get("/forecasts/{forecast_id:uuid}", response_model=ForecastOut)
 async def get_forecast(
     forecast_id: UUID,
     db: AsyncSession = Depends(get_db),
@@ -203,7 +203,7 @@ async def get_forecast(
     return _map_forecast_out(f, product)
 
 
-@router.patch("/forecasts/{forecast_id}/approve", response_model=ForecastOut)
+@router.patch("/forecasts/{forecast_id:uuid}/approve", response_model=ForecastOut)
 async def approve_forecast(
     forecast_id: UUID,
     db: AsyncSession = Depends(get_db),
@@ -222,7 +222,7 @@ async def approve_forecast(
     return _map_forecast_out(f, product)
 
 
-@router.patch("/forecasts/{forecast_id}/lines/{line_id}", response_model=ForecastLineOut)
+@router.patch("/forecasts/{forecast_id:uuid}/lines/{line_id}", response_model=ForecastLineOut)
 async def override_forecast_line(
     forecast_id: UUID,
     line_id:     UUID,
@@ -266,7 +266,7 @@ async def override_forecast_line(
     )
 
 
-@router.get("/forecasts/{forecast_id}/override-log")
+@router.get("/forecasts/{forecast_id:uuid}/override-log")
 async def get_override_log(
     forecast_id: UUID,
     db: AsyncSession = Depends(get_db),
@@ -293,7 +293,7 @@ async def get_override_log(
     ]
 
 
-@router.post("/forecasts/{forecast_id}/backfill", response_model=dict)
+@router.post("/forecasts/{forecast_id:uuid}/backfill", response_model=dict)
 async def backfill_forecast_actuals(
     forecast_id: UUID,
     db: AsyncSession = Depends(get_db),

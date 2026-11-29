@@ -42,7 +42,7 @@ COMPANY_OWNED: set[str] = set()
 def _walk(router, prefix, inherited):
     for item in router.routes:
         if isinstance(item, APIRoute):
-            yield prefix + item.path, item, inherited
+            yield re.sub(r"\{(\w+):uuid\}", r"{\1}", prefix + item.path), item, inherited   # {x:uuid} is the same reviewed route as {x}
         elif hasattr(item, "original_router"):
             ctx = item.include_context
             deps = [d.dependency for d in (ctx.dependencies or [])]

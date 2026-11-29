@@ -44,7 +44,7 @@ async def create_contract(payload: ContractCreate, db: AsyncSession = Depends(ge
     return await svc.create_contract(db, payload, user_id=None)
 
 
-@router.get("/{contract_id}", response_model=ContractOut)
+@router.get("/{contract_id:uuid}", response_model=ContractOut)
 async def get_contract(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -52,7 +52,7 @@ async def get_contract(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     return c
 
 
-@router.patch("/{contract_id}", response_model=ContractOut)
+@router.patch("/{contract_id:uuid}", response_model=ContractOut)
 async def update_contract(contract_id: UUID, payload: ContractUpdate, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -62,7 +62,7 @@ async def update_contract(contract_id: UUID, payload: ContractUpdate, db: AsyncS
 
 # ── Lifecycle transitions ─────────────────────────────────────────────────────
 
-@router.post("/{contract_id}/submit", response_model=ContractOut)
+@router.post("/{contract_id:uuid}/submit", response_model=ContractOut)
 async def submit(contract_id: UUID, payload: ApprovalCreate, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -70,7 +70,7 @@ async def submit(contract_id: UUID, payload: ApprovalCreate, db: AsyncSession = 
     return await svc.submit_for_approval(db, c, user_id=None, comments=payload.comments)
 
 
-@router.post("/{contract_id}/approve", response_model=ContractOut)
+@router.post("/{contract_id:uuid}/approve", response_model=ContractOut)
 async def approve(contract_id: UUID, payload: ApprovalCreate, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -78,7 +78,7 @@ async def approve(contract_id: UUID, payload: ApprovalCreate, db: AsyncSession =
     return await svc.approve_contract(db, c, user_id=None, comments=payload.comments)
 
 
-@router.post("/{contract_id}/reject", response_model=ContractOut)
+@router.post("/{contract_id:uuid}/reject", response_model=ContractOut)
 async def reject(contract_id: UUID, payload: ApprovalCreate, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -86,7 +86,7 @@ async def reject(contract_id: UUID, payload: ApprovalCreate, db: AsyncSession = 
     return await svc.reject_contract(db, c, user_id=None, comments=payload.comments)
 
 
-@router.post("/{contract_id}/activate", response_model=ContractOut)
+@router.post("/{contract_id:uuid}/activate", response_model=ContractOut)
 async def activate(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -94,7 +94,7 @@ async def activate(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     return await svc.activate_contract(db, c, user_id=None)
 
 
-@router.post("/{contract_id}/terminate", response_model=ContractOut)
+@router.post("/{contract_id:uuid}/terminate", response_model=ContractOut)
 async def terminate(contract_id: UUID, payload: TerminateRequest, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -102,7 +102,7 @@ async def terminate(contract_id: UUID, payload: TerminateRequest, db: AsyncSessi
     return await svc.terminate_contract(db, c, payload, user_id=None)
 
 
-@router.post("/{contract_id}/archive", response_model=ContractOut)
+@router.post("/{contract_id:uuid}/archive", response_model=ContractOut)
 async def archive(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -112,7 +112,7 @@ async def archive(contract_id: UUID, db: AsyncSession = Depends(get_db)):
 
 # ── Terms ─────────────────────────────────────────────────────────────────────
 
-@router.post("/{contract_id}/terms", response_model=ContractTermOut, status_code=201)
+@router.post("/{contract_id:uuid}/terms", response_model=ContractTermOut, status_code=201)
 async def add_term(contract_id: UUID, payload: ContractTermCreate, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -129,7 +129,7 @@ async def delete_term(term_id: UUID, db: AsyncSession = Depends(get_db)):
 
 # ── Rebates ───────────────────────────────────────────────────────────────────
 
-@router.post("/{contract_id}/rebates", response_model=ContractRebateOut, status_code=201)
+@router.post("/{contract_id:uuid}/rebates", response_model=ContractRebateOut, status_code=201)
 async def add_rebate(contract_id: UUID, payload: ContractRebateCreate, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -139,12 +139,12 @@ async def add_rebate(contract_id: UUID, payload: ContractRebateCreate, db: Async
 
 # ── Performance ───────────────────────────────────────────────────────────────
 
-@router.get("/{contract_id}/performance", response_model=List[PerformanceOut])
+@router.get("/{contract_id:uuid}/performance", response_model=List[PerformanceOut])
 async def list_performance(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     return await svc.list_performance(db, contract_id)
 
 
-@router.post("/{contract_id}/performance", response_model=PerformanceOut, status_code=201)
+@router.post("/{contract_id:uuid}/performance", response_model=PerformanceOut, status_code=201)
 async def upsert_performance(contract_id: UUID, payload: PerformanceCreate, db: AsyncSession = Depends(get_db)):
     c = await svc.get_contract(db, contract_id)
     if not c:
@@ -154,12 +154,12 @@ async def upsert_performance(contract_id: UUID, payload: PerformanceCreate, db: 
 
 # ── History ───────────────────────────────────────────────────────────────────
 
-@router.get("/{contract_id}/history", response_model=List[VersionOut])
+@router.get("/{contract_id:uuid}/history", response_model=List[VersionOut])
 async def get_history(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     return await svc.get_versions(db, contract_id)
 
 
-@router.get("/{contract_id}/approvals", response_model=List[ApprovalOut])
+@router.get("/{contract_id:uuid}/approvals", response_model=List[ApprovalOut])
 async def get_approvals(contract_id: UUID, db: AsyncSession = Depends(get_db)):
     return await svc.get_approvals(db, contract_id)
 

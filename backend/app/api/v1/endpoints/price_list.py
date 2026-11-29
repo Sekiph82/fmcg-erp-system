@@ -49,7 +49,7 @@ async def pending_approval(db: AsyncSession = Depends(get_db)):
     return await svc.list_pending_approvals(db)
 
 
-@router.get("/{header_id}", response_model=PLHeaderOut)
+@router.get("/{header_id:uuid}", response_model=PLHeaderOut)
 async def get_header(header_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     hdr = await svc.get_header(db, header_id)
     if not hdr:
@@ -57,7 +57,7 @@ async def get_header(header_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     return hdr
 
 
-@router.put("/{header_id}", response_model=PLHeaderOut)
+@router.put("/{header_id:uuid}", response_model=PLHeaderOut)
 async def update_header(
     header_id: uuid.UUID,
     payload: PLHeaderUpdate,
@@ -72,7 +72,7 @@ async def update_header(
     return hdr
 
 
-@router.post("/{header_id}/submit", response_model=PLHeaderOut)
+@router.post("/{header_id:uuid}/submit", response_model=PLHeaderOut)
 async def submit_for_approval(header_id: uuid.UUID, payload: PLApprovalSubmit, db: AsyncSession = Depends(get_db)):
     hdr = await svc.submit_for_approval(db, header_id, payload)
     if not hdr:
@@ -82,7 +82,7 @@ async def submit_for_approval(header_id: uuid.UUID, payload: PLApprovalSubmit, d
     return hdr
 
 
-@router.post("/{header_id}/approve", response_model=PLHeaderOut)
+@router.post("/{header_id:uuid}/approve", response_model=PLHeaderOut)
 async def review_approval(header_id: uuid.UUID, payload: PLApprovalReview, db: AsyncSession = Depends(get_db)):
     hdr = await svc.review_approval(db, header_id, payload)
     if not hdr:
@@ -92,7 +92,7 @@ async def review_approval(header_id: uuid.UUID, payload: PLApprovalReview, db: A
     return hdr
 
 
-@router.post("/{header_id}/activate", response_model=PLHeaderOut)
+@router.post("/{header_id:uuid}/activate", response_model=PLHeaderOut)
 async def activate(header_id: uuid.UUID, activated_by: str = Query("system"), db: AsyncSession = Depends(get_db)):
     hdr = await svc.activate_header(db, header_id, activated_by=activated_by)
     if not hdr:
@@ -102,7 +102,7 @@ async def activate(header_id: uuid.UUID, activated_by: str = Query("system"), db
     return hdr
 
 
-@router.post("/{header_id}/archive", response_model=PLHeaderOut)
+@router.post("/{header_id:uuid}/archive", response_model=PLHeaderOut)
 async def archive(header_id: uuid.UUID, archived_by: str = Query("system"), db: AsyncSession = Depends(get_db)):
     hdr = await svc.archive_header(db, header_id, archived_by=archived_by)
     if not hdr:
@@ -112,24 +112,24 @@ async def archive(header_id: uuid.UUID, archived_by: str = Query("system"), db: 
     return hdr
 
 
-@router.get("/{header_id}/history", response_model=List[PLChangeHistoryOut])
+@router.get("/{header_id:uuid}/history", response_model=List[PLChangeHistoryOut])
 async def get_history(header_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     return await svc.list_change_history(db, header_id)
 
 
-@router.get("/{header_id}/approvals", response_model=List[PLApprovalOut])
+@router.get("/{header_id:uuid}/approvals", response_model=List[PLApprovalOut])
 async def get_approvals(header_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     return await svc.list_approval_history(db, header_id)
 
 
 # ── Lines ──────────────────────────────────────────────────────────────────────
 
-@router.get("/{header_id}/lines", response_model=List[PLLineOut])
+@router.get("/{header_id:uuid}/lines", response_model=List[PLLineOut])
 async def list_lines(header_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     return await svc.list_lines(db, header_id)
 
 
-@router.post("/{header_id}/lines", response_model=PLLineOut)
+@router.post("/{header_id:uuid}/lines", response_model=PLLineOut)
 async def add_line(
     header_id: uuid.UUID,
     payload: PLLineCreate,
@@ -177,12 +177,12 @@ async def add_tier(line_id: uuid.UUID, payload: PLTierCreate, db: AsyncSession =
 
 # ── Assignments ────────────────────────────────────────────────────────────────
 
-@router.get("/{header_id}/assignments", response_model=List[PLAssignmentOut])
+@router.get("/{header_id:uuid}/assignments", response_model=List[PLAssignmentOut])
 async def list_assignments(header_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     return await svc.list_assignments(db, header_id)
 
 
-@router.post("/{header_id}/assignments", response_model=PLAssignmentOut)
+@router.post("/{header_id:uuid}/assignments", response_model=PLAssignmentOut)
 async def add_assignment(header_id: uuid.UUID, payload: PLAssignmentCreate, db: AsyncSession = Depends(get_db)):
     asn = await svc.add_assignment(db, header_id, payload)
     await db.commit()

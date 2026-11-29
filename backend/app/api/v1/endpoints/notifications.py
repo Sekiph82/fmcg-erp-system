@@ -63,7 +63,7 @@ async def my_unread_count(db: AsyncSession = Depends(get_db), user=Depends(get_c
     return {"unread_count": await svc.get_unread_count(db, str(user.id))}
 
 
-@router.post("/me/{notification_id}/read", response_model=NotificationOut)
+@router.post("/me/{notification_id:uuid}/read", response_model=NotificationOut)
 async def my_mark_read(notification_id: UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     obj = await svc.get_notification(db, notification_id)
     if not obj or obj.user_id != str(user.id):
@@ -83,7 +83,7 @@ async def unread_count(user_id: str, db: AsyncSession = Depends(get_db)):
     return {"user_id": user_id, "unread_count": count}
 
 
-@router.get("/{notification_id}", response_model=NotificationOut,
+@router.get("/{notification_id:uuid}", response_model=NotificationOut,
             dependencies=[Depends(require_permission("notifications", "view"))])
 async def get_notification(notification_id: UUID, db: AsyncSession = Depends(get_db)):
     obj = await svc.get_notification(db, notification_id)
@@ -92,7 +92,7 @@ async def get_notification(notification_id: UUID, db: AsyncSession = Depends(get
     return obj
 
 
-@router.patch("/{notification_id}/read", response_model=NotificationOut,
+@router.patch("/{notification_id:uuid}/read", response_model=NotificationOut,
               dependencies=[Depends(require_permission("notifications", "manage"))])
 async def mark_read(notification_id: UUID, db: AsyncSession = Depends(get_db)):
     obj = await svc.mark_read(db, notification_id)
@@ -108,7 +108,7 @@ async def mark_all_read(user_id: str, db: AsyncSession = Depends(get_db)):
     return {"marked_read": count}
 
 
-@router.delete("/{notification_id}", status_code=204,
+@router.delete("/{notification_id:uuid}", status_code=204,
                dependencies=[Depends(require_permission("notifications", "manage"))])
 async def delete_notification(notification_id: UUID, db: AsyncSession = Depends(get_db)):
     ok = await svc.delete_notification(db, notification_id)

@@ -150,7 +150,6 @@ async def ticket_panel(tid: uuid.UUID, db: AsyncSession = Depends(get_db), curre
             "qa": [{"reviewer": q.reviewer, "scores": q.scores, "total": q.total, "notes": q.notes} for q in qa]}
 
 
-@router.post("/tickets/{tid}/{action}")
 async def sla_action(tid: uuid.UUID, action: Literal["pause", "resume", "route"], db: AsyncSession = Depends(get_db),
                      current_user=Depends(get_current_user)):
     await _edit(db, current_user)
@@ -218,6 +217,10 @@ async def qa(tid: uuid.UUID, body: QAIn, db: AsyncSession = Depends(get_db), cur
                     total=round(sum(sc.values()) / len(sc), 2), notes=body.notes))
     await db.commit()
     return {"ok": True}
+
+
+# registered after /qa so the generic {action} route cannot swallow it
+router.add_api_route("/tickets/{tid}/{action}", sla_action, methods=["POST"])
 
 
 class ViewIn(BaseModel):

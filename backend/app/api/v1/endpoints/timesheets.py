@@ -43,7 +43,7 @@ async def list_timesheets(
     return await svc.list_timesheets(db, employee_id, status, period_start, department_id)
 
 
-@router.get("/{timesheet_id}", response_model=TimesheetOut)
+@router.get("/{timesheet_id:uuid}", response_model=TimesheetOut)
 async def get_timesheet(timesheet_id: UUID, db: AsyncSession = Depends(get_db)):
     obj = await svc.get_timesheet(db, timesheet_id)
     if not obj:
@@ -51,7 +51,7 @@ async def get_timesheet(timesheet_id: UUID, db: AsyncSession = Depends(get_db)):
     return obj
 
 
-@router.post("/{timesheet_id}/submit", response_model=TimesheetOut,
+@router.post("/{timesheet_id:uuid}/submit", response_model=TimesheetOut,
              dependencies=[Depends(require_permission("hr", "edit"))])
 async def submit(timesheet_id: UUID, data: TimesheetSubmit, db: AsyncSession = Depends(get_db)):
     obj = await svc.submit_timesheet(db, timesheet_id, data)
@@ -60,7 +60,7 @@ async def submit(timesheet_id: UUID, data: TimesheetSubmit, db: AsyncSession = D
     return obj
 
 
-@router.post("/{timesheet_id}/approve", response_model=TimesheetOut,
+@router.post("/{timesheet_id:uuid}/approve", response_model=TimesheetOut,
              dependencies=[Depends(require_permission("hr", "approve"))])
 async def approve(timesheet_id: UUID, data: TimesheetApprove, db: AsyncSession = Depends(get_db),
                   current_user=Depends(get_current_user)):
@@ -72,7 +72,7 @@ async def approve(timesheet_id: UUID, data: TimesheetApprove, db: AsyncSession =
     return obj
 
 
-@router.post("/{timesheet_id}/reject", response_model=TimesheetOut,
+@router.post("/{timesheet_id:uuid}/reject", response_model=TimesheetOut,
              dependencies=[Depends(require_permission("hr", "approve"))])
 async def reject(timesheet_id: UUID, data: TimesheetReject, db: AsyncSession = Depends(get_db),
                  current_user=Depends(get_current_user)):
@@ -84,7 +84,7 @@ async def reject(timesheet_id: UUID, data: TimesheetReject, db: AsyncSession = D
     return obj
 
 
-@router.post("/{timesheet_id}/finalize", response_model=TimesheetOut,
+@router.post("/{timesheet_id:uuid}/finalize", response_model=TimesheetOut,
              dependencies=[Depends(require_permission("hr", "approve"))])
 async def finalize(timesheet_id: UUID, data: TimesheetFinalize, db: AsyncSession = Depends(get_db)):
     obj = await svc.finalize_timesheet(db, timesheet_id, data)
@@ -95,7 +95,7 @@ async def finalize(timesheet_id: UUID, data: TimesheetFinalize, db: AsyncSession
 
 # ── Lines ─────────────────────────────────────────────────────────────────────
 
-@router.post("/{timesheet_id}/lines", response_model=TimesheetLineOut, status_code=201,
+@router.post("/{timesheet_id:uuid}/lines", response_model=TimesheetLineOut, status_code=201,
              dependencies=[Depends(require_permission("hr", "edit"))])
 async def add_line(timesheet_id: UUID, data: TimesheetLineCreate, db: AsyncSession = Depends(get_db)):
     try:
@@ -124,7 +124,7 @@ async def delete_line(line_id: UUID, db: AsyncSession = Depends(get_db)):
         raise HTTPException(404, "Line not found")
 
 
-@router.post("/{timesheet_id}/auto-fill",
+@router.post("/{timesheet_id:uuid}/auto-fill",
              dependencies=[Depends(require_permission("hr", "edit"))])
 async def auto_fill(timesheet_id: UUID, attendance_hours: List[dict], db: AsyncSession = Depends(get_db)):
     count = await svc.auto_fill_from_attendance(db, timesheet_id, attendance_hours)

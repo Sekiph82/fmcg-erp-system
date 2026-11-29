@@ -304,7 +304,7 @@ async def list_operators(active_only: bool = True, db: AsyncSession = Depends(ge
     return await svc.list_operators(db, active_only)
 
 
-@router.get("/operators/{op_id}", response_model=OperatorProfileOut)
+@router.get("/operators/{op_id:uuid}", response_model=OperatorProfileOut)
 async def get_operator(op_id: UUID, db: AsyncSession = Depends(get_db)):
     op = await svc.get_operator(db, op_id)
     if not op:
@@ -312,12 +312,12 @@ async def get_operator(op_id: UUID, db: AsyncSession = Depends(get_db)):
     return op
 
 
-@router.get("/operators/{op_id}/performance", response_model=List[LaborTimeOut])
+@router.get("/operators/{op_id:uuid}/performance", response_model=List[LaborTimeOut])
 async def get_operator_performance(op_id: UUID, limit: int = 50, db: AsyncSession = Depends(get_db)):
     return await svc.list_labor_logs(db, operator_id=op_id, limit=limit)
 
 
-@router.get("/operators/{op_id}/productivity", response_model=OperatorProductivityOut)
+@router.get("/operators/{op_id:uuid}/productivity", response_model=OperatorProductivityOut)
 async def get_operator_productivity(
     op_id: UUID,
     date_from: Optional[date] = None,

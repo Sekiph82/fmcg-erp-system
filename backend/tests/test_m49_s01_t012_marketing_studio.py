@@ -1,6 +1,7 @@
 """M49.S01.T012 Integrated Marketing Studio: brief -> approved creative -> audience -> ads / social / e-mail linked from
 their own modules (local submission only) -> budget against the finance cap -> analytics with ERP order attribution.
 Synthetic POVU data. Needs the disposable PostgreSQL: M49_DB=1."""
+from fastapi.routing import iter_route_contexts
 import importlib
 import uuid
 from datetime import date, datetime, timezone
@@ -19,7 +20,7 @@ API = "/api/v1/marketing-studio"
 def _mount():
     from app.main import app
     mount()
-    if not any(getattr(r, "path", "").startswith(API) for r in app.routes):
+    if not any(getattr(r, "path", "").startswith(API) for r in iter_route_contexts(app.routes)):
         app.include_router(importlib.import_module("app.api.v1.endpoints.marketing_studio").router, prefix=API)
 
 

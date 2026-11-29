@@ -101,7 +101,7 @@ async def list_boms(
     return await svc.list_boms(db, bom_type, lifecycle, product_id)
 
 
-@router.get("/{bom_id}", response_model=BOMOut)
+@router.get("/{bom_id:uuid}", response_model=BOMOut)
 async def get_bom(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depends(require_permission("bom", "view"))):
     bom = await svc.get_bom(db, bom_id)
     if not bom:
@@ -109,7 +109,7 @@ async def get_bom(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depends(re
     return bom
 
 
-@router.patch("/{bom_id}", response_model=BOMSummary)
+@router.patch("/{bom_id:uuid}", response_model=BOMSummary)
 async def update_bom(
     bom_id: UUID,
     body: BOMUpdate,
@@ -125,7 +125,7 @@ async def update_bom(
     return updated
 
 
-@router.post("/{bom_id}/clone", response_model=BOMSummary)
+@router.post("/{bom_id:uuid}/clone", response_model=BOMSummary)
 async def clone_bom(
     bom_id: UUID,
     new_version: str = Query(
@@ -146,7 +146,7 @@ async def clone_bom(
     return cloned
 
 
-@router.post("/{bom_id}/advance", response_model=BOMSummary)
+@router.post("/{bom_id:uuid}/advance", response_model=BOMSummary)
 async def advance_lifecycle(
     bom_id: UUID,
     db: AsyncSession = Depends(get_db),
@@ -170,7 +170,7 @@ async def advance_lifecycle(
         raise HTTPException(400, str(e))
 
 
-@router.post("/{bom_id}/archive", response_model=BOMSummary)
+@router.post("/{bom_id:uuid}/archive", response_model=BOMSummary)
 async def archive_bom(
     bom_id: UUID,
     db: AsyncSession = Depends(get_db),
@@ -187,7 +187,7 @@ async def archive_bom(
 
 # ── BOM Lines ─────────────────────────────────────────────────────────────────
 
-@router.post("/{bom_id}/lines", response_model=BOMLineOut, status_code=201)
+@router.post("/{bom_id:uuid}/lines", response_model=BOMLineOut, status_code=201)
 async def add_line(
     bom_id: UUID,
     body: BOMLineCreate,
@@ -200,7 +200,7 @@ async def add_line(
     return line
 
 
-@router.get("/{bom_id}/lines", response_model=List[BOMLineOut])
+@router.get("/{bom_id:uuid}/lines", response_model=List[BOMLineOut])
 async def list_lines(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depends(require_permission("bom", "view"))):
     r = await db.execute(
         select(AdvancedBOMLine).where(AdvancedBOMLine.bom_id == bom_id).order_by(AdvancedBOMLine.line_no)
@@ -235,7 +235,7 @@ async def delete_line(line_id: UUID, db: AsyncSession = Depends(get_db), _=Depen
 
 # ── Explosion ─────────────────────────────────────────────────────────────────
 
-@router.get("/{bom_id}/explode", response_model=ExplosionResult)
+@router.get("/{bom_id:uuid}/explode", response_model=ExplosionResult)
 async def explode_bom(
     bom_id: UUID,
     target_qty: Optional[Decimal] = None,
@@ -256,7 +256,7 @@ async def explode_bom(
 
 # ── Batch Scaling ─────────────────────────────────────────────────────────────
 
-@router.post("/{bom_id}/scale", response_model=ScalingResult)
+@router.post("/{bom_id:uuid}/scale", response_model=ScalingResult)
 async def scale_bom(
     bom_id: UUID,
     body: ScalingRequest,
@@ -271,7 +271,7 @@ async def scale_bom(
 
 # ── Costing ───────────────────────────────────────────────────────────────────
 
-@router.get("/{bom_id}/costing", response_model=CostingResult)
+@router.get("/{bom_id:uuid}/costing", response_model=CostingResult)
 async def get_costing(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depends(require_permission("bom", "cost"))):
     try:
         result = await cost_svc.compute_bom_cost(db, bom_id)
@@ -283,7 +283,7 @@ async def get_costing(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depend
 
 # ── Version Comparison ────────────────────────────────────────────────────────
 
-@router.get("/{bom_id}/compare/{other_id}")
+@router.get("/{bom_id:uuid}/compare/{other_id}")
 async def compare_versions(
     bom_id: UUID,
     other_id: UUID,
@@ -295,7 +295,7 @@ async def compare_versions(
 
 # ── Compliance Summary ────────────────────────────────────────────────────────
 
-@router.get("/{bom_id}/compliance-summary", response_model=ComplianceSummary)
+@router.get("/{bom_id:uuid}/compliance-summary", response_model=ComplianceSummary)
 async def get_compliance_summary(
     bom_id: UUID,
     db: AsyncSession = Depends(get_db),
@@ -311,14 +311,14 @@ async def get_compliance_summary(
 
 # ── AI ─────────────────────────────────────────────────────────────────────────
 
-@router.post("/{bom_id}/run-ai")
+@router.post("/{bom_id:uuid}/run-ai")
 async def run_ai(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depends(require_permission("bom", "ai"))):
     result = await ai_svc.run_all_bom_ai(db, bom_id)
     await db.commit()
     return result
 
 
-@router.get("/{bom_id}/ai-recommendations", response_model=List[BOMAIRecOut])
+@router.get("/{bom_id:uuid}/ai-recommendations", response_model=List[BOMAIRecOut])
 async def list_ai_recs(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depends(require_permission("bom", "view"))):
     return await svc.list_ai_recs(db, bom_id)
 
@@ -341,7 +341,7 @@ async def action_ai_rec(
 
 # ── Yield Configs ─────────────────────────────────────────────────────────────
 
-@router.post("/{bom_id}/yield-configs", response_model=YieldConfigOut, status_code=201)
+@router.post("/{bom_id:uuid}/yield-configs", response_model=YieldConfigOut, status_code=201)
 async def add_yield_config(
     bom_id: UUID,
     body: YieldConfigCreate,
@@ -354,7 +354,7 @@ async def add_yield_config(
     return yc
 
 
-@router.get("/{bom_id}/yield-configs", response_model=List[YieldConfigOut])
+@router.get("/{bom_id:uuid}/yield-configs", response_model=List[YieldConfigOut])
 async def list_yield_configs(bom_id: UUID, db: AsyncSession = Depends(get_db), _=Depends(require_permission("bom", "view"))):
     return await svc.list_yield_configs(db, bom_id)
 

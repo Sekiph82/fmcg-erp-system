@@ -80,7 +80,6 @@ async def create_field(data: CustomFieldCreate, db: AsyncSession = Depends(get_d
         raise HTTPException(400, str(e))
 
 
-@router.get("/{custom_field_id}", response_model=CustomFieldOut)
 async def get_field(custom_field_id: str, db: AsyncSession = Depends(get_db)):
     f = await custom_fields_service.get_field(db, custom_field_id)
     if not f:
@@ -124,7 +123,6 @@ async def remove_option(option_id: str, db: AsyncSession = Depends(get_db)):
 
 # ── Values ────────────────────────────────────────────────────────────────────
 
-@router.get("/values/{entity_type}/{entity_id}", response_model=List[FieldValueOut])
 async def get_values(entity_type: str, entity_id: str, db: AsyncSession = Depends(get_db),
                      current_user=Depends(get_current_user)):
     from app.services import sensitive_service as sens
@@ -202,3 +200,8 @@ async def delete_workflow_rule(rule_id: str, db: AsyncSession = Depends(get_db))
         return {"ok": True}
     except ValueError as e:
         raise HTTPException(404, str(e))
+
+
+# generic GETs registered last so /workflow-rules and /values/{entity_type}/missing-required are reachable
+router.add_api_route("/values/{entity_type}/{entity_id}", get_values, methods=["GET"], response_model=List[FieldValueOut])
+router.add_api_route("/{custom_field_id}", get_field, methods=["GET"], response_model=CustomFieldOut)
