@@ -164,7 +164,7 @@ function CreateModal({ onClose }: { onClose: () => void }) {
   const { data: users = [] } = useQuery<UserShort[]>({
     queryKey: ["users-search", signerSearch],
     queryFn: async () => {
-      const res = await apiClient.get("/api/v1/users/", {
+      const res = await apiClient.get("/api/v1/users/lookup/directory", {   // colleagues of the active company (GET /users is for user administration)
         params: { search: signerSearch, limit: 20 },
       });
       return res.data.items ?? res.data;

@@ -56,6 +56,16 @@ class UserRead(UserBase):
     model_config = {"from_attributes": True}
 
 
+class UserDirectoryEntry(BaseModel):
+    """What a colleague picker may show: no roles, no flags."""
+    id: uuid.UUID
+    full_name: str
+    username: str
+    email: str
+
+    model_config = {"from_attributes": True}
+
+
 class UserReadShort(BaseModel):
     id: uuid.UUID
     email: str

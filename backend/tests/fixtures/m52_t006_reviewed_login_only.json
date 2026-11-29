@@ -82,6 +82,8 @@
 "GET /shared-mailboxes/{mailbox_id}/threads",
 "GET /shared-mailboxes/{mailbox_id}/threads/{thread_id}",
 "GET /sso/logout-url",
+"GET /users/lookup/directory",
+"GET /users/lookup/directory/{user_id}",
 "GET /users/me",
 "PATCH /calls/transcripts/{job_id}/segments/{index}",
 "PATCH /email/threads/{thread_id}/link",

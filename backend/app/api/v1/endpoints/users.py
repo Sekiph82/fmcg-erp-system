@@ -12,7 +12,7 @@ from app.crud import user as crud
 from app.services.company_users import ensure_manageable
 from app.crud import audit as audit_crud
 from app.schemas.access_control import AccessScopeAssignList, AccessScopeRead
-from app.schemas.user import UserCreate, UserUpdate, UserRead, UserReadShort, PasswordReset, RoleAssign
+from app.schemas.user import UserCreate, UserUpdate, UserRead, UserReadShort, UserDirectoryEntry, PasswordReset, RoleAssign
 from app.schemas.common import PaginatedResponse
 from app.models.audit_log import AuditEvent
 from app.models.role import AccessScope
@@ -27,6 +27,45 @@ def _ip(request: Request) -> Optional[str]:
 @router.get("/me", response_model=UserRead)
 async def read_me(current_user=Depends(get_current_user)):
     return current_user
+
+
+@router.get("/lookup/directory", response_model=PaginatedResponse[UserDirectoryEntry])
+async def user_directory(
+    search: Optional[str] = Query(None, max_length=100),
+    limit: int = Query(20, ge=1, le=50),
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Colleague picker (signers, assignees, routing): active staff of the caller's ACTIVE company, with name, username and work
+    e-mail only. Any signed-in staff user may read it; managing users stays with GET /users (users.view + company admin)."""
+    from sqlalchemy import func, or_
+    from app.models.company import UserCompanyAccess
+    from app.models.user import User
+    from app.services.company_users import active_company
+
+    cid = await active_company(db)
+    cond = [User.is_active.is_(True), User.id.in_(select(UserCompanyAccess.user_id).where(UserCompanyAccess.company_id == cid))]
+    if search and search.strip():
+        pattern = f"%{search.strip()}%"
+        cond.append(or_(User.full_name.ilike(pattern), User.username.ilike(pattern), User.email.ilike(pattern)))
+    total = (await db.execute(select(func.count(User.id)).where(*cond))).scalar_one()
+    rows = (await db.execute(select(User).where(*cond).order_by(User.full_name, User.username).limit(limit))).scalars().all()
+    return PaginatedResponse(total=total, page=1, page_size=limit, items=rows)
+
+
+@router.get("/lookup/directory/{user_id}", response_model=UserDirectoryEntry)
+async def user_directory_entry(user_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """One colleague of the active company (a picker showing the name of an id it already holds). 404 for anyone else."""
+    from app.models.company import UserCompanyAccess
+    from app.models.user import User
+    from app.services.company_users import active_company
+
+    cid = await active_company(db)
+    row = (await db.execute(select(User).where(User.id == user_id, User.is_active.is_(True), User.id.in_(
+        select(UserCompanyAccess.user_id).where(UserCompanyAccess.company_id == cid))))).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    return row
 
 
 @router.get(

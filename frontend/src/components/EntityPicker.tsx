@@ -21,7 +21,7 @@ const s = (v: unknown) => (v === null || v === undefined ? "" : String(v));
 export const ENTITY_KINDS = {
   customer: { url: "/api/v1/sales/customers", label: (r) => s(r.name), sub: (r) => s(r.code) },
   distributor: { url: "/api/v1/distributors", label: (r) => s(r.name ?? r.distributor_name), sub: (r) => s(r.code ?? r.distributor_code) },
-  user: { url: "/api/v1/users", label: (r) => s(r.full_name || r.username), sub: (r) => s(r.email) },
+  user: { url: "/api/v1/users/lookup/directory", label: (r) => s(r.full_name || r.username), sub: (r) => s(r.email) },
   employee: { url: "/api/v1/hr/employees", label: (r) => s(r.full_name), sub: (r) => s(r.employee_code) },
   invoice: { url: "/api/v1/sales/invoices", label: (r) => s(r.invoice_no), sub: (r) => `${s(r.customer_name)} · ${s(r.status)}` },
   sales_order: { url: "/api/v1/sales/orders", label: (r) => s(r.order_no), sub: (r) => `${s(r.customer_name)} · ${s(r.status)}` },
