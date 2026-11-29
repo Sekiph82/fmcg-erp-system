@@ -1,0 +1,30 @@
+# M52 FK-index migration checks, 2026-11-29T18:34:00+03:00
+## empty -> head (template m52_tmpl)
+version: 20261203_0094
+tables: 1020
+rls tables: 977
+m52fk indexes: 78
+## populated round trip: m51_tmpl (0081, seeded) -> head -> 0087 -> head, and head -> 0093 -> head
+NOTICE:  database "m52_mig" does not exist, skipping
+before (customers/products/users): 2/1/0
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0093 -> 20261203_0094, M52 perf: give back the foreign-key lookups that the multi-company re-keying took away.
+upgrade head -> 20261203_0094 counts 2/1/0 m52fk_idx 78
+INFO  [alembic.runtime.migration] Running downgrade 20261203_0094 -> 20261202_0093, M52 perf: give back the foreign-key lookups that the multi-company re-keying took away.
+downgrade 20261202_0093 -> 20261202_0093 counts 2/1/0 m52fk_idx 0
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0093 -> 20261203_0094, M52 perf: give back the foreign-key lookups that the multi-company re-keying took away.
+upgrade head -> 20261203_0094 counts 2/1/0 m52fk_idx 78
+INFO  [alembic.runtime.migration] Running downgrade 20261202_0088 -> 20261202_0087, M52.S01.T017: multi-company row-level tenancy.
+downgrade 20261202_0087 -> 20261202_0087 counts 2/1/0 m52fk_idx 0
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0093 -> 20261203_0094, M52 perf: give back the foreign-key lookups that the multi-company re-keying took away.
+upgrade head -> 20261203_0094 counts 2/1/0 m52fk_idx 77
+INFO  [alembic.runtime.migration] Running downgrade 20261202_0082 -> 20261201_0081, M52 reliability: central dead-letter store (m52_dead_letters) and its decision trail (m52_dead_letter_events).
+downgrade 20261201_0081 -> 20261201_0081 counts 2/1/0 m52fk_idx 0
+INFO  [alembic.runtime.migration] Running upgrade 20261202_0093 -> 20261203_0094, M52 perf: give back the foreign-key lookups that the multi-company re-keying took away.
+upgrade head -> 20261203_0094 counts 2/1/0 m52fk_idx 77
+null company_id rows in customers: 0
+## 77 instead of 78 above: cause and fix (2026-11-29)
+The missing index was mpesa_reversals(mpesa_transaction_id). The 0092 downgrade archives that table; on the way back up 0088 runs
+before the table exists and 0092 re-created it without re-keying its unique constraints, so they stayed global (and 0094 rightly
+skipped a column that already led an index). 0092 now calls convert_uniques. Re-run on a copy of m51_tmpl, after the fix:
+after 20261202_0087 leg: 20261203_0094 m52fk_idx 78 | UNIQUE (company_id, mpesa_transaction_id) ; UNIQUE (company_id, originator_conversation_id)
+after 20261201_0081 leg: 20261203_0094 m52fk_idx 78 | UNIQUE (company_id, mpesa_transaction_id) ; UNIQUE (company_id, originator_conversation_id)

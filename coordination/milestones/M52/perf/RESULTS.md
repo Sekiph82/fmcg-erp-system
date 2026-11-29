@@ -693,3 +693,29 @@ Verdicts:
 - **Integrity:** 28 of 28 checks passed after the three runs (506 successful writes all present).
 - Not a production claim: a measurement on the production-class server is still required before go-live (owner decision, open item).
 
+
+## Run 11 (2026-11-29): after migration 0094 (foreign-key indexes), one worker, AUTH_SNAPSHOT_TTL_S=10
+
+Cause of the `/analytics/sales` timeouts in runs 8-10: the multi-company re-keying turned unique keys such as so_lines(so_id, line_no) into
+(company_id, so_id, line_no), so 78 foreign-key columns no longer led any index and every "children of this parent" lookup scanned the whole table.
+Migration 20261203_0094 adds a plain index on each. The dashboard's SQL went from more than 240 s to about 0.5 s on this data set.
+
+| phase | users | requests | req/s | errors |
+|---|---|---|---|---|
+| nominal | 25 | 1432 | 31.8 | 0 |
+| peak | 100 | 2477 | 55.0 | 0 |
+| stress | 250 | 2436 | 54.1 | 1 (ReadError on GET /sales/orders/) |
+| recovery | 25 | 1445 | 32.1 | 0 |
+
+Nominal p95 (ms) against budget: list 756 / 500 FAIL, crm 707 / 600 FAIL, search 636 / 800, warehouse 645 / 1200, dashboard 493 / 1500,
+report 669 / 2500, sync 1177 / 1500, write 1131 / 800 FAIL. Full table: run_11_fkidx_snapshot_1worker.md.
+
+Verdicts:
+- **Error budget: met.** 0 errors at 25 and at 100 users; `GET /analytics/sales` had 0 errors in every phase (26-30 per phase before).
+- **Owner threshold for this machine at 25 users (p95 <= 1.5 s, reports <= 2.5 s, 0 errors): met** (highest p95 is sync, 1.18 s).
+- **Stricter per-class budgets at 25 users: 5 of 8 met**; list, crm and write p95 are over. Throughput is 31.8 req/s against 17.6 in run 9: the
+  dashboard no longer times out, so the same 25 users send almost twice the load at one worker (backend CPU max 86%), and the host was at 94-95% RAM.
+  Not comparable one-to-one with run 9; a four-worker run at this revision was not made.
+- **Peak (100 users):** 0 errors; dashboard and report inside budget, the other six classes over on one worker. Recovery: all classes inside budget.
+- Integrity checks were not re-run after this run.
+- Not a production claim: a measurement on the production-class server is still required before go-live (owner decision, open item).

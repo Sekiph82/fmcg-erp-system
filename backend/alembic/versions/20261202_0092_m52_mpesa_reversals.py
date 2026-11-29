@@ -18,6 +18,7 @@ def upgrade() -> None:
     bind = op.get_bind()
     Base.metadata.tables[TABLE].create(bind=bind, checkfirst=True)
     T.apply_tenant_table(bind, TABLE, T.ensure_default_company(bind))
+    T.convert_uniques(bind, TABLE)   # the table is new when 0088 ran before it existed (e.g. after a downgrade archived it)
 
 
 def downgrade() -> None:
