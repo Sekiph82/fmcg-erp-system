@@ -464,6 +464,14 @@ async def test_activity_touch_waiting_on_newer_commit_never_moves_activity_backw
         pair = await issue_auth_token_pair(db, user.id)
         await db.commit()
 
+    # M52 perf: activity written within the last ACTIVITY_WRITE_INTERVAL_S is not rewritten (no lock taken), so age this
+    # session's activity past the interval: the touch below must then take the locked write path this test is about.
+    from app.services.auth_refresh_tokens import ACTIVITY_WRITE_INTERVAL_S
+    async with AsyncSessionLocal() as db:
+        for row in (await db.scalars(select(AuthRefreshToken).where(AuthRefreshToken.family_id == pair.family_id))).all():
+            row.last_activity_at = datetime.now(timezone.utc) - timedelta(seconds=ACTIVITY_WRITE_INTERVAL_S + 60)
+        await db.commit()
+
     newer_activity = datetime.now(timezone.utc) + timedelta(minutes=2)
     try:
         async with AsyncSessionLocal() as lock_db:

@@ -38,6 +38,9 @@ def _token_hash(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
+ACTIVITY_WRITE_INTERVAL_S = 30   # how often a live session's last activity is written (see touch_refresh_family_activity)
+
+
 def _new_refresh_token() -> str:
     return secrets.token_urlsafe(48)
 
@@ -97,6 +100,18 @@ async def touch_refresh_family_activity(
     family_id: uuid.UUID,
 ) -> bool:
     """Record activity or revoke a family that exceeded the configured idle timeout."""
+    # M52 perf: activity is recorded at most every ACTIVITY_WRITE_INTERVAL_S. A session whose activity was written that
+    # recently is alive by definition, so one read answers the request: no lock, no UPDATE, no commit (this ran on EVERY
+    # authenticated request). Anything else (older activity, revoked, expired, idle) takes the locked path below, unchanged.
+    # Effect on the idle timeout: a session can end up to ACTIVITY_WRITE_INTERVAL_S earlier than the exact minute, never later.
+    recent = func.clock_timestamp() - func.make_interval(0, 0, 0, 0, 0, 0, ACTIVITY_WRITE_INTERVAL_S)
+    if await db.scalar(select(exists().where(
+        AuthRefreshToken.family_id == family_id,
+        AuthRefreshToken.revoked_at.is_(None),
+        AuthRefreshToken.expires_at > func.clock_timestamp(),
+        AuthRefreshToken.last_activity_at > recent,
+    ))):
+        return True
     await _lock_refresh_family(db, family_id)
     timeout = func.make_interval(0, 0, 0, 0, 0, settings.SESSION_INACTIVITY_TIMEOUT_MINUTES, 0)
     inactivity_cutoff = func.clock_timestamp() - timeout
