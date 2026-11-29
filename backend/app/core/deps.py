@@ -44,6 +44,23 @@ async def get_current_user(
         from app.services.auth_refresh_tokens import touch_refresh_family_activity
         if not await touch_refresh_family_activity(db, family_id):
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session has been revoked, inactive, or expired")
+    # M52 perf: for safe requests, reuse the user's loaded authorization data for a few seconds (core/auth_snapshot.py). The
+    # active flag and the session version are still read from the database on every request.
+    from app.core import auth_snapshot
+    snapshot_ttl = float(getattr(settings, "AUTH_SNAPSHOT_TTL_S", 0) or 0)
+    company_choice = (request.headers.get("x-company-id") or request.cookies.get("erp_company") or "") if snapshot_ttl > 0 else ""
+    use_snapshot = snapshot_ttl > 0 and getattr(request, "method", "") in ("GET", "HEAD") and not request.cookies.get("erp_imp")
+    if use_snapshot:
+        snap = auth_snapshot.get(user_id, company_choice)
+        if snap is not None:
+            row = (await db.execute(select(User.is_active, User.auth_session_version).where(User.id == uuid.UUID(user_id)))).one_or_none()
+            await db.commit()
+            if row is not None and row[0] and row[1] == snap.session_version == payload.get("usv", 0):
+                from app.core.tenant_context import current_company_id
+                current_company_id.set(snap.company_id)
+                _viewer_may(request, snap.user)
+                return snap.user
+            auth_snapshot.drop(user_id)   # deactivated, or the session version moved on: fall through to the full checks
     try:
         result = await db.execute(
             select(User)
@@ -86,9 +103,11 @@ async def get_current_user(
     if imp:   # M45.S01.T023 audited support session: act as the target user
         from app.services.impersonation_service import resolve
         user = await resolve(db, request, user, imp)
-    await activate_company(db, request, user)
+    company_id = await activate_company(db, request, user)
     _viewer_may(request, user)
     await db.commit()   # the company lookup is another read on the auth session: release its connection again
+    if use_snapshot:
+        auth_snapshot.put(user_id, company_choice, user.auth_session_version, user, company_id, snapshot_ttl)
     return user
 
 

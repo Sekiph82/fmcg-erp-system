@@ -151,6 +151,9 @@ class Settings(BaseSettings):
     # CRM outbound e-mail (M36): outbox delivery is off until explicitly enabled; queued mail then waits
     CRM_OUTBOUND_EMAIL_ENABLED: bool = False
     CRM_OUTBOUND_MAX_PER_TICK: int = 30            # delivery rate limit per 15 s worker tick
+    # Seconds a signed-in user's loaded roles/permissions may be reused for GET/HEAD requests (core/auth_snapshot.py). 0 = off.
+    # The active flag, the session version, the logout blocklist and the session family are still checked on every request.
+    AUTH_SNAPSHOT_TTL_S: float = 0
     PUBLIC_APP_URL: str = "http://localhost:3000"  # used in unsubscribe links
     # M48.S01.T022 unsubscribe / consent-confirmation link signing. Blank = SECRET_KEY (links already sent keep working).
     # To rotate: move the old value (or the old SECRET_KEY) into UNSUBSCRIBE_PREVIOUS_SECRETS (comma list), set a new one.
