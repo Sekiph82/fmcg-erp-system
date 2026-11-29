@@ -36,6 +36,15 @@ def sim(monkeypatch):
     provider_http.set_test_transport(None)
 
 
+
+@pytest.fixture(autouse=True)
+def _local_engine_not_installed(monkeypatch):
+    """These tests describe a server WITHOUT the optional faster-whisper package, whether or not the test machine has it
+    (it is installed where test_m52_re21_local_whisper.py runs)."""
+    import sys
+    monkeypatch.setitem(sys.modules, "faster_whisper", None)   # makes `import faster_whisper` raise ImportError
+
+
 @pytest.fixture
 async def db():
     from app.db.session import AsyncSessionLocal

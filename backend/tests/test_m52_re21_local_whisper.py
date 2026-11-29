@@ -35,3 +35,11 @@ def test_local_transcription_runs_on_synthetic_audio():
     assert isinstance(out["segments"], list)        # a pure tone has no speech: empty or near-empty is the right answer
     for s in out["segments"]:
         assert set(s) >= {"start", "end", "text", "avg_logprob", "no_speech_prob"}
+
+
+@pytest.mark.asyncio
+async def test_undecodable_audio_ends_as_a_clean_engine_failure():
+    """Bytes that are not audio must not surface a raw decoder exception from the pipeline."""
+    with pytest.raises(tp.TxError) as e:
+        await tp._run_engine("local", b"this is not an audio file", "call.wav", "en", False)
+    assert e.value.code == "LOCAL_ENGINE_FAILED" and e.value.status_code == 422 and e.value.retryable is False

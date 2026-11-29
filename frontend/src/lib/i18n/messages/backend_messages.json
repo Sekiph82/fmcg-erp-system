@@ -3561,7 +3561,9 @@
   "{what} override {eff} is only allowed against the local simulator (PROVIDER_EGRESS=local); live traffic must go to {official}.": "{what} override {eff} is only allowed against the local simulator (PROVIDER_EGRESS=local); live traffic must go to {official}.",
   "{what} {v} is not a date": "{what} {v} is not a date",
   "{why} needs the Publish Knowledge Base permission; submit for review instead.": "{why} needs the Publish Knowledge Base permission; submit for review instead.",
-  "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again.": "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again."
+  "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again.": "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again.",
+  "The local engine could not transcribe this recording ({kind}).": "The local engine could not transcribe this recording ({kind}).",
+  "LOCAL_ENGINE_FAILED": "LOCAL_ENGINE_FAILED"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7125,7 +7127,9 @@
   "{what} override {eff} is only allowed against the local simulator (PROVIDER_EGRESS=local); live traffic must go to {official}.": "Kubatilisha {what} {eff} kunaruhusiwa dhidi ya kiigaji cha ndani pekee (PROVIDER_EGRESS=local); trafiki halisi lazima iende kwa {official}.",
   "{what} {v} is not a date": "{what} {v} si tarehe",
   "{why} needs the Publish Knowledge Base permission; submit for review instead.": "{why} inahitaji ruhusa ya Kuchapisha Hifadhi ya Maarifa; wasilisha kwa mapitio badala yake.",
-  "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again.": "{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko yako HAYAJAHIFADHIWA: nakili unachohitaji, pakia upya ili kupata toleo lake, kisha fanya mabadiliko yako tena."
+  "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again.": "{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko yako HAYAJAHIFADHIWA: nakili unachohitaji, pakia upya ili kupata toleo lake, kisha fanya mabadiliko yako tena.",
+  "The local engine could not transcribe this recording ({kind}).": "Injini ya ndani haikuweza kunakili rekodi hii ({kind}).",
+  "LOCAL_ENGINE_FAILED": "LOCAL_ENGINE_FAILED"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10689,6 +10693,8 @@
   "{what} override {eff} is only allowed against the local simulator (PROVIDER_EGRESS=local); live traffic must go to {official}.": "{what} geçersiz kılma {eff} yalnızca yerel simülatöre karşı kullanılabilir (PROVIDER_EGRESS=local); canlı trafik {official} adresine gitmelidir.",
   "{what} {v} is not a date": "{what} {v} bir tarih değil",
   "{why} needs the Publish Knowledge Base permission; submit for review instead.": "{why} için Bilgi Bankasını Yayınlama izni gerekir; bunun yerine incelemeye gönderin.",
-  "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again.": "{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİLMEDİ: gerekenleri kopyalayın, onların sürümünü almak için sayfayı yenileyin, sonra değişikliklerinizi yeniden uygulayın."
+  "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again.": "{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİLMEDİ: gerekenleri kopyalayın, onların sürümünü almak için sayfayı yenileyin, sonra değişikliklerinizi yeniden uygulayın.",
+  "The local engine could not transcribe this recording ({kind}).": "Yerel motor bu kaydı yazıya dökemedi ({kind}).",
+  "LOCAL_ENGINE_FAILED": "LOCAL_ENGINE_FAILED"
  }
 }

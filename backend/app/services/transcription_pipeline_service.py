@@ -165,7 +165,11 @@ async def _run_engine(engine: str, audio: bytes, url: str, language: str, diariz
     if engine == "openai":
         return _norm_openai(await _openai(audio, _ext(url), language, diarize), language)
     if engine == "local":
-        return await asyncio.to_thread(_local_run, audio, language)
+        try:
+            return await asyncio.to_thread(_local_run, audio, language)
+        except Exception as e:   # noqa: BLE001 - an undecodable recording or a missing model must end as a clean job failure
+            kind = type(e).__name__
+            raise TxError("LOCAL_ENGINE_FAILED", f"The local engine could not transcribe this recording ({kind}).", 422, False) from None
     try:
         r = await legacy._http(audio)
     except (legacy.TranscriptionError, httpx.HTTPError, EgressBlocked) as e:
