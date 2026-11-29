@@ -67,18 +67,8 @@ export interface RepDayLog {
 // Sales/payments made while offline wait here and go up through POST /vans/{id}/sync. Every sale carries its
 // offline_id (and every payment its own offline_id), so a resend after a lost response is skipped by the server as a
 // duplicate, never booked twice.
-export interface Outbox { transactions: Record<string, unknown>[]; payments: Record<string, unknown>[] }
-// M52 LG-4: keyed per user AND van, so two drivers sharing a device never see or send each other's queued sales.
-let outboxUser = "anon";
-export function setOutboxUser(userId?: string | number | null) { outboxUser = userId ? String(userId) : "anon"; }
-const outboxKey = (vanId: string) => `povu.van.outbox.${outboxUser}.${vanId}`;
-export function readOutbox(vanId: string): Outbox {
-  try { return JSON.parse(localStorage.getItem(outboxKey(vanId)) ?? "") as Outbox; } catch { return { transactions: [], payments: [] }; }
-}
-export function writeOutbox(vanId: string, ob: Outbox) {
-  if (ob.transactions.length || ob.payments.length) localStorage.setItem(outboxKey(vanId), JSON.stringify(ob));
-  else localStorage.removeItem(outboxKey(vanId));
-}
+import type { Outbox } from "./van_outbox";
+export { type Outbox, setOutboxUser, readOutbox, writeOutbox } from "./van_outbox";   // own module: no imports, unit-tested
 /** True when the request never reached the server (no HTTP response), i.e. worth keeping for a later sync. */
 export const isOffline = (e: unknown) => (typeof navigator !== "undefined" && !navigator.onLine) || !(e as { response?: unknown })?.response;
 
