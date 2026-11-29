@@ -351,6 +351,7 @@ export const crmApi = {
 
   // Records
   getLeads: (params?: Record<string, unknown>) => r(ax.get<CRMRecord[]>(`/crm/leads`, { params })),
+  bulkEdit: (ids: string[], changes: Record<string, string>) => r(ax.post<{ updated: number; ids: string[] }>(`/crm/records/bulk-edit`, { ids, changes })),   // all or nothing
   createLead: (data: Partial<CRMRecord>) => r(ax.post<CRMRecord>(`/crm/leads`, data)),
   getOpportunities: (params?: Record<string, unknown>) => r(ax.get<CRMRecord[]>(`/crm/opportunities`, { params })),
   createOpportunity: (data: Partial<CRMRecord>) => r(ax.post<CRMRecord>(`/crm/opportunities`, data)),

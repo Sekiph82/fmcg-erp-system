@@ -6,6 +6,8 @@ import {
   STATUS_LABELS, STATUS_COLORS, TEMPERATURE_LABELS, TEMPERATURE_COLORS, SOURCE_LABELS,
 } from "@/lib/crm_pipeline";
 import { tx } from "@/lib/i18n/core";
+import { CrmBulkEditBar } from "@/components/CrmBulkEditBar";
+import { toggle, toggleAll } from "@/lib/crm_bulk";
 import { useCrmCustomFields, CrmCustomFieldControls, crmCfHeaders, crmCfCells } from "@/components/CrmCustomFieldControls";
 
 export default function LeadsPage() {
@@ -17,6 +19,7 @@ export default function LeadsPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [form, setForm] = useState({ company_name: "", contact_person_name: "", contact_email: "", contact_phone: "", source_type: "MANUAL", notes: "" });
   const [saving, setSaving] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);   // bulk edit (M52 G13)
   const cf = useCrmCustomFields();
   const cfParams = JSON.stringify(cf.params);
 
@@ -27,6 +30,7 @@ export default function LeadsPage() {
       crmApi.getStages(true),
     ]).then(([recs, stgs]) => {
       setRecords(recs);
+      setSelected((sel) => sel.filter((id) => recs.some((x) => x.id === id)));   // a filtered-out record is no longer selected
       setStages(stgs);
     }).catch(console.error).finally(() => setLoading(false));
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -69,12 +73,15 @@ export default function LeadsPage() {
         <span className="text-sm text-gray-500">{records.length} {tx("records")}</span>
       </div>
       <CrmCustomFieldControls cf={cf} />
+      <CrmBulkEditBar ids={selected} onDone={load} onClear={() => setSelected([])} />
 
       {/* Table */}
       <div className="bg-white rounded-xl border shadow-sm overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-gray-50 text-xs text-gray-600">
+              <th className="px-3 py-2 text-left"><input type="checkbox" aria-label={tx("Select all")} checked={records.length > 0 && records.every((x) => selected.includes(x.id))}
+                onChange={() => setSelected((sel) => toggleAll(sel, records.map((x) => x.id)))} /></th>
               <th className="px-3 py-2 text-left">{tx("Code")}</th>
               <th className="px-3 py-2 text-left">{tx("Company")}</th>
               <th className="px-3 py-2 text-left">{tx("Contact")}</th>
@@ -90,13 +97,15 @@ export default function LeadsPage() {
           </thead>
           <tbody>
             {loading && (
-              <tr><td colSpan={10 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("Loading…")}</td></tr>
+              <tr><td colSpan={11 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("Loading…")}</td></tr>
             )}
             {!loading && records.length === 0 && (
-              <tr><td colSpan={10 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("No leads found")}</td></tr>
+              <tr><td colSpan={11 + cf.columns.length} className="px-3 py-6 text-center text-gray-400">{tx("No leads found")}</td></tr>
             )}
             {records.map(rec => (
               <tr key={rec.id} className="border-b hover:bg-gray-50">
+                <td className="px-3 py-2"><input type="checkbox" aria-label={tx("Select {name}", { name: rec.company_name })} checked={selected.includes(rec.id)}
+                  onChange={() => setSelected((sel) => toggle(sel, rec.id))} /></td>
                 <td className="px-3 py-2 font-mono text-xs text-gray-500">{rec.lead_code || "—"}</td>
                 <td className="px-3 py-2 font-medium text-gray-800">{rec.company_name}</td>
                 <td className="px-3 py-2 text-gray-600">
