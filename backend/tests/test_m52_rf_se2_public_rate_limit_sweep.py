@@ -125,7 +125,8 @@ async def test_real_route_limiter_returns_429_with_retry_after_through_redis(mon
     rl.reset()
     await _flush()
     route = _public_api_routes()[("/auth/2fa/login-verify", "POST")]
-    limiter = next(d.call for d in route.dependant.dependencies if getattr(d.call, "__module__", "") == "app.core.rate_limit")
+    limiter = min((d.call for d in route.dependant.dependencies if getattr(d.call, "__module__", "") == "app.core.rate_limit"),
+                  key=lambda f: getattr(f, "limit", 10**9))   # the route's own 60/min, not the router-wide 600/min
     mini = FastAPI()
 
     @mini.post("/probe", dependencies=[Depends(limiter)])        # the very dependency object the public route carries

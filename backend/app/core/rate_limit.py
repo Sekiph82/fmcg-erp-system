@@ -185,4 +185,5 @@ def limit_dep(name: str, limit: int, window_s: float = 60.0, *, critical: bool =
     """FastAPI dependency: ``Depends(limit_dep("payment_cb", 300, critical=True))`` limits per client address."""
     async def dep(request: Request) -> None:
         await hit(name, client_ip(request), limit, window_s, critical=critical)
+    dep.limit = limit   # introspection (tests pick the route's own quota among router-level ones)
     return dep

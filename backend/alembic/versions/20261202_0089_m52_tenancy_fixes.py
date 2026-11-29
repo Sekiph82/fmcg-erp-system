@@ -145,8 +145,13 @@ def downgrade() -> None:
         # system_configs: back to one global row per key (other companies' copies are archived first)
         archive = "m52_system_configs_archived_20261202_0089"
         bind.exec_driver_sql(f"CREATE TABLE IF NOT EXISTS {archive} AS SELECT * FROM system_configs WHERE false")
+        # named columns: an archive left by an earlier downgrade cycle can have another column order than the re-upgraded table
+        cols = ", ".join(T.q(c) for c in bind.execute(sa.text(
+            "SELECT column_name FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = :a "
+            "AND column_name IN (SELECT column_name FROM information_schema.columns WHERE table_schema = current_schema() "
+            "AND table_name = 'system_configs') ORDER BY ordinal_position"), {"a": archive}).scalars().all())
         bind.exec_driver_sql(f"""
-            INSERT INTO {archive} SELECT * FROM system_configs s WHERE s.company_id IS NOT NULL AND s.company_id <> (
+            INSERT INTO {archive} ({cols}) SELECT {cols} FROM system_configs s WHERE s.company_id IS NOT NULL AND s.company_id <> (
               SELECT id FROM companies ORDER BY is_default DESC, is_active DESC, created_at, id LIMIT 1)""")
         bind.exec_driver_sql("""
             DELETE FROM system_configs s WHERE s.company_id IS NOT NULL AND s.company_id <> (

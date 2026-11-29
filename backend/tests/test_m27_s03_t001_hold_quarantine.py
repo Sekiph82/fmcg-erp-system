@@ -172,7 +172,7 @@ async def test_active_finished_goods_gate_rejects_untraceable_accepted_inspectio
         id=uuid4(), lot_id=lot_id,
         qc_type=qms_service.QCType.FINISHED_GOODS, status=QCStatus.PASSED,
         decision=QCDecision.ACCEPT, is_mandatory=True, release_required=True,
-        production_order_id=None,
+        production_order_id=None, inspector_id=uuid4(), decided_by_id=uuid4(),   # M52 four-eyes check reads both
     )
 
     class Result:
