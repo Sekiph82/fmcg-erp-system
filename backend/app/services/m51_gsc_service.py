@@ -177,7 +177,7 @@ async def analytics(db: AsyncSession, conn, user: str, site_url: str, body: dict
                                       sort_keys=True).encode()).hexdigest()
     url = f"{_base()}/sites/{_site(site_url)}/searchAnalytics/query"
     rows: list = []
-    meta, agg = None, None
+    meta, agg, truncated = None, None, False
     try:
         req = dict(body)
         while True:
@@ -185,7 +185,10 @@ async def analytics(db: AsyncSession, conn, user: str, site_url: str, body: dict
             got = data.get("rows") or []
             rows += got
             meta, agg = data.get("metadata") or meta, data.get("responseAggregationType") or agg
-            if not paginate or len(got) < req["rowLimit"] or len(rows) >= MAX_TOTAL_ROWS:
+            if not paginate or len(got) < req["rowLimit"]:
+                break
+            if len(rows) >= MAX_TOTAL_ROWS:   # the last page was full, so Search Console may hold more: say so, never pass it off as complete
+                truncated = True
                 break
             req["startRow"] = req["startRow"] + len(got)
     except GscError as e:
@@ -205,8 +208,9 @@ async def analytics(db: AsyncSession, conn, user: str, site_url: str, body: dict
     await db.refresh(snap)
     return {"rows": rows, "row_count": len(rows), "stale": False, "fetched_at": snap.fetched_at.isoformat(),
             "source": snap.source, "data_state": snap.data_state, "metadata": meta, "aggregation": agg,
-            "incomplete_from": (meta or {}).get("first_incomplete_date"),
-            "note": "Rows are exactly what Search Console returned; nothing is estimated."}
+            "incomplete_from": (meta or {}).get("first_incomplete_date"), "truncated": truncated,
+            "note": (f"Only the first {MAX_TOTAL_ROWS} rows were fetched; Search Console may hold more. Narrow the dates or filters to see the rest."
+                     if truncated else "Rows are exactly what Search Console returned; nothing is estimated.")}
 
 
 async def sitemaps(db: AsyncSession, conn, site_url: str) -> list[dict]:

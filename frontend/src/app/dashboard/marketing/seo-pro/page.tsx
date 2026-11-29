@@ -74,7 +74,7 @@ function Gsc() {
           }, "Fetched.")}>{tx("Fetch / refresh")}</button>
         </div>
         {data && <>
-          <p className="text-xs text-slate-400">{data.row_count} {tx("rows · source")} {data.source} {tx("· fetched")} {data.fetched_at}{data.stale ? tx(" · STALE ({stale_reason})", { stale_reason: data.stale_reason }) : ""}{data.incomplete_from ? tx(" · incomplete from {incomplete_from}", { incomplete_from: data.incomplete_from }) : ""}</p>
+          <p className="text-xs text-slate-400">{data.row_count} {tx("rows · source")} {data.source} {tx("· fetched")} {data.fetched_at}{data.stale ? tx(" · STALE ({stale_reason})", { stale_reason: data.stale_reason }) : ""}{data.incomplete_from ? tx(" · incomplete from {incomplete_from}", { incomplete_from: data.incomplete_from }) : ""}{data.truncated ? tx(" · only the first 50,000 rows were fetched: narrow the dates or filters") : ""}</p>
           <table className="w-full text-sm"><thead><tr className="text-left text-slate-400"><th>{tx("Keys")}</th><th>{tx("Clicks")}</th><th>{tx("Impr.")}</th><th>CTR</th><th>{tx("Position")}</th></tr></thead>
             <tbody>{data.rows.slice(0, 50).map((r: Json, i: number) => <tr key={i} className="border-t border-slate-800"><td>{r.keys.join(" / ")}</td><td>{r.clicks}</td><td>{r.impressions}</td><td>{(r.ctr * 100).toFixed(1)}%</td><td>{r.position.toFixed(1)}</td></tr>)}</tbody></table>
         </>}

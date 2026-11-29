@@ -95,6 +95,8 @@ def create_app() -> FastAPI:
             st["fixed"] = bool(b["fixed"])
         if "scope_rw" in b:
             st["rw"] = bool(b["scope_rw"])
+        if "gsc_bulk_rows" in b:   # serve N synthetic query rows (paging past the 25,000-row call limit)
+            st["bulk"] = int(b["gsc_bulk_rows"])
         return {"ok": True}
 
     @app.get("/_control/calls")
@@ -125,6 +127,11 @@ def create_app() -> FastAPI:
         b = await request.json()
         if not b.get("startDate") or not b.get("endDate") or b.get("rowLimit", 1000) > 25000:
             return JSONResponse({"error": {"code": 400, "message": "Invalid value"}}, 400)
+        if st.get("bulk"):
+            s0, n0 = b.get("startRow", 0), b.get("rowLimit", 1000)
+            st["calls"].append(f"query startRow={s0} rowLimit={n0}")
+            return {"rows": [{"keys": [f"povu query {i:06d}"], "clicks": st["bulk"] - i, "impressions": 2 * (st["bulk"] - i), "ctr": 0.5, "position": 1.0}
+                             for i in range(s0, min(s0 + n0, st["bulk"]))], "responseAggregationType": "auto"}
         dims = b.get("dimensions", [])
         rows = [r for r in FIX if b["startDate"] <= r["date"] <= b["endDate"]]
         for g in b.get("dimensionFilterGroups", []):

@@ -95,6 +95,31 @@ async def test_analytics_filter_pagination_snapshot_and_incomplete(monkeypatch):
 
 @DB
 @pytest.mark.asyncio
+async def test_pagination_past_the_25000_row_call_limit_and_truncation_notice(monkeypatch):
+    """M52 G04: one Search Console call returns at most 25,000 rows. Paging must continue with startRow, lose or repeat nothing,
+    and say so when our own 50,000-row cap cuts the result (never pass a cut result off as complete)."""
+    use_sim(monkeypatch)
+    u = await _user("seo", ("marketing.edit",), "searchconsole")
+    async with client_for(u) as c:
+        try:
+            await sim_control({"gsc_bulk_rows": 30000})
+            out = (await c.post(f"{P}/gsc/analytics", json={**BODY, "row_limit": 25000, "paginate": True})).json()
+            assert out["row_count"] == 30000 and out["truncated"] is False
+            keys = [r["keys"][0] for r in out["rows"]]
+            assert len(set(keys)) == 30000 and keys[0] == "povu query 000000" and keys[-1] == "povu query 029999"
+            pages = [x for x in await sim_calls() if str(x).startswith("query startRow=")]
+            assert pages[-2:] == ["query startRow=0 rowLimit=25000", "query startRow=25000 rowLimit=25000"]
+            single = (await c.post(f"{P}/gsc/analytics", json={**BODY, "row_limit": 25000})).json()
+            assert single["row_count"] == 25000 and single["truncated"] is False      # no paging asked: one call, as before
+            await sim_control({"gsc_bulk_rows": 60000})
+            big = (await c.post(f"{P}/gsc/analytics", json={**BODY, "row_limit": 25000, "paginate": True})).json()
+            assert big["row_count"] == 50000 and big["truncated"] is True and "may hold more" in big["note"]
+        finally:
+            await sim_control({"gsc_bulk_rows": 0})
+
+
+@DB
+@pytest.mark.asyncio
 async def test_quota_backoff_stale_and_permission(monkeypatch):
     use_sim(monkeypatch)
     u = await _user("seo", ("marketing.edit",), "searchconsole")
