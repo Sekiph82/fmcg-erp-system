@@ -30,7 +30,7 @@ def sim_settings(base: str) -> dict:
 
 def make_app() -> FastAPI:
     app = FastAPI()
-    state = {"mode": "ok", "timeout_s": 2.0}
+    state = {"mode": "ok", "timeout_s": 2.0, "reply": None}
     calls: list[dict] = []
 
     async def _fault(envelope: dict):
@@ -51,9 +51,15 @@ def make_app() -> FastAPI:
         state["timeout_s"] = float(body.get("timeout_s", 2.0))
         return {"ok": True}
 
+    @app.post("/_control/reply")
+    async def set_reply(body: dict):
+        """Sticky scripted answer text (e.g. the JSON a prompt asks for); null restores the echo answer."""
+        state["reply"] = body.get("text")
+        return {"ok": True}
+
     @app.post("/_control/reset")
     async def reset():
-        state.update(mode="ok", timeout_s=2.0)
+        state.update(mode="ok", timeout_s=2.0, reply=None)
         calls.clear()
         return {"ok": True}
 
@@ -72,7 +78,7 @@ def make_app() -> FastAPI:
         f = await _fault({"type": "error", "error": {"type": "rate_limit_error", "message": "rate limited"}})
         if f is not None:
             return f
-        text = "[sim-anthropic] " + str(b["messages"][-1]["content"])[:60]
+        text = state["reply"] or "[sim-anthropic] " + str(b["messages"][-1]["content"])[:60]
         return {"id": "msg_sim01", "type": "message", "role": "assistant", "model": b["model"], "stop_reason": "end_turn", "stop_sequence": None,
                 "content": [{"type": "text", "text": text}], "usage": {"input_tokens": 12, "output_tokens": 9}}
 
@@ -87,7 +93,7 @@ def make_app() -> FastAPI:
         f = await _fault({"error": {"message": "Rate limit reached", "type": "requests", "code": "rate_limit_exceeded"}})
         if f is not None:
             return f
-        text = "[sim-openai] " + str(b["messages"][-1]["content"])[:60]
+        text = state["reply"] or "[sim-openai] " + str(b["messages"][-1]["content"])[:60]
         return {"id": "chatcmpl-sim01", "object": "chat.completion", "created": 1790000000, "model": b["model"],
                 "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": "stop"}],
                 "usage": {"prompt_tokens": 11, "completion_tokens": 8, "total_tokens": 19}}
@@ -105,7 +111,7 @@ def make_app() -> FastAPI:
         f = await _fault({"error": {"code": 429, "message": "Resource has been exhausted", "status": "RESOURCE_EXHAUSTED"}})
         if f is not None:
             return f
-        text = "[sim-gemini] " + str(b["contents"][-1]["parts"][0]["text"])[:60]
+        text = state["reply"] or "[sim-gemini] " + str(b["contents"][-1]["parts"][0]["text"])[:60]
         return {"candidates": [{"content": {"role": "model", "parts": [{"text": text}]}, "finishReason": "STOP", "index": 0}],
                 "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 7, "totalTokenCount": 17}}
 
