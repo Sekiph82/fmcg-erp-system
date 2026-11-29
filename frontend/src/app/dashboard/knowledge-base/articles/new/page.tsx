@@ -71,7 +71,7 @@ function NewArticlePageInner() {
         <div className="col-span-2 space-y-4">
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Title *")}</label>
-            <input type="text" value={form.title}
+            <input aria-label={tx("Title *")} type="text" value={form.title}
               onChange={e => setForm(f => ({ ...f, title: e.target.value, slug: f.slug || autoSlug(e.target.value) }))}
               placeholder={tx("e.g. How to create a Purchase Order")}
               className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
@@ -79,7 +79,7 @@ function NewArticlePageInner() {
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Summary")}</label>
-            <textarea value={form.summary}
+            <textarea aria-label={tx("Summary")} value={form.summary}
               onChange={e => setForm(f => ({ ...f, summary: e.target.value }))}
               rows={2} placeholder={tx("Brief description shown in article list…")}
               className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none resize-none"
@@ -87,7 +87,7 @@ function NewArticlePageInner() {
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Content (Markdown)")}</label>
-            <textarea value={form.content_md}
+            <textarea aria-label={tx("Content (Markdown)")} value={form.content_md}
               onChange={e => setForm(f => ({ ...f, content_md: e.target.value }))}
               rows={24}
               placeholder={tx("# Article Title\n\nWrite your content here in **Markdown**.\n\n## Section 1\n\nStep 1...\n\n## Section 2\n\nStep 2...")}
@@ -99,7 +99,7 @@ function NewArticlePageInner() {
         <div className="space-y-4">
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("URL Slug")}</label>
-            <input type="text" value={form.slug}
+            <input aria-label={tx("URL Slug")} type="text" value={form.slug}
               onChange={e => setForm(f => ({ ...f, slug: e.target.value }))}
               placeholder="auto-generated-from-title"
               className="w-full border rounded px-3 py-2 text-sm font-mono focus:ring-1 focus:ring-blue-500 outline-none"
@@ -107,7 +107,7 @@ function NewArticlePageInner() {
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Category")}</label>
-            <select value={form.category_id}
+            <select aria-label={tx("Category")} value={form.category_id}
               onChange={e => setForm(f => ({ ...f, category_id: e.target.value }))}
               className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none">
               <option value="">{tx("Uncategorized")}</option>
@@ -116,7 +116,7 @@ function NewArticlePageInner() {
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Tags (comma-separated)")}</label>
-            <input type="text" value={form.tags}
+            <input aria-label={tx("Tags (comma-separated)")} type="text" value={form.tags}
               onChange={e => setForm(f => ({ ...f, tags: e.target.value }))}
               placeholder={tx("sop, procurement, guide")}
               className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
@@ -124,7 +124,7 @@ function NewArticlePageInner() {
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Access Level")}</label>
-            <select value={form.access_level}
+            <select aria-label={tx("Access Level")} value={form.access_level}
               onChange={e => setForm(f => ({ ...f, access_level: e.target.value }))}
               className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none">
               <option value="all">{tx("All Users")}</option>

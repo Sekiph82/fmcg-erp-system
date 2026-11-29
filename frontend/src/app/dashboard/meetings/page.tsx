@@ -367,7 +367,7 @@ export default function MeetingsPage() {
               {error && <p className="text-xs text-red-500 bg-red-50 border border-red-200 rounded px-3 py-2">{error}</p>}
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Title *")}</label>
-                <input type="text" value={form.title}
+                <input aria-label={tx("Title *")} type="text" value={form.title}
                   onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
                   placeholder={tx("POVU AllClean listing review")}
                   className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
@@ -376,7 +376,7 @@ export default function MeetingsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Platform")}</label>
-                  <select value={form.platform} onChange={e => setForm(f => ({ ...f, platform: e.target.value }))}
+                  <select aria-label={tx("Platform")} value={form.platform} onChange={e => setForm(f => ({ ...f, platform: e.target.value }))}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none">
                     <option value="jitsi">{tx("🎥 Jitsi (link created for you)")}</option>
                     <option value="in_person">{tx("🤝 In person")}</option>
@@ -388,28 +388,28 @@ export default function MeetingsPage() {
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Duration (min)")}</label>
-                  <input type="number" value={form.duration_minutes}
+                  <input aria-label={tx("Duration (min)")} type="number" value={form.duration_minutes}
                     onChange={e => setForm(f => ({ ...f, duration_minutes: e.target.value }))}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
                   />
                 </div>
                 <div className="col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Date & Time *")}</label>
-                  <input type="datetime-local" value={form.start}
+                  <input aria-label={tx("Date & Time *")} type="datetime-local" value={form.start}
                     onChange={e => setForm(f => ({ ...f, start: e.target.value }))}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
                   />
                 </div>
                 <div className="col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Time zone of that time")}</label>
-                  <select value={form.time_zone} onChange={e => setForm(f => ({ ...f, time_zone: e.target.value }))}
+                  <select aria-label={tx("Time zone of that time")} value={form.time_zone} onChange={e => setForm(f => ({ ...f, time_zone: e.target.value }))}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none">
                     {ZONES.map((z) => <option key={z} value={z}>{z}</option>)}
                   </select>
                 </div>
                 <div className="col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Invitees (e-mails, comma separated)")}</label>
-                  <input type="text" value={form.attendees}
+                  <input aria-label={tx("Invitees (e-mails, comma separated)")} type="text" value={form.attendees}
                     onChange={e => setForm(f => ({ ...f, attendees: e.target.value }))}
                     placeholder={tx("buyer@example.test, rep@povu-demo.test")}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
@@ -417,7 +417,7 @@ export default function MeetingsPage() {
                 </div>
                 <div className="col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Meeting URL (optional)")}</label>
-                  <input type="text" value={form.meeting_url}
+                  <input aria-label={tx("Meeting URL (optional)")} type="text" value={form.meeting_url}
                     onChange={e => setForm(f => ({ ...f, meeting_url: e.target.value }))}
                     placeholder={form.platform === "jitsi" ? tx("Leave empty: a Jitsi link is created") : tx("Paste the Google Meet / Zoom / Teams link")}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
@@ -430,7 +430,7 @@ export default function MeetingsPage() {
                 </div>
                 <div className="col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Agenda")}</label>
-                  <textarea value={form.agenda}
+                  <textarea aria-label={tx("Agenda")} value={form.agenda}
                     onChange={e => setForm(f => ({ ...f, agenda: e.target.value }))}
                     rows={3} placeholder={tx("Meeting agenda…")}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none resize-none"

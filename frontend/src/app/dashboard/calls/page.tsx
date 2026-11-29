@@ -235,7 +235,7 @@ export default function CallsPage() {
                 ].map(f => (
                   <div key={f.key} className={f.col === 2 ? "col-span-2" : ""}>
                     <label className="block text-xs font-medium text-gray-600 mb-1">{f.label}</label>
-                    <input type={f.type ?? "text"} placeholder={f.placeholder}
+                    <input aria-label={f.label} type={f.type ?? "text"} placeholder={f.placeholder}
                       value={(form as unknown as Record<string, string>)[f.key] ?? ""}
                       onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))}
                       className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
@@ -252,7 +252,7 @@ export default function CallsPage() {
                 ].map(f => (
                   <div key={f.key}>
                     <label className="block text-xs font-medium text-gray-600 mb-1">{f.label}</label>
-                    <select value={(form as unknown as Record<string, string>)[f.key]}
+                    <select aria-label={f.label} value={(form as unknown as Record<string, string>)[f.key]}
                       onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))}
                       className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none">
                       {f.options.map(o => <option key={o} value={o}>{o.replace("_", " ")}</option>)}
@@ -261,7 +261,7 @@ export default function CallsPage() {
                 ))}
                 <div className="col-span-2">
                   <label className="block text-xs font-medium text-gray-600 mb-1">{tx("Notes")}</label>
-                  <textarea value={form.notes}
+                  <textarea aria-label={tx("Notes")} value={form.notes}
                     onChange={e => setForm(p => ({ ...p, notes: e.target.value }))}
                     rows={3} placeholder={tx("Call summary…")}
                     className="w-full border rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none resize-none"

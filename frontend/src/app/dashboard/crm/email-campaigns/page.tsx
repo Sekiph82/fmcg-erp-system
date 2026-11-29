@@ -42,7 +42,8 @@ export default function CRMEmailCampaignsPage() {
   useEffect(() => {
     load();
     if (canAuthor) {
-      crmApi.getCampaignCompanies().then(setCompanies).catch(() => setCompanies([]));
+      crmApi.getCampaignCompanies().then((cs) => { setCompanies(cs);
+        if (cs.length === 1) setDraft((d) => (d.company_id ? d : { ...d, company_id: cs[0].id })); }).catch(() => setCompanies([]));   // the active company is the only valid choice
       loadTemplates();
     }
   }, [load, canAuthor, loadTemplates]);

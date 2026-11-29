@@ -1412,10 +1412,13 @@ async def campaign_segments(db: AsyncSession = Depends(get_db)):
 
 @router.get("/email-campaigns/companies", dependencies=[Depends(require_any_permission(CRM_CONFIG))])
 async def campaign_companies(db: AsyncSession = Depends(get_db)):
-    """Active companies a campaign can be sent for: campaign authors need the names without the company-admin right."""
+    """The company a campaign can be sent for: the caller's ACTIVE company (a campaign for any other company is refused with
+    wrong_company, so listing others only offered choices that fail, and showed company names the caller has no access to)."""
     from app.models.company import Company
+    from app.services.company_users import active_company
 
-    rows = (await db.execute(select(Company).where(Company.is_active.is_(True)).order_by(Company.name))).scalars().all()
+    cid = await active_company(db)
+    rows = (await db.execute(select(Company).where(Company.is_active.is_(True), Company.id == cid))).scalars().all()
     return [{"id": str(c.id), "name": c.name} for c in rows]
 
 

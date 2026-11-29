@@ -70,7 +70,9 @@ export default function RecordDetailPage() {
     try {
       const payload: Record<string, unknown> = { ...convertForm };
       if (convertForm.expected_revenue) payload.expected_revenue = parseFloat(convertForm.expected_revenue);
+      else delete payload.expected_revenue;
       if (!convertForm.stage_id) delete payload.stage_id;
+      if (!convertForm.expected_close_date) delete payload.expected_close_date;   // an empty date string is refused (422): no close date is allowed
       await crmApi.convert(id, payload);
       await load();
       setShowConvert(false);
