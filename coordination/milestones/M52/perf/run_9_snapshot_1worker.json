@@ -1,0 +1,2375 @@
+{
+ "base": "http://127.0.0.1:8252",
+ "include_heavy": false,
+ "started": "2026-11-29 17:36:53",
+ "login_ms": null,
+ "host": {
+  "logical_cpus": 16,
+  "ram_gb": 16.9
+ },
+ "phases": [
+  {
+   "phase": "nominal",
+   "users": 25,
+   "duration_s": 45,
+   "warmup_s": 8,
+   "requests": 790,
+   "rps": 17.6,
+   "errors": 26,
+   "writes_ok": 30,
+   "writes_ok_warmup": 5,
+   "error_breakdown": {
+    "dashboard|GET /analytics/sales|ReadTimeout": 26
+   },
+   "classes": {
+    "list": {
+     "n": 191,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 89.7,
+     "p95": 257.9,
+     "p99": 921.6,
+     "budget_ms": [
+      150,
+      500,
+      1000
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "crm": {
+     "n": 200,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 51.8,
+     "p95": 299.6,
+     "p99": 964.3,
+     "budget_ms": [
+      200,
+      600,
+      1200
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "search": {
+     "n": 62,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 93.9,
+     "p95": 182.6,
+     "p99": 850.4,
+     "budget_ms": [
+      300,
+      800,
+      1500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "warehouse": {
+     "n": 118,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 51.7,
+     "p95": 167.4,
+     "p99": 737.7,
+     "budget_ms": [
+      400,
+      1200,
+      2500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "dashboard": {
+     "n": 119,
+     "errors": 26,
+     "error_rate": 0.21849,
+     "p50": 30.2,
+     "p95": 230.4,
+     "p99": 606.8,
+     "budget_ms": [
+      500,
+      1500,
+      3000
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": false,
+      "pass": false
+     }
+    },
+    "report": {
+     "n": 51,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 33.3,
+     "p95": 740.3,
+     "p99": 938.5,
+     "budget_ms": [
+      800,
+      2500,
+      5000
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "sync": {
+     "n": 19,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 51.6,
+     "p95": 780.9,
+     "p99": 1553.2,
+     "budget_ms": [
+      400,
+      1500,
+      3000
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "write": {
+     "n": 30,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 213.0,
+     "p95": 438.8,
+     "p99": 1276.3,
+     "budget_ms": [
+      250,
+      800,
+      1500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    }
+   },
+   "endpoints": {
+    "GET /inventory/movements": {
+     "class": "warehouse",
+     "n": 45,
+     "errors": 0,
+     "p50": 54.9,
+     "p95": 170.3,
+     "p99": 737.7,
+     "statuses": {
+      "200": 45
+     }
+    },
+    "POST /crm-contacts": {
+     "class": "write",
+     "n": 30,
+     "errors": 0,
+     "p50": 213.0,
+     "p95": 438.8,
+     "p99": 1276.3,
+     "statuses": {
+      "201": 30
+     }
+    },
+    "GET /sales/orders/": {
+     "class": "list",
+     "n": 80,
+     "errors": 0,
+     "p50": 113.5,
+     "p95": 371.6,
+     "p99": 983.0,
+     "statuses": {
+      "200": 80
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 58,
+     "errors": 0,
+     "p50": 78.7,
+     "p95": 215.2,
+     "p99": 310.8,
+     "statuses": {
+      "200": 58
+     }
+    },
+    "GET /crm/reports/pipeline": {
+     "class": "report",
+     "n": 15,
+     "errors": 0,
+     "p50": 31.7,
+     "p95": 571.3,
+     "p99": 903.2,
+     "statuses": {
+      "200": 15
+     }
+    },
+    "GET /crm-contacts": {
+     "class": "search",
+     "n": 31,
+     "errors": 0,
+     "p50": 119.9,
+     "p95": 182.6,
+     "p99": 850.4,
+     "statuses": {
+      "200": 31
+     }
+    },
+    "GET /crm/dashboard": {
+     "class": "dashboard",
+     "n": 23,
+     "errors": 0,
+     "p50": 28.0,
+     "p95": 230.4,
+     "p99": 606.8,
+     "statuses": {
+      "200": 23
+     }
+    },
+    "GET /crm/records": {
+     "class": "crm",
+     "n": 72,
+     "errors": 0,
+     "p50": 51.2,
+     "p95": 299.6,
+     "p99": 964.3,
+     "statuses": {
+      "200": 72
+     }
+    },
+    "GET /crm/leads": {
+     "class": "crm",
+     "n": 40,
+     "errors": 0,
+     "p50": 59.0,
+     "p95": 205.7,
+     "p99": 808.6,
+     "statuses": {
+      "200": 40
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 55,
+     "errors": 0,
+     "p50": 31.0,
+     "p95": 302.7,
+     "p99": 406.8,
+     "statuses": {
+      "200": 55
+     }
+    },
+    "GET /crm/forecast": {
+     "class": "dashboard",
+     "n": 15,
+     "errors": 0,
+     "p50": 29.4,
+     "p95": 65.7,
+     "p99": 75.8,
+     "statuses": {
+      "200": 15
+     }
+    },
+    "GET /data-sync": {
+     "class": "sync",
+     "n": 12,
+     "errors": 0,
+     "p50": 39.3,
+     "p95": 75.7,
+     "p99": 512.3,
+     "statuses": {
+      "200": 12
+     }
+    },
+    "GET /search/": {
+     "class": "search",
+     "n": 31,
+     "errors": 0,
+     "p50": 58.9,
+     "p95": 136.6,
+     "p99": 1001.2,
+     "statuses": {
+      "200": 31
+     }
+    },
+    "GET /inventory/aging": {
+     "class": "warehouse",
+     "n": 16,
+     "errors": 0,
+     "p50": 42.3,
+     "p95": 109.9,
+     "p99": 325.8,
+     "statuses": {
+      "200": 16
+     }
+    },
+    "GET /data-sync/reconcile/stock": {
+     "class": "sync",
+     "n": 7,
+     "errors": 0,
+     "p50": 711.4,
+     "p95": 1553.2,
+     "p99": 1553.2,
+     "statuses": {
+      "200": 7
+     }
+    },
+    "GET /web-analytics/summary": {
+     "class": "report",
+     "n": 15,
+     "errors": 0,
+     "p50": 38.1,
+     "p95": 740.3,
+     "p99": 938.5,
+     "statuses": {
+      "200": 15
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 31,
+     "errors": 0,
+     "p50": 73.3,
+     "p95": 153.6,
+     "p99": 1149.8,
+     "statuses": {
+      "200": 31
+     }
+    },
+    "GET /crm/activities": {
+     "class": "crm",
+     "n": 49,
+     "errors": 0,
+     "p50": 50.7,
+     "p95": 778.9,
+     "p99": 979.3,
+     "statuses": {
+      "200": 49
+     }
+    },
+    "GET /sales/customers/": {
+     "class": "list",
+     "n": 53,
+     "errors": 0,
+     "p50": 53.5,
+     "p95": 89.7,
+     "p99": 123.7,
+     "statuses": {
+      "200": 53
+     }
+    },
+    "GET /inventory/stock": {
+     "class": "warehouse",
+     "n": 26,
+     "errors": 0,
+     "p50": 37.3,
+     "p95": 103.2,
+     "p99": 115.5,
+     "statuses": {
+      "200": 26
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 21,
+     "errors": 0,
+     "p50": 36.0,
+     "p95": 450.2,
+     "p99": 659.7,
+     "statuses": {
+      "200": 21
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "dashboard",
+     "n": 26,
+     "errors": 26,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "statuses": {
+      "ReadTimeout": 26
+     }
+    }
+   },
+   "resources": {
+    "samples": 20,
+    "backend_cpu_pct_max": 92.5,
+    "backend_rss_mb_max": 697.2,
+    "host_cpu_pct_max": 57.7,
+    "host_ram_pct_max": 92.0,
+    "raw": [
+     {
+      "t": 1795963016.3,
+      "host_cpu_pct": 43.4,
+      "host_ram_pct": 90.6,
+      "backend_cpu_pct": 92.2,
+      "backend_rss_mb": 693.0,
+      "pg_cpu_pct": "526.85%",
+      "pg_mem": "985.7MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963021.1,
+      "host_cpu_pct": 57.7,
+      "host_ram_pct": 90.7,
+      "backend_cpu_pct": 88.6,
+      "backend_rss_mb": 694.3,
+      "pg_cpu_pct": "220.87%",
+      "pg_mem": "956.6MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963025.3,
+      "host_cpu_pct": 42.9,
+      "host_ram_pct": 90.9,
+      "backend_cpu_pct": 92.5,
+      "backend_rss_mb": 695.0,
+      "pg_cpu_pct": "205.95%",
+      "pg_mem": "938.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963030.2,
+      "host_cpu_pct": 47.7,
+      "host_ram_pct": 90.9,
+      "backend_cpu_pct": 84.5,
+      "backend_rss_mb": 695.9,
+      "pg_cpu_pct": "178.52%",
+      "pg_mem": "952.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963034.3,
+      "host_cpu_pct": 42.9,
+      "host_ram_pct": 91.1,
+      "backend_cpu_pct": 76.4,
+      "backend_rss_mb": 695.9,
+      "pg_cpu_pct": "124.80%",
+      "pg_mem": "944.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963039.2,
+      "host_cpu_pct": 34.6,
+      "host_ram_pct": 91.4,
+      "backend_cpu_pct": 66.7,
+      "backend_rss_mb": 695.9,
+      "pg_cpu_pct": "124.10%",
+      "pg_mem": "948.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963043.3,
+      "host_cpu_pct": 35.5,
+      "host_ram_pct": 91.4,
+      "backend_cpu_pct": 73.0,
+      "backend_rss_mb": 695.4,
+      "pg_cpu_pct": "127.65%",
+      "pg_mem": "946.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963047.5,
+      "host_cpu_pct": 40.4,
+      "host_ram_pct": 88.7,
+      "backend_cpu_pct": 69.4,
+      "backend_rss_mb": 697.1,
+      "pg_cpu_pct": "160.30%",
+      "pg_mem": "956.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963051.7,
+      "host_cpu_pct": 30.9,
+      "host_ram_pct": 88.4,
+      "backend_cpu_pct": 63.7,
+      "backend_rss_mb": 697.1,
+      "pg_cpu_pct": "238.32%",
+      "pg_mem": "944.8MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963055.9,
+      "host_cpu_pct": 30.1,
+      "host_ram_pct": 88.6,
+      "backend_cpu_pct": 60.9,
+      "backend_rss_mb": 697.1,
+      "pg_cpu_pct": "133.80%",
+      "pg_mem": "948.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963060.2,
+      "host_cpu_pct": 25.4,
+      "host_ram_pct": 88.6,
+      "backend_cpu_pct": 59.6,
+      "backend_rss_mb": 697.1,
+      "pg_cpu_pct": "130.42%",
+      "pg_mem": "949.6MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963064.3,
+      "host_cpu_pct": 29.5,
+      "host_ram_pct": 88.8,
+      "backend_cpu_pct": 57.9,
+      "backend_rss_mb": 697.1,
+      "pg_cpu_pct": "143.06%",
+      "pg_mem": "954.9MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963069.2,
+      "host_cpu_pct": 34.6,
+      "host_ram_pct": 89.8,
+      "backend_cpu_pct": 53.4,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "107.60%",
+      "pg_mem": "950.9MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963073.3,
+      "host_cpu_pct": 28.7,
+      "host_ram_pct": 91.5,
+      "backend_cpu_pct": 42.3,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "105.25%",
+      "pg_mem": "950.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963077.5,
+      "host_cpu_pct": 34.6,
+      "host_ram_pct": 91.4,
+      "backend_cpu_pct": 40.8,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "127.67%",
+      "pg_mem": "954.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963081.7,
+      "host_cpu_pct": 30.8,
+      "host_ram_pct": 91.5,
+      "backend_cpu_pct": 49.8,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "125.82%",
+      "pg_mem": "957.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963085.9,
+      "host_cpu_pct": 40.4,
+      "host_ram_pct": 91.9,
+      "backend_cpu_pct": 45.7,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "106.54%",
+      "pg_mem": "960.9MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963090.2,
+      "host_cpu_pct": 29.3,
+      "host_ram_pct": 91.9,
+      "backend_cpu_pct": 42.3,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "105.74%",
+      "pg_mem": "961.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963094.4,
+      "host_cpu_pct": 29.9,
+      "host_ram_pct": 92.0,
+      "backend_cpu_pct": 42.7,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "103.54%",
+      "pg_mem": "960.9MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963099.2,
+      "host_cpu_pct": 29.0,
+      "host_ram_pct": 91.9,
+      "backend_cpu_pct": 41.7,
+      "backend_rss_mb": 697.2,
+      "pg_cpu_pct": "103.95%",
+      "pg_mem": "962.4MiB / 7.611GiB"
+     }
+    ]
+   }
+  },
+  {
+   "phase": "peak",
+   "users": 100,
+   "duration_s": 45,
+   "warmup_s": 8,
+   "requests": 1573,
+   "rps": 35.0,
+   "errors": 59,
+   "writes_ok": 54,
+   "writes_ok_warmup": 6,
+   "error_breakdown": {
+    "dashboard|GET /analytics/sales|ReadTimeout": 59
+   },
+   "classes": {
+    "list": {
+     "n": 348,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 1234.1,
+     "p95": 3457.1,
+     "p99": 4988.0,
+     "budget_ms": [
+      375,
+      1250,
+      2500
+     ],
+     "verdict": {
+      "p50": false,
+      "p95": false,
+      "p99": false,
+      "errors": true,
+      "pass": false
+     }
+    },
+    "crm": {
+     "n": 385,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 1138.9,
+     "p95": 3393.9,
+     "p99": 4498.2,
+     "budget_ms": [
+      500,
+      1500,
+      3000
+     ],
+     "verdict": {
+      "p50": false,
+      "p95": false,
+      "p99": false,
+      "errors": true,
+      "pass": false
+     }
+    },
+    "search": {
+     "n": 181,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 1512.5,
+     "p95": 3758.1,
+     "p99": 5742.2,
+     "budget_ms": [
+      750,
+      2000,
+      3750
+     ],
+     "verdict": {
+      "p50": false,
+      "p95": false,
+      "p99": false,
+      "errors": true,
+      "pass": false
+     }
+    },
+    "warehouse": {
+     "n": 216,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 1139.3,
+     "p95": 3446.7,
+     "p99": 4304.7,
+     "budget_ms": [
+      1000,
+      3000,
+      6250
+     ],
+     "verdict": {
+      "p50": false,
+      "p95": false,
+      "p99": true,
+      "errors": true,
+      "pass": false
+     }
+    },
+    "dashboard": {
+     "n": 236,
+     "errors": 59,
+     "error_rate": 0.25,
+     "p50": 1223.6,
+     "p95": 3313.5,
+     "p99": 5147.4,
+     "budget_ms": [
+      1250,
+      3750,
+      7500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": false,
+      "pass": false
+     }
+    },
+    "report": {
+     "n": 109,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 1118.7,
+     "p95": 3455.3,
+     "p99": 5264.6,
+     "budget_ms": [
+      2000,
+      6250,
+      12500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "sync": {
+     "n": 44,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 1438.0,
+     "p95": 3357.3,
+     "p99": 5965.5,
+     "budget_ms": [
+      1000,
+      3750,
+      7500
+     ],
+     "verdict": {
+      "p50": false,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": false
+     }
+    },
+    "write": {
+     "n": 54,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 1449.6,
+     "p95": 3487.3,
+     "p99": 4544.7,
+     "budget_ms": [
+      625,
+      2000,
+      3750
+     ],
+     "verdict": {
+      "p50": false,
+      "p95": false,
+      "p99": false,
+      "errors": true,
+      "pass": false
+     }
+    }
+   },
+   "endpoints": {
+    "GET /crm/records": {
+     "class": "crm",
+     "n": 146,
+     "errors": 0,
+     "p50": 1053.3,
+     "p95": 3278.7,
+     "p99": 4335.0,
+     "statuses": {
+      "200": 146
+     }
+    },
+    "POST /crm-contacts": {
+     "class": "write",
+     "n": 54,
+     "errors": 0,
+     "p50": 1449.6,
+     "p95": 3487.3,
+     "p99": 4544.7,
+     "statuses": {
+      "201": 54
+     }
+    },
+    "GET /sales/orders/": {
+     "class": "list",
+     "n": 162,
+     "errors": 0,
+     "p50": 1370.6,
+     "p95": 3593.0,
+     "p99": 4180.2,
+     "statuses": {
+      "200": 162
+     }
+    },
+    "GET /crm/leads": {
+     "class": "crm",
+     "n": 60,
+     "errors": 0,
+     "p50": 1321.2,
+     "p95": 3157.9,
+     "p99": 3739.0,
+     "statuses": {
+      "200": 60
+     }
+    },
+    "GET /search/": {
+     "class": "search",
+     "n": 106,
+     "errors": 0,
+     "p50": 1353.6,
+     "p95": 3853.3,
+     "p99": 4504.0,
+     "statuses": {
+      "200": 106
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 45,
+     "errors": 0,
+     "p50": 1479.7,
+     "p95": 3025.8,
+     "p99": 5264.6,
+     "statuses": {
+      "200": 45
+     }
+    },
+    "GET /web-analytics/summary": {
+     "class": "report",
+     "n": 31,
+     "errors": 0,
+     "p50": 1405.6,
+     "p95": 3455.3,
+     "p99": 7288.8,
+     "statuses": {
+      "200": 31
+     }
+    },
+    "GET /inventory/aging": {
+     "class": "warehouse",
+     "n": 33,
+     "errors": 0,
+     "p50": 960.4,
+     "p95": 2998.6,
+     "p99": 3183.5,
+     "statuses": {
+      "200": 33
+     }
+    },
+    "GET /inventory/stock": {
+     "class": "warehouse",
+     "n": 72,
+     "errors": 0,
+     "p50": 1370.2,
+     "p95": 3832.0,
+     "p99": 4304.7,
+     "statuses": {
+      "200": 72
+     }
+    },
+    "GET /crm/dashboard": {
+     "class": "dashboard",
+     "n": 34,
+     "errors": 0,
+     "p50": 806.0,
+     "p95": 3349.6,
+     "p99": 4107.3,
+     "statuses": {
+      "200": 34
+     }
+    },
+    "GET /crm-contacts": {
+     "class": "search",
+     "n": 75,
+     "errors": 0,
+     "p50": 1631.5,
+     "p95": 3692.0,
+     "p99": 6637.0,
+     "statuses": {
+      "200": 75
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 34,
+     "errors": 0,
+     "p50": 1072.8,
+     "p95": 2681.5,
+     "p99": 4261.5,
+     "statuses": {
+      "200": 34
+     }
+    },
+    "GET /sales/customers/": {
+     "class": "list",
+     "n": 82,
+     "errors": 0,
+     "p50": 1115.6,
+     "p95": 3276.8,
+     "p99": 3895.8,
+     "statuses": {
+      "200": 82
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 101,
+     "errors": 0,
+     "p50": 1301.5,
+     "p95": 3381.3,
+     "p99": 5269.5,
+     "statuses": {
+      "200": 101
+     }
+    },
+    "GET /crm/forecast": {
+     "class": "dashboard",
+     "n": 42,
+     "errors": 0,
+     "p50": 1223.6,
+     "p95": 2990.9,
+     "p99": 3313.5,
+     "statuses": {
+      "200": 42
+     }
+    },
+    "GET /inventory/movements": {
+     "class": "warehouse",
+     "n": 77,
+     "errors": 0,
+     "p50": 1012.8,
+     "p95": 3341.4,
+     "p99": 4221.1,
+     "statuses": {
+      "200": 77
+     }
+    },
+    "GET /crm/reports/pipeline": {
+     "class": "report",
+     "n": 33,
+     "errors": 0,
+     "p50": 1036.4,
+     "p95": 3000.0,
+     "p99": 3647.3,
+     "statuses": {
+      "200": 33
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 104,
+     "errors": 0,
+     "p50": 1255.4,
+     "p95": 3233.7,
+     "p99": 4988.0,
+     "statuses": {
+      "200": 104
+     }
+    },
+    "GET /crm/activities": {
+     "class": "crm",
+     "n": 83,
+     "errors": 0,
+     "p50": 1192.9,
+     "p95": 3394.5,
+     "p99": 4003.5,
+     "statuses": {
+      "200": 83
+     }
+    },
+    "GET /data-sync": {
+     "class": "sync",
+     "n": 30,
+     "errors": 0,
+     "p50": 974.4,
+     "p95": 2999.7,
+     "p99": 3270.4,
+     "statuses": {
+      "200": 30
+     }
+    },
+    "GET /data-sync/reconcile/stock": {
+     "class": "sync",
+     "n": 14,
+     "errors": 0,
+     "p50": 2197.5,
+     "p95": 3717.3,
+     "p99": 5965.5,
+     "statuses": {
+      "200": 14
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "dashboard",
+     "n": 59,
+     "errors": 59,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "statuses": {
+      "ReadTimeout": 59
+     }
+    }
+   },
+   "resources": {
+    "samples": 20,
+    "backend_cpu_pct_max": 99.6,
+    "backend_rss_mb_max": 742.7,
+    "host_cpu_pct_max": 71.2,
+    "host_ram_pct_max": 93.9,
+    "raw": [
+     {
+      "t": 1795963103.4,
+      "host_cpu_pct": 48.8,
+      "host_ram_pct": 88.4,
+      "backend_cpu_pct": 92.2,
+      "backend_rss_mb": 727.8,
+      "pg_cpu_pct": "186.48%",
+      "pg_mem": "1.003GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963107.6,
+      "host_cpu_pct": 59.7,
+      "host_ram_pct": 89.0,
+      "backend_cpu_pct": 98.1,
+      "backend_rss_mb": 728.8,
+      "pg_cpu_pct": "255.54%",
+      "pg_mem": "1021MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963111.8,
+      "host_cpu_pct": 50.1,
+      "host_ram_pct": 89.7,
+      "backend_cpu_pct": 98.5,
+      "backend_rss_mb": 729.5,
+      "pg_cpu_pct": "146.26%",
+      "pg_mem": "1023MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963116.0,
+      "host_cpu_pct": 47.3,
+      "host_ram_pct": 90.1,
+      "backend_cpu_pct": 97.8,
+      "backend_rss_mb": 730.7,
+      "pg_cpu_pct": "321.26%",
+      "pg_mem": "1.002GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963120.3,
+      "host_cpu_pct": 47.8,
+      "host_ram_pct": 90.1,
+      "backend_cpu_pct": 99.6,
+      "backend_rss_mb": 732.5,
+      "pg_cpu_pct": "234.20%",
+      "pg_mem": "1.009GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963124.5,
+      "host_cpu_pct": 49.9,
+      "host_ram_pct": 90.4,
+      "backend_cpu_pct": 99.2,
+      "backend_rss_mb": 734.1,
+      "pg_cpu_pct": "289.85%",
+      "pg_mem": "1.007GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963129.3,
+      "host_cpu_pct": 58.7,
+      "host_ram_pct": 89.8,
+      "backend_cpu_pct": 95.1,
+      "backend_rss_mb": 734.7,
+      "pg_cpu_pct": "212.83%",
+      "pg_mem": "1.009GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963133.5,
+      "host_cpu_pct": 61.3,
+      "host_ram_pct": 90.3,
+      "backend_cpu_pct": 92.2,
+      "backend_rss_mb": 734.9,
+      "pg_cpu_pct": "181.99%",
+      "pg_mem": "1.01GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963137.7,
+      "host_cpu_pct": 71.2,
+      "host_ram_pct": 91.0,
+      "backend_cpu_pct": 89.7,
+      "backend_rss_mb": 734.9,
+      "pg_cpu_pct": "275.87%",
+      "pg_mem": "1.013GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963141.9,
+      "host_cpu_pct": 61.7,
+      "host_ram_pct": 92.4,
+      "backend_cpu_pct": 93.3,
+      "backend_rss_mb": 736.8,
+      "pg_cpu_pct": "237.79%",
+      "pg_mem": "1.015GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963146.2,
+      "host_cpu_pct": 70.6,
+      "host_ram_pct": 91.2,
+      "backend_cpu_pct": 89.3,
+      "backend_rss_mb": 740.6,
+      "pg_cpu_pct": "218.46%",
+      "pg_mem": "1.027GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963150.4,
+      "host_cpu_pct": 56.7,
+      "host_ram_pct": 91.2,
+      "backend_cpu_pct": 96.7,
+      "backend_rss_mb": 740.7,
+      "pg_cpu_pct": "357.48%",
+      "pg_mem": "1.036GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963154.6,
+      "host_cpu_pct": 58.7,
+      "host_ram_pct": 91.9,
+      "backend_cpu_pct": 98.9,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "105.24%",
+      "pg_mem": "968.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963159.4,
+      "host_cpu_pct": 40.1,
+      "host_ram_pct": 93.9,
+      "backend_cpu_pct": 52.5,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "104.28%",
+      "pg_mem": "968.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963163.5,
+      "host_cpu_pct": 51.9,
+      "host_ram_pct": 93.8,
+      "backend_cpu_pct": 40.3,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "105.70%",
+      "pg_mem": "967.8MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963167.7,
+      "host_cpu_pct": 53.0,
+      "host_ram_pct": 91.8,
+      "backend_cpu_pct": 45.2,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "106.94%",
+      "pg_mem": "968.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963171.9,
+      "host_cpu_pct": 50.1,
+      "host_ram_pct": 92.6,
+      "backend_cpu_pct": 48.9,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "102.05%",
+      "pg_mem": "968.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963176.1,
+      "host_cpu_pct": 35.6,
+      "host_ram_pct": 92.7,
+      "backend_cpu_pct": 52.4,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "105.42%",
+      "pg_mem": "968.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963181.3,
+      "host_cpu_pct": 50.1,
+      "host_ram_pct": 92.7,
+      "backend_cpu_pct": 46.7,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "103.91%",
+      "pg_mem": "968.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963185.5,
+      "host_cpu_pct": 39.3,
+      "host_ram_pct": 92.6,
+      "backend_cpu_pct": 44.6,
+      "backend_rss_mb": 742.7,
+      "pg_cpu_pct": "107.81%",
+      "pg_mem": "969MiB / 7.611GiB"
+     }
+    ]
+   }
+  },
+  {
+   "phase": "stress",
+   "users": 250,
+   "duration_s": 45,
+   "warmup_s": 8,
+   "requests": 1698,
+   "rps": 37.7,
+   "errors": 75,
+   "writes_ok": 42,
+   "writes_ok_warmup": 1,
+   "error_breakdown": {
+    "list|GET /sales/orders/|ReadError": 1,
+    "dashboard|GET /analytics/sales|ReadTimeout": 72,
+    "search|GET /search/|ReadTimeout": 1,
+    "list|GET /sales/invoices/|ReadTimeout": 1
+   },
+   "classes": {
+    "list": {
+     "n": 426,
+     "errors": 2,
+     "error_rate": 0.00469,
+     "p50": 4587.5,
+     "p95": 14844.4,
+     "p99": 24855.4,
+     "budget_ms": null,
+     "verdict": null
+    },
+    "crm": {
+     "n": 374,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 4740.6,
+     "p95": 15716.8,
+     "p99": 19810.1,
+     "budget_ms": null,
+     "verdict": null
+    },
+    "search": {
+     "n": 178,
+     "errors": 1,
+     "error_rate": 0.00562,
+     "p50": 4604.2,
+     "p95": 14891.7,
+     "p99": 19639.5,
+     "budget_ms": null,
+     "verdict": null
+    },
+    "warehouse": {
+     "n": 255,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 4486.1,
+     "p95": 15929.3,
+     "p99": 18774.4,
+     "budget_ms": null,
+     "verdict": null
+    },
+    "dashboard": {
+     "n": 263,
+     "errors": 72,
+     "error_rate": 0.27376,
+     "p50": 4165.9,
+     "p95": 16029.8,
+     "p99": 18912.1,
+     "budget_ms": null,
+     "verdict": null
+    },
+    "report": {
+     "n": 108,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 4662.0,
+     "p95": 14493.1,
+     "p99": 18133.2,
+     "budget_ms": null,
+     "verdict": null
+    },
+    "sync": {
+     "n": 52,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 5408.0,
+     "p95": 13525.9,
+     "p99": 21439.4,
+     "budget_ms": null,
+     "verdict": null
+    },
+    "write": {
+     "n": 42,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 4404.6,
+     "p95": 16682.7,
+     "p99": 21211.8,
+     "budget_ms": null,
+     "verdict": null
+    }
+   },
+   "endpoints": {
+    "GET /search/": {
+     "class": "search",
+     "n": 102,
+     "errors": 1,
+     "p50": 5164.6,
+     "p95": 13342.2,
+     "p99": 18738.6,
+     "statuses": {
+      "200": 101,
+      "ReadTimeout": 1
+     }
+    },
+    "GET /crm/dashboard": {
+     "class": "dashboard",
+     "n": 42,
+     "errors": 0,
+     "p50": 3949.1,
+     "p95": 10816.1,
+     "p99": 16029.8,
+     "statuses": {
+      "200": 42
+     }
+    },
+    "GET /inventory/movements": {
+     "class": "warehouse",
+     "n": 96,
+     "errors": 0,
+     "p50": 4340.0,
+     "p95": 16034.0,
+     "p99": 18249.7,
+     "statuses": {
+      "200": 96
+     }
+    },
+    "GET /sales/customers/": {
+     "class": "list",
+     "n": 100,
+     "errors": 0,
+     "p50": 4421.6,
+     "p95": 14631.7,
+     "p99": 18252.0,
+     "statuses": {
+      "200": 100
+     }
+    },
+    "GET /sales/orders/": {
+     "class": "list",
+     "n": 208,
+     "errors": 1,
+     "p50": 4580.0,
+     "p95": 13209.8,
+     "p99": 27515.7,
+     "statuses": {
+      "200": 207,
+      "ReadError": 1
+     }
+    },
+    "GET /crm/records": {
+     "class": "crm",
+     "n": 130,
+     "errors": 0,
+     "p50": 4743.3,
+     "p95": 15330.5,
+     "p99": 18130.3,
+     "statuses": {
+      "200": 130
+     }
+    },
+    "GET /crm/activities": {
+     "class": "crm",
+     "n": 91,
+     "errors": 0,
+     "p50": 4418.9,
+     "p95": 16187.5,
+     "p99": 18700.6,
+     "statuses": {
+      "200": 91
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 46,
+     "errors": 0,
+     "p50": 5360.2,
+     "p95": 15162.5,
+     "p99": 19634.4,
+     "statuses": {
+      "200": 46
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 118,
+     "errors": 1,
+     "p50": 5140.8,
+     "p95": 16451.9,
+     "p99": 22885.9,
+     "statuses": {
+      "200": 117,
+      "ReadTimeout": 1
+     }
+    },
+    "GET /web-analytics/summary": {
+     "class": "report",
+     "n": 26,
+     "errors": 0,
+     "p50": 4166.4,
+     "p95": 12149.4,
+     "p99": 13492.8,
+     "statuses": {
+      "200": 26
+     }
+    },
+    "GET /data-sync": {
+     "class": "sync",
+     "n": 34,
+     "errors": 0,
+     "p50": 6305.6,
+     "p95": 13525.9,
+     "p99": 23663.6,
+     "statuses": {
+      "200": 34
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 113,
+     "errors": 0,
+     "p50": 4270.0,
+     "p95": 16087.3,
+     "p99": 20610.2,
+     "statuses": {
+      "200": 113
+     }
+    },
+    "GET /crm-contacts": {
+     "class": "search",
+     "n": 76,
+     "errors": 0,
+     "p50": 4522.6,
+     "p95": 17783.7,
+     "p99": 22208.0,
+     "statuses": {
+      "200": 76
+     }
+    },
+    "GET /crm/leads": {
+     "class": "crm",
+     "n": 66,
+     "errors": 0,
+     "p50": 5096.4,
+     "p95": 15871.5,
+     "p99": 20781.8,
+     "statuses": {
+      "200": 66
+     }
+    },
+    "POST /crm-contacts": {
+     "class": "write",
+     "n": 42,
+     "errors": 0,
+     "p50": 4404.6,
+     "p95": 16682.7,
+     "p99": 21211.8,
+     "statuses": {
+      "201": 42
+     }
+    },
+    "GET /inventory/stock": {
+     "class": "warehouse",
+     "n": 84,
+     "errors": 0,
+     "p50": 5779.6,
+     "p95": 18319.9,
+     "p99": 21033.9,
+     "statuses": {
+      "200": 84
+     }
+    },
+    "GET /inventory/aging": {
+     "class": "warehouse",
+     "n": 29,
+     "errors": 0,
+     "p50": 3265.0,
+     "p95": 15672.2,
+     "p99": 15852.6,
+     "statuses": {
+      "200": 29
+     }
+    },
+    "GET /crm/reports/pipeline": {
+     "class": "report",
+     "n": 24,
+     "errors": 0,
+     "p50": 4492.8,
+     "p95": 12098.6,
+     "p99": 15978.0,
+     "statuses": {
+      "200": 24
+     }
+    },
+    "GET /crm/forecast": {
+     "class": "dashboard",
+     "n": 36,
+     "errors": 0,
+     "p50": 3921.0,
+     "p95": 16087.0,
+     "p99": 18912.1,
+     "statuses": {
+      "200": 36
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 58,
+     "errors": 0,
+     "p50": 6616.3,
+     "p95": 14671.9,
+     "p99": 18133.2,
+     "statuses": {
+      "200": 58
+     }
+    },
+    "GET /data-sync/reconcile/stock": {
+     "class": "sync",
+     "n": 18,
+     "errors": 0,
+     "p50": 4888.5,
+     "p95": 11643.5,
+     "p99": 14404.8,
+     "statuses": {
+      "200": 18
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "dashboard",
+     "n": 72,
+     "errors": 72,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "statuses": {
+      "ReadTimeout": 72
+     }
+    }
+   },
+   "resources": {
+    "samples": 20,
+    "backend_cpu_pct_max": 99.6,
+    "backend_rss_mb_max": 790.5,
+    "host_cpu_pct_max": 63.3,
+    "host_ram_pct_max": 94.7,
+    "raw": [
+     {
+      "t": 1795963190.3,
+      "host_cpu_pct": 51.4,
+      "host_ram_pct": 91.1,
+      "backend_cpu_pct": 89.1,
+      "backend_rss_mb": 780.5,
+      "pg_cpu_pct": "135.12%",
+      "pg_mem": "1014MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963194.5,
+      "host_cpu_pct": 42.6,
+      "host_ram_pct": 91.4,
+      "backend_cpu_pct": 99.2,
+      "backend_rss_mb": 780.5,
+      "pg_cpu_pct": "185.44%",
+      "pg_mem": "1.001GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963199.3,
+      "host_cpu_pct": 48.6,
+      "host_ram_pct": 91.5,
+      "backend_cpu_pct": 98.7,
+      "backend_rss_mb": 783.1,
+      "pg_cpu_pct": "305.92%",
+      "pg_mem": "1.008GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963203.5,
+      "host_cpu_pct": 44.1,
+      "host_ram_pct": 91.5,
+      "backend_cpu_pct": 99.2,
+      "backend_rss_mb": 783.1,
+      "pg_cpu_pct": "331.69%",
+      "pg_mem": "1.047GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963207.7,
+      "host_cpu_pct": 63.3,
+      "host_ram_pct": 92.0,
+      "backend_cpu_pct": 98.5,
+      "backend_rss_mb": 783.2,
+      "pg_cpu_pct": "120.18%",
+      "pg_mem": "1.011GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963211.9,
+      "host_cpu_pct": 53.6,
+      "host_ram_pct": 92.1,
+      "backend_cpu_pct": 99.3,
+      "backend_rss_mb": 783.2,
+      "pg_cpu_pct": "258.65%",
+      "pg_mem": "1.017GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963216.1,
+      "host_cpu_pct": 56.2,
+      "host_ram_pct": 92.6,
+      "backend_cpu_pct": 98.5,
+      "backend_rss_mb": 786.4,
+      "pg_cpu_pct": "218.28%",
+      "pg_mem": "1.017GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963220.4,
+      "host_cpu_pct": 54.4,
+      "host_ram_pct": 93.3,
+      "backend_cpu_pct": 98.9,
+      "backend_rss_mb": 786.9,
+      "pg_cpu_pct": "156.72%",
+      "pg_mem": "1.018GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963224.6,
+      "host_cpu_pct": 55.3,
+      "host_ram_pct": 93.6,
+      "backend_cpu_pct": 99.6,
+      "backend_rss_mb": 786.9,
+      "pg_cpu_pct": "235.26%",
+      "pg_mem": "1.02GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963229.4,
+      "host_cpu_pct": 49.2,
+      "host_ram_pct": 92.1,
+      "backend_cpu_pct": 99.4,
+      "backend_rss_mb": 786.9,
+      "pg_cpu_pct": "332.96%",
+      "pg_mem": "1.02GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963233.5,
+      "host_cpu_pct": 57.4,
+      "host_ram_pct": 92.5,
+      "backend_cpu_pct": 99.2,
+      "backend_rss_mb": 789.2,
+      "pg_cpu_pct": "576.51%",
+      "pg_mem": "1.022GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963237.8,
+      "host_cpu_pct": 54.4,
+      "host_ram_pct": 93.0,
+      "backend_cpu_pct": 98.5,
+      "backend_rss_mb": 790.5,
+      "pg_cpu_pct": "219.57%",
+      "pg_mem": "1.022GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963242.0,
+      "host_cpu_pct": 55.8,
+      "host_ram_pct": 93.2,
+      "backend_cpu_pct": 99.6,
+      "backend_rss_mb": 790.3,
+      "pg_cpu_pct": "200.43%",
+      "pg_mem": "1.024GiB / 7.611GiB"
+     },
+     {
+      "t": 1795963246.2,
+      "host_cpu_pct": 51.6,
+      "host_ram_pct": 94.2,
+      "backend_cpu_pct": 79.9,
+      "backend_rss_mb": 789.7,
+      "pg_cpu_pct": "106.38%",
+      "pg_mem": "973MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963250.4,
+      "host_cpu_pct": 40.6,
+      "host_ram_pct": 94.1,
+      "backend_cpu_pct": 50.0,
+      "backend_rss_mb": 789.7,
+      "pg_cpu_pct": "105.81%",
+      "pg_mem": "972.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963254.6,
+      "host_cpu_pct": 37.5,
+      "host_ram_pct": 94.2,
+      "backend_cpu_pct": 46.3,
+      "backend_rss_mb": 789.7,
+      "pg_cpu_pct": "107.01%",
+      "pg_mem": "972.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963259.4,
+      "host_cpu_pct": 38.9,
+      "host_ram_pct": 94.4,
+      "backend_cpu_pct": 46.4,
+      "backend_rss_mb": 789.7,
+      "pg_cpu_pct": "106.09%",
+      "pg_mem": "972.1MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963263.5,
+      "host_cpu_pct": 35.8,
+      "host_ram_pct": 94.3,
+      "backend_cpu_pct": 42.3,
+      "backend_rss_mb": 789.7,
+      "pg_cpu_pct": "116.05%",
+      "pg_mem": "972.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963267.7,
+      "host_cpu_pct": 40.5,
+      "host_ram_pct": 94.6,
+      "backend_cpu_pct": 43.9,
+      "backend_rss_mb": 789.7,
+      "pg_cpu_pct": "106.17%",
+      "pg_mem": "972.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963271.9,
+      "host_cpu_pct": 34.0,
+      "host_ram_pct": 94.7,
+      "backend_cpu_pct": 25.8,
+      "backend_rss_mb": 789.7,
+      "pg_cpu_pct": "108.39%",
+      "pg_mem": "970.9MiB / 7.611GiB"
+     }
+    ]
+   }
+  },
+  {
+   "phase": "recovery",
+   "users": 25,
+   "duration_s": 45,
+   "warmup_s": 8,
+   "requests": 760,
+   "rps": 16.9,
+   "errors": 27,
+   "writes_ok": 27,
+   "writes_ok_warmup": 3,
+   "error_breakdown": {
+    "dashboard|GET /analytics/sales|ReadTimeout": 27
+   },
+   "classes": {
+    "list": {
+     "n": 158,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 107.5,
+     "p95": 270.5,
+     "p99": 426.7,
+     "budget_ms": [
+      225,
+      750,
+      1500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "crm": {
+     "n": 176,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 45.3,
+     "p95": 134.4,
+     "p99": 206.2,
+     "budget_ms": [
+      300,
+      900,
+      1800
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "search": {
+     "n": 84,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 81.7,
+     "p95": 210.2,
+     "p99": 304.6,
+     "budget_ms": [
+      450,
+      1200,
+      2250
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "warehouse": {
+     "n": 118,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 45.4,
+     "p95": 111.3,
+     "p99": 530.2,
+     "budget_ms": [
+      600,
+      1800,
+      3750
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "dashboard": {
+     "n": 107,
+     "errors": 27,
+     "error_rate": 0.25234,
+     "p50": 25.9,
+     "p95": 217.9,
+     "p99": 433.9,
+     "budget_ms": [
+      750,
+      2250,
+      4500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": false,
+      "pass": false
+     }
+    },
+    "report": {
+     "n": 73,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 24.1,
+     "p95": 469.2,
+     "p99": 1002.3,
+     "budget_ms": [
+      1200,
+      3750,
+      7500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "sync": {
+     "n": 17,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 40.2,
+     "p95": 671.7,
+     "p99": 796.6,
+     "budget_ms": [
+      600,
+      2250,
+      4500
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    },
+    "write": {
+     "n": 27,
+     "errors": 0,
+     "error_rate": 0.0,
+     "p50": 172.1,
+     "p95": 372.4,
+     "p99": 394.0,
+     "budget_ms": [
+      375,
+      1200,
+      2250
+     ],
+     "verdict": {
+      "p50": true,
+      "p95": true,
+      "p99": true,
+      "errors": true,
+      "pass": true
+     }
+    }
+   },
+   "endpoints": {
+    "GET /crm/records": {
+     "class": "crm",
+     "n": 60,
+     "errors": 0,
+     "p50": 48.1,
+     "p95": 150.5,
+     "p99": 188.0,
+     "statuses": {
+      "200": 60
+     }
+    },
+    "GET /inventory/movements": {
+     "class": "warehouse",
+     "n": 45,
+     "errors": 0,
+     "p50": 46.0,
+     "p95": 108.6,
+     "p99": 172.1,
+     "statuses": {
+      "200": 45
+     }
+    },
+    "GET /sales/reports/summary": {
+     "class": "report",
+     "n": 33,
+     "errors": 0,
+     "p50": 24.1,
+     "p95": 394.5,
+     "p99": 1078.5,
+     "statuses": {
+      "200": 33
+     }
+    },
+    "GET /sales/invoices/": {
+     "class": "list",
+     "n": 42,
+     "errors": 0,
+     "p50": 87.1,
+     "p95": 252.4,
+     "p99": 1023.3,
+     "statuses": {
+      "200": 42
+     }
+    },
+    "GET /crm/reports/pipeline": {
+     "class": "report",
+     "n": 20,
+     "errors": 0,
+     "p50": 24.3,
+     "p95": 132.7,
+     "p99": 1002.3,
+     "statuses": {
+      "200": 20
+     }
+    },
+    "GET /sales/orders/": {
+     "class": "list",
+     "n": 78,
+     "errors": 0,
+     "p50": 124.3,
+     "p95": 327.0,
+     "p99": 426.7,
+     "statuses": {
+      "200": 78
+     }
+    },
+    "GET /crm/leads": {
+     "class": "crm",
+     "n": 29,
+     "errors": 0,
+     "p50": 43.5,
+     "p95": 156.6,
+     "p99": 206.2,
+     "statuses": {
+      "200": 29
+     }
+    },
+    "GET /search/": {
+     "class": "search",
+     "n": 58,
+     "errors": 0,
+     "p50": 55.6,
+     "p95": 210.2,
+     "p99": 282.5,
+     "statuses": {
+      "200": 58
+     }
+    },
+    "GET /data-sync": {
+     "class": "sync",
+     "n": 11,
+     "errors": 0,
+     "p50": 32.8,
+     "p95": 46.0,
+     "p99": 46.0,
+     "statuses": {
+      "200": 11
+     }
+    },
+    "GET /sales/customers/": {
+     "class": "list",
+     "n": 38,
+     "errors": 0,
+     "p50": 52.9,
+     "p95": 117.8,
+     "p99": 135.9,
+     "statuses": {
+      "200": 38
+     }
+    },
+    "GET /crm/dashboard": {
+     "class": "dashboard",
+     "n": 18,
+     "errors": 0,
+     "p50": 28.1,
+     "p95": 217.9,
+     "p99": 1021.6,
+     "statuses": {
+      "200": 18
+     }
+    },
+    "GET /inventory/stock": {
+     "class": "warehouse",
+     "n": 40,
+     "errors": 0,
+     "p50": 38.5,
+     "p95": 217.2,
+     "p99": 821.3,
+     "statuses": {
+      "200": 40
+     }
+    },
+    "POST /crm-contacts": {
+     "class": "write",
+     "n": 27,
+     "errors": 0,
+     "p50": 172.1,
+     "p95": 372.4,
+     "p99": 394.0,
+     "statuses": {
+      "201": 27
+     }
+    },
+    "GET /crm-contacts": {
+     "class": "search",
+     "n": 26,
+     "errors": 0,
+     "p50": 113.4,
+     "p95": 205.8,
+     "p99": 304.6,
+     "statuses": {
+      "200": 26
+     }
+    },
+    "GET /dashboard/summary": {
+     "class": "dashboard",
+     "n": 48,
+     "errors": 0,
+     "p50": 25.1,
+     "p95": 313.6,
+     "p99": 433.9,
+     "statuses": {
+      "200": 48
+     }
+    },
+    "GET /crm/activities": {
+     "class": "crm",
+     "n": 42,
+     "errors": 0,
+     "p50": 44.2,
+     "p95": 86.3,
+     "p99": 104.0,
+     "statuses": {
+      "200": 42
+     }
+    },
+    "GET /web-analytics/summary": {
+     "class": "report",
+     "n": 20,
+     "errors": 0,
+     "p50": 24.7,
+     "p95": 469.2,
+     "p99": 527.6,
+     "statuses": {
+      "200": 20
+     }
+    },
+    "GET /inventory/stock/summary": {
+     "class": "warehouse",
+     "n": 21,
+     "errors": 0,
+     "p50": 66.6,
+     "p95": 101.4,
+     "p99": 185.9,
+     "statuses": {
+      "200": 21
+     }
+    },
+    "GET /inventory/aging": {
+     "class": "warehouse",
+     "n": 12,
+     "errors": 0,
+     "p50": 39.9,
+     "p95": 96.9,
+     "p99": 110.9,
+     "statuses": {
+      "200": 12
+     }
+    },
+    "GET /data-sync/reconcile/stock": {
+     "class": "sync",
+     "n": 6,
+     "errors": 0,
+     "p50": 635.6,
+     "p95": 796.6,
+     "p99": 796.6,
+     "statuses": {
+      "200": 6
+     }
+    },
+    "GET /crm/forecast": {
+     "class": "dashboard",
+     "n": 14,
+     "errors": 0,
+     "p50": 26.8,
+     "p95": 84.5,
+     "p99": 119.0,
+     "statuses": {
+      "200": 14
+     }
+    },
+    "GET /analytics/sales": {
+     "class": "dashboard",
+     "n": 27,
+     "errors": 27,
+     "p50": null,
+     "p95": null,
+     "p99": null,
+     "statuses": {
+      "ReadTimeout": 27
+     }
+    }
+   },
+   "resources": {
+    "samples": 20,
+    "backend_cpu_pct_max": 80.3,
+    "backend_rss_mb_max": 789.8,
+    "host_cpu_pct_max": 57.2,
+    "host_ram_pct_max": 95.5,
+    "raw": [
+     {
+      "t": 1795963279.6,
+      "host_cpu_pct": 57.2,
+      "host_ram_pct": 94.8,
+      "backend_cpu_pct": 80.3,
+      "backend_rss_mb": 789.8,
+      "pg_cpu_pct": "268.47%",
+      "pg_mem": "955.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963283.8,
+      "host_cpu_pct": 50.6,
+      "host_ram_pct": 94.7,
+      "backend_cpu_pct": 74.9,
+      "backend_rss_mb": 777.5,
+      "pg_cpu_pct": "210.48%",
+      "pg_mem": "947.1MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963288.0,
+      "host_cpu_pct": 53.8,
+      "host_ram_pct": 94.9,
+      "backend_cpu_pct": 63.7,
+      "backend_rss_mb": 777.5,
+      "pg_cpu_pct": "175.15%",
+      "pg_mem": "963.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963292.2,
+      "host_cpu_pct": 36.3,
+      "host_ram_pct": 94.9,
+      "backend_cpu_pct": 41.6,
+      "backend_rss_mb": 777.5,
+      "pg_cpu_pct": "265.95%",
+      "pg_mem": "970.5MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963296.4,
+      "host_cpu_pct": 47.3,
+      "host_ram_pct": 94.7,
+      "backend_cpu_pct": 51.9,
+      "backend_rss_mb": 777.5,
+      "pg_cpu_pct": "153.40%",
+      "pg_mem": "956MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963301.5,
+      "host_cpu_pct": 36.6,
+      "host_ram_pct": 94.6,
+      "backend_cpu_pct": 27.6,
+      "backend_rss_mb": 777.5,
+      "pg_cpu_pct": "131.20%",
+      "pg_mem": "964.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963305.7,
+      "host_cpu_pct": 37.1,
+      "host_ram_pct": 94.8,
+      "backend_cpu_pct": 50.8,
+      "backend_rss_mb": 777.7,
+      "pg_cpu_pct": "127.56%",
+      "pg_mem": "959.1MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963310.4,
+      "host_cpu_pct": 33.5,
+      "host_ram_pct": 94.7,
+      "backend_cpu_pct": 22.2,
+      "backend_rss_mb": 777.7,
+      "pg_cpu_pct": "123.62%",
+      "pg_mem": "964.6MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963314.6,
+      "host_cpu_pct": 39.0,
+      "host_ram_pct": 94.9,
+      "backend_cpu_pct": 24.3,
+      "backend_rss_mb": 777.7,
+      "pg_cpu_pct": "126.88%",
+      "pg_mem": "967MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963319.4,
+      "host_cpu_pct": 39.4,
+      "host_ram_pct": 94.9,
+      "backend_cpu_pct": 46.9,
+      "backend_rss_mb": 777.7,
+      "pg_cpu_pct": "260.63%",
+      "pg_mem": "972.3MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963323.6,
+      "host_cpu_pct": 37.6,
+      "host_ram_pct": 94.9,
+      "backend_cpu_pct": 37.5,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "151.02%",
+      "pg_mem": "969.5MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963327.8,
+      "host_cpu_pct": 38.0,
+      "host_ram_pct": 94.7,
+      "backend_cpu_pct": 33.2,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "246.24%",
+      "pg_mem": "975.9MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963331.9,
+      "host_cpu_pct": 34.6,
+      "host_ram_pct": 94.8,
+      "backend_cpu_pct": 19.5,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "106.35%",
+      "pg_mem": "971.6MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963336.1,
+      "host_cpu_pct": 33.1,
+      "host_ram_pct": 95.1,
+      "backend_cpu_pct": 4.1,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "100.62%",
+      "pg_mem": "972.2MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963340.4,
+      "host_cpu_pct": 26.6,
+      "host_ram_pct": 95.3,
+      "backend_cpu_pct": 0.4,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "100.84%",
+      "pg_mem": "971.6MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963344.6,
+      "host_cpu_pct": 29.4,
+      "host_ram_pct": 95.5,
+      "backend_cpu_pct": 8.6,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "102.72%",
+      "pg_mem": "974.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963349.4,
+      "host_cpu_pct": 35.3,
+      "host_ram_pct": 92.8,
+      "backend_cpu_pct": 3.9,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "100.22%",
+      "pg_mem": "976.4MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963353.5,
+      "host_cpu_pct": 18.3,
+      "host_ram_pct": 92.8,
+      "backend_cpu_pct": 0.0,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "98.90%",
+      "pg_mem": "975.9MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963357.7,
+      "host_cpu_pct": 19.7,
+      "host_ram_pct": 92.8,
+      "backend_cpu_pct": 0.0,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "99.58%",
+      "pg_mem": "975.5MiB / 7.611GiB"
+     },
+     {
+      "t": 1795963361.9,
+      "host_cpu_pct": 19.9,
+      "host_ram_pct": 93.0,
+      "backend_cpu_pct": 0.0,
+      "backend_rss_mb": 777.9,
+      "pg_cpu_pct": "100.83%",
+      "pg_mem": "975.4MiB / 7.611GiB"
+     }
+    ]
+   }
+  }
+ ],
+ "backlog_drain_seconds_after_stress": 3.5
+}

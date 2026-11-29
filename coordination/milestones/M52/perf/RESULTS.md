@@ -655,3 +655,41 @@ error breakdown: `{"list|GET /sales/orders/|ReadTimeout": 11, "crm|GET /crm/reco
 | sync | 45 | 0 (0.00%) | 253.6 | 3253.4 | 7682.0 | 600/2250/4500 | FAIL p95,p99 |
 | write | 22 | 0 (0.00%) | 300.1 | 861.4 | 1776.0 | 375/1200/2250 | PASS |
 
+## Runs 8-10 (2026-11-29, HEAD a25a145): auth snapshot and session-activity change
+
+Same harness, same data scale (freshly seeded `m52_perf` from `m52_tmpl`, seed took about 650 s), heavy endpoints excluded, 45 s per phase, 8 s warm-up.
+Files: `run_8_baseline_1worker`, `run_9_snapshot_1worker`, `run_10_snapshot_4workers` (.json and .md), `integrity_after_runs_8_10.json`.
+The host was NOT idle (RAM 90-96% used, another test stack and an unrelated test run were active), so treat absolute numbers as pessimistic.
+All three runs include G19 (session activity written at most every 30 s); only `AUTH_SNAPSHOT_TTL_S` and the worker count differ.
+
+| Run | Workers | AUTH_SNAPSHOT_TTL_S | 25 users req/s | 100 users req/s | 250 users req/s | 250 users errors |
+|---|---|---|---|---|---|---|
+| 8 baseline | 1 | 0 | 13.2 | 23.0 | 24.6 | 8.6% |
+| 9 snapshot | 1 | 10 | 17.6 | 35.0 | 37.7 | 4.4% |
+| 10 snapshot | 4 | 10 | 16.5 | 58.5 | 39.2 | 3.8% |
+
+p95 at the nominal tier (25 users), ms:
+
+| class | budget p95 | run 8 | run 9 | run 10 |
+|---|---|---|---|---|
+| list | 500 | 1037 | 258 | 182 |
+| crm | 600 | 1027 | 300 | 89 |
+| search | 800 | 1189 | 183 | 193 |
+| warehouse | 1200 | 1020 | 167 | 121 |
+| dashboard | 1500 | 904 | 230 | 378 |
+| report | 2500 | 908 | 740 | 698 |
+| sync | 1500 | 997 | 781 | 1084 |
+| write | 800 | 433 | 439 | 277 |
+
+Verdicts:
+- **Latency at 25 users: every class is inside its budget in runs 9 and 10** (it was inside for only 4 of 8 classes in run 8). It is also inside the owner's
+  threshold for this machine (p95 <= 1.5 s, reports <= 2.5 s).
+- **Error budget at 25 users: NOT met in any of the three runs.** One endpoint, `GET /analytics/sales`, timed out (30 s client timeout) on almost every
+  call in every phase: 30 / 26 / 26 errors at nominal. Every other endpoint had 0 errors at nominal. This is a defect of that endpoint at this data size,
+  not a capacity limit; it is tracked as the next performance task.
+- **Peak (100 users):** one worker still misses most latency budgets (p95 3.3-3.8 s in run 9, down from 8-9 s in run 8); four workers meet them for crm,
+  warehouse, report and sync and miss list p95 (1.73 s vs 1.25 s) and write p95 (2.28 s vs 2.0 s).
+- **Stress (250 users):** 4.4% and 3.8% errors with the snapshot (budget <= 5%), nearly all from `/analytics/sales`; 8.6% without it.
+- **Integrity:** 28 of 28 checks passed after the three runs (506 successful writes all present).
+- Not a production claim: a measurement on the production-class server is still required before go-live (owner decision, open item).
+
