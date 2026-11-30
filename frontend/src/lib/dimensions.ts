@@ -136,6 +136,8 @@ export interface AllocationRule {
   allocation_basis: AllocationBasis;
   frequency: AllocationFrequency;
   gl_account_cost_pool?: string;
+  gl_account_allocation_dr?: string;
+  gl_account_allocation_cr?: string;
   notes?: string;
   active: boolean;
   source_dim_value_name?: string;

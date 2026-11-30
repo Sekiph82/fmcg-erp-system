@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { dimApi, AllocationRun } from "@/lib/dimensions";
-import { tx } from "@/lib/i18n/core";
+import { tx, txApi } from "@/lib/i18n/core";
+import { extractApiError } from "@/lib/inventory";
 
 export default function AllocationRunPage() {
   const today = new Date().toISOString().slice(0, 10);
@@ -87,6 +88,7 @@ export default function AllocationRunPage() {
         >
           {runAlloc.isPending ? tx("Running…") : dryRun ? tx("Preview Allocation") : tx("Post Allocation")}
         </button>
+        {runAlloc.isError && <p role="alert" className="text-sm text-red-600">{txApi(extractApiError(runAlloc.error))}</p>}
       </div>
 
       {result && (

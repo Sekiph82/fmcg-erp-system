@@ -328,6 +328,7 @@ async def run_allocation(db: AsyncSession, req: AllocationRunRequest, posted_by_
     await db.flush()
 
     total_allocated = Decimal(0)
+    run_lines = []
     for line in rule.lines:
         if not line.active:
             continue
@@ -338,7 +339,7 @@ async def run_allocation(db: AsyncSession, req: AllocationRunRequest, posted_by_
         else:
             pct = Decimal(0)
 
-        amount = req.source_pool_amount * pct
+        amount = (req.source_pool_amount * pct).quantize(Decimal("0.01"))
         total_allocated += amount
 
         run_line = AllocationRunLine(
@@ -346,16 +347,53 @@ async def run_allocation(db: AsyncSession, req: AllocationRunRequest, posted_by_
             target_dim_value_id=line.target_dim_value_id,
             pct_applied=pct * Decimal(100),
             allocated_amount=amount,
-            journal_entry_id=None if req.dry_run else f"ALLOC-{run.id}-{line.id}",
         )
         db.add(run_line)
+        run_lines.append(run_line)
 
     run.total_allocated = total_allocated
-    run.status = AllocationRunStatus.PREVIEWED if req.dry_run else AllocationRunStatus.POSTED
+    if req.dry_run:
+        run.status = AllocationRunStatus.PREVIEWED
+    else:
+        # M57.S01.T007 (audit D10): POSTED means a real, balanced, posted journal exists; otherwise nothing is saved.
+        entry = await _allocation_journal(db, rule, run, run_lines, req.period_end, posted_by_id)
+        for run_line in run_lines:
+            run_line.journal_entry_id = str(entry.id)
+        run.status = AllocationRunStatus.POSTED
 
     await db.commit()
-    await db.refresh(run)
-    return run
+    run_id = run.id
+    # load lines and names eagerly: the response model read them lazily after the commit and every run answered 500
+    return next(r for r in await list_allocation_runs(db, rule_id=req.rule_id) if r.id == run_id)
+
+
+async def _allocation_journal(db: AsyncSession, rule: AllocationRule, run: AllocationRun, run_lines, entry_date: date,
+                              posted_by_id) -> JournalEntry:
+    """One journal per run: a debit per target on the allocation debit account, one credit of the total on the credit account.
+    ponytail: journal lines carry no dimension columns, so the target is named in each line's description."""
+    from app.models.finance import ChartOfAccount, JournalEntry, JournalLine
+    from app.services.finance_service import mark_journal_posted
+
+    if not (rule.gl_account_allocation_dr and rule.gl_account_allocation_cr):
+        raise ValueError("Set the allocation debit and credit accounts on the rule before posting")
+    accounts = {a.code: a.id for a in (await db.execute(select(ChartOfAccount).where(
+        ChartOfAccount.code.in_([rule.gl_account_allocation_dr, rule.gl_account_allocation_cr])))).scalars()}
+    if rule.gl_account_allocation_dr not in accounts or rule.gl_account_allocation_cr not in accounts:
+        raise ValueError("The allocation debit or credit account does not exist in the chart of accounts")
+    lines = [JournalLine(account_id=accounts[rule.gl_account_allocation_dr], debit=rl.allocated_amount, credit=0,
+                         description=f"{rule.rule_code} -> {rl.target_dim_value_id}") for rl in run_lines if rl.allocated_amount > 0]
+    total = sum((ln.debit for ln in lines), Decimal(0))
+    if not lines:
+        raise ValueError("Nothing to post: the allocation is zero")
+    lines.append(JournalLine(account_id=accounts[rule.gl_account_allocation_cr], debit=0, credit=total,
+                             description=f"{rule.rule_code} cost pool"))
+    entry = JournalEntry(entry_no=f"ALLOC-{run.id.hex}", entry_date=entry_date, description=f"Cost allocation {rule.rule_code}",
+                         source_module="finance", source_event="cost_allocation", source_id=run.id, source_ref=rule.rule_code,
+                         created_by_id=posted_by_id, lines=lines)
+    db.add(entry)
+    await mark_journal_posted(db, entry, posted_by_id)
+    await db.flush()
+    return entry
 
 
 async def list_allocation_runs(db: AsyncSession, rule_id=None, limit: int = 200):

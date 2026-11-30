@@ -13,7 +13,7 @@ export default function AllocationRulesPage() {
     source_dim_type_id: "", source_dim_value_id: "", target_dim_type_id: "",
     allocation_basis: "FIXED_PCT" as AllocationBasis,
     frequency: "MONTHLY" as AllocationFrequency,
-    gl_account_cost_pool: "", notes: "",
+    gl_account_cost_pool: "", gl_account_allocation_dr: "", gl_account_allocation_cr: "", notes: "",
   });
   const [lines, setLines] = useState([{ target_dim_value_id: "", fixed_pct: "", weight_value: "" }]);
 
@@ -29,6 +29,8 @@ export default function AllocationRulesPage() {
     mutationFn: () => dimApi.createAllocationRule({
       ...form,
       gl_account_cost_pool: form.gl_account_cost_pool || undefined,
+      gl_account_allocation_dr: form.gl_account_allocation_dr || undefined,   // M57.S01.T007: posting needs both accounts
+      gl_account_allocation_cr: form.gl_account_allocation_cr || undefined,
       notes: form.notes || undefined,
       lines: lines.filter((l) => l.target_dim_value_id).map((l) => ({
         target_dim_value_id: l.target_dim_value_id,
@@ -120,6 +122,16 @@ export default function AllocationRulesPage() {
             <div className="flex flex-col gap-1">
               <label className="text-xs text-gray-500">{tx("Cost Pool GL Account")}</label>
               <input type="text" value={form.gl_account_cost_pool} onChange={(e) => set("gl_account_cost_pool", e.target.value)}
+                className="rounded-lg border border-gray-300 px-3 py-2 text-sm" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs text-gray-500">{tx("Debit account")}</label>
+              <input type="text" value={form.gl_account_allocation_dr} onChange={(e) => set("gl_account_allocation_dr", e.target.value)}
+                className="rounded-lg border border-gray-300 px-3 py-2 text-sm" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs text-gray-500">{tx("Credit account")}</label>
+              <input type="text" value={form.gl_account_allocation_cr} onChange={(e) => set("gl_account_allocation_cr", e.target.value)}
                 className="rounded-lg border border-gray-300 px-3 py-2 text-sm" />
             </div>
           </div>

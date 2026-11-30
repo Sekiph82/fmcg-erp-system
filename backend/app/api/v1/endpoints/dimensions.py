@@ -2,6 +2,7 @@
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.deps import get_current_user
 from app.db.session import get_db
 from app.schemas.dimensions import (
     DimTypeCreate, DimTypeRead,
@@ -182,11 +183,13 @@ async def preview_allocation(data: AllocationRunRequest, db: AsyncSession = Depe
 
 
 @router.post("/allocation-runs/post", response_model=AllocationRunRead, status_code=201)
-async def post_allocation(data: AllocationRunRequest, db: AsyncSession = Depends(get_db)):
+async def post_allocation(data: AllocationRunRequest, db: AsyncSession = Depends(get_db),
+                          current_user=Depends(get_current_user)):
     data.dry_run = False
     try:
-        return await svc.run_allocation(db, data)
+        return await svc.run_allocation(db, data, posted_by_id=current_user.id)
     except ValueError as e:
+        await db.rollback()
         raise HTTPException(400, str(e))
 
 
