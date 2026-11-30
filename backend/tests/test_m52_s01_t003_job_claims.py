@@ -142,7 +142,8 @@ def test_crm_automation_loop_isolates_every_stage():
 def test_every_background_loop_started_in_main_has_an_audited_claim():
     """docs/JOBS_AUDIT.md must mention each lifespan task name, so adding a loop without auditing it fails here."""
     main = _src("main.py")
-    names = re.findall(r'name="([a-z-]+)"', main)
+    names = re.findall(r'name="([a-z-]+)"', main) + re.findall(r'\("([a-z-]+)", run_', _src("worker.py"))   # M57.S01.T013
+    assert len(names) >= 12
     doc = (APP.parents[1] / "docs" / "JOBS_AUDIT.md").read_text(encoding="utf-8")
     missing = [n for n in names if n not in doc]
     assert not missing, f"unaudited background tasks: {missing}"

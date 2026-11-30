@@ -3,7 +3,11 @@
 Scope: every loop started in `backend/app/main.py` (lifespan task names in code font), everything chained from
 `crm-automation` and `hub_tick.py`, and the durable-state handlers that can be hit twice (retry, double click, two workers).
 All workers run all loops (there is no leader), so each job must be safe when N copies tick at the same moment and must
-survive a crash/restart at any point. Verdicts are after the fixes made in this task; "Fixed" lists what changed.
+survive a crash/restart at any point.
+
+M57.S01.T013: the loops below are listed in `backend/app/worker.py`. Production runs them in the separate `worker` service
+(`python -m app.worker`) and sets `RUN_BACKGROUND_JOBS_IN_WEB=false` on the web service; development keeps them in the web process.
+The N-copies safety below still holds, so several worker replicas are allowed. `provider-credentials` runs in every process. Verdicts are after the fixes made in this task; "Fixed" lists what changed.
 
 Legend. Claim: how one unit of work is owned. Idempotency: what stops a second side effect. Recovery: what happens to a unit
 left half-done by a crash.

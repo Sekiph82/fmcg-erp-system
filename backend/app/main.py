@@ -2,7 +2,7 @@ import asyncio
 import logging
 import time
 import uuid
-from contextlib import asynccontextmanager, suppress
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,9 +32,6 @@ from app.core import correlation
 from app.core.security_headers import SecurityHeadersMiddleware
 from app.db.seed import seed_admin, seed_management_users
 from app.db.session import AsyncSessionLocal
-from app.services.webhook_dispatcher import run_webhook_dispatcher
-from app.services.mqtt_bridge import run_mqtt_bridge
-from app.services.crm_automation_service import run_crm_automation
 import app.models  # noqa: F401 - ensure all models are registered
 
 configure_logging(settings.ENVIRONMENT)
@@ -94,37 +91,16 @@ async def lifespan(app: FastAPI):
     except Exception:
         logger.exception("Seed failed; admin user may not exist yet")
 
-    dispatcher_task = asyncio.create_task(
-        run_webhook_dispatcher(), name="webhook-dispatcher"
-    )
-    mqtt_task = asyncio.create_task(run_mqtt_bridge(), name="mqtt-bridge")
-    automation_task = asyncio.create_task(run_crm_automation(), name="crm-automation")
-    credentials_task = asyncio.create_task(run_provider_credentials_refresh(), name="provider-credentials")
-    from app.services.cbk_rates import run_cbk_rates
-    cbk_task = asyncio.create_task(run_cbk_rates(), name="cbk-rates")
-    from app.services.email_mailbox_service import run_mailbox_sync
-    mailbox_task = asyncio.create_task(run_mailbox_sync(), name="mailbox-sync")
-    from app.services.calendar_sync_service import run_calendar_sync
-    calendar_task = asyncio.create_task(run_calendar_sync(), name="calendar-sync")
-    from app.services.booking_service import run_reminders
-    booking_task = asyncio.create_task(run_reminders(), name="booking-reminders")
-    from app.services.quota_service import run_weekly_snapshots
-    quota_task = asyncio.create_task(run_weekly_snapshots(), name="quota-snapshots")
-    from app.services.transcription_service import run_pending as run_transcriptions
-    transcription_task = asyncio.create_task(run_transcriptions(), name="call-transcription")
-    from app.services.crm_chat_service import run_purge
-    chat_purge_task = asyncio.create_task(run_purge(), name="chat-purge")
-    from app.services.approval_inbox_service import run_approval_notifier
-    approval_task = asyncio.create_task(run_approval_notifier(), name="approval-notifier")
+    # M57.S01.T013: production runs the loops in the separate worker service (python -m app.worker) and turns them off here
+    from app import worker as _worker
+    tasks = _worker.start_jobs() if settings.RUN_BACKGROUND_JOBS_IN_WEB else []
+    tasks.append(asyncio.create_task(run_provider_credentials_refresh(), name="provider-credentials"))   # every process
     from app.services.web_push_service import install_notification_hook
     install_notification_hook()  # new in-app notifications are also pushed to installed apps (M37.S03.T001)
     try:
         yield
     finally:
-        for task in (dispatcher_task, mqtt_task, automation_task, credentials_task, cbk_task, mailbox_task, calendar_task, booking_task, quota_task, transcription_task, chat_purge_task, approval_task):
-            task.cancel()
-            with suppress(asyncio.CancelledError):
-                await task
+        await _worker.stop_jobs(tasks)
         logger.info("Shutting down %s", settings.PROJECT_NAME)
 
 

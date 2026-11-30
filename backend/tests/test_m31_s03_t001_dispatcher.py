@@ -182,7 +182,8 @@ async def test_application_lifespan_starts_and_cancels_dispatcher(monkeypatch):
     monkeypatch.setattr(main, "seed_management_users", no_op_seed)
     monkeypatch.setattr(seed_finance, "seed_finance_data", no_op_seed)
     monkeypatch.setattr(main.settings, "SEED_DEMO_DATA", False)
-    monkeypatch.setattr(main, "run_webhook_dispatcher", dispatcher_loop)
+    from app.services import webhook_dispatcher   # M57.S01.T013: the loops are listed in app.worker
+    monkeypatch.setattr(webhook_dispatcher, "run_webhook_dispatcher", dispatcher_loop)
 
     async with main.lifespan(SimpleNamespace()):
         await asyncio.wait_for(started.wait(), timeout=1)

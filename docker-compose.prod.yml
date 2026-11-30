@@ -98,6 +98,7 @@ services:
       MEDIA_STORAGE_PATH: /var/lib/fmcg-erp/media   # M47: CMS video/audio survive redeploys
       DOCUMENT_CLAMAV_HOST: ${DOCUMENT_CLAMAV_HOST:-clamav}
       FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+      RUN_BACKGROUND_JOBS_IN_WEB: "false"   # M57.S01.T013: the worker service runs the loops
     ports:
       - "8000:8000"
     volumes:
@@ -124,6 +125,31 @@ services:
           memory: 1G
         reservations:
           memory: 256M
+
+  worker:   # M57.S01.T013: background loops (webhooks, mailbox/calendar sync, reminders, ...) outside the web workers
+    image: fmcg-erp-backend:prod
+    restart: unless-stopped
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${APP_DB_USER:-erp_app}:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      DOCUMENT_STORAGE_PROVIDER: ${DOCUMENT_STORAGE_PROVIDER:-local}
+      DOCUMENT_STORAGE_PATH: /var/lib/fmcg-erp/documents
+      MEDIA_STORAGE_PATH: /var/lib/fmcg-erp/media
+    volumes:
+      - documents_data:/var/lib/fmcg-erp/documents
+      - media_data:/var/lib/fmcg-erp/media
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
 
   frontend:
     build:

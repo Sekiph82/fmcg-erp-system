@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: str = "development"  # set to "production" in prod
     RUN_MIGRATIONS_ON_STARTUP: bool = False
+    # M57.S01.T013: false on web services when the separate worker service (python -m app.worker) runs the background loops
+    RUN_BACKGROUND_JOBS_IN_WEB: bool = True
 
     # Security
     SECRET_KEY: str = "changeme"
