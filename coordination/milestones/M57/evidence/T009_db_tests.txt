@@ -1,0 +1,217 @@
+# M57.S01.T009 DB tests: disposable postgres:16-alpine (m57c-pg, 127.0.0.1:36432), template at 20261205_0096, one fresh DB per file, sequential
+
+## run 1, every test file touching stock movements or cost layers (26 files refused by their own DB-name guard: runner guessed names wrongly, not product failures)
+== tests/test_gap002_posting_integration.py (fmcg_test_gap002_posting_inte_06ceee3141ec48f2ad1a8ce2b8eb4868)
+......                                                                   [100%]
+6 passed in 7.03s
+== tests/test_m05_s03_t001_reservation_integrity_db.py (fmcg_test_m05_s03_t001_reserv_b8cdb13e1afe44b0a26fb09c113e7303)
+FAILED tests/test_m05_s03_t001_reservation_integrity_db.py::test_allocator_refreshes_cached_stock_after_competing_allocation
+8 failed, 1 passed in 5.28s
+== tests/test_m05_s03_t002_transaction_integrity_db.py (fmcg_test_m05_s03_t002_transa_61cc786259a84d6ba2e0dfb4b9a6bc7a)
+FAILED tests/test_m05_s03_t002_transaction_integrity_db.py::test_shipment_late_failure_rolls_back_stock_movement_and_sales_progress
+6 failed, 1 passed in 5.24s
+== tests/test_m05_s03_t003_stock_concurrency_db.py (fmcg_test_m05_s03_t003_stock__c59fb33407a04399a941344815cd3f12)
+FAILED tests/test_m05_s03_t003_stock_concurrency_db.py::test_concurrent_production_orders_cannot_consume_more_than_shared_stock
+4 failed, 1 passed in 4.93s
+== tests/test_m06_s03_t001_three_way_match_db.py (fmcg_test_m06_s03_t001_three__dc64a4631a1d4f3094b6d603448904a0)
+FAILED tests/test_m06_s03_t001_three_way_match_db.py::test_invoice_from_different_supplier_cannot_match_po
+4 failed, 1 passed in 6.63s
+== tests/test_m07_s03_t001_order_to_cash_db.py (fmcg_test_m07_s03_t001_order__b8055c1361514fad9a174950ec882245)
+FAILED tests/test_m07_s03_t001_order_to_cash_db.py::test_confirmed_order_dispatch_invoice_and_customer_payment_subledger
+1 failed, 1 passed in 7.22s
+== tests/test_m08_s03_t002_production_inventory_atomicity_db.py (fmcg_test_m08_s03_t002_produc_1166e9a2289c48adb8640e73bc0eb135)
+FAILED tests/test_m08_s03_t002_production_inventory_atomicity_db.py::test_production_receipt_and_stock_entry_serialize_shared_lot_and_stock
+4 failed, 1 passed in 6.50s
+== tests/test_m08_s03_t003_qc_finance_closure.py (fmcg_test_m08_s03_t003_qc_fin_b538a2ed62424fd6a1fad94d62159994)
+FAILED tests/test_m08_s03_t003_qc_finance_closure.py::test_concurrent_cost_rollups_serialize_on_production_order
+7 failed, 19 passed in 13.07s
+== tests/test_m13_landed_cost_posting.py (fmcg_test_m13_landed_cost_pos_926bbe93fc8047afa43f6420939394b8)
+FAILED tests/test_m13_landed_cost_posting.py::test_missing_accounting_period_leaves_document_and_valuation_unposted
+11 failed, 1 passed in 7.56s
+== tests/test_m22_s03_t001_subcontract_work_order_link_db.py (fmcg_test_m22_s03_t001_subcon_6e64b6a8e5354101a158a96b981d814a)
+FAILED tests/test_m22_s03_t001_subcontract_work_order_link_db.py::test_subcontract_order_links_only_to_an_open_canonical_work_order
+1 failed, 1 passed in 5.84s
+== tests/test_m24_s02_t001_material_issue_db.py (fmcg_test_m24_s02_t001_materi_b442ea8c8f9a40a299417d79c5091a0e)
+FAILED tests/test_m24_s02_t001_material_issue_db.py::test_issue_rejects_line_from_another_reservation_without_mutation
+4 failed, 1 passed, 11 warnings in 6.17s
+== tests/test_m24_s02_t003_material_return_db.py (fmcg_test_m24_s02_t003_materi_42e44771c39a41c596baf02f15ca2ffb)
+FAILED tests/test_m24_s02_t003_material_return_db.py::test_return_retry_is_idempotent_and_cannot_return_consumed_quantity
+2 failed, 1 passed, 11 warnings in 6.28s
+== tests/test_m24_s02_t004_material_scrap_db.py (fmcg_test_m24_s02_t004_materi_83a7ae3c5d924335ba73710039a60958)
+FAILED tests/test_m24_s02_t004_material_scrap_db.py::test_scrap_retry_is_idempotent_and_excess_is_rejected
+2 failed, 1 passed, 11 warnings in 6.64s
+== tests/test_m24_s03_t002_bulk_transfer_db.py (fmcg_test_m24_s03_t002_bulk_t_596ea1d08026460b90b3d8a291b66869)
+FAILED tests/test_m24_s03_t002_bulk_transfer_db.py::test_bulk_transfer_rejects_overdraw_without_creating_a_partial_transaction
+2 failed, 1 passed, 11 warnings in 7.01s
+== tests/test_m24_s04_t001_atomic_posting_db.py (fmcg_test_m24_s04_t001_atomic_b9358e0c63c242a984477f88caae9aa8)
+FAILED tests/test_m24_s04_t001_atomic_posting_db.py::test_material_issue_rows_and_stock_balances_rollback_as_one_unit
+1 failed, 1 passed, 11 warnings in 6.32s
+== tests/test_m24_s04_t002_genealogy_db.py (fmcg_test_m24_s04_t002_geneal_fc116359dc5d44d9a3b6bee4bec6b500)
+FAILED tests/test_m24_s04_t002_genealogy_db.py::test_reserved_raw_consumption_creates_finished_lot_genealogy_without_double_issue
+1 failed, 1 passed, 11 warnings in 8.17s
+== tests/test_m25_s03_t001_inventory_valuation.py (fmcg_test_m25_s03_t001_invent_dacafde6d6df431c96be73b6e4129ed8)
+FAILED tests/test_m25_s03_t001_inventory_valuation.py::test_a_receipt_of_another_company_than_its_purchase_order_is_refused_by_the_database
+15 failed, 1 passed in 8.09s
+== tests/test_m25_s03_t002_landed_cost_variance_posting.py (fmcg_test_m25_s03_t002_landed_51a4d0d77fee41d6bfc78c5ee60a9ec8)
+FAILED tests/test_m25_s03_t002_landed_cost_variance_posting.py::test_document_and_variance_postings_are_backed_by_the_expected_synthetic_database
+7 failed, 1 passed in 7.25s
+== tests/test_m27_s02_t003_finished_goods_release_gate_db.py (fmcg_test_m27_s02_t003_finish_ccc8202f6d1c481abd1f99c5a1a862ca)
+FAILED tests/test_m27_s02_t003_finished_goods_release_gate_db.py::test_lot_release_is_four_eyes_inspector_cannot_release_own_lot
+2 failed, 75 warnings in 30.25s
+== tests/test_m27_s02_t004_dispatch_gate_db.py (fmcg_test_m27_s02_t004_dispat_727ec2fbfc804b82967dd8e95b785692)
+FAILED tests/test_m27_s02_t004_dispatch_gate_db.py::test_dispatch_is_atomic_until_linked_finished_goods_qc_passes
+1 failed in 7.96s
+== tests/test_m27_s03_t001_hold_quarantine_db.py (fmcg_test_m27_s03_t001_hold_q_59c0de494f0f473482b08c4747a6c147)
+FAILED tests/test_m27_s03_t001_hold_quarantine_db.py::test_hold_release_and_dispatch_share_physical_lot_disposition
+1 failed in 5.92s
+== tests/test_m27_s04_t002_cross_module_blocking_db.py (fmcg_test_m27_s04_t002_cross__2ceb2e241b0c402dbe5dde50349f41c9)
+FAILED tests/test_m27_s04_t002_cross_module_blocking_db.py::test_quality_hold_blocks_sales_dispatch_without_sales_or_stock_issue_mutations
+1 failed in 6.25s
+== tests/test_m34_s02_t004_contract_consumption.py (fmcg_test_m34_s02_t004_contra_fb107f8c887d4761a865d55f65cc660c)
+FAILED tests/test_m34_s02_t004_contract_consumption.py::test_bpa_consumption_tracks_accepted_receipts_and_rejects_overreceipt
+1 failed, 1 passed in 6.57s
+== tests/test_m34_s05_t003_three_way_finance_workflow_db.py (fmcg_test_m34_s05_t003_three__cd8241b29dfd41b0a11c28f8a80342b5)
+FAILED tests/test_m34_s05_t003_three_way_finance_workflow_db.py::test_grn_match_and_finance_posting_are_one_authenticated_workflow
+1 failed, 75 warnings in 24.19s
+== tests/test_m35_s06_t003_receive_to_dispatch_db.py (fmcg_test_m35_s06_t003_receiv_52d52facdb1d4180a86de5f0aa501d12)
+FAILED tests/test_m35_s06_t003_receive_to_dispatch_db.py::test_supplier_audit_lifecycle_on_postgresql
+2 failed, 7 warnings in 6.06s
+== tests/test_m39_payroll_gl_db.py (fmcg_test_m39_payroll_gl_db_ada380d33f234239a49512f22502cb11)
+FAILED tests/test_m39_payroll_gl_db.py::test_approved_payroll_is_booked_in_the_ledger
+1 failed, 9 passed, 2 warnings in 10.01s
+== tests/test_m48_s01_t014_scan_flows.py (fmcg_test_m48_s01_t014_scan_f_979975d35a1f4ef2b2991f825aa6bc07)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 77 warnings in 37.07s
+== tests/test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py (fmcg_test_m48_s01_t018_t019_t_c926c284b78645d383cd126aa91c288f)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 76 warnings in 57.45s
+== tests/test_m52_movement_delete_scope.py (fmcg_test_m52_movement_delete_bbe7b14f664c4022a180c755bcf1eac2)
+.....                                                                    [100%]
+5 passed in 6.11s
+== tests/test_m52_s01_t013_integrated_regression.py (fmcg_test_m52_s01_t013_integr_f4e6a123760d47d8af6fb350f7cfdcdb)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 89 warnings in 42.91s
+== tests/test_m52_s01_t016_fifo_cogs_returns_db.py (fmcg_test_m52_s01_t016_fifo_c_6ed76bb510e447b182c044e370df0c3c)
+....                                                                     [100%]
+4 passed in 11.97s
+== tests/test_m52_s01_t016_review_fixes_db.py (fmcg_test_m52_s01_t016_review_661f3cd60ed74df9b511d4934f7bf862)
+..............                                                           [100%]
+14 passed in 23.65s
+== tests/test_m57_stock_movement_reversal.py (fmcg_test_m57_stock_movement__966a8c27c7af4eb0bdb02649c2fcfb54)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 30.42s
+
+## rerun of the 26 with each file's own name pattern
+== tests/test_m05_s03_t001_reservation_integrity_db.py (fmcg_m05_s03_t001_b91ddcd4d358425991ee)
+.........                                                                [100%]
+9 passed in 11.29s
+== tests/test_m05_s03_t002_transaction_integrity_db.py (fmcg_m05_s03_t002_e4df1f0db29f49d58e73)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 11 warnings in 10.77s
+== tests/test_m05_s03_t003_stock_concurrency_db.py (fmcg_m05_s03_t003_e29ed430206d42a388ef)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 12 warnings in 10.00s
+== tests/test_m06_s03_t001_three_way_match_db.py (fmcg_m06_s03_t001_a6dc68e05bfb4451b1ea)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 9 warnings in 11.57s
+== tests/test_m07_s03_t001_order_to_cash_db.py (fmcg_m07_s03_t001_f59ded220b0a49dda958)
+..                                                                       [100%]
+2 passed in 28.09s
+== tests/test_m08_s03_t002_production_inventory_atomicity_db.py (fmcg_m08_s03_t002_c5af4fcdbcdc4d6babd8)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 11 warnings in 10.64s
+== tests/test_m08_s03_t003_qc_finance_closure.py (fmcg_m08_s03_t003_5731de4fa69a4b8f84c9)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 11 warnings in 11.08s
+== tests/test_m13_landed_cost_posting.py (fmcg_m13_s03_t001_d5119ef5cb844848931b)
+............                                                             [100%]
+12 passed in 15.79s
+== tests/test_m22_s03_t001_subcontract_work_order_link_db.py (fmcg_m22_s03_t001_992939774df64888b32f)
+..                                                                       [100%]
+2 passed in 6.94s
+== tests/test_m24_s02_t001_material_issue_db.py (fmcg_m24_s02_t001_2d8a28ac653743fa8d34)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 18 warnings in 9.01s
+== tests/test_m24_s02_t003_material_return_db.py (fmcg_m24_s02_t003_d1f8a03057ae46919796)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 18 warnings in 8.67s
+== tests/test_m24_s02_t004_material_scrap_db.py (fmcg_m24_s02_t004_fc267cf29bb94bc4bc81)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 19 warnings in 8.60s
+== tests/test_m24_s03_t002_bulk_transfer_db.py (fmcg_m24_s03_t002_68b2169e9a514261bebf)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 16 warnings in 7.98s
+== tests/test_m24_s04_t001_atomic_posting_db.py (fmcg_m24_s04_t001_f8761b9e33a54ab58d49)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 6.60s
+== tests/test_m24_s04_t002_genealogy_db.py (fmcg_m24_s04_t002_c7f7b9ee2a394945b213)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 7.34s
+== tests/test_m25_s03_t001_inventory_valuation.py (fmcg_m25_s03_t001_0d759c2273f740c987ed)
+................                                                         [100%]
+16 passed in 10.56s
+== tests/test_m25_s03_t002_landed_cost_variance_posting.py (fmcg_m25_s03_t002_10b163dbf3634fb0b23c)
+........                                                                 [100%]
+8 passed in 9.11s
+== tests/test_m27_s02_t003_finished_goods_release_gate_db.py (fmcg_m27_s02_t003_1fb093ab95244b90ba2d)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 21.95s
+== tests/test_m27_s02_t004_dispatch_gate_db.py (fmcg_m27_s02_t004_0f3570f867714af2a3c8)
+.                                                                        [100%]
+1 passed in 6.46s
+== tests/test_m27_s03_t001_hold_quarantine_db.py (fmcg_m27_s03_t001_90d34c85413842d8986d)
+.                                                                        [100%]
+1 passed in 6.60s
+== tests/test_m27_s04_t002_cross_module_blocking_db.py (fmcg_m27_s04_t002_b5beed8f14894917aad3)
+.                                                                        [100%]
+1 passed in 6.33s
+== tests/test_m34_s02_t004_contract_consumption.py (fmcg_test_m34_s02_t004_contra_110ba7b869e14087bb2f8845)
+=========================== short test summary info ===========================
+FAILED tests/test_m34_s02_t004_contract_consumption.py::test_bpa_consumption_tracks_accepted_receipts_and_rejects_overreceipt
+1 failed, 1 passed in 5.16s
+== tests/test_m34_s05_t003_three_way_finance_workflow_db.py (fmcg_test_m34_s05_t003_three__482df76a2c8d4bd48d2efc32)
+=========================== short test summary info ===========================
+FAILED tests/test_m34_s05_t003_three_way_finance_workflow_db.py::test_grn_match_and_finance_posting_are_one_authenticated_workflow
+1 failed, 75 warnings in 21.10s
+== tests/test_m35_s06_t003_receive_to_dispatch_db.py (fmcg_test_m35_s06_t003_receiv_c1970c8787b443df8437ec50)
+FAILED tests/test_m35_s06_t003_receive_to_dispatch_db.py::test_receive_produce_release_dispatch_quality_gates_end_to_end
+FAILED tests/test_m35_s06_t003_receive_to_dispatch_db.py::test_supplier_audit_lifecycle_on_postgresql
+2 failed, 7 warnings in 5.17s
+== tests/test_m39_payroll_gl_db.py (fmcg_test_m39_payroll_gl_db_36a4953b958b47b38bfc7612)
+=========================== short test summary info ===========================
+FAILED tests/test_m39_payroll_gl_db.py::test_approved_payroll_is_booked_in_the_ledger
+1 failed, 9 passed, 2 warnings in 9.41s
+
+## rerun 2: TASK_DB_PATTERN files; m34 contract teardown deleted ledger rows, now bypasses the trigger in teardown only
+== tests/test_m34_s02_t004_contract_consumption.py (fmcg_m34_s02_t004_7a5adbfee8284dd39d9ab12d)
+=========================== short test summary info ===========================
+FAILED tests/test_m34_s02_t004_contract_consumption.py::test_bpa_consumption_tracks_accepted_receipts_and_rejects_overreceipt
+1 failed, 1 passed, 1 warning in 8.96s
+== tests/test_m34_s05_t003_three_way_finance_workflow_db.py (fmcg_m34_s05_t003_4e417e5438d44a92885f0669)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 78 warnings in 26.37s
+== tests/test_m35_s06_t003_receive_to_dispatch_db.py (fmcg_m35_s06_t003_e7c63cc472d04f309c19f2e3)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 25 warnings in 10.12s
+== tests/test_m39_payroll_gl_db.py (fmcg_m39_pay_abadcfecb94a442d80c48bc9)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 2 warnings in 8.18s
+== tests/test_m34_s02_t004_contract_consumption.py (fmcg_m34_s02_t004_ed2c15c9c2914d62b9e463b6)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 7.09s

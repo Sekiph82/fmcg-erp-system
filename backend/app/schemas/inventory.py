@@ -95,6 +95,7 @@ class StockMovementRead(StockMovementBase):
     valuation_amount: Optional[Decimal] = None
     valuation_currency: Optional[str] = None
     posting_error: Optional[str] = None
+    reversal_of_id: Optional[uuid.UUID] = None
 
     model_config = {"from_attributes": True}
 
@@ -175,6 +176,8 @@ class MovementDetailRead(StockMovementRead):
     source_license_plate: Optional[str] = None
     destination_license_plate: Optional[str] = None
     created_by_username: Optional[str] = None
+    reversed_by_id: Optional[uuid.UUID] = None   # M57.S01.T009: the reversal row, when this movement was reversed
+    can_reverse: bool = False                    # the signed-in user may reverse it (right + warehouse scope, not yet reversed)
 
 
 # ── New operation schemas ──────────────────────────────────────────────────────

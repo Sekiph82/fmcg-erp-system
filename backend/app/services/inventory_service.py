@@ -490,73 +490,78 @@ async def delete_stock_record(
     await db.flush()
 
 
-async def delete_movement_record(
+async def reverse_movement_record(
     db: AsyncSession,
     movement_id: uuid.UUID,
     created_by_id: uuid.UUID,
-) -> None:
-    """
-    Delete a StockMovement and reverse its effect on the Stock record.
-    - Finds the affected Stock row and applies the reverse delta.
-    - If reversing would push stock below zero, raises 409.
-    """
-    from sqlalchemy import and_
+) -> StockMovement:
+    """M57.S01.T009 (audit E11): the ledger is immutable, so a mistaken movement is undone by a reversal movement.
 
-    result = await db.execute(select(StockMovement).where(StockMovement.id == movement_id))
-    movement = result.scalar_one_or_none()
+    The reversal has the same type, item, lot and warehouses with the negated quantity and cost (a storno), so every sum over
+    the ledger nets to zero; `reversal_of_id` links it to the original (unique: reversed at most once). Stock goes back on the
+    source side and comes off the destination side. Refused (409): a reversal itself, an already reversed movement, a movement
+    with a posted journal (reverse its source document), a receipt whose FIFO cost layer was already consumed, or a result
+    below zero. Before, the row was deleted and a decreasing ADJUSTMENT was reversed in the wrong direction."""
+    movement = (await db.execute(select(StockMovement).where(StockMovement.id == movement_id).with_for_update())).scalar_one_or_none()
     if not movement:
         raise HTTPException(status_code=404, detail="Stock movement not found")
 
-    async def _reverse_stock(warehouse_id: Optional[uuid.UUID], delta: Decimal) -> None:
+    def refuse(code: str, message: str):
+        raise HTTPException(status_code=409, detail={"code": code, "message": message,
+                                                     "details": {"movementId": str(movement_id)}})
+
+    if movement.reversal_of_id:
+        refuse("MOVEMENT_IS_A_REVERSAL", "This movement is itself a reversal and cannot be reversed.")
+    if (await db.execute(select(StockMovement.id).where(StockMovement.reversal_of_id == movement_id))).first():
+        refuse("MOVEMENT_ALREADY_REVERSED", "This movement has already been reversed.")
+    if movement.journal_entry_id or getattr(movement.accounting_status, "value", None) == "POSTED":
+        refuse("MOVEMENT_POSTED_TO_GL", "This movement is posted to the general ledger. Reverse its source document instead.")
+
+    layers = (await db.execute(select(CostLayer).where(CostLayer.movement_id == movement_id).with_for_update())).scalars().all()
+    if any(layer.qty_remaining != layer.qty_received for layer in layers):
+        refuse("MOVEMENT_STOCK_ALREADY_CONSUMED", "Stock from this receipt was already issued. Reverse the later movements first.")
+
+    async def shift(warehouse_id: Optional[uuid.UUID], delta: Decimal) -> None:
         if not warehouse_id:
             return
-        filters = [
-            Stock.warehouse_id == warehouse_id,
-            Stock.stock_type == movement.stock_type,
-        ]
-        if movement.stock_type == StockType.PRODUCT:
-            filters.append(Stock.product_id == movement.product_id)
-        else:
-            filters.append(Stock.material_id == movement.material_id)
-        if movement.lot_id:
-            filters.append(Stock.lot_id == movement.lot_id)
+        filters = [Stock.warehouse_id == warehouse_id, Stock.stock_type == movement.stock_type,
+                   Stock.lot_id == movement.lot_id if movement.lot_id else Stock.lot_id.is_(None)]
+        filters.append(Stock.product_id == movement.product_id if movement.stock_type == StockType.PRODUCT
+                       else Stock.material_id == movement.material_id)
+        stock = (await db.execute(select(Stock).where(and_(*filters)).with_for_update())).scalars().first()
+        new_qty = (stock.quantity_on_hand if stock else Decimal("0")) + delta
+        if new_qty < 0:
+            refuse("MOVEMENT_REVERSAL_WOULD_CAUSE_NEGATIVE_STOCK",
+                   "Reversing this movement would bring stock below zero. Reverse or adjust dependent movements first.")
+        if stock is None:
+            stock = Stock(warehouse_id=warehouse_id, stock_type=movement.stock_type, product_id=movement.product_id,
+                          material_id=movement.material_id, lot_id=movement.lot_id,
+                          quantity_on_hand=Decimal("0"), quantity_reserved=Decimal("0"), quantity_available=Decimal("0"))
+            db.add(stock)
+        stock.quantity_on_hand = new_qty
+        stock.quantity_available = stock.quantity_on_hand - (stock.quantity_reserved or 0)
 
-        res = await db.execute(select(Stock).where(and_(*filters)).with_for_update())
-        stock = res.scalar_one_or_none()
-        if stock:
-            new_qty = stock.quantity_on_hand + delta
-            if new_qty < 0:
-                raise HTTPException(
-                    status_code=409,
-                    detail={
-                        "code": "MOVEMENT_REVERSAL_WOULD_CAUSE_NEGATIVE_STOCK",
-                        "message": (
-                            "Deleting this movement would bring stock below zero. "
-                            "Reverse or adjust dependent movements first."
-                        ),
-                        "details": {
-                            "movementId": str(movement_id),
-                            "hint": "Create a compensating movement or adjust stock manually.",
-                        },
-                    },
-                )
-            stock.quantity_on_hand = new_qty
-            stock.quantity_available = stock.quantity_on_hand - stock.quantity_reserved
+    await shift(movement.source_warehouse_id, movement.quantity)          # stock goes back where it came from
+    await shift(movement.destination_warehouse_id, -movement.quantity)    # and leaves where it arrived
+    for layer in layers:
+        layer.qty_remaining = Decimal("0")
+        layer.total_value = Decimal("0")
+        layer.is_exhausted = True
 
-    # Reverse the stock delta (opposite of what _apply_stock_delta does)
-    if movement.movement_type in (MovementType.RECEIPT, MovementType.RETURN):
-        await _reverse_stock(movement.destination_warehouse_id, -movement.quantity)
-    elif movement.movement_type in (MovementType.ISSUE, MovementType.WRITE_OFF):
-        await _reverse_stock(movement.source_warehouse_id, movement.quantity)
-    elif movement.movement_type == MovementType.TRANSFER:
-        await _reverse_stock(movement.source_warehouse_id, movement.quantity)
-        await _reverse_stock(movement.destination_warehouse_id, -movement.quantity)
-    elif movement.movement_type == MovementType.ADJUSTMENT:
-        wh = movement.destination_warehouse_id or movement.source_warehouse_id
-        await _reverse_stock(wh, -movement.quantity)
-
-    await db.delete(movement)
+    reversal = StockMovement(
+        reference_number=f"REV-{movement.reference_number}"[:100],
+        movement_type=movement.movement_type, stock_type=movement.stock_type, movement_date=date.today(),
+        product_id=movement.product_id, material_id=movement.material_id, lot_id=movement.lot_id,
+        source_warehouse_id=movement.source_warehouse_id, destination_warehouse_id=movement.destination_warehouse_id,
+        source_location_id=movement.source_location_id, destination_location_id=movement.destination_location_id,
+        quantity=-movement.quantity, unit_cost=movement.unit_cost,
+        total_cost=-movement.total_cost if movement.total_cost is not None else None,
+        notes=f"Reversal of {movement.reference_number}", created_by_id=created_by_id, reversal_of_id=movement.id,
+    )
+    db.add(reversal)
     await db.flush()
+    await db.refresh(reversal)
+    return reversal
 
 
 # ── Enriched queries ───────────────────────────────────────────────────────────
@@ -651,6 +656,9 @@ async def get_movement_detail(
         for p in pr.scalars():
             products[p.id] = p
 
+    reversed_by = dict((await db.execute(select(StockMovement.reversal_of_id, StockMovement.id).where(
+        StockMovement.reversal_of_id.in_([m.id for m in movements])))).all()) if movements else {}
+
     out = []
     for m in movements:
         product = products.get(m.product_id) if m.product_id else None
@@ -675,6 +683,8 @@ async def get_movement_detail(
             source_warehouse_name=m.source_warehouse.name if m.source_warehouse else None,
             destination_warehouse_name=m.destination_warehouse.name if m.destination_warehouse else None,
             created_by_username=m.created_by.username if m.created_by else None,
+            reversal_of_id=m.reversal_of_id,
+            reversed_by_id=reversed_by.get(m.id),
         ))
     return out
 

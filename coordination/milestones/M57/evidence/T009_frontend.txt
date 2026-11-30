@@ -1,0 +1,49 @@
+# M57.S01.T009 frontend checks (worktree npm ci, own dist dir .next-m57c-build, deleted after)
+
+## tsc --noEmit
+tsc exit=0
+
+## eslint changed files
+eslint exit=0
+
+## i18n unit test
+✔ missing-key report is empty for customer screens (2057.5593ms)
+✔ number, money and date formats follow the locale (20.1217ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (1329.5775ms)
+✔ the option scanner flags the unsafe patterns (1.3885ms)
+✔ the codemod is idempotent and leaves option text alone (1440.3563ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5123.6428
+
+## next build (route table omitted)
+├ ƒ /pay/[token]
+├ ƒ /plan/[token]
+├ ○ /portal
+├ ○ /portal/activate
+├ ○ /portal/login
+├ ○ /portal/signup
+├ ƒ /site/[key]
+├ ƒ /site/[key]/[locale]/[[...path]]
+├ ƒ /site/[key]/[locale]/blog
+├ ○ /supplier
+├ ○ /supplier/activate
+├ ○ /supplier/login
+├ ƒ /survey/[token]
+├ ○ /unsubscribe
+├ ƒ /v/[token]
+├ ○ /verify-email
+└ ƒ /verify/[token]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit=0

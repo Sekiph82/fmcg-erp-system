@@ -1,0 +1,18 @@
+# M57.S01.T009 backend no-DB suite (pytest tests -q, card-payment file deselected: port 25432 guard)
+
+## tail
+
+tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_batch_posted
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\services\utility_integration_service.py:142: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(bill)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_batch_posted
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\services\utility_integration_service.py:144: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(batch)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2343 passed, 959 skipped, 10 deselected, 10137 warnings in 227.80s (0:03:47)

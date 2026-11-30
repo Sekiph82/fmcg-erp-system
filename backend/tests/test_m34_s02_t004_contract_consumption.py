@@ -9,7 +9,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.engine import URL
 
 from app.api.v1.endpoints.procurement import create_bpa, create_bpa_release_order
@@ -283,6 +283,8 @@ async def test_bpa_consumption_tracks_accepted_receipts_and_rejects_overreceipt(
                 grns = (await db.execute(select(GoodsReceipt).where(GoodsReceipt.po_id.in_(order_ids)))).scalars().all() if order_ids else []
                 grn_numbers = [row.grn_no for row in grns]
                 if grn_numbers:
+                    # M57.S01.T009: the ledger refuses DELETE (trigger); teardown of this disposable DB bypasses it for its own rows
+                    await db.execute(text("SET LOCAL session_replication_role = replica"))
                     movements = (await db.execute(select(StockMovement).where(StockMovement.reference_number.in_(grn_numbers)))).scalars().all()
                     for movement in movements:
                         await db.delete(movement)

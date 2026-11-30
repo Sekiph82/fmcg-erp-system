@@ -73,12 +73,12 @@ export default function MovementsPage() {
 
   // ── Delete movement ──────────────────────────────────────────────────────────
   const deleteMut = useMutation({
-    mutationFn: (id: string) => inventoryApi.deleteMovement(id),
+    mutationFn: (id: string) => inventoryApi.reverseMovement(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["movements-detail"] });
       qc.invalidateQueries({ queryKey: ["stock-summary"] });
       setDeletingMovement(null);
-      toast("success", tx("Movement deleted"), tx("The movement and its stock impact have been reversed."));
+      toast("success", tx("Movement reversed"), tx("A reversal movement was posted and the stock moved back. The original stays in the history."));
     },
     onError: (err: unknown) => {
       const status = (err as { response?: { status?: number } })?.response?.status;
@@ -87,10 +87,10 @@ export default function MovementsPage() {
         setDeletingMovement(null);
         setDeleteBlockedError(structured);
       } else if (status === 403) {
-        toast("error", tx("Permission denied"), tx("You do not have permission to delete movements."));
+        toast("error", tx("Permission denied"), tx("You do not have permission to reverse movements."));
         setDeletingMovement(null);
       } else {
-        toast("error", tx("Delete failed"), extractApiError(err));
+        toast("error", tx("Reversal failed"), extractApiError(err));
         setDeletingMovement(null);
       }
     },
@@ -129,7 +129,16 @@ export default function MovementsPage() {
           columns={[
             { header: tx("Date"), accessor: "movement_date" },
             { header: tx("Ref #"), accessor: "reference_number", className: "font-mono text-xs" },
-            { header: tx("Type"), accessor: (r) => <Badge label={r.movement_type} variant={movementVariant(r.movement_type)} /> },
+            {
+              header: tx("Type"),
+              accessor: (r) => (
+                <span className="inline-flex items-center gap-1">
+                  <Badge label={r.movement_type} variant={movementVariant(r.movement_type)} />
+                  {r.reversal_of_id && <Badge label={tx("Reversal")} variant="gray" />}
+                  {r.reversed_by_id && <Badge label={tx("Reversed")} variant="gray" />}
+                </span>
+              ),
+            },
             { header: tx("Product"), accessor: (r) => r.product_name ? `${r.product_sku} — ${r.product_name}` : "—" },
             {
               header: tx("From"),
@@ -171,14 +180,14 @@ export default function MovementsPage() {
                       {tx("Edit")}
                     </button>
                   </PermissionGuard>
-                  <PermissionGuard permission="stock_movement.delete">
+                  {r.can_reverse && (
                     <button
                       onClick={() => setDeletingMovement(r)}
                       className="text-xs text-red-500 hover:text-red-700 hover:underline"
                     >
-                      {tx("Delete")}
+                      {tx("Reverse")}
                     </button>
-                  </PermissionGuard>
+                  )}
                 </div>
               ),
             },
@@ -238,7 +247,7 @@ export default function MovementsPage() {
       <Modal
         open={!!deletingMovement}
         onClose={() => setDeletingMovement(null)}
-        title={tx("Delete Movement")}
+        title={tx("Reverse Movement")}
       >
         {deletingMovement && (
           <div className="space-y-4">
@@ -249,7 +258,7 @@ export default function MovementsPage() {
               <p><span className="font-semibold">{tx("Qty:")}</span> {Number(deletingMovement.quantity).toLocaleString()}</p>
             </div>
             <div className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
-              <strong>{tx("Warning:")}</strong> {tx("Deleting this movement will reverse its stock impact. If this would cause stock to go below zero, the deletion will be blocked.")}
+              <strong>{tx("Warning:")}</strong> {tx("A reversal movement with the opposite quantity is posted and the original stays in the history. If this would cause stock to go below zero, the reversal is blocked.")}
             </div>
             <div className="flex justify-end gap-3">
               <Button variant="secondary" onClick={() => setDeletingMovement(null)}>{tx("Cancel")}</Button>
@@ -258,7 +267,7 @@ export default function MovementsPage() {
                 loading={deleteMut.isPending}
                 onClick={() => deleteMut.mutate(deletingMovement.id)}
               >
-                {tx("Delete & Reverse")}
+                {tx("Post Reversal")}
               </Button>
             </div>
           </div>
@@ -269,7 +278,7 @@ export default function MovementsPage() {
       <Modal
         open={!!deleteBlockedError}
         onClose={() => setDeleteBlockedError(null)}
-        title={tx("Cannot Delete Movement")}
+        title={tx("Cannot Reverse Movement")}
       >
         {deleteBlockedError && (
           <div className="space-y-4">

@@ -13,6 +13,7 @@ from app.core.access_control import (
     can_view_scope,
     forbidden_detail,
     has_any_permission,
+    has_permission,
     require_any_permission,
 )
 from app.crud import inventory as crud
@@ -103,6 +104,14 @@ def _require_movement_delete_scope(user, movement: StockMovement) -> None:
     if all(can_modify_scope(user, "stock_movement", "delete", "warehouse", wh) for wh in whs):
         return
     _require_movement_scope(user, movement)
+
+
+def _scope_allows_reverse(user, movement) -> bool:
+    try:
+        _require_movement_delete_scope(user, movement)
+        return True
+    except HTTPException:
+        return False
 
 
 # ── Lots ───────────────────────────────────────────────────────────────────────
@@ -293,25 +302,38 @@ async def update_movement(
     return movement
 
 
+async def _reverse(movement_id: uuid.UUID, db: AsyncSession, current_user) -> StockMovement:
+    movement = (await db.execute(select(StockMovement).where(StockMovement.id == movement_id))).scalar_one_or_none()
+    if not movement:
+        raise HTTPException(status_code=404, detail="Stock movement not found")
+    _require_movement_delete_scope(current_user, movement)
+    reversal = await svc.reverse_movement_record(db, movement_id, current_user.id)
+    await db.commit()
+    logger.info("Movement %s reversed by %s (user %s)", movement_id, reversal.id, current_user.id)
+    return reversal
+
+
+@router.post("/movements/{movement_id}/reverse", response_model=StockMovementRead, status_code=201,
+             summary="Reverse a movement with a linked storno movement (the ledger is immutable)")
+async def reverse_movement(
+    movement_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(require_permission("stock_movement", "delete")),
+):
+    """M57.S01.T009: posts a reversal movement (negated quantity, `reversal_of_id` = this movement) and moves the stock back.
+    Governed by stock_movement.delete plus the warehouse scope (M52 G30)."""
+    return await _reverse(movement_id, db, current_user)
+
+
 @router.delete("/movements/{movement_id}", status_code=204,
-               summary="Delete a movement and reverse its stock impact")
+               summary="Kept for old clients: reverses the movement (nothing is deleted)")
 async def delete_movement(
     movement_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(require_permission("stock_movement", "delete")),
 ):
-    """
-    Delete a stock movement and reverse its effect on the Stock record.
-    Blocked if reversal would cause negative stock.
-    """
-    result = await db.execute(select(StockMovement).where(StockMovement.id == movement_id))
-    movement = result.scalar_one_or_none()
-    if not movement:
-        raise HTTPException(status_code=404, detail="Stock movement not found")
-    _require_movement_delete_scope(current_user, movement)
-    await svc.delete_movement_record(db, movement_id, current_user.id)
-    await db.commit()
-    logger.info("Movement %s deleted by user %s", movement_id, current_user.id)
+    """The ledger is immutable (M57.S01.T009): this posts the same reversal as POST /movements/{id}/reverse."""
+    await _reverse(movement_id, db, current_user)
     return Response(status_code=204)
 
 
@@ -425,10 +447,15 @@ async def movements_detail(
     skip: int = 0,
     limit: int = 100,
     db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
-    """Full movement history with product, warehouse and user names resolved."""
-    return await svc.get_movement_detail(db, warehouse_id=warehouse_id, product_id=product_id,
-                                         skip=skip, limit=limit)
+    """Full movement history with product, warehouse and user names resolved. `can_reverse` tells the page whether this user's
+    right and warehouse scope allow reversing the row (M57.S01.T018: Delete was shown to operators whose scope always refused)."""
+    rows = await svc.get_movement_detail(db, warehouse_id=warehouse_id, product_id=product_id, skip=skip, limit=limit)
+    may_reverse = has_permission(current_user, "stock_movement.delete")
+    for r in rows:
+        r.can_reverse = may_reverse and not r.reversal_of_id and not r.reversed_by_id and _scope_allows_reverse(current_user, r)
+    return rows
 
 
 # ── Channel stock awareness ────────────────────────────────────────────────────

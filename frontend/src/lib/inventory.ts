@@ -53,6 +53,9 @@ export interface MovementDetail {
   notes?: string;
   created_by_id?: string;
   created_by_username?: string;
+  reversal_of_id?: string | null;   // M57.S01.T009: this row is the reversal of that movement
+  reversed_by_id?: string | null;   // this movement was reversed by that row
+  can_reverse?: boolean;            // right + warehouse scope of the signed-in user allow reversing it
 }
 
 export interface StockEntryRequest {
@@ -144,7 +147,8 @@ export interface InventoryDeleteBlockedError {
 }
 
 export interface MovementDeleteBlockedError {
-  code: "MOVEMENT_LOCKED" | "MOVEMENT_REVERSAL_WOULD_CAUSE_NEGATIVE_STOCK";
+  code: "MOVEMENT_LOCKED" | "MOVEMENT_REVERSAL_WOULD_CAUSE_NEGATIVE_STOCK" | "MOVEMENT_ALREADY_REVERSED"
+    | "MOVEMENT_IS_A_REVERSAL" | "MOVEMENT_POSTED_TO_GL" | "MOVEMENT_STOCK_ALREADY_CONSUMED";
   message: string;
   details: {
     movementId?: string;
@@ -322,8 +326,9 @@ export const inventoryApi = {
     return res.data;
   },
 
-  async deleteMovement(movementId: string): Promise<void> {
-    await apiClient.delete(`/api/v1/inventory/movements/${movementId}`).then((r) => r.data);
+  async reverseMovement(movementId: string) {   // the ledger is immutable: a reversal movement is posted (M57.S01.T009)
+    const res = await apiClient.post(`/api/v1/inventory/movements/${movementId}/reverse`);
+    return res.data;
   },
 
   async listLots() {
