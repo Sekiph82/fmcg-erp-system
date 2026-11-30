@@ -554,7 +554,7 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   if (!hint && probe) return await probeRow(page, r, probe, t0);
   if (!hint) return base("BLOCKED", "no label, data-testid or API probe next to the guard in source (listed in MATRIX.md: action guards without label)");
   const screenKey = `${r.screen}|${hint}`;   // a label seen on desktop counts for mobile too
-  if (page.url().indexOf(url.split("?")[0]) < 0 || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page, 15000); } catch { /* checked below */ } }
+  if (page.url().replace(BASE, "") !== url || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { /* the exact screen, tab included: a row run on its own must not inherit another tab of the same page */ try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page, 15000); } catch { /* checked below */ } }
   const isTid = hint.startsWith("testid:");
   const label = isTid ? hint.slice(7) : tr(locale, hint);
   const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
@@ -574,9 +574,12 @@ async function actionRow(page, pid, r, url, locale, vpName) {
     if (!s.enabled) { const rv = await revealControl(page, scan, url); if (rv) s = rv; }
     if (!s.enabled) return base("BLOCKED", s.visible ? "label found but disabled even after opening a row, a panel and the tabs (the page needs data the seed lacks)" : `label "${label}" not found on the screen after opening the first row, a panel and each tab (the seed lacks the record that shows it, or the hint is a heading)`);
     SEEN[screenKey] = true;
-    if (!isTid && SKIP_RE.test(label)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked (its flow is in --actions)");
+    // decided on the English source label, so every locale treats the same control the same way (the Turkish "kaydet" is in "+ Log ..." buttons too)
+    if (!isTid && SKIP_RE.test(hint)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked (no scripted flow proves its effect unless one is named in gate/actions)");
     const sw = await sweepOne(page, s.loc.nth(s.firstEnabled));
-    return base(sw.opened ? "PASS" : "ACTION_VISIBLE_ONLY", sw.opened ? "" : "visible and enabled; click opened no dialog/form (direct action or navigation), nothing submitted", { opened: sw.opened, mutationsAborted: sw.blocked });
+    if (sw.opened) return base("PASS", "", { opened: true, mutationsAborted: sw.blocked });
+    if (sw.navigated) return base(sw.landed ? "PASS" : "FAIL", sw.landed ? `navigates to ${sw.navigated}; the page rendered` : `navigates to ${sw.navigated}, which did not render for this persona (${sw.landedWhy})`, { opened: false, navigated: sw.navigated });
+    return base("ACTION_VISIBLE_ONLY", sw.blocked.length ? `visible and enabled; the click sends ${sw.blocked[0]} directly (aborted in the sweep, effect not verified here)` : "visible and enabled; click opened no dialog/form and went nowhere, nothing submitted", { opened: false, mutationsAborted: sw.blocked });
   }
   // DENY: the control must be absent or disabled. A stable data-testid proves absence once the screen has rendered (the id exists in the source on a
   // control gated by exactly this permission); a label needs an ALLOW sighting first, because a translated label might simply never match.
@@ -596,12 +599,21 @@ async function sweepOne(page, locator) {
   const blocked = [];
   const handler = (route) => { const m = route.request().method(); if (m === "GET" || m === "HEAD" || m === "OPTIONS") return route.continue(); blocked.push(`${m} ${route.request().url().replace(API, "")}`.slice(0, 100)); return route.abort(); };
   await page.route(`${API}/**`, handler);
-  let opened = false;
+  let opened = false, navigated = "", landed = false, landedWhy = "";
   try {
     const start = page.url();
     const before = await page.evaluate(() => document.querySelectorAll("input,textarea,select,[role=dialog]").length).catch(() => 0);
-    await locator.click({ timeout: 3000 }); await sleep(500);
-    if (page.url() !== start) { await page.goBack({ waitUntil: "domcontentloaded" }).catch(() => {}); await settle(page); }
+    await locator.click({ timeout: 3000 });
+    for (let i = 0; i < 6; i++) {   // a router.push or a lazy dialog can take longer than one tick
+      await sleep(300);
+      if (page.url() !== start || (await page.evaluate(() => !!document.querySelector("[role=dialog],[aria-modal=true],.fixed.inset-0")).catch(() => false))) break;
+    }
+    if (page.url() !== start) {
+      navigated = page.url().replace(BASE, ""); await settle(page);
+      const t = await mainText(page).catch(() => ""); const denied = await page.getByTestId("access-denied").count().catch(() => 0);
+      landed = !denied && !isBlank(t) && !/\/login/.test(page.url()); landedWhy = denied ? "access denied" : isBlank(t) ? "empty page" : /\/login/.test(page.url()) ? "sent to login" : "";
+      await page.goBack({ waitUntil: "domcontentloaded" }).catch(() => {}); await settle(page);
+    }
     else {
       const after = await page.evaluate(() => ({ n: document.querySelectorAll("input,textarea,select,[role=dialog]").length, dlg: !!document.querySelector("[role=dialog],[aria-modal=true],.fixed.inset-0") })).catch(() => ({ n: 0, dlg: false }));
       opened = after.dlg || after.n > before;
@@ -612,7 +624,7 @@ async function sweepOne(page, locator) {
       }
     }
   } catch { /* not clickable */ } finally { await page.unroute(`${API}/**`, handler).catch(() => {}); }
-  return { opened, blocked };
+  return { opened, blocked, navigated, landed, landedWhy };
 }
 
 // ---------------------------------------------------------------- locale switch, logout, offline
@@ -916,7 +928,7 @@ async function runJob(browser, pid, locale, vpName, results) {
     .filter((r) => !r.id.includes("|global:") || GLOBAL_OK.some((g) => r.id.endsWith(g)));
   const order = (r) => (r.id.endsWith("global:logout_session") || r.id.endsWith("act:sign_out") ? 3 : r.id.endsWith("global:change_password") ? 2.5 : r.id.endsWith("global:locale_switch") ? 2 : r.id.endsWith("global:offline") ? 1 : 0);
   wantRows = wantRows.map((r, i) => [r, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map((x) => x[0]);
-  const todo = wantRows.filter((r) => { const prev = store.cells[`${r.id}|${cellKey}`]; if (flag("force") || !prev) return true; if (flag("retry") && prev.status !== "PASS" && prev.status !== "ACTION_VISIBLE_ONLY") return true; return false; });
+  const todo = wantRows.filter((r) => { const prev = store.cells[`${r.id}|${cellKey}`]; if (flag("force") || !prev) return true; if (flag("retry") && prev.status !== "PASS" && prev.status !== "ACTION_VISIBLE_ONLY") return true; if (flag("retry-visible") && prev.status === "ACTION_VISIBLE_ONLY") return true; return false; });
   const rows = LIMIT ? todo.slice(0, LIMIT) : todo;
   if (!rows.length) return { pid, locale, vpName, ran: 0 };
   const stats = {};
