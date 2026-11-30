@@ -23,15 +23,24 @@ async def get_current_user(
     from app.models.role import Role
 
     token = request.cookies.get(settings.AUTH_COOKIE_NAME)
+    via_bearer = False
     if not token:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
-
-    # Reject explicitly logged-out tokens
-    if await token_blocklist.is_blocked(token):
+        # M57.S03.T003: the one Bearer path (IdP-signed desktop tokens with a registered device, API-portal keys). A service
+        # account is never a person: it only passes the service-scope dependencies of the integration API.
+        from app.services import ecosystem_identity
+        principal = await ecosystem_identity.resolve(db, request)
+        if principal is None:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+        if principal.kind != "user":
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="A service account cannot act as a person.")
+        via_bearer = True
+        payload, user_id = None, principal.user_id
+    elif await token_blocklist.is_blocked(token):   # reject explicitly logged-out tokens
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token has been revoked. Please log in again.")
 
-    payload = decode_access_token(token)
-    user_id = payload.get("sub") if payload and not payload.get("realm") else None  # portal/supplier tokens never
+    if not via_bearer:
+        payload = decode_access_token(token)
+        user_id = payload.get("sub") if payload and not payload.get("realm") else None  # portal/supplier tokens never
     if not user_id:
         logger.warning("Auth failed: invalid or expired token")
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
@@ -49,7 +58,8 @@ async def get_current_user(
     from app.core import auth_snapshot
     snapshot_ttl = float(getattr(settings, "AUTH_SNAPSHOT_TTL_S", 0) or 0)
     company_choice = (request.headers.get("x-company-id") or request.cookies.get("erp_company") or "") if snapshot_ttl > 0 else ""
-    use_snapshot = snapshot_ttl > 0 and getattr(request, "method", "") in ("GET", "HEAD") and not request.cookies.get("erp_imp")
+    use_snapshot = (snapshot_ttl > 0 and getattr(request, "method", "") in ("GET", "HEAD") and not request.cookies.get("erp_imp")
+                    and not via_bearer)
     if use_snapshot:
         snap = auth_snapshot.get(user_id, company_choice)
         if snap is not None:
@@ -80,12 +90,13 @@ async def get_current_user(
     if not user.is_active:
         logger.warning("Auth failed: user_id=%s is inactive", user_id)
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found or inactive")
-    token_session_version = payload.get("usv", 0)
+    token_session_version = payload.get("usv", 0) if payload else user.auth_session_version   # Bearer: IdP/key lifetime
     if not isinstance(token_session_version, int) or token_session_version != user.auth_session_version:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session has been revoked. Please log in again.")
     from app.models.two_factor import TwoFAMethod
     from app.services.auth_2fa_policy import requires_privileged_2fa
-    if await requires_privileged_2fa(db, user.id) and not (
+    idp_mfa = via_bearer and bool(principal.claims)   # an IdP token: the company IdP enforces the second factor
+    if not idp_mfa and await requires_privileged_2fa(db, user.id) and not (
         user.two_fa_settings
         and user.two_fa_settings.is_enabled
         and user.two_fa_settings.method == TwoFAMethod.TOTP

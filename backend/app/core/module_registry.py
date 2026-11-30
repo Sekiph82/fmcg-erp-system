@@ -547,6 +547,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="sensitive_data", route_prefix="/sensitive-data", import_path="app.api.v1.endpoints.sensitive_data", tags=('security',)),
     EndpointRouteDefinition(key="impersonation", route_prefix="/impersonation", import_path="app.api.v1.endpoints.impersonation", tags=('security',)),
     EndpointRouteDefinition(key="sso", route_prefix="/sso", import_path="app.api.v1.endpoints.sso", tags=('auth',)),
+    EndpointRouteDefinition(key="ecosystem_identity", route_prefix="/identity", import_path="app.api.v1.endpoints.ecosystem_identity", tags=('identity',)),  # M57.S03.T003
     EndpointRouteDefinition(key="payment_links", route_prefix="/payment-links", import_path="app.api.v1.endpoints.payment_links", tags=('sales',)),
     EndpointRouteDefinition(key="payment_links_public", route_prefix="/public/pay", import_path="app.api.v1.endpoints.payment_links_public", tags=('sales',)),
     EndpointRouteDefinition(key="sales_docs", route_prefix="/sales-docs", import_path="app.api.v1.endpoints.sales_docs", tags=('sales',)),

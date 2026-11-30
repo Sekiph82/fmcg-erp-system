@@ -31,6 +31,9 @@ _g("authentication and session state (login, refresh, 2FA, impersonation, SSO/SA
    "dev_api_key_usage_logs", "m50_saml_configs", "m50_saml_requests", "m50_saml_assertions", "m50_addin_grants")
 _g("per-user device registrations (a person's phone/browser receives pushes for every company they work in)",
    "mobile_push_tokens", "mobile_app_sessions", "web_push_subscriptions")
+_g("M57.S03.T003 Bearer authentication of desktops and service accounts: IdP subject links, registered desktops and service "
+   "accounts are resolved before a company is active (a service account carries its own explicit company_id)",
+   "identity_links", "identity_devices", "service_accounts")
 _g("system: schema version, process-wide configuration and code-owned registries", "alembic_version",
    "integration_connector_registry", "ai_decision_type_registry", "ai_provider_configs", "webhook_event_definitions",
    "webhook_event_definition_versions", "m52_tenancy_log", "m52_resolver_keys")

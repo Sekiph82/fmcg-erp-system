@@ -97,6 +97,15 @@ Doc revision 2026-11-30d, contract **1.2.0** (PackLab PL-0507 decisions, PackLab
 
 Doc revision 2026-12-01, contract **1.2.1** (clarification; PackLab re-pinned 1.2.0 at PR #81 / merge ba95074d and reproduces the three packaging golden digests; FormuLab pinned 1.2.0 at 5df7037): a `packaging_spec_release` without artifacts is digested with `"artifacts": []` present in the canonical JSON. An omitted `artifacts` key is canonicalised to the empty list; a digest computed without the key is not equivalent and ERP refuses it on import (S03.T006). New golden fixture `packaging_spec_release__no_artifacts.json` (digest `d2821e54...`). No field, enum or requirement changed: every 1.2.0 payload and digest stays valid; `RELEASE.json` keeps 1.2.0 under `previous`.
 
+## 7a. Identity and Bearer access (ERP M57.S03.T003, 2026-12-01)
+
+The ERP stays an OIDC **client** of the company IdP (the issuer of the active SSO configuration); it never issues desktop tokens.
+- **Desktop (FormuLab/PackLab)**: authorization code + PKCE (S256) at the IdP, system browser + loopback redirect; access token audience `povu-erp-api` (`IDP_API_AUDIENCE`), RS256/ES256, short-lived; refresh at the IdP. Every ERP call sends `Authorization: Bearer <access token>` and `X-Device-Id: <uuid>`. The ERP checks signature (IdP JWKS), `iss`, `aud`, `exp`/`iat`, then the (`iss`,`sub`) link to an active ERP user and an active device registered by that user (`POST /api/v1/identity/devices`, revoke `POST /api/v1/identity/devices/{id}/revoke`; a revoked device is refused on the next call). ERP roles and company scope decide what the person may do, exactly as in the web UI.
+- **Service accounts** (the FormuLab/PackLab servers): IdP client-credentials token whose `azp`/`client_id` is a registered service account (`/api/v1/identity/service-accounts`, users.edit). Scopes: `feed.read`, `commands.write`, `formula_release.import`, `packaging_release.import`, `artifacts.write`; one company each. A service account never passes where a person is required (403).
+- **Approvals**: `approval.approver.user_id` is the IdP subject linked to an ERP user (`/api/v1/identity/links`). Approval endpoints require step-up: an IdP token with `acr` in `IDP_MFA_ACR` or an `amr` second factor and `auth_time` within 300 s, otherwise `401 WWW-Authenticate: Bearer error="insufficient_user_authentication"` (RFC 9470). Cookie sessions use the ERP TOTP step-up token (`X-Step-Up-Token`).
+- **API-portal keys** (`erp_...`) are now validated on the same Bearer path (active, unexpired, per-key rate limit, usage log, read-only unless `write`; `admin` is never honoured over Bearer). PATs keep their own add-in/MCP routes.
+- Real-IdP acceptance (factory Keycloak/Entra/etc.) is open: ERP tests use a local mock IdP (generated RSA key + JWKS).
+
 ## 8. Compatibility policy
 
 1.x may add optional fields and new `$defs`. Removing or renaming a field, adding a required field or narrowing an enum is 2.0.0 and ships alongside 1.x until both specialists have moved. Every change re-runs `python contracts/release.py --write` and the self-test, and is recorded in TASKS.md with the new hash.

@@ -1,0 +1,46 @@
+# M57.S03.T003 (+ S01.T011) tests. The company IdP is a MOCK (locally generated RSA key + JWKS); real-IdP acceptance is open.
+
+## own test (own disposable PostgreSQL m57c-pg:37432): desktop token + registered device, 7 broken-token cases, device revoke,
+## service account never a person, service-scope dependency, API-portal key validation (read-only, revoked, usage log), step-up
+== tests/test_m57_identity_bearer.py (eco_fb20a6efbed546eeab4d5a88)
+..                                                                       [100%]
+2 passed in 22.85s
+
+## auth/session/portal/token/tenancy DB files (one DB per file)
+[1/26] PASS             test_esign_user_signatures_db.py: 1 passed, 75 warnings in 29.98s
+[2/26] PASS             test_m02_refresh_token_rotation.py: 15 passed in 25.60s
+[3/26] PASS             test_m02_security_runtime.py: 1 passed, 75 warnings in 32.03s
+[4/26] PASS             test_m19_s02_t002_company_isolation.py: 1 passed, 75 warnings in 31.55s
+[5/26] PASS             test_m20_auth_transaction_boundary.py: 1 passed, 2 warnings in 8.92s
+[6/26] PASS             test_m31_s01_t001_api_client_registry.py: 4 passed, 76 warnings in 87.42s (0:01:27)
+[7/26] PASS             test_m31_s01_t002_credential_lifecycle.py: 2 passed, 78 warnings in 80.85s (0:01:20)
+[8/26] PASS             test_m31_s01_t003_scope_rate_policy.py: 2 passed, 82 warnings in 27.36s
+[9/26] PASS             test_m31_s01_t004_partner_audit_usage.py: 2 passed, 79 warnings in 24.68s
+[10/26] PASS             test_m38_s01_distributor_portal_db.py: 6 passed, 114 warnings in 31.89s
+[11/26] PASS             test_m38_s04_ess_self_db.py: 1 passed, 104 warnings in 24.33s
+[12/26] PASS             test_m38_s05_supplier_portal_db.py: 1 passed, 75 warnings in 24.62s
+[13/26] PASS             test_m40_review_fixes_db.py: 1 passed, 79 warnings in 22.67s
+[14/26] PASS             test_m40_s02_t001_approval_inbox_db.py: 6 passed, 93 warnings in 24.16s
+[15/26] PASS             test_m40_s02_t001_lookup_db.py: 1 passed in 6.12s
+[16/26] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 26.25s
+[17/26] PASS             test_m45_s01_t012_t022_tokens_addin_mcp.py: 3 passed, 76 warnings in 24.17s
+[18/26] PASS             test_m45_s01_t016_sso.py: 1 passed, 75 warnings in 23.53s
+[19/26] PASS             test_m47_s01_t010_platform_depth.py: 11 passed, 79 warnings in 32.75s
+[20/26] PASS             test_m48_s01_t023_crm_authz_ai.py: 7 passed, 1 warning in 8.44s
+[21/26] PASS             test_m50_s01_t010_parquet_ocr.py: 7 passed in 12.04s
+[22/26] PASS             test_m50_s01_t010_saml.py: 4 passed, 84 warnings in 8.66s
+[23/26] PASS             test_m50_s01_t011_addin.py: 13 passed, 23 warnings in 14.28s
+[24/26] PASS             test_m52_s01_t004_dead_letter_db.py: 6 passed in 15.38s
+[25/26] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 33.27s
+[26/26] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 237.43s (0:03:57)
+TOTAL files=26 PASS=26
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+3 failed, 2398 passed, 978 skipped in 172.79s -> failures: test_hardening bearer-without-cookie (a malformed token reached the IdP lookup before the 401; fixed: header parsed first), authz inventory (GET/POST /identity/devices reviewed as self-service and added to the fixture), catalogue (texts of the uncommitted S03.T005-T007 files, catalogued with those tasks). Rerun of the two fixed files: 33 passed.
+
+## frontend: only backend_messages.json (8 refusal texts EN/SW/TR)
+node --test tests/unit/i18n.test.mjs -> see run below
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0

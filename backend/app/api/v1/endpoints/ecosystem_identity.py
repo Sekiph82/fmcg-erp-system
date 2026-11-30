@@ -1,0 +1,148 @@
+"""M57.S03.T003 identity administration for FormuLab/PackLab: device registration/revocation, IdP subject links, service accounts.
+
+Devices: a signed-in person registers and revokes their own desktops; a user administrator (users.edit) revokes anyone's.
+IdP links and service accounts: user administrators only. Every change is written to the audit log.
+"""
+from __future__ import annotations
+
+import uuid
+from datetime import datetime, timezone
+from typing import List, Optional
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.access_control import has_permission
+from app.core.deps import get_current_user, require_permission
+from app.db.session import get_db
+from app.models.ecosystem_identity import DEVICE_APPS, IdentityDevice, IdentityLink, ServiceAccount
+from app.services.ecosystem_identity import SERVICE_SCOPES
+
+router = APIRouter()
+_APP = "^(formulab|packlab)$"
+
+
+class DeviceIn(BaseModel):
+    app: str = Field(pattern=_APP)
+    name: str = Field(min_length=1, max_length=120)
+
+
+class LinkIn(BaseModel):
+    user_id: uuid.UUID
+    issuer: str = Field(min_length=8, max_length=500)
+    subject: str = Field(min_length=1, max_length=255)
+
+
+class ServiceAccountIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    client_id: str = Field(min_length=1, max_length=255)
+    app: str = Field(pattern=_APP)
+    company_id: uuid.UUID
+    scopes: List[str] = Field(min_length=1)
+
+
+class ServiceAccountPatch(BaseModel):
+    scopes: Optional[List[str]] = None
+    is_active: Optional[bool] = None
+
+
+def _device_out(d: IdentityDevice) -> dict:
+    return {"id": str(d.id), "user_id": str(d.user_id), "app": d.app, "name": d.name, "created_at": d.created_at.isoformat(),
+            "last_seen_at": d.last_seen_at.isoformat() if d.last_seen_at else None,
+            "revoked_at": d.revoked_at.isoformat() if d.revoked_at else None}
+
+
+def _sa_out(s: ServiceAccount) -> dict:
+    return {"id": str(s.id), "name": s.name, "client_id": s.client_id, "app": s.app, "company_id": str(s.company_id),
+            "scopes": list(s.scopes or []), "is_active": s.is_active}
+
+
+async def _audit(db, user, event: str, target_type: str, target_id, detail: str) -> None:
+    from app.crud import audit as audit_crud
+    await audit_crud.log_event(db, event_type=event, actor_id=user.id, actor_email=getattr(user, "email", None),
+                               target_type=target_type, target_id=str(target_id), target_name=detail[:255])
+
+
+@router.post("/devices", status_code=201)
+async def register_device(body: DeviceIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    assert body.app in DEVICE_APPS
+    d = IdentityDevice(user_id=user.id, app=body.app, name=body.name)
+    db.add(d)
+    await db.flush()
+    await _audit(db, user, "IDENTITY_DEVICE_REGISTERED", "identity_device", d.id, f"{body.app}: {body.name}")
+    await db.commit()
+    await db.refresh(d)
+    return _device_out(d)
+
+
+@router.get("/devices")
+async def my_devices(db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    rows = (await db.execute(select(IdentityDevice).where(IdentityDevice.user_id == user.id)
+                             .order_by(IdentityDevice.created_at.desc()))).scalars().all()
+    return [_device_out(d) for d in rows]
+
+
+@router.post("/devices/{device_id}/revoke")
+async def revoke_device(device_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    d = await db.get(IdentityDevice, device_id)
+    if d is None or (d.user_id != user.id and not has_permission(user, "users.edit")):
+        raise HTTPException(404, detail="Device not found")
+    if d.revoked_at is None:
+        d.revoked_at, d.revoked_by = datetime.now(timezone.utc), user.id
+        await _audit(db, user, "IDENTITY_DEVICE_REVOKED", "identity_device", d.id, f"{d.app}: {d.name}")
+        await db.commit()
+        await db.refresh(d)
+    return _device_out(d)
+
+
+@router.post("/links", status_code=201, dependencies=[Depends(require_permission("users", "edit"))])
+async def link_identity(body: LinkIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    issuer = body.issuer.rstrip("/")
+    taken = (await db.execute(select(IdentityLink).where(IdentityLink.issuer == issuer, IdentityLink.subject == body.subject)))
+    if taken.scalar_one_or_none() is not None:
+        raise HTTPException(409, detail="This identity is already linked to an ERP user.")
+    link = IdentityLink(user_id=body.user_id, issuer=issuer, subject=body.subject)
+    db.add(link)
+    await db.flush()
+    await _audit(db, user, "IDENTITY_LINKED", "user", body.user_id, f"{issuer} {body.subject}")
+    await db.commit()
+    return {"id": str(link.id), "user_id": str(link.user_id), "issuer": issuer, "subject": link.subject}
+
+
+@router.post("/service-accounts", status_code=201, dependencies=[Depends(require_permission("users", "edit"))])
+async def create_service_account(body: ServiceAccountIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    if set(body.scopes) - set(SERVICE_SCOPES):
+        raise HTTPException(422, detail="Unknown service-account scope.")
+    if (await db.execute(select(ServiceAccount).where(ServiceAccount.client_id == body.client_id))).scalar_one_or_none():
+        raise HTTPException(409, detail="A service account for this client already exists.")
+    s = ServiceAccount(name=body.name, client_id=body.client_id, app=body.app, company_id=body.company_id,
+                       scopes=sorted(set(body.scopes)), created_by=user.id)
+    db.add(s)
+    await db.flush()
+    await _audit(db, user, "SERVICE_ACCOUNT_CREATED", "service_account", s.id, f"{body.app} {body.client_id}")
+    await db.commit()
+    return _sa_out(s)
+
+
+@router.get("/service-accounts", dependencies=[Depends(require_permission("users", "view"))])
+async def list_service_accounts(db: AsyncSession = Depends(get_db)):
+    return [_sa_out(s) for s in (await db.execute(select(ServiceAccount).order_by(ServiceAccount.name))).scalars().all()]
+
+
+@router.patch("/service-accounts/{sa_id}", dependencies=[Depends(require_permission("users", "edit"))])
+async def update_service_account(sa_id: uuid.UUID, body: ServiceAccountPatch, db: AsyncSession = Depends(get_db),
+                                 user=Depends(get_current_user)):
+    s = await db.get(ServiceAccount, sa_id)
+    if s is None:
+        raise HTTPException(404, detail="Service account not found")
+    if body.scopes is not None:
+        if not body.scopes or set(body.scopes) - set(SERVICE_SCOPES):
+            raise HTTPException(422, detail="Unknown service-account scope.")
+        s.scopes = sorted(set(body.scopes))
+    if body.is_active is not None:
+        s.is_active = body.is_active
+    await _audit(db, user, "SERVICE_ACCOUNT_CHANGED", "service_account", s.id, f"active={s.is_active} scopes={s.scopes}")
+    await db.commit()
+    return _sa_out(s)

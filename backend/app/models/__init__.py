@@ -274,6 +274,7 @@ from app.models.mps import (
     MPSWhatIfScenario, MPSAIRecommendation, MPSLineDiagnostic, MPSScenarioSnapshot,
 )
 from app.models.api_portal import ApiClientApplication, ApiKey, ApiKeyUsageLog, ApiOAuthClientSecret
+from app.models.ecosystem_identity import IdentityDevice, IdentityLink, ServiceAccount  # noqa: F401  M57.S03.T003
 
 # ── Machine + Operator Intelligence ──────────────────────────────────────────
 from app.models.machine_operator import (
