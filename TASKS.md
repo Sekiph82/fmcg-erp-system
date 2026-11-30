@@ -4325,3 +4325,54 @@ Sequencing: S00 first. S01, S02, S03, S04 and S05 are independent and run in par
   - **Acceptance at milestone gate:** All checks green on the exact SHA; reviewer verdict recorded; simulator-only results labelled as such; activation-only items listed in the commissioning register.
   - **Depends on:** all M56 rows
   - **Rules:** do NOT write from scratch. Take the existing code named here from the archive in `C:\Users\sekip\Downloads\Otomasyonlar\` (read it with `zipfile`, copy or port only the listed parts, keep licence headers and attribution, add SBOM/NOTICE entries), or pin the published package. Every new table gets company_id + FORCE RLS + an entry in `db/tenancy.py`; jobs run through `for_each_company`; endpoints use `require_permission` registered in `module_registry.py`; outbound HTTP goes through `provider_client` with a `tests/provider_sim` simulator; UI strings use `tx()` with EN/SW/TR catalogues; seeds are synthetic POVU only. Workers write tests but do not run them (consolidated gate only). Detailed plan with file paths inside each archive: `coordination/milestones/M56/REUSE_PLAN.md`.
+
+---
+
+# M57 — POVU ecosystem integration: ERP lead (owner mandate 2026-11-30)
+
+Source: `docs/ecosystem/POVU_CLAUDE_EXECUTION_HANDOFF.md` (origin/main 834765b). ERP is the hub and contract owner; FormuLab and PackLab are edited only by their own Claude sessions and coordinate through contract version/hash, dependency IDs and SHAs recorded here. Runs as a parallel track in its own worktree and does not interrupt M52 (G30) or M53–M56; it does not change their rows. Cadence: owner directive 2026-11-29, one task at a time, every covering test green, commit+push, mark here.
+
+Reconciliation (2026-11-30, against origin/main 834765b): every audit claim below was re-checked in current source. "confirmed" = still present at that SHA; "partly fixed" = what remains. No existing task covered these items (searched for row_hash, PAYE, SHIF, maker-checker, reviewed_by, reversal, FormuLab, PackLab, step-up, M-Pesa amount); M31.S01.T002 (API credential lifecycle), M52 G30 (movement delete scope) and M56.S00.T001 (internal service client) are the only overlaps and are referenced, not duplicated.
+
+## M57.S01 — ERP-FIX stabilization gate (before any live integration API)
+- [ ] M57.S01.T001 — BOM governance: released/approved BOMs immutable (header PATCH, line add/edit/delete refused outside DRAFT, incl. the G30 finding "BOM line DELETE has no status check"); UNDER_REVIEW records the reviewer (D7, confirmed `bom_service.py:226`); four-eyes: approver ≠ author/reviewer-of-own, releaser ≠ approver (G-01). Changes go through clone → new version.
+- [ ] M57.S01.T002 — E1 recipe↔BOM linkage: recipe stays the production source and links the exact immutable BOM version; production orders snapshot it; no master switch, no data loss.
+- [ ] M57.S01.T003 — D4 artwork stage RBAC (partly fixed: approver is now the signed-in user and stages are ordered; still any brand-assets user approves the Regulatory stage): stage → required permission, approver user id stored, PRINT_READY only after role-bound stages.
+- [ ] M57.S01.T004 — D6/X1 legacy AI formulation: freeze one-click approval (confirmed `ai.py:392`), keep rows as archived R&D candidates, UI labels them legacy; formula approval moves to FormuLab (S03.T005).
+- [ ] M57.S01.T005 — D8 market-observation reference from a process counter (confirmed `market_intelligence.py:22`) → collision-free DB-backed reference.
+- [ ] M57.S01.T006 — D9/E9 M-Pesa: callback amount/currency/account/status checks and replay on all three paths, fail closed when unconfigured, one transaction model and reconciliation.
+- [ ] M57.S01.T007 — D10 cost allocation POSTED without journal → real balanced journal or refuse POSTED; reference collision check.
+- [ ] M57.S01.T008 — Payroll D1/D3 (confirmed `payroll_ke_service.py:267`; band 1 taxes 24,001): SHIF and AHL deductible for periods from Dec 2024 (Tax Laws (Amendment) Act 2024); band boundary fix. D2 NSSF Feb 2026 limits stay BLOCKED until the official figures are verified (no fabricated statutory values).
+- [ ] M57.S01.T009 — E11 stock movements: DELETE becomes a reversal movement (immutable ledger); builds on G30 `_require_movement_delete_scope` once that commit is on origin/main.
+- [ ] M57.S01.T010 — Audit `row_hash` is read and verified but never written (confirmed: only `audit.py` touches it): write a chained hash on insert; verification detects tampering.
+- [ ] M57.S01.T011 — API keys/PATs: verify the "issued but not checked" claim, enforce scopes, rate limits and revocation; cookie-only auth gap for non-browser clients (feeds S03.T003).
+- [ ] M57.S01.T012 — D5 outbox business producers: catalogued events (`production_order.completed`, `invoice.approved`, `quality.inspection_failed`, ...) emitted in the same transaction as the business change; sequence used; retries/replay/dead-letter.
+- [ ] M57.S01.T013 — Web-process background loops move to the separate worker process (one runner, no duplicate ticks with N web workers).
+- [ ] M57.S01.T014 — X3 supplier-item prices: effective-dated revisions with history, UoM, MOQ, currency; migration of existing rows.
+- [ ] M57.S01.T015 — E12 distinct FX stores → one effective-dated FX source with historical rates; readers migrated.
+- [ ] M57.S01.T016 — Stock semantics: physical vs available vs reserved vs quarantine defined and used consistently by ERP APIs and the contract.
+- [ ] M57.S01.T017 — Document upload type allowlist (MIME + extension + magic bytes), shared with S03.T007.
+- [ ] M57.S01.T018 — G30 carry-over findings: free-text approver in brand-assets/[id], invoice-match/duplicates, price-lists/[id], price-lists/approval-queue; `crud/master.py::_list` without ORDER BY; warehouse operator sees a movement Delete button its scope always refuses.
+- [ ] M57.S01.T019 — Internal duplicates E2/E3 (downtime, production orders): canonical model, others read it; migration with reconciliation, IDs and history preserved.
+- [ ] M57.S01.T020 — Internal duplicates E4/E5/E6/E10 (targets, fleet_trips.delivery_trip_id, vehicles as CMMS assets, spare parts in the stock ledger).
+- [ ] M57.S01.T021 — Internal duplicates E7/E8/E13/E14 (asset store layering, legacy marketing pages read-only with migration, canonical GS1 pack hierarchy, authoritative cost snapshots).
+
+## M57.S02 — ERP-CONTRACT v1 and coordination gate
+- [ ] M57.S02.T001 — Publish `contracts/` v1 (JSON Schema): error envelope, command (idempotency key, expected_version, company scope), change-feed page with cursor and tombstones, snapshot, entity ownership and UUID crosswalk, formula release, packaging specification/revision/artifact (MIME + SHA-256), approval evidence; golden fixtures; `contracts/RELEASE.json` with version and content hash. Docs under `docs/ecosystem/`: architecture, field ownership, department access matrix (PackLab incl. warehouse), integration milestone entry criteria, readiness matrix.
+- [ ] M57.S02.T002 — Contract self-tests: every fixture validates, hash reproducible, breaking-change check. Specialists pin the released version/hash; their review results are recorded here by dependency ID.
+
+## M57.S03 — ERP-INTEGRATION (entry: S01 confirmed defects closed, S02 released)
+- [ ] M57.S03.T001 — Commit-ordered per-company change feed (outbox sequence, cursor, snapshot, cursor expiry, tombstones) served by the worker; replay and gap handling.
+- [ ] M57.S03.T002 — Command API with idempotency, expected_version, reauthorization on receipt, standard errors, dead-letter; stock only through movement/count/correction commands.
+- [ ] M57.S03.T003 — Identity: standards-based IdP (ERP stays OIDC client), desktop PKCE + Bearer, device registration/revocation, step-up, service accounts separate from humans (extends M31.S01.T002; internal client from M56.S00.T001).
+- [ ] M57.S03.T004 — Master-data crosswalks (ERP UUID + code ↔ FormuLab/PackLab ids, never by name) and authoritative commercial read projections.
+- [ ] M57.S03.T005 — FormuLab adapter: approved formula release (content digest, named approver) → DRAFT recipe/BOM with source versions and independent ERP production approval; ERP UI calls FormuLab headless jobs. Depends on a FormuLab server release pinned to contract v1.
+- [ ] M57.S03.T006 — PackLab adapter: validated packaging spec with measurement evidence → DRAFT spec/BOM with revision links; unknown/estimated geometry never approved. Depends on a PackLab server release pinned to contract v1.
+- [ ] M57.S03.T007 — Secure file storage/viewer for STEP/STL/GLB/OBJ/SVG/DXF/PDF: validation, checksums, safe rendering, access control, resumable transfer.
+- [ ] M57.S03.T008 — Shared pallet/container/vehicle load solver (licence and suitability review first) callable by ERP and PackLab; ERP keeps WMS, picking, dispatch and load decisions.
+- [ ] M57.S03.T009 — Sync health admin view (cursor lag, dead letters, client versions).
+- [ ] M57.S03.T010 — Private deployment: LAN primary, encrypted cloud backup/DR, GitHub-blocked install/update, artifact registry plan, SBOM, tested backup/restore.
+
+## M57.S04 — Acceptance
+- [ ] M57.S04.T001 — Three-app gate: real services, ERP + two FormuLab + two PackLab clients (one warehouse persona), both directions, desktops off, WAN/GitHub blocked, backup/restore, update/rollback. BLOCKED until S03.T005/T006 dependencies are released by the specialists.
+- [ ] M57.S04.T002 — 590-row unique coverage reconciliation after specialist reports (no double counting); quality rubric ≥9 / ≥9.5 retained with evidence.
