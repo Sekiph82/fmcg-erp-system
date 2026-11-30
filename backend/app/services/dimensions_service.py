@@ -270,12 +270,14 @@ async def create_validation_rule(db: AsyncSession, data: DimValidationRuleCreate
 
 # ── Allocation Rules ───────────────────────────────────────────────────────────
 
-async def list_allocation_rules(db: AsyncSession):
+async def list_allocation_rules(db: AsyncSession, rule_id=None):
     q = select(AllocationRule).options(
         selectinload(AllocationRule.source_dim_value),
         selectinload(AllocationRule.target_dim_type),
         selectinload(AllocationRule.lines).selectinload(AllocationRuleLine.target_dim_value),
     )
+    if rule_id is not None:
+        q = q.where(AllocationRule.id == rule_id)
     result = await db.execute(q)
     rules = result.scalars().all()
     for r in rules:
@@ -296,8 +298,8 @@ async def create_allocation_rule(db: AsyncSession, data: AllocationRuleCreate) -
         line = AllocationRuleLine(rule_id=obj.id, **line_data.model_dump())
         db.add(line)
     await db.commit()
-    await db.refresh(obj)
-    return obj
+    # M57.S01.T007 UI check: the response read the lines lazily after commit and answered 500 although the rule was saved
+    return (await list_allocation_rules(db, obj.id))[0]
 
 
 # ── Allocation Engine ──────────────────────────────────────────────────────────

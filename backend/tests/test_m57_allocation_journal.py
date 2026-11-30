@@ -59,7 +59,8 @@ async def test_posted_allocation_has_a_balanced_posted_journal():
             db.add_all([AllocationRuleLine(rule_id=r.id, target_dim_value_id=a.id, fixed_pct=Decimal("60")),
                         AllocationRuleLine(rule_id=r.id, target_dim_value_id=b.id, fixed_pct=Decimal("40"))])
         await db.commit()
-        ids = SimpleNamespace(bare=bare.id, rule=rule.id, dr=dr.id, cr=cr.id, poster=poster.id)
+        ids = SimpleNamespace(bare=bare.id, rule=rule.id, dr=dr.id, cr=cr.id, poster=poster.id, dt=dt.id, src=src.id, a=a.id,
+                              b=b.id, drc=dr.code, crc=cr.code)
         user = SimpleNamespace(id=poster.id, username=poster.username, email=poster.email, full_name=poster.full_name,
                                is_superuser=True, is_active=True, access_scopes=[], roles=[])
 
@@ -67,6 +68,14 @@ async def test_posted_allocation_has_a_balanced_posted_journal():
     body = {"period_start": "2026-11-01", "period_end": "2026-11-30", "source_pool_amount": "1000.01"}
     try:
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+            # the rule form (UI): create answered 500 although the rule was saved (lines read lazily after commit)
+            r = await c.post("/api/v1/dimensions/allocation-rules", json={
+                "rule_code": f"AL-UI-{s}", "rule_name": "Utilities to lines (form)", "source_dim_type_id": str(ids.dt),
+                "source_dim_value_id": str(ids.src), "target_dim_type_id": str(ids.dt),
+                "gl_account_allocation_dr": ids.drc, "gl_account_allocation_cr": ids.crc,
+                "lines": [{"target_dim_value_id": str(ids.a), "fixed_pct": "60"}, {"target_dim_value_id": str(ids.b), "fixed_pct": "40"}]})
+            assert r.status_code == 201 and len(r.json()["lines"]) == 2, r.text
+            assert r.json()["gl_account_allocation_dr"] == ids.drc and r.json()["source_dim_value_name"] == "Utilities pool"
             r = await c.post("/api/v1/dimensions/allocation-runs/post", json={**body, "rule_id": str(ids.bare)})
             assert r.status_code == 400 and "debit and credit accounts" in r.json()["detail"], r.text
             async with AsyncSessionLocal() as db:

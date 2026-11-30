@@ -1,0 +1,14 @@
+# M57.S01.T007 UI verification (2026-11-30, coordinator's own stack): rule form + run page clicked; found and fixed: creating a rule answered 500 (lines read lazily after commit) though the rule was saved
+
+## DB test (rule created through the API now asserted)
+== tests/test_m57_allocation_journal.py (fmcg_test_m57_allocation_jour_39d67e5d89334100b2b3a487)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 17.77s
+
+## no-DB suite
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2346 passed, 961 skipped, 10 deselected, 10137 warnings in 151.88s (0:02:31)
+
+## posted journal of the UI run (status, is_posted, debit, credit)
+POSTED|t|1000.0100|1000.0100
