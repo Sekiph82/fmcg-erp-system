@@ -34,6 +34,8 @@ def upgrade() -> None:
 
     bind = op.get_bind()
     bind.execute(text('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"'))
+    # M57.S01.T012: webhook_event_logs.sequence_no defaults to nextval() of this sequence; it must exist before create_all
+    bind.execute(text("CREATE SEQUENCE IF NOT EXISTS webhook_event_log_seq AS bigint"))
     Base.metadata.create_all(bind=bind, checkfirst=True)
 
 

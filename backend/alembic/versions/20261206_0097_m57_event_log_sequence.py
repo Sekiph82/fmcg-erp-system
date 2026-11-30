@@ -18,7 +18,7 @@ def upgrade() -> None:
                "WHERE webhook_event_logs.id = s.id")
     op.alter_column("webhook_event_logs", "sequence_no", server_default=sa.text("nextval('webhook_event_log_seq')"))
     op.execute("ALTER SEQUENCE webhook_event_log_seq OWNED BY webhook_event_logs.sequence_no")
-    op.create_index("ix_webhook_event_logs_sequence_no", "webhook_event_logs", ["sequence_no"])
+    op.create_index("ix_webhook_event_logs_sequence_no", "webhook_event_logs", ["sequence_no"], if_not_exists=True)
 
 
 def downgrade() -> None:

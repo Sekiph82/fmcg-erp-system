@@ -1,0 +1,15 @@
+# M57.S01.T012 follow-up: fresh-DB 'alembic upgrade head' failed (relation webhook_event_log_seq does not exist: the baseline create_all builds webhook_event_logs with a nextval() default before 0097 creates the sequence). Fixed: baseline creates the sequence first; 0097 index if_not_exists.
+## before fix (origin/main 2333ddc, empty DB): asyncpg.exceptions.UndefinedTableError: relation "webhook_event_log_seq" does not exist
+## after fix, empty DB fresh_check: upgrade head, downgrade 0096, upgrade head
+INFO  [alembic.runtime.migration] Running upgrade 20261206_0097 -> 20261207_0098, M57.S01.T016: one definition of available stock, enforced in the database for every writer.
+INFO  [alembic.runtime.migration] Running downgrade 20261206_0097 -> 20261205_0096, M57.S01.T012 (audit D5): webhook_event_logs.sequence_no is filled from a database sequence (it was never written).
+INFO  [alembic.runtime.migration] Running upgrade 20261206_0097 -> 20261207_0098, M57.S01.T016: one definition of available stock, enforced in the database for every writer.
+ 20261207_0098
+
+## DB tests
+== tests/test_m57_business_events.py (eco_86b6a5386ebd49de8ca4ef58)
+.                                                                        [100%]
+1 passed in 24.23s
+== tests/test_m57_stock_semantics.py (eco_3c02f26749c64c8699f2d45f)
+..                                                                       [100%]
+2 passed in 23.98s
