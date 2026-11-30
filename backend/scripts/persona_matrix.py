@@ -749,8 +749,12 @@ def needs_two_fa(perms):
     return any(p.startswith("finance.") for p in perms)
 
 
+# controls the page guards with hasExactPermission and the backend with the plain right: an _own_scope grant does not open them
+EXACT_ACTIONS = {("nav:shop-floor#terminal", "production.view")}
+
+
 def add_action_row(p, sid, perm, acts, hp):
-    ok = hp(perm) if "expr:" not in perm else None
+    ok = (has_exact(p.perms, perm) if (sid, perm) in EXACT_ACTIONS else hp(perm)) if "expr:" not in perm else None
     ex = "ALLOW" if ok else ("DENY" if ok is False else "CHECK")
     why = ("holds " if ok else "lacks ") + perm
     if ex == "DENY" and or_group_member(perm, p.perms, p.flags):
@@ -1095,6 +1099,8 @@ def main():
         flags = {}
         if ep["staff"]:
             perms = {c for c in ep["staff"].get("perms", []) if c in codes}
+            if not perms and (ep["login"] or {}).get("role") in roles:   # no own rights listed: seed_personas.py gives the login its role, so the role's rights apply
+                perms = set(roles[ep["login"]["role"]]["perms"])
             flags = {k: True for k in ep["staff"].get("flags", [])}
             if "perms" in ep["staff"] and any(k.startswith("self.") for k in ep["staff"]["perms"]):
                 pass

@@ -577,6 +577,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         so = await ensure(db, M["SalesOrder"], {"order_no": "M52-SO-0001"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
         inv = await ensure(db, M["Invoice"], {"invoice_no": "M52-INV-0001"}, {"so_id": so.id, "customer_id": fx["shops"][0].id, "invoice_date": today, "due_date": today})
         inv.status, inv.subtotal, inv.total_amount, inv.paid_amount = M["Invoice"].status.type.enum_class.ISSUED, Decimal("3360"), Decimal("3360"), Decimal("0")   # an open balance to pay
+        so.payment_method = M["SalesOrder"].payment_method.type.enum_class.MPESA   # the field app sends an M-Pesa request only for an M-Pesa order
         await db.execute(text("UPDATE cash_collections SET status = 'CANCELLED' WHERE invoice_id = :i AND status IN ('PENDING', 'DEPOSITED')"), {"i": inv.id})   # collections a walk recorded awaiting finance no longer use the balance up
         tok = _ss.token_urlsafe(24)
         v = {"token_hash": sha(tok), "invoice_id": inv.id, "currency": "KES", "expires_at": now + _td(days=14)}
@@ -617,6 +618,14 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                 continue
             so = await ensure(db, M["SalesOrder"], {"order_no": f"M52-SO-{pa.account_code}"[:50]}, {"customer_id": cust.id, "order_date": today, "requested_delivery_date": today})
             await ensure(db, M["Invoice"], {"invoice_no": f"M52-INV-{pa.account_code}"[:50]}, {"so_id": so.id, "customer_id": cust.id, "invoice_date": today, "due_date": today})
+            # "Pay with M-Pesa" shows on an M-Pesa order and needs something due: one order line (the invoice above stays a draft, so the order value counts)
+            so.payment_method = M["SalesOrder"].payment_method.type.enum_class.MPESA
+            so.order_date = today
+            await db.execute(text("UPDATE sales_orders SET created_at = now() WHERE id = :s"), {"s": so.id})   # newest first: orders that earlier walks placed must not push it off the first page
+            prod = (await db.execute(select(M["Product"]).filter_by(sku="M52-DS-750"))).scalars().first()
+            if prod is not None:
+                await ensure(db, M["SOLine"], {"so_id": so.id, "line_no": 1}, {"product_id": prod.id, "ordered_quantity": Decimal("12"), "unit": "PCS", "unit_price": Decimal("280")})
+            await db.execute(text("UPDATE mpesa_transactions SET status = 'CANCELLED' WHERE so_id = :s"), {"s": so.id})   # requests an earlier walk sent no longer block or pay off the order
         for sup in (await db.execute(select(M["Supplier"]).where(M["Supplier"].code.like("M52-SUP-%")))).scalars():
             po = await ensure(db, M["PurchaseOrder"], {"po_no": f"M52-PO-{sup.code}"[:50]}, {"supplier_id": sup.id, "order_date": today, "expected_delivery_date": next_year, "currency": "KES"})
             from app.models.procurement import POStatus
@@ -626,10 +635,14 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
 
     async def video_message():
         """/v/[token]: a one-to-one video link (the staff flow uploads a video; the file itself is not needed to load the page and record a view)"""
+        from app.services import cms_media_service as _cms
+        _vkey = _hh.md5(b"m52 povu intro").hexdigest()   # the media store serves 32-hex keys only
+        (_cms.root() / _vkey).write_bytes(bytes.fromhex("000000186674797069736f6d0000020069736f6d69736f32") + bytes(1000))   # synthetic placeholder file, not a playable film
         tok = _ss.token_urlsafe(32)
         media = await ensure(db, M["CmsMedia"], {"title": "Video message: M52 POVU intro"}, {"kind": "VIDEO", "mime": "video/mp4", "size": 1024, "sha256": sha("m52 video"),
-                                                                                         "storage_path": "m52/povu-intro.mp4", "captions": {}, "public": False, "created_by": "m52_owner"})
+                                                                                         "storage_path": _vkey, "captions": {}, "public": False, "created_by": "m52_owner"})
         v = {"media_id": media.id, "title": "POVU intro", "contact_email": "buyer@example.com", "contact_name": "Amina Test", "token_hash": sha(tok), "expires_at": now + _td(days=14)}
+        media.storage_path = _vkey   # rows an earlier seed made pointed at a path the store refuses
         await ensure(db, M["SalesVideoMessage"], {"token_hash": v.pop("token_hash")}, v)   # ensure: same company (POVU-KE) as its media
         tokens["/v/[token]"] = f"/v/{tok}"
 

@@ -1,0 +1,14 @@
+{"pid":"M52.S02.T045.P02","locale":"en","vpName":"desktop","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P02","locale":"en","vpName":"mobile","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P02","locale":"sw","vpName":"desktop","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P02","locale":"sw","vpName":"mobile","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P02","locale":"tr","vpName":"mobile","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P02","locale":"tr","vpName":"desktop","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P06","locale":"en","vpName":"mobile","ran":3,"BLOCKED":2,"FAIL":1}
+{"pid":"M52.S02.T045.P06","locale":"en","vpName":"desktop","ran":3,"BLOCKED":2,"PASS":1}
+{"pid":"M52.S02.T045.P06","locale":"sw","vpName":"desktop","ran":3,"BLOCKED":2,"FAIL":1}
+{"pid":"M52.S02.T045.P06","locale":"sw","vpName":"mobile","ran":3,"BLOCKED":2,"FAIL":1}
+{"pid":"M52.S02.T045.P06","locale":"tr","vpName":"desktop","ran":3,"BLOCKED":2,"FAIL":1}
+{"pid":"M52.S02.T045.P06","locale":"tr","vpName":"mobile","ran":3,"BLOCKED":2,"FAIL":1}
+TOTAL {"FAIL":11,"BLOCKED":18,"PASS":1}
+matrix.json updated

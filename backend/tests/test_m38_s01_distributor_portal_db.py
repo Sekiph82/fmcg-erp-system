@@ -96,7 +96,7 @@ async def test_distributor_portal_end_to_end():
 
     async with _client(app) as a:
         r = await login(a, f"ann-{s}@example.com")
-        assert r.status_code == 200 and r.json()["can_order"] is True
+        assert r.status_code == 200 and r.json()["can_order"] is True and r.json()["can_pay"] is True
         assert "erp_portal_token" in a.cookies and "erp_access_token" not in a.cookies
         assert (await a.get("/api/v1/sales/orders/")).status_code == 401           # portal token is not a staff session
         me = (await a.get(f"{API}/me")).json()

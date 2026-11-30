@@ -99,7 +99,8 @@ def _distributor_id(user: PortalUser):
 def _me(user: PortalUser, customer=None) -> dict:
     a = user.account
     return {"id": str(user.id), "full_name": user.full_name, "email": user.email, "role": user.role_type.value,
-            "can_order": user.role_type in ORDERING_ROLES, "account_code": a.account_code,
+            "can_order": user.role_type in ORDERING_ROLES,
+            "can_pay": user.role_type in ORDERING_ROLES | {PortalUserRole.FINANCE}, "account_code": a.account_code,
             "account_type": a.account_type.value, "can_view_prices": bool(a.can_view_prices),
             "customer_name": customer.name if customer else None, "currency": customer.currency if customer else a.default_currency}
 

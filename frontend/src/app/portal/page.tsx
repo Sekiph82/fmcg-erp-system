@@ -247,7 +247,7 @@ function OrdersTab({ me, fail }: { me: PortalMe; fail: (e: unknown) => void }) {
               {open.lines.map((l) => <p key={l.product_id} className="flex justify-between gap-2"><span className="min-w-0 break-words">{l.ordered_quantity} × {l.product_name}</span><span className="shrink-0 text-gray-500">{t("portal.orders.shipped", { n: l.shipped_quantity })}</span></p>)}
               {open.shipments.map((s) => { const v = s.status.replace(/^.*\./, ""); return <p key={s.id} className="text-xs text-gray-600">{t("portal.orders.shipment", { no: s.shipment_no, status: label(t, "shipment", v), date: f.date(s.scheduled_date) })}</p>; })}
               {open.invoices.map((i) => <p key={i.id} className="text-xs text-gray-600">{t("portal.orders.invoice", { no: i.invoice_no, amount: f.money(i.total_amount, o.currency) })}</p>)}
-              {me.can_order && open.status !== "CANCELLED" && open.payment_status !== "paid" && (open.tracking?.stage ?? "") !== "delivered" && open.payment_method === "mpesa" && (
+              {(me.can_pay ?? me.can_order) && open.status !== "CANCELLED" && open.payment_status !== "paid" && (open.tracking?.stage ?? "") !== "delivered" && open.payment_method === "mpesa" && (
                 <button onClick={() => payMpesa(open.id)} className="block w-full py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium">{t("portal.orders.payMpesa")}</button>)}
               {payMsg && <p role="status" className="text-xs text-emerald-700">{payMsg}</p>}
               {me.can_order && <button onClick={() => reorder(open)} className="text-xs underline text-indigo-700">{t("portal.orders.again")}</button>}

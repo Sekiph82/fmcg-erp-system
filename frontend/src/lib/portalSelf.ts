@@ -26,7 +26,7 @@ export const ps = <T,>(path: string, init: RequestInit = {}) => partnerFetch<T>(
 export const post = <T,>(path: string, data?: unknown) => ps<T>(path, { method: "POST", body: JSON.stringify(data ?? {}) });
 
 export interface PortalMe {
-  id: string; full_name: string; email: string; role: string; can_order: boolean; account_code: string;
+  id: string; full_name: string; email: string; role: string; can_order: boolean; can_pay?: boolean; account_code: string;
   account_type: string; can_view_prices: boolean; customer_name: string | null; currency: string; linked: boolean;
 }
 export interface CatalogItem { product_id: string; sku: string; name: string; uom: string; units_per_carton: number; unit_price: number | null }

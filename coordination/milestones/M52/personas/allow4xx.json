@@ -1,0 +1,8 @@
+{
+ "ext:(portal|supplier):act:sign_out$": [
+  "^401 GET /api/v1/(portal|supplier)-self/me$"
+ ],
+ "ext:portal:act:pay_mpesa$": [
+  "^(409|429) POST /api/v1/portal-self/orders/[^/]+/pay-mpesa$"
+ ]
+}

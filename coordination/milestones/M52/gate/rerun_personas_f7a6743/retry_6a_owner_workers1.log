@@ -1,0 +1,8 @@
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":95,"PASS":19,"ACTION_VISIBLE_ONLY":5,"BLOCKED":71}
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":72,"BLOCKED":71,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":68,"BLOCKED":68}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":68,"BLOCKED":68}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":70,"PASS":1,"BLOCKED":69}
+{"pid":"S.owner","locale":"tr","vpName":"mobile","ran":70,"BLOCKED":69,"PASS":1}
+TOTAL {"PASS":21,"ACTION_VISIBLE_ONLY":6,"BLOCKED":416}
+matrix.json updated

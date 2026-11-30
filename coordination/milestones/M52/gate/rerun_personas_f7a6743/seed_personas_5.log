@@ -1,0 +1,25 @@
+fixture povu_products: ok
+fixture trip_stops: ok
+fixture partner_orders: ok
+fixture video_message: ok
+fixture esign_ready_quote: ok
+fixture quote_link: ok
+fixture deal_plan: ok
+fixture landing_page: ok
+fixture business_card: ok
+fixture pack_qr: ok
+fixture payment_link: ok
+fixture bom: ok
+fixture documents: ok
+fixture npd: ok
+fixture payroll_run: ok
+fixture marketing_records: ok
+fixture recipe: ok
+fixture lead_form: ok
+fixture leave_type: ok
+fixture booking_page: ok
+fixture cms_site_page: ok
+fixture survey_token: ok
+fixture signed_media: ok
+fixture saml_config: ok
+persona seed done: {'staff': 42, 'external_login': 35, 'external_walkthrough': 14, 'twofa': 14, 'twofa_missing_seed': 0}

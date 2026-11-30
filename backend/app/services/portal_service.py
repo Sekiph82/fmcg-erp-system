@@ -361,7 +361,7 @@ async def get_portal_orders(db: AsyncSession, account: PortalAccount, status: Op
         if status not in SOStatus.__members__:
             return []
         q = q.where(SalesOrder.status == SOStatus[status])
-    q = q.order_by(SalesOrder.order_date.desc()).offset(skip).limit(limit)
+    q = q.order_by(SalesOrder.order_date.desc(), SalesOrder.created_at.desc()).offset(skip).limit(limit)
     rows = (await db.execute(q)).scalars().all()
     return [_serialize_order(o) for o in rows]
 

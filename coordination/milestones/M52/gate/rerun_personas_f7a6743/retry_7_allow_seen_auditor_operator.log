@@ -1,0 +1,14 @@
+{"pid":"S.read_only_auditor","locale":"en","vpName":"mobile","ran":25,"BLOCKED":24,"FAIL":1}
+{"pid":"S.read_only_auditor","locale":"en","vpName":"desktop","ran":25,"BLOCKED":24,"FAIL":1}
+{"pid":"S.read_only_auditor","locale":"sw","vpName":"desktop","ran":28,"BLOCKED":27,"FAIL":1}
+{"pid":"S.read_only_auditor","locale":"sw","vpName":"mobile","ran":28,"BLOCKED":27,"FAIL":1}
+{"pid":"S.read_only_auditor","locale":"tr","vpName":"mobile","ran":25,"BLOCKED":24,"FAIL":1}
+{"pid":"S.shop_floor_operator","locale":"en","vpName":"desktop","ran":1,"FAIL":1}
+{"pid":"S.shop_floor_operator","locale":"en","vpName":"mobile","ran":1,"FAIL":1}
+{"pid":"S.shop_floor_operator","locale":"sw","vpName":"desktop","ran":1,"FAIL":1}
+{"pid":"S.shop_floor_operator","locale":"sw","vpName":"mobile","ran":1,"FAIL":1}
+{"pid":"S.shop_floor_operator","locale":"tr","vpName":"desktop","ran":1,"FAIL":1}
+{"pid":"S.shop_floor_operator","locale":"tr","vpName":"mobile","ran":1,"FAIL":1}
+{"pid":"S.read_only_auditor","locale":"tr","vpName":"desktop","ran":25,"BLOCKED":24,"FAIL":1}
+TOTAL {"BLOCKED":150,"FAIL":12}
+matrix.json updated

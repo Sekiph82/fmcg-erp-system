@@ -1,0 +1,6 @@
+[1/4] PASS             test_m36_s04_t004_portal_ticket_files_db.py: 1 passed, 1 warning in 8.74s
+[2/4] PASS             test_m38_s01_distributor_portal_db.py: 6 passed, 128 warnings in 44.65s
+[3/4] PASS             test_m38_s05_supplier_portal_db.py: 1 passed, 78 warnings in 25.11s
+[4/4] PASS             test_m52_rf_sv1_portal_reply_reopens.py: 1 passed, 1 warning in 7.02s
+TOTAL files=4 PASS=4
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261130_093059.md

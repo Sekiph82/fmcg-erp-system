@@ -1,0 +1,8 @@
+{"pid":"M52.S02.T045.P18","locale":"en","vpName":"desktop","ran":2,"PASS":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P18","locale":"en","vpName":"mobile","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P18","locale":"sw","vpName":"desktop","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P18","locale":"sw","vpName":"mobile","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P18","locale":"tr","vpName":"desktop","ran":2,"FAIL":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P18","locale":"tr","vpName":"mobile","ran":2,"FAIL":1,"BLOCKED":1}
+TOTAL {"PASS":1,"BLOCKED":6,"FAIL":5}
+matrix.json updated

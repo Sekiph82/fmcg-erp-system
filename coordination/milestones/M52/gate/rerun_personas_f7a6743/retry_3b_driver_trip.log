@@ -1,0 +1,30 @@
+UPDATE 2
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"desktop","ran":2,"BLOCKED":2}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"desktop","ran":2,"BLOCKED":2}
+TOTAL {"BLOCKED":4}
+matrix.json updated
+UPDATE 2
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"mobile","ran":2,"BLOCKED":2}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"mobile","ran":3,"BLOCKED":2,"PASS":1}
+TOTAL {"BLOCKED":4,"PASS":1}
+matrix.json updated
+UPDATE 2
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"desktop","ran":4,"BLOCKED":2,"PASS":2}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"desktop","ran":4,"BLOCKED":2,"PASS":2}
+TOTAL {"BLOCKED":4,"PASS":4}
+matrix.json updated
+UPDATE 2
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"mobile","ran":4,"BLOCKED":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"mobile","ran":4,"BLOCKED":2,"PASS":2}
+TOTAL {"BLOCKED":4,"PASS":4}
+matrix.json updated
+UPDATE 2
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"desktop","ran":4,"BLOCKED":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"desktop","ran":4,"BLOCKED":2,"PASS":2}
+TOTAL {"BLOCKED":4,"PASS":4}
+matrix.json updated
+UPDATE 2
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"mobile","ran":4,"BLOCKED":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"mobile","ran":4,"BLOCKED":2,"PASS":2}
+TOTAL {"BLOCKED":4,"PASS":4}
+matrix.json updated

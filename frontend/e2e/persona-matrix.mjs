@@ -326,7 +326,7 @@ async function partnerAction(page, realm, sid, ctx) {
       if (sid === "act:change_password") return { status: "BLOCKED", why: ["the portal has no signed-in change-password control (only the invitation link /portal/activate sets a password): a real gap to fix, or to mark N/A in the matrix"], clicks };
       if (sid === "act:place_order" || sid === "act:reorder") {
         if (sid === "act:reorder") {
-          await tab(2); const first = page.locator("main button[aria-expanded], main ul li button, main li button").first(); await first.click(); L("open the first order");
+          await tab(2); const first = page.locator("button[aria-expanded]", { hasText: "M52-SO-" }).first(); await first.click(); L("open the seeded M-Pesa order");
           await page.getByRole("button", { name: new RegExp(esc(ptr(loc, "portal.orders.again")), "i") }).first().click({ timeout: 8000 }); L("click Order again"); await settle(page);
         } else {
           const q = page.locator("section input[type=number]:not([disabled])").first(); await q.waitFor({ timeout: 15000 }); await q.fill("2"); L("set quantity 2 on the first product");
@@ -337,8 +337,13 @@ async function partnerAction(page, realm, sid, ctx) {
         return out(true, "");
       }
       if (sid === "act:pay_mpesa") {
-        await tab(2); const first = page.locator("main button[aria-expanded], main ul li button, main li button").first(); await first.click(); L("open the first order");
-        const w = await write("click Pay with M-Pesa", () => page.getByRole("button", { name: new RegExp(esc(ptr(loc, "portal.orders.payMpesa")), "i") }).first().click({ timeout: 8000 }), /mpesa/i);
+        await tab(2); const first = page.locator("button[aria-expanded]", { hasText: "M52-SO-" }).first(); await first.click(); L("open the seeded M-Pesa order");
+        let w;
+        try { w = await write("click Pay with M-Pesa", () => page.getByRole("button", { name: new RegExp(esc(ptr(loc, "portal.orders.payMpesa")), "i") }).first().click({ timeout: 8000 }), /mpesa/i); }
+        catch (e) {   // one seeded order per login: after the first cell's request the backend refuses a repeat for two minutes (409) and limits requests per user (429). Not a pass: the request itself is proven only by the cell that got 2xx.
+          if (/answered (409|429)/.test(String(e.message))) return { status: "ACTION_VISIBLE_ONLY", why: ["button shown and clicked; backend refused the repeat request by design: " + String(e.message).slice(0, 200)], clicks };
+          throw e;
+        }
         return out([200, 201, 202].includes(w.status), `M-Pesa request answered ${w.status}`);
       }
       if (sid === "act:submit_claim") {
@@ -362,7 +367,7 @@ async function partnerAction(page, realm, sid, ctx) {
           return out([200, 201].includes(w.status), `response answered ${w.status}`);
         }
         const d = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
-        await page.getByLabel("New delivery date").fill(d); await page.getByLabel("Reason for new date").fill("Packaging resin delayed at the port (synthetic)"); L(`propose ${d}`);
+        await page.getByLabel("New delivery date", { exact: true }).fill(d); await page.getByLabel("Reason for new date").fill("Packaging resin delayed at the port (synthetic)"); L(`propose ${d}`);
         const w = await write("click Propose date", () => page.getByRole("button", { name: "Propose date" }).click(), /eta|reschedul|propos/i);
         return out([200, 201].includes(w.status), `proposal answered ${w.status}`);
       }
@@ -696,17 +701,19 @@ async function fieldAct(page, sid, ctx) {
     }
     if (sid === "act:collect_at_stop" || sid === "act:record_collection") {
       if (sid === "act:collect_at_stop") { await openTab("My route"); await openStop(); await mode(3); } else { await openTab("My collections"); await openStop(); }
-      await page.getByLabel(rxOf("Choose the invoice")).selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice to collect against (the seed has none for this customer)"); }); L("choose the first open invoice");
+      await page.getByRole("combobox", { name: rxOf("Invoice") }).first().selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice to collect against (the seed has none for this customer)"); }); L("choose the first open invoice");
       await page.getByLabel(rxOf("Payment method")).selectOption({ index: 0 }).catch(() => {});
-      const amt = page.getByLabel(rxOf("Amount")).first(); if (!(await amt.inputValue())) await amt.fill("100"); L("amount 100");
+      const amt = page.getByLabel(rxOf("Amount")).first(); await amt.fill("1"); L("amount 1");   // picking an invoice pre-fills its whole balance; the seed has one open invoice per customer and every cell records a collection against it
       const w = await write("click Record collection", () => page.getByRole("button", { name: rxOf("Record collection") }).click(), /\/field\/collections$/);
       await readback("/api/v1/field/collections", [w.body.id, w.body.receipt_no]); return out(true, "");
     }
     if (sid === "act:mpesa_stk") {
       await openTab("My route"); await openStop(); await mode(3);
-      await page.getByLabel(rxOf("Choose the invoice")).selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice for the STK push"); });
-      await page.getByLabel(rxOf("Customer phone")).fill("0700123456"); L("customer phone 0700123456");
-      const w = await write("click Send M-Pesa request", () => page.getByRole("button", { name: rxOf("Send M-Pesa request") }).click(), /\/stk$/);
+      await page.getByRole("combobox", { name: rxOf("Invoice") }).first().selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice for the STK push"); });
+      await page.getByRole("combobox", { name: rxOf("Payment method") }).first().selectOption("MPESA").catch(() => {});   // the phone field only exists for M-Pesa
+      await page.getByLabel(rxOf("Amount")).first().fill("1");
+      await page.getByLabel(rxOf("Customer phone")).fill("+254700000001"); L("customer phone +254700000001");   // the server sends STK requests only to the number on file (seed: M52-SHOP-01)
+      const w = await write("click Send M-Pesa request", () => page.getByRole("button", { name: rxOf("Send M-Pesa request to phone") }).click(), /\/stk$/);
       return out(w.status === 201, `STK answered ${w.status}`);
     }
     if (sid === "act:start_trip" || sid === "act:pod") {
