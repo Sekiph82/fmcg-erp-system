@@ -55,13 +55,15 @@ def test_release_pin_matches_the_files():
     sys.path.insert(0, str(ROOT))
     import release
     pinned = json.loads((ROOT / "RELEASE.json").read_text(encoding="utf-8"))
-    assert pinned["version"] == "1.2.0" and pinned["content_sha256"] == release.release_hash()
+    assert pinned["version"] == "1.2.1" and pinned["content_sha256"] == release.release_hash()
     previous = {p["version"]: p["content_sha256"] for p in pinned["previous"]}          # earlier pins stay referenced
     assert previous["1.0.0"] == "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6"
     assert previous["1.1.0"] == "ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c"
+    assert previous["1.2.0"] == "e031a588e6ec0ffa5c11a3a072502b736c49c2ea55693c1ce6219b9fe478efc3"
 
 
-@pytest.mark.parametrize("name", ["packaging_spec_release", "packaging_spec_release__designed_jerrycan"])
+@pytest.mark.parametrize("name", ["packaging_spec_release", "packaging_spec_release__designed_jerrycan",
+                                  "packaging_spec_release__no_artifacts"])
 def test_packaging_digest_covers_every_spec_defining_field(name):   # 1.2.0 rule (PackLab PL-0507)
     doc = json.loads((ROOT / "v1" / "fixtures" / "valid" / f"{name}.json").read_text(encoding="utf-8"))
     body = {k: v for k, v in doc.items() if k not in ("release_id", "released_at", "approval", "content_sha256")}
@@ -69,6 +71,8 @@ def test_packaging_digest_covers_every_spec_defining_field(name):   # 1.2.0 rule
     assert doc["content_sha256"] == _canon_sha(body) == doc["approval"]["content_sha256"]
     changed = {**body, "empty_weight": {"value": "99", "unit": "g"}}                     # a weight change changes the digest
     assert _canon_sha(changed) != doc["content_sha256"]
+    if not body["artifacts"]:   # 1.2.1: no artifacts -> "artifacts": [] is in the canonical JSON; omitting the key is not equivalent
+        assert _canon_sha({k: v for k, v in body.items() if k != "artifacts"}) != doc["content_sha256"]
 
 
 def test_1_0_0_payload_stays_valid_and_the_1_1_field_is_optional():

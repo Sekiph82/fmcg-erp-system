@@ -1,6 +1,6 @@
 # POVU integration contract v1 (ERP lead)
 
-Status: **released 1.2.0, 2026-11-30**, `content_sha256` `e031a588e6ec0ffa5c11a3a072502b736c49c2ea55693c1ce6219b9fe478efc3` (earlier pins kept in `RELEASE.json previous`: 1.0.0 `9ad4385e...`, 1.1.0 `ad60eaa5...`).
+Status: **released 1.2.1, 2026-12-01**, `content_sha256` `f43902fe5a61a8e2d93251eacbaf2ef2b3fe155091614d4261d1dbab406bc3bc` (earlier pins kept in `RELEASE.json previous`: 1.0.0 `9ad4385e...`, 1.1.0 `ad60eaa5...`, 1.2.0 `e031a588...`).
 
 Consumers pin `version` and `content_sha256` from `RELEASE.json` at an exact ERP commit and report conflicts in their own repository handoff file; ERP records their pins and review results in root `TASKS.md` (M57.S02.T002). Contract mocks used before the ERP endpoints exist must be labelled as mocks.
 
@@ -94,6 +94,8 @@ Doc revision 2026-11-30d, contract **1.2.0** (PackLab PL-0507 decisions, PackLab
 3. Provenance `designed` (CAD/dieline nominal): a release may carry it only with `tolerance_minus`/`tolerance_plus` on that dimension and a `dieline` or `drawing` artifact. ERP task: the production gate on a designed spec needs first-article `metric_verified` evidence (S03.T006).
 4. Family `jerrycan`. 5. Units `g/m2`, `kN/m`, `N`. 6. Optional `materials` (material + mass), `product_contact`, `sustainability` (recycled content %, recyclability class, mass per pack).
 7. `actor.user_id` is the IdP subject UUID (E3 = S03.T003). 8. Artifact upload: `artifact_upload_request` (digest, size, media type, file name) -> `artifact_upload_grant` (artifact_id, short-lived signed https URL or `already_stored`); ERP storage allowlist incl. STEP/STL/GLB/SVG/DXF is S03.T007/S01.T017. 9. Load planning: no message in 1.2.0 (S03.T008).
+
+Doc revision 2026-12-01, contract **1.2.1** (clarification; PackLab re-pinned 1.2.0 at PR #81 / merge ba95074d and reproduces the three packaging golden digests; FormuLab pinned 1.2.0 at 5df7037): a `packaging_spec_release` without artifacts is digested with `"artifacts": []` present in the canonical JSON. An omitted `artifacts` key is canonicalised to the empty list; a digest computed without the key is not equivalent and ERP refuses it on import (S03.T006). New golden fixture `packaging_spec_release__no_artifacts.json` (digest `d2821e54...`). No field, enum or requirement changed: every 1.2.0 payload and digest stays valid; `RELEASE.json` keeps 1.2.0 under `previous`.
 
 ## 8. Compatibility policy
 
