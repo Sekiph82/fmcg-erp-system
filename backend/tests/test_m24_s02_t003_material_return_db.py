@@ -203,7 +203,8 @@ async def test_return_posts_blocked_stock_movement_and_consumption_lineage():
         )
         assert len(returned_stock) == 1
         assert returned_stock[0].is_blocked is True
-        assert returned_stock[0].quantity_available == Decimal("1.500")
+        # M57.S01.T016: returned material waits for QC on a blocked row, so it is quarantine, not available (was 1.500)
+        assert returned_stock[0].quantity_on_hand == Decimal("1.500") and returned_stock[0].quantity_available == Decimal("0")
 
         reconciliation = await material_flow_service.compute_reconciliation(db, order_id)
         assert reconciliation.total_issued == Decimal("2.000")

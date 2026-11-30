@@ -131,6 +131,26 @@ class StockMovement(Base, TimestampMixin):
     journal_entry = relationship("JournalEntry", foreign_keys=[journal_entry_id])
 
 
+# ── M57.S01.T016: one definition of physical / reserved / quarantine / available ───────────────────────────────
+
+def stock_quantities(on_hand, reserved, blocked: bool, lot_quarantine: bool) -> dict:
+    """physical = on hand; reserved = allocated to orders; quarantine = all of it when the row is blocked or its lot is in
+    quarantine; available = max(physical - reserved - quarantine, 0) (contract v1 stock_balance). The database trigger
+    `stocks_available` (migration 20261207_0098) applies the same rule to every writer; this mirror keeps loaded rows in step."""
+    from decimal import Decimal
+    physical = Decimal(on_hand or 0)
+    reserved = Decimal(reserved or 0)
+    quarantine = physical if (blocked or lot_quarantine) else Decimal("0")
+    return {"physical": physical, "reserved": reserved, "quarantine": quarantine,
+            "available": max(physical - reserved - quarantine, Decimal("0"))}
+
+
+def _sync_available(mapper, connection, target):
+    from sqlalchemy import select as _select
+    lot_q = bool(target.lot_id and connection.execute(_select(Lot.is_quarantine).where(Lot.id == target.lot_id)).scalar())
+    target.quantity_available = stock_quantities(target.quantity_on_hand, target.quantity_reserved, target.is_blocked, lot_q)["available"]
+
+
 # ── Serial Number Tracking ────────────────────────────────────────────────────
 
 class SerialStatus(str, enum.Enum):
@@ -211,3 +231,8 @@ class CostLayer(Base, TimestampMixin):
     material  = relationship("Material")
     lot       = relationship("Lot")
     warehouse = relationship("Warehouse")
+
+
+from sqlalchemy import event as _event  # noqa: E402
+_event.listen(Stock, "before_insert", _sync_available)
+_event.listen(Stock, "before_update", _sync_available)

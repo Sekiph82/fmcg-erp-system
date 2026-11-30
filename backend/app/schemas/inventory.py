@@ -160,6 +160,7 @@ class StockSummaryRead(BaseModel):
     quantity_on_hand: Decimal
     quantity_reserved: Decimal
     quantity_available: Decimal
+    quantity_quarantine: Decimal = Decimal("0")   # M57.S01.T016: blocked row or lot in quarantine
     is_below_reorder: bool = False
 
     model_config = {"from_attributes": False}

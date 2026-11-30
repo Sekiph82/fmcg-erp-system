@@ -241,7 +241,9 @@ async def project_demand_and_supply(
     stock = {product_id: (decimal(on_hand), decimal(reserved), decimal(available)) for product_id, on_hand, reserved, available in stock_rows}
     for product_id, (on_hand, reserved, stored_available) in stock.items():
         product = products[product_id]
-        if on_hand < 0 or reserved < 0 or reserved > on_hand or stored_available != on_hand - reserved:
+        # M57.S01.T016: quantity_available is computed by the database (stocks_available trigger), so it is not re-derived here;
+        # a lot in quarantine legitimately has available < on_hand - reserved.
+        if on_hand < 0 or reserved < 0 or reserved > on_hand:
             raise ValueError(
                 f"Inventory quantities are inconsistent for product {product.sku} in warehouse {warehouse.code}; "
                 "on-hand, reserved and available must reconcile before MPS projection"
@@ -361,7 +363,7 @@ async def project_demand_and_supply(
     for product_id in sorted(product_ids, key=str):
         product = products[product_id]
         on_hand, reserved, stored_available = stock.get(product_id, (Decimal(0), Decimal(0), Decimal(0)))
-        available = max(Decimal(0), on_hand - reserved)
+        available = max(Decimal(0), stored_available)   # M57.S01.T016: the one definition (excludes lot quarantine)
         for index, (bucket_start, bucket_end) in enumerate(buckets):
             bucket_days = bucket_days_map[index]
             confirmed_qty = sum((confirmed_by_date[(product_id, day)] for day in bucket_days), Decimal(0))
@@ -606,7 +608,7 @@ async def evaluate_material_feasibility(db: AsyncSession, mps_id: uuid.UUID) -> 
     invalid_stock_materials: set[uuid.UUID] = set()
     for material_id, on_hand_value, reserved_value, available_value in stock_rows:
         on_hand, reserved, available = map(decimal, (on_hand_value, reserved_value, available_value))
-        if on_hand < 0 or reserved < 0 or reserved > on_hand or available != on_hand - reserved:
+        if on_hand < 0 or reserved < 0 or reserved > on_hand:   # M57.S01.T016: available itself comes from the database rule
             invalid_stock_materials.add(material_id)
             continue
         material_stock[material_id] += available

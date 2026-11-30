@@ -2103,9 +2103,12 @@ async def test_postgres_mps_supply_projection_scopes_and_nets_dated_receipts():
                 target_stock = (await db.execute(
                     select(Stock).where(Stock.warehouse_id == warehouse_ids[0], Stock.product_id == product.id)
                 )).scalar_one()
-                target_stock.quantity_available = Decimal("20")
+                target_stock.quantity_available = Decimal("20")   # M57.S01.T016: a wrong available can no longer be stored
                 await db.flush()
-                with pytest.raises(ValueError, match="Inventory quantities are inconsistent"):
+                stored = (await db.execute(select(Stock.quantity_available, Stock.quantity_on_hand, Stock.quantity_reserved)
+                                           .where(Stock.id == target_stock.id))).one()
+                assert stored[0] == max(stored[1] - stored[2], Decimal("0")) != Decimal("20")
+                with pytest.raises(ValueError, match="cannot be converted to product UOM"):   # only the real defect still stops it
                     await project_demand_and_supply(db, plan.id, "WEEKLY")
                 assert (await db.scalar(
                     select(func.count()).select_from(MPSLine).where(MPSLine.mps_id == plan.id)

@@ -1,0 +1,529 @@
+# M57.S01.T016 tests (own disposable PG 36432, one DB per file). Explained non-passes in run 1: m20 acceptance and m24 material return asserted the old semantics (updated, green in rerun 3); m52 tenancy = 0098 not replay-safe (fixed, green in rerun 2); m37 = DB-name pattern of the runner (green with its own pattern: 3 passed); m25 landed-cost actuals = needs the M25 legacy prep (not touched by this change).
+
+## run 1 (64 files)
+== tests/test_m02_security_runtime.py (fmcg_m02_t005_e8b0722b2054424c8388)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 32.38s
+== tests/test_m03_master_duplicate_detection.py (fmcg_m03_t001_54bd05b24137478f8141)
+....                                                                     [100%]
+4 passed in 8.52s
+== tests/test_m03_master_lifecycle.py (fmcg_m03_t002_aff57be7ea094eddab1a)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 7.65s
+== tests/test_m05_s03_t001_reservation_integrity_db.py (fmcg_m05_s03_t001_a85e49ef1c8f47be988f)
+.........                                                                [100%]
+9 passed in 10.89s
+== tests/test_m05_s03_t002_transaction_integrity_db.py (fmcg_m05_s03_t002_cec1586c96c14522b4d8)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 11 warnings in 12.39s
+== tests/test_m05_s03_t003_stock_concurrency_db.py (fmcg_m05_s03_t003_5ee09ffffb2c455f8571)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 12 warnings in 11.58s
+== tests/test_m07_s03_t001_order_to_cash_db.py (fmcg_m07_s03_t001_333ce3914217445893b2)
+..                                                                       [100%]
+2 passed in 10.60s
+== tests/test_m08_s03_t002_production_inventory_atomicity_db.py (fmcg_m08_s03_t002_68f4007932e446f4a3d1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 11 warnings in 11.05s
+== tests/test_m08_s03_t003_qc_finance_closure.py (fmcg_m08_s03_t003_488e39a6a8b74fd3acfb)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 11 warnings in 11.12s
+== tests/test_m17_s02_t005_graphql_db.py (fmcg_m17_s02_t005_0db41514d1104402bc7181fd)
+.                                                                        [100%]
+1 passed in 7.38s
+== tests/test_m17_s02_t005_shopify_db.py (fmcg_m17_s02_t005_8ed8005671a74163b2d882d4)
+.                                                                        [100%]
+1 passed in 7.48s
+== tests/test_m19_s02_t002_company_isolation.py (fmcg_m19_s02_t002_ee03db9e63794988a0d7)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 26.79s
+== tests/test_m20_v03_acceptance.py (fmcg_m20_t57_c4a08aa981b24f7488bc)
+FAILED tests/test_m20_v03_acceptance.py::test_postgres_mps_supply_projection_scopes_and_nets_dated_receipts
+1 failed, 19 passed, 75 warnings in 61.86s (0:01:01)
+== tests/test_m21_s05_t002_mps_mrp_integration_db.py (fmcg_m21_s05_t002_e77df7d0a3ab43ccabf1)
+.                                                                        [100%]
+1 passed in 8.47s
+== tests/test_m22_s02_t003_partial_backorder_db.py (fmcg_m22_s02_t003_34c98df2f0d940deb6f3)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 11 warnings in 9.00s
+== tests/test_m22_s03_t003_material_release_gate_db.py (fmcg_m22_s03_t003_59a31c57fe7143beb73c)
+......                                                                   [100%]
+6 passed in 12.81s
+== tests/test_m22_s04_t003_cross_module_transaction_db.py (fmcg_m22_s04_t003_0227186a34cf4a698636)
+..                                                                       [100%]
+2 passed in 9.84s
+== tests/test_m23_s04_t003_shop_floor_integration_db.py (fmcg_m23_s04_t003_6f70188b4cf4467283d2)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 14 warnings in 10.60s
+== tests/test_m24_s01_t001_material_reservation_db.py (fmcg_m24_s01_t001_f45b6eb4f60c40958110)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 16 warnings in 9.86s
+== tests/test_m24_s02_t001_material_issue_db.py (fmcg_m24_s02_t001_d46c4475becc47e4b846)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 18 warnings in 9.21s
+== tests/test_m24_s02_t002_actual_consumption_db.py (fmcg_m24_s02_t002_5ae706e960aa42498b7a)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 15 warnings in 8.56s
+== tests/test_m24_s02_t003_material_return_db.py (fmcg_m24_s02_t003_b8657b8c11404951a2d7)
+FAILED tests/test_m24_s02_t003_material_return_db.py::test_return_posts_blocked_stock_movement_and_consumption_lineage
+1 failed, 2 passed, 17 warnings in 9.66s
+== tests/test_m24_s02_t004_material_scrap_db.py (fmcg_m24_s02_t004_6cf106cf9e5b49158d78)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 19 warnings in 9.35s
+== tests/test_m24_s03_t001_wip_location_db.py (fmcg_m24_s03_t001_3e4e6d58610b41dca04d)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 13 warnings in 8.03s
+== tests/test_m24_s03_t002_bulk_transfer_db.py (fmcg_m24_s03_t002_16f067b5036d44aca71a)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 16 warnings in 7.99s
+== tests/test_m24_s03_t003_finished_goods_receipt_db.py (fmcg_m24_s03_t003_e318a57b3279415f880f)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 18 warnings in 9.04s
+== tests/test_m24_s03_t004_packaging_genealogy_db.py (fmcg_m24_s03_t004_1541f0abac6c493db9cd)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 8.68s
+== tests/test_m24_s04_t001_atomic_posting_db.py (fmcg_m24_s04_t001_725b006011834f7f99f5)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 8.33s
+== tests/test_m24_s04_t002_genealogy_db.py (fmcg_m24_s04_t002_f7fa973dfaa94a8db4e8)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 8.98s
+== tests/test_m24_s04_t003_reversal_guards_db.py (fmcg_m24_s04_t003_5c127ca0b6004ad0a174)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 8.01s
+== tests/test_m25_s02_t003_landed_cost_actuals.py (fmcg_m25_s02_t003_e824183abe2e486e9a6b)
+FAILED tests/test_m25_s02_t003_landed_cost_actuals.py::test_estimate_backfill_actual_recording_and_posted_amount_preservation
+1 failed, 3 passed in 6.24s
+== tests/test_m25_s03_t001_inventory_valuation.py (fmcg_m25_s03_t001_e497fdb546a6495bbcb1)
+................                                                         [100%]
+16 passed in 13.40s
+== tests/test_m25_s03_t002_landed_cost_variance_posting.py (fmcg_m25_s03_t002_5a0eec89067c462781d2)
+........                                                                 [100%]
+8 passed in 12.67s
+== tests/test_m27_s01_t001_gate_definition_db.py (fmcg_m27_s01_t001_052e1688b2d34c83851d)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 7 warnings in 10.65s
+== tests/test_m27_s02_t003_finished_goods_release_gate_db.py (fmcg_m27_s02_t003_e842aa3ebf394a948f45)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 30.08s
+== tests/test_m27_s02_t004_dispatch_gate_db.py (fmcg_m27_s02_t004_42472cdbc56e41b9924d)
+.                                                                        [100%]
+1 passed in 9.87s
+== tests/test_m27_s03_t001_hold_quarantine_db.py (fmcg_m27_s03_t001_75a8836d802e415198bb)
+.                                                                        [100%]
+1 passed in 8.13s
+== tests/test_m27_s04_t002_cross_module_blocking_db.py (fmcg_m27_s04_t002_f19c8c21a1c04d82ad76)
+.                                                                        [100%]
+1 passed in 9.94s
+== tests/test_m31_s01_t003_scope_rate_policy.py (fmcg_m31_s01_t003_80d7e2a7bda94573a0cf)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 82 warnings in 33.99s
+== tests/test_m31_s02_t003_event_idempotency_db.py (fmcg_m31_s02_t003_687226cf34e54cf79628)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 75 warnings in 21.95s
+== tests/test_m31_s03_t003_dead_letter_replay_db.py (fmcg_m31_s03_t003_f7c3737e3ec942559f470c21)
+...                                                                      [100%]
+3 passed in 6.96s
+== tests/test_m34_s02_t003_bpa_release_orders.py (fmcg_m34_s02_t003_3de3b9adb91f4faf9190783c)
+...                                                                      [100%]
+3 passed in 9.07s
+== tests/test_m35_s06_t003_receive_to_dispatch_db.py (fmcg_m35_s06_t003_0a33668c72a04011aadefab3)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 25 warnings in 11.22s
+== tests/test_m37_s04_barcode_material_flow_db.py (fmcg_test_m37_s04_barcode_mat_1c496558d0a74d6597982383)
+FAILED tests/test_m37_s04_barcode_material_flow_db.py::test_dispense_label_scan_consume_and_scan_log
+2 failed, 1 passed, 14 warnings in 5.49s
+== tests/test_m38_s06_scan_pick_putaway_db.py (fmcg_m38_s06_98d39268dc3c4141a5ed8398)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 75 warnings in 27.63s
+== tests/test_m39_invoicing_db.py (fmcg_m39_inv_a2854d05bd7d4f808ee421ed)
+......                                                                   [100%]
+6 passed in 8.78s
+== tests/test_m45_s01_t021_payment_links.py (fmcg_test_m45_s01_t021_paymen_012e253ab00d407eb44063f1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 22.23s
+== tests/test_m46_s01_t008_carryovers.py (fmcg_test_m46_s01_t008_carryo_01f35b75942746bbb0754466)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 9 warnings in 6.29s
+== tests/test_m47_s01_t002_integrated_flow.py (fmcg_test_m47_s01_t002_integr_74c22178aea844e88cac9519)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 102 warnings in 28.27s
+== tests/test_m47_s01_t007_content_hub_depth.py (cms_9717a6992e2b424e96025ad3)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 76 warnings in 31.83s
+== tests/test_m48_s01_t014_scan_flows.py (fmcg_test_m48_s01_t014_scan_f_5e6dd3fb9ee74bdf9aa582c2)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 77 warnings in 23.65s
+== tests/test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py (fmcg_test_m48_s01_t018_t019_t_85d59cba6a3b42d88b0293b5)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 76 warnings in 23.84s
+== tests/test_m50_s01_t008_budget_concurrency.py (fmcg_test_m50_s01_t008_budget_f7450b2c3b2c49f6bcd0956c)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 12 warnings in 9.99s
+== tests/test_m50_s01_t009_common_data_sync.py (fmcg_test_m50_s01_t009_common_24865b58e7a74f80827f792e)
+.........                                                                [100%]
+9 passed in 7.52s
+== tests/test_m50_s01_t013_review_fixes.py (fmcg_test_m50_s01_t013_review_ee54b292957f44a188a595be)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 9 warnings in 10.35s
+== tests/test_m51_s01_t006_images.py (fmcg_test_m51_s01_t006_images_fd6d9360eaea47e5a291503b)
+......                                                                   [100%]
+6 passed in 8.29s
+== tests/test_m51_s01_t011_review_fixes.py (fmcg_test_m51_s01_t011_review_9bdea9458f7d4e96a6c1687b)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 76 warnings in 47.34s
+== tests/test_m52_ai_token_accounting_per_provider.py (fmcg_test_m52_ai_token_accoun_e280c0c1daab4c448ece6567)
+.                                                                        [100%]
+1 passed in 5.84s
+== tests/test_m52_s01_t003_followups_db.py (fmcg_test_m52_s01_t003_follow_a524e517b9b64a65aeef7997)
+...........                                                              [100%]
+11 passed in 19.50s
+== tests/test_m52_s01_t013_integrated_regression.py (fmcg_test_m52_s01_t013_integr_4c46a2ca2a434104ade945ab)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 89 warnings in 28.29s
+== tests/test_m52_s01_t017_tenancy_db.py (fmcg_test_m52_s01_t017_tenanc_f72842a9468e4ee1b63f37fc)
+FAILED tests/test_m52_s01_t017_tenancy_db.py::test_migration_from_a_populated_0087_backfills_to_the_default_company_and_loses_nothing
+1 failed, 44 passed, 83 warnings in 231.44s (0:03:51)
+== tests/test_m57_business_events.py (fmcg_test_m57_business_events_ad596ff3a2d44ace9c4faa17)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 30.06s
+== tests/test_m57_stock_movement_reversal.py (fmcg_test_m57_stock_movement__6214645f083a47eda29fcb05)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 32.20s
+== tests/test_m57_stock_semantics.py (fmcg_test_m57_stock_semantics_8e947945086e46d2a01b7ab0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 76 warnings in 33.59s
+
+## rerun with detail
+== tests/test_m24_s02_t003_material_return_db.py (fmcg_m24_s02_t003_649d1f6080104e4f9c1d)
+.F.                                                                      [100%]
+================================== FAILURES ===================================
+______ test_return_posts_blocked_stock_movement_and_consumption_lineage _______
+
+    @pytest.mark.asyncio
+    async def test_return_posts_blocked_stock_movement_and_consumption_lineage():
+        _require_task_database()
+        suffix = uuid4().hex[:20]
+        async with AsyncSessionLocal() as db:
+            order_id, issue_line_id, source_stock_id, actor_id = await _make_issue_line(db, suffix)
+            await _consume(db, order_id, issue_line_id, actor_id, suffix)
+            await db.commit()
+    
+            return_key = f"m24-s02-t003-{suffix}-return"
+            returned = await material_flow_service.return_excess_material(
+                db,
+                issue_line_id,
+                MaterialReturnCreate(idempotency_key=return_key, quantity=Decimal("1.500")),
+                actor_id,
+            )
+            await db.commit()
+    
+            assert returned.status == FlowStatus.POSTED
+            assert returned.source_document_type == "MATERIAL_ISSUE_LINE"
+            assert returned.source_document_id == issue_line_id
+            assert returned.lines[0].reference_line_id == issue_line_id
+            assert returned.lines[0].return_flag is True
+            assert returned.lines[0].quality_status == QualityStatus.QUARANTINE
+            assert returned.lines[0].quantity == Decimal("1.500")
+    
+            return_events = list(
+                (
+                    await db.scalars(
+                        select(ProductionConsumption).where(
+                            ProductionConsumption.idempotency_key == return_key
+                        )
+                    )
+                ).all()
+            )
+            assert len(return_events) == 1
+            assert return_events[0].flow_line_id == issue_line_id
+            assert return_events[0].return_flow_line_id == returned.lines[0].id
+            assert return_events[0].operator_id == actor_id
+            assert return_events[0].quantity_returned == Decimal("1.500")
+            assert return_events[0].quantity_consumed == Decimal("0.000")
+    
+            movements = list(
+                (
+                    await db.scalars(
+                        select(StockMovement).where(
+                            StockMovement.reference_number == returned.flow_no
+                        )
+                    )
+                ).all()
+            )
+            assert len(movements) == 1
+            assert movements[0].movement_type == MovementType.RETURN
+            assert movements[0].created_by_id == actor_id
+            returned_stock = list(
+                (
+                    await db.scalars(
+                        select(Stock).where(
+                            Stock.id != source_stock_id,
+                            Stock.material_id == returned.lines[0].material_id,
+                            Stock.warehouse_id == returned.lines[0].destination_warehouse_id,
+                            Stock.quantity_on_hand == Decimal("1.500"),
+                        )
+                    )
+                ).all()
+            )
+            assert len(returned_stock) == 1
+            assert returned_stock[0].is_blocked is True
+>           assert returned_stock[0].quantity_available == Decimal("1.500")
+E           AssertionError: assert Decimal('0.000') == Decimal('1.500')
+E            +  where Decimal('0.000') = <app.models.inventory.Stock object at 0x000001B5782ED490>.quantity_available
+E            +  and   Decimal('1.500') = Decimal('1.500')
+
+tests\test_m24_s02_t003_material_return_db.py:206: AssertionError
+============================== warnings summary ===============================
+app\schemas\material_flow.py:31
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowStageOut(FlowStageCreate):
+
+app\schemas\material_flow.py:68
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowLineOut(FlowLineCreate):
+
+app\schemas\material_flow.py:95
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowTransactionOut(BaseModel):
+
+app\schemas\material_flow.py:224
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+app\schemas\material_flow.py:247
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReservationOut(BaseModel):
+
+app\schemas\material_flow.py:301
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ConsumptionOut(BaseModel):
+
+app\schemas\material_flow.py:351
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+app\schemas\material_flow.py:391
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TankOut(BaseModel):
+
+app\schemas\material_flow.py:421
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReconciliationLineOut(BaseModel):
+
+app\schemas\material_flow.py:443
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReconciliationOut(BaseModel):
+
+app\schemas\material_flow.py:474
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m24_s02_t003_material_return_db.py::test_return_posts_blocked_stock_movement_and_consumption_lineage
+tests/test_m24_s02_t003_material_return_db.py::test_return_retry_is_idempotent_and_cannot_return_consumed_quantity
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\services\material_flow_service.py:54: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"RES-{datetime.utcnow().strftime('%Y%m%d%H%M%S')}-{str(uuid.uuid4())[:6].upper()}"
+
+tests/test_m24_s02_t003_material_return_db.py::test_return_posts_blocked_stock_movement_and_consumption_lineage
+tests/test_m24_s02_t003_material_return_db.py::test_return_posts_blocked_stock_movement_and_consumption_lineage
+tests/test_m24_s02_t003_material_return_db.py::test_return_retry_is_idempotent_and_cannot_return_consumed_quantity
+tests/test_m24_s02_t003_material_return_db.py::test_return_retry_is_idempotent_and_cannot_return_consumed_quantity
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\services\material_flow_service.py:50: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"MF-{datetime.utcnow().strftime('%Y%m%d%H%M%S')}-{str(uuid.uuid4())[:6].upper()}"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m24_s02_t003_material_return_db.py::test_return_posts_blocked_stock_movement_and_consumption_lineage
+1 failed, 2 passed, 17 warnings in 10.29s
+== tests/test_m25_s02_t003_landed_cost_actuals.py (fmcg_m25_s02_t003_9e884b9d6e2c4a0e8e2f)
+...F                                                                     [100%]
+================================== FAILURES ===================================
+___ test_estimate_backfill_actual_recording_and_posted_amount_preservation ____
+
+    @pytest.mark.asyncio
+    @pytest.mark.skipif(
+        os.environ.get("M25_S02_T003_DISPOSABLE_TEST_DATABASE") != "1",
+        reason="requires the task-owned disposable PostgreSQL runner",
+    )
+    async def test_estimate_backfill_actual_recording_and_posted_amount_preservation():
+        expected_name = os.environ.get("M25_S02_T003_DISPOSABLE_TEST_DATABASE_NAME", "")
+        assert engine.url.drivername == "postgresql+asyncpg"
+        assert engine.url.host in {"127.0.0.1", "localhost", "::1"}
+        assert engine.url.password is None
+        assert re.fullmatch(r"fmcg_m25_s02_t003_[a-f0-9]{20}", expected_name)
+    
+        async with AsyncSessionLocal() as db:
+            actual_name = (await db.execute(text("SELECT current_database()"))).scalar_one()
+            assert actual_name == expected_name
+    
+            legacy_estimate = (await db.execute(text(
+                "SELECT estimated_amount_fc FROM lc_lines WHERE id = :line_id"
+>           ), {"line_id": "25000000-0000-0000-0000-000000000039"})).scalar_one()
+                                                                     ^^^^^^^^^^^^
+
+tests\test_m25_s02_t003_landed_cost_actuals.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\result.py:1469: in scalar_one
+    return self._only_one_row(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.cursor.CursorResult object at 0x0000022E71F44D70>
+raise_for_second_row = True, raise_for_none = True, scalar = True
+
+    def _only_one_row(
+        self,
+        raise_for_second_row: bool,
+        raise_for_none: bool,
+        scalar: bool,
+    ) -> Optional[_R]:
+        onerow = self._fetchone_impl
+    
+        row: Optional[_InterimRowType[Any]] = onerow(hard_close=True)
+        if row is None:
+            if raise_for_none:
+>               raise exc.NoResultFound(
+                    "No row was found when one was required"
+                )
+E               sqlalchemy.exc.NoResultFound: No row was found when one was required
+
+C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\result.py:760: NoResultFound
+=========================== short test summary info ===========================
+FAILED tests/test_m25_s02_t003_landed_cost_actuals.py::test_estimate_backfill_actual_recording_and_posted_amount_preservation
+1 failed, 3 passed in 8.64s
+== tests/test_m37_s04_barcode_material_flow_db.py (fmcg_test_m37_s04_barcode_mat_d9b33e78eb494d4eaceada97)
+.FF                                                                      [100%]
+================================== FAILURES ===================================
+____________________ test_dashboard_summary_is_role_gated _____________________
+
+    @pytest.mark.asyncio
+    async def test_dashboard_summary_is_role_gated():
+>       _require_task_owned_database()
+
+tests\test_m37_s04_barcode_material_flow_db.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _require_task_owned_database() -> str:
+        expected = os.environ.get("M37_S04_DISPOSABLE_TEST_DATABASE_NAME")
+        if os.environ.get("M37_S04_DISPOSABLE_TEST_DATABASE") != "1":
+            pytest.skip("Set M37_S04_DISPOSABLE_TEST_DATABASE=1 only for its task-owned disposable PostgreSQL database.")
+        if not _is_task_owned_database(engine.url, expected):
+>           pytest.fail("Refusing integration writes unless DATABASE_URL targets the exact loopback M37.S04 database.")
+E           Failed: Refusing integration writes unless DATABASE_URL targets the exact loopback M37.S04 database.
+
+tests\test_m37_s04_barcode_material_flow_db.py:45: Failed
+________________ test_dispense_label_scan_consume_and_scan_log ________________
+
+    @pytest.mark.asyncio
+    async def test_dispense_label_scan_consume_and_scan_log():
+>       _require_task_owned_database()
+
+tests\test_m37_s04_barcode_material_flow_db.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _require_task_owned_database() -> str:
+        expected = os.environ.get("M37_S04_DISPOSABLE_TEST_DATABASE_NAME")
+        if os.environ.get("M37_S04_DISPOSABLE_TEST_DATABASE") != "1":
+            pytest.skip("Set M37_S04_DISPOSABLE_TEST_DATABASE=1 only for its task-owned disposable PostgreSQL database.")
+        if not _is_task_owned_database(engine.url, expected):
+>           pytest.fail("Refusing integration writes unless DATABASE_URL targets the exact loopback M37.S04 database.")
+E           Failed: Refusing integration writes unless DATABASE_URL targets the exact loopback M37.S04 database.
+
+tests\test_m37_s04_barcode_material_flow_db.py:45: Failed
+============================== warnings summary ===============================
+app\schemas\machine_operator.py:63
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MachineOut(MachineCreate):
+
+app\schemas\machine_operator.py:87
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+app\schemas\machine_operator.py:112
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TeamOut(TeamCreate):
+
+app\schemas\machine_operator.py:120
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TeamMemberOut(BaseModel):
+
+app\schemas\machine_operator.py:147
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SkillCertOut(SkillCertCreate):
+
+app\schemas\machine_operator.py:177
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+app\schemas\machine_operator.py:225
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentOut(AssignmentCreate):
+
+app\schemas\machine_operator.py:237
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+app\schemas\machine_operator.py:265
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+app\schemas\machine_operator.py:308
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+app\schemas\machine_operator.py:322
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+app\schemas\machine_operator.py:553
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+app\schemas\machine_operator.py:576
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+app\schemas\machine_operator.py:587
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MOAIRecOut(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m37_s04_barcode_material_flow_db.py::test_dashboard_summary_is_role_gated
+FAILED tests/test_m37_s04_barcode_material_flow_db.py::test_dispense_label_scan_consume_and_scan_log
+2 failed, 1 passed, 14 warnings in 6.43s
+
+## rerun 2 after the replay-safe fix
+== tests/test_m52_s01_t017_tenancy_db.py (fmcg_test_m52_s01_t017_tenanc_a9e35298aa2e4330bb93ebf5)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 83 warnings in 279.94s (0:04:39)
+== tests/test_m24_s02_t003_material_return_db.py (fmcg_m24_s02_t003_d4b65f4dd9d04c3fb835)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 18 warnings in 10.12s
+== tests/test_m20_v03_acceptance.py (fmcg_m20_t57_972c8ebb03b349869905)
+FAILED tests/test_m20_v03_acceptance.py::test_postgres_mps_supply_projection_scopes_and_nets_dated_receipts
+1 failed, 19 passed, 75 warnings in 57.12s
+== tests/test_m57_stock_semantics.py (fmcg_test_m57_stock_semantics_63d4350e18dd4dc29aa47179)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 76 warnings in 34.66s
+
+## rerun 3 after the MPS alignment
+== tests/test_m20_v03_acceptance.py (fmcg_m20_t57_ca46af26f5b643c78c9b)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 75 warnings in 57.15s
+== tests/test_m21_s05_t002_mps_mrp_integration_db.py (fmcg_m21_s05_t002_5efb55aa0f62429d815d)
+.                                                                        [100%]
+1 passed in 8.06s
+== tests/test_m20_s01_t001_v03_mps_remediation.py (fmcg_m20_t57_5011b65831924f6282c6)
+......                                                                   [100%]
+6 passed in 9.18s
+== tests/test_m57_stock_semantics.py (fmcg_test_m57_stock_semantics_3603a1e7d61940daac944259)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 76 warnings in 28.22s
+== tests/test_m24_s02_t003_material_return_db.py (fmcg_m24_s02_t003_6646921fa4ec498e90df)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 18 warnings in 10.39s
+13 passed in 10.28s
+
+## no-DB suite (final)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2358 passed, 963 skipped, 10 deselected, 10137 warnings in 224.91s (0:03:44)

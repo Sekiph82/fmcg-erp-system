@@ -20,7 +20,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import select, and_, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.inventory import Stock, Lot, StockMovement, MovementType, StockType, CostLayer
+from app.models.inventory import Stock, Lot, StockMovement, MovementType, StockType, CostLayer, stock_quantities
 from app.models.master import Product, Warehouse
 from app.schemas.inventory import (
     StockEntryRequest,
@@ -611,9 +611,12 @@ async def get_stock_summary(
             lot_id=s.lot_id,
             lot_number=s.lot.lot_number if s.lot else None,
             expiry_date=s.lot.expiry_date if s.lot else None,
+            is_blocked=bool(s.is_blocked),   # was never filled: blocked stock showed as unblocked
             quantity_on_hand=s.quantity_on_hand,
             quantity_reserved=s.quantity_reserved,
             quantity_available=s.quantity_available,
+            quantity_quarantine=stock_quantities(s.quantity_on_hand, s.quantity_reserved, s.is_blocked,
+                                                 bool(s.lot and s.lot.is_quarantine))["quarantine"],
             is_below_reorder=below_reorder,
         ))
     return out
