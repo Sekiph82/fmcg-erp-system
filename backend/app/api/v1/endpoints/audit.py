@@ -6,7 +6,7 @@ from typing import List, Optional
 import uuid
 import io
 import csv
-import hashlib
+import hmac
 from datetime import datetime
 
 from app.db.session import get_db
@@ -14,7 +14,7 @@ from app.core.deps import require_permission
 from app.core.access_control import require_any_permission
 from app.crud import audit as crud
 from app.schemas.audit import AuditLogRead
-from app.models.audit_log import AuditLog, AuditRetentionPolicy
+from app.models.audit_log import AuditLog, AuditRetentionPolicy, audit_row_hash
 
 router = APIRouter()
 
@@ -198,7 +198,6 @@ async def integrity_check(
     """
     result = await db.execute(
         select(AuditLog)
-        .where(AuditLog.row_hash.isnot(None))
         .order_by(desc(AuditLog.created_at))
         .limit(limit)
     )
@@ -212,16 +211,7 @@ async def integrity_check(
         if not lg.row_hash:
             no_hash += 1
             continue
-        payload = (
-            str(lg.id) +
-            (lg.event_type or "") +
-            (lg.actor_email or "") +
-            (lg.created_at.isoformat() if lg.created_at else "") +
-            str(lg.before_value or "") +
-            str(lg.after_value or "")
-        )
-        expected = hashlib.sha256(payload.encode()).hexdigest()
-        if expected != lg.row_hash:
+        if not hmac.compare_digest(audit_row_hash(lg), lg.row_hash):
             tampered.append({
                 "id": str(lg.id),
                 "event_type": lg.event_type,
@@ -237,7 +227,8 @@ async def integrity_check(
         "tampered_count": len(tampered),
         "no_hash_count": no_hash,
         "tampered_rows": tampered[:50],
-        "status": "CLEAN" if not tampered else "INTEGRITY_VIOLATION",
+        # unsealed = written before M57.S01.T010 sealing, or a hash removed afterwards: both need review
+        "status": "INTEGRITY_VIOLATION" if tampered else ("UNSEALED_ROWS" if no_hash else "CLEAN"),
     }
 
 

@@ -1,5 +1,10 @@
+import hashlib
+import hmac
+import json
 import uuid
-from sqlalchemy import Column, String, Text, ForeignKey, Integer, Boolean, DateTime
+from datetime import datetime, timezone
+
+from sqlalchemy import Column, String, Text, ForeignKey, Integer, Boolean, DateTime, event
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 
 from app.db.base import Base, TimestampMixin
@@ -38,8 +43,28 @@ class AuditLog(Base, TimestampMixin):
     details = Column(JSONB, nullable=True)
     ip_address = Column(String(45), nullable=True)
 
-    # Tamper detection — SHA-256 of (id + event_type + actor_email + created_at + before + after)
+    # Tamper detection: HMAC-SHA256 of the row's content (audit_row_hash), written on insert (M57.S01.T010)
     row_hash = Column(String(64), nullable=True)
+
+
+def audit_row_hash(row: "AuditLog") -> str:
+    """Keyed hash over every content field. A DB-level edit cannot produce a matching hash without the application key.
+    ponytail: per-row, so a deleted row is not detected here; deletion is blocked by the app role's revoked DML on audit_logs
+    (M52 R1). Chain rows per company if deletion detection by the app itself is ever required."""
+    from app.core.config import settings
+
+    created = row.created_at.astimezone(timezone.utc).isoformat() if row.created_at else ""
+    body = json.dumps([str(row.id), row.event_type, str(row.actor_id or ""), row.actor_email, row.module, row.target_type,
+                       row.target_id, created, row.before_value, row.after_value, row.details],
+                      sort_keys=True, separators=(",", ":"), default=str)
+    return hmac.new(settings.SECRET_KEY.encode(), body.encode(), hashlib.sha256).hexdigest()
+
+
+@event.listens_for(AuditLog, "before_insert")
+def _seal_audit_row(mapper, connection, row: "AuditLog") -> None:
+    row.id = row.id or uuid.uuid4()
+    row.created_at = row.created_at or datetime.now(timezone.utc)   # known before the insert, so it can be sealed
+    row.row_hash = audit_row_hash(row)
 
 
 class AuditRetentionPolicy(Base):
