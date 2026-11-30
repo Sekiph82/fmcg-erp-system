@@ -22,6 +22,7 @@ from fastapi.routing import APIRoute  # noqa: E402
 
 from app.core.deps import get_current_user  # noqa: E402
 from app.core.external_auth import get_portal_user, get_supplier_user  # noqa: E402
+from app.services.ecosystem_identity import get_service_principal  # noqa: E402  M57.S03 service-account realm
 from app.core.module_registry import PUBLIC_ROUTES, register_endpoint_routes, register_module_routes  # noqa: E402
 from app.core.route_guard import _OWN_CHECK, _body_source  # noqa: E402
 
@@ -80,7 +81,7 @@ def _classify(path, route, inherited):
     calls = _dep_calls(route.dependant, []) + list(inherited)
     names = [getattr(c, "__qualname__", repr(c)) for c in calls]
     methods = sorted(set(route.methods) - {"HEAD", "OPTIONS"})
-    realm = next((n for c, n in zip(calls, names) if c in (get_portal_user, get_supplier_user)), None)
+    realm = next((n for c, n in zip(calls, names) if c in (get_portal_user, get_supplier_user, get_service_principal)), None)
     has_user = get_current_user in calls
     perm_codes: list[str] = []
     module_guard = False

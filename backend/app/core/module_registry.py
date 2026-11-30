@@ -175,7 +175,7 @@ MODULE_DEFINITIONS: tuple[ModuleDefinition, ...] = (
         label="Recipes",
         route_prefix="/recipes",
         import_path="app.api.v1.endpoints.recipes",
-        permission_actions=("view", "create", "edit", "delete", "approve", "obsolete", "export"),
+        permission_actions=("view", "create", "edit", "delete", "approve", "obsolete", "export", "composition"),
         sidebar_group="Manufacturing",
         icon_key="book-open-check",
         ai_mode=MODULE_AI_MODES.get("recipe", AIMode.RULE_BASED),
@@ -548,6 +548,8 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="impersonation", route_prefix="/impersonation", import_path="app.api.v1.endpoints.impersonation", tags=('security',)),
     EndpointRouteDefinition(key="sso", route_prefix="/sso", import_path="app.api.v1.endpoints.sso", tags=('auth',)),
     EndpointRouteDefinition(key="ecosystem_identity", route_prefix="/identity", import_path="app.api.v1.endpoints.ecosystem_identity", tags=('identity',)),  # M57.S03.T003
+    # M57.S03.T005+: FormuLab/PackLab servers, service-account Bearer only (no staff session): an external realm
+    EndpointRouteDefinition(key="ecosystem_imports", route_prefix="/ecosystem", import_path="app.api.v1.endpoints.ecosystem_imports", tags=('ecosystem',), external_realm=True),
     EndpointRouteDefinition(key="payment_links", route_prefix="/payment-links", import_path="app.api.v1.endpoints.payment_links", tags=('sales',)),
     EndpointRouteDefinition(key="payment_links_public", route_prefix="/public/pay", import_path="app.api.v1.endpoints.payment_links_public", tags=('sales',)),
     EndpointRouteDefinition(key="sales_docs", route_prefix="/sales-docs", import_path="app.api.v1.endpoints.sales_docs", tags=('sales',)),

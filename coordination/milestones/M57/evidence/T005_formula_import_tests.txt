@@ -1,0 +1,38 @@
+# M57.S03.T005 tests. FormuLab server and company IdP are MOCKS (contract golden fixture + generated key/JWKS); real ECO-02 acceptance BLOCKED.
+
+## own test + identity test after the service-realm dependency change (own disposable PostgreSQL m57c-pg:37432)
+== tests/test_m57_formula_release_import.py (eco_89545c91e42241929fa715d2)
+.                                                                        [100%]
+1 passed in 23.37s
+== tests/test_m57_identity_bearer.py (eco_20fb6ffa15064f58b2e0af7c)
+..                                                                       [100%]
+2 passed in 26.80s
+
+## recipe / BOM / MPS / MRP / route guard / authz / tenancy DB files (one DB per file)
+[1/12] PASS             test_m03_recipe_version_effective_dates.py: 10 passed in 6.21s
+[2/12] PASS             test_m09_s02_t004_bom_version_effective_governance_db.py: 2 passed in 6.91s
+[3/12] PASS             test_m20_s01_t001_v03_mps_remediation.py: 6 passed in 8.31s
+[4/12] PASS             test_m21_s05_t002_mps_mrp_integration_db.py: 1 passed in 6.85s
+[5/12] PASS             test_m21_s05_t003_costing_integration_db.py: 1 passed in 7.73s
+[6/12] PASS             test_m22_s02_t003_partial_backorder_db.py: 4 passed, 11 warnings in 9.88s
+[7/12] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 37.77s
+[8/12] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.50s
+[9/12] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 30.38s
+[10/12] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 89 warnings in 33.78s
+[11/12] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 212.98s (0:03:32)
+[12/12] PASS             test_waste_recipe_standard_loss_db.py: 1 passed in 1.23s
+TOTAL files=12 PASS=12
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+FAILED tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+FAILED tests/test_route_auth_coverage.py::test_only_allowlisted_routes_are_reachable_without_a_session
+2 failed, 2399 passed, 978 skipped in 196.66s (0:03:16)
+-> the two session-less route scanners did not know the service-account realm guard; get_service_principal is now a declared
+   dependency and both scanners treat it like the portal/supplier realm guards. Rerun of the affected files:
+39 passed in 34.57s
+
+## frontend: only backend_messages.json (3 refusal texts EN/SW/TR)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0

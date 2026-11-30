@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import List, Optional
 import uuid
@@ -87,13 +87,17 @@ async def create_recipe(
 async def get_recipe(
     recipe_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
-    _=Depends(require_permission("recipe", "view")),
+    current_user=Depends(require_permission("recipe", "view")),
 ):
     obj = await crud.get_recipe(db, recipe_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Recipe not found")
 
+    from app.core.access_control import has_permission
+    from app.services.formula_import import imported_formula
+    restricted = await imported_formula(db, obj.id) is not None and not has_permission(current_user, "recipe.composition")
     detail = RecipeDetailRead.model_validate(obj)
+    detail.composition_restricted = restricted
     if obj.product:
         detail.product_name = obj.product.name
         detail.product_sku = obj.product.sku
@@ -104,6 +108,8 @@ async def get_recipe(
         if item.material:
             item_read.material_name = item.material.name
             item_read.material_code = item.material.code
+        if restricted:   # M57.S03.T005 field-level secrecy of FormuLab composition
+            item_read.quantity = item_read.loss_percentage = None
         detail.items.append(item_read)
 
     return detail
@@ -188,6 +194,7 @@ async def merge_recipe(
 @router.post("/{recipe_id}/approve", response_model=RecipeRead)
 async def approve_recipe(
     recipe_id: uuid.UUID,
+    request: Request,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(require_permission("recipe", "approve")),
 ):
@@ -199,6 +206,14 @@ async def approve_recipe(
     if not obj.items:
         raise HTTPException(status_code=422, detail="Cannot approve a recipe with no items.")
     await _check_bom_link(db, obj.product_id, obj.bom_id)
+    from app.services.formula_import import imported_formula
+    imported = await imported_formula(db, obj.id)
+    if imported is not None:   # M57.S03.T005: independent ERP production approval of a FormuLab release
+        if imported.approver_user_id == current_user.id:
+            raise HTTPException(403, detail={"code": "independent_approval_required",
+                                             "message": "The FormuLab approver cannot also give the ERP production approval."})
+        from app.services.ecosystem_identity import require_step_up
+        require_step_up(request, current_user, "recipe.approve")
     obj = await crud.approve_recipe(db, obj, current_user.id)
     await db.commit()
     await db.refresh(obj)

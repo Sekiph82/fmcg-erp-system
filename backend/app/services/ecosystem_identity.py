@@ -27,6 +27,7 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
+from app.db.session import get_db
 
 SERVICE_SCOPES = {
     "feed.read": "read the company change feed and snapshots",
@@ -184,7 +185,8 @@ async def resolve(db: AsyncSession, request: Request) -> Optional[Principal]:
     return principal
 
 
-async def get_service_principal(request: Request, db: AsyncSession) -> Principal:
+async def get_service_principal(request: Request, db: AsyncSession = Depends(get_db)) -> Principal:
+    """The service-account realm guard (route scanners treat it like the portal/supplier realm guards)."""
     p = await resolve(db, request)
     if p is None or p.kind != "service":
         raise _unauthorized("A service-account Bearer token is required.")
@@ -195,10 +197,7 @@ async def get_service_principal(request: Request, db: AsyncSession) -> Principal
 
 
 def require_service_scope(scope: str):
-    from app.db.session import get_db
-
-    async def _dep(request: Request, db: AsyncSession = Depends(get_db)) -> Principal:
-        p = await get_service_principal(request, db)
+    async def _dep(p: Principal = Depends(get_service_principal)) -> Principal:
         if scope not in p.scopes:
             raise HTTPException(403, detail=f"The service account lacks the scope {scope}.")
         return p

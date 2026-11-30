@@ -34,6 +34,8 @@ class RecipeItemUpdate(BaseModel):
 
 
 class RecipeItemRead(RecipeItemBase):
+    quantity: Optional[Decimal] = None          # M57.S03.T005: None when the composition is restricted for the reader
+    loss_percentage: Optional[Decimal] = None
     id: uuid.UUID
     recipe_id: uuid.UUID
     material_name: Optional[str] = None
@@ -130,6 +132,7 @@ class RecipeRead(RecipeBase):
 
 class RecipeDetailRead(RecipeRead):
     items: List[RecipeItemRead] = []
+    composition_restricted: bool = False        # M57.S03.T005: FormuLab formula, reader lacks recipe.composition
     process_parameters: List[ProcessParameterRead] = []
 
 
