@@ -1,7 +1,295 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-11-29T20:11:13.169Z",
+ "updated": "2026-11-30T01:33:10.668Z",
  "cells": {
+  "DE-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "ms": 4261,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 lbopm78 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list lbopm78, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,albopm78@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blbopm78@povu-demo.example.com,+254711000002\n",
+    "5. click \"Import\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"lbopm78\"",
+    "7. fill \"Customer search\" = Mama Njeri",
+    "8. press Tab",
+    "9. press Enter",
+    "10. click \"Mama Njeri Duka\"",
+    "11. see text \"Sourced values\"",
+    "12. see text \"· conflict\"",
+    "13. click \"verify\"",
+    "14. click \"apply\"",
+    "15. see text \"is verified\"",
+    "16. click \"unverify\"",
+    "17. click \"Delete @ Synthetic POVU test list lbopm78\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/customer-data/sources",
+    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "409 POST /api/v1/customer-data/facts/e2b15e20-1334-4ef9-b55a-dd318d06a576/apply",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "200 DELETE /api/v1/customer-data/sources/d21938d4-89f0-4d0f-b8f6-d0103ecb5f36"
+   ],
+   "whitelisted_4xx": [
+    "409 POST /api/v1/customer-data/facts/e2b15e20-1334-4ef9-b55a-dd318d06a576/apply"
+   ],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/customer-data/sources",
+    "contains": "lbopm78",
+    "bytes": 295
+   },
+   "shots": {
+    "before": "shots/DE-1/desktop-en-before.jpg",
+    "after": "shots/DE-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DE-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "ms": 4341,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 lbzdg9d trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list lbzdg9d, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,albzdg9d@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blbzdg9d@povu-demo.example.com,+254711000002\n",
+    "5. click \"Import\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"lbzdg9d\"",
+    "7. fill \"Customer search\" = Mama Njeri",
+    "8. press Tab",
+    "9. press Enter",
+    "10. click \"Mama Njeri Duka\"",
+    "11. see text \"Sourced values\"",
+    "12. see text \"· conflict\"",
+    "13. click \"verify\"",
+    "14. click \"apply\"",
+    "15. see text \"is verified\"",
+    "16. click \"unverify\"",
+    "17. click \"Delete @ Synthetic POVU test list lbzdg9d\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/customer-data/sources",
+    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "409 POST /api/v1/customer-data/facts/80f01924-6465-4258-8548-eef27745200c/apply",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "200 DELETE /api/v1/customer-data/sources/f3a012e3-2012-4048-8da7-d6fc27e09ce5"
+   ],
+   "whitelisted_4xx": [
+    "409 POST /api/v1/customer-data/facts/80f01924-6465-4258-8548-eef27745200c/apply"
+   ],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/customer-data/sources",
+    "contains": "lbzdg9d",
+    "bytes": 295
+   },
+   "shots": {
+    "before": "shots/DE-1/desktop-sw-before.jpg",
+    "after": "shots/DE-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DE-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "ms": 4337,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 lca7eqo trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list lca7eqo, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,alca7eqo@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blca7eqo@povu-demo.example.com,+254711000002\n",
+    "5. click \"Import\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"lca7eqo\"",
+    "7. fill \"Customer search\" = Mama Njeri",
+    "8. press Tab",
+    "9. press Enter",
+    "10. click \"Mama Njeri Duka\"",
+    "11. see text \"Sourced values\"",
+    "12. see text \"· conflict\"",
+    "13. click \"verify\"",
+    "14. click \"apply\"",
+    "15. see text \"is verified\"",
+    "16. click \"unverify\"",
+    "17. click \"Delete @ Synthetic POVU test list lca7eqo\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/customer-data/sources",
+    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "409 POST /api/v1/customer-data/facts/533f3e6c-7532-4747-821f-8c6d77ccf509/apply",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "200 DELETE /api/v1/customer-data/sources/4d054aa4-288b-49df-b424-4741749f5cd2"
+   ],
+   "whitelisted_4xx": [
+    "409 POST /api/v1/customer-data/facts/533f3e6c-7532-4747-821f-8c6d77ccf509/apply"
+   ],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/customer-data/sources",
+    "contains": "lca7eqo",
+    "bytes": 295
+   },
+   "shots": {
+    "before": "shots/DE-1/desktop-tr-before.jpg",
+    "after": "shots/DE-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DE-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "ms": 4827,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 lckswbq trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list lckswbq, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,alckswbq@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blckswbq@povu-demo.example.com,+254711000002\n",
+    "5. click \"Import\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"lckswbq\"",
+    "7. fill \"Customer search\" = Mama Njeri",
+    "8. press Tab",
+    "9. press Enter",
+    "10. click \"Mama Njeri Duka\"",
+    "11. see text \"Sourced values\"",
+    "12. see text \"· conflict\"",
+    "13. click \"verify\"",
+    "14. click \"apply\"",
+    "15. see text \"is verified\"",
+    "16. click \"unverify\"",
+    "17. click \"Delete @ Synthetic POVU test list lckswbq\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/customer-data/sources",
+    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "409 POST /api/v1/customer-data/facts/7c202443-2a3b-4465-b4bb-38fe835cd752/apply",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "200 DELETE /api/v1/customer-data/sources/7a86b1ad-5a86-440d-87f4-510ef4e074c8"
+   ],
+   "whitelisted_4xx": [
+    "409 POST /api/v1/customer-data/facts/7c202443-2a3b-4465-b4bb-38fe835cd752/apply"
+   ],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/customer-data/sources",
+    "contains": "lckswbq",
+    "bytes": 295
+   },
+   "shots": {
+    "before": "shots/DE-1/mobile-en-before.jpg",
+    "after": "shots/DE-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DE-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "ms": 4245,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 lcvsr2q trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list lcvsr2q, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,alcvsr2q@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blcvsr2q@povu-demo.example.com,+254711000002\n",
+    "5. click \"Import\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"lcvsr2q\"",
+    "7. fill \"Customer search\" = Mama Njeri",
+    "8. press Tab",
+    "9. press Enter",
+    "10. click \"Mama Njeri Duka\"",
+    "11. see text \"Sourced values\"",
+    "12. see text \"· conflict\"",
+    "13. click \"verify\"",
+    "14. click \"apply\"",
+    "15. see text \"is verified\"",
+    "16. click \"unverify\"",
+    "17. click \"Delete @ Synthetic POVU test list lcvsr2q\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/customer-data/sources",
+    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "409 POST /api/v1/customer-data/facts/2289397a-e27a-486e-8cfd-3ae90254568f/apply",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "200 DELETE /api/v1/customer-data/sources/7aede9ae-9406-42c9-8780-d819353e04ed"
+   ],
+   "whitelisted_4xx": [
+    "409 POST /api/v1/customer-data/facts/2289397a-e27a-486e-8cfd-3ae90254568f/apply"
+   ],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/customer-data/sources",
+    "contains": "lcvsr2q",
+    "bytes": 295
+   },
+   "shots": {
+    "before": "shots/DE-1/mobile-sw-before.jpg",
+    "after": "shots/DE-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DE-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "ms": 4266,
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 ld6hvpx trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list ld6hvpx, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,ald6hvpx@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bld6hvpx@povu-demo.example.com,+254711000002\n",
+    "5. click \"Import\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"ld6hvpx\"",
+    "7. fill \"Customer search\" = Mama Njeri",
+    "8. press Tab",
+    "9. press Enter",
+    "10. click \"Mama Njeri Duka\"",
+    "11. see text \"Sourced values\"",
+    "12. see text \"· conflict\"",
+    "13. click \"verify\"",
+    "14. click \"apply\"",
+    "15. see text \"is verified\"",
+    "16. click \"unverify\"",
+    "17. click \"Delete @ Synthetic POVU test list ld6hvpx\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/customer-data/sources",
+    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "409 POST /api/v1/customer-data/facts/f97054d1-154c-455c-a9fc-037a2c769786/apply",
+    "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
+    "200 DELETE /api/v1/customer-data/sources/9b6c0b4a-2b52-4fdf-b4e4-ca461345a7d8"
+   ],
+   "whitelisted_4xx": [
+    "409 POST /api/v1/customer-data/facts/f97054d1-154c-455c-a9fc-037a2c769786/apply"
+   ],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/customer-data/sources",
+    "contains": "ld6hvpx",
+    "bytes": 295
+   },
+   "shots": {
+    "before": "shots/DE-1/mobile-tr-before.jpg",
+    "after": "shots/DE-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "DI-1|*": {
    "status": "NOT_SCRIPTED",
    "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",

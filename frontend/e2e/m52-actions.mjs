@@ -439,9 +439,10 @@ flow("CRM-2b", "crm", "Custom object type and record", [
   ["submit", "Create type", { expect: "POST /api/v1/custom-objects/types" }], ["readback", { contains: "m52{u}" }],
   ["soft", ["click", "+ New"]], ["soft", ["fillAll"]], ["soft", ["submit", "Save", { expect: "POST /api/v1/custom-objects/.*/records" }]],
 ]);
-flow("CRM-5", "crm", "Bulk edit: temperature set on all listed leads at once", [
-  ["goto", "/dashboard/crm/leads"], ["check", "Select all"], ["select", "Set temperature", "Hot"],
-  ["submit", "Apply to selected", { expect: "POST /api/v1/crm/records/bulk-edit" }], ["api", "GET", "/api/v1/crm/leads?temperature=HOT", { status: 200, contains: "HOT" }],
+flow("CRM-5", "crm", "Bulk edit: temperature and sales team set on all listed leads at once", [
+  ["goto", "/dashboard/crm/views"], ["fill", "Code", "M52T{u}"], ["fill", "Name", "M52 Team {u}"], ["submit", "Add team", { expect: "POST /api/v1/crm-teams/teams" }],
+  ["goto", "/dashboard/crm/leads"], ["check", "Select all"], ["select", "Set temperature", "Hot"], ["wait", 1000], ["select", "Team", "M52 Team {u}"],
+  ["submit", "Apply to selected", { expect: "POST /api/v1/crm/records/bulk-edit" }], ["api", "GET", "/api/v1/crm/leads?temperature=HOT", { status: 200, contains: "\"sales_team_id\":\"M52T{u}\"" }],
 ]);
 flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
   ["goto", "/dashboard/crm/contacts"], ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
@@ -512,6 +513,39 @@ flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible noti
 flow("AI-2", "ai", "Prospect research cites sources and lists unknowns", [
   ["goto", "/dashboard/crm/data-hub"], ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri", { expect: "POST /api/v1/customer-data/research/" }], ["expectText", "Sourced values"],
 ], { allow: ["^409 POST /api/v1/customer-data/research"] });
+flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, validate, save a new version", [
+  ["goto", "/dashboard/ai/agents"], ["act", "Quote Q&A (closing)", { expect: "POST /api/v1/ai-agents$" }], ["readback", { contains: "$id" }], ["expectText", "Agent created as draft v1."],
+  ["fill", "Prompt", "Answer only from the quote. M52 {u}"], ["expectText", "Definition is valid (loops capped at"],
+  ["submit", "Save as new version", { expect: "POST /api/v1/ai-agents/.*/versions$" }], ["readback"], ["expectText", "Saved as a new draft version."],
+], { persona: "cto" });
+flow("AI-4", "ai", "Content studio: generate a draft from a brief with a brand profile and submit it for approval", [
+  ["goto", "/dashboard/marketing/content-studio"], ["wait", 1500], ["select", "Brand profile", "New profile…"], ["fill", "Profile name", "M52 {u} POVU AllClean voice"], ["fill", "Voice and style", "Plain, friendly, short sentences for shop owners."],
+  ["submit", "Save profile", { expect: "POST /api/v1/content-studio/profiles" }], ["readback"], ["expectText", "Brand profile saved."],
+  ["select", "Brand profile", "M52 {u} POVU AllClean voice"], ["fill", "Brief", "Launch POVU AllClean 1 L for Nairobi shops"],
+  ["submit", "Write draft", { expect: "POST /api/v1/content-studio/drafts" }], ["readback", { contains: "$id" }],
+  ["act", "Submit for approval", { expect: "POST /api/v1/content-studio/drafts/.*/submit" }], ["readback", { url: "/api/v1/content-studio/drafts?status=IN_REVIEW", contains: "$id" }],
+], { persona: "cmo" });
+flow("AI-5", "ai", "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved", [   // the limit saves on blur, so the next click (Recover) carries the PUT; the original default (5) is put back at the end
+  ["goto", "/dashboard/ai/governance"], ["expectText", "AI Agent Governance"],
+  ["goto", "/dashboard/ai/agents"], ["click", "Budgets, reservations and recovery"], ["expectText", "Cap / day"], ["expectText", "Spent"], ["fill", "company_cost_per_day", "7.25"],
+  ["act", "Recover stuck runs", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":7.25" }],
+  ["fill", "company_cost_per_day", "5"], ["act", "Recover stuck runs", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":5," }],
+], { persona: "cto" });
+flow("DE-1", "data", "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied", [   // two rows of one authorized source disagree on the phone: shown as a conflict; a verified field is then refused an overwrite (409)
+  ["goto", "/dashboard/crm/data-hub"], ["fill", "Source name", "M52 {u} trade list"], ["fill", "Licence note", "Synthetic POVU test list {u}, internal use"],
+  ["fill", "CSV", "company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a{u}@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b{u}@povu-demo.example.com,+254711000002\n"],
+  ["act", "Import", { expect: "POST /api/v1/customer-data/sources" }], ["readback", { url: "/api/v1/customer-data/sources" }],
+  ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri Duka", { expect: "POST /api/v1/customer-data/research/" }], ["expectText", "Sourced values"], ["expectText", "· conflict"],
+  ["act", "verify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/" }],
+  ["act", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }], ["expectText", "is verified"],
+  ["act", "unverify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/" }],
+  ["clickRow", "Synthetic POVU test list {u}", "Delete", { expect: "DELETE /api/v1/customer-data/sources/" }],
+], { persona: "cmo", allow: ["^409 POST /api/v1/customer-data/facts/.*/apply"] });
+flow("CRM-6", "crm", "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear", [
+  ["goto", "/dashboard/crm/prospecting"], ["fill", "Name", "M52 {u} POVU duka profile"], ["fill", "Keywords, comma separated", "POVU"],
+  ["submit", "Save profile", { expect: "POST /api/v1/prospecting-agent/icps" }], ["readback"], ["expectText", "Target profile saved."], ["select", "Choose a profile", "M52 {u} POVU duka profile"],
+  ["act", "Run agent", { expect: "POST /api/v1/prospecting-agent/runs" }], ["expectText", "POVU Demo Duka"], ["readback", { contains: "POVU Demo Duka" }],
+], { persona: "cmo" });
 ns("AI-6", "ai", "Receipt OCR on a local fixture", "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.");
 
 // 4.11 CPQ / finance

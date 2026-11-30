@@ -1,6 +1,6 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-11-29T21:06:43.993Z",
+ "updated": "2026-11-30T00:31:50.547Z",
  "cells": {
   "COM-2|desktop.en": {
    "status": "PASS",
@@ -17,8 +17,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 bs00stp meeting",
-    "4. fill \"Date & Time *\" = 2881-03-04T10:00"
+    "3. fill \"Title *\" = M52 j3c1puc meeting",
+    "4. fill \"Date & Time *\" = 2152-03-04T10:00"
    ]
   },
   "COM-3|desktop.en": {
@@ -37,7 +37,7 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 bs3aiie call summary",
+    "4. fill \"Notes\" = M52 j3elud4 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ]
@@ -57,8 +57,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 bekl50b meeting",
-    "4. fill \"Date & Time *\" = 2447-03-04T10:00"
+    "3. fill \"Title *\" = M52 ip8rzwu meeting",
+    "4. fill \"Date & Time *\" = 2530-03-04T10:00"
    ]
   },
   "COM-3|desktop.sw": {
@@ -77,7 +77,7 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 beo7nl9 call summary",
+    "4. fill \"Notes\" = M52 ipcaydy call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ]
@@ -97,8 +97,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 bl1xvou meeting",
-    "4. fill \"Date & Time *\" = 2626-03-04T10:00"
+    "3. fill \"Title *\" = M52 iwlvf1x meeting",
+    "4. fill \"Date & Time *\" = 2761-03-04T10:00"
    ]
   },
   "COM-3|desktop.tr": {
@@ -117,7 +117,7 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 bl58ni4 call summary",
+    "4. fill \"Notes\" = M52 iwp4a9p call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ]
@@ -137,8 +137,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 bumg68z meeting",
-    "4. fill \"Date & Time *\" = 2423-03-04T10:00"
+    "3. fill \"Title *\" = M52 j5nkmxk meeting",
+    "4. fill \"Date & Time *\" = 2572-03-04T10:00"
    ]
   },
   "COM-3|mobile.en": {
@@ -157,7 +157,7 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 bupazt5 call summary",
+    "4. fill \"Notes\" = M52 j5qexq5 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ]
@@ -177,8 +177,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 bh9ru9f meeting",
-    "4. fill \"Date & Time *\" = 2663-03-04T10:00"
+    "3. fill \"Title *\" = M52 is24bn3 meeting",
+    "4. fill \"Date & Time *\" = 2819-03-04T10:00"
    ]
   },
   "COM-3|mobile.sw": {
@@ -197,7 +197,7 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 bhciy0i call summary",
+    "4. fill \"Notes\" = M52 is5dtrw call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ]
@@ -217,8 +217,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 bo3exqn meeting",
-    "4. fill \"Date & Time *\" = 2179-03-04T10:00"
+    "3. fill \"Title *\" = M52 iz267a3 meeting",
+    "4. fill \"Date & Time *\" = 2511-03-04T10:00"
    ]
   },
   "COM-3|mobile.tr": {
@@ -237,7 +237,7 @@
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 bo6e460 call summary",
+    "4. fill \"Notes\" = M52 iz4pd9j call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
    ]

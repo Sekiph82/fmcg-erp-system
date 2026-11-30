@@ -1,6 +1,6 @@
 {
  "category": "4.17 Logistics / field",
- "updated": "2026-11-29T21:06:43.992Z",
+ "updated": "2026-11-30T00:31:50.547Z",
  "cells": {
   "LG-1c|desktop.en": {
    "status": "PASS",
@@ -38,7 +38,7 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Fedha Taslimu",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
@@ -101,7 +101,7 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Fedha Taslimu",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"

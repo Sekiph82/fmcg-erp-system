@@ -1,16 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { crmApi, TEMPERATURE_LABELS } from "@/lib/crm_pipeline";
 import { buildChanges, EMPTY_BULK, refusal, type BulkForm } from "@/lib/crm_bulk";
 import { EntityPicker } from "@/components/EntityPicker";
 import { tx } from "@/lib/i18n/core";
 
-/** Bulk edit of the selected CRM records (owner, temperature, next action date). All or nothing on the server. */
+/** Bulk edit of the selected CRM records (owner, temperature, next action date, team, territory). All or nothing on the server. */
 export function CrmBulkEditBar({ ids, onDone, onClear }: { ids: string[]; onDone: () => void; onClear: () => void }) {
   const [form, setForm] = useState<BulkForm>(EMPTY_BULK);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [teams, setTeams] = useState<{ id: string; name: string }[]>([]);
+  const [territories, setTerritories] = useState<{ id: string; name: string }[]>([]);
+  const active = ids.length > 0;
+  useEffect(() => {   // a user who may not list them simply gets no choices
+    if (!active) return;
+    crmApi.getTeams().then(/* records store the team code, not its id */ (t) => setTeams(t.filter((x) => x.active_flag).map((x) => ({ id: x.code, name: x.name })))).catch(() => setTeams([]));
+    crmApi.getTerritories(true).then((t) => setTerritories(t.map((x) => ({ id: x.id, name: x.territory_name })))).catch(() => setTerritories([]));
+  }, [active]);
   if (ids.length === 0) return null;
   const apply = async () => {
     const changes = buildChanges(form);
@@ -43,6 +51,14 @@ export function CrmBulkEditBar({ ids, onDone, onClear }: { ids: string[]; onDone
       <label className="text-xs text-gray-600">{tx("Next action date")}
         <input type="date" aria-label={tx("Next action date")} className="block rounded-lg border px-2 py-1.5 text-sm" value={form.nextActionDate} onChange={(e) => setForm((f) => ({ ...f, nextActionDate: e.target.value }))} />
       </label>
+      {([["team", tx("Team"), teams], ["territory", tx("Territory"), territories]] as const).map(([k, label, rows]) => rows.length > 0 && (
+        <label key={k} className="text-xs text-gray-600">{label}
+          <select aria-label={label} className="block rounded-lg border px-2 py-1.5 text-sm" value={form[k]} onChange={(e) => setForm((f) => ({ ...f, [k]: e.target.value }))}>
+            <option value="">{tx("(no change)")}</option>
+            {rows.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+        </label>
+      ))}
       <button type="button" disabled={busy} onClick={apply} className="rounded-lg bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700 disabled:opacity-50">{tx("Apply to selected")}</button>
       <button type="button" onClick={() => { setMsg(null); onClear(); }} className="rounded-lg border px-3 py-1.5">{tx("Clear selection")}</button>
       {msg && <p role="status" className="basis-full text-xs text-gray-700">{msg}</p>}

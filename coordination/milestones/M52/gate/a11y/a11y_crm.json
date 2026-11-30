@@ -1,7 +1,115 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-11-29T21:06:43.993Z",
+ "updated": "2026-11-30T00:31:50.546Z",
  "cells": {
+  "CRM-6|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 j84jvv6 POVU duka profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 iuvg8vj POVU duka profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 j1miabg POVU duka profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 j8cyt8j POVU duka profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 iv4prok POVU duka profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 j1vc6bw POVU duka profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
   "CRM-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -17,9 +125,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 brj9goe Duka",
-    "4. fill \"Contact Person\" = Amina brj9goe",
-    "5. fill \"Email\" = lead-brj9goe@example.com",
+    "3. fill \"Company Name\" = M52 j2zi0eh Duka",
+    "4. fill \"Contact Person\" = Amina j2zi0eh",
+    "5. fill \"Email\" = lead-j2zi0eh@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -39,7 +147,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 brnb994 field",
+    "4. fill \"Field Label\" = M52 j32ow6q field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -59,8 +167,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52brrft24",
-    "4. fill \"Type label\" = M52 brrft24",
+    "3. fill \"Type key\" = m52j35xnes",
+    "4. fill \"Type label\" = M52 j35xnes",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -69,8 +177,8 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Bulk edit: temperature set on all listed leads at once",
-   "url": "/dashboard/crm/leads",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -78,9 +186,9 @@
     "a11y": "shots/CRM-5/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/leads",
-    "2. check \"Select all\"",
-    "3. select \"Set temperature\" = Hot"
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tj382csh",
+    "3. fill \"Name\" = M52 Team j382csh"
    ]
   },
   "CRM-3|desktop.en": {
@@ -97,8 +205,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup brxegep",
-    "3. fill \"E-mail\" = dup-brxegep@example.com"
+    "2. fill \"Full name\" = M52 Dup j39zgjv",
+    "3. fill \"E-mail\" = dup-j39zgjv@example.com"
    ]
   },
   "CRM-1|desktop.sw": {
@@ -116,9 +224,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 be4ovec Duka",
-    "4. fill \"Contact Person\" = Amina be4ovec",
-    "5. fill \"Email\" = lead-be4ovec@example.com",
+    "3. fill \"Company Name\" = M52 iotajz0 Duka",
+    "4. fill \"Contact Person\" = Amina iotajz0",
+    "5. fill \"Email\" = lead-iotajz0@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -138,7 +246,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 be86zwi field",
+    "4. fill \"Field Label\" = M52 ioxn8wx field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -158,8 +266,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52becnxxj",
-    "4. fill \"Type label\" = M52 becnxxj",
+    "3. fill \"Type key\" = m52ip1h5dz",
+    "4. fill \"Type label\" = M52 ip1h5dz",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -168,8 +276,8 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Bulk edit: temperature set on all listed leads at once",
-   "url": "/dashboard/crm/leads",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -177,9 +285,9 @@
     "a11y": "shots/CRM-5/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/leads",
-    "2. check \"Select all\"",
-    "3. select \"Set temperature\" = Hot"
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tip41hxl",
+    "3. fill \"Name\" = M52 Team ip41hxl"
    ]
   },
   "CRM-3|desktop.sw": {
@@ -196,8 +304,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup beiclu9",
-    "3. fill \"E-mail\" = dup-beiclu9@example.com"
+    "2. fill \"Full name\" = M52 Dup ip6ikci",
+    "3. fill \"E-mail\" = dup-ip6ikci@example.com"
    ]
   },
   "CRM-1|desktop.tr": {
@@ -215,9 +323,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 bkikevh Duka",
-    "4. fill \"Contact Person\" = Amina bkikevh",
-    "5. fill \"Email\" = lead-bkikevh@example.com",
+    "3. fill \"Company Name\" = M52 iw95c05 Duka",
+    "4. fill \"Contact Person\" = Amina iw95c05",
+    "5. fill \"Email\" = lead-iw95c05@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -237,7 +345,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 bkmwytj field",
+    "4. fill \"Field Label\" = M52 iwc3sn2 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -257,8 +365,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52bksoc8h",
-    "4. fill \"Type label\" = M52 bksoc8h",
+    "3. fill \"Type key\" = m52iwfjgyz",
+    "4. fill \"Type label\" = M52 iwfjgyz",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -267,8 +375,8 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Bulk edit: temperature set on all listed leads at once",
-   "url": "/dashboard/crm/leads",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -276,9 +384,9 @@
     "a11y": "shots/CRM-5/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/leads",
-    "2. check \"Select all\"",
-    "3. select \"Set temperature\" = Hot"
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tiwhr89o",
+    "3. fill \"Name\" = M52 Team iwhr89o"
    ]
   },
   "CRM-3|desktop.tr": {
@@ -295,8 +403,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup bkzgzz5",
-    "3. fill \"E-mail\" = dup-bkzgzz5@example.com"
+    "2. fill \"Full name\" = M52 Dup iwjurhg",
+    "3. fill \"E-mail\" = dup-iwjurhg@example.com"
    ]
   },
   "CRM-1|mobile.en": {
@@ -314,9 +422,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 bu7qrb4 Duka",
-    "4. fill \"Contact Person\" = Amina bu7qrb4",
-    "5. fill \"Email\" = lead-bu7qrb4@example.com",
+    "3. fill \"Company Name\" = M52 j5c0uj6 Duka",
+    "4. fill \"Contact Person\" = Amina j5c0uj6",
+    "5. fill \"Email\" = lead-j5c0uj6@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -336,7 +444,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 buberie field",
+    "4. fill \"Field Label\" = M52 j5eimnp field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -356,8 +464,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52bufkwvo",
-    "4. fill \"Type label\" = M52 bufkwvo",
+    "3. fill \"Type key\" = m52j5hougb",
+    "4. fill \"Type label\" = M52 j5hougb",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -366,8 +474,8 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Bulk edit: temperature set on all listed leads at once",
-   "url": "/dashboard/crm/leads",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -375,9 +483,9 @@
     "a11y": "shots/CRM-5/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/leads",
-    "2. check \"Select all\"",
-    "3. select \"Set temperature\" = Hot"
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tj5jr4l9",
+    "3. fill \"Name\" = M52 Team j5jr4l9"
    ]
   },
   "CRM-3|mobile.en": {
@@ -394,8 +502,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup bukbr2v",
-    "3. fill \"E-mail\" = dup-bukbr2v@example.com"
+    "2. fill \"Full name\" = M52 Dup j5llruz",
+    "3. fill \"E-mail\" = dup-j5llruz@example.com"
    ]
   },
   "CRM-1|mobile.sw": {
@@ -413,9 +521,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 bgve6tm Duka",
-    "4. fill \"Contact Person\" = Amina bgve6tm",
-    "5. fill \"Email\" = lead-bgve6tm@example.com",
+    "3. fill \"Company Name\" = M52 irnt1yt Duka",
+    "4. fill \"Contact Person\" = Amina irnt1yt",
+    "5. fill \"Email\" = lead-irnt1yt@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -435,7 +543,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 bgyzcov field",
+    "4. fill \"Field Label\" = M52 irr6826 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -455,8 +563,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52bh2np8e",
-    "4. fill \"Type label\" = M52 bh2np8e",
+    "3. fill \"Type key\" = m52iruza73",
+    "4. fill \"Type label\" = M52 iruza73",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -465,8 +573,8 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Bulk edit: temperature set on all listed leads at once",
-   "url": "/dashboard/crm/leads",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -474,9 +582,9 @@
     "a11y": "shots/CRM-5/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/leads",
-    "2. check \"Select all\"",
-    "3. select \"Set temperature\" = Hot"
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tirxh4ub",
+    "3. fill \"Name\" = M52 Team irxh4ub"
    ]
   },
   "CRM-3|mobile.sw": {
@@ -493,8 +601,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup bh7p82e",
-    "3. fill \"E-mail\" = dup-bh7p82e@example.com"
+    "2. fill \"Full name\" = M52 Dup irzttjy",
+    "3. fill \"E-mail\" = dup-irzttjy@example.com"
    ]
   },
   "CRM-1|mobile.tr": {
@@ -512,9 +620,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 bnob1xo Duka",
-    "4. fill \"Contact Person\" = Amina bnob1xo",
-    "5. fill \"Email\" = lead-bnob1xo@example.com",
+    "3. fill \"Company Name\" = M52 iyp6zjm Duka",
+    "4. fill \"Contact Person\" = Amina iyp6zjm",
+    "5. fill \"Email\" = lead-iyp6zjm@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -534,7 +642,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 bnrj8lq field",
+    "4. fill \"Field Label\" = M52 iysijcn field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -554,8 +662,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52bnvi5i0",
-    "4. fill \"Type label\" = M52 bnvi5i0",
+    "3. fill \"Type key\" = m52iyw1q0g",
+    "4. fill \"Type label\" = M52 iyw1q0g",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -564,8 +672,8 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Bulk edit: temperature set on all listed leads at once",
-   "url": "/dashboard/crm/leads",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -573,9 +681,9 @@
     "a11y": "shots/CRM-5/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/leads",
-    "2. check \"Select all\"",
-    "3. select \"Set temperature\" = Hot"
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tiyy7467",
+    "3. fill \"Name\" = M52 Team iyy7467"
    ]
   },
   "CRM-3|mobile.tr": {
@@ -592,8 +700,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup bo18r2w",
-    "3. fill \"E-mail\" = dup-bo18r2w@example.com"
+    "2. fill \"Full name\" = M52 Dup iz06qua",
+    "3. fill \"E-mail\" = dup-iz06qua@example.com"
    ]
   }
  }

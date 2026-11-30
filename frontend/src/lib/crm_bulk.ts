@@ -1,8 +1,8 @@
 // CRM bulk edit (M52 G13): what is sent and how a refusal is explained. No imports, so node can unit-test it
 // (tests/unit/crm-bulk.test.mjs). The server applies all changes or none (POST /crm/records/bulk-edit).
 
-export interface BulkForm { owner: string; temperature: string; nextActionDate: string }
-export const EMPTY_BULK: BulkForm = { owner: "", temperature: "", nextActionDate: "" };
+export interface BulkForm { owner: string; temperature: string; nextActionDate: string; team: string; territory: string }
+export const EMPTY_BULK: BulkForm = { owner: "", temperature: "", nextActionDate: "", team: "", territory: "" };
 
 /** Only the fields the user actually set; an empty field means "leave as it is". */
 export function buildChanges(f: BulkForm): Record<string, string> {
@@ -10,6 +10,8 @@ export function buildChanges(f: BulkForm): Record<string, string> {
   if (f.owner) out.assigned_rep_id = f.owner;
   if (f.temperature) out.temperature = f.temperature;
   if (f.nextActionDate) out.next_action_date = f.nextActionDate;
+  if (f.team) out.sales_team_id = f.team;
+  if (f.territory) out.territory_id = f.territory;
   return out;
 }
 

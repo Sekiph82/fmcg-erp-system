@@ -23,7 +23,7 @@ export function AIModeBanner() {
               {tx("High-risk AI actions still require backend permissions, dry-run review, and audit logging.")}
             </p>
           </div>
-          <span className="inline-flex w-fit rounded-full border border-emerald-300 bg-white px-3 py-1 text-xs font-semibold text-emerald-800">
+          <span className="inline-flex w-fit rounded-full border border-emerald-300 bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
             {status.provider} / {status.model}
           </span>
         </div>
@@ -40,7 +40,7 @@ export function AIModeBanner() {
             {tx("High-risk AI actions are disabled until a real provider is configured and execution is explicitly enabled.")}
           </p>
         </div>
-        <span className="inline-flex w-fit rounded-full border border-amber-300 bg-white px-3 py-1 text-xs font-semibold text-amber-800">
+        <span className="inline-flex w-fit rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
           {status.provider} / {status.model}
         </span>
       </div>

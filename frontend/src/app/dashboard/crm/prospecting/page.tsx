@@ -115,7 +115,7 @@ export default function ProspectingPage() {
           <button className={btn} disabled={!icp.name || !(icp.city || icp.channel || icp.segment || icp.keywords)} title={!icp.name ? tx("Give the profile a name") : tx("Give at least one criterion")} onClick={saveIcp}>{tx("Save profile")}</button>
         </div>
         <div className="flex flex-wrap gap-2 items-center">
-          <select className={inp} value={sel} onChange={(e) => setSel(e.target.value)}><option value="">{tx("Choose a profile")}</option>{icps.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>
+          <select aria-label={tx("Choose a profile")} className={inp} value={sel} onChange={(e) => setSel(e.target.value)}><option value="">{tx("Choose a profile")}</option>{icps.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</select>
           <input className={inp} placeholder={tx("Optional discovery search")} value={disc} onChange={(e) => setDisc(e.target.value)} />
           <button className={btn} disabled={!sel} title={!sel ? tx("Choose a profile first") : ""} onClick={runAgent}>{tx("Run agent")}</button>
         </div>
@@ -177,7 +177,7 @@ export default function ProspectingPage() {
         <p className="text-xs text-gray-600">{tx("Person-level fields in a feed are dropped. This score is separate from the first-party intent score.")}</p>
         <div className="flex gap-2"><input className={inp} placeholder={tx("Feed name")} value={feed.feed} onChange={(e) => setFeed({ ...feed, feed: e.target.value })} />
           <input className={inp} placeholder={tx("Consent / licence basis")} value={feed.consent} onChange={(e) => setFeed({ ...feed, consent: e.target.value })} /></div>
-        <textarea className={`${inp} w-full font-mono text-xs`} rows={4} value={feed.json} onChange={(e) => setFeed({ ...feed, json: e.target.value })} />
+        <textarea aria-label={tx("Buyer-intent feed")} className={`${inp} w-full font-mono text-xs`} rows={4} value={feed.json} onChange={(e) => setFeed({ ...feed, json: e.target.value })} />
         <button className={btn} disabled={!feed.feed || feed.consent.length < 3 || state?.intent.state !== "OK"} title={state?.intent.state !== "OK" ? state?.intent.reasons.join(" ") : ""} onClick={importFeed}>{tx("Import events")}</button>
         <div className="flex gap-2"><input className={inp} placeholder={tx("Feed to withdraw consent for")} value={wd} onChange={(e) => setWd(e.target.value)} /><button className={btn} disabled={!wd} onClick={withdraw}>{tx("Withdraw consent")}</button></div>
         {alerts.map((a) => <p key={a.id} className="text-xs"><b>{a.customer}</b> {tx("score")} {a.score}: {a.reasons.join("; ")} {a.acknowledged_by ? tx("(acknowledged by {acknowledged_by})", { acknowledged_by: a.acknowledged_by }) : <button className={btn} onClick={() => ack(a)}>{tx("Acknowledge")}</button>}</p>)}

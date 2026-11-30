@@ -1,0 +1,7 @@
+{"flow":"CRM-5|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-5|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-5|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-5|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-5|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-5|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":60}

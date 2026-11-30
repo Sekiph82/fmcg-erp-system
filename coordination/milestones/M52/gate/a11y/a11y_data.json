@@ -1,7 +1,121 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-11-29T21:06:43.998Z",
+ "updated": "2026-11-30T00:31:50.546Z",
  "cells": {
+  "DE-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DE-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 j82slzp trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list j82slzp, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj82slzp@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj82slzp@povu-demo.example.com,+254711000002\n"
+   ]
+  },
+  "DE-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DE-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 iutkbfd trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list iutkbfd, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aiutkbfd@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,biutkbfd@povu-demo.example.com,+254711000002\n"
+   ]
+  },
+  "DE-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DE-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 j1knsz1 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list j1knsz1, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj1knsz1@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj1knsz1@povu-demo.example.com,+254711000002\n"
+   ]
+  },
+  "DE-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DE-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 j8b8tbt trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list j8b8tbt, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj8b8tbt@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj8b8tbt@povu-demo.example.com,+254711000002\n"
+   ]
+  },
+  "DE-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DE-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 iv2wjdd trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list iv2wjdd, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aiv2wjdd@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,biv2wjdd@povu-demo.example.com,+254711000002\n"
+   ]
+  },
+  "DE-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
+   "url": "/dashboard/crm/data-hub",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DE-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/data-hub",
+    "2. fill \"Source name\" = M52 j1tissz trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list j1tissz, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj1tissz@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj1tissz@povu-demo.example.com,+254711000002\n"
+   ]
+  },
   "DI-1|*": {
    "status": "NOT_SCRIPTED",
    "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",

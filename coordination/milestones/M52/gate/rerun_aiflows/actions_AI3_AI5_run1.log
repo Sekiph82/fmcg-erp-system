@@ -1,0 +1,13 @@
+{"flow":"AI-3|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.en","status":"FAIL","reason":"text \"Governance setting saved.\" not shown (UI: Recovery ran: expired reservations settled, stuck jobs queued or dead-lettered. | )"}
+{"flow":"AI-3|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.en","status":"FAIL","reason":"text \"Governance setting saved.\" not shown (UI: Recovery ran: expired reservations settled, stuck jobs queued or dead-lettered. | )"}
+{"flow":"AI-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.tr","status":"FAIL","reason":"text \"Governance setting saved.\" not shown (UI: Kurtarma çalıştı: süresi dolan rezervasyonlar kapatıldı, takılı işler sıraya alındı veya ölü"}
+TOTAL {"PASS":225,"FAIL":3,"BLOCKED":6}

@@ -1,6 +1,6 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-11-29T21:06:43.994Z",
+ "updated": "2026-11-30T00:31:50.548Z",
  "cells": {
   "MK-1|desktop.en": {
    "status": "PASS",
@@ -16,8 +16,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 bsesq9i spring",
-    "3. fill \"Campaign subject\" = POVU spring clean bsesq9i",
+    "2. fill \"Campaign name\" = M52 j3nm82k spring",
+    "3. fill \"Campaign subject\" = POVU spring clean j3nm82k",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
@@ -74,8 +74,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 bezmoqa spring",
-    "3. fill \"Campaign subject\" = POVU spring clean bezmoqa",
+    "2. fill \"Campaign name\" = M52 ipnf4o7 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean ipnf4o7",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
@@ -132,8 +132,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 blhqwoi spring",
-    "3. fill \"Campaign subject\" = POVU spring clean blhqwoi",
+    "2. fill \"Campaign name\" = M52 iwypeg9 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean iwypeg9",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
@@ -190,8 +190,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 buzk6hn spring",
-    "3. fill \"Campaign subject\" = POVU spring clean buzk6hn",
+    "2. fill \"Campaign name\" = M52 j5zb9ne spring",
+    "3. fill \"Campaign subject\" = POVU spring clean j5zb9ne",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
@@ -248,8 +248,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 bhmzafc spring",
-    "3. fill \"Campaign subject\" = POVU spring clean bhmzafc",
+    "2. fill \"Campaign name\" = M52 ish2cd0 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean ish2cd0",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"
@@ -306,8 +306,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 boh0vum spring",
-    "3. fill \"Campaign subject\" = POVU spring clean boh0vum",
+    "2. fill \"Campaign name\" = M52 izei1lx spring",
+    "3. fill \"Campaign subject\" = POVU spring clean izei1lx",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd"

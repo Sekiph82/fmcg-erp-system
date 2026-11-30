@@ -1,23 +1,23 @@
 {
  "category": "4.18 HR / payroll",
- "updated": "2026-11-29T20:11:13.160Z",
+ "updated": "2026-11-30T01:33:10.669Z",
  "cells": {
   "HR-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "ess_employee",
    "flow": "Leave requested through self-service",
-   "ms": 2603,
+   "ms": 2546,
    "click_log": [
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2727-03-04",
-    "5. fill \"End Date\" = 2727-03-07",
-    "6. fill \"Reason\" = M52 9xpqpkj family visit",
+    "4. fill \"Start Date\" = 2455-03-04",
+    "5. fill \"End Date\" = 2455-03-07",
+    "6. fill \"Reason\" = M52 lfrdkg3 family visit",
     "7. click \"Submit Request\"",
     "8. see text \"Leave request submitted\"",
-    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 9xpqpkj family visit\""
+    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 lfrdkg3 family visit\""
    ],
    "xhr": [
     "201 POST /api/v1/ess-self/leave"
@@ -36,17 +36,17 @@
    "reason": "",
    "persona": "ess_employee",
    "flow": "Leave requested through self-service",
-   "ms": 2673,
+   "ms": 2633,
    "click_log": [
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2436-03-04",
-    "5. fill \"End Date\" = 2436-03-07",
-    "6. fill \"Reason\" = M52 9xt3bbk family visit",
+    "4. fill \"Start Date\" = 2104-03-04",
+    "5. fill \"End Date\" = 2104-03-07",
+    "6. fill \"Reason\" = M52 lfup8tg family visit",
     "7. click \"Submit Request\"",
     "8. see text \"Leave request submitted\"",
-    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 9xt3bbk family visit\""
+    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 lfup8tg family visit\""
    ],
    "xhr": [
     "201 POST /api/v1/ess-self/leave"
@@ -65,17 +65,17 @@
    "reason": "",
    "persona": "ess_employee",
    "flow": "Leave requested through self-service",
-   "ms": 2556,
+   "ms": 2512,
    "click_log": [
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2758-03-04",
-    "5. fill \"End Date\" = 2758-03-07",
-    "6. fill \"Reason\" = M52 9xwijde family visit",
+    "4. fill \"Start Date\" = 2835-03-04",
+    "5. fill \"End Date\" = 2835-03-07",
+    "6. fill \"Reason\" = M52 lfy3dof family visit",
     "7. click \"Submit Request\"",
     "8. see text \"Leave request submitted\"",
-    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 9xwijde family visit\""
+    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 lfy3dof family visit\""
    ],
    "xhr": [
     "201 POST /api/v1/ess-self/leave"
@@ -94,17 +94,17 @@
    "reason": "",
    "persona": "ess_employee",
    "flow": "Leave requested through self-service",
-   "ms": 2355,
+   "ms": 2384,
    "click_log": [
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2721-03-04",
-    "5. fill \"End Date\" = 2721-03-07",
-    "6. fill \"Reason\" = M52 9xzu7zh family visit",
+    "4. fill \"Start Date\" = 2559-03-04",
+    "5. fill \"End Date\" = 2559-03-07",
+    "6. fill \"Reason\" = M52 lg1dpyj family visit",
     "7. click \"Submit Request\"",
     "8. see text \"Leave request submitted\"",
-    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 9xzu7zh family visit\""
+    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 lg1dpyj family visit\""
    ],
    "xhr": [
     "201 POST /api/v1/ess-self/leave"
@@ -123,17 +123,17 @@
    "reason": "",
    "persona": "ess_employee",
    "flow": "Leave requested through self-service",
-   "ms": 2523,
+   "ms": 2547,
    "click_log": [
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2728-03-04",
-    "5. fill \"End Date\" = 2728-03-07",
-    "6. fill \"Reason\" = M52 9y2zmpg family visit",
+    "4. fill \"Start Date\" = 2654-03-04",
+    "5. fill \"End Date\" = 2654-03-07",
+    "6. fill \"Reason\" = M52 lg4joi2 family visit",
     "7. click \"Submit Request\"",
     "8. see text \"Leave request submitted\"",
-    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 9y2zmpg family visit\""
+    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 lg4joi2 family visit\""
    ],
    "xhr": [
     "201 POST /api/v1/ess-self/leave"
@@ -152,17 +152,17 @@
    "reason": "",
    "persona": "ess_employee",
    "flow": "Leave requested through self-service",
-   "ms": 2571,
+   "ms": 2475,
    "click_log": [
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2852-03-04",
-    "5. fill \"End Date\" = 2852-03-07",
-    "6. fill \"Reason\" = M52 9y6b3f4 family visit",
+    "4. fill \"Start Date\" = 2121-03-04",
+    "5. fill \"End Date\" = 2121-03-07",
+    "6. fill \"Reason\" = M52 lg7v8et family visit",
     "7. click \"Submit Request\"",
     "8. see text \"Leave request submitted\"",
-    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 9y6b3f4 family visit\""
+    "9. API GET /api/v1/ess-self/leave -> 200 contains \"M52 lg7v8et family visit\""
    ],
    "xhr": [
     "201 POST /api/v1/ess-self/leave"
@@ -181,25 +181,25 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run created, then calculated",
-   "ms": 2903,
+   "ms": 2878,
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2142",
+    "3. fill \"Year\" = 2257",
     "4. click \"Create Run\"",
-    "5. backend readback GET /api/v1/payroll-ke/runs/307cd2c3-7406-4c69-93b5-70878b1391e6 contains \"2142\"",
-    "6. open row \"2142\"",
+    "5. backend readback GET /api/v1/payroll-ke/runs/4178bd26-074d-47a0-a517-a920c9a40a19 contains \"2257\"",
+    "6. open row \"2257\"",
     "7. click \"testid m52-payroll-ke-create\"",
-    "8. backend readback GET /api/v1/payroll-ke/runs/307cd2c3-7406-4c69-93b5-70878b1391e6 contains \"CALCULATED\""
+    "8. backend readback GET /api/v1/payroll-ke/runs/4178bd26-074d-47a0-a517-a920c9a40a19 contains \"CALCULATED\""
    ],
    "xhr": [
     "201 POST /api/v1/payroll-ke/runs",
-    "200 POST /api/v1/payroll-ke/runs/307cd2c3-7406-4c69-93b5-70878b1391e6/calculate"
+    "200 POST /api/v1/payroll-ke/runs/4178bd26-074d-47a0-a517-a920c9a40a19/calculate"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/payroll-ke/runs/307cd2c3-7406-4c69-93b5-70878b1391e6",
+    "url": "/api/v1/payroll-ke/runs/4178bd26-074d-47a0-a517-a920c9a40a19",
     "contains": "CALCULATED",
     "bytes": 494
    },
@@ -214,25 +214,25 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run created, then calculated",
-   "ms": 3397,
+   "ms": 3009,
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2185",
+    "3. fill \"Year\" = 2543",
     "4. click \"Create Run\"",
-    "5. backend readback GET /api/v1/payroll-ke/runs/664f468f-6f49-4650-aa7f-7a9bac9fb2f0 contains \"2185\"",
-    "6. open row \"2185\"",
+    "5. backend readback GET /api/v1/payroll-ke/runs/e4562238-14d5-4c2e-8e87-ae8b81fb9c3c contains \"2543\"",
+    "6. open row \"2543\"",
     "7. click \"testid m52-payroll-ke-create\"",
-    "8. backend readback GET /api/v1/payroll-ke/runs/664f468f-6f49-4650-aa7f-7a9bac9fb2f0 contains \"CALCULATED\""
+    "8. backend readback GET /api/v1/payroll-ke/runs/e4562238-14d5-4c2e-8e87-ae8b81fb9c3c contains \"CALCULATED\""
    ],
    "xhr": [
     "201 POST /api/v1/payroll-ke/runs",
-    "200 POST /api/v1/payroll-ke/runs/664f468f-6f49-4650-aa7f-7a9bac9fb2f0/calculate"
+    "200 POST /api/v1/payroll-ke/runs/e4562238-14d5-4c2e-8e87-ae8b81fb9c3c/calculate"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/payroll-ke/runs/664f468f-6f49-4650-aa7f-7a9bac9fb2f0",
+    "url": "/api/v1/payroll-ke/runs/e4562238-14d5-4c2e-8e87-ae8b81fb9c3c",
     "contains": "CALCULATED",
     "bytes": 494
    },
@@ -247,25 +247,25 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run created, then calculated",
-   "ms": 3086,
+   "ms": 3011,
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2677",
+    "3. fill \"Year\" = 2449",
     "4. click \"Create Run\"",
-    "5. backend readback GET /api/v1/payroll-ke/runs/1b21b267-6dab-4dd8-a181-8bcd029e0d52 contains \"2677\"",
-    "6. open row \"2677\"",
+    "5. backend readback GET /api/v1/payroll-ke/runs/1bcead37-d055-45c5-b774-99f171ad4327 contains \"2449\"",
+    "6. open row \"2449\"",
     "7. click \"testid m52-payroll-ke-create\"",
-    "8. backend readback GET /api/v1/payroll-ke/runs/1b21b267-6dab-4dd8-a181-8bcd029e0d52 contains \"CALCULATED\""
+    "8. backend readback GET /api/v1/payroll-ke/runs/1bcead37-d055-45c5-b774-99f171ad4327 contains \"CALCULATED\""
    ],
    "xhr": [
     "201 POST /api/v1/payroll-ke/runs",
-    "200 POST /api/v1/payroll-ke/runs/1b21b267-6dab-4dd8-a181-8bcd029e0d52/calculate"
+    "200 POST /api/v1/payroll-ke/runs/1bcead37-d055-45c5-b774-99f171ad4327/calculate"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/payroll-ke/runs/1b21b267-6dab-4dd8-a181-8bcd029e0d52",
+    "url": "/api/v1/payroll-ke/runs/1bcead37-d055-45c5-b774-99f171ad4327",
     "contains": "CALCULATED",
     "bytes": 494
    },
@@ -280,25 +280,25 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run created, then calculated",
-   "ms": 2800,
+   "ms": 2832,
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2622",
+    "3. fill \"Year\" = 2162",
     "4. click \"Create Run\"",
-    "5. backend readback GET /api/v1/payroll-ke/runs/c69ba7b9-770f-495e-828c-e267bd40e224 contains \"2622\"",
-    "6. open row \"2622\"",
+    "5. backend readback GET /api/v1/payroll-ke/runs/9a0939d2-2d79-403d-aeb0-0154664f3c4b contains \"2162\"",
+    "6. open row \"2162\"",
     "7. click \"testid m52-payroll-ke-create\"",
-    "8. backend readback GET /api/v1/payroll-ke/runs/c69ba7b9-770f-495e-828c-e267bd40e224 contains \"CALCULATED\""
+    "8. backend readback GET /api/v1/payroll-ke/runs/9a0939d2-2d79-403d-aeb0-0154664f3c4b contains \"CALCULATED\""
    ],
    "xhr": [
     "201 POST /api/v1/payroll-ke/runs",
-    "200 POST /api/v1/payroll-ke/runs/c69ba7b9-770f-495e-828c-e267bd40e224/calculate"
+    "200 POST /api/v1/payroll-ke/runs/9a0939d2-2d79-403d-aeb0-0154664f3c4b/calculate"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/payroll-ke/runs/c69ba7b9-770f-495e-828c-e267bd40e224",
+    "url": "/api/v1/payroll-ke/runs/9a0939d2-2d79-403d-aeb0-0154664f3c4b",
     "contains": "CALCULATED",
     "bytes": 494
    },
@@ -313,25 +313,25 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run created, then calculated",
-   "ms": 2961,
+   "ms": 2932,
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2313",
+    "3. fill \"Year\" = 2271",
     "4. click \"Create Run\"",
-    "5. backend readback GET /api/v1/payroll-ke/runs/f0f8d103-8691-4182-b807-e44d0c28037d contains \"2313\"",
-    "6. open row \"2313\"",
+    "5. backend readback GET /api/v1/payroll-ke/runs/2b8e8802-a9a9-4826-81c9-1c8a5b2ca868 contains \"2271\"",
+    "6. open row \"2271\"",
     "7. click \"testid m52-payroll-ke-create\"",
-    "8. backend readback GET /api/v1/payroll-ke/runs/f0f8d103-8691-4182-b807-e44d0c28037d contains \"CALCULATED\""
+    "8. backend readback GET /api/v1/payroll-ke/runs/2b8e8802-a9a9-4826-81c9-1c8a5b2ca868 contains \"CALCULATED\""
    ],
    "xhr": [
     "201 POST /api/v1/payroll-ke/runs",
-    "200 POST /api/v1/payroll-ke/runs/f0f8d103-8691-4182-b807-e44d0c28037d/calculate"
+    "200 POST /api/v1/payroll-ke/runs/2b8e8802-a9a9-4826-81c9-1c8a5b2ca868/calculate"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/payroll-ke/runs/f0f8d103-8691-4182-b807-e44d0c28037d",
+    "url": "/api/v1/payroll-ke/runs/2b8e8802-a9a9-4826-81c9-1c8a5b2ca868",
     "contains": "CALCULATED",
     "bytes": 494
    },
@@ -346,25 +346,25 @@
    "reason": "",
    "persona": "owner",
    "flow": "Payroll run created, then calculated",
-   "ms": 2990,
+   "ms": 2985,
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2631",
+    "3. fill \"Year\" = 2286",
     "4. click \"Create Run\"",
-    "5. backend readback GET /api/v1/payroll-ke/runs/f5d54037-be2a-4379-aa09-364dc55116b6 contains \"2631\"",
-    "6. open row \"2631\"",
+    "5. backend readback GET /api/v1/payroll-ke/runs/6985e96f-bbe5-43dd-8a6c-3a8f7cabef0d contains \"2286\"",
+    "6. open row \"2286\"",
     "7. click \"testid m52-payroll-ke-create\"",
-    "8. backend readback GET /api/v1/payroll-ke/runs/f5d54037-be2a-4379-aa09-364dc55116b6 contains \"CALCULATED\""
+    "8. backend readback GET /api/v1/payroll-ke/runs/6985e96f-bbe5-43dd-8a6c-3a8f7cabef0d contains \"CALCULATED\""
    ],
    "xhr": [
     "201 POST /api/v1/payroll-ke/runs",
-    "200 POST /api/v1/payroll-ke/runs/f5d54037-be2a-4379-aa09-364dc55116b6/calculate"
+    "200 POST /api/v1/payroll-ke/runs/6985e96f-bbe5-43dd-8a6c-3a8f7cabef0d/calculate"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/payroll-ke/runs/f5d54037-be2a-4379-aa09-364dc55116b6",
+    "url": "/api/v1/payroll-ke/runs/6985e96f-bbe5-43dd-8a6c-3a8f7cabef0d",
     "contains": "CALCULATED",
     "bytes": 494
    },

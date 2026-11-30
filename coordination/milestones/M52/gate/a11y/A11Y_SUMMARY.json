@@ -1,6 +1,6 @@
 {
  "mode": "a11y",
- "at": "2026-11-29T21:06:43.999Z",
+ "at": "2026-11-30T00:31:50.551Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -15,7 +15,7 @@
   "en"
  ],
  "cell_status": {
-  "PASS": 198,
+  "PASS": 228,
   "BLOCKED": 24
  },
  "flows_scripted": [
@@ -37,6 +37,11 @@
   "SV-3",
   "AI-1",
   "AI-2",
+  "AI-3",
+  "AI-4",
+  "AI-5",
+  "DE-1",
+  "CRM-6",
   "FI-1",
   "FI-3",
   "CMS-1",

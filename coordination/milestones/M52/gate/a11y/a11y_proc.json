@@ -1,6 +1,6 @@
 {
  "category": "4.16 Procurement",
- "updated": "2026-11-29T21:06:43.997Z",
+ "updated": "2026-11-30T00:31:50.550Z",
  "cells": {
   "PR-1|desktop.en": {
    "status": "PASS",
@@ -17,7 +17,7 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-btmsqvc",
+    "3. fill \"PO No\" = M52-PO-j4ryh92",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
@@ -39,7 +39,7 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-bgadh7d",
+    "3. fill \"PO No\" = M52-PO-ir1n7hh",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
@@ -61,7 +61,7 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-bn2bgk5",
+    "3. fill \"PO No\" = M52-PO-iy4siow",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
@@ -83,7 +83,7 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-bw4he9c",
+    "3. fill \"PO No\" = M52-PO-j72404z",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
@@ -105,7 +105,7 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-biuzfvj",
+    "3. fill \"PO No\" = M52-PO-its8fml",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",
@@ -127,7 +127,7 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-bpsc251",
+    "3. fill \"PO No\" = M52-PO-j0j7ov6",
     "4. select \"Supplier\" = POVU Demo Supplier (Custom)",
     "5. fill 2 required field(s) with synthetic values",
     "6. click \"+ Add Line\"",

@@ -1,0 +1,31 @@
+{"flow":"CRM-5|desktop.en","status":"FAIL","reason":"select \"Team\" not found"}
+{"flow":"CRM-5|desktop.sw","status":"FAIL","reason":"select \"Team\" not found"}
+{"flow":"CRM-5|desktop.tr","status":"FAIL","reason":"select \"Team\" not found"}
+{"flow":"CRM-5|mobile.en","status":"FAIL","reason":"select \"Team\" not found"}
+{"flow":"CRM-5|mobile.sw","status":"FAIL","reason":"select \"Team\" not found"}
+{"flow":"CRM-5|mobile.tr","status":"FAIL","reason":"select \"Team\" not found"}
+{"flow":"AI-3|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-3|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-5|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-5|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-4|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-6|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-4|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-6|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-4|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-6|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-4|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-6|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-4|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-6|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-4|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-6|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":54,"FAIL":6}

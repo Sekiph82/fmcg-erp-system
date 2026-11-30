@@ -91,7 +91,7 @@ export default function ContentStudioPage() {
       </section>}
       <div className="grid gap-3 lg:grid-cols-[20rem_1fr]">
         <ul className="border rounded bg-white divide-y text-xs">{drafts.length === 0 ? <li className="p-2 text-gray-500">{tx("No drafts.")}</li> : drafts.map((d) =>
-          <li key={d.id} onClick={() => pick(d)} className={`p-2 cursor-pointer ${cur?.id === d.id ? "bg-indigo-50" : ""}`}><b>{d.channel}</b> · {d.template} · {d.status.toLowerCase()}<div className="text-gray-500 truncate">{d.body}</div></li>)}</ul>
+          <li key={d.id} className={cur?.id === d.id ? "bg-indigo-50" : ""}><button type="button" onClick={() => pick(d)} className="p-2 w-full text-left"><b>{d.channel}</b> · {d.template} · {d.status.toLowerCase()}<span className="block text-gray-500 truncate">{d.body}</span></button></li>)}</ul>
         {cur && <section className="border rounded p-3 bg-white space-y-2 text-xs">
           <p>{tx("Status")} <b>{cur.status}</b> {tx("· written by")} {cur.engine === "rules" ? tx("the rule engine (no AI cost)") : `${cur.engine} (≈ $${cur.cost.toFixed(4)})`} · {cur.created_by}{cur.source_id ? tx(" · repurposed") : ""}</p>
           <textarea aria-label={tx("Draft text")} rows={8} className="border rounded px-1 w-full" value={edit} onChange={(e) => setEdit(e.target.value)} disabled={!["DRAFT", "REJECTED"].includes(cur.status)} />

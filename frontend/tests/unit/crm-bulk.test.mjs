@@ -7,9 +7,10 @@ const m = await import("../../src/lib/crm_bulk.ts");
 
 test("only the fields that were set are sent", () => {
   assert.deepEqual(m.buildChanges(m.EMPTY_BULK), {});
-  assert.deepEqual(m.buildChanges({ owner: "u-1", temperature: "", nextActionDate: "" }), { assigned_rep_id: "u-1" });
-  assert.deepEqual(m.buildChanges({ owner: "u-1", temperature: "HOT", nextActionDate: "2026-12-05" }),
+  assert.deepEqual(m.buildChanges({ ...m.EMPTY_BULK, owner: "u-1" }), { assigned_rep_id: "u-1" });
+  assert.deepEqual(m.buildChanges({ ...m.EMPTY_BULK, owner: "u-1", temperature: "HOT", nextActionDate: "2026-12-05" }),
     { assigned_rep_id: "u-1", temperature: "HOT", next_action_date: "2026-12-05" });
+  assert.deepEqual(m.buildChanges({ ...m.EMPTY_BULK, team: "t-1", territory: "r-1" }), { sales_team_id: "t-1", territory_id: "r-1" });
 });
 
 test("a refusal names how many records blocked it, and never reads as a partial save", () => {

@@ -1,6 +1,6 @@
 {
  "category": "4.18 HR / payroll",
- "updated": "2026-11-29T21:06:43.992Z",
+ "updated": "2026-11-30T00:31:50.547Z",
  "cells": {
   "HR-2|desktop.en": {
    "status": "PASS",
@@ -18,9 +18,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2478-03-04",
-    "5. fill \"End Date\" = 2478-03-07",
-    "6. fill \"Reason\" = M52 bxgbh4q family visit"
+    "4. fill \"Start Date\" = 2639-03-04",
+    "5. fill \"End Date\" = 2639-03-07",
+    "6. fill \"Reason\" = M52 j985tln family visit"
    ]
   },
   "HR-2|desktop.sw": {
@@ -39,9 +39,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2231-03-04",
-    "5. fill \"End Date\" = 2231-03-07",
-    "6. fill \"Reason\" = M52 bk8xrqb family visit"
+    "4. fill \"Start Date\" = 2772-03-04",
+    "5. fill \"End Date\" = 2772-03-07",
+    "6. fill \"Reason\" = M52 iw0caqo family visit"
    ]
   },
   "HR-2|desktop.tr": {
@@ -60,9 +60,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2442-03-04",
-    "5. fill \"End Date\" = 2442-03-07",
-    "6. fill \"Reason\" = M52 br82cdy family visit"
+    "4. fill \"Start Date\" = 2222-03-04",
+    "5. fill \"End Date\" = 2222-03-07",
+    "6. fill \"Reason\" = M52 j2qv2ca family visit"
    ]
   },
   "HR-2|mobile.en": {
@@ -81,9 +81,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2678-03-04",
-    "5. fill \"End Date\" = 2678-03-07",
-    "6. fill \"Reason\" = M52 bxk2e2q family visit"
+    "4. fill \"Start Date\" = 2507-03-04",
+    "5. fill \"End Date\" = 2507-03-07",
+    "6. fill \"Reason\" = M52 j9bwzjr family visit"
    ]
   },
   "HR-2|mobile.sw": {
@@ -102,9 +102,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2888-03-04",
-    "5. fill \"End Date\" = 2888-03-07",
-    "6. fill \"Reason\" = M52 bkd3id0 family visit"
+    "4. fill \"Start Date\" = 2556-03-04",
+    "5. fill \"End Date\" = 2556-03-07",
+    "6. fill \"Reason\" = M52 iw49u94 family visit"
    ]
   },
   "HR-2|mobile.tr": {
@@ -123,9 +123,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2279-03-04",
-    "5. fill \"End Date\" = 2279-03-07",
-    "6. fill \"Reason\" = M52 brcmbcj family visit"
+    "4. fill \"Start Date\" = 2139-03-04",
+    "5. fill \"End Date\" = 2139-03-07",
+    "6. fill \"Reason\" = M52 j2ur7yf family visit"
    ]
   },
   "HR-1|desktop.en": {
@@ -143,7 +143,7 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2523"
+    "3. fill \"Year\" = 2439"
    ]
   },
   "HR-1|desktop.sw": {
@@ -161,7 +161,7 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2257"
+    "3. fill \"Year\" = 2727"
    ]
   },
   "HR-1|desktop.tr": {
@@ -179,7 +179,7 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2785"
+    "3. fill \"Year\" = 2458"
    ]
   },
   "HR-1|mobile.en": {
@@ -197,7 +197,7 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2843"
+    "3. fill \"Year\" = 2842"
    ]
   },
   "HR-1|mobile.sw": {
@@ -215,7 +215,7 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2839"
+    "3. fill \"Year\" = 2702"
    ]
   },
   "HR-1|mobile.tr": {
@@ -233,7 +233,7 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2215"
+    "3. fill \"Year\" = 2173"
    ]
   }
  }

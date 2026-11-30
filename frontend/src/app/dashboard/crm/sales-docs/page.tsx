@@ -26,8 +26,8 @@ export default function SalesDocsPage() {
       <p className="text-xs text-gray-500">{tx("Upload and approve documents in Documents with the category \"Sales document\". Only approved files that passed the malware scan can be downloaded by customers.")}</p>
       {msg && <p role="status" className="text-xs text-red-600">{msg}</p>}
       <ul className="divide-y bg-white border rounded">{docs.length === 0 ? <li className="p-2 text-xs text-gray-500">{tx("No sales documents yet.")}</li> : docs.map((d) =>
-        <li key={d.id} className={`p-2 text-xs flex flex-wrap justify-between gap-2 cursor-pointer ${cur?.id === d.id ? "bg-indigo-50" : ""}`} onClick={() => open(d)}>
-          <span><b>{d.title}</b> {tx("v")}{d.version} · {d.status.toLowerCase()} · {d.file_name ?? tx("no file")}</span><span>{tx("scan")} {d.scan.toLowerCase().replace("_", " ")} · {d.links} {tx("links")}</span></li>)}</ul>
+        <li key={d.id} className={cur?.id === d.id ? "bg-indigo-50" : ""}><button type="button" className="p-2 text-xs flex flex-wrap justify-between gap-2 w-full text-left" onClick={() => open(d)}>
+          <span><b>{d.title}</b> {tx("v")}{d.version} · {d.status.toLowerCase()} · {d.file_name ?? tx("no file")}</span><span>{tx("scan")} {d.scan.toLowerCase().replace("_", " ")} · {d.links} {tx("links")}</span></button></li>)}</ul>
       {cur && <section className="border rounded p-3 bg-white space-y-2">
         <h3 className="font-semibold">{cur.title}</h3>
         <div className="flex flex-wrap gap-2 items-end text-xs">

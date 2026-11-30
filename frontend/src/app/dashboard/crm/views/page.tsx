@@ -48,12 +48,12 @@ export default function CRMViewsPage() {
         <form className="space-y-1 text-xs" onSubmit={(e) => { e.preventDefault(); act(() => apiClient.post("/api/v1/crm-teams/teams", { ...team, parent_id: team.parent_id || null }), tx("Team added.")); setTeam({ code: "", name: "", parent_id: "" }); }}>
           <div className="flex gap-1"><input required className="border rounded px-2 py-1 w-1/3" placeholder={tx("Code")} value={team.code} onChange={(e) => setTeam({ ...team, code: e.target.value })} />
             <input required className="border rounded px-2 py-1 flex-1" placeholder={tx("Name")} value={team.name} onChange={(e) => setTeam({ ...team, name: e.target.value })} /></div>
-          <select className="border rounded px-2 py-1 w-full" value={team.parent_id} onChange={(e) => setTeam({ ...team, parent_id: e.target.value })}>
+          <select aria-label={tx("Top level")} className="border rounded px-2 py-1 w-full" value={team.parent_id} onChange={(e) => setTeam({ ...team, parent_id: e.target.value })}>
             <option value="">{tx("Top level")}</option>{teams.map((t) => <option key={t.id} value={t.id}>{tx("under")} {t.name}</option>)}</select>
           <button className="border rounded px-2 py-1">{tx("Add team")}</button>
         </form>
         <div className="space-y-1 text-xs">
-          <select className="border rounded px-2 py-1 w-full" value={member.team_id} onChange={(e) => setMember({ ...member, team_id: e.target.value })}>
+          <select aria-label={tx("Team")} className="border rounded px-2 py-1 w-full" value={member.team_id} onChange={(e) => setMember({ ...member, team_id: e.target.value })}>
             <option value="">{tx("Team…")}</option>{teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
           <EntityPicker kind="user" value={member.user_id} onChange={(id) => setMember({ ...member, user_id: id })} placeholder={tx("Person…")} />
           <button className="border rounded px-2 py-1" disabled={!member.team_id || !member.user_id}
@@ -78,13 +78,13 @@ export default function CRMViewsPage() {
         }}>
           <input required className="border rounded px-2 py-1 w-full" placeholder={tx("View name")} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
           <PipelineSelect value={draft.pipeline_id} onChange={(id) => setDraft((d) => ({ ...d, pipeline_id: id }))} />
-          <select className="border rounded px-2 py-1 w-full" value={draft.tag} onChange={(e) => setDraft({ ...draft, tag: e.target.value })}>
+          <select aria-label={tx("Any tag")} className="border rounded px-2 py-1 w-full" value={draft.tag} onChange={(e) => setDraft({ ...draft, tag: e.target.value })}>
             <option value="">{tx("Any tag")}</option>{tags.map((t) => <option key={t.id}>{t.name}</option>)}</select>
-          <select className="border rounded px-2 py-1 w-full" value={draft.view_type} onChange={(e) => setDraft({ ...draft, view_type: e.target.value })}>
+          <select aria-label={tx("Type")} className="border rounded px-2 py-1 w-full" value={draft.view_type} onChange={(e) => setDraft({ ...draft, view_type: e.target.value })}>
             <option value="list">{tx("List")}</option><option value="calendar">{tx("Calendar")}</option></select>
-          {draft.view_type === "calendar" && <select className="border rounded px-2 py-1 w-full" value={draft.calendar_field} onChange={(e) => setDraft({ ...draft, calendar_field: e.target.value })}>
+          {draft.view_type === "calendar" && <select aria-label={tx("Date")} className="border rounded px-2 py-1 w-full" value={draft.calendar_field} onChange={(e) => setDraft({ ...draft, calendar_field: e.target.value })}>
             <option value="expected_close_date">{tx("by expected close date")}</option><option value="next_action_date">{tx("by next action date")}</option></select>}
-          <select className="border rounded px-2 py-1 w-full" value={draft.team_id} onChange={(e) => setDraft({ ...draft, team_id: e.target.value })}>
+          <select aria-label={tx("Only me")} className="border rounded px-2 py-1 w-full" value={draft.team_id} onChange={(e) => setDraft({ ...draft, team_id: e.target.value })}>
             <option value="">{tx("Only me")}</option>{teams.map((t) => <option key={t.id} value={t.id}>{tx("Share with")} {t.name}</option>)}</select>
           <button className="bg-indigo-600 text-white rounded px-3 py-1">{tx("Save view")}</button>
         </form>
