@@ -77,12 +77,14 @@ Server-side RBAC and company isolation apply to every endpoint; desktop apps hol
 | Message | FormuLab today | PackLab today | Gap owner |
 |---|---|---|---|
 | `erp_ref` / `crosswalk` | crosswalk schema exists (`connector.ts externalIdCrosswalkSchema`); materials have code only | supplier id/name only | each specialist stores ERP UUIDs via crosswalk |
-| `supplier_price` | append-only price with `priceUnit` (default kg) and currency | none | FormuLab ECO-01.009 freezes its commercial copies |
-| `stock_balance` | `inventoryRecord` is an absolute balance (must become read-only projection) | none | FormuLab ECO-01.009 |
-| `formula_release` | no version content hash yet (ECO-01.005), approver is a free-text name (ECO-01.006) | — | FormuLab |
+| `supplier_price` | append-only price with `priceUnit` (default kg) and currency; cost snapshots reference exact price/FX record codes (ECO-01.008), so ERP price/FX rows must be new effective-dated records, never rewritten (ERP S01.T014/T015) | none | commercial copies frozen pending ERP sync since FormuLab 3e0c85c (ECO-01.009); a conflicting local edit surfaces as `CANONICAL_LOCAL_CONFLICT` |
+| `stock_balance` | `inventoryRecord` frozen as a provisional local copy (ECO-01.009), to become a read-only projection | none | ERP S03.T001 feed |
+| `formula_release` | per-version SHA-256 content hash (ECO-01.005) with approvals bound to it (ECO-01.006) and re-authentication on approval (ECO-01.007, internal evidence digest, not a legal e-signature) since FormuLab 3e0c85c; their `sha256:` prefix is stripped at the adapter | — | ERP S03.T005 import (FormuLab ECO-02 client still planned) |
 | `packaging_spec_release` | — | no APPROVED/RELEASED asset state; measurements are floats without tolerance; uncertainty lives in a separate report | PackLab (release state, tolerance mapping) |
 | `artifact` | lab PDFs | SVG/PNG labels, 3D models with sha256 | ERP S03.T007 storage validation |
 | `change_feed_page`, `command`, `error` | client mode planned (ECO-02/03) | server planned (PL-0502..0506) | ERP S03.T001/T002 first |
+
+Doc revision 2026-11-30b (no schema change, `content_sha256` unchanged `9ad4385e...`): FormuLab rows updated from its HEAD 3e0c85c (`docs/ecosystem/FORMULAB_HANDOFF_STATUS.md`, read-only check). FormuLab's open ask (IdP, PKCE, service accounts) is ERP M57.S03.T003.
 
 ## 8. Compatibility policy
 
