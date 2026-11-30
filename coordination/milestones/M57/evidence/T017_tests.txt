@@ -1,0 +1,26 @@
+# M57.S01.T017 tests
+
+## own test (no DB): validate_upload + document storage + engineering types through app/core/file_types.py
+23 passed in 0.82s
+ok
+
+## upload-path no-DB files
+163 passed, 2 skipped in 11.22s
+
+## upload-path DB files (own disposable PostgreSQL m57c-pg:37432, one DB per file)
+[1/7] PASS             test_document_storage_pipeline.py: 18 passed in 7.94s
+[2/7] PASS             test_m36_s03_t001_document_links_db.py: 2 passed in 7.53s
+[3/7] PASS             test_m36_s04_t004_portal_ticket_files_db.py: 1 passed in 7.40s
+[4/7] PASS             test_m38_s02_field_app_db.py: 1 passed, 77 warnings in 21.71s
+[5/7] PASS             test_m42_business_cards_db.py: 2 passed in 7.14s
+[6/7] PASS             test_m45_s01_t013_sales_docs.py: 1 passed, 75 warnings in 23.81s
+[7/7] PASS             test_m51_s01_t010_storage.py: 4 passed, 1 skipped in 11.19s
+TOTAL files=7 PASS=7
+## ClamAV scan DB file with an own clamd container (m57c-clamav 127.0.0.1:47310)
+[1/1] PASS             test_m38_clamav_scan_db.py: 2 passed, 75 warnings in 27.98s
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2384 passed, 975 skipped in 174.61s (0:02:54)
+
+## frontend (only backend_messages.json: 2 refusal texts EN/SW/TR)
+node --test tests/unit/i18n.test.mjs -> pass 5, fail 0

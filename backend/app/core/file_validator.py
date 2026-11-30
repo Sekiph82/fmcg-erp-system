@@ -6,13 +6,14 @@ Checks:
   - MIME type allowlist
   - file size limit
   - filename sanitization (path traversal prevention)
-  - basic magic-byte verification for images/PDFs
+  - extension + declared MIME + content checks from app/core/file_types.py (M57.S01.T017)
 """
 from __future__ import annotations
 
 import os
 import re
 import logging
+from pathlib import Path
 from fastapi import HTTPException, UploadFile
 
 log = logging.getLogger(__name__)
@@ -37,15 +38,6 @@ ALLOWED_IMPORT_TYPES = {
     "text/plain",
 }
 
-# Magic byte signatures
-_MAGIC = {
-    b"%PDF": "application/pdf",
-    b"\xff\xd8\xff": "image/jpeg",
-    b"\x89PNG": "image/png",
-    b"RIFF": "image/webp",
-    b"PK\x03\x04": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-}
-
 _UNSAFE_FILENAME_RE = re.compile(r"[^\w.\-]")
 
 
@@ -62,13 +54,6 @@ def sanitize_filename(filename: str) -> str:
     # Prevent leading dots (hidden files)
     filename = filename.lstrip(".")
     return filename[:255] or "upload"
-
-
-def _detect_mime_from_magic(header: bytes) -> str | None:
-    for magic, mime in _MAGIC.items():
-        if header.startswith(magic):
-            return mime
-    return None
 
 
 async def validate_upload(
@@ -103,24 +88,21 @@ async def validate_upload(
             detail=f"File type '{declared or 'missing'}' is not allowed.",
         )
 
-    # Magic byte verification
-    if content:
-        detected = _detect_mime_from_magic(content[:8])
-        if detected and (detected not in allowed_types or detected != declared):
-            log.warning(
-                "Upload rejected: magic-byte MIME %s mismatch with declared %s",
-                detected, declared,
-            )
-            raise HTTPException(
-                status_code=415,
-                detail="File content does not match the declared file type.",
-            )
-        if declared in {"text/csv", "text/plain"}:
-            if b"\x00" in content:
-                raise HTTPException(status_code=415, detail="Text imports must not contain binary data.")
-            try:
-                content.decode("utf-8-sig")
-            except UnicodeDecodeError as exc:
-                raise HTTPException(status_code=415, detail="Text imports must use UTF-8 encoding.") from exc
+    # M57.S01.T017: extension, declared type and content must agree (app/core/file_types.py, shared allowlist)
+    from app.core import file_types as ft
+    name = file.filename or ""
+    ext = Path(name).suffix.lower()
+    if not ext:   # no extension: take the first allowlisted extension of the declared type
+        ext = next((e for e, m in ft.MIME.items() if m == declared), "")
+    if ext not in ft.MIME or not (ft.MIME[ext] in allowed_types or (ft.MIME[ext] in ft.TEXT_ALIASES and declared in ft.TEXT_ALIASES)):
+        log.warning("Upload rejected: extension %s not allowed here", ext)
+        raise HTTPException(status_code=415, detail="This file type is not allowed")
+    if not ft.declared_matches(ext, declared):
+        raise HTTPException(status_code=415, detail="The declared MIME type does not match the file extension")
+    try:
+        ft.check_content(ext, content)
+    except ft.FileTypeError as exc:
+        log.warning("Upload rejected: content does not match %s (%s)", ext, exc)
+        raise HTTPException(status_code=415, detail=str(exc)) from exc
 
     return content

@@ -9,25 +9,17 @@ import struct
 import tempfile
 import unicodedata
 import uuid
-import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import HTTPException, UploadFile
 
 from app.core.config import settings
+from app.core.file_types import MIME, FileTypeError, check_content
 
 
-ALLOWED_MIME_TYPES = {
-    ".pdf": "application/pdf",
-    ".png": "image/png",
-    ".jpg": "image/jpeg",
-    ".jpeg": "image/jpeg",
-    ".txt": "text/plain",
-    ".csv": "text/csv",
-    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-}
+# M57.S01.T017: the document types of the shared allowlist (app/core/file_types.py)
+ALLOWED_MIME_TYPES = {e: MIME[e] for e in (".pdf", ".png", ".jpg", ".jpeg", ".txt", ".csv", ".docx", ".xlsx")}
 _STORAGE_KEY = re.compile(r"^[a-f0-9]{32}$")
 _CHUNK_SIZE = 64 * 1024
 
@@ -65,35 +57,10 @@ def _safe_file_name(file_name: str | None) -> tuple[str, str, str]:
 
 
 def _validate_file_content(path: Path, extension: str, prefix: bytes) -> None:
-    if extension == ".pdf" and prefix.startswith(b"%PDF-"):
-        return
-    if extension == ".png" and prefix.startswith(b"\x89PNG\r\n\x1a\n"):
-        return
-    if extension in {".jpg", ".jpeg"} and prefix.startswith(b"\xff\xd8\xff"):
-        return
-    if extension in {".txt", ".csv"}:
-        try:
-            with path.open("r", encoding="utf-8-sig", errors="strict") as stream:
-                for chunk in iter(lambda: stream.read(_CHUNK_SIZE), ""):
-                    if "\x00" in chunk:
-                        raise HTTPException(status_code=415, detail="Binary content is not allowed for this file type")
-        except UnicodeDecodeError as exc:
-            raise HTTPException(status_code=415, detail="Text files must use UTF-8 encoding") from exc
-        return
-    if extension in {".docx", ".xlsx"} and prefix.startswith(b"PK\x03\x04"):
-        expected_part = "word/document.xml" if extension == ".docx" else "xl/workbook.xml"
-        try:
-            with zipfile.ZipFile(path) as archive:
-                names = set(archive.namelist())
-                if "[Content_Types].xml" not in names or expected_part not in names:
-                    raise HTTPException(status_code=415, detail="The file content does not match its extension")
-                if archive.getinfo("[Content_Types].xml").file_size > 1024 * 1024:
-                    raise HTTPException(status_code=415, detail="Office document metadata is too large")
-                archive.read("[Content_Types].xml")
-        except (OSError, zipfile.BadZipFile, KeyError, RuntimeError) as exc:
-            raise HTTPException(status_code=415, detail="The Office document is invalid") from exc
-        return
-    raise HTTPException(status_code=415, detail="The file content does not match its extension")
+    try:
+        check_content(extension, path)
+    except FileTypeError as exc:
+        raise HTTPException(status_code=415, detail=str(exc)) from exc
 
 
 class LocalDocumentStorage:
