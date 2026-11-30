@@ -1,0 +1,295 @@
+  a11y PASS desktop.en /dashboard/crm?tab=social 
+  PASS    social.facebook.(network).channel_add.marketer desktop.en 
+== facebook/text desktop.en
+  PASS    social.facebook.text.create_draft.marketer desktop.en 
+  PASS    social.facebook.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.text.request_approval.marketer desktop.en 
+  PASS    social.facebook.text.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.text.submit.marketer desktop.en 
+  PASS    social.facebook.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.facebook.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== facebook/photo desktop.en
+  PASS    social.facebook.photo.create_draft.marketer desktop.en 
+  PASS    social.facebook.photo.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.photo.request_approval.marketer desktop.en 
+  PASS    social.facebook.photo.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.photo.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.photo.submit.marketer desktop.en 
+  PASS    social.facebook.photo.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook/video desktop.en
+  PASS    social.facebook.video.create_draft.marketer desktop.en 
+  PASS    social.facebook.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.video.request_approval.marketer desktop.en 
+  PASS    social.facebook.video.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.video.submit.marketer desktop.en 
+  PASS    social.facebook.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-facebook 
+  PASS    social.instagram.(network).channel_add.marketer desktop.en 
+== instagram/image desktop.en
+  PASS    social.instagram.image.create_draft.marketer desktop.en 
+  PASS    social.instagram.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.image.request_approval.marketer desktop.en 
+  PASS    social.instagram.image.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.image.submit.marketer desktop.en 
+  PASS    social.instagram.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.instagram.(network).delete_published.marketer desktop.en - disabled with reason: "Instagram has no call that deletes published media: delete the post in the Instagram app."
+== instagram/video desktop.en
+  PASS    social.instagram.video.create_draft.marketer desktop.en 
+  PASS    social.instagram.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.video.request_approval.marketer desktop.en 
+  PASS    social.instagram.video.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.video.submit.marketer desktop.en 
+  PASS    social.instagram.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-instagram 
+  PASS    social.linkedin.(network).channel_add.marketer desktop.en 
+== linkedin/text desktop.en
+  PASS    social.linkedin.text.create_draft.marketer desktop.en 
+  PASS    social.linkedin.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.text.request_approval.marketer desktop.en 
+  PASS    social.linkedin.text.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.text.submit.marketer desktop.en 
+  PASS    social.linkedin.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.linkedin.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== linkedin/image desktop.en
+  PASS    social.linkedin.image.create_draft.marketer desktop.en 
+  PASS    social.linkedin.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.image.request_approval.marketer desktop.en 
+  PASS    social.linkedin.image.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.image.submit.marketer desktop.en 
+  PASS    social.linkedin.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== linkedin/video desktop.en
+  PASS    social.linkedin.video.create_draft.marketer desktop.en 
+  PASS    social.linkedin.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.video.request_approval.marketer desktop.en 
+  PASS    social.linkedin.video.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.video.submit.marketer desktop.en 
+  PASS    social.linkedin.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-linkedin 
+  PASS    social.tiktok.(network).channel_add.marketer desktop.en 
+== tiktok/video desktop.en
+  PASS    social.tiktok.video.create_draft.marketer desktop.en 
+  PASS    social.tiktok.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.video.request_approval.marketer desktop.en 
+  PASS    social.tiktok.video.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.video.submit.marketer desktop.en 
+  PASS    social.tiktok.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+== tiktok/photo desktop.en
+  PASS    social.tiktok.photo.create_draft.marketer desktop.en 
+  PASS    social.tiktok.photo.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.photo.request_approval.marketer desktop.en 
+  PASS    social.tiktok.photo.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.photo.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.photo.submit.marketer desktop.en 
+  PASS    social.tiktok.photo.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).delete_published.marketer desktop.en - disabled with reason: "TikTok has no call that deletes a published video: delete it in the TikTok app."
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-tiktok 
+  PASS    social.x.(network).channel_add.marketer desktop.en 
+== x/text desktop.en
+  PASS    social.x.text.create_draft.marketer desktop.en 
+  PASS    social.x.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer desktop.en 
+  PASS    social.x.text.self_approval_refused.marketer desktop.en 
+  PASS    social.x.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.text.submit.marketer desktop.en 
+  PASS    social.x.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== x/image desktop.en
+  PASS    social.x.image.create_draft.marketer desktop.en 
+  PASS    social.x.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer desktop.en 
+  PASS    social.x.image.self_approval_refused.marketer desktop.en 
+  PASS    social.x.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.image.submit.marketer desktop.en 
+  PASS    social.x.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x/video desktop.en
+  PASS    social.x.video.create_draft.marketer desktop.en 
+  PASS    social.x.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer desktop.en 
+  PASS    social.x.video.self_approval_refused.marketer desktop.en 
+  PASS    social.x.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.video.submit.marketer desktop.en 
+  PASS    social.x.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-x 
+  PASS    social.youtube.(network).channel_add.marketer desktop.en 
+== youtube/video desktop.en
+  PASS    social.youtube.video.create_draft.marketer desktop.en 
+  PASS    social.youtube.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.youtube.video.request_approval.marketer desktop.en 
+  PASS    social.youtube.video.self_approval_refused.marketer desktop.en 
+  PASS    social.youtube.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.youtube.video.submit.marketer desktop.en 
+  PASS    social.youtube.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.youtube.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.youtube.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-youtube 
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+  PASS    social.facebook.(network).channel_add.marketer mobile.en 
+== facebook/text mobile.en
+  PASS    social.facebook.text.create_draft.marketer mobile.en 
+  PASS    social.facebook.text.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.facebook.text.request_approval.marketer mobile.en 
+  PASS    social.facebook.text.self_approval_refused.marketer mobile.en 
+  PASS    social.facebook.text.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.facebook.text.submit.marketer mobile.en 
+  PASS    social.facebook.text.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.facebook.(network).delete_published.marketer mobile.en - the network confirmed the delete; the card shows DELETED
+== facebook/photo mobile.en
+  PASS    social.facebook.photo.create_draft.marketer mobile.en 
+  PASS    social.facebook.photo.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.facebook.photo.request_approval.marketer mobile.en 
+  PASS    social.facebook.photo.self_approval_refused.marketer mobile.en 
+  PASS    social.facebook.photo.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.facebook.photo.submit.marketer mobile.en 
+  PASS    social.facebook.photo.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== facebook/video mobile.en
+  PASS    social.facebook.video.create_draft.marketer mobile.en 
+  PASS    social.facebook.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.facebook.video.request_approval.marketer mobile.en 
+  PASS    social.facebook.video.self_approval_refused.marketer mobile.en 
+  PASS    social.facebook.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.facebook.video.submit.marketer mobile.en 
+  PASS    social.facebook.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing
+  PASS    social.facebook.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-facebook 
+  PASS    social.instagram.(network).channel_add.marketer mobile.en 
+== instagram/image mobile.en
+  PASS    social.instagram.image.create_draft.marketer mobile.en 
+  PASS    social.instagram.image.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.image.request_approval.marketer mobile.en 
+  PASS    social.instagram.image.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.image.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.image.submit.marketer mobile.en 
+  PASS    social.instagram.image.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.instagram.(network).delete_published.marketer mobile.en - disabled with reason: "Instagram has no call that deletes published media: delete the post in the Instagram app."
+== instagram/video mobile.en
+  PASS    social.instagram.video.create_draft.marketer mobile.en 
+  PASS    social.instagram.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.video.request_approval.marketer mobile.en 
+  PASS    social.instagram.video.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.video.submit.marketer mobile.en 
+  PASS    social.instagram.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-instagram 
+  PASS    social.linkedin.(network).channel_add.marketer mobile.en 
+== linkedin/text mobile.en
+  PASS    social.linkedin.text.create_draft.marketer mobile.en 
+  PASS    social.linkedin.text.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.linkedin.text.request_approval.marketer mobile.en 
+  PASS    social.linkedin.text.self_approval_refused.marketer mobile.en 
+  PASS    social.linkedin.text.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.linkedin.text.submit.marketer mobile.en 
+  PASS    social.linkedin.text.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.linkedin.(network).delete_published.marketer mobile.en - the network confirmed the delete; the card shows DELETED
+== linkedin/image mobile.en
+  PASS    social.linkedin.image.create_draft.marketer mobile.en 
+  PASS    social.linkedin.image.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.linkedin.image.request_approval.marketer mobile.en 
+  PASS    social.linkedin.image.self_approval_refused.marketer mobile.en 
+  PASS    social.linkedin.image.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.linkedin.image.submit.marketer mobile.en 
+  PASS    social.linkedin.image.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== linkedin/video mobile.en
+  PASS    social.linkedin.video.create_draft.marketer mobile.en 
+  PASS    social.linkedin.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.linkedin.video.request_approval.marketer mobile.en 
+  PASS    social.linkedin.video.self_approval_refused.marketer mobile.en 
+  PASS    social.linkedin.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.linkedin.video.submit.marketer mobile.en 
+  PASS    social.linkedin.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-linkedin 
+  PASS    social.tiktok.(network).channel_add.marketer mobile.en 
+== tiktok/video mobile.en
+  PASS    social.tiktok.video.create_draft.marketer mobile.en 
+  PASS    social.tiktok.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.tiktok.video.request_approval.marketer mobile.en 
+  PASS    social.tiktok.video.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.tiktok.video.submit.marketer mobile.en 
+  PASS    social.tiktok.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+== tiktok/photo mobile.en
+  PASS    social.tiktok.photo.create_draft.marketer mobile.en 
+  PASS    social.tiktok.photo.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.tiktok.photo.request_approval.marketer mobile.en 
+  PASS    social.tiktok.photo.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.photo.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.tiktok.photo.submit.marketer mobile.en 
+  PASS    social.tiktok.photo.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).delete_published.marketer mobile.en - disabled with reason: "TikTok has no call that deletes a published video: delete it in the TikTok app."
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-tiktok 
+  PASS    social.x.(network).channel_add.marketer mobile.en 
+== x/text mobile.en
+  PASS    social.x.text.create_draft.marketer mobile.en 
+  PASS    social.x.text.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.en 
+  PASS    social.x.text.self_approval_refused.marketer mobile.en 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.text.submit.marketer mobile.en 
+  FAIL    social.x.text.poll_confirm.marketer mobile.en - final=none seen=failed
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  BLOCKED social.x.(network).delete_published.marketer mobile.en - no Delete button on the card; final=none
+== x/image mobile.en
+  PASS    social.x.image.create_draft.marketer mobile.en 
+  PASS    social.x.image.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer mobile.en 
+  PASS    social.x.image.self_approval_refused.marketer mobile.en 
+  PASS    social.x.image.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.image.submit.marketer mobile.en 
+  FAIL    social.x.image.poll_confirm.marketer mobile.en - final=none seen=failed
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== x/video mobile.en
+  PASS    social.x.video.create_draft.marketer mobile.en 
+  PASS    social.x.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer mobile.en 
+  PASS    social.x.video.self_approval_refused.marketer mobile.en 
+  PASS    social.x.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.video.submit.marketer mobile.en 
+  FAIL    social.x.video.poll_confirm.marketer mobile.en - final=none seen=processing,failed
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-x 
+  PASS    social.youtube.(network).channel_add.marketer mobile.en 
+== youtube/video mobile.en
+  PASS    social.youtube.video.create_draft.marketer mobile.en 
+  PASS    social.youtube.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.youtube.video.request_approval.marketer mobile.en 
+  PASS    social.youtube.video.self_approval_refused.marketer mobile.en 
+  PASS    social.youtube.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.youtube.video.submit.marketer mobile.en 
+  PASS    social.youtube.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.youtube.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.youtube.(network).delete_published.marketer mobile.en - the network confirmed the delete; the card shows DELETED
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-youtube 
+exit 0

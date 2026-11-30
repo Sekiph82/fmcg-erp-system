@@ -1,0 +1,89 @@
+== ads formats meta desktop.en
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns 
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns#account-selected 
+  FAIL    ads.meta.campaign.format_collection_disabled_in_ui.marketer desktop.en - disabled=false reasonShown=true
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer desktop.en - Asset 5551099 · READYUse in this campaign
+  FAIL    ads.meta.campaign.format_carousel_cap_refused.marketer desktop.en - status "", campaigns created: 0
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.meta.campaign.review_pending_then_final.marketer desktop.en - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer desktop.en - review text: "Provider rejected this ad: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 120 s and try again after 5:26:48 AM."; expected 120 s
+== ads formats google desktop.en
+  FAIL    ads.google.campaign.format_pmax_disabled_in_ui.marketer desktop.en - disabled=false reasonShown=true
+  FAIL    ads.google.campaign.format_demand_gen_video_disabled_in_ui.marketer desktop.en - disabled=false reasonShown=true
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 45 s and try again after 5:27:03 AM."; expected 45 s
+== ads formats linkedin desktop.en
+  FAIL    ads.linkedin.campaign.format_message_ad_disabled_in_ui.marketer desktop.en - disabled=false reasonShown=true
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer desktop.en - Asset urn:li:share:1121 · READYUse in this campaign
+  FAIL    ads.linkedin.campaign.format_carousel_cap_refused.marketer desktop.en - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 30 s and try again after 5:28:50 AM."; expected 30 s
+== ads formats tiktok desktop.en
+  FAIL    ads.tiktok.campaign.format_spark_ads_disabled_in_ui.marketer desktop.en - disabled=false reasonShown=true
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.en - Asset v1130 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.en - Asset i1134 · READYUse in this campaign
+  FAIL    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 5:30:23 AM."; expected 20 s
+== ads formats meta mobile.en
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns 
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns#account-selected 
+  FAIL    ads.meta.campaign.format_collection_disabled_in_ui.marketer mobile.en - disabled=false reasonShown=true
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer mobile.en - Asset 5551166 · READYUse in this campaign
+  FAIL    ads.meta.campaign.format_carousel_cap_refused.marketer mobile.en - status "", campaigns created: 0
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.meta.campaign.review_pending_then_final.marketer mobile.en - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer mobile.en - review text: "Provider rejected this ad: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 120 s and try again after 5:34:04 AM."; expected 120 s
+== ads formats google mobile.en
+  FAIL    ads.google.campaign.format_pmax_disabled_in_ui.marketer mobile.en - disabled=false reasonShown=true
+  FAIL    ads.google.campaign.format_demand_gen_video_disabled_in_ui.marketer mobile.en - disabled=false reasonShown=true
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 45 s and try again after 5:34:20 AM."; expected 45 s
+== ads formats linkedin mobile.en
+  FAIL    ads.linkedin.campaign.format_message_ad_disabled_in_ui.marketer mobile.en - disabled=false reasonShown=true
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer mobile.en - Asset urn:li:share:1188 · READYUse in this campaign
+  FAIL    ads.linkedin.campaign.format_carousel_cap_refused.marketer mobile.en - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 30 s and try again after 5:36:06 AM."; expected 30 s
+== ads formats tiktok mobile.en
+  FAIL    ads.tiktok.campaign.format_spark_ads_disabled_in_ui.marketer mobile.en - disabled=false reasonShown=true
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.en - Asset v1197 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.en - Asset i1201 · READYUse in this campaign
+  FAIL    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 5:37:40 AM."; expected 20 s
+exit 0

@@ -1,0 +1,12 @@
+{
+ "updated": "2026-11-30T02:13:15.066Z",
+ "domain": "social",
+ "pages": {
+  "mobile.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

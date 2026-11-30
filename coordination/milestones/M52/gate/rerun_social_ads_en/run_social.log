@@ -1,0 +1,820 @@
+  a11y PASS desktop.en /dashboard/crm?tab=social 
+  PASS    social.facebook.(network).channel_add.marketer desktop.en 
+== facebook/text desktop.en
+  PASS    social.facebook.text.create_draft.marketer desktop.en 
+  PASS    social.facebook.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.text.request_approval.marketer desktop.en 
+  PASS    social.facebook.text.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.text.submit.marketer desktop.en 
+  PASS    social.facebook.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.facebook.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== facebook/link desktop.en
+  PASS    social.facebook.link.create_draft.marketer desktop.en 
+  PASS    social.facebook.link.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.link.request_approval.marketer desktop.en 
+  PASS    social.facebook.link.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.link.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.link.submit.marketer desktop.en 
+  PASS    social.facebook.link.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook/photo desktop.en
+  PASS    social.facebook.photo.create_draft.marketer desktop.en 
+  PASS    social.facebook.photo.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.photo.request_approval.marketer desktop.en 
+  PASS    social.facebook.photo.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.photo.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.photo.submit.marketer desktop.en 
+  PASS    social.facebook.photo.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook/photos desktop.en
+  PASS    social.facebook.photos.create_draft.marketer desktop.en 
+  PASS    social.facebook.photos.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.photos.request_approval.marketer desktop.en 
+  PASS    social.facebook.photos.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.photos.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.photos.submit.marketer desktop.en 
+  PASS    social.facebook.photos.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook/video desktop.en
+  PASS    social.facebook.video.create_draft.marketer desktop.en 
+  PASS    social.facebook.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.video.request_approval.marketer desktop.en 
+  PASS    social.facebook.video.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.video.submit.marketer desktop.en 
+  PASS    social.facebook.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook/reel desktop.en
+  PASS    social.facebook.reel.create_draft.marketer desktop.en 
+  PASS    social.facebook.reel.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.reel.request_approval.marketer desktop.en 
+  PASS    social.facebook.reel.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.reel.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.reel.submit.marketer desktop.en 
+  PASS    social.facebook.reel.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook/story_photo desktop.en
+  PASS    social.facebook.story_photo.create_draft.marketer desktop.en 
+  PASS    social.facebook.story_photo.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.story_photo.request_approval.marketer desktop.en 
+  PASS    social.facebook.story_photo.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.story_photo.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.story_photo.submit.marketer desktop.en 
+  PASS    social.facebook.story_photo.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook/story_video desktop.en
+  PASS    social.facebook.story_video.create_draft.marketer desktop.en 
+  PASS    social.facebook.story_video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.facebook.story_video.request_approval.marketer desktop.en 
+  PASS    social.facebook.story_video.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.story_video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.facebook.story_video.submit.marketer desktop.en 
+  PASS    social.facebook.story_video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== facebook network-level operations desktop.en
+  PASS    social.facebook.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.facebook.(network).retry_after_failure.marketer desktop.en 
+  PASS    social.facebook.(network).edit_after_approval_new_version.marketer desktop.en 
+  PASS    social.facebook.(network).cancel.marketer desktop.en 
+  PASS    social.facebook.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.facebook.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.facebook.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.facebook.(comments).moderate_hide.marketer desktop.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  BLOCKED social.facebook.(comments).moderate_delete.marketer desktop.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.facebook.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.facebook.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.link.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.photos.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.reel.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.story_photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.story_video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.(network).channel_add.marketer desktop.en 
+== instagram/image desktop.en
+  PASS    social.instagram.image.create_draft.marketer desktop.en 
+  PASS    social.instagram.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.image.request_approval.marketer desktop.en 
+  PASS    social.instagram.image.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.image.submit.marketer desktop.en 
+  PASS    social.instagram.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.instagram.(network).delete_published.marketer desktop.en - disabled with reason: "Instagram has no call that deletes published media: delete the post in the Instagram app."
+== instagram/carousel desktop.en
+  PASS    social.instagram.carousel.create_draft.marketer desktop.en 
+  PASS    social.instagram.carousel.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.carousel.request_approval.marketer desktop.en 
+  PASS    social.instagram.carousel.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.carousel.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.carousel.submit.marketer desktop.en 
+  PASS    social.instagram.carousel.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== instagram/video desktop.en
+  PASS    social.instagram.video.create_draft.marketer desktop.en 
+  PASS    social.instagram.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.video.request_approval.marketer desktop.en 
+  PASS    social.instagram.video.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.video.submit.marketer desktop.en 
+  PASS    social.instagram.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== instagram/reel desktop.en
+  PASS    social.instagram.reel.create_draft.marketer desktop.en 
+  PASS    social.instagram.reel.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.reel.request_approval.marketer desktop.en 
+  PASS    social.instagram.reel.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.reel.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.reel.submit.marketer desktop.en 
+  PASS    social.instagram.reel.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== instagram/story_image desktop.en
+  PASS    social.instagram.story_image.create_draft.marketer desktop.en 
+  PASS    social.instagram.story_image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.story_image.request_approval.marketer desktop.en 
+  PASS    social.instagram.story_image.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.story_image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.story_image.submit.marketer desktop.en 
+  PASS    social.instagram.story_image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== instagram/story_video desktop.en
+  PASS    social.instagram.story_video.create_draft.marketer desktop.en 
+  PASS    social.instagram.story_video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.story_video.request_approval.marketer desktop.en 
+  PASS    social.instagram.story_video.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.story_video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.story_video.submit.marketer desktop.en 
+  PASS    social.instagram.story_video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== instagram network-level operations desktop.en
+  PASS    social.instagram.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.instagram.(network).retry_after_failure.marketer desktop.en 
+  PASS    social.instagram.(network).edit_after_approval_new_version.marketer desktop.en 
+  PASS    social.instagram.(network).cancel.marketer desktop.en 
+  PASS    social.instagram.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.instagram.image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.text.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.link.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.instagram.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.instagram.(comments).moderate_hide.marketer desktop.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  BLOCKED social.instagram.(comments).moderate_delete.marketer desktop.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.instagram.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.instagram.image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.carousel.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.reel.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.story_image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.story_video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.(network).channel_add.marketer desktop.en 
+== linkedin/text desktop.en
+  PASS    social.linkedin.text.create_draft.marketer desktop.en 
+  PASS    social.linkedin.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.text.request_approval.marketer desktop.en 
+  PASS    social.linkedin.text.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.text.submit.marketer desktop.en 
+  PASS    social.linkedin.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.linkedin.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== linkedin/link desktop.en
+  PASS    social.linkedin.link.create_draft.marketer desktop.en 
+  PASS    social.linkedin.link.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.link.request_approval.marketer desktop.en 
+  PASS    social.linkedin.link.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.link.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.link.submit.marketer desktop.en 
+  PASS    social.linkedin.link.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== linkedin/image desktop.en
+  PASS    social.linkedin.image.create_draft.marketer desktop.en 
+  PASS    social.linkedin.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.image.request_approval.marketer desktop.en 
+  PASS    social.linkedin.image.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.image.submit.marketer desktop.en 
+  PASS    social.linkedin.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== linkedin/images desktop.en
+  PASS    social.linkedin.images.create_draft.marketer desktop.en 
+  PASS    social.linkedin.images.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.images.request_approval.marketer desktop.en 
+  PASS    social.linkedin.images.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.images.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.images.submit.marketer desktop.en 
+  PASS    social.linkedin.images.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== linkedin/video desktop.en
+  PASS    social.linkedin.video.create_draft.marketer desktop.en 
+  PASS    social.linkedin.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.video.request_approval.marketer desktop.en 
+  PASS    social.linkedin.video.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.video.submit.marketer desktop.en 
+  PASS    social.linkedin.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== linkedin/document desktop.en
+  PASS    social.linkedin.document.create_draft.marketer desktop.en 
+  PASS    social.linkedin.document.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.document.request_approval.marketer desktop.en 
+  PASS    social.linkedin.document.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.document.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.document.submit.marketer desktop.en 
+  PASS    social.linkedin.document.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== linkedin/poll desktop.en
+  PASS    social.linkedin.poll.create_draft.marketer desktop.en 
+  PASS    social.linkedin.poll.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.poll.request_approval.marketer desktop.en 
+  PASS    social.linkedin.poll.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.poll.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.poll.submit.marketer desktop.en 
+  PASS    social.linkedin.poll.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== linkedin network-level operations desktop.en
+  PASS    social.linkedin.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.linkedin.(network).retry_after_failure.marketer desktop.en 
+  PASS    social.linkedin.(network).edit_after_approval_new_version.marketer desktop.en 
+  PASS    social.linkedin.(network).cancel.marketer desktop.en 
+  PASS    social.linkedin.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.linkedin.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.carousel.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.linkedin.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.linkedin.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  PASS    social.linkedin.(comments).moderate_hide.marketer desktop.en - capability table says "hide NO" with the official reason
+  BLOCKED social.linkedin.(comments).moderate_delete.marketer desktop.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.linkedin.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.linkedin.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.link.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.images.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.document.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.poll.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).channel_add.marketer desktop.en 
+== tiktok/video desktop.en
+  PASS    social.tiktok.video.create_draft.marketer desktop.en 
+  PASS    social.tiktok.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.video.request_approval.marketer desktop.en 
+  PASS    social.tiktok.video.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.video.submit.marketer desktop.en 
+  PASS    social.tiktok.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE
+== tiktok/video_inbox desktop.en
+  PASS    social.tiktok.video_inbox.create_draft.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.video_inbox.request_approval.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.video_inbox.submit.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  FAIL    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card said published before the provider's final state
+== tiktok/photo desktop.en
+  PASS    social.tiktok.photo.create_draft.marketer desktop.en 
+  PASS    social.tiktok.photo.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.photo.request_approval.marketer desktop.en 
+  PASS    social.tiktok.photo.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.photo.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.photo.submit.marketer desktop.en 
+  PASS    social.tiktok.photo.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).delete_published.marketer desktop.en - disabled with reason: "TikTok has no call that deletes a published video: delete it in the TikTok app."
+== tiktok/photo_inbox desktop.en
+  PASS    social.tiktok.photo_inbox.create_draft.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.photo_inbox.request_approval.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.photo_inbox.submit.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  FAIL    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card said published before the provider's final state
+== tiktok network-level operations desktop.en
+  PASS    social.tiktok.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.tiktok.(network).retry_after_failure.marketer desktop.en 
+  PASS    social.tiktok.(network).edit_after_approval_new_version.marketer desktop.en 
+  PASS    social.tiktok.(network).cancel.marketer desktop.en 
+  PASS    social.tiktok.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.tiktok.photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).creator_options_loaded.marketer desktop.en 
+  PASS    social.tiktok.(network).privacy_and_consent_required.marketer desktop.en - disabled before choosing privacy+consent: true; enabled after: true
+  PASS    social.tiktok.text.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.link.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.story.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.(comments).moderate_read.marketer desktop.en - capability table says "read NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_reply.marketer desktop.en - capability table says "reply NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_hide.marketer desktop.en - capability table says "hide NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_delete.marketer desktop.en - capability table says "delete NO" with the official reason
+  PASS    social.tiktok.(network).insights_refresh.marketer desktop.en - the card states the documented reason (no public post id for a private post); nothing estimated
+  PASS    social.tiktok.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.video_inbox.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo_inbox.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer desktop.en 
+== x/text desktop.en
+  PASS    social.x.text.create_draft.marketer desktop.en 
+  PASS    social.x.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer desktop.en 
+  PASS    social.x.text.self_approval_refused.marketer desktop.en 
+  PASS    social.x.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.text.submit.marketer desktop.en 
+  PASS    social.x.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== x/link desktop.en
+  PASS    social.x.link.create_draft.marketer desktop.en 
+  PASS    social.x.link.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer desktop.en 
+  PASS    social.x.link.self_approval_refused.marketer desktop.en 
+  PASS    social.x.link.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.link.submit.marketer desktop.en 
+  PASS    social.x.link.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x/image desktop.en
+  PASS    social.x.image.create_draft.marketer desktop.en 
+  PASS    social.x.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer desktop.en 
+  PASS    social.x.image.self_approval_refused.marketer desktop.en 
+  PASS    social.x.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.image.submit.marketer desktop.en 
+  PASS    social.x.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x/gif desktop.en
+  PASS    social.x.gif.create_draft.marketer desktop.en 
+  PASS    social.x.gif.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer desktop.en 
+  PASS    social.x.gif.self_approval_refused.marketer desktop.en 
+  PASS    social.x.gif.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.gif.submit.marketer desktop.en 
+  PASS    social.x.gif.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x/video desktop.en
+  PASS    social.x.video.create_draft.marketer desktop.en 
+  PASS    social.x.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer desktop.en 
+  PASS    social.x.video.self_approval_refused.marketer desktop.en 
+  PASS    social.x.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.video.submit.marketer desktop.en 
+  PASS    social.x.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x network-level operations desktop.en
+  PASS    social.x.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.x.(network).retry_after_failure.marketer desktop.en 
+  PASS    social.x.(network).edit_after_approval_new_version.marketer desktop.en 
+  PASS    social.x.(network).cancel.marketer desktop.en 
+  PASS    social.x.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.x.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.story.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer desktop.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer desktop.en - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.youtube.(network).channel_add.marketer desktop.en 
+== youtube/video desktop.en
+  PASS    social.youtube.video.create_draft.marketer desktop.en 
+  PASS    social.youtube.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.youtube.video.request_approval.marketer desktop.en 
+  PASS    social.youtube.video.self_approval_refused.marketer desktop.en 
+  PASS    social.youtube.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.youtube.video.submit.marketer desktop.en 
+  PASS    social.youtube.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.youtube.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.youtube.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== youtube/short desktop.en
+  PASS    social.youtube.short.create_draft.marketer desktop.en 
+  PASS    social.youtube.short.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.youtube.short.request_approval.marketer desktop.en 
+  PASS    social.youtube.short.self_approval_refused.marketer desktop.en 
+  PASS    social.youtube.short.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.youtube.short.submit.marketer desktop.en 
+  PASS    social.youtube.short.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.youtube.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== youtube network-level operations desktop.en
+  PASS    social.youtube.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.youtube.(network).retry_after_failure.marketer desktop.en 
+  PASS    social.youtube.(network).edit_after_approval_new_version.marketer desktop.en 
+  PASS    social.youtube.(network).cancel.marketer desktop.en 
+  PASS    social.youtube.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.youtube.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.youtube.text.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.youtube.image.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.youtube.story.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.youtube.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.youtube.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.youtube.(comments).moderate_hide.marketer desktop.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  BLOCKED social.youtube.(comments).moderate_delete.marketer desktop.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.youtube.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.youtube.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.youtube.short.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+  PASS    social.facebook.(network).channel_add.marketer mobile.en 
+== facebook/text mobile.en
+  PASS    social.facebook.text.create_draft.marketer mobile.en 
+  PASS    social.facebook.text.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.text.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · text
+01:25 AM
+deleted · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+M52lpa82-facebo
+== facebook/link mobile.en
+  PASS    social.facebook.link.create_draft.marketer mobile.en 
+  PASS    social.facebook.link.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.link.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · link
+02:15 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+
+== facebook/photo mobile.en
+  PASS    social.facebook.photo.create_draft.marketer mobile.en 
+  PASS    social.facebook.photo.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.photo.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · photo
+03:05 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+== facebook/photos mobile.en
+  PASS    social.facebook.photos.create_draft.marketer mobile.en 
+  PASS    social.facebook.photos.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.photos.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · photos
+03:55 AM
+published (confirmed by the network) · v1 · approved
+SIMULATE
+== facebook/video mobile.en
+  PASS    social.facebook.video.create_draft.marketer mobile.en 
+  PASS    social.facebook.video.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.video.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · video
+04:45 AM
+processing at the network — not live yet · v1 · approved
+SIMUL
+== facebook/reel mobile.en
+  PASS    social.facebook.reel.create_draft.marketer mobile.en 
+  PASS    social.facebook.reel.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.reel.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · reel
+05:35 AM
+processing at the network — not live yet · v1 · approved
+SIMULA
+== facebook/story_photo mobile.en
+  PASS    social.facebook.story_photo.create_draft.marketer mobile.en 
+  PASS    social.facebook.story_photo.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.story_photo.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · story_photo
+06:26 AM
+published (confirmed by the network) · v1 · approved
+SIM
+== facebook/story_video mobile.en
+  PASS    social.facebook.story_video.create_draft.marketer mobile.en 
+  PASS    social.facebook.story_video.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.facebook.story_video.request_approval.marketer mobile.en - no Request approval button: POVU facebook (M52 sim)
+facebook · story_video
+07:16 AM
+processing at the network — not live yet · v1 · approved
+== facebook network-level operations mobile.en
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M52lpa82-facebook-fail' }).first().getByRole('button', { name: 'Request approval', exact: tru
+  PASS    social.facebook.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.facebook.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.facebook.(comments).moderate_hide.marketer mobile.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  BLOCKED social.facebook.(comments).moderate_delete.marketer mobile.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.facebook.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.facebook.text.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.link.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.photo.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.photos.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.reel.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.story_photo.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.facebook.story_video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.(network).channel_add.marketer mobile.en 
+== instagram/image mobile.en
+  PASS    social.instagram.image.create_draft.marketer mobile.en 
+  PASS    social.instagram.image.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.instagram.image.request_approval.marketer mobile.en - no Request approval button: POVU instagram (M52 sim)
+instagram · image
+09:47 AM
+published (confirmed by the network) · v1 · approved
+SIMULAT
+== instagram/carousel mobile.en
+  PASS    social.instagram.carousel.create_draft.marketer mobile.en 
+  PASS    social.instagram.carousel.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.instagram.carousel.request_approval.marketer mobile.en - no Request approval button: POVU instagram (M52 sim)
+instagram · carousel
+10:37 AM
+published (confirmed by the network) · v1 · approved
+SIMU
+== instagram/video mobile.en
+  PASS    social.instagram.video.create_draft.marketer mobile.en 
+  PASS    social.instagram.video.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.instagram.video.request_approval.marketer mobile.en - no Request approval button: POVU instagram (M52 sim)
+instagram · video
+11:27 AM
+published (confirmed by the network) · v1 · approved
+SIMULAT
+== instagram/reel mobile.en
+  PASS    social.instagram.reel.create_draft.marketer mobile.en 
+  PASS    social.instagram.reel.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.instagram.reel.request_approval.marketer mobile.en - no Request approval button: POVU instagram (M52 sim)
+instagram · reel
+12:17 PM
+published (confirmed by the network) · v1 · approved
+SIMULATE
+== instagram/story_image mobile.en
+  PASS    social.instagram.story_image.create_draft.marketer mobile.en 
+  PASS    social.instagram.story_image.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.instagram.story_image.request_approval.marketer mobile.en - no Request approval button: POVU instagram (M52 sim)
+instagram · story_image
+01:07 PM
+published (confirmed by the network) · v1 · approved
+S
+== instagram/story_video mobile.en
+  PASS    social.instagram.story_video.create_draft.marketer mobile.en 
+  PASS    social.instagram.story_video.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.instagram.story_video.request_approval.marketer mobile.en - no Request approval button: POVU instagram (M52 sim)
+instagram · story_video
+01:57 PM
+published (confirmed by the network) · v1 · approved
+S
+== instagram network-level operations mobile.en
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M52lpa82-instagram-fail' }).first().getByRole('button', { name: 'Request approval', exact: tr
+  PASS    social.instagram.text.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.link.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.instagram.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.instagram.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.instagram.(comments).moderate_hide.marketer mobile.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  BLOCKED social.instagram.(comments).moderate_delete.marketer mobile.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.instagram.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.instagram.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.carousel.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.reel.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.story_image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.instagram.story_video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.(network).channel_add.marketer mobile.en 
+== linkedin/text mobile.en
+  PASS    social.linkedin.text.create_draft.marketer mobile.en 
+  PASS    social.linkedin.text.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.linkedin.text.request_approval.marketer mobile.en - no Request approval button: POVU linkedin (M52 sim)
+linkedin · text
+04:28 PM
+deleted · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+M52lpa82-linked
+== linkedin/link mobile.en
+  PASS    social.linkedin.link.create_draft.marketer mobile.en 
+  PASS    social.linkedin.link.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.linkedin.link.request_approval.marketer mobile.en - no Request approval button: POVU linkedin (M52 sim)
+linkedin · link
+05:18 PM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+
+== linkedin/image mobile.en
+  PASS    social.linkedin.image.create_draft.marketer mobile.en 
+  PASS    social.linkedin.image.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.linkedin.image.request_approval.marketer mobile.en - no Request approval button: POVU linkedin (M52 sim)
+linkedin · image
+06:08 PM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+== linkedin/images mobile.en
+  PASS    social.linkedin.images.create_draft.marketer mobile.en 
+  PASS    social.linkedin.images.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.linkedin.images.request_approval.marketer mobile.en - no Request approval button: POVU linkedin (M52 sim)
+linkedin · images
+06:59 PM
+published (confirmed by the network) · v1 · approved
+SIMULATE
+== linkedin/video mobile.en
+  PASS    social.linkedin.video.create_draft.marketer mobile.en 
+  PASS    social.linkedin.video.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.linkedin.video.request_approval.marketer mobile.en - no Request approval button: POVU linkedin (M52 sim)
+linkedin · video
+07:49 PM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+== linkedin/document mobile.en
+  PASS    social.linkedin.document.create_draft.marketer mobile.en 
+  PASS    social.linkedin.document.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.linkedin.document.request_approval.marketer mobile.en - no Request approval button: POVU linkedin (M52 sim)
+linkedin · document
+08:39 PM
+published (confirmed by the network) · v1 · approved
+SIMULA
+== linkedin/poll mobile.en
+  PASS    social.linkedin.poll.create_draft.marketer mobile.en 
+  PASS    social.linkedin.poll.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.linkedin.poll.request_approval.marketer mobile.en - no Request approval button: POVU linkedin (M52 sim)
+linkedin · poll
+09:29 PM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+
+== linkedin network-level operations mobile.en
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M52lpa82-linkedin-fail' }).first().getByRole('button', { name: 'Request approval', exact: tru
+  PASS    social.linkedin.carousel.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.linkedin.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.linkedin.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  PASS    social.linkedin.(comments).moderate_hide.marketer mobile.en - capability table says "hide NO" with the official reason
+  BLOCKED social.linkedin.(comments).moderate_delete.marketer mobile.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.linkedin.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.linkedin.text.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.link.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.images.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.document.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.poll.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).channel_add.marketer mobile.en 
+== tiktok/video mobile.en
+  PASS    social.tiktok.video.create_draft.marketer mobile.en 
+  PASS    social.tiktok.video.schedule.marketer mobile.en - scheduled time shown on the card
+  tiktokOptions: no panel; card text: POVU tiktok (M52 sim) | tiktok · video | 12:00 AM | published (confirmed by the network) · v1 · approved | SIMULATED | #m52-sim | API |  | M52lpa82-tiktok-video POVU video |  | 1 media: video |  | Network reference v_pub_url
+  FAIL    social.tiktok.video.request_approval.marketer mobile.en - no Request approval button: POVU tiktok (M52 sim)
+tiktok · video
+12:00 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+#m5
+== tiktok/video_inbox mobile.en
+  PASS    social.tiktok.video_inbox.create_draft.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.schedule.marketer mobile.en - scheduled time shown on the card
+  tiktokOptions: no panel; card text: POVU tiktok (M52 sim) | tiktok · video_inbox | 12:50 AM | exported / delivered as a draft — not published · v1 · approved | SIMULATED | #m52-sim | API |  | M52lpa82-tiktok-video_inbox POVU video_inbox |  | 1 media: video
+  FAIL    social.tiktok.video_inbox.request_approval.marketer mobile.en - no Request approval button: POVU tiktok (M52 sim)
+tiktok · video_inbox
+12:50 AM
+exported / delivered as a draft — not published · v1 · appro
+== tiktok/photo mobile.en
+  PASS    social.tiktok.photo.create_draft.marketer mobile.en 
+  PASS    social.tiktok.photo.schedule.marketer mobile.en - scheduled time shown on the card
+  tiktokOptions: no panel; card text: POVU tiktok (M52 sim) | tiktok · photo | 01:40 AM | published (confirmed by the network) · v1 · approved | SIMULATED | #m52-sim | API |  | M52lpa82-tiktok-photo POVU photo |  | 1 media: image |  | Network reference p_pub_url
+  FAIL    social.tiktok.photo.request_approval.marketer mobile.en - no Request approval button: POVU tiktok (M52 sim)
+tiktok · photo
+01:40 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+#m5
+== tiktok/photo_inbox mobile.en
+  PASS    social.tiktok.photo_inbox.create_draft.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.schedule.marketer mobile.en - scheduled time shown on the card
+  tiktokOptions: no panel; card text: POVU tiktok (M52 sim) | tiktok · photo_inbox | 02:30 AM | exported / delivered as a draft — not published · v1 · approved | SIMULATED | #m52-sim | API |  | M52lpa82-tiktok-photo_inbox POVU photo_inbox |  | 1 media: image
+  FAIL    social.tiktok.photo_inbox.request_approval.marketer mobile.en - no Request approval button: POVU tiktok (M52 sim)
+tiktok · photo_inbox
+02:30 AM
+exported / delivered as a draft — not published · v1 · appro
+== tiktok network-level operations mobile.en
+  tiktokOptions: no panel; card text: POVU tiktok (M52 sim) | tiktok · photo | 03:21 AM | published (confirmed by the network) · v1 · approved | SIMULATED | #m52-sim | API |  | M52lpa82-tiktok-fail POVU photo |  | 1 media: image |  | Network reference p_pub_url~
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M52lpa82-tiktok-fail' }).first().getByRole('button', { name: 'Request approval', exact: true 
+  PASS    social.tiktok.text.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.link.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.story.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.(comments).moderate_read.marketer mobile.en - capability table says "read NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_reply.marketer mobile.en - capability table says "reply NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_hide.marketer mobile.en - capability table says "hide NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_delete.marketer mobile.en - capability table says "delete NO" with the official reason
+  PASS    social.tiktok.(network).insights_refresh.marketer mobile.en - the card states the documented reason (no public post id for a private post); nothing estimated
+  PASS    social.tiktok.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.video_inbox.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo_inbox.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer mobile.en 
+== x/text mobile.en
+  PASS    social.x.text.create_draft.marketer mobile.en 
+  PASS    social.x.text.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.x.text.request_approval.marketer mobile.en - no Request approval button: POVU x (M52 sim)
+x · text
+05:51 AM
+deleted · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+M52lpa82-x-text POVU text
+
+Hi
+== x/link mobile.en
+  PASS    social.x.link.create_draft.marketer mobile.en 
+  PASS    social.x.link.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.x.link.request_approval.marketer mobile.en - no Request approval button: POVU x (M52 sim)
+x · link
+06:41 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+
+== x/image mobile.en
+  PASS    social.x.image.create_draft.marketer mobile.en 
+  PASS    social.x.image.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.x.image.request_approval.marketer mobile.en - no Request approval button: POVU x (M52 sim)
+x · image
+07:32 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+== x/gif mobile.en
+  PASS    social.x.gif.create_draft.marketer mobile.en 
+  PASS    social.x.gif.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.x.gif.request_approval.marketer mobile.en - no Request approval button: POVU x (M52 sim)
+x · gif
+08:22 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+M
+== x/video mobile.en
+  PASS    social.x.video.create_draft.marketer mobile.en 
+  PASS    social.x.video.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.x.video.request_approval.marketer mobile.en - no Request approval button: POVU x (M52 sim)
+x · video
+09:12 AM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+== x network-level operations mobile.en
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M52lpa82-x-fail' }).first().getByRole('button', { name: 'Request approval', exact: true })[2
+  PASS    social.x.story.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer mobile.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer mobile.en - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.youtube.(network).channel_add.marketer mobile.en 
+== youtube/video mobile.en
+  PASS    social.youtube.video.create_draft.marketer mobile.en 
+  PASS    social.youtube.video.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.youtube.video.request_approval.marketer mobile.en - no Request approval button: POVU youtube (M52 sim)
+youtube · video
+11:43 AM
+deleted · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+M52lpa82-youtube
+== youtube/short mobile.en
+  PASS    social.youtube.short.create_draft.marketer mobile.en 
+  PASS    social.youtube.short.schedule.marketer mobile.en - scheduled time shown on the card
+  FAIL    social.youtube.short.request_approval.marketer mobile.en - no Request approval button: POVU youtube (M52 sim)
+youtube · short
+12:33 PM
+published (confirmed by the network) · v1 · approved
+SIMULATED
+#
+== youtube network-level operations mobile.en
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M52lpa82-youtube-fail' }).first().getByRole('button', { name: 'Request approval', exact: true
+  PASS    social.youtube.text.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.youtube.image.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.youtube.story.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.youtube.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.youtube.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.youtube.(comments).moderate_hide.marketer mobile.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  BLOCKED social.youtube.(comments).moderate_delete.marketer mobile.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.youtube.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.youtube.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.youtube.short.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+exit 0

@@ -1,0 +1,54 @@
+{
+ "updated": "2026-11-30T03:19:15.509Z",
+ "domain": "social",
+ "pages": {
+  "desktop.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-x": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-linkedin": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

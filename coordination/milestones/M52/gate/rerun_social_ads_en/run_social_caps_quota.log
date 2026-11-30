@@ -1,0 +1,69 @@
+  a11y PASS desktop.en /dashboard/crm?tab=social 
+  PASS    social.x.(network).channel_add.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-x 
+== x network-level operations desktop.en
+  a11y PASS desktop.en /dashboard/crm?tab=social#capabilities-tab 
+  PASS    social.x.(network).publish_quota_stated.marketer desktop.en - capabilities tab states the limit: "Publish quota: at most 17 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer desktop.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer desktop.en - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.(network).channel_add.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-linkedin 
+== linkedin network-level operations desktop.en
+  PASS    social.linkedin.(network).publish_quota_stated.marketer desktop.en - capabilities tab states the limit: "Publish quota: at most 150 posts per day"
+  PASS    social.linkedin.carousel.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.linkedin.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.linkedin.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  PASS    social.linkedin.(comments).moderate_hide.marketer desktop.en - capability table says "hide NO" with the official reason
+  BLOCKED social.linkedin.(comments).moderate_delete.marketer desktop.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.linkedin.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.linkedin.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.link.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.images.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.document.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.poll.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+  PASS    social.x.(network).channel_add.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-x 
+== x network-level operations mobile.en
+  a11y PASS mobile.en /dashboard/crm?tab=social#capabilities-tab 
+  PASS    social.x.(network).publish_quota_stated.marketer mobile.en - capabilities tab states the limit: "Publish quota: at most 17 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer mobile.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer mobile.en - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.(network).channel_add.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-linkedin 
+== linkedin network-level operations mobile.en
+  PASS    social.linkedin.(network).publish_quota_stated.marketer mobile.en - capabilities tab states the limit: "Publish quota: at most 150 posts per day"
+  PASS    social.linkedin.carousel.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.linkedin.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.linkedin.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  PASS    social.linkedin.(comments).moderate_hide.marketer mobile.en - capability table says "hide NO" with the official reason
+  BLOCKED social.linkedin.(comments).moderate_delete.marketer mobile.en - capability table says "delete yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those 
+  PASS    social.linkedin.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.linkedin.text.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.link.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.images.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.document.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.linkedin.poll.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+exit 0

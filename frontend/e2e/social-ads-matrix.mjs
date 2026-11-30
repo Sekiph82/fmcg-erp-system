@@ -53,6 +53,25 @@ const simCtl_ = null;
 const simReset = async (sim) => fetch(`${SIM}/${sim}/_control/reset`, { method: "POST" }).catch(() => {});
 const simCalls = async (sim) => { try { return await (await fetch(`${SIM}/${sim}/_control/calls`)).json(); } catch { return []; } };
 
+// ---------------------------------------------------------------- accessibility: axe (WCAG 2 A/AA, serious+critical) on every distinct page a run visits (--a11y <out.json>), same AxeBuilder pattern as m52-actions.mjs
+const A11Y_OUT = opt("a11y", "");
+const a11y = {};   // "<vp>.<locale> <path>[#label]" -> { status, serious_critical: [{id, impact, help, nodes}], minor_moderate: [] }
+let AxeBuilder = null;
+async function axeScan(u, label = "") {
+  if (!A11Y_OUT) return;
+  const url = u.page.url().replace(BASE, ""); const key = `${u.vp}.${u.locale} ${url}${label ? "#" + label : ""}`;
+  if (a11y[key]) return;
+  try {
+    if (!AxeBuilder) ({ AxeBuilder } = await import("@axe-core/playwright"));
+    const ax = await new AxeBuilder({ page: u.page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    const bad = ax.violations.filter((v) => ["serious", "critical"].includes(v.impact));
+    a11y[key] = { status: bad.length ? "FAIL" : "PASS", persona: u.who, serious_critical: bad.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 4).map((n) => n.target.join(" ")) })),
+      minor_moderate: ax.violations.filter((v) => !["serious", "critical"].includes(v.impact)).map((v) => `${v.id}(${v.impact}) x${v.nodes.length}`) };
+    console.log(`  a11y ${a11y[key].status} ${key} ${bad.map((v) => v.id).join(",")}`);
+  } catch (e) { a11y[key] = { status: "ERROR", reason: String(e.message).slice(0, 200) }; console.log(`  a11y ERROR ${key} ${e.message}`); }
+}
+function saveA11y() { if (A11Y_OUT) { fs.mkdirSync(path.dirname(path.resolve(A11Y_OUT)), { recursive: true }); fs.writeFileSync(A11Y_OUT, JSON.stringify({ updated: new Date().toISOString(), domain: DOMAIN, pages: a11y }, null, 1)); } }
+
 // ---------------------------------------------------------------- a driven user: one browser context per persona/viewport/locale
 class User {
   constructor(browser, who, locale, vp) { this.browser = browser; this.who = who; this.locale = locale; this.vp = vp; this.clicks = []; }
@@ -69,7 +88,7 @@ class User {
     return this;
   }
   log(s) { this.clicks.push(`${this.who}: ${s}`); }
-  async go(url) { await this.page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 90000 }); await this.settle(); }
+  async go(url) { await this.page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 90000 }); await this.settle(); await axeScan(this); }
   async settle() { await this.page.waitForLoadState("networkidle", { timeout: 3000 }).catch(() => {}); await sleep(250); }
   async click(loc, label, opts = {}) { this.log(`click ${label}`); try { await loc.click({ timeout: 15000, ...opts }); } catch (e) { if (!/Timeout/.test(String(e.message)) || opts.timeout) throw e; this.log(`click ${label} (retried as a DOM click: something overlapped the button)`); await loc.evaluate((el) => { el.scrollIntoView({ block: "center" }); el.click(); }); } await this.settle(); }
   async status() { const s = this.page.locator("[role=status]").first(); return (await s.count()) ? (await s.innerText().catch(() => "")).trim() : ""; }
@@ -229,11 +248,11 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     record(id("submit", "marketer"), e, /SUBMIT|PROCESS|publish|yay|gönder|imetumwa|submitted|PUBLISHED/i.test(subTxt + (await m.status())) ? "PASS" : "FAIL", "", { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
       requests: { provider_calls_after_double_click: after.length - before, post_or_put_calls: creates } });
     // poll until final
-    let final = "", seen = new Set(); let ttEarly = false;
+    let final = "", seen = new Set(); let ttEarly = false, ttFinal = "", ttText = "";
     if (net === "facebook") await simCtl("social", { publish_scheduled: true }); // scheduled reels/stories only go live once the simulated publish time passes
     for (let i = 0; i < 20; i++) {
       c = card(m, tag); const t = await textOf(c); const stm = t.match(/\b(published|submitted|processing|failed|unknown|scheduled)\b/i); if (stm) seen.add(stm[1].toLowerCase());
-      if (/Simulated|SIMULATED/.test(t) && /(published|yayınlandı|imechapishwa)/i.test(t)) { final = "PUBLISHED"; if (net === "tiktok") { const ps = await (await m.page.request.get(`${API}/api/v1/social/posts`)).json().catch(() => []); const me = ps.find((p) => (p.text || "").includes(tag)); ttEarly = !(me && me.provider_status === "PUBLISH_COMPLETE"); } break; }
+      if (/Simulated|SIMULATED/.test(t) && /(published|yayınlandı|imechapishwa)/i.test(t)) { final = "PUBLISHED"; if (net === "tiktok") { const ps = await (await m.page.request.get(`${API}/api/v1/social/posts`)).json().catch(() => []); const me = ps.find((p) => (p.text || "").includes(tag)); ttEarly = !(me && (me.provider_status === "PUBLISH_COMPLETE" || me.provider_status === "SEND_TO_USER_INBOX")); ttFinal = me ? me.provider_status : "none"; ttText = t.replace(/\s+/g, " ").slice(0, 200); } break; }
       const rf = c.getByRole("button", { name: T("Refresh status"), exact: true }); if (await rf.count()) await m.click(rf, "Refresh status", { timeout: 4000 }).catch(() => {}); else await sleep(900); await sleep(300);
     }
     c = card(m, tag); const ft = await textOf(c);
@@ -253,8 +272,8 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
         record(delRow, e, gone ? "PASS" : "FAIL", gone ? "the network confirmed the delete; the card shows DELETED" : `status "${(await m.status()).slice(0, 120)}"`, { clicks: [...m.clicks.slice(-3)], shot: await m.shot(`${delRow}-${e}`) });
       }
     }
-    if (net === "tiktok" && final === "PUBLISHED" && !ttEarly) { const k = `social.tiktok.(network).not_published_until_final_state.marketer|${e}`; if (results[k]?.status !== "FAIL") record("social.tiktok.(network).not_published_until_final_state.marketer", e, "PASS", `card showed processing states (${[...seen].join(", ")}) and "published" only once the API reported PUBLISH_COMPLETE`, { ui_status: ft.slice(0, 200) }); }
-    if (net === "tiktok" && ttEarly) record("social.tiktok.(network).not_published_until_final_state.marketer", e, "FAIL", "card said published before the provider's final state");
+    if (net === "tiktok" && final === "PUBLISHED" && !ttEarly) { const k = `social.tiktok.(network).not_published_until_final_state.marketer|${e}`; if (results[k]?.status !== "FAIL") record("social.tiktok.(network).not_published_until_final_state.marketer", e, "PASS", `card showed processing states (${[...seen].join(", ")}) and "published" only once the API reported ${ttFinal} (card: ${ttText})`, { ui_status: ft.slice(0, 200) }); }
+    if (net === "tiktok" && ttEarly) record("social.tiktok.(network).not_published_until_final_state.marketer", e, "FAIL", `card said published before the provider's final state (provider_status ${ttFinal}; card: ${ttText})`);
   } catch (err) {
     record(results[`${id("create_draft", "marketer")}|${e}`]?.status === "PASS" ? id("poll_confirm", "marketer") : id("create_draft", "marketer"), e, "FAIL", "driver exception: " + String(err.message).slice(0, 200), { clicks: [...m.clicks] });
   } finally { saveResults(); }
@@ -376,6 +395,8 @@ async function socialCaps(browser, m, locale, vpName, net, scope) {
     const section = m.page.locator("div.border.rounded", { has: m.page.locator("h3", { hasText: new RegExp(`^${net}`, "i") }) }).first();
     await section.waitFor({ timeout: 10000 }).catch(() => {});
     const secText = await textOf(section);
+    await axeScan(m, "capabilities-tab");
+    if (net === "x" || net === "linkedin") { const qm = /Publish quota: at most (\d+) posts per day/i.exec(secText); record(`social.${net}.(network).publish_quota_stated.marketer`, e, qm ? "PASS" : "FAIL", qm ? `capabilities tab states the limit: "${qm[0]}"` : "no 'Publish quota: at most N posts per day' note in the capability table: " + secText.replace(/\s+/g, " ").slice(-300)); }
     // ---- unsupported formats: the option is disabled and carries the official reason; the capability table repeats it
     await m.go("/dashboard/crm?tab=social"); await m.click(m.page.getByRole("button", { name: "Calendar", exact: true }), "tab Calendar");
     const ch = m.page.getByLabel(T("Post channel"), { exact: true });
@@ -492,7 +513,7 @@ async function moderationOps(browser, m, s, locale, vpName, net, scope) {
     await m.click(li.getByRole("button", { name: T("Poll now"), exact: true }), "Poll now"); await waitUntil(async () => (await m.status()).length > 0, 8000);
     // inbox
     const inboxTab = T("Listening inbox");
-    const openInbox = async (u) => { await u.go("/dashboard/crm?tab=social"); await u.click(u.page.getByRole("button", { name: inboxTab, exact: true }), "tab Listening inbox"); };
+    const openInbox = async (u) => { await u.go("/dashboard/crm?tab=social"); await u.click(u.page.getByRole("button", { name: inboxTab, exact: true }), "tab Listening inbox"); await axeScan(u, "listening-inbox"); };
     await openInbox(m);
     const row = (u, op) => u.page.locator("li", { hasText: names[op].text }).first();
     await waitUntil(async () => (await row(m, want[0]).count()) > 0, 10000);
@@ -546,7 +567,24 @@ async function selectAccount(u, provider) {
   await sel.waitFor({ timeout: 20000 });
   const lab = await sel.locator("option", { hasText: new RegExp("^" + PROV_LABEL[provider]) }).first().textContent().catch(() => null);
   if (!lab) throw new Error(`no ${provider} ad account in the list`);
-  await sel.selectOption({ label: lab }); await u.settle();
+  await sel.selectOption({ label: lab }); await u.settle(); await axeScan(u, "account-selected");
+}
+
+/** M52 reporting UI cell: /dashboard/crm/ads "Sync 7 days" for this provider's account, then the Performance table (or its documented empty answer) */
+async function adsReporting(m, provider, e, T, id) {
+  const rid = id("reporting_sync_shown", "marketer");
+  try {
+    await m.go("/dashboard/crm/ads");
+    const row = m.page.locator("tr", { hasText: PROV_LABEL[provider] }).filter({ has: m.page.getByRole("button", { name: T("Sync 7 days"), exact: true }) }).first();
+    if (!(await row.count())) { record(rid, e, "FAIL", "no ad account row with a Sync 7 days button for " + PROV_LABEL[provider], { clicks: [...m.clicks] }); return; }
+    await m.click(row.getByRole("button", { name: T("Sync 7 days"), exact: true }), "Sync 7 days");
+    await waitUntil(async () => (await m.status()).length > 0 || (await m.page.locator("p.text-red-600, [role=alert]").count()) > 0, 10000);
+    const st = await m.status(); const body = await textOf(m.page.locator("main").first().or(m.page.locator("body")).first());
+    const synced = /Synced the last 7 days/i.test(st) || st.includes(T("Synced the last 7 days."));
+    const hasPerf = body.includes(T("Performance, last 30 days")) && (body.includes(T("No synced data.")) || body.includes(T("Impr.")));
+    const filled = !/No synced data/i.test(body) && !body.includes(T("No synced data."));
+    record(rid, e, synced && hasPerf ? "PASS" : "FAIL", `status "${st.slice(0, 120)}"; performance section ${hasPerf ? (filled ? "has rows" : "shows the documented empty answer") : "missing"}`, { clicks: [...m.clicks], ui_status: st.slice(0, 200), shot: await m.shot(`${rid}-${e}`) });
+  } catch (err) { record(rid, e, "FAIL", "driver exception: " + String(err.message).slice(0, 200)); }
 }
 
 async function adsProvider(browser, locale, vpName, provider, tagBase) {
@@ -665,6 +703,7 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     const ok2 = hasIds(m, await textOf(treeCard(m, name2))) ;
     const okBoth = showsErr && ok2;
     record(id("failure_injection_then_retry", "marketer"), e, okBoth ? "PASS" : "FAIL", `fault shown: ${showsErr} ("${faultStatus.slice(0, 120)}"); retry created the nodes: ${ok2}${okBoth ? "" : " | " + (await textOf(treeCard(m, name2))).replace(/\s+/g, " ").slice(-600)}`, { clicks: [...m.clicks] });
+    await adsReporting(m, provider, e, T, id);
   } catch (err) { console.log("  ads exception", String(err.stack || err.message).slice(0, 300)); record(id("create_paused_draft", "marketer"), e, "FAIL", "driver exception: " + String(err.message).slice(0, 200)); }
   finally { await adm.close(); await m.close(); await a.close(); await r.close(); saveResults(); }
 }
@@ -731,7 +770,7 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
     for (const f of P.formats.filter((x) => !x.built)) {
       m.clicks.length = 0;
       const opt = m.page.getByLabel(T("Creative format"), { exact: true }).locator("option", { hasText: new RegExp("^" + f.label.replace(/[()]/g, "\\$&")) }).first();
-      const dis = (await opt.count()) && (await opt.isDisabled());
+      const dis = (await opt.count()) && (await opt.evaluate((o) => o.disabled));   // Playwright isDisabled() ignores <option>: read the DOM property
       const reasonShown = (await textOf(m.page.locator("ul", { hasText: f.reason.slice(0, 40) }).first())).includes(f.reason.slice(0, 40));
       record(id(`format_${f.key}_disabled_in_ui`, "marketer"), e, dis && reasonShown ? "PASS" : "FAIL", dis && reasonShown ? "option disabled, official reason listed" : `disabled=${dis} reasonShown=${reasonShown}`, { shot: await m.shot(`${id(`format_${f.key}_disabled_in_ui`, "marketer")}-${e}`) });
     }
@@ -756,9 +795,9 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
       await fillFormat(m, provider, f.key, name, T);
       // over-guardrail budget is refused (spend caps apply to every format)
       const capName = name + " cap"; await fillFormat(m, provider, f.key, capName, T, "99999999");
-      await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft (over the cap)"); const capSt = await m.status();
+      await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft (over the cap)"); await waitUntil(async () => (await m.status()).length > 0, 8000); const capSt = (await m.status()) || (await textOf(m.page.locator("[role=alert]").first())); const capHtml5 = await m.page.evaluate(() => { const f = document.querySelector("form:has(input[required])"); return f && !f.checkValidity() ? [...f.querySelectorAll(":invalid")].map((i) => i.getAttribute("aria-label") || i.name || i.type).join(",") : ""; });
       const capMade = await m.page.locator("article", { hasText: capName }).count();
-      record(op("cap_refused"), e, capMade === 0 && capSt.length > 0 ? "PASS" : "FAIL", `status "${capSt.slice(0, 160)}", campaigns created: ${capMade}`, { ui_status: capSt, clicks: [...m.clicks.slice(-3)] });
+      record(op("cap_refused"), e, capMade === 0 && capSt.length > 0 ? "PASS" : "FAIL", `status "${capSt.slice(0, 160)}", campaigns created: ${capMade}${capHtml5 ? ", browser-invalid fields: " + capHtml5 : ""}`, { ui_status: capSt, clicks: [...m.clicks.slice(-3)] });
       await fillFormat(m, provider, f.key, name, T, String(Math.max(20, Number(P.min_daily_budget ?? 0) || 20)));
       await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft (" + f.key + ")");
       let c = treeCard(m, name); await c.waitFor({ timeout: 12000 }).catch(() => {}); const made = (await c.count()) > 0; const st = await m.status();
@@ -1106,27 +1145,29 @@ async function main() {
           if (flag("limit") && n >= Number(opt("limit", "99"))) break;
           const fcap = { ...f, kinds: f.kinds, media_min: f.media[0], media_max: f.media[1], link: (await (async () => f.link)()) };
           console.log(`== ${net}/${key} ${vp}.${loc}`);
-          await socialFormat(M, S2, loc, vp, net, key, { ...f, media_min: f.media[0], media_max: f.media[1], link: f.link ?? "no" }, tagBase);
+          await socialFormat(M, S2, loc, vp, net, key, { ...f, media_min: f.media[0], media_max: f.media[1], link: f.link ?? "no" }, (tagBase + vp[0]));
           n++;
         }
-        if (!flag("no-ops") && !FMTS.length || flag("ops")) { console.log(`== ${net} network-level operations ${vp}.${loc}`); if (!flag("caps-only")) await socialNetworkOps(browser, M, S2, loc, vp, net, caps.social[net].formats[SIMPLE[net]], tagBase); await socialCaps(browser, M, loc, vp, net, caps); }
+        await M.go("/dashboard/crm?tab=social"); await axeScan(M, "posts-" + net);   // the screen with this network's posts listed
+        if (!flag("no-ops") && !FMTS.length || flag("ops")) { console.log(`== ${net} network-level operations ${vp}.${loc}`); if (!flag("caps-only")) await socialNetworkOps(browser, M, S2, loc, vp, net, caps.social[net].formats[SIMPLE[net]], (tagBase + vp[0])); await socialCaps(browser, M, loc, vp, net, caps); }
       }
       await M.close(); await S2.close();
     }
   }
   if (DOMAIN === "ads") {
-    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads ${prov} ${vp}.${loc}`); await adsProvider(browser, loc, vp, prov, tagBase); }
+    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads ${prov} ${vp}.${loc}`); await adsProvider(browser, loc, vp, prov, (tagBase + vp[0])); }
   }
   if (DOMAIN === "ads-formats") {
-    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads formats ${prov} ${vp}.${loc}`); await adsFormats(browser, loc, vp, prov, tagBase); }
+    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads formats ${prov} ${vp}.${loc}`); await adsFormats(browser, loc, vp, prov, (tagBase + vp[0])); }
   }
-  if (DOMAIN === "studio") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== studio ${vp}.${loc}`); await studioFlow(browser, loc, vp, tagBase); } }
-  if (DOMAIN === "ads-tier") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== linkedin tier ${vp}.${loc}`); await linkedinTier(browser, loc, vp, tagBase); } }
+  if (DOMAIN === "studio") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== studio ${vp}.${loc}`); await studioFlow(browser, loc, vp, (tagBase + vp[0])); } }
+  if (DOMAIN === "ads-tier") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== linkedin tier ${vp}.${loc}`); await linkedinTier(browser, loc, vp, (tagBase + vp[0])); } }
   if (DOMAIN === "dmm") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { const u = await new User(browser, "dmm", loc, vp).start(); try { await u.go("/dashboard/crm?tab=social"); await sleep(2500); const cal = await u.page.getByRole("button", { name: "Calendar", exact: true }).count(); const denied = await u.page.getByTestId("access-denied").count(); console.log(`dmm ${vp}.${loc}: Calendar tab ${cal ? "shown" : "MISSING"}; access-denied ${denied}`); } finally { await u.close(); } } }
   if (DOMAIN === "audience") {
-    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== audience ${prov} ${vp}.${loc}`); await audienceProvider(browser, loc, vp, prov, tagBase); }
+    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== audience ${prov} ${vp}.${loc}`); await audienceProvider(browser, loc, vp, prov, (tagBase + vp[0])); }
   }
-  saveResults();
+  if (DOMAIN === "axe") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { const u = await new User(browser, opt("persona", "marketer"), loc, vp).start(); try { for (const p of opt("path", "").split(",")) await u.go(p); } finally { await u.close(); } } }   // axe only: --path /a,/b --a11y out.json (no simulators needed)
+  saveResults(); saveA11y();
   await browser.close();
 }
 main().catch((e) => { console.error(e); process.exit(1); });

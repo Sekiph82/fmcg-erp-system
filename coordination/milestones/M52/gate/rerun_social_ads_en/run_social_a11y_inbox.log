@@ -1,0 +1,25 @@
+  a11y PASS desktop.en /dashboard/crm?tab=social 
+  PASS    social.facebook.(network).channel_add.marketer desktop.en 
+   conflict warnings per post: longest list 2 of 159 posts; sample: Another post on this channel at 2026-12-08T22:43:00+00:00 (within 30 minutes).
+  a11y PASS desktop.en /dashboard/crm?tab=social#listening-inbox 
+  PASS    social.facebook.(comments).moderate_reply.marketer desktop.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.facebook.(comments).moderate_hide.marketer desktop.en - status "Hidden on the network."
+  PASS    social.facebook.(comments).moderate_delete.marketer desktop.en - status "Deleted on the network."
+  PASS    social.instagram.(network).channel_add.marketer desktop.en 
+   conflict warnings per post: longest list 2 of 159 posts; sample: Another post on this channel at 2026-12-08T22:43:00+00:00 (within 30 minutes).
+  PASS    social.instagram.(comments).moderate_reply.marketer desktop.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.instagram.(comments).moderate_hide.marketer desktop.en - status "Hidden on the network."
+  PASS    social.instagram.(comments).moderate_delete.marketer desktop.en - status "Deleted on the network."
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+  PASS    social.facebook.(network).channel_add.marketer mobile.en 
+   conflict warnings per post: longest list 2 of 159 posts; sample: Another post on this channel at 2026-12-08T22:43:00+00:00 (within 30 minutes).
+  a11y PASS mobile.en /dashboard/crm?tab=social#listening-inbox 
+  PASS    social.facebook.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.facebook.(comments).moderate_hide.marketer mobile.en - status "Hidden on the network."
+  PASS    social.facebook.(comments).moderate_delete.marketer mobile.en - status "Deleted on the network."
+  PASS    social.instagram.(network).channel_add.marketer mobile.en 
+   conflict warnings per post: longest list 2 of 159 posts; sample: Another post on this channel at 2026-12-08T22:43:00+00:00 (within 30 minutes).
+  PASS    social.instagram.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.instagram.(comments).moderate_hide.marketer mobile.en - status "Hidden on the network."
+  PASS    social.instagram.(comments).moderate_delete.marketer mobile.en - status "Deleted on the network."
+exit 0

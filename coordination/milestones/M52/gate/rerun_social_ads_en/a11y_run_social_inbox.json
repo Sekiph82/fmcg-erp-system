@@ -1,0 +1,30 @@
+{
+ "updated": "2026-11-30T03:14:31.860Z",
+ "domain": "social",
+ "pages": {
+  "desktop.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#listening-inbox": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

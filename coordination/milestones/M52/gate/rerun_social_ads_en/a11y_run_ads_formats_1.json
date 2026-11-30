@@ -1,0 +1,30 @@
+{
+ "updated": "2026-11-30T02:37:21.087Z",
+ "domain": "ads-formats",
+ "pages": {
+  "desktop.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "updated": "2026-11-30T02:22:46.741Z",
+ "domain": "ads",
+ "pages": {
+  "desktop.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm/ads": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm/ads": {
+   "status": "FAIL",
+   "persona": "marketer",
+   "serious_critical": [
+    {
+     "id": "scrollable-region-focusable",
+     "impact": "serious",
+     "help": "Scrollable region must have keyboard access",
+     "nodes": [
+      ".p-4 > .overflow-x-auto"
+     ]
+    }
+   ],
+   "minor_moderate": []
+  }
+ }
+}

@@ -1,0 +1,8 @@
+  a11y PASS desktop.en /dashboard/crm/ads 
+  a11y PASS desktop.en /dashboard/marketing/ads/lifecycle 
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns 
+  a11y PASS desktop.en /dashboard/crm/audiences/sync 
+  a11y PASS mobile.en /dashboard/crm/ads 
+  a11y PASS mobile.en /dashboard/marketing/ads/lifecycle 
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns 
+  a11y PASS mobile.en /dashboard/crm/audiences/sync 

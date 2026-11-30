@@ -1,0 +1,21 @@
+== studio desktop.en
+  a11y PASS desktop.en /dashboard/marketing/studio 
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer desktop.en - status "Brief saved."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer desktop.en - status "Linked."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer desktop.en - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer desktop.en - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted desktop.en - Approve disabled for the restricted user
+  a11y PASS desktop.en /dashboard/my-approvals 
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver desktop.en - status "5f2bc8b2: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer desktop.en - the analytics card shows stored data or says nothing is estimated
+== studio mobile.en
+  a11y PASS mobile.en /dashboard/marketing/studio 
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer mobile.en - status "Brief saved."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer mobile.en - status "Linked."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.en - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.en - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.en - Approve disabled for the restricted user
+  a11y PASS mobile.en /dashboard/my-approvals 
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.en - status "2445d2ed: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.en - the analytics card shows stored data or says nothing is estimated
+exit 0

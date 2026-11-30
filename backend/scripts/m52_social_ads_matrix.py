@@ -144,6 +144,7 @@ def build():
             add("ads", p, "campaign", "review_pending_then_final", "marketer", "ALLOW", "POST /campaigns/{rid}/review: pending, then a final state")
             add("ads", p, "campaign", "review_rejection_reason_shown", "marketer", "ALLOW", "the provider's rejection reason is shown on the ad node")
         add("ads", p, "campaign", "rate_limit_retry_time_shown", "marketer", "ALLOW", "429: the wait the provider asked for is shown (seconds and clock time)")
+        add("ads", p, "campaign", "reporting_sync_shown", "marketer", "ALLOW", "POST /accounts/{aid}/sync, then the Performance table on /dashboard/crm/ads (rows or the documented empty answer)")
     ads["linkedin"]["write_tier_note"] = "LinkedIn writes need LINKEDIN_ADS_ACCESS_TIER=standard; below that the UI keeps writes disabled with the reason."
     add("ads", "linkedin", "campaign", "write_below_standard_tier", "marketer", "DISABLED_WITH_REASON", "GET /providers write_tier_ok=false", unsupported=True,
         reason="LinkedIn Marketing API write access needs the Standard tier (development tier is read-only); the UI disables writes and says why.")

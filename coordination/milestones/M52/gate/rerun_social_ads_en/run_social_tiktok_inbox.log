@@ -1,0 +1,43 @@
+  PASS    social.tiktok.(network).channel_add.marketer desktop.en 
+== tiktok/video_inbox desktop.en
+  PASS    social.tiktok.video_inbox.create_draft.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.video_inbox.request_approval.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.video_inbox.submit.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU tiktok (M52 
+== tiktok/photo_inbox desktop.en
+  PASS    social.tiktok.photo_inbox.create_draft.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.photo_inbox.request_approval.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.photo_inbox.submit.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU tiktok (M52 
+  PASS    social.tiktok.(network).channel_add.marketer mobile.en 
+== tiktok/video_inbox mobile.en
+  PASS    social.tiktok.video_inbox.create_draft.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.tiktok.video_inbox.request_approval.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.tiktok.video_inbox.submit.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU tiktok (M52 
+== tiktok/photo_inbox mobile.en
+  PASS    social.tiktok.photo_inbox.create_draft.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.tiktok.photo_inbox.request_approval.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.tiktok.photo_inbox.submit.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU tiktok (M52 
+exit 0

@@ -63,7 +63,7 @@ export default function AdsPage() {
           {accts.length === 0 && <p className="text-xs text-gray-500 py-1">{tx("No ad accounts yet.")}</p>}</div>
       </section>
 
-      <section className="border rounded p-3 bg-white overflow-x-auto">
+      <section className="border rounded p-3 bg-white overflow-x-auto" tabIndex={0} aria-label={tx("Performance, last 30 days")}>
         <h3 className="font-semibold mb-1">{tx("Performance, last 30 days")}</h3>
         {perf.length === 0 ? <p className="text-xs text-gray-500">{tx("No synced data.")}</p> :
           <table className="min-w-full text-xs"><thead><tr className="text-left text-gray-500"><th className="py-1">{tx("Campaign")}</th><th>{tx("Platform")}</th><th>{tx("Spend")}</th><th>{tx("Impr.")}</th><th>{tx("Clicks")}</th><th>CTR</th><th>CPC</th><th>{tx("Conv.")}</th><th>{tx("Cost/conv.")}</th></tr></thead>

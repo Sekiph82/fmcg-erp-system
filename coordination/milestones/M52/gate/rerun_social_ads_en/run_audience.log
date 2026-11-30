@@ -1,0 +1,193 @@
+== audience meta desktop.en
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns 
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns#account-selected 
+  a11y PASS desktop.en /dashboard/crm/audiences/sync 
+  PASS    audience.meta.segment.create_sync_draft.restricted desktop.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.meta.segment.create_sync_draft.marketer desktop.en - status "Sync draft created. Preview it next."
+  PASS    audience.meta.segment.preview_members.marketer desktop.en - preview says it would add 6; examples are masked
+  PASS    audience.meta.segment.suppression_count.marketer desktop.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.meta.segment.request_approval.marketer desktop.en - approval is pending
+  PASS    audience.meta.segment.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled
+  PASS    audience.meta.segment.approve_by_second_person.approver desktop.en - Approved.
+  PASS    audience.meta.segment.sync.marketer desktop.en - card after Sync: POVU M52 desktop.en main PROCESSING SIMULATED Meta · POVU Synthetic Meta · in sync 6 Segment: M52 desktop.en main · platfor
+  PASS    audience.meta.segment.poll_status.marketer desktop.en - status "Status read from the platform."
+  PASS    audience.meta.segment.platform_lookalike.marketer desktop.en - status "Lookalike draft created; approve and sync it."
+  PASS    audience.meta.conversions.conversion_upload.marketer desktop.en - status "Meta conversions uploaded (consented, hashed, once per source)."
+  PASS    audience.meta.segment.consent_withdrawal_removes_member.marketer desktop.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.meta.segment.no_raw_pii_in_provider_calls.marketer desktop.en - provider call log: 847 bytes, raw e-mail addresses found: 0
+  PASS    audience.meta.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.meta.segment.delete_remote_audience.marketer desktop.en - status "Audience deleted."
+== audience google desktop.en
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.google.segment.create_sync_draft.restricted desktop.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.google.segment.create_sync_draft.marketer desktop.en - status "Sync draft created. Preview it next."
+  PASS    audience.google.segment.preview_members.marketer desktop.en - preview says it would add 6; examples are masked
+  PASS    audience.google.segment.suppression_count.marketer desktop.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.google.segment.request_approval.marketer desktop.en - approval is pending
+  PASS    audience.google.segment.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled
+  PASS    audience.google.segment.approve_by_second_person.approver desktop.en - Approved.
+  PASS    audience.google.segment.sync.marketer desktop.en - card after Sync: POVU M52 desktop.en main PROCESSING SIMULATED Google Ads (Data Manager API) · POVU Synthetic Google · in sync 6 Segment: M5
+  PASS    audience.google.segment.poll_status.marketer desktop.en - status "Status read from the platform."
+  PASS    audience.google.segment.platform_lookalike.marketer desktop.en - button disabled=true; reason: Not available: Lookalike / similar segments are not offered through the Data Manager API; delete closes the li
+  PASS    audience.google.conversions.conversion_upload.marketer desktop.en - status "Google Ads (Data Manager API) conversions uploaded (consented, hashed, once per source)."
+  PASS    audience.google.segment.consent_withdrawal_removes_member.marketer desktop.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.google.segment.no_raw_pii_in_provider_calls.marketer desktop.en - provider call log: 3630 bytes, raw e-mail addresses found: 0
+  PASS    audience.google.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.google.segment.delete_remote_audience.marketer desktop.en - status "Audience deleted."
+== audience linkedin desktop.en
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.linkedin.segment.create_sync_draft.restricted desktop.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.linkedin.segment.create_sync_draft.marketer desktop.en - status "Sync draft created. Preview it next."
+  PASS    audience.linkedin.segment.preview_members.marketer desktop.en - preview says it would add 6; examples are masked
+  PASS    audience.linkedin.segment.suppression_count.marketer desktop.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.linkedin.segment.request_approval.marketer desktop.en - approval is pending
+  PASS    audience.linkedin.segment.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled
+  PASS    audience.linkedin.segment.approve_by_second_person.approver desktop.en - Approved.
+  PASS    audience.linkedin.segment.sync.marketer desktop.en - card after Sync: POVU M52 desktop.en main PROCESSING SIMULATED LinkedIn · POVU Synthetic LinkedIn A · in sync 6 Segment: M52 desktop.en main
+  PASS    audience.linkedin.segment.poll_status.marketer desktop.en - status "Status read from the platform."
+  PASS    audience.linkedin.segment.platform_lookalike.marketer desktop.en - button disabled=true; reason: Not available: No lookalike or conversion upload is implemented (conversions API details UNVERIFIED).
+  PASS    audience.linkedin.conversions.conversion_upload.marketer desktop.en - button disabled; reason: No lookalike or conversion upload is implemented (conversions API details UNVERIFIED).
+  PASS    audience.linkedin.segment.consent_withdrawal_removes_member.marketer desktop.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.linkedin.segment.no_raw_pii_in_provider_calls.marketer desktop.en - provider call log: 6893 bytes, raw e-mail addresses found: 0
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.linkedin.segment.delete_remote_audience.marketer desktop.en - status "Audience deleted."
+== audience tiktok desktop.en
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.tiktok.segment.create_sync_draft.restricted desktop.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.tiktok.segment.create_sync_draft.marketer desktop.en - status "Sync draft created. Preview it next."
+  PASS    audience.tiktok.segment.preview_members.marketer desktop.en - preview says it would add 6; examples are masked
+  PASS    audience.tiktok.segment.suppression_count.marketer desktop.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.tiktok.segment.below_minimum_list_size_refused.marketer desktop.en - eligibility shows the minimum is not met and blocks the sync
+  PASS    audience.tiktok.segment.request_approval.marketer desktop.en - approval is pending
+  PASS    audience.tiktok.segment.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled
+  PASS    audience.tiktok.segment.approve_by_second_person.approver desktop.en - Approved.
+  PASS    audience.tiktok.segment.sync.marketer desktop.en - card after Sync: POVU M52 desktop.en main PROCESSING SIMULATED TikTok · POVU TikTok demo advertiser · in sync 6 Segment: M52 desktop.en main
+  PASS    audience.tiktok.segment.poll_status.marketer desktop.en - status "Status read from the platform."
+  PASS    audience.tiktok.segment.platform_lookalike.marketer desktop.en - button disabled=true; reason: Not available: No lookalike is implemented (API UNVERIFIED); conversion events (/event/track/) are not impleme
+  PASS    audience.tiktok.conversions.conversion_upload.marketer desktop.en - button disabled; reason: No lookalike is implemented (API UNVERIFIED); conversion events (/event/track/) are not implemented here.
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer desktop.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer desktop.en - provider call log: 8837 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer desktop.en - status "Audience deleted."
+== audience meta mobile.en
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns 
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns#account-selected 
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  a11y PASS mobile.en /dashboard/crm/audiences/sync 
+  PASS    audience.meta.segment.create_sync_draft.restricted mobile.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.meta.segment.create_sync_draft.marketer mobile.en - status "Sync draft created. Preview it next."
+  PASS    audience.meta.segment.preview_members.marketer mobile.en - preview says it would add 6; examples are masked
+  PASS    audience.meta.segment.suppression_count.marketer mobile.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.meta.segment.request_approval.marketer mobile.en - approval is pending
+  PASS    audience.meta.segment.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled
+  PASS    audience.meta.segment.approve_by_second_person.approver mobile.en - Approved.
+  PASS    audience.meta.segment.sync.marketer mobile.en - card after Sync: POVU M52 mobile.en main PROCESSING SIMULATED Meta · POVU Synthetic Meta · in sync 6 Segment: M52 mobile.en main · platform 
+  PASS    audience.meta.segment.poll_status.marketer mobile.en - status "Status read from the platform."
+  PASS    audience.meta.segment.platform_lookalike.marketer mobile.en - status "Lookalike draft created; approve and sync it."
+  PASS    audience.meta.conversions.conversion_upload.marketer mobile.en - status "Meta conversions uploaded (consented, hashed, once per source)."
+  PASS    audience.meta.segment.consent_withdrawal_removes_member.marketer mobile.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.meta.segment.no_raw_pii_in_provider_calls.marketer mobile.en - provider call log: 11654 bytes, raw e-mail addresses found: 0
+  PASS    audience.meta.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.meta.segment.delete_remote_audience.marketer mobile.en - status "Audience deleted."
+== audience google mobile.en
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.google.segment.create_sync_draft.restricted mobile.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.google.segment.create_sync_draft.marketer mobile.en - status "Sync draft created. Preview it next."
+  PASS    audience.google.segment.preview_members.marketer mobile.en - preview says it would add 6; examples are masked
+  PASS    audience.google.segment.suppression_count.marketer mobile.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.google.segment.request_approval.marketer mobile.en - approval is pending
+  PASS    audience.google.segment.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled
+  PASS    audience.google.segment.approve_by_second_person.approver mobile.en - Approved.
+  PASS    audience.google.segment.sync.marketer mobile.en - card after Sync: POVU M52 mobile.en main PROCESSING SIMULATED Google Ads (Data Manager API) · POVU Synthetic Google · in sync 6 Segment: M52
+  PASS    audience.google.segment.poll_status.marketer mobile.en - status "Status read from the platform."
+  PASS    audience.google.segment.platform_lookalike.marketer mobile.en - button disabled=true; reason: Not available: Lookalike / similar segments are not offered through the Data Manager API; delete closes the li
+  PASS    audience.google.conversions.conversion_upload.marketer mobile.en - status "Google Ads (Data Manager API) conversions uploaded (consented, hashed, once per source)."
+  PASS    audience.google.segment.consent_withdrawal_removes_member.marketer mobile.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.google.segment.no_raw_pii_in_provider_calls.marketer mobile.en - provider call log: 14435 bytes, raw e-mail addresses found: 0
+  PASS    audience.google.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.google.segment.delete_remote_audience.marketer mobile.en - status "Audience deleted."
+== audience linkedin mobile.en
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.linkedin.segment.create_sync_draft.restricted mobile.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.linkedin.segment.create_sync_draft.marketer mobile.en - status "Sync draft created. Preview it next."
+  PASS    audience.linkedin.segment.preview_members.marketer mobile.en - preview says it would add 6; examples are masked
+  PASS    audience.linkedin.segment.suppression_count.marketer mobile.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.linkedin.segment.request_approval.marketer mobile.en - approval is pending
+  PASS    audience.linkedin.segment.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled
+  PASS    audience.linkedin.segment.approve_by_second_person.approver mobile.en - Approved.
+  PASS    audience.linkedin.segment.sync.marketer mobile.en - card after Sync: POVU M52 mobile.en main PROCESSING SIMULATED LinkedIn · POVU Synthetic LinkedIn A · in sync 6 Segment: M52 mobile.en main ·
+  PASS    audience.linkedin.segment.poll_status.marketer mobile.en - status "Status read from the platform."
+  PASS    audience.linkedin.segment.platform_lookalike.marketer mobile.en - button disabled=true; reason: Not available: No lookalike or conversion upload is implemented (conversions API details UNVERIFIED).
+  PASS    audience.linkedin.conversions.conversion_upload.marketer mobile.en - button disabled; reason: No lookalike or conversion upload is implemented (conversions API details UNVERIFIED).
+  PASS    audience.linkedin.segment.consent_withdrawal_removes_member.marketer mobile.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.linkedin.segment.no_raw_pii_in_provider_calls.marketer mobile.en - provider call log: 17695 bytes, raw e-mail addresses found: 0
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.linkedin.segment.delete_remote_audience.marketer mobile.en - status "Audience deleted."
+== audience tiktok mobile.en
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.tiktok.segment.create_sync_draft.restricted mobile.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.tiktok.segment.create_sync_draft.marketer mobile.en - status "Sync draft created. Preview it next."
+  PASS    audience.tiktok.segment.preview_members.marketer mobile.en - preview says it would add 6; examples are masked
+  PASS    audience.tiktok.segment.suppression_count.marketer mobile.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.tiktok.segment.below_minimum_list_size_refused.marketer mobile.en - eligibility shows the minimum is not met and blocks the sync
+  PASS    audience.tiktok.segment.request_approval.marketer mobile.en - approval is pending
+  PASS    audience.tiktok.segment.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled
+  PASS    audience.tiktok.segment.approve_by_second_person.approver mobile.en - Approved.
+  PASS    audience.tiktok.segment.sync.marketer mobile.en - card after Sync: POVU M52 mobile.en main PROCESSING SIMULATED TikTok · POVU TikTok demo advertiser · in sync 6 Segment: M52 mobile.en main ·
+  PASS    audience.tiktok.segment.poll_status.marketer mobile.en - status "Status read from the platform."
+  PASS    audience.tiktok.segment.platform_lookalike.marketer mobile.en - button disabled=true; reason: Not available: No lookalike is implemented (API UNVERIFIED); conversion events (/event/track/) are not impleme
+  PASS    audience.tiktok.conversions.conversion_upload.marketer mobile.en - button disabled; reason: No lookalike is implemented (API UNVERIFIED); conversion events (/event/track/) are not implemented here.
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer mobile.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer mobile.en - provider call log: 19637 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer mobile.en - status "Audience deleted."
+exit 0

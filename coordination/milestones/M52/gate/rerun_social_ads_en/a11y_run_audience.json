@@ -1,0 +1,42 @@
+{
+ "updated": "2026-11-30T03:03:01.698Z",
+ "domain": "audience",
+ "pages": {
+  "desktop.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm/audiences/sync": {
+   "status": "PASS",
+   "persona": "restricted",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/marketing/ads/campaigns#account-selected": {
+   "status": "PASS",
+   "persona": "admin",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm/audiences/sync": {
+   "status": "PASS",
+   "persona": "restricted",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

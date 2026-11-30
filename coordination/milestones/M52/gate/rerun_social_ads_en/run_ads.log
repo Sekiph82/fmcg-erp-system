@@ -1,0 +1,201 @@
+== ads meta desktop.en
+  PASS    ads.meta.campaign.account_add.marketer desktop.en - setup call 201
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns 
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns#account-selected 
+  PASS    ads.meta.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.meta.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.live_never_reached.marketer desktop.en - badge text: M52myxtod POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/day · budg
+  PASS    ads.meta.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.meta.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.meta.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.meta.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.meta.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.meta.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. | POVU meta – Ad set (povu-20dd3a53fa) id 2381002 ACTIVE └ Ad creative M52myxtod POVU meta – Ad
+  PASS    ads.meta.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault: hout a resume request. Resume Needs an approved resume request. Pause Only a running campaign can be paused. Reque
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  a11y PASS desktop.en /dashboard/crm/ads 
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows
+== ads google desktop.en
+  PASS    ads.google.campaign.account_add.marketer desktop.en - setup call 201
+  PASS    ads.google.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.google.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.live_never_reached.marketer desktop.en - badge text: M52myxtod POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/day · budget 
+  PASS    ads.google.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.google.campaign.validate_only.marketer desktop.en - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.google.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.google.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.google.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.google.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. | p (povu-87640bd4e6) id customers/4445556666/adGroups/1015 ENABLED └ Responsive search ad M52m
+  PASS    ads.google.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault: a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign can be 
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows
+== ads linkedin desktop.en
+  PASS    ads.linkedin.campaign.account_add.marketer desktop.en - setup call 201
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer desktop.en - badge text: M52myxtod POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/day 
+  PASS    ads.linkedin.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.linkedin.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. |  └ Campaign M52myxtod POVU linkedin – Campaign (povu-1128db4649) id 1019 ACTIVE (RUNNABLE) └ 
+  PASS    ads.linkedin.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault: eds an approved resume request. Pause Only a running campaign can be paused. Request budget approval No new budget
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows
+== ads tiktok desktop.en
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.en - setup call 201
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.en - badge text: M52myxtod POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/day · budget v1 (s
+  PASS    ads.tiktok.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.tiktok.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. | OVU tiktok (povu-a7a6476f7e) id 7000001024 DISABLE └ Ad group M52myxtod POVU tiktok – Ad grou
+  PASS    ads.tiktok.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault:  Only a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign c
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows
+== ads meta mobile.en
+  PASS    ads.meta.campaign.account_add.marketer mobile.en - setup call 409
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns 
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns#account-selected 
+  PASS    ads.meta.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.meta.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.live_never_reached.marketer mobile.en - badge text: M52myxtom POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/day · budg
+  PASS    ads.meta.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.meta.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.meta.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.meta.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.meta.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.meta.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. | POVU meta – Ad set (povu-51de4f85b9) id 2381051 ACTIVE └ Ad creative M52myxtom POVU meta – Ad
+  PASS    ads.meta.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault: hout a resume request. Resume Needs an approved resume request. Pause Only a running campaign can be paused. Reque
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  a11y FAIL mobile.en /dashboard/crm/ads scrollable-region-focusable
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows
+== ads google mobile.en
+  PASS    ads.google.campaign.account_add.marketer mobile.en - setup call 409
+  PASS    ads.google.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.google.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.live_never_reached.marketer mobile.en - badge text: M52myxtom POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/day · budget 
+  PASS    ads.google.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.google.campaign.validate_only.marketer mobile.en - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.google.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.google.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.google.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.google.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. | p (povu-3421d185fd) id customers/4445556666/adGroups/1064 ENABLED └ Responsive search ad M52m
+  PASS    ads.google.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault: a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign can be 
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows
+== ads linkedin mobile.en
+  PASS    ads.linkedin.campaign.account_add.marketer mobile.en - setup call 409
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer mobile.en - badge text: M52myxtom POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/day 
+  PASS    ads.linkedin.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.linkedin.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. |  └ Campaign M52myxtom POVU linkedin – Campaign (povu-92594c4e82) id 1068 ACTIVE (RUNNABLE) └ 
+  PASS    ads.linkedin.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault: eds an approved resume request. Pause Only a running campaign can be paused. Request budget approval No new budget
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows
+== ads tiktok mobile.en
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.en - setup call 409
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.en - badge text: M52myxtom POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/day · budget v1 (s
+  PASS    ads.tiktok.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.tiktok.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. | OVU tiktok (povu-0c62a8f1a5) id 7000001073 DISABLE └ Ad group M52myxtom POVU tiktok – Ad grou
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault:  Only a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign c
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows
+exit 0
