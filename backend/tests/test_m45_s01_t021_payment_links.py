@@ -47,8 +47,8 @@ async def _invoice(db, total="1000"):
     return inv
 
 
-def _callback(checkout, ok=True, receipt="QSIM123ABC"):
-    item = [{"Name": "MpesaReceiptNumber", "Value": receipt}, {"Name": "Amount", "Value": 1}]
+def _callback(checkout, ok=True, receipt="QSIM123ABC", amount=1):   # M57.S01.T006: the paid amount must match the push
+    item = [{"Name": "MpesaReceiptNumber", "Value": receipt}, {"Name": "Amount", "Value": amount}]
     return {"Body": {"stkCallback": {"MerchantRequestID": "m", "CheckoutRequestID": checkout, "ResultCode": 0 if ok else 1032,
                                      "ResultDesc": "ok" if ok else "cancelled", "CallbackMetadata": {"Item": item}}}}
 
@@ -86,11 +86,11 @@ async def test_payment_link_flow(monkeypatch):
         r = await c.post(f"/api/v1/public/pay/{token}/mpesa", json={"phone": "0712345678", "amount": "400"})
         assert r.status_code == 200 and r.json()["simulated"] is False
         assert (await c.get(f"/api/v1/public/pay/{token}")).json()["amount_due"] == "600.00"   # pending push reserved
-        assert (await c.post(cb, json=_callback(pushes[0], receipt="QREC0001"))).status_code == 200
-        assert (await c.post(cb, json=_callback(pushes[0], receipt="QREC0001"))).status_code == 200   # replay
+        assert (await c.post(cb, json=_callback(pushes[0], receipt="QREC0001", amount=400))).status_code == 200
+        assert (await c.post(cb, json=_callback(pushes[0], receipt="QREC0001", amount=400))).status_code == 200   # replay
         r = await c.post(f"/api/v1/public/pay/{token}/mpesa", json={"phone": "0712345678"})
         assert r.json()["amount"] == "600.00"
-        await c.post(cb, json=_callback(pushes[1], receipt="QREC0002"))
+        await c.post(cb, json=_callback(pushes[1], receipt="QREC0002", amount=600))
         page = (await c.get(f"/api/v1/public/pay/{token}")).json()
         assert page["status"] == "PAID" and {x["receipt"] for x in page["receipts"]} == {"QREC0001", "QREC0002"}
         assert (await c.post(f"/api/v1/public/pay/{token}/mpesa", json={"phone": "0712345678"})).status_code == 409
@@ -117,7 +117,7 @@ async def test_payment_link_flow(monkeypatch):
             tx = (await db.execute(select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.related_entity_id == (
                 await db.execute(select(PaymentLink.id).where(PaymentLink.invoice_id == inv2_id, PaymentLink.allow_partial.is_(False)))).scalar_one()))).scalar_one()
             checkout = tx.checkout_request_id
-        await c.post(cb, json=_callback(checkout, receipt="SIM0001"))
+        await c.post(cb, json=_callback(checkout, receipt="SIM0001", amount=300))
         assert (await c.get(f"/api/v1/public/pay/{token2}")).json()["status"] == "TEST_PAID"
         assert (await c.get(f"/api/v1/public/pay/{token3}")).status_code == 410
     async with AsyncSessionLocal() as db:

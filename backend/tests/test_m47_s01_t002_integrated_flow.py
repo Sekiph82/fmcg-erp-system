@@ -96,8 +96,8 @@ def _as(user):
                            roles=[SimpleNamespace(name="r", is_active=True, permissions=perms, access_scopes=[])])
 
 
-def _callback(checkout, receipt):
-    item = [{"Name": "MpesaReceiptNumber", "Value": receipt}, {"Name": "Amount", "Value": 1}]
+def _callback(checkout, receipt, amount=1):   # M57.S01.T006: the paid amount must match the push
+    item = [{"Name": "MpesaReceiptNumber", "Value": receipt}, {"Name": "Amount", "Value": amount}]
     return {"Body": {"stkCallback": {"MerchantRequestID": "m", "CheckoutRequestID": checkout, "ResultCode": 0,
                                      "ResultDesc": "ok", "CallbackMetadata": {"Item": item}}}}
 
@@ -514,7 +514,7 @@ async def test_integrated_povu_flow(monkeypatch):
         assert page["amount_due"] == "3944.00"
         r = await c.post(f"/api/v1/public/pay/{pay_token}/mpesa", json={"phone": "0712345678"})
         assert r.status_code == 200 and r.json()["simulated"] is False, r.text
-        cb = await c.post("/api/v1/integrations/mpesa/callback?token=cb-secret", json=_callback(pushes[0], f"QP{s.upper()}"))
+        cb = await c.post("/api/v1/integrations/mpesa/callback?token=cb-secret", json=_callback(pushes[0], f"QP{s.upper()}", 3944))
         assert cb.status_code == 200
         assert (await c.get(f"/api/v1/public/pay/{pay_token}")).json()["status"] == "PAID"
     async with AsyncSessionLocal() as db:

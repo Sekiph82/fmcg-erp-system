@@ -120,6 +120,14 @@ async def handle_callback(
             await db.flush()
         return tx
 
+    if result_code == 0 and not _daraja.amount_matches(tx.amount, amount):
+        # M57.S01.T006 (audit D9): a success for another amount (or none) never settles the order; reconciliation decides
+        result_code, result_description = -1, f"Amount mismatch: requested {int(tx.amount)}, callback {amount}"
+        from app.services import reliability_service as rel
+        await rel.record_isolated("mpesa_callback", f"mpesa-amount:{checkout_request_id}", kind="UNKNOWN_OUTCOME", provider="mpesa",
+                                  reference_type="checkout_request", reference_id=checkout_request_id, error=result_description,
+                                  error_code="amount_mismatch", payload={"requested": str(tx.amount), "paid": str(amount)})
+
     tx.result_code = result_code
     tx.result_description = result_description
 

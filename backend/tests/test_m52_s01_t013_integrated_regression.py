@@ -589,10 +589,10 @@ async def test_lead_to_cash_through_manufacturing_and_recall(monkeypatch):
         r = await c.post(f"/api/v1/public/pay/{pay_token}/mpesa", json={"phone": "0712345678"})
         assert r.status_code == 200 and r.json()["simulated"] is False, r.text
         assert (await c.post("/api/v1/integrations/mpesa/callback?token=cb-secret",
-                             json=_callback(pushes[0], f"QP{s.upper()}"))).status_code == 200
+                             json=_callback(pushes[0], f"QP{s.upper()}", int(Decimal(due))))).status_code == 200
         # the same callback delivered again must not create a second collection or payment
         assert (await c.post("/api/v1/integrations/mpesa/callback?token=cb-secret",
-                             json=_callback(pushes[0], f"QP{s.upper()}"))).status_code == 200
+                             json=_callback(pushes[0], f"QP{s.upper()}", int(Decimal(due))))).status_code == 200
     async with AsyncSessionLocal() as db:
         cols = (await db.execute(select(CashCollection).where(CashCollection.invoice_id == inv_id))).scalars().all()
         assert len(cols) == 1 and cols[0].status == "PENDING" and cols[0].amount == outstanding

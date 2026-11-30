@@ -49,7 +49,7 @@ async def initiate_stk_push(
         merchant_request_id=merchant_req_id,
         checkout_request_id=checkout_req_id,
         status=MpesaStkStatus.PENDING.value,
-        request_time=datetime.now(timezone.utc),
+        request_time=datetime.now(timezone.utc).replace(tzinfo=None),
     )
     db.add(mpesa)
     await db.commit()
@@ -64,17 +64,31 @@ async def handle_stk_callback(
     result_desc: str,
     mpesa_receipt_no: Optional[str],
     raw: dict,
+    amount: Optional[Decimal] = None,
 ) -> Optional[VanMpesaPayment]:
     result = await db.execute(
-        select(VanMpesaPayment).where(VanMpesaPayment.checkout_request_id == checkout_request_id)
+        select(VanMpesaPayment).where(VanMpesaPayment.checkout_request_id == checkout_request_id).with_for_update()
     )
     mpesa = result.scalars().first()
     if not mpesa:
         return None
+    if mpesa.status != MpesaStkStatus.PENDING.value:
+        return mpesa   # M57.S01.T006: a replayed callback no longer books the payment twice
+
+    if result_code == "0":
+        stk = (raw or {}).get("Body", {}).get("stkCallback", {}) if isinstance(raw, dict) else {}
+        paid = amount if amount is not None else _daraja.callback_amount(stk.get("CallbackMetadata", {}).get("Item"))
+        if not _daraja.amount_matches(mpesa.amount, paid):
+            result_code, result_desc = "-1", f"Amount mismatch: requested {int(mpesa.amount)}, callback {paid}"
+            from app.services import reliability_service as rel
+            await rel.record_isolated("mpesa_callback", f"mpesa-amount:{checkout_request_id}", kind="UNKNOWN_OUTCOME",
+                                      provider="mpesa", reference_type="checkout_request", reference_id=checkout_request_id,
+                                      error=result_desc, error_code="amount_mismatch",
+                                      payload={"requested": str(mpesa.amount), "paid": str(paid)})
 
     mpesa.result_code = result_code
     mpesa.result_desc = result_desc
-    mpesa.callback_time = datetime.now(timezone.utc)
+    mpesa.callback_time = datetime.now(timezone.utc).replace(tzinfo=None)
     mpesa.raw_callback = raw
 
     if result_code == "0":
@@ -86,7 +100,7 @@ async def handle_stk_callback(
             method="MPESA",
             amount=mpesa.amount,
             reference_no=mpesa_receipt_no,
-            collected_at=datetime.now(timezone.utc),
+            collected_at=datetime.now(timezone.utc).replace(tzinfo=None),
             receipt_no=mpesa_receipt_no,
         )
         db.add(pay)
@@ -248,7 +262,7 @@ async def review_fraud_alert(
         alert.status = new_status
         alert.resolution = resolution
         alert.reviewed_by = reviewer_id
-        alert.reviewed_at = datetime.now(timezone.utc)
+        alert.reviewed_at = datetime.now(timezone.utc).replace(tzinfo=None)
         await db.commit()
         await db.refresh(alert)
     return alert

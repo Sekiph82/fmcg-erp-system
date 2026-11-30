@@ -98,6 +98,22 @@ async def _get_access_token() -> Optional[str]:
 
 # ── STK Push ──────────────────────────────────────────────────────────────────
 
+def callback_amount(items) -> Optional[Decimal]:
+    """The Amount item of a Daraja CallbackMetadata list, or None when absent or not a number."""
+    for item in items or []:
+        if isinstance(item, dict) and item.get("Name") == "Amount":
+            try:
+                return Decimal(str(item.get("Value")))
+            except (ArithmeticError, ValueError):
+                return None
+    return None
+
+
+def amount_matches(requested, paid) -> bool:
+    """M57.S01.T006 (audit D9): a success callback settles only the whole-shilling amount that was pushed (STK sends int(amount))."""
+    return paid is not None and Decimal(str(paid)) == Decimal(int(requested))
+
+
 async def _stk_push_request(
     phone: str,
     amount: int,
@@ -112,7 +128,12 @@ async def _stk_push_request(
     access_token = await _get_access_token()
 
     if not access_token:
-        # Sandbox simulation — no live credentials
+        # M57.S01.T006: fail closed. Configured but unreachable is an error, never a simulated push; production never simulates.
+        if settings.MPESA_CONFIGURED:
+            raise HTTPException(502, "M-Pesa could not be reached; no payment request was sent.")
+        if settings.ENVIRONMENT == "production":
+            raise HTTPException(503, "M-Pesa is not configured.")
+        # Sandbox simulation — no live credentials (development and tests only)
         fake_checkout = f"ws_CO_SIM_{uuid.uuid4().hex[:16].upper()}"
         fake_merchant = f"SIM_{uuid.uuid4().hex[:8].upper()}"
         sim_response = {
@@ -392,8 +413,18 @@ async def handle_callback(
         metadata = stk_cb.get("CallbackMetadata", {}).get("Item", [])
         meta_dict = {item["Name"]: item.get("Value") for item in metadata}
         tx.mpesa_receipt_number = str(meta_dict.get("MpesaReceiptNumber", ""))
-        tx.status = MpesaTxStatus.SUCCESS
-        log_status = IntegrationLogStatus.SUCCESS
+        paid = callback_amount(metadata)
+        if amount_matches(tx.amount, paid):
+            tx.status = MpesaTxStatus.SUCCESS
+            log_status = IntegrationLogStatus.SUCCESS
+        else:   # money moved, but not what was asked: never settle it, hand it to reconciliation
+            tx.status = MpesaTxStatus.FAILED
+            tx.error_message = result_desc = f"Amount mismatch: requested {int(tx.amount)}, callback {paid}"
+            log_status = IntegrationLogStatus.FAILED
+            from app.services import reliability_service as rel
+            await rel.record_isolated("mpesa_callback", f"mpesa-amount:{checkout_id}", kind="UNKNOWN_OUTCOME", provider="mpesa",
+                                      reference_type="checkout_request", reference_id=checkout_id, error=result_desc,
+                                      error_code="amount_mismatch", payload={"requested": str(tx.amount), "paid": str(paid)})
     else:
         tx.status = MpesaTxStatus.FAILED
         tx.error_message = result_desc
@@ -408,7 +439,7 @@ async def handle_callback(
         request_payload=payload,
         response_payload={"result_code": result_code, "receipt": tx.mpesa_receipt_number},
         status=log_status,
-        error_message=result_desc if result_code != 0 else None,
+        error_message=result_desc if log_status == IntegrationLogStatus.FAILED else None,
         reference=tx.merchant_reference,
         idempotency_key=checkout_id,
     )

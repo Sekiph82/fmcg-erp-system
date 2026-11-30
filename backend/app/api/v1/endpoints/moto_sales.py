@@ -39,6 +39,7 @@ class StkCallbackRequest(BaseModel):
     result_code: str
     result_desc: str
     mpesa_receipt_no: Optional[str] = None
+    amount: Optional[Decimal] = None   # paid amount; else read from the Daraja body in raw
     raw: dict = {}
 
 
@@ -68,6 +69,7 @@ async def stk_callback(payload: StkCallbackRequest, db: AsyncSession = Depends(g
         result_desc=payload.result_desc,
         mpesa_receipt_no=payload.mpesa_receipt_no,
         raw=payload.raw,
+        amount=payload.amount,
     )
     if not result:
         raise _404("M-Pesa payment record")

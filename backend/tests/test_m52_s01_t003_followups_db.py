@@ -262,7 +262,8 @@ async def test_mpesa_tick_resolves_a_pending_push_through_the_simulator_and_a_la
         t.status = MpesaTxStatus.CANCELLED
         await db.commit()
         cb = {"Body": {"stkCallback": {"CheckoutRequestID": ck, "ResultCode": 0, "ResultDesc": "ok",
-                                       "CallbackMetadata": {"Item": [{"Name": "MpesaReceiptNumber", "Value": "SIM123"}]}}}}
+                                       "CallbackMetadata": {"Item": [{"Name": "MpesaReceiptNumber", "Value": "SIM123"},
+                                                                      {"Name": "Amount", "Value": 100}]}}}}
         tx = await mp.handle_callback(db, cb)
         await db.commit()
         assert tx.status == MpesaTxStatus.SUCCESS and tx.mpesa_receipt_number == "SIM123"

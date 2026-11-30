@@ -664,8 +664,8 @@ async def test_rbac_on_card_routes(sim):
 
 # ── M-Pesa payment-link races (M48.S01.T010 audit) ───────────────────────────
 
-def _mpesa_cb(checkout, receipt):
-    item = [{"Name": "MpesaReceiptNumber", "Value": receipt}, {"Name": "Amount", "Value": 1}]
+def _mpesa_cb(checkout, receipt, amount=2500):   # M57.S01.T006: the paid amount must match the push
+    item = [{"Name": "MpesaReceiptNumber", "Value": receipt}, {"Name": "Amount", "Value": amount}]
     return {"Body": {"stkCallback": {"MerchantRequestID": "m", "CheckoutRequestID": checkout, "ResultCode": 0,
                                      "ResultDesc": "ok", "CallbackMetadata": {"Item": item}}}}
 
