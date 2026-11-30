@@ -1,0 +1,102 @@
+{
+ "$def": "packaging_spec_release",
+ "document": {
+  "release_id": "00000000-0000-4000-8000-000000000212",
+  "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+  "packaging_item": {
+   "id": "00000000-0000-4000-8000-000000000006",
+   "code": "PK-JC-5L-HDPE"
+  },
+  "source": {
+   "system": "packlab",
+   "asset_id": "hdpe_jerrycan_5l",
+   "revision_id": "packaging-asset:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "family": "jerrycan",
+  "dimensions": [
+   {
+    "name": "overall_height",
+    "nominal": {
+     "value": "290",
+     "unit": "mm"
+    },
+    "tolerance_plus": {
+     "value": "1.0",
+     "unit": "mm"
+    },
+    "evidence": {
+     "provenance": "designed",
+     "scale_state": "not_applicable"
+    }
+   },
+   {
+    "name": "wall_compression",
+    "nominal": {
+     "value": "350",
+     "unit": "N"
+    },
+    "evidence": {
+     "provenance": "supplier_fact",
+     "scale_state": "not_applicable"
+    }
+   }
+  ],
+  "supplier": {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "code": "SUP-NAIROBI-CHEM"
+  },
+  "nominal_volume": {
+   "value": "5",
+   "unit": "L"
+  },
+  "empty_weight": {
+   "value": "210",
+   "unit": "g"
+  },
+  "artifacts": [
+   {
+    "artifact_id": "00000000-0000-4000-8000-000000000302",
+    "media_type": "image/vnd.dxf",
+    "byte_size": 18234,
+    "content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "file_name": "PK-JC-5L_dieline_rev1.dxf",
+    "kind": "dieline"
+   }
+  ],
+  "content_sha256": "5285018d64ca585286d44aa713ea2c2668dc03feb8358f6d2d0c986e575db4c1",
+  "approval": {
+   "decision": "approved",
+   "approver": {
+    "user_id": "00000000-0000-4000-8000-000000000102",
+    "display_name": "POVU packaging engineer (synthetic)",
+    "role": "packaging_engineer"
+   },
+   "decided_at": "2026-11-30T09:00:00Z",
+   "content_sha256": "5285018d64ca585286d44aa713ea2c2668dc03feb8358f6d2d0c986e575db4c1",
+   "reason": "Designed nominal from the dieline with design-rule tolerances; synthetic fixture"
+  },
+  "released_at": "2026-11-30T09:00:00Z",
+  "materials": [
+   {
+    "material": {
+     "id": "00000000-0000-4000-8000-000000000007",
+     "code": "RM-HDPE-BM"
+    },
+    "component": "body",
+    "mass": {
+     "value": "195",
+     "unit": "g"
+    }
+   }
+  ],
+  "product_contact": true,
+  "sustainability": {
+   "recycled_content_percent": "30",
+   "recyclability_class": "HDPE-2",
+   "mass_per_pack": {
+    "value": "210",
+    "unit": "g"
+   }
+  }
+ }
+}

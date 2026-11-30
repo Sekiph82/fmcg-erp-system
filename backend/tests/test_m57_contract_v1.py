@@ -45,8 +45,7 @@ def _canon_sha(o):
 
 
 @pytest.mark.parametrize("name,keys", [("formula_release", ("product", "source", "basis", "lines")),
-                                       ("formula_release__with_version_digest", ("product", "source", "basis", "lines")),   # 1.1.0
-                                       ("packaging_spec_release", ("packaging_item", "source", "family", "dimensions"))])
+                                       ("formula_release__with_version_digest", ("product", "source", "basis", "lines"))])   # 1.1.0
 def test_release_digest_is_the_canonical_hash_and_bound_to_the_approval(name, keys):
     doc = json.loads((ROOT / "v1" / "fixtures" / "valid" / f"{name}.json").read_text(encoding="utf-8"))
     assert doc["content_sha256"] == _canon_sha({k: doc[k] for k in keys}) == doc["approval"]["content_sha256"]
@@ -56,9 +55,20 @@ def test_release_pin_matches_the_files():
     sys.path.insert(0, str(ROOT))
     import release
     pinned = json.loads((ROOT / "RELEASE.json").read_text(encoding="utf-8"))
-    assert pinned["version"] == "1.1.0" and pinned["content_sha256"] == release.release_hash()
-    assert pinned["previous"][0]["version"] == "1.0.0"                                # the 1.0.0 pin stays referenced
-    assert pinned["previous"][0]["content_sha256"] == "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6"
+    assert pinned["version"] == "1.2.0" and pinned["content_sha256"] == release.release_hash()
+    previous = {p["version"]: p["content_sha256"] for p in pinned["previous"]}          # earlier pins stay referenced
+    assert previous["1.0.0"] == "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6"
+    assert previous["1.1.0"] == "ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c"
+
+
+@pytest.mark.parametrize("name", ["packaging_spec_release", "packaging_spec_release__designed_jerrycan"])
+def test_packaging_digest_covers_every_spec_defining_field(name):   # 1.2.0 rule (PackLab PL-0507)
+    doc = json.loads((ROOT / "v1" / "fixtures" / "valid" / f"{name}.json").read_text(encoding="utf-8"))
+    body = {k: v for k, v in doc.items() if k not in ("release_id", "released_at", "approval", "content_sha256")}
+    body["artifacts"] = sorted(a["content_sha256"] for a in body.get("artifacts", []))
+    assert doc["content_sha256"] == _canon_sha(body) == doc["approval"]["content_sha256"]
+    changed = {**body, "empty_weight": {"value": "99", "unit": "g"}}                     # a weight change changes the digest
+    assert _canon_sha(changed) != doc["content_sha256"]
 
 
 def test_1_0_0_payload_stays_valid_and_the_1_1_field_is_optional():

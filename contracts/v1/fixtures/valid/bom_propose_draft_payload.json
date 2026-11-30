@@ -1,0 +1,42 @@
+{
+ "bom_kind": "packaging",
+ "parent": {
+  "id": "00000000-0000-4000-8000-000000000001",
+  "code": "POVU-DW-500"
+ },
+ "basis": {
+  "value": "1",
+  "unit": "pcs"
+ },
+ "lines": [
+  {
+   "line_no": 1,
+   "item_kind": "packaging_item",
+   "item": {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "code": "PK-BTL-500-PET"
+   },
+   "quantity": {
+    "value": "1",
+    "unit": "pcs"
+   },
+   "scrap_percent": "0.5"
+  },
+  {
+   "line_no": 2,
+   "item_kind": "packaging_item",
+   "item": {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "code": "PK-CAP-28"
+   },
+   "quantity": {
+    "value": "1",
+    "unit": "pcs"
+   }
+  }
+ ],
+ "source": {
+  "system": "packlab",
+  "revision_id": "packaging-asset:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+ }
+}

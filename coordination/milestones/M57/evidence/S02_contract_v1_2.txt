@@ -1,0 +1,6 @@
+# Contract 1.2.0 self-test and release check
+
+## output
+.................................                                        [100%]
+33 passed in 1.73s
+e031a588e6ec0ffa5c11a3a072502b736c49c2ea55693c1ce6219b9fe478efc3

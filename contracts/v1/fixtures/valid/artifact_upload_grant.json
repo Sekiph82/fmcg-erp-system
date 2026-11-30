@@ -1,0 +1,6 @@
+{
+ "artifact_id": "00000000-0000-4000-8000-000000000302",
+ "upload_url": "https://erp.povu-demo.example.com/api/v1/artifacts/upload/00000000-0000-4000-8000-000000000302?sig=synthetic",
+ "expires_at": "2026-11-30T09:15:00Z",
+ "already_stored": false
+}
