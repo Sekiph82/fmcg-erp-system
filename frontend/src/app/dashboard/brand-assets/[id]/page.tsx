@@ -26,7 +26,6 @@ export default function BrandAssetDetailPage() {
   const { id } = useParams() as { id: string };
   const [asset, setAsset] = useState<Asset | null>(null);
   const [loading, setLoading] = useState(true);
-  const [approver, setApprover] = useState("");
   const [approving, setApproving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,13 +36,17 @@ export default function BrandAssetDetailPage() {
   useEffect(() => { if (id) load(); }, [id]);
 
   const approveStage = async (stageId: string, action: "approve" | "reject") => {
-    if (!approver.trim()) { setError(tx("Enter approver name first.")); return; }
     setApproving(stageId);
-    try {
-      await apiFetch(`/api/v1/brand-assets/${id}/stages/${stageId}/${action}`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ approved_by: approver }),
+    setError(null);
+    try {   // the decision is recorded under the signed-in user (M57.S01.T018); a refusal (wrong stage right, 403) is shown
+      const r = await apiFetch(`/api/v1/brand-assets/${id}/stages/${stageId}/${action}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
       });
+      if (!r.ok) {
+        const body = await r.json().catch(() => ({}));
+        const d = body?.detail;
+        setError(typeof d === "string" ? tx(d) : d?.detail ?? d?.message ?? `${tx("Request failed")} (${r.status})`);
+      }
       load();
     } catch (e) { setError(String(e)); }
     setApproving(null);
@@ -126,13 +129,6 @@ export default function BrandAssetDetailPage() {
         </div>
       </div>
 
-      {/* Approver input */}
-      <div className="flex items-center gap-3">
-        <label className="text-xs text-gray-500">{tx("Your Name (for approvals):")}</label>
-        <input type="text" value={approver} onChange={(e) => setApprover(e.target.value)} placeholder={tx("e.g. QA Manager")}
-          className="border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 w-48" />
-      </div>
-
       {/* Approval pipeline */}
       <div className="bg-white border rounded-lg shadow-sm overflow-hidden">
         <div className="px-4 py-3 border-b bg-gray-50 flex items-center justify-between">
@@ -151,11 +147,11 @@ export default function BrandAssetDetailPage() {
               <span className={`text-xs rounded-full px-2 py-0.5 font-medium ${STAGE_COLOR[s.status] ?? "bg-gray-100 text-gray-500"}`}>{s.status}</span>
               {s.status === "PENDING" && (
                 <div className="flex gap-2">
-                  <button onClick={() => approveStage(s.id, "approve")} disabled={approving === s.id || !approver.trim()}
+                  <button onClick={() => approveStage(s.id, "approve")} disabled={approving === s.id}
                     className="text-xs bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded disabled:opacity-50">
                     {approving === s.id ? "…" : tx("Approve")}
                   </button>
-                  <button onClick={() => approveStage(s.id, "reject")} disabled={approving === s.id || !approver.trim()}
+                  <button onClick={() => approveStage(s.id, "reject")} disabled={approving === s.id}
                     className="text-xs border border-red-300 text-red-600 px-3 py-1 rounded hover:bg-red-50 disabled:opacity-50">
                     {tx("Reject")}
                   </button>

@@ -263,8 +263,8 @@ export const imApi = {
     apiClient.post<MatchHeaderOut>(`${BASE}/${id}/reject`, { expected_run_at, justification }).then((r) => r.data),
 
   // Duplicates
-  resolveDuplicate: (dupId: string, resolved_by: string, resolution_notes: string) =>
-    apiClient.post<DuplicateLog>(`${BASE}/duplicate-suspicions/${dupId}/resolve`, { resolved_by, resolution_notes }).then((r) => r.data),
+  resolveDuplicate: (dupId: string, resolution_notes: string) =>
+    apiClient.post<DuplicateLog>(`${BASE}/duplicate-suspicions/${dupId}/resolve`, { resolution_notes }).then((r) => r.data),
 
   // Tolerance rules
   listToleranceRules: (active_only = false) =>

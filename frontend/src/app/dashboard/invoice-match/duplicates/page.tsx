@@ -12,7 +12,6 @@ const RISK_COLOR: Record<DuplicateRisk, string> = {
 
 export default function DuplicatesPage() {
   const qc = useQueryClient();
-  const [resolver, setResolver] = useState("");
   const [notes, setNotes] = useState<Record<string, string>>({});
 
   const { data = [], isLoading } = useQuery<DuplicateLog[]>({
@@ -22,7 +21,7 @@ export default function DuplicatesPage() {
 
   const resolve = useMutation({
     mutationFn: ({ id }: { id: string }) =>
-      imApi.resolveDuplicate(id, resolver, notes[id] ?? ""),
+      imApi.resolveDuplicate(id, notes[id] ?? ""),   // resolved_by is the signed-in user (M57.S01.T018)
     onSuccess: () => qc.invalidateQueries({ queryKey: ["im-duplicates"] }),
   });
 
@@ -36,15 +35,6 @@ export default function DuplicatesPage() {
         <span className={`text-lg font-bold ${data.length > 0 ? "text-red-600" : "text-green-600"}`}>
           {data.length} {tx("unresolved")}
         </span>
-      </div>
-
-      <div className="flex gap-2 items-end">
-        <div>
-          <label className="block text-xs text-gray-500 mb-1">{tx("Resolver Name")}</label>
-          <input className="border rounded-lg px-3 py-1.5 text-sm w-48"
-            placeholder={tx("Your name")}
-            value={resolver} onChange={(e) => setResolver(e.target.value)} />
-        </div>
       </div>
 
       {isLoading ? (
@@ -90,7 +80,7 @@ export default function DuplicatesPage() {
                     />
                     <button
                       onClick={() => resolve.mutate({ id: dup.id })}
-                      disabled={!resolver || resolve.isPending}
+                      disabled={resolve.isPending}
                       className="px-3 py-1.5 text-xs bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
                     >
                       {tx("Mark Resolved")}

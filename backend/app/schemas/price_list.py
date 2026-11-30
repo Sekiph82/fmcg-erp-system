@@ -220,13 +220,13 @@ class PLDiscountRuleOut(BaseModel):
 # ── Approval ───────────────────────────────────────────────────────────────────
 
 class PLApprovalSubmit(BaseModel):
-    submitted_by: str
+    submitted_by: Optional[str] = None   # ignored: the signed-in user is recorded (M57.S01.T018)
     notes: Optional[str] = None
 
 
 class PLApprovalReview(BaseModel):
     action: PLApprovalAction
-    reviewed_by: str
+    reviewed_by: Optional[str] = None    # ignored: the signed-in user is recorded (M57.S01.T018)
     notes: Optional[str] = None
 
 

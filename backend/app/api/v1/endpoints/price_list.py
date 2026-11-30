@@ -5,6 +5,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.access_control import require_any_permission
+from app.core.deps import get_current_user
 from app.db.session import get_db
 from app.schemas.price_list import (
     PLHeaderCreate, PLHeaderUpdate, PLHeaderOut,
@@ -37,7 +39,8 @@ async def list_headers(
 
 
 @router.post("/", response_model=PLHeaderOut)
-async def create_header(payload: PLHeaderCreate, db: AsyncSession = Depends(get_db)):
+async def create_header(payload: PLHeaderCreate, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    payload.created_by = current_user.username   # M57.S01.T018: not typed text
     hdr = await svc.create_header(db, payload)
     await db.commit()
     await db.refresh(hdr)
@@ -72,8 +75,15 @@ async def update_header(
     return hdr
 
 
+def _actor(user) -> str:
+    """M57.S01.T018: approval identities are the signed-in user's username, never typed text (G30 finding)."""
+    return user.username
+
+
 @router.post("/{header_id:uuid}/submit", response_model=PLHeaderOut)
-async def submit_for_approval(header_id: uuid.UUID, payload: PLApprovalSubmit, db: AsyncSession = Depends(get_db)):
+async def submit_for_approval(header_id: uuid.UUID, payload: PLApprovalSubmit, db: AsyncSession = Depends(get_db),
+                              current_user=Depends(get_current_user)):
+    payload.submitted_by = _actor(current_user)
     hdr = await svc.submit_for_approval(db, header_id, payload)
     if not hdr:
         raise HTTPException(status_code=400, detail="Cannot submit: not found or not in DRAFT")
@@ -83,7 +93,10 @@ async def submit_for_approval(header_id: uuid.UUID, payload: PLApprovalSubmit, d
 
 
 @router.post("/{header_id:uuid}/approve", response_model=PLHeaderOut)
-async def review_approval(header_id: uuid.UUID, payload: PLApprovalReview, db: AsyncSession = Depends(get_db)):
+async def review_approval(header_id: uuid.UUID, payload: PLApprovalReview, db: AsyncSession = Depends(get_db),
+                          current_user=Depends(require_any_permission(("pricing.approve", "sales.approve")))):
+    """Only an UNDER_REVIEW list, by a holder of pricing.approve or sales.approve who did not submit it (four eyes)."""
+    payload.reviewed_by = _actor(current_user)
     hdr = await svc.review_approval(db, header_id, payload)
     if not hdr:
         raise HTTPException(status_code=404, detail="Price list not found")
@@ -93,18 +106,18 @@ async def review_approval(header_id: uuid.UUID, payload: PLApprovalReview, db: A
 
 
 @router.post("/{header_id:uuid}/activate", response_model=PLHeaderOut)
-async def activate(header_id: uuid.UUID, activated_by: str = Query("system"), db: AsyncSession = Depends(get_db)):
-    hdr = await svc.activate_header(db, header_id, activated_by=activated_by)
+async def activate(header_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    hdr = await svc.activate_header(db, header_id, activated_by=_actor(current_user))
     if not hdr:
-        raise HTTPException(status_code=400, detail="Cannot activate: not found or not in APPROVED/DRAFT state")
+        raise HTTPException(status_code=400, detail="Cannot activate: not found or not APPROVED")
     await db.commit()
     await db.refresh(hdr)
     return hdr
 
 
 @router.post("/{header_id:uuid}/archive", response_model=PLHeaderOut)
-async def archive(header_id: uuid.UUID, archived_by: str = Query("system"), db: AsyncSession = Depends(get_db)):
-    hdr = await svc.archive_header(db, header_id, archived_by=archived_by)
+async def archive(header_id: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    hdr = await svc.archive_header(db, header_id, archived_by=_actor(current_user))
     if not hdr:
         raise HTTPException(status_code=404, detail="Price list not found")
     await db.commit()

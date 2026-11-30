@@ -26,6 +26,10 @@ async def _list(db, model, skip=0, limit=50, include_inactive=False):
     query = select(model)
     if not include_inactive:
         query = query.where(model.is_active.is_(True))
+    # M57.S01.T018 (G30 finding): without ORDER BY, PostgreSQL may return pages in any order (rows repeated or skipped between
+    # pages). Business key first, id as the unique tie-breaker.
+    key = next((getattr(model, c) for c in ("code", "sku", "name") if hasattr(model, c)), None)
+    query = query.order_by(*([key] if key is not None else []), model.id)
     result = await db.execute(query.offset(skip).limit(limit))
     return list(result.scalars().all())
 

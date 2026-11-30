@@ -6,6 +6,15 @@ async function r<T>(res: Response): Promise<T> {
   return res.json();
 }
 
+/** The API's refusal text from an error thrown by r() (e.g. "You submitted this price list; ..."). */
+export function plErrorText(e: unknown): string {
+  const raw = e instanceof Error ? e.message : String(e);
+  try {
+    const d = JSON.parse(raw)?.detail;
+    return typeof d === "string" ? d : d?.detail ?? d?.message ?? raw;
+  } catch { return raw; }
+}
+
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 export type PLType = "STANDARD" | "WHOLESALE" | "RETAIL" | "EXPORT" | "DISTRIBUTOR" | "MODERN_TRADE" | "CUSTOMER_SPECIFIC" | "PROMO" | "CUSTOM";
@@ -222,14 +231,15 @@ export const plApi = {
   getHeader: (id: string) => apiFetch(`${BASE}/${id}`).then(r<PLHeader>),
   updateHeader: (id: string, body: Partial<PLHeader>, updatedBy = "admin") =>
     put(`${BASE}/${id}?updated_by=${encodeURIComponent(updatedBy)}`, body).then(r<PLHeader>),
-  submitForApproval: (id: string, submitted_by: string) =>
-    post(`${BASE}/${id}/submit`, { submitted_by }).then(r<PLHeader>),
-  reviewApproval: (id: string, action: PLApprovalAction, reviewed_by: string, notes?: string) =>
-    post(`${BASE}/${id}/approve`, { action, reviewed_by, notes }).then(r<PLHeader>),
-  activate: (id: string, activatedBy = "admin") =>
-    post(`${BASE}/${id}/activate?activated_by=${encodeURIComponent(activatedBy)}`, {}).then(r<PLHeader>),
-  archive: (id: string, archivedBy = "admin") =>
-    post(`${BASE}/${id}/archive?archived_by=${encodeURIComponent(archivedBy)}`, {}).then(r<PLHeader>),
+  // M57.S01.T018: submitter, reviewer, activator and archiver are the signed-in user (server side), never typed names
+  submitForApproval: (id: string) =>
+    post(`${BASE}/${id}/submit`, {}).then(r<PLHeader>),
+  reviewApproval: (id: string, action: PLApprovalAction, notes?: string) =>
+    post(`${BASE}/${id}/approve`, { action, notes }).then(r<PLHeader>),
+  activate: (id: string) =>
+    post(`${BASE}/${id}/activate`, {}).then(r<PLHeader>),
+  archive: (id: string) =>
+    post(`${BASE}/${id}/archive`, {}).then(r<PLHeader>),
   pendingApproval: () => apiFetch(`${BASE}/pending-approval`).then(r<PLHeader[]>),
   getHistory: (id: string) => apiFetch(`${BASE}/${id}/history`).then(r<PLChangeHistory[]>),
   getApprovals: (id: string) => apiFetch(`${BASE}/${id}/approvals`).then(r<PLApproval[]>),

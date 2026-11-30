@@ -3,7 +3,7 @@ import { EntityPicker } from "@/components/EntityPicker";
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import {
-  plApi, PLHeader, PLLine, PLTier, PLAssignment, PLChangeHistory, PLApproval,
+  plApi, plErrorText, PLHeader, PLLine, PLTier, PLAssignment, PLChangeHistory, PLApproval,
   PL_STATUS_COLORS, PL_TYPE_COLORS, PLStatus,
 } from "@/lib/price_list";
 import { tx } from "@/lib/i18n/core";
@@ -26,8 +26,7 @@ export default function PLDetail() {
   const [lineForm, setLineForm] = useState({ product_id: "", uom: "KG", base_price: "", minimum_price: "", currency: "KES" });
   const [tierForm, setTierForm] = useState({ min_qty: "", max_qty: "", unit_price: "", discount_pct: "" });
   const [asnForm, setAsnForm] = useState({ customer_id: "", channel: "", region: "", valid_from: "", priority_rank: 50 });
-  const [submitter, setSubmitter] = useState("");
-  const [reviewer, setReviewer] = useState("");
+  const [actionError, setActionError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
@@ -85,29 +84,18 @@ export default function PLDetail() {
     setSaving(false);
   };
 
-  const submitApproval = async () => {
-    if (!submitter) return;
+  const run = async (step: () => Promise<PLHeader>) => {   // the server records the signed-in user and may refuse (four eyes)
     setSaving(true);
-    const updated = await plApi.submitForApproval(id, submitter);
-    setHdr(updated);
+    setActionError(null);
+    try {
+      setHdr(await step());
+      load();
+    } catch (e) { setActionError(tx(plErrorText(e))); }
     setSaving(false);
   };
-
-  const reviewApproval = async (action: "APPROVED" | "REJECTED") => {
-    if (!reviewer) return;
-    setSaving(true);
-    const updated = await plApi.reviewApproval(id, action, reviewer);
-    setHdr(updated);
-    load();
-    setSaving(false);
-  };
-
-  const activate = async () => {
-    setSaving(true);
-    const updated = await plApi.activate(id);
-    setHdr(updated);
-    setSaving(false);
-  };
+  const submitApproval = () => run(() => plApi.submitForApproval(id));
+  const reviewApproval = (action: "APPROVED" | "REJECTED") => run(() => plApi.reviewApproval(id, action));
+  const activate = () => run(() => plApi.activate(id));
 
   if (!hdr) return <div className="p-6 text-gray-400">{tx("Loading…")}</div>;
 
@@ -141,17 +129,13 @@ export default function PLDetail() {
         <div className="flex gap-2">
           {hdr.status === "DRAFT" && (
             <div className="flex items-center gap-2">
-              <input value={submitter} onChange={(e) => setSubmitter(e.target.value)}
-                placeholder={tx("Your name")} className="border border-gray-300 rounded-lg px-2 py-1.5 text-xs w-28" />
               <button onClick={submitApproval} disabled={saving}
                 className="px-3 py-1.5 bg-yellow-500 text-white rounded-lg text-xs font-medium">{tx("Submit")}</button>
             </div>
           )}
           {hdr.status === "UNDER_REVIEW" && (
             <div className="flex items-center gap-2">
-              <input value={reviewer} onChange={(e) => setReviewer(e.target.value)}
-                placeholder={tx("Reviewer name")} className="border border-gray-300 rounded-lg px-2 py-1.5 text-xs w-28" />
-              <button onClick={() => reviewApproval("APPROVED")} className="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-medium">{tx("Approve")}</button>
+              <button onClick={() => reviewApproval("APPROVED")} disabled={saving} className="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-medium">{tx("Approve")}</button>
               <button onClick={() => reviewApproval("REJECTED")} className="px-3 py-1.5 bg-red-500 text-white rounded-lg text-xs font-medium">{tx("Reject")}</button>
             </div>
           )}
@@ -159,10 +143,12 @@ export default function PLDetail() {
             <button onClick={activate} disabled={saving} className="px-3 py-1.5 bg-green-600 text-white rounded-lg text-xs font-medium">{tx("Activate")}</button>
           )}
           {hdr.status === "ACTIVE" && (
-            <button onClick={() => plApi.archive(id).then(setHdr)} className="px-3 py-1.5 bg-gray-500 text-white rounded-lg text-xs font-medium">{tx("Archive")}</button>
+            <button onClick={() => run(() => plApi.archive(id))} className="px-3 py-1.5 bg-gray-500 text-white rounded-lg text-xs font-medium">{tx("Archive")}</button>
           )}
         </div>
       </div>
+
+      {actionError && <p role="alert" className="text-sm text-red-600">{actionError}</p>}
 
       {/* Tabs */}
       <div className="flex gap-1 border-b border-gray-200">

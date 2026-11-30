@@ -1,13 +1,13 @@
 "use client";
 import { useState, useEffect } from "react";
-import { plApi, PLHeader, PL_TYPE_COLORS } from "@/lib/price_list";
+import { plApi, plErrorText, PLHeader, PL_TYPE_COLORS } from "@/lib/price_list";
 import { tx } from "@/lib/i18n/core";
 
 export default function ApprovalQueue() {
   const [pending, setPending] = useState<PLHeader[]>([]);
   const [loading, setLoading] = useState(true);
   const [reviewId, setReviewId] = useState<string | null>(null);
-  const [reviewer, setReviewer] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -19,14 +19,15 @@ export default function ApprovalQueue() {
   useEffect(() => { load(); }, []);
 
   const act = async (id: string, action: "APPROVED" | "REJECTED") => {
-    if (!reviewer) { alert(tx("Enter reviewer name")); return; }
     setSaving(true);
-    await plApi.reviewApproval(id, action, reviewer, notes);
-    setReviewId(null);
-    setReviewer("");
-    setNotes("");
+    setError(null);
+    try {
+      await plApi.reviewApproval(id, action, notes);
+      setReviewId(null);
+      setNotes("");
+      load();
+    } catch (e) { setError(tx(plErrorText(e))); }
     setSaving(false);
-    load();
   };
 
   return (
@@ -69,11 +70,7 @@ export default function ApprovalQueue() {
 
             {reviewId === hdr.id && (
               <div className="mt-4 pt-4 border-t border-gray-100 space-y-3">
-                <div>
-                  <label className="text-xs font-medium text-gray-700">{tx("Reviewer Name")}</label>
-                  <input value={reviewer} onChange={(e) => setReviewer(e.target.value)}
-                    className="mt-1 w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder={tx("Your name")} />
-                </div>
+                {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
                 <div>
                   <label className="text-xs font-medium text-gray-700">{tx("Notes (optional)")}</label>
                   <textarea value={notes} onChange={(e) => setNotes(e.target.value)}

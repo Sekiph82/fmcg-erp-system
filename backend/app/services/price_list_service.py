@@ -8,6 +8,7 @@ from typing import Optional, List
 
 from sqlalchemy import select, func, and_, or_
 from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import HTTPException
 
 from app.models.price_list import (
     PLHeader, PLLine, PLTier, PLAssignment, PLDiscountRule,
@@ -138,6 +139,13 @@ async def review_approval(db: AsyncSession, header_id: uuid.UUID, payload: PLApp
     hdr = await get_header(db, header_id)
     if not hdr:
         return None
+    if hdr.status != PLStatus.UNDER_REVIEW:
+        raise HTTPException(status_code=409, detail="Only a price list under review can be approved or rejected.")
+    submitter = (await db.execute(select(PLApproval.submitted_by).where(
+        PLApproval.header_id == header_id, PLApproval.action == PLApprovalAction.SUBMITTED)
+        .order_by(PLApproval.created_at.desc()).limit(1))).scalar()
+    if submitter and submitter == payload.reviewed_by:
+        raise HTTPException(status_code=403, detail="You submitted this price list; another approver must review it.")
     if payload.action == PLApprovalAction.APPROVED:
         hdr.status = PLStatus.APPROVED
         hdr.approved_by = payload.reviewed_by
@@ -161,7 +169,7 @@ async def review_approval(db: AsyncSession, header_id: uuid.UUID, payload: PLApp
 
 async def activate_header(db: AsyncSession, header_id: uuid.UUID, activated_by: str = "system") -> Optional[PLHeader]:
     hdr = await get_header(db, header_id)
-    if not hdr or hdr.status not in (PLStatus.APPROVED, PLStatus.DRAFT):
+    if not hdr or hdr.status != PLStatus.APPROVED:   # M57.S01.T018: a draft no longer goes live without review
         return None
     hdr.status = PLStatus.ACTIVE
     _log_change(db, header_id, PLChangeType.STATUS_CHANGE, activated_by, new_value={"status": PLStatus.ACTIVE})

@@ -1,0 +1,103 @@
+# M57.S01.T018 tests (own disposable PG 36432; no-DB suite; frontend). The two psql ERROR lines are the runner refusing a file name that does not exist, not tests.
+
+## DB files covering price lists, brand assets, master lists, BOM governance, approval inbox
+== tests/test_m03_master_duplicate_detection.py (fmcg_m03_t001_5531a6cde7fb4546aba3)
+....                                                                     [100%]
+4 passed in 9.34s
+== tests/test_m03_master_lifecycle.py (fmcg_m03_t002_173ca02740074db9b236)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 9.67s
+== tests/test_m03_master_referential_integrity.py (fmcg_m03_t005_314558d27b99401ea6fa)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 10.40s
+== tests/test_m20_auth_transaction_boundary.py (fmcg_test_m20_auth_transactio_1d139524ca394751a316cd7e)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 2 warnings in 10.57s
+== tests/test_m40_s02_t001_approval_inbox_db.py (fmcg_m40_s02_t001_4b074f2b0f144886899e08b2)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 93 warnings in 41.77s
+== tests/test_m47_s01_t009_sales_depth.py (fmcg_test_m47_s01_t009_sales__6cc71cc9b79146f09d824c99)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 81 warnings in 45.57s
+== tests/test_m57_artwork_stage_rbac.py (fmcg_test_m57_artwork_stage_r_c7e38ee4076e4368a3114ee1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 87 warnings in 35.60s
+== tests/test_m57_bom_governance.py (fmcg_test_m57_bom_governance_d93042e085e04fa7a8fc0dc8)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 36.72s
+== tests/test_m57_g30_carryover.py (m48scan80935dbc75ff4b2cbad3ddc6)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 34.19s
+Traceback (most recent call last):
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\m57\dbname.py", line 3, in <module>
+    src = open(sys.argv[1], encoding="utf-8").read()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'tests/test_m09_s01_t001_bom_db.py'
+ERROR:  syntax error at end of input
+LINE 1: create database  template m57c_tmpl
+                                           ^
+grep: tests/test_m09_s01_t001_bom_db.py: No such file or directory
+== tests/test_m09_s01_t001_bom_db.py ()
+
+
+no tests ran in 0.00s
+ERROR:  syntax error at or near "with"
+LINE 1: drop database  with (force)
+                       ^
+
+## backend no-DB suite (card-payment file deselected: port 25432 guard)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2346 passed, 961 skipped, 10 deselected, 10137 warnings in 204.97s (0:03:24)
+
+## tsc
+tsc exit=0
+
+## eslint changed files (2 pre-existing exhaustive-deps warnings)
+
+C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\frontend\src\app\dashboard\brand-assets\[id]\page.tsx
+  36:40  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\frontend\src\app\dashboard\price-lists\[id]\page.tsx
+  51:32  warning  React Hook useEffect has a missing dependency: 'load'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 2 problems (0 errors, 2 warnings)
+
+eslint exit=0
+
+## i18n unit
+✔ missing-key report is empty for customer screens (2509.7619ms)
+✔ number, money and date formats follow the locale (21.0021ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (1496.6824ms)
+✔ the option scanner flags the unsafe patterns (1.7531ms)
+✔ the codemod is idempotent and leaves option text alone (1806.7528ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6154.0777
+
+## next build (route table omitted)
+├ ○ /unsubscribe
+├ ƒ /v/[token]
+├ ○ /verify-email
+└ ƒ /verify/[token]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit=0

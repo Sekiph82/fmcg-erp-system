@@ -11,6 +11,7 @@ import {
 } from "@/lib/bom";
 import { PermissionGuard, RequirePermission } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
+import { extractApiError } from "@/lib/inventory";
 
 const TABS = ["Overview", "Formula", "Yield", "AI Recs"] as const;
 type Tab = typeof TABS[number];
@@ -121,6 +122,9 @@ export default function BOMDetailPage() {
   if (!bom) return <div className="p-8 text-center text-red-400">{tx("BOM not found.")}</div>;
 
   const nextAction = LIFECYCLE_NEXT[bom.lifecycle];
+  // M57.S01.T001/T018: only a DRAFT or UNDER_REVIEW version is editable; a frozen version changes through Clone -> new version
+  const editable = bom.lifecycle === "DRAFT" || bom.lifecycle === "UNDER_REVIEW";
+  const failed = [advance, addLine, updateLine, deleteLine].find((m) => m.isError);
   const lifecyclePermission =
     bom.lifecycle === "UNDER_REVIEW" ? "bom.approve" :
     bom.lifecycle === "APPROVED" ? "bom.release" :
@@ -144,6 +148,7 @@ export default function BOMDetailPage() {
             {bom.is_default && <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">{tx("Default")}</span>}
             <span className="text-xs text-gray-400">{tx("v")}{bom.version_no}</span>
           </div>
+          {failed && <p role="alert" className="mt-2 text-sm text-red-600">{tx(extractApiError(failed.error))}</p>}
         </div>
         <div className="flex items-center gap-2 flex-wrap justify-end">
           <a href={`/dashboard/bom/${id}/explode`} className="px-3 py-1.5 text-xs border rounded-lg text-gray-600 hover:bg-gray-50">{tx("Explode")}</a>
@@ -276,9 +281,9 @@ export default function BOMDetailPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-500">{bom.lines?.length ?? 0} {tx("component lines")}</p>
-            <PermissionGuard permission="bom.edit">
+            {editable && <PermissionGuard permission="bom.edit">
               <button onClick={() => { setLineForm(emptyLine); setShowAddLine(true); }} className="px-3 py-1.5 text-xs bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">{tx("+ Add Line")}</button>
-            </PermissionGuard>
+            </PermissionGuard>}
           </div>
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto">
             <table className="w-full text-xs">
@@ -344,14 +349,14 @@ export default function BOMDetailPage() {
                       </td>
                       <td className="px-3 py-2 text-right">{line.extended_cost ? fmtKES(Number(line.extended_cost)) : "—"}</td>
                       <td className="px-3 py-2">
-                        <div className="flex gap-2">
+                        {editable && <div className="flex gap-2">
                           <PermissionGuard permission="bom.edit">
                             <button onClick={() => { setLineForm(line); setEditLineId(line.id); }} className="text-xs text-blue-600 hover:underline">{tx("Edit")}</button>
                           </PermissionGuard>
                           <PermissionGuard permission="bom.delete">
                             <button onClick={() => { if (confirm(tx("Delete this line?"))) deleteLine.mutate(line.id); }} className="text-xs text-red-400 hover:text-red-600 hover:underline">{tx("Del")}</button>
                           </PermissionGuard>
-                        </div>
+                        </div>}
                       </td>
                     </tr>
                   )
