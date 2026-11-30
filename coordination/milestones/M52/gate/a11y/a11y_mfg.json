@@ -1,6 +1,6 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-11-30T00:31:50.549Z",
+ "updated": "2026-11-30T10:11:13.796Z",
  "cells": {
   "MF-1|desktop.en": {
    "status": "PASS",
@@ -17,12 +17,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-j4eb8kd",
+    "3. fill \"Order No *\" = M52-WO-3dn6bai",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2129-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2129-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2334-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2334-03-04T17:00"
    ]
   },
   "MF-2|desktop.en": {
@@ -56,12 +56,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-iqljgxe",
+    "3. fill \"Order No *\" = M52-WO-3knpext",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2662-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2662-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2357-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2357-03-04T17:00"
    ]
   },
   "MF-2|desktop.sw": {
@@ -95,12 +95,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-ixqm0d0",
+    "3. fill \"Order No *\" = M52-WO-3snontd",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2472-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2472-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2213-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2213-03-04T17:00"
    ]
   },
   "MF-2|desktop.tr": {
@@ -134,12 +134,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-j6pgwkx",
+    "3. fill \"Order No *\" = M52-WO-3ftx4ic",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2661-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2661-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2504-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2504-03-04T17:00"
    ]
   },
   "MF-2|mobile.en": {
@@ -173,12 +173,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-iteeson",
+    "3. fill \"Order No *\" = M52-WO-3njso6f",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2635-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2635-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2363-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2363-03-04T17:00"
    ]
   },
   "MF-2|mobile.sw": {
@@ -212,12 +212,12 @@
    "click_log": [
     "1. open /dashboard/production/work-orders",
     "2. click \"+ New Order\"",
-    "3. fill \"Order No *\" = M52-WO-j05o867",
+    "3. fill \"Order No *\" = M52-WO-3ve8yal",
     "4. select \"Product *\" = M52-DS-750 — POVU lemon dish soap 750 ml",
     "5. select \"Recipe (Approved) *\" = POVU lemon dish soap production recipe vM52-A",
     "6. select \"FG Target Warehouse *\" = POVU Demo Main Warehouse",
-    "7. fill \"Scheduled Start *\" = 2899-03-04T08:00",
-    "8. fill \"Scheduled End *\" = 2899-03-04T17:00"
+    "7. fill \"Scheduled Start *\" = 2481-03-04T08:00",
+    "8. fill \"Scheduled End *\" = 2481-03-04T17:00"
    ]
   },
   "MF-2|mobile.tr": {
@@ -234,6 +234,114 @@
    },
    "click_log": [
     "1. open /dashboard/mrp/run"
+   ]
+  },
+  "MF-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "shop_floor_operator",
+   "flow": "Line operator starts and ends a terminal session on the own line",
+   "url": "/dashboard/shop-floor/terminal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/shop-floor/terminal",
+    "2. fill \"Operator name\" = M52 3icnqcx operator",
+    "3. fill \"Line / station (optional)\" = M52-LINE-1"
+   ]
+  },
+  "MF-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "shop_floor_operator",
+   "flow": "Line operator starts and ends a terminal session on the own line",
+   "url": "/dashboard/shop-floor/terminal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/shop-floor/terminal",
+    "2. fill \"Operator name\" = M52 3q9uzrp operator",
+    "3. fill \"Line / station (optional)\" = M52-LINE-1"
+   ]
+  },
+  "MF-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "shop_floor_operator",
+   "flow": "Line operator starts and ends a terminal session on the own line",
+   "url": "/dashboard/shop-floor/terminal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-3/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/shop-floor/terminal",
+    "2. fill \"Operator name\" = M52 3y44vz8 operator",
+    "3. fill \"Line / station (optional)\" = M52-LINE-1"
+   ]
+  },
+  "MF-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "shop_floor_operator",
+   "flow": "Line operator starts and ends a terminal session on the own line",
+   "url": "/dashboard/shop-floor/terminal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/shop-floor/terminal",
+    "2. fill \"Operator name\" = M52 3ighjde operator",
+    "3. fill \"Line / station (optional)\" = M52-LINE-1"
+   ]
+  },
+  "MF-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "shop_floor_operator",
+   "flow": "Line operator starts and ends a terminal session on the own line",
+   "url": "/dashboard/shop-floor/terminal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/shop-floor/terminal",
+    "2. fill \"Operator name\" = M52 3qdm8x7 operator",
+    "3. fill \"Line / station (optional)\" = M52-LINE-1"
+   ]
+  },
+  "MF-3|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "shop_floor_operator",
+   "flow": "Line operator starts and ends a terminal session on the own line",
+   "url": "/dashboard/shop-floor/terminal",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/MF-3/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/shop-floor/terminal",
+    "2. fill \"Operator name\" = M52 3y7dtlo operator",
+    "3. fill \"Line / station (optional)\" = M52-LINE-1"
    ]
   }
  }

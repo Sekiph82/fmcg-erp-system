@@ -10,7 +10,7 @@ import {
 import { MESSAGES, useI18n } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import PartnerChangePassword from "@/components/PartnerChangePassword";
-import { tx } from "@/lib/i18n/core";
+import { tx, enableTx } from "@/lib/i18n/core";
 
 type Tab = "order" | "promotions" | "orders" | "statement" | "claims" | "support" | "feedback" | "points";
 interface ShopPromotion { code: string; name: string; valid_from: string; valid_to: string; only_for_you: boolean; offers: string[] }
@@ -25,6 +25,9 @@ const label = (t: T, group: string, value: string, fallback = value) =>
 const TABS: Tab[] = ["order", "promotions", "orders", "statement", "claims", "support", "feedback", "points"];
 
 export default function PartnerPortal() {
+  // tx() literals (the change-password button and form) stay English until hydration, as in the staff shell; then they follow the locale
+  const [, setTxReady] = useState(false);
+  useEffect(() => { enableTx(); setTxReady(true); }, []);
   const router = useRouter();
   const { t, err } = useI18n();
   const [me, setMe] = useState<PortalMe | null>(null);

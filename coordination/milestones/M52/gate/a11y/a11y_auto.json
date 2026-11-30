@@ -1,13 +1,13 @@
 {
  "category": "4.3 Sales automation",
- "updated": "2026-11-30T00:31:50.548Z",
+ "updated": "2026-11-30T10:11:13.794Z",
  "cells": {
   "SA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "url": "/dashboard/crm/sequences",
+   "url": "/dashboard/crm/leads",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -15,9 +15,12 @@
     "a11y": "shots/SA-1/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 j3h86x4",
-    "3. fill 2 required field(s) with synthetic values"
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 3co8ooo Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 3co8ooo",
+    "5. fill \"Email\" = seq-3co8ooo@example.com",
+    "6. fill 0 required field(s) with synthetic values"
    ]
   },
   "SA-2|desktop.en": {
@@ -34,7 +37,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 j3jde7q"
+    "2. fill \"New workflow name\" = M52 3cqtllw"
    ]
   },
   "SA-3|desktop.en": {
@@ -51,7 +54,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 j3l8i81 round robin",
+    "2. fill \"Rule name\" = M52 3cssde4 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
    ]
@@ -61,7 +64,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "url": "/dashboard/crm/sequences",
+   "url": "/dashboard/crm/leads",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -69,9 +72,12 @@
     "a11y": "shots/SA-1/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 ipfdhkb",
-    "3. fill 2 required field(s) with synthetic values"
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 3jdwxnt Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 3jdwxnt",
+    "5. fill \"Email\" = seq-3jdwxnt@example.com",
+    "6. fill 0 required field(s) with synthetic values"
    ]
   },
   "SA-2|desktop.sw": {
@@ -88,7 +94,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 ipi9o07"
+    "2. fill \"New workflow name\" = M52 3jhqd7s"
    ]
   },
   "SA-3|desktop.sw": {
@@ -105,7 +111,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 ipkh7h3 round robin",
+    "2. fill \"Rule name\" = M52 3jju3xa round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
    ]
@@ -115,7 +121,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "url": "/dashboard/crm/sequences",
+   "url": "/dashboard/crm/leads",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -123,9 +129,12 @@
     "a11y": "shots/SA-1/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 iwrw4sx",
-    "3. fill 2 required field(s) with synthetic values"
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 3re43t0 Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 3re43t0",
+    "5. fill \"Email\" = seq-3re43t0@example.com",
+    "6. fill 0 required field(s) with synthetic values"
    ]
   },
   "SA-2|desktop.tr": {
@@ -142,7 +151,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 iwu89dp"
+    "2. fill \"New workflow name\" = M52 3ri5e0z"
    ]
   },
   "SA-3|desktop.tr": {
@@ -159,7 +168,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 iww6nfk round robin",
+    "2. fill \"Rule name\" = M52 3rkct9p round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
    ]
@@ -169,7 +178,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "url": "/dashboard/crm/sequences",
+   "url": "/dashboard/crm/leads",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -177,9 +186,12 @@
     "a11y": "shots/SA-1/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 j5t2coe",
-    "3. fill 2 required field(s) with synthetic values"
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 3evuggc Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 3evuggc",
+    "5. fill \"Email\" = seq-3evuggc@example.com",
+    "6. fill 0 required field(s) with synthetic values"
    ]
   },
   "SA-2|mobile.en": {
@@ -196,7 +208,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 j5v3sa0"
+    "2. fill \"New workflow name\" = M52 3ey7wtz"
    ]
   },
   "SA-3|mobile.en": {
@@ -213,7 +225,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 j5wxygx round robin",
+    "2. fill \"Rule name\" = M52 3f03g3g round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
    ]
@@ -223,7 +235,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "url": "/dashboard/crm/sequences",
+   "url": "/dashboard/crm/leads",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -231,9 +243,12 @@
     "a11y": "shots/SA-1/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 is8rwn5",
-    "3. fill 2 required field(s) with synthetic values"
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 3ma0g0v Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 3ma0g0v",
+    "5. fill \"Email\" = seq-3ma0g0v@example.com",
+    "6. fill 0 required field(s) with synthetic values"
    ]
   },
   "SA-2|mobile.sw": {
@@ -250,7 +265,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 isc3dw9"
+    "2. fill \"New workflow name\" = M52 3mdwcfs"
    ]
   },
   "SA-3|mobile.sw": {
@@ -267,7 +282,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 ise965c round robin",
+    "2. fill \"Rule name\" = M52 3mgbi3m round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
    ]
@@ -277,7 +292,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "url": "/dashboard/crm/sequences",
+   "url": "/dashboard/crm/leads",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": [],
@@ -285,9 +300,12 @@
     "a11y": "shots/SA-1/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. open /dashboard/crm/sequences",
-    "2. fill \"Sequence name\" = M52 iz7behk",
-    "3. fill 2 required field(s) with synthetic values"
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 3u78i1x Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 3u78i1x",
+    "5. fill \"Email\" = seq-3u78i1x@example.com",
+    "6. fill 0 required field(s) with synthetic values"
    ]
   },
   "SA-2|mobile.tr": {
@@ -304,7 +322,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 iz9k967"
+    "2. fill \"New workflow name\" = M52 3ub0hrv"
    ]
   },
   "SA-3|mobile.tr": {
@@ -321,7 +339,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 izbzdpd round robin",
+    "2. fill \"Rule name\" = M52 3uddvop round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
    ]

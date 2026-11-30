@@ -1,22 +1,22 @@
 {
  "category": "4.11 CPQ / finance",
- "updated": "2026-11-30T01:33:10.671Z",
+ "updated": "2026-11-30T10:48:02.539Z",
  "cells": {
   "FI-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature request created for a quote or contract",
-   "ms": 3042,
+   "ms": 4670,
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-kg68ojh",
-    "4. fill \"Subject\" = Please sign M52 kg68ojh",
+    "3. fill \"Document Reference\" = M52-470tsbq",
+    "4. fill \"Subject\" = Please sign M52 470tsbq",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion",
     "7. click \"Send for Signature\"",
-    "8. backend readback GET /api/v1/esign/requests/59e892b2-a2ff-4673-b0aa-dc7cdbc42c1a contains \"kg68ojh\""
+    "8. backend readback GET /api/v1/esign/requests/809aee55-d226-4b63-b37b-6cb52853a24e contains \"470tsbq\""
    ],
    "xhr": [
     "200 POST /api/v1/esign/requests"
@@ -24,8 +24,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/esign/requests/59e892b2-a2ff-4673-b0aa-dc7cdbc42c1a",
-    "contains": "kg68ojh",
+    "url": "/api/v1/esign/requests/809aee55-d226-4b63-b37b-6cb52853a24e",
+    "contains": "470tsbq",
     "bytes": 1376
    },
    "shots": {
@@ -39,13 +39,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Order created (KES) and listed",
-   "ms": 14151,
+   "ms": 18199,
    "click_log": [
     "1. open /dashboard/sales/orders",
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save|Place\"",
-    "5. backend readback GET /api/v1/sales/orders contains \"kg8m8kz\""
+    "5. backend readback GET /api/v1/sales/orders contains \"474hqqb\""
    ],
    "xhr": [
     "201 POST /api/v1/sales/orders/"
@@ -54,8 +54,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales/orders",
-    "contains": "kg8m8kz",
-    "bytes": 118828
+    "contains": "474hqqb",
+    "bytes": 125063
    },
    "shots": {
     "before": "shots/FI-3/desktop-en-before.jpg",
@@ -68,16 +68,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-signature request created for a quote or contract",
-   "ms": 3469,
+   "ms": 4696,
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-kloa7ej",
-    "4. fill \"Subject\" = Please sign M52 kloa7ej",
+    "3. fill \"Document Reference\" = M52-4cr3o0r",
+    "4. fill \"Subject\" = Please sign M52 4cr3o0r",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion",
     "7. click \"Send for Signature\"",
-    "8. backend readback GET /api/v1/esign/requests/7d0f12f4-0df7-433f-8263-00f14b0111d8 contains \"kloa7ej\""
+    "8. backend readback GET /api/v1/esign/requests/3562a12b-a49f-4ec9-85a6-3fffd3dcf781 contains \"4cr3o0r\""
    ],
    "xhr": [
     "200 POST /api/v1/esign/requests"
@@ -85,8 +85,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/esign/requests/7d0f12f4-0df7-433f-8263-00f14b0111d8",
-    "contains": "kloa7ej",
+    "url": "/api/v1/esign/requests/3562a12b-a49f-4ec9-85a6-3fffd3dcf781",
+    "contains": "4cr3o0r",
     "bytes": 1376
    },
    "shots": {
@@ -100,13 +100,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Order created (KES) and listed",
-   "ms": 14396,
+   "ms": 18179,
    "click_log": [
     "1. open /dashboard/sales/orders",
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save|Place\"",
-    "5. backend readback GET /api/v1/sales/orders contains \"klqzpyq\""
+    "5. backend readback GET /api/v1/sales/orders contains \"4cusmw5\""
    ],
    "xhr": [
     "201 POST /api/v1/sales/orders/"
@@ -115,8 +115,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales/orders",
-    "contains": "klqzpyq",
-    "bytes": 120022
+    "contains": "4cusmw5",
+    "bytes": 125115
    },
    "shots": {
     "before": "shots/FI-3/desktop-sw-before.jpg",
@@ -129,16 +129,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-signature request created for a quote or contract",
-   "ms": 4177,
+   "ms": 4048,
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-kr84rvl",
-    "4. fill \"Subject\" = Please sign M52 kr84rvl",
+    "3. fill \"Document Reference\" = M52-4iteysz",
+    "4. fill \"Subject\" = Please sign M52 4iteysz",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion",
     "7. click \"Send for Signature\"",
-    "8. backend readback GET /api/v1/esign/requests/4a055ca6-52a6-4d9a-a360-4a8dcbcf83b4 contains \"kr84rvl\""
+    "8. backend readback GET /api/v1/esign/requests/b3f86a99-6dce-48ed-8703-3a98777290bb contains \"4iteysz\""
    ],
    "xhr": [
     "200 POST /api/v1/esign/requests"
@@ -146,8 +146,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/esign/requests/4a055ca6-52a6-4d9a-a360-4a8dcbcf83b4",
-    "contains": "kr84rvl",
+    "url": "/api/v1/esign/requests/b3f86a99-6dce-48ed-8703-3a98777290bb",
+    "contains": "4iteysz",
     "bytes": 1376
    },
    "shots": {
@@ -161,13 +161,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Order created (KES) and listed",
-   "ms": 13671,
+   "ms": 17726,
    "click_log": [
     "1. open /dashboard/sales/orders",
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save|Place\"",
-    "5. backend readback GET /api/v1/sales/orders contains \"krbdyv0\""
+    "5. backend readback GET /api/v1/sales/orders contains \"4iwlcny\""
    ],
    "xhr": [
     "201 POST /api/v1/sales/orders/"
@@ -176,8 +176,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales/orders",
-    "contains": "krbdyv0",
-    "bytes": 120072
+    "contains": "4iwlcny",
+    "bytes": 125156
    },
    "shots": {
     "before": "shots/FI-3/desktop-tr-before.jpg",
@@ -190,16 +190,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-signature request created for a quote or contract",
-   "ms": 3037,
+   "ms": 5074,
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-kwqugpw",
-    "4. fill \"Subject\" = Please sign M52 kwqugpw",
+    "3. fill \"Document Reference\" = M52-4ntd7uf",
+    "4. fill \"Subject\" = Please sign M52 4ntd7uf",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion",
     "7. click \"Send for Signature\"",
-    "8. backend readback GET /api/v1/esign/requests/3453e9e7-0e2f-4e36-898d-4ca6feba9649 contains \"kwqugpw\""
+    "8. backend readback GET /api/v1/esign/requests/52aa222f-7007-47cd-beed-c68540c95c63 contains \"4ntd7uf\""
    ],
    "xhr": [
     "200 POST /api/v1/esign/requests"
@@ -207,8 +207,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/esign/requests/3453e9e7-0e2f-4e36-898d-4ca6feba9649",
-    "contains": "kwqugpw",
+    "url": "/api/v1/esign/requests/52aa222f-7007-47cd-beed-c68540c95c63",
+    "contains": "4ntd7uf",
     "bytes": 1376
    },
    "shots": {
@@ -222,13 +222,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Order created (KES) and listed",
-   "ms": 14369,
+   "ms": 21750,
    "click_log": [
     "1. open /dashboard/sales/orders",
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save|Place\"",
-    "5. backend readback GET /api/v1/sales/orders contains \"kwt7v7i\""
+    "5. backend readback GET /api/v1/sales/orders contains \"4nxewbo\""
    ],
    "xhr": [
     "201 POST /api/v1/sales/orders/"
@@ -237,8 +237,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales/orders",
-    "contains": "kwt7v7i",
-    "bytes": 120119
+    "contains": "4nxewbo",
+    "bytes": 125174
    },
    "shots": {
     "before": "shots/FI-3/mobile-en-before.jpg",
@@ -251,16 +251,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-signature request created for a quote or contract",
-   "ms": 3420,
+   "ms": 3746,
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-l28xnjr",
-    "4. fill \"Subject\" = Please sign M52 l28xnjr",
+    "3. fill \"Document Reference\" = M52-4te5bto",
+    "4. fill \"Subject\" = Please sign M52 4te5bto",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion",
     "7. click \"Send for Signature\"",
-    "8. backend readback GET /api/v1/esign/requests/4b208a56-760c-43b8-bfd9-5fb023846ada contains \"l28xnjr\""
+    "8. backend readback GET /api/v1/esign/requests/6020f4fe-0941-4b4b-91d7-c1d81659c67d contains \"4te5bto\""
    ],
    "xhr": [
     "200 POST /api/v1/esign/requests"
@@ -268,8 +268,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/esign/requests/4b208a56-760c-43b8-bfd9-5fb023846ada",
-    "contains": "l28xnjr",
+    "url": "/api/v1/esign/requests/6020f4fe-0941-4b4b-91d7-c1d81659c67d",
+    "contains": "4te5bto",
     "bytes": 1376
    },
    "shots": {
@@ -283,13 +283,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Order created (KES) and listed",
-   "ms": 14100,
+   "ms": 19628,
    "click_log": [
     "1. open /dashboard/sales/orders",
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save|Place\"",
-    "5. backend readback GET /api/v1/sales/orders contains \"l2blsfg\""
+    "5. backend readback GET /api/v1/sales/orders contains \"4th2xgx\""
    ],
    "xhr": [
     "201 POST /api/v1/sales/orders/"
@@ -298,8 +298,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales/orders",
-    "contains": "l2blsfg",
-    "bytes": 120170
+    "contains": "4th2xgx",
+    "bytes": 125135
    },
    "shots": {
     "before": "shots/FI-3/mobile-sw-before.jpg",
@@ -312,16 +312,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-signature request created for a quote or contract",
-   "ms": 3447,
+   "ms": 4154,
    "click_log": [
     "1. open /dashboard/esign",
     "2. click \"+ New Request\"",
-    "3. fill \"Document Reference\" = M52-l7rx6uw",
-    "4. fill \"Subject\" = Please sign M52 l7rx6uw",
+    "3. fill \"Document Reference\" = M52-4yg9as1",
+    "4. fill \"Subject\" = Please sign M52 4yg9as1",
     "5. type \"M52\" in \"Search users by name...\"",
     "6. pick the first suggestion",
     "7. click \"Send for Signature\"",
-    "8. backend readback GET /api/v1/esign/requests/54c2685d-adef-4e3c-ad98-7809ca501068 contains \"l7rx6uw\""
+    "8. backend readback GET /api/v1/esign/requests/0432be4f-fe98-47f8-b356-f93e9405e749 contains \"4yg9as1\""
    ],
    "xhr": [
     "200 POST /api/v1/esign/requests"
@@ -329,8 +329,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/esign/requests/54c2685d-adef-4e3c-ad98-7809ca501068",
-    "contains": "l7rx6uw",
+    "url": "/api/v1/esign/requests/0432be4f-fe98-47f8-b356-f93e9405e749",
+    "contains": "4yg9as1",
     "bytes": 1376
    },
    "shots": {
@@ -344,13 +344,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Order created (KES) and listed",
-   "ms": 14492,
+   "ms": 19518,
    "click_log": [
     "1. open /dashboard/sales/orders",
     "2. click \"+ New Order\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save|Place\"",
-    "5. backend readback GET /api/v1/sales/orders contains \"l7ulyo6\""
+    "5. backend readback GET /api/v1/sales/orders contains \"4yji6ab\""
    ],
    "xhr": [
     "201 POST /api/v1/sales/orders/"
@@ -359,8 +359,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales/orders",
-    "contains": "l7ulyo6",
-    "bytes": 120216
+    "contains": "4yji6ab",
+    "bytes": 125090
    },
    "shots": {
     "before": "shots/FI-3/mobile-tr-before.jpg",

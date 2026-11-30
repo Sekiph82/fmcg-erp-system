@@ -1,20 +1,20 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-11-30T01:33:10.668Z",
+ "updated": "2026-11-30T10:48:02.534Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 4261,
+   "ms": 5148,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 lbopm78 trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list lbopm78, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,albopm78@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blbopm78@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 52jtvyb trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 52jtvyb, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a52jtvyb@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b52jtvyb@povu-demo.example.com,+254711000002\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"lbopm78\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"52jtvyb\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
@@ -25,23 +25,23 @@
     "14. click \"apply\"",
     "15. see text \"is verified\"",
     "16. click \"unverify\"",
-    "17. click \"Delete @ Synthetic POVU test list lbopm78\""
+    "17. click \"Delete @ Synthetic POVU test list 52jtvyb\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "409 POST /api/v1/customer-data/facts/e2b15e20-1334-4ef9-b55a-dd318d06a576/apply",
+    "409 POST /api/v1/customer-data/facts/b1633a33-ec06-414e-aa7c-f20da4d2ff45/apply",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "200 DELETE /api/v1/customer-data/sources/d21938d4-89f0-4d0f-b8f6-d0103ecb5f36"
+    "200 DELETE /api/v1/customer-data/sources/d6730dba-a12c-4d0c-bf07-1c0c2fdf9012"
    ],
    "whitelisted_4xx": [
-    "409 POST /api/v1/customer-data/facts/e2b15e20-1334-4ef9-b55a-dd318d06a576/apply"
+    "409 POST /api/v1/customer-data/facts/b1633a33-ec06-414e-aa7c-f20da4d2ff45/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "lbopm78",
+    "contains": "52jtvyb",
     "bytes": 295
    },
    "shots": {
@@ -55,14 +55,14 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 4341,
+   "ms": 4998,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 lbzdg9d trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list lbzdg9d, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,albzdg9d@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blbzdg9d@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 52x09wo trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 52x09wo, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a52x09wo@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b52x09wo@povu-demo.example.com,+254711000002\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"lbzdg9d\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"52x09wo\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
@@ -73,23 +73,23 @@
     "14. click \"apply\"",
     "15. see text \"is verified\"",
     "16. click \"unverify\"",
-    "17. click \"Delete @ Synthetic POVU test list lbzdg9d\""
+    "17. click \"Delete @ Synthetic POVU test list 52x09wo\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "409 POST /api/v1/customer-data/facts/80f01924-6465-4258-8548-eef27745200c/apply",
+    "409 POST /api/v1/customer-data/facts/a148bc89-0f9c-4ccd-bf3d-009a6c02bea8/apply",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "200 DELETE /api/v1/customer-data/sources/f3a012e3-2012-4048-8da7-d6fc27e09ce5"
+    "200 DELETE /api/v1/customer-data/sources/9d818ebf-9c34-4ce3-bf77-5c5763353131"
    ],
    "whitelisted_4xx": [
-    "409 POST /api/v1/customer-data/facts/80f01924-6465-4258-8548-eef27745200c/apply"
+    "409 POST /api/v1/customer-data/facts/a148bc89-0f9c-4ccd-bf3d-009a6c02bea8/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "lbzdg9d",
+    "contains": "52x09wo",
     "bytes": 295
    },
    "shots": {
@@ -103,14 +103,14 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 4337,
+   "ms": 4943,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 lca7eqo trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list lca7eqo, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,alca7eqo@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blca7eqo@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 53aq7x1 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 53aq7x1, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a53aq7x1@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b53aq7x1@povu-demo.example.com,+254711000002\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"lca7eqo\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"53aq7x1\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
@@ -121,23 +121,23 @@
     "14. click \"apply\"",
     "15. see text \"is verified\"",
     "16. click \"unverify\"",
-    "17. click \"Delete @ Synthetic POVU test list lca7eqo\""
+    "17. click \"Delete @ Synthetic POVU test list 53aq7x1\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "409 POST /api/v1/customer-data/facts/533f3e6c-7532-4747-821f-8c6d77ccf509/apply",
+    "409 POST /api/v1/customer-data/facts/df13e98a-e969-463e-abcf-3b91bc769874/apply",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "200 DELETE /api/v1/customer-data/sources/4d054aa4-288b-49df-b424-4741749f5cd2"
+    "200 DELETE /api/v1/customer-data/sources/e2a0c451-fcd3-4faa-b255-c05db19d1f15"
    ],
    "whitelisted_4xx": [
-    "409 POST /api/v1/customer-data/facts/533f3e6c-7532-4747-821f-8c6d77ccf509/apply"
+    "409 POST /api/v1/customer-data/facts/df13e98a-e969-463e-abcf-3b91bc769874/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "lca7eqo",
+    "contains": "53aq7x1",
     "bytes": 295
    },
    "shots": {
@@ -151,14 +151,14 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 4827,
+   "ms": 4526,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 lckswbq trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list lckswbq, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,alckswbq@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blckswbq@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 53o3t69 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 53o3t69, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a53o3t69@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b53o3t69@povu-demo.example.com,+254711000002\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"lckswbq\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"53o3t69\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
@@ -169,23 +169,23 @@
     "14. click \"apply\"",
     "15. see text \"is verified\"",
     "16. click \"unverify\"",
-    "17. click \"Delete @ Synthetic POVU test list lckswbq\""
+    "17. click \"Delete @ Synthetic POVU test list 53o3t69\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "409 POST /api/v1/customer-data/facts/7c202443-2a3b-4465-b4bb-38fe835cd752/apply",
+    "409 POST /api/v1/customer-data/facts/3933e797-2cae-4eb6-a02e-a55a9636356a/apply",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "200 DELETE /api/v1/customer-data/sources/7a86b1ad-5a86-440d-87f4-510ef4e074c8"
+    "200 DELETE /api/v1/customer-data/sources/5eaab269-f00f-4a83-b411-c267010c8587"
    ],
    "whitelisted_4xx": [
-    "409 POST /api/v1/customer-data/facts/7c202443-2a3b-4465-b4bb-38fe835cd752/apply"
+    "409 POST /api/v1/customer-data/facts/3933e797-2cae-4eb6-a02e-a55a9636356a/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "lckswbq",
+    "contains": "53o3t69",
     "bytes": 295
    },
    "shots": {
@@ -199,14 +199,14 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 4245,
+   "ms": 4645,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 lcvsr2q trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list lcvsr2q, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,alcvsr2q@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,blcvsr2q@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 53zz1f2 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 53zz1f2, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a53zz1f2@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b53zz1f2@povu-demo.example.com,+254711000002\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"lcvsr2q\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"53zz1f2\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
@@ -217,23 +217,23 @@
     "14. click \"apply\"",
     "15. see text \"is verified\"",
     "16. click \"unverify\"",
-    "17. click \"Delete @ Synthetic POVU test list lcvsr2q\""
+    "17. click \"Delete @ Synthetic POVU test list 53zz1f2\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "409 POST /api/v1/customer-data/facts/2289397a-e27a-486e-8cfd-3ae90254568f/apply",
+    "409 POST /api/v1/customer-data/facts/113005fe-d8d9-44d6-8fbd-c90b600db15e/apply",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "200 DELETE /api/v1/customer-data/sources/7aede9ae-9406-42c9-8780-d819353e04ed"
+    "200 DELETE /api/v1/customer-data/sources/1c4ce5b1-6895-4f07-b810-4c7547150af9"
    ],
    "whitelisted_4xx": [
-    "409 POST /api/v1/customer-data/facts/2289397a-e27a-486e-8cfd-3ae90254568f/apply"
+    "409 POST /api/v1/customer-data/facts/113005fe-d8d9-44d6-8fbd-c90b600db15e/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "lcvsr2q",
+    "contains": "53zz1f2",
     "bytes": 295
    },
    "shots": {
@@ -247,14 +247,14 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 4266,
+   "ms": 4798,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 ld6hvpx trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list ld6hvpx, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,ald6hvpx@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bld6hvpx@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 54c38n7 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 54c38n7, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a54c38n7@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b54c38n7@povu-demo.example.com,+254711000002\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"ld6hvpx\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"54c38n7\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
@@ -265,23 +265,23 @@
     "14. click \"apply\"",
     "15. see text \"is verified\"",
     "16. click \"unverify\"",
-    "17. click \"Delete @ Synthetic POVU test list ld6hvpx\""
+    "17. click \"Delete @ Synthetic POVU test list 54c38n7\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "409 POST /api/v1/customer-data/facts/f97054d1-154c-455c-a9fc-037a2c769786/apply",
+    "409 POST /api/v1/customer-data/facts/5df3e055-e721-4b25-8609-629ecc75fdad/apply",
     "200 PUT /api/v1/customer-data/customers/a20bf562-1686-4fca-b645-26d4f72f7a82/verified/phone",
-    "200 DELETE /api/v1/customer-data/sources/9b6c0b4a-2b52-4fdf-b4e4-ca461345a7d8"
+    "200 DELETE /api/v1/customer-data/sources/179309e5-941d-4c43-b875-f87e522b624e"
    ],
    "whitelisted_4xx": [
-    "409 POST /api/v1/customer-data/facts/f97054d1-154c-455c-a9fc-037a2c769786/apply"
+    "409 POST /api/v1/customer-data/facts/5df3e055-e721-4b25-8609-629ecc75fdad/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "ld6hvpx",
+    "contains": "54c38n7",
     "bytes": 295
    },
    "shots": {

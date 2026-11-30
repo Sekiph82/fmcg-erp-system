@@ -169,9 +169,9 @@ class Run {
   constructor(page, env, flow, vpName, locale) {
     this.page = page; this.env = env; this.flow = flow; this.vp = vpName; this.locale = locale;
     this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
-    this.log = []; this.mut = []; this.last = null; this.notes = []; this.shots = {};
+    this.log = []; this.mut = []; this.last = null; this.kept = {}; this.notes = []; this.shots = {};
   }
-  x(s) { return typeof s === "string" ? s.replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 800))) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused)
+  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 800))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12))) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused)
   L(s) { this.log.push(`${this.log.length + 1}. ${s}`); }
   rx(label) {
     const base = this.env.rxVariants(this.x(label), this.locale);
@@ -371,6 +371,15 @@ class Run {
         if (!fs.existsSync(fp)) fs.writeFileSync(fp, FIXTURES[a]());
         await p.locator("input[type=file]").first().setInputFiles(fp); this.L(`upload ${a}`); return;
       }
+      case "clickIn": {   // click button b inside the container a (CSS); waits for it, so a not-yet-rendered action bar is never confused with a look-alike elsewhere
+        const box = p.locator(a).last(); await box.waitFor({ state: "visible", timeout: 12000 });
+        const btn = box.getByRole("button", { name: this.rx(b) }); const t0 = Date.now(); let el = null;
+        while (!el && Date.now() - t0 < 12000) { el = await this.firstVisible(btn, { enabled: true }); if (!el) await sleep(300); }
+        if (!el) throw new Error(`no enabled "${this.x(b)}" button inside ${a}`);
+        await this.doClick(el, this.x(b), c || {}); return;
+      }
+      case "keep": { const id = this.last?.body?.id; if (!id) throw new Error("keep: the last write returned no id"); this.kept[a] = id; return; }   // {k:name} in later steps
+      case "expectLast": { const t = JSON.stringify(this.last?.body ?? null); if (!t.includes(a)) throw new Error(`last response lacks ${a}: ${t.slice(0, 160)}`); this.L(`last response has ${a}`); return; }
       case "readback": return void (await this.readback(a));
       case "api": { await this.apiCheck(a, b, c); return; }
       case "soft": { try { await this.step(a); } catch (e) { this.notes.push(`soft step ${a[0]} ${a[1] ?? ""}: ${String(e.message).slice(0, 100)}`); } return; }
@@ -381,7 +390,7 @@ class Run {
   async readback(opt = {}) {
     const L = this.last; if (!L) throw new Error("readback with no preceding write");
     const o = typeof opt === "string" ? { contains: opt } : opt || {};
-    const base = L.url.split("?")[0]; const id = L.body && (L.body.id || L.body.data?.id || L.body.record_id);
+    const base = L.url.split("?")[0]; const id = L.body && (L.body.id || L.body.data?.id || L.body.record_id || L.body.merge_id);
     const marker = o.contains === undefined ? this.u : o.contains === "$id" ? id : this.x(o.contains);   // "$id": the id the write returned
     const parts = base.split("/"); const cands = [];
     if (o.url) cands.push(this.x(o.url));
@@ -404,6 +413,8 @@ class Run {
     const ex = o.status || 200; const txt = await r.text();
     if (r.status() !== ex) throw new Error(`${method} ${u} answered ${r.status()}, expected ${ex}: ${txt.slice(0, 160)}`);
     if (o.contains !== undefined && !txt.toLowerCase().includes(this.x(o.contains).toLowerCase())) throw new Error(`${method} ${u} body lacks "${this.x(o.contains)}"`);
+    if (o.absent !== undefined && txt.toLowerCase().includes(this.x(o.absent).toLowerCase())) throw new Error(`${method} ${u} body still has "${this.x(o.absent)}"`);
+    if (o.count !== undefined) { const n = txt.toLowerCase().split(this.x(o.countOf).toLowerCase()).length - 1; if (n !== o.count) throw new Error(`${method} ${u}: "${this.x(o.countOf)}" appears ${n} time(s), expected ${o.count}`); }
     this.L(`API ${method} ${u} -> ${r.status()}${o.contains !== undefined ? ` contains "${this.x(o.contains)}"` : ""}`);
   }
 }
@@ -437,7 +448,8 @@ flow("CRM-2a", "crm", "Custom field created, then listed", [   // 3-step wizard:
 flow("CRM-2b", "crm", "Custom object type and record", [
   ["goto", "/dashboard/crm/objects"], ["click", "Define a new object type (CRM administrators)"], ["fill", "Type key", "m52{u}"], ["fill", "Type label", "M52 {u}"], ["fill", "Field key", "serial"], ["fill", "Field label", "Serial"],
   ["submit", "Create type", { expect: "POST /api/v1/custom-objects/types" }], ["readback", { contains: "m52{u}" }],
-  ["soft", ["click", "+ New"]], ["soft", ["fillAll"]], ["soft", ["submit", "Save", { expect: "POST /api/v1/custom-objects/.*/records" }]],
+  ["click", "M52 {u}s"], ["wait", 1500], ["fillAll"], ["submit", "Save", { expect: "POST /api/v1/custom-objects/.*/records" }],
+  ["keep", "rec"], ["readback", { contains: "$id" }], ["api", "GET", "/api/v1/custom-objects/m52{u}/records", { contains: "{k:rec}" }],
 ]);
 flow("CRM-5", "crm", "Bulk edit: temperature and sales team set on all listed leads at once", [
   ["goto", "/dashboard/crm/views"], ["fill", "Code", "M52T{u}"], ["fill", "Name", "M52 Team {u}"], ["submit", "Add team", { expect: "POST /api/v1/crm-teams/teams" }],
@@ -448,7 +460,8 @@ flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
   ["goto", "/dashboard/crm/contacts"], ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
   ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup2-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
   ["goto", "/dashboard/crm/duplicates"], ["select", "Record type", "Contacts"], ["expectText", "{u}", 45000], ["clickRow", "{u}", "Keep first"], ["submit", "Merge", { expect: "POST /api/v1/dedupe/merge" }],
-  ["api", "GET", "/api/v1/dedupe/merges", { contains: "" }],
+  ["readback", { url: "/api/v1/dedupe/merges", contains: "$id" }],   // the merge log holds THIS merge_id
+  ["api", "GET", "/api/v1/crm-contacts?q=M52%20Dup%20{u}&limit=50", { contains: "M52 Dup {u}", count: 1, countOf: "M52 Dup {u}" }],   // two contacts went in, one is left
 ]);
 
 // 4.2 Sales / communication
@@ -461,12 +474,25 @@ flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/cal
 
 // 4.3 Sales automation
 flow("SA-1", "auto", "Sequence created, record enrolled, reply stops it", [
-  ["goto", "/dashboard/crm/sequences"], ["fill", "Sequence name", "M52 {u}"], ["fillAll"], ["submit", "Create sequence", { expect: "POST /api/v1/" }], ["readback"],
-  ["soft", ["select", "Record to enroll", "first"]], ["soft", ["submit", "Enroll", { expect: "POST /api/v1/" }]], ["soft", ["submit", "Mark replied", { expect: "(POST|PATCH) /api/v1/" }]],
+  // a sequence e-mails only addresses with marketing consent (an enrolment without it is stopped within seconds): the flow makes its own lead and records the consent first
+  ["goto", "/dashboard/crm/leads"], ["click", "+ New Lead"], ["fill", "Company Name", "M52 {u} Seq Duka"], ["fill", "Contact Person", "Zawadi {u}"], ["fill", "Email", "seq-{u}@example.com"], ["fillAll"],
+  ["submit", "Create Lead", { expect: "POST /api/v1/crm" }],
+  ["goto", "/dashboard/crm/outbox"], ["fill", "E-mail address", "seq-{u}@example.com"], ["select", "Consent status", "SUBSCRIBED"], ["submit", "Record", { expect: "POST /api/v1/crm/consents" }],
+  ["goto", "/dashboard/crm/sequences"], ["fill", "Sequence name", "M52 {u}"], ["click", "Add step"], ["fillAll", { all: true }],   // two steps (the second waits 3 days): a one-step sequence is COMPLETED seconds after enrolment, leaving nothing to stop
+  ["submit", "Create sequence", { expect: "POST /api/v1/" }], ["readback"],
+  ["keep", "seq"], ["click", "M52 {u}"], ["wait", 1500],   // the enrol form only appears once the sequence is picked from the list
+  ["select", "Record to enroll", "seq-{u}@example.com"], ["submit", "Enroll", { expect: "POST /api/v1/crm/sequences/.*/enroll" }], ["keep", "enr"],
+  ["api", "GET", "/api/v1/crm/sequences/{k:seq}/enrollments", { contains: "\"id\":\"{k:enr}\"" }],
+  ["wait", 2000],   // the enrolment table reloads after Enroll; the row's button appears a moment after the POST
+  ["submit", "Mark replied", { expect: "POST /api/v1/crm/sequence-enrollments/.*/stop" }],
+  ["api", "GET", "/api/v1/crm/sequences/{k:seq}/enrollments", { contains: "\"status\":\"STOPPED\"" }],
 ]);
 flow("SA-2", "auto", "Workflow created, validated, published", [
-  ["goto", "/dashboard/crm/workflows"], ["fill", "New workflow name", "M52 {u}"], ["submit", "Create", { expect: "POST /api/v1/crm-workflows" }], ["readback"],
-  ["soft", ["act", "Validate", { expect: "POST /api/v1/crm-workflows/validate" }]], ["soft", ["act", "Publish", { expect: "POST /api/v1/crm-workflows/versions/.*/publish" }]],
+  ["goto", "/dashboard/crm/workflows"], ["fill", "New workflow name", "M52 {u}"], ["submit", "Create", { expect: "POST /api/v1/crm-workflows/?$" }], ["readback"],
+  ["keep", "wf"], ["expectText", "The workflow is valid"],   // the page validates by itself (debounced POST /validate on every graph change); there is no Validate button
+  ["act", "Save as new version", { expect: "POST /api/v1/crm-workflows/.*/versions" }], ["expectLast", "\"problems\":[]"],   // a version only exists after this save; the server re-validates it
+  ["act", "Publish", { expect: "POST /api/v1/crm-workflows/versions/.*/publish" }],
+  ["api", "GET", "/api/v1/crm-workflows/{k:wf}", { contains: "\"status\":\"PUBLISHED\"" }],
 ]);
 flow("SA-3", "auto", "Round-robin routing rule added", [
   ["goto", "/dashboard/crm/routing"], ["fill", "Rule name", "M52 {u} round robin"], ["type", "Add a person", "M52"], ["pickFirstOption"],
@@ -493,8 +519,9 @@ flow("MK-C", "mkt", "Marketing campaign created", NEW("+ New Campaign", "/dashbo
 // 4.8 Service
 flow("SV-1", "svc", "Ticket created, escalated or resolved with notes", [
   ["goto", "/dashboard/helpdesk/tickets"], ["click", "New Ticket|New Support Ticket|+ New"], ["fill", "Subject", "M52 {u} leaking pump bottle"], ["select", "Category", "first"], ["select", "Priority", "first"], ["fillAll"],
-  ["submit", "Create Ticket", { expect: "POST /api/v1/helpdesk" }], ["readback"],
-  ["openRow", "{u}"], ["fill", "Resolution notes", "Replaced the bottle {u}"], ["act", "Resolve", { expect: "(POST|PATCH|PUT) /api/v1/helpdesk" }], ["readback", { contains: "" }],
+  ["submit", "Create Ticket", { expect: "POST /api/v1/helpdesk" }], ["readback"], ["keep", "tk"],
+  ["openRow", "{u}"], ["fill", "Resolution notes", "Replaced the bottle {u}"], ["act", "Resolve", { expect: "(POST|PATCH|PUT) /api/v1/helpdesk" }],
+  ["api", "GET", "/api/v1/helpdesk/{k:tk}", { contains: "\"status\":\"RESOLVED\"" }], ["api", "GET", "/api/v1/helpdesk/{k:tk}", { contains: "Replaced the bottle {u}" }],
 ]);
 flow("SV-2", "svc", "Knowledge-base article drafted", [   // the editor's labels are not bound to its inputs; "Save Draft" stays a draft
   ["goto", "/dashboard/knowledge-base/articles"], ["click", "+ New Article"], ["fill", "e.g. How to create a Purchase Order", "M52 {u} refill guide"], ["fill", "Summary", "How to refill POVU dish soap {u}"],
@@ -558,8 +585,9 @@ flow("FI-3", "fin", "Order created (KES) and listed", NEW("+ New Order", "/dashb
 
 // 4.12 CMS
 flow("CMS-1", "cms", "Page draft saved, then published", [
-  ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill guide"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["expectText", "Slug"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
-  ["soft", ["act", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }]],
+  ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill guide"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
+  ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],   // only the editor's action bar: the page list above has buttons whose (untranslated) text says "published" and would be matched by "Publish"
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"status\":\"PUBLISHED\"" }],
 ]);
 flow("CMS-2", "cms", "AEO audit of a page returns JSON-LD checks", [
   ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "Run AEO check", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }], ["expectText", "checks met"],
@@ -589,9 +617,10 @@ flow("QA-1", "quality", "Inspection recorded", NEW("+ New Inspection", "/dashboa
 
 // 4.16 Procurement
 flow("PR-1", "proc", "PO created and approved", [
-  ["goto", "/dashboard/procurement/orders"], ["click", "+ New PO"], ["fill", "PO No", "M52-PO-{u}"], ["select", "Supplier", "first"], ["fillAll"], ["soft", ["click", "+ Add Line"]], ["fillAll", { all: true }],
-  ["submit", "Create PO", { expect: "POST /api/v1/procurement" }], ["readback", { contains: "M52-PO-{u}" }],
-  ["openRow", "M52-PO-{u}"], ["act", "Approve", { expect: "(POST|PATCH) /api/v1/procurement" }], ["readback", { contains: "" }],
+  ["goto", "/dashboard/procurement/orders"], ["click", "+ New PO"], ["fill", "PO No", "M52-PO-{u}"], ["select", "Supplier", "first"], ["fillAll"], ["fillAll", { all: true }],
+  ["submit", "Create PO", { expect: "POST /api/v1/procurement" }], ["readback", { contains: "M52-PO-{u}" }], ["keep", "po"],
+  ["openRow", "M52-PO-{u}"], ["act", "Approve", { expect: "(POST|PATCH) /api/v1/procurement" }],
+  ["api", "GET", "/api/v1/procurement/po/{k:po}", { contains: "\"status\":\"APPROVED\"" }],
 ]);
 
 // 4.17 Logistics / field / distribution (needs the seeded logins and stops)
@@ -611,11 +640,16 @@ flow("LG-2", "log", "Shop portal: order placed, then paid with M-Pesa (simulator
 
 // 4.18 HR / payroll
 flow("HR-1", "hr", "Payroll run created, then calculated", [
-  ["goto", "/dashboard/payroll"], ["click", "New Payroll Run"], ["fill", "Year", "{yr}"], ["submit", "Create Run", { expect: "POST /api/v1/payroll-ke/runs" }], ["readback", { contains: "{yr}" }],
+  ["goto", "/dashboard/payroll"], ["click", "New Payroll Run"], ["select", "Month *", "{mi}"], ["fill", "Year", "{yr}"], ["submit", "Create Run", { expect: "POST /api/v1/payroll-ke/runs" }], ["readback", { contains: "{yr}" }],
   ["openRow", "{yr}", "Open"], ["clickTid", "m52-payroll-ke-create", { expect: "POST /api/v1/payroll-ke/runs/.*/calculate" }], ["readback", { contains: "CALCULATED" }],
 ]);
+flow("MF-3", "mfg", "Line operator starts and ends a terminal session on the own line", [
+  ["goto", "/dashboard/shop-floor/terminal"], ["fill", "Operator name", "M52 {u} operator"], ["fill", "Line / station (optional)", "M52-LINE-1"],
+  ["submit", "Start operator session", { expect: "POST /api/v1/shop-floor/sessions$" }], ["keep", "ses"], ["api", "GET", "/api/v1/shop-floor/sessions/{k:ses}", { contains: "\"logout_time\":null" }],
+  ["act", "End operator session", { expect: "POST /api/v1/shop-floor/sessions/.*/logout" }], ["api", "GET", "/api/v1/shop-floor/sessions/{k:ses}", { contains: "M52 {u} operator", absent: "\"logout_time\":null" }],
+], { persona: "shop_floor_operator" });
 flow("HR-2", "hr", "Leave requested through self-service", [
-  ["goto", "/dashboard/ess/leave"], ["click", "+ Apply Leave"], ["select", "Leave Type", "first"], ["fill", "Start Date", "{yr}-03-04"], ["fill", "End Date", "{yr}-03-07"], ["fill", "Reason", "M52 {u} family visit"],
+  ["goto", "/dashboard/ess/leave"], ["click", "+ Apply Leave"], ["select", "Leave Type", "first"], ["fill", "Start Date", "{yr}-{mo}-04"], ["fill", "End Date", "{yr}-{mo}-07"], ["fill", "Reason", "M52 {u} family visit"],
   ["submit", "Submit Request", { expect: "POST /api/v1/ess-self/leave" }], ["expectText", "Leave request submitted"], ["api", "GET", "/api/v1/ess-self/leave", { contains: "M52 {u} family visit" }],
 ], { persona: "ess_employee" });
 
@@ -766,7 +800,8 @@ export async function runMode(mode, env) {
     for (const f of scripted) (byPersona[f.persona] ||= []).push(f);
     for (const [persona, fl] of Object.entries(byPersona)) for (const v of env.VIEWPORTS) for (const l of env.LOCALES) jobs.push([persona, v, l, fl]);
     const results = {}; let next = 0;
-    const worker = async () => { while (next < jobs.length) { const [pe, v, l, fl] = jobs[next++]; const out = {}; try { if (mode === "a11y") await a11yJob(browser, env, pe, v, l, fl, out); else await actionsJob(browser, env, pe, v, l, fl, out); } catch (e) { for (const f of fl) out[`${f.id}|${v}.${l}`] = { status: "BLOCKED", reason: "job failed: " + String(e.message).slice(0, 200), persona: pe }; } Object.assign(results, out); fs.mkdirSync(path.join(outDir, "runs"), { recursive: true }); fs.writeFileSync(path.join(outDir, "runs", `${mode}-${safe(pe)}-${v}-${l}.json`), JSON.stringify(out)); } };
+    const worker = async () => { while (next < jobs.length) { const [pe, v, l, fl] = jobs[next++]; const out = {}; try { if (mode === "a11y") await a11yJob(browser, env, pe, v, l, fl, out); else await actionsJob(browser, env, pe, v, l, fl, out); } catch (e) { for (const f of fl) out[`${f.id}|${v}.${l}`] = { status: "BLOCKED", reason: "job failed: " + String(e.message).slice(0, 200), persona: pe }; } Object.assign(results, out); fs.mkdirSync(path.join(outDir, "runs"), { recursive: true }); const rf = path.join(outDir, "runs", `${mode}-${safe(pe)}-${v}-${l}.json`); let prev = {}; if (only.length || cats.length) { try { prev = JSON.parse(fs.readFileSync(rf, "utf8")); } catch { prev = {}; } }   // a --flow/--cat subset run replaces only its own cells; a full run rewrites the file
+      fs.writeFileSync(rf, JSON.stringify({ ...prev, ...out })); } };
     await Promise.all(Array.from({ length: Math.max(1, env.WORKERS) }, worker));
     fs.mkdirSync(path.join(outDir, "runs"), { recursive: true });
     // merge every run file of this mode into one file per category (a re-run of a subset replaces only its own cells)

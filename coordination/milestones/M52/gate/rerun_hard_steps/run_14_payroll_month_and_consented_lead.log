@@ -1,0 +1,13 @@
+{"flow":"SA-1|desktop.en","status":"FAIL","reason":"control \"Mark replied\" not found or disabled (Enrolled. | )"}
+{"flow":"HR-1|desktop.en","status":"PASS","reason":""}
+{"flow":"SA-1|desktop.sw","status":"FAIL","reason":"POST /api/v1/crm/sequence-enrollments/040c587e-4dd6-4400-8b13-a546c911ca55/stop?reason=contact+replied+(logged+by+rep) answered 409: {\"error"}
+{"flow":"HR-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"SA-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"HR-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"SA-1|mobile.en","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.en","status":"PASS","reason":""}
+{"flow":"SA-1|mobile.sw","status":"FAIL","reason":"POST /api/v1/crm/sequence-enrollments/561655fd-7204-4e05-87c5-a6818ff93ded/stop?reason=contact+replied+(logged+by+rep) answered 409: {\"error"}
+{"flow":"HR-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"SA-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":75,"FAIL":3}

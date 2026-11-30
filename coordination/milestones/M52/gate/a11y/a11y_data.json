@@ -1,6 +1,6 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-11-30T00:31:50.546Z",
+ "updated": "2026-11-30T10:11:13.792Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
@@ -16,9 +16,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 j82slzp trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list j82slzp, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj82slzp@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj82slzp@povu-demo.example.com,+254711000002\n"
+    "2. fill \"Source name\" = M52 3h3p0u6 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 3h3p0u6, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3h3p0u6@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3h3p0u6@povu-demo.example.com,+254711000002\n"
    ]
   },
   "DE-1|desktop.sw": {
@@ -35,9 +35,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 iutkbfd trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list iutkbfd, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aiutkbfd@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,biutkbfd@povu-demo.example.com,+254711000002\n"
+    "2. fill \"Source name\" = M52 3oyfakq trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 3oyfakq, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3oyfakq@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3oyfakq@povu-demo.example.com,+254711000002\n"
    ]
   },
   "DE-1|desktop.tr": {
@@ -54,9 +54,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 j1knsz1 trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list j1knsz1, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj1knsz1@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj1knsz1@povu-demo.example.com,+254711000002\n"
+    "2. fill \"Source name\" = M52 3wwgeeb trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 3wwgeeb, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3wwgeeb@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3wwgeeb@povu-demo.example.com,+254711000002\n"
    ]
   },
   "DE-1|mobile.en": {
@@ -73,9 +73,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 j8b8tbt trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list j8b8tbt, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj8b8tbt@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj8b8tbt@povu-demo.example.com,+254711000002\n"
+    "2. fill \"Source name\" = M52 3hcq72c trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 3hcq72c, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3hcq72c@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3hcq72c@povu-demo.example.com,+254711000002\n"
    ]
   },
   "DE-1|mobile.sw": {
@@ -92,9 +92,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 iv2wjdd trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list iv2wjdd, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aiv2wjdd@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,biv2wjdd@povu-demo.example.com,+254711000002\n"
+    "2. fill \"Source name\" = M52 3p8ljlz trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 3p8ljlz, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3p8ljlz@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3p8ljlz@povu-demo.example.com,+254711000002\n"
    ]
   },
   "DE-1|mobile.tr": {
@@ -111,9 +111,9 @@
    },
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 j1tissz trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list j1tissz, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,aj1tissz@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,bj1tissz@povu-demo.example.com,+254711000002\n"
+    "2. fill \"Source name\" = M52 3x62ko5 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 3x62ko5, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3x62ko5@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3x62ko5@povu-demo.example.com,+254711000002\n"
    ]
   },
   "DI-1|*": {

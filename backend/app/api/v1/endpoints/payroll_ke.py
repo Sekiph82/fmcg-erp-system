@@ -203,7 +203,7 @@ async def seed_rates(
 
 @router.get("/runs", response_model=List[PayrollRunRead])
 async def list_runs(
-    skip: int = 0, limit: int = 50,
+    skip: int = 0, limit: int = 500,   # the page has no paging: 50 hid every run older than about four years of monthly runs
     db: AsyncSession = Depends(get_db),
     _=Depends(get_current_user),
 ):

@@ -1,48 +1,48 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-11-30T01:33:10.671Z",
+ "updated": "2026-11-30T10:48:02.540Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27404,
+   "ms": 4544,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 kgjkgoz refill guide",
+    "2. fill \"New page title\" = M52 47ikuic refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-kgjkgoz",
+    "5. fill \"Slug\" = m52-47ikuic",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/307406cc-0b23-445d-808e-2b0e6933867c?limit=200 contains \"m52-kgjkgoz\"",
-    "8. click \"Publish\""
+    "7. backend readback GET /api/v1/cms/pages/03ee0515-bb23-4d3f-8542-6efe661fc97b?limit=200 contains \"m52-47ikuic\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/03ee0515-bb23-4d3f-8542-6efe661fc97b -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/307406cc-0b23-445d-808e-2b0e6933867c"
+    "200 PATCH /api/v1/cms/pages/03ee0515-bb23-4d3f-8542-6efe661fc97b",
+    "200 POST /api/v1/cms/pages/03ee0515-bb23-4d3f-8542-6efe661fc97b/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/307406cc-0b23-445d-808e-2b0e6933867c?limit=200",
-    "contains": "m52-kgjkgoz",
+    "url": "/api/v1/cms/pages/03ee0515-bb23-4d3f-8542-6efe661fc97b?limit=200",
+    "contains": "m52-47ikuic",
     "bytes": 697
    },
    "shots": {
     "before": "shots/CMS-1/desktop-en-before.jpg",
     "after": "shots/CMS-1/desktop-en-after.jpg"
    },
-   "notes": [
-    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
-   ]
+   "notes": []
   },
   "CMS-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 1979,
+   "ms": 3854,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -66,42 +66,42 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27610,
+   "ms": 4679,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 km24msm refill guide",
+    "2. fill \"New page title\" = M52 4d8w0iv refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-km24msm",
+    "5. fill \"Slug\" = m52-4d8w0iv",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/6a7473c7-9707-4341-9c2b-769c1e337c0e?limit=200 contains \"m52-km24msm\"",
-    "8. click \"Publish\""
+    "7. backend readback GET /api/v1/cms/pages/d865cfc3-72f4-4eee-a9b6-977115762c4b?limit=200 contains \"m52-4d8w0iv\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/d865cfc3-72f4-4eee-a9b6-977115762c4b -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/6a7473c7-9707-4341-9c2b-769c1e337c0e"
+    "200 PATCH /api/v1/cms/pages/d865cfc3-72f4-4eee-a9b6-977115762c4b",
+    "200 POST /api/v1/cms/pages/d865cfc3-72f4-4eee-a9b6-977115762c4b/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/6a7473c7-9707-4341-9c2b-769c1e337c0e?limit=200",
-    "contains": "m52-km24msm",
+    "url": "/api/v1/cms/pages/d865cfc3-72f4-4eee-a9b6-977115762c4b?limit=200",
+    "contains": "m52-4d8w0iv",
     "bytes": 697
    },
    "shots": {
     "before": "shots/CMS-1/desktop-sw-before.jpg",
     "after": "shots/CMS-1/desktop-sw-after.jpg"
    },
-   "notes": [
-    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
-   ]
+   "notes": []
   },
   "CMS-2|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2131,
+   "ms": 3734,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -125,42 +125,42 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27561,
+   "ms": 4268,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 krlyrm9 refill guide",
+    "2. fill \"New page title\" = M52 4jabhi0 refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-krlyrm9",
+    "5. fill \"Slug\" = m52-4jabhi0",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/514a41a7-4838-4750-9d44-d46cc0f953aa?limit=200 contains \"m52-krlyrm9\"",
-    "8. click \"Publish\""
+    "7. backend readback GET /api/v1/cms/pages/3f9b7326-8516-483e-8604-56ecd8b72c23?limit=200 contains \"m52-4jabhi0\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/3f9b7326-8516-483e-8604-56ecd8b72c23 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/514a41a7-4838-4750-9d44-d46cc0f953aa"
+    "200 PATCH /api/v1/cms/pages/3f9b7326-8516-483e-8604-56ecd8b72c23",
+    "200 POST /api/v1/cms/pages/3f9b7326-8516-483e-8604-56ecd8b72c23/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/514a41a7-4838-4750-9d44-d46cc0f953aa?limit=200",
-    "contains": "m52-krlyrm9",
+    "url": "/api/v1/cms/pages/3f9b7326-8516-483e-8604-56ecd8b72c23?limit=200",
+    "contains": "m52-4jabhi0",
     "bytes": 697
    },
    "shots": {
     "before": "shots/CMS-1/desktop-tr-before.jpg",
     "after": "shots/CMS-1/desktop-tr-after.jpg"
    },
-   "notes": [
-    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
-   ]
+   "notes": []
   },
   "CMS-2|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2478,
+   "ms": 2834,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -184,42 +184,42 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 27384,
+   "ms": 5199,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 kx4c5zp refill guide",
+    "2. fill \"New page title\" = M52 4oe987h refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-kx4c5zp",
+    "5. fill \"Slug\" = m52-4oe987h",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/01d08ee9-2ece-4a21-b19b-c26530bafa95?limit=200 contains \"m52-kx4c5zp\"",
-    "8. click \"Publish\""
+    "7. backend readback GET /api/v1/cms/pages/32735f52-b7d8-40d2-8718-afd3da3f5b96?limit=200 contains \"m52-4oe987h\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/32735f52-b7d8-40d2-8718-afd3da3f5b96 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/01d08ee9-2ece-4a21-b19b-c26530bafa95"
+    "200 PATCH /api/v1/cms/pages/32735f52-b7d8-40d2-8718-afd3da3f5b96",
+    "200 POST /api/v1/cms/pages/32735f52-b7d8-40d2-8718-afd3da3f5b96/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/01d08ee9-2ece-4a21-b19b-c26530bafa95?limit=200",
-    "contains": "m52-kx4c5zp",
+    "url": "/api/v1/cms/pages/32735f52-b7d8-40d2-8718-afd3da3f5b96?limit=200",
+    "contains": "m52-4oe987h",
     "bytes": 697
    },
    "shots": {
     "before": "shots/CMS-1/mobile-en-before.jpg",
     "after": "shots/CMS-1/mobile-en-after.jpg"
    },
-   "notes": [
-    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
-   ]
+   "notes": []
   },
   "CMS-2|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 1978,
+   "ms": 2828,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -243,42 +243,42 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 28302,
+   "ms": 5105,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 l2miia3 refill guide",
+    "2. fill \"New page title\" = M52 4tw9r3g refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-l2miia3",
+    "5. fill \"Slug\" = m52-4tw9r3g",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/5b665b95-2f46-4bf7-a15d-3c9d05b859ce?limit=200 contains \"m52-l2miia3\"",
-    "8. click \"Publish\""
+    "7. backend readback GET /api/v1/cms/pages/1bf24947-461c-4a70-8a3d-4496f9020b6b?limit=200 contains \"m52-4tw9r3g\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/1bf24947-461c-4a70-8a3d-4496f9020b6b -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/5b665b95-2f46-4bf7-a15d-3c9d05b859ce"
+    "200 PATCH /api/v1/cms/pages/1bf24947-461c-4a70-8a3d-4496f9020b6b",
+    "200 POST /api/v1/cms/pages/1bf24947-461c-4a70-8a3d-4496f9020b6b/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/5b665b95-2f46-4bf7-a15d-3c9d05b859ce?limit=200",
-    "contains": "m52-l2miia3",
+    "url": "/api/v1/cms/pages/1bf24947-461c-4a70-8a3d-4496f9020b6b?limit=200",
+    "contains": "m52-4tw9r3g",
     "bytes": 697
    },
    "shots": {
     "before": "shots/CMS-1/mobile-sw-before.jpg",
     "after": "shots/CMS-1/mobile-sw-after.jpg"
    },
-   "notes": [
-    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
-   ]
+   "notes": []
   },
   "CMS-2|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2129,
+   "ms": 2736,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",
@@ -302,42 +302,42 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 28105,
+   "ms": 5419,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 l85trde refill guide",
+    "2. fill \"New page title\" = M52 4yym144 refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-l85trde",
+    "5. fill \"Slug\" = m52-4yym144",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/8ead87fb-e415-4c1a-bc4e-d5d74d946dcd?limit=200 contains \"m52-l85trde\"",
-    "8. click \"Publish\""
+    "7. backend readback GET /api/v1/cms/pages/9d3f35b8-7bb9-4734-a7f3-b74e944c86e2?limit=200 contains \"m52-4yym144\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/9d3f35b8-7bb9-4734-a7f3-b74e944c86e2 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/8ead87fb-e415-4c1a-bc4e-d5d74d946dcd"
+    "200 PATCH /api/v1/cms/pages/9d3f35b8-7bb9-4734-a7f3-b74e944c86e2",
+    "200 POST /api/v1/cms/pages/9d3f35b8-7bb9-4734-a7f3-b74e944c86e2/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/8ead87fb-e415-4c1a-bc4e-d5d74d946dcd?limit=200",
-    "contains": "m52-l85trde",
+    "url": "/api/v1/cms/pages/9d3f35b8-7bb9-4734-a7f3-b74e944c86e2?limit=200",
+    "contains": "m52-4yym144",
     "bytes": 697
    },
    "shots": {
     "before": "shots/CMS-1/mobile-tr-before.jpg",
     "after": "shots/CMS-1/mobile-tr-after.jpg"
    },
-   "notes": [
-    "soft step act Publish: no backend response matching POST /api/v1/cms/pages/.*/(publish|approve) after clicking \"Publish\" (U"
-   ]
+   "notes": []
   },
   "CMS-2|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page returns JSON-LD checks",
-   "ms": 2191,
+   "ms": 2822,
    "click_log": [
     "1. open /dashboard/marketing/website",
     "2. open row \"POVU\"",

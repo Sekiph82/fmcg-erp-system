@@ -323,7 +323,22 @@ async function partnerAction(page, realm, sid, ctx) {
     }
     if (realm === "portal") {
       await open();
-      if (sid === "act:change_password") return { status: "BLOCKED", why: ["the portal has no signed-in change-password control (only the invitation link /portal/activate sets a password): a real gap to fix, or to mark N/A in the matrix"], clicks };
+      if (sid === "act:change_password") {
+        // changes the password through the form, then changes it back the same way. A change signs the login's other sessions out: run portal personas with --workers 1.
+        const temp = "M52-Temp-" + Date.now().toString(36) + "-aA1"; const rx = /-self\/password$/;
+        const change = async (cur, nw, what) => {
+          const f = page.locator("form").filter({ has: page.locator('input[autocomplete="current-password"]') }).first(); const pw = f.locator('input[type="password"]');
+          await pw.nth(0).fill(cur); await pw.nth(1).fill(nw); await pw.nth(2).fill(nw);
+          return write(what, () => f.locator('button[type="submit"]').click(), rx);
+        };
+        await page.getByRole("button", { name: new RegExp(esc(tr(loc, "Change password")), "i") }).first().click(); L("open Change password");
+        const a = await change(PASSWORD, temp, "submit a new password");
+        let b;
+        try { b = await change(temp, PASSWORD, "submit the original password again"); }
+        catch (e) { await page.request.post(API + apiBase + "/password", { data: { current_password: temp, new_password: PASSWORD } }).catch(() => {}); throw e; }
+        const me = await page.request.get(API + apiBase + "/me");
+        return out(a.status === 200 && b.status === 200 && me.status() === 200, `change answered ${a.status}, change back ${b.status}, /me after it ${me.status()}`);
+      }
       if (sid === "act:place_order" || sid === "act:reorder") {
         if (sid === "act:reorder") {
           await tab(2); const first = page.locator("button[aria-expanded]", { hasText: "M52-SO-" }).first(); await first.click(); L("open the seeded M-Pesa order");

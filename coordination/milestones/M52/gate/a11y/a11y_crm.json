@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-11-30T00:31:50.546Z",
+ "updated": "2026-11-30T10:11:13.792Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -16,7 +16,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 j84jvv6 POVU duka profile",
+    "2. fill \"Name\" = M52 3h5j8m1 POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
@@ -34,7 +34,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 iuvg8vj POVU duka profile",
+    "2. fill \"Name\" = M52 3p0kkxu POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
@@ -52,7 +52,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 j1miabg POVU duka profile",
+    "2. fill \"Name\" = M52 3wyve6l POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
@@ -70,7 +70,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 j8cyt8j POVU duka profile",
+    "2. fill \"Name\" = M52 3hejpur POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
@@ -88,7 +88,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 iv4prok POVU duka profile",
+    "2. fill \"Name\" = M52 3panx72 POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
@@ -106,7 +106,7 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 j1vc6bw POVU duka profile",
+    "2. fill \"Name\" = M52 3x7y5y1 POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
@@ -125,9 +125,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 j2zi0eh Duka",
-    "4. fill \"Contact Person\" = Amina j2zi0eh",
-    "5. fill \"Email\" = lead-j2zi0eh@example.com",
+    "3. fill \"Company Name\" = M52 3c4sxok Duka",
+    "4. fill \"Contact Person\" = Amina 3c4sxok",
+    "5. fill \"Email\" = lead-3c4sxok@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -147,7 +147,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 j32ow6q field",
+    "4. fill \"Field Label\" = M52 3c8vjhs field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -167,8 +167,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52j35xnes",
-    "4. fill \"Type label\" = M52 j35xnes",
+    "3. fill \"Type key\" = m523cce81u",
+    "4. fill \"Type label\" = M52 3cce81u",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -187,8 +187,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tj382csh",
-    "3. fill \"Name\" = M52 Team j382csh"
+    "2. fill \"Code\" = M52T3cen575",
+    "3. fill \"Name\" = M52 Team 3cen575"
    ]
   },
   "CRM-3|desktop.en": {
@@ -205,8 +205,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup j39zgjv",
-    "3. fill \"E-mail\" = dup-j39zgjv@example.com"
+    "2. fill \"Full name\" = M52 Dup 3cgpnee",
+    "3. fill \"E-mail\" = dup-3cgpnee@example.com"
    ]
   },
   "CRM-1|desktop.sw": {
@@ -224,9 +224,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 iotajz0 Duka",
-    "4. fill \"Contact Person\" = Amina iotajz0",
-    "5. fill \"Email\" = lead-iotajz0@example.com",
+    "3. fill \"Company Name\" = M52 3isuto1 Duka",
+    "4. fill \"Contact Person\" = Amina 3isuto1",
+    "5. fill \"Email\" = lead-3isuto1@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -246,7 +246,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 ioxn8wx field",
+    "4. fill \"Field Label\" = M52 3iwoahj field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -266,8 +266,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52ip1h5dz",
-    "4. fill \"Type label\" = M52 ip1h5dz",
+    "3. fill \"Type key\" = m523j0dp60",
+    "4. fill \"Type label\" = M52 3j0dp60",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -286,8 +286,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tip41hxl",
-    "3. fill \"Name\" = M52 Team ip41hxl"
+    "2. fill \"Code\" = M52T3j2w32r",
+    "3. fill \"Name\" = M52 Team 3j2w32r"
    ]
   },
   "CRM-3|desktop.sw": {
@@ -304,8 +304,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup ip6ikci",
-    "3. fill \"E-mail\" = dup-ip6ikci@example.com"
+    "2. fill \"Full name\" = M52 Dup 3j54sgz",
+    "3. fill \"E-mail\" = dup-3j54sgz@example.com"
    ]
   },
   "CRM-1|desktop.tr": {
@@ -323,9 +323,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 iw95c05 Duka",
-    "4. fill \"Contact Person\" = Amina iw95c05",
-    "5. fill \"Email\" = lead-iw95c05@example.com",
+    "3. fill \"Company Name\" = M52 3qr1m6z Duka",
+    "4. fill \"Contact Person\" = Amina 3qr1m6z",
+    "5. fill \"Email\" = lead-3qr1m6z@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -345,7 +345,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 iwc3sn2 field",
+    "4. fill \"Field Label\" = M52 3qv5y91 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -365,8 +365,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52iwfjgyz",
-    "4. fill \"Type label\" = M52 iwfjgyz",
+    "3. fill \"Type key\" = m523qz6xay",
+    "4. fill \"Type label\" = M52 3qz6xay",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -385,8 +385,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tiwhr89o",
-    "3. fill \"Name\" = M52 Team iwhr89o"
+    "2. fill \"Code\" = M52T3r1wcdt",
+    "3. fill \"Name\" = M52 Team 3r1wcdt"
    ]
   },
   "CRM-3|desktop.tr": {
@@ -403,8 +403,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup iwjurhg",
-    "3. fill \"E-mail\" = dup-iwjurhg@example.com"
+    "2. fill \"Full name\" = M52 Dup 3r4gfrh",
+    "3. fill \"E-mail\" = dup-3r4gfrh@example.com"
    ]
   },
   "CRM-1|mobile.en": {
@@ -422,9 +422,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 j5c0uj6 Duka",
-    "4. fill \"Contact Person\" = Amina j5c0uj6",
-    "5. fill \"Email\" = lead-j5c0uj6@example.com",
+    "3. fill \"Company Name\" = M52 3ee95qq Duka",
+    "4. fill \"Contact Person\" = Amina 3ee95qq",
+    "5. fill \"Email\" = lead-3ee95qq@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -444,7 +444,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 j5eimnp field",
+    "4. fill \"Field Label\" = M52 3egtljv field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -464,8 +464,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52j5hougb",
-    "4. fill \"Type label\" = M52 j5hougb",
+    "3. fill \"Type key\" = m523ekkuui",
+    "4. fill \"Type label\" = M52 3ekkuui",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -484,8 +484,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tj5jr4l9",
-    "3. fill \"Name\" = M52 Team j5jr4l9"
+    "2. fill \"Code\" = M52T3emrkdu",
+    "3. fill \"Name\" = M52 Team 3emrkdu"
    ]
   },
   "CRM-3|mobile.en": {
@@ -502,8 +502,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup j5llruz",
-    "3. fill \"E-mail\" = dup-j5llruz@example.com"
+    "2. fill \"Full name\" = M52 Dup 3eoovdm",
+    "3. fill \"E-mail\" = dup-3eoovdm@example.com"
    ]
   },
   "CRM-1|mobile.sw": {
@@ -521,9 +521,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 irnt1yt Duka",
-    "4. fill \"Contact Person\" = Amina irnt1yt",
-    "5. fill \"Email\" = lead-irnt1yt@example.com",
+    "3. fill \"Company Name\" = M52 3llbsmx Duka",
+    "4. fill \"Contact Person\" = Amina 3llbsmx",
+    "5. fill \"Email\" = lead-3llbsmx@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -543,7 +543,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 irr6826 field",
+    "4. fill \"Field Label\" = M52 3lpm9o8 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -563,8 +563,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52iruza73",
-    "4. fill \"Type label\" = M52 iruza73",
+    "3. fill \"Type key\" = m523ltxny1",
+    "4. fill \"Type label\" = M52 3ltxny1",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -583,8 +583,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tirxh4ub",
-    "3. fill \"Name\" = M52 Team irxh4ub"
+    "2. fill \"Code\" = M52T3lx0uy2",
+    "3. fill \"Name\" = M52 Team 3lx0uy2"
    ]
   },
   "CRM-3|mobile.sw": {
@@ -601,8 +601,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup irzttjy",
-    "3. fill \"E-mail\" = dup-irzttjy@example.com"
+    "2. fill \"Full name\" = M52 Dup 3m0oh4f",
+    "3. fill \"E-mail\" = dup-3m0oh4f@example.com"
    ]
   },
   "CRM-1|mobile.tr": {
@@ -620,9 +620,9 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 iyp6zjm Duka",
-    "4. fill \"Contact Person\" = Amina iyp6zjm",
-    "5. fill \"Email\" = lead-iyp6zjm@example.com",
+    "3. fill \"Company Name\" = M52 3tk7wm4 Duka",
+    "4. fill \"Contact Person\" = Amina 3tk7wm4",
+    "5. fill \"Email\" = lead-3tk7wm4@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ]
   },
@@ -642,7 +642,7 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 iysijcn field",
+    "4. fill \"Field Label\" = M52 3tnyo5w field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ]
@@ -662,8 +662,8 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52iyw1q0g",
-    "4. fill \"Type label\" = M52 iyw1q0g",
+    "3. fill \"Type key\" = m523ts3zf3",
+    "4. fill \"Type label\" = M52 3ts3zf3",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ]
@@ -682,8 +682,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tiyy7467",
-    "3. fill \"Name\" = M52 Team iyy7467"
+    "2. fill \"Code\" = M52T3turwk9",
+    "3. fill \"Name\" = M52 Team 3turwk9"
    ]
   },
   "CRM-3|mobile.tr": {
@@ -700,8 +700,8 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup iz06qua",
-    "3. fill \"E-mail\" = dup-iz06qua@example.com"
+    "2. fill \"Full name\" = M52 Dup 3ty9npt",
+    "3. fill \"E-mail\" = dup-3ty9npt@example.com"
    ]
   }
  }

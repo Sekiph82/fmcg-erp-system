@@ -251,7 +251,7 @@ export default function WebsitePage() {
           <ul className="border rounded bg-white divide-y text-xs">{pages.length === 0 ? <li className="p-2 text-gray-500">{tx("No pages yet.")}</li> : pages.map((p) =>
             <li key={p.id}><button type="button" aria-current={sel === p.id ? "true" : undefined} className={`w-full text-left p-2 ${sel === p.id ? "bg-indigo-50" : ""}`} onClick={() => setSel(p.id)} style={{ paddingLeft: 8 + 10 * (p.path.split("/").length - 2) }}>
               <span className="font-medium">{p.title}</span> <span className="text-gray-500">{p.locale} · {p.path}</span>
-              <span className="block text-gray-500">{p.kind === "POST" ? tx("post") : p.kind === "DYNAMIC" ? tx("dynamic") : tx("page")} · {p.status.toLowerCase()}{p.live_version ? tx(" · v{live_version} live", { live_version: p.live_version }) : ""}{p.access === "MEMBERS" ? tx(" · members") : ""}</span></button></li>)}</ul>
+              <span className="block text-gray-500">{p.kind === "POST" ? tx("post") : p.kind === "DYNAMIC" ? tx("dynamic") : tx("page")} · {tx(p.status.toLowerCase())}{p.live_version ? tx(" · v{live_version} live", { live_version: p.live_version }) : ""}{p.access === "MEMBERS" ? tx(" · members") : ""}</span></button></li>)}</ul>
           <a className="text-xs underline block" target="_blank" rel="noreferrer" href={`/site/${site.key}/${site.default_locale}/blog`}>{tx("Open blog")}</a>
         </aside>
         <div>{sel ? <Editor id={sel} site={site} pages={pages} acls={acls} tables={tables} reload={loadPages} say={say} /> : <p className="text-xs text-gray-500">{tx("Pick a page or add one.")}</p>}</div>

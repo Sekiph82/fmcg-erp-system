@@ -51,10 +51,11 @@ def build():
     cells, meta = [], {"scope": {}, "personas": PERSONAS, "envs": ENVS, "routes": {}}
     meta["routes"] = {f: routes(f) for f in ("social.py", "social_m49.py", "ads.py", "ads_lifecycle.py", "audience_sync.py", "marketing_studio.py")}
 
-    def add(domain, platform, subject, op, persona, expect, source, note="", reason=None, unsupported=False):
+    def add(domain, platform, subject, op, persona, expect, source, note="", reason=None, unsupported=False, not_built=False):
         cid = f"{domain}.{platform}.{subject}.{op}.{persona}"
         cells.append({"id": cid, "domain": domain, "platform": platform, "subject": subject, "operation": op, "persona": persona,
-                      "expect": expect, "source": source, "note": note, "reason": reason, "unsupported": unsupported,
+                      "expect": expect, "source": source, "note": note, "reason": reason, "unsupported": unsupported, "not_built": not_built,   # not_built: the platform offers it, this product does not (yet); the UI keeps it disabled
+                     
                       "cells": {e: ("NOT_APPLICABLE" if expect == "NOT_APPLICABLE" else "PENDING") for e in ENVS}})
 
     # ------------------------------------------------------------------ organic social: network x format x lifecycle
@@ -131,7 +132,7 @@ def build():
     for p in aa.ADAPTERS:      # M52 R-B7..R-B10: creative formats, async assets, review states, Retry-After (driven by --domain ads-formats)
         for key, fm in cr.FORMATS[p].items():
             if not fm["built"]:
-                add("ads", p, "campaign", f"format_{key}_disabled_in_ui", "marketer", "DISABLED_WITH_REASON", "GET /providers formats[].built=false", reason=fm["reason"], unsupported=True,
+                add("ads", p, "campaign", f"format_{key}_disabled_in_ui", "marketer", "DISABLED_WITH_REASON", "GET /providers formats[].built=false", reason=fm["reason"], unsupported=True, not_built=True,
                     note="Shown as a disabled option and listed with the official reason.")
             elif key != cr.DEFAULT_FORMAT[p]:
                 add("ads", p, "campaign", f"format_{key}_create_paused_draft", "marketer", "ALLOW", f"POST /campaigns spec.format={key}", note=fm["official"])
@@ -169,11 +170,11 @@ def build():
             add("audience", p, "segment", "platform_lookalike", "marketer", "ALLOW", "POST /lookalike")
         else:
             add("audience", p, "segment", "platform_lookalike", "marketer", "DISABLED_WITH_REASON", "GET /capabilities operations.lookalike=false", unsupported=True,
-                reason=ad.NOTES.get(p) or "The provider API has no lookalike operation.")
+                reason=ad.NOTES.get(p) or "The provider API has no lookalike operation.", not_built="implemented" in (ad.NOTES.get(p) or ""))
         if caps["conversions"]:
             add("audience", p, "conversions", "conversion_upload", "marketer", "ALLOW", "POST /audiences/conversion-uploads/{provider}")
         else:
-            add("audience", p, "conversions", "conversion_upload", "marketer", "DISABLED_WITH_REASON", "UI button disabled", unsupported=True, reason=ad.NOTES.get(p))
+            add("audience", p, "conversions", "conversion_upload", "marketer", "DISABLED_WITH_REASON", "UI button disabled", unsupported=True, reason=ad.NOTES.get(p), not_built="implemented" in (ad.NOTES.get(p) or ""))
         if ad.MINIMUMS[p][1]:
             add("audience", p, "segment", "below_minimum_list_size_refused", "marketer", "DENY", "blocking minimum", note=ad.MINIMUMS[p][2])
     meta["scope"]["audience"] = aud
@@ -249,7 +250,7 @@ def merge(cells):
         for e in ENVS:
             r = allres.get(f"{c['id']}|{e}")
             if r and c["cells"][e] != "NOT_APPLICABLE":
-                c["cells"][e] = r["status"]
+                c["cells"][e] = "NOT_BUILT_DISABLED" if c.get("not_built") and r["status"] == "PASS" else r["status"]   # a correctly disabled control is not a passed feature
                 c.setdefault("evidence", {})[e] = {k: r.get(k) for k in ("reason", "shot", "clicks", "requests", "ui_status")}
                 n += 1
     return n

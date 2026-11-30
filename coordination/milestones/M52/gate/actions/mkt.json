@@ -1,36 +1,36 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-11-30T01:33:10.670Z",
+ "updated": "2026-11-30T10:48:02.538Z",
  "cells": {
   "MK-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 2740,
+   "ms": 4758,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 kfk40o4 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean kfk40o4",
+    "2. fill \"Campaign name\" = M52 465236s spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 465236s",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"kfk40o4\"",
-    "9. click \"Request approval @ kfk40o4\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"465236s\"",
+    "9. click \"Request approval @ 465236s\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/3f2d1708-0af5-404f-a621-47d19c99b8af/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/7b527e36-76ac-474a-859c-aea5c1b30be2/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 26532
+    "bytes": 37638
    },
    "shots": {
     "before": "shots/MK-1/desktop-en-before.jpg",
@@ -43,7 +43,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1260,
+   "ms": 1747,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
@@ -65,13 +65,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12543,
+   "ms": 15481,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/f45cc631-f74d-415c-b548-2a4a30defc11 contains \"kfn9gl1\""
+    "5. backend readback GET /api/v1/marketing/campaigns/cda546dd-a007-4170-8925-eab6c9d52add contains \"46a78mf\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -79,8 +79,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/f45cc631-f74d-415c-b548-2a4a30defc11",
-    "contains": "kfn9gl1",
+    "url": "/api/v1/marketing/campaigns/cda546dd-a007-4170-8925-eab6c9d52add",
+    "contains": "46a78mf",
     "bytes": 662
    },
    "shots": {
@@ -94,30 +94,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 3758,
+   "ms": 7987,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 kl19efs spring",
-    "3. fill \"Campaign subject\" = POVU spring clean kl19efs",
+    "2. fill \"Campaign name\" = M52 4br8dlk spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 4br8dlk",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"kl19efs\"",
-    "9. click \"Request approval @ kl19efs\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4br8dlk\"",
+    "9. click \"Request approval @ 4br8dlk\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/fca6b652-dd56-48f7-812e-82bd27b6206f/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/8f2cc36f-80f0-4203-8d60-9d266c8cf13e/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 27149
+    "bytes": 38255
    },
    "shots": {
     "before": "shots/MK-1/desktop-sw-before.jpg",
@@ -130,7 +130,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1343,
+   "ms": 2223,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Mstari (mgawanyo sawa)",
@@ -152,13 +152,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 11996,
+   "ms": 13769,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/9e8fc8b0-b54b-4284-ae6b-5d7ffe9c0f8a contains \"kl59ci2\""
+    "5. backend readback GET /api/v1/marketing/campaigns/0ccd9a6f-b054-4c54-afc3-a450cd66e477 contains \"4bz9cze\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -166,8 +166,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/9e8fc8b0-b54b-4284-ae6b-5d7ffe9c0f8a",
-    "contains": "kl59ci2",
+    "url": "/api/v1/marketing/campaigns/0ccd9a6f-b054-4c54-afc3-a450cd66e477",
+    "contains": "4bz9cze",
     "bytes": 664
    },
    "shots": {
@@ -181,30 +181,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 3723,
+   "ms": 7708,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 kql7qtx spring",
-    "3. fill \"Campaign subject\" = POVU spring clean kql7qtx",
+    "2. fill \"Campaign name\" = M52 4hx86k6 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 4hx86k6",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"kql7qtx\"",
-    "9. click \"Request approval @ kql7qtx\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4hx86k6\"",
+    "9. click \"Request approval @ 4hx86k6\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/291e8972-192f-49e9-bb29-8d8491330c60/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/bf17f67b-06ac-490d-9722-22f48a83d62a/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 27766
+    "bytes": 38872
    },
    "shots": {
     "before": "shots/MK-1/desktop-tr-before.jpg",
@@ -217,7 +217,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1362,
+   "ms": 1928,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
@@ -239,13 +239,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 11896,
+   "ms": 13751,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/44a1690e-8dfb-4347-97c1-831af866c322 contains \"kqp77g6\""
+    "5. backend readback GET /api/v1/marketing/campaigns/0a92ca05-3ef7-4f12-bd66-071d5ff28890 contains \"4i4s4fa\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -253,8 +253,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/44a1690e-8dfb-4347-97c1-831af866c322",
-    "contains": "kqp77g6",
+    "url": "/api/v1/marketing/campaigns/0a92ca05-3ef7-4f12-bd66-071d5ff28890",
+    "contains": "4i4s4fa",
     "bytes": 660
    },
    "shots": {
@@ -268,30 +268,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 2757,
+   "ms": 4828,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 kw4803b spring",
-    "3. fill \"Campaign subject\" = POVU spring clean kw4803b",
+    "2. fill \"Campaign name\" = M52 4mzloat spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 4mzloat",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"kw4803b\"",
-    "9. click \"Request approval @ kw4803b\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4mzloat\"",
+    "9. click \"Request approval @ 4mzloat\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/08f6de87-5e67-4f10-be1f-63acc80d0bbc/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/e0854793-aae1-483d-a509-6560928607c9/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 28383
+    "bytes": 39489
    },
    "shots": {
     "before": "shots/MK-1/mobile-en-before.jpg",
@@ -304,7 +304,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1197,
+   "ms": 1554,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
@@ -326,13 +326,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12460,
+   "ms": 13390,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/e463bdda-00ed-4946-9849-9e3893c5f4b1 contains \"kw7bzkh\""
+    "5. backend readback GET /api/v1/marketing/campaigns/2b7018db-3b6d-4a4d-978d-3b6fba880e28 contains \"4n4mwfa\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -340,8 +340,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/e463bdda-00ed-4946-9849-9e3893c5f4b1",
-    "contains": "kw7bzkh",
+    "url": "/api/v1/marketing/campaigns/2b7018db-3b6d-4a4d-978d-3b6fba880e28",
+    "contains": "4n4mwfa",
     "bytes": 662
    },
    "shots": {
@@ -355,30 +355,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 3076,
+   "ms": 4806,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 l1ll7f6 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean l1ll7f6",
+    "2. fill \"Campaign name\" = M52 4slb3yw spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 4slb3yw",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"l1ll7f6\"",
-    "9. click \"Request approval @ l1ll7f6\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4slb3yw\"",
+    "9. click \"Request approval @ 4slb3yw\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/d0ecd3b9-3a5c-40d1-a31c-bd009d0d1072/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/9ee2e608-530f-4216-9d78-64285803b8ea/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 29000
+    "bytes": 40106
    },
    "shots": {
     "before": "shots/MK-1/mobile-sw-before.jpg",
@@ -391,7 +391,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1395,
+   "ms": 1791,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Mstari (mgawanyo sawa)",
@@ -413,13 +413,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12892,
+   "ms": 12303,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/5dacb86d-b3fc-473a-aa8a-21116d99edb5 contains \"l1p3ngm\""
+    "5. backend readback GET /api/v1/marketing/campaigns/d4babdd8-bd87-4151-ace1-09c6ce5cdc48 contains \"4sqianz\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -427,8 +427,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/5dacb86d-b3fc-473a-aa8a-21116d99edb5",
-    "contains": "l1p3ngm",
+    "url": "/api/v1/marketing/campaigns/d4babdd8-bd87-4151-ace1-09c6ce5cdc48",
+    "contains": "4sqianz",
     "bytes": 664
    },
    "shots": {
@@ -442,30 +442,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 3141,
+   "ms": 4975,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 l74xue7 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean l74xue7",
+    "2. fill \"Campaign name\" = M52 4xo7xln spring",
+    "3. fill \"Campaign subject\" = POVU spring clean 4xo7xln",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"l74xue7\"",
-    "9. click \"Request approval @ l74xue7\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4xo7xln\"",
+    "9. click \"Request approval @ 4xo7xln\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/73c7c25d-9f80-45bf-858b-51911df8692b/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/4aa9a408-8c61-4e81-b052-094e355bd68f/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 29617
+    "bytes": 40723
    },
    "shots": {
     "before": "shots/MK-1/mobile-tr-before.jpg",
@@ -478,7 +478,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1973,
+   "ms": 1702,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
@@ -500,13 +500,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 11967,
+   "ms": 12277,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/3b035c67-27a9-446a-984f-5baac7f19225 contains \"l78yane\""
+    "5. backend readback GET /api/v1/marketing/campaigns/be05833c-ebe8-442a-8cc2-7c2a8a42a4bc contains \"4xtgeh6\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -514,8 +514,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/3b035c67-27a9-446a-984f-5baac7f19225",
-    "contains": "l78yane",
+    "url": "/api/v1/marketing/campaigns/be05833c-ebe8-442a-8cc2-7c2a8a42a4bc",
+    "contains": "4xtgeh6",
     "bytes": 660
    },
    "shots": {

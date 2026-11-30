@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { partnerFetch, money, PortalError } from "@/lib/portalSelf";
 import PartnerChangePassword from "@/components/PartnerChangePassword";
-import { tx } from "@/lib/i18n/core";
+import { tx, enableTx } from "@/lib/i18n/core";
 
 const sp = <T,>(path: string, init: RequestInit = {}) => partnerFetch<T>("supplier-self", path, init);
 const spPost = <T,>(path: string, data: unknown) => sp<T>(path, { method: "POST", body: JSON.stringify(data) });
@@ -25,6 +25,9 @@ const DOC_TYPES = ["INVOICE", "DELIVERY_NOTE", "PACKING_LIST", "COA", "MSDS", "S
 const human = (s: string) => s.replace(/_/g, " ").toLowerCase();
 
 export default function SupplierPortal() {
+  // tx() literals (the change-password button and form) stay English until hydration, as in the staff shell; then they follow the locale
+  const [, setTxReady] = useState(false);
+  useEffect(() => { enableTx(); setTxReady(true); }, []);
   const router = useRouter();
   const [me, setMe] = useState<Me | null>(null);
   const [tab, setTab] = useState<Tab>("pos");

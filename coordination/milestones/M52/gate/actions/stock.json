@@ -1,13 +1,13 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-11-30T01:33:10.672Z",
+ "updated": "2026-11-30T10:48:02.541Z",
  "cells": {
   "WH-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
-   "ms": 4533,
+   "ms": 6360,
    "click_log": [
     "1. open /dashboard/inventory",
     "2. click \"Stock Entry (IN)\"",
@@ -17,7 +17,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values",
     "8. click \"Receive Stock\"",
-    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"d37824a4-906c-4478-a323-7ed8ac6c84be\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"83b2d5e9-601f-4c2e-9407-7a4650e03088\"",
     "10. click \"Stock Issue (OUT)\"",
     "11. type \"M52-DS-750\" in \"Product\"",
     "12. pick the first suggestion",
@@ -25,7 +25,7 @@
     "14. fill \"Quantity *\" = 1",
     "15. fill 0 required field(s) with synthetic values",
     "16. click \"Issue Stock\"",
-    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"9dd0de0e-8107-4982-a375-baefa6ea8a67\""
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"65d02e7d-a2ee-4351-85e6-080a5031a2df\""
    ],
    "xhr": [
     "201 POST /api/v1/inventory/stock/entry",
@@ -35,8 +35,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/inventory/movements?limit=200",
-    "contains": "9dd0de0e-8107-4982-a375-baefa6ea8a67",
-    "bytes": 64243
+    "contains": "65d02e7d-a2ee-4351-85e6-080a5031a2df",
+    "bytes": 91135
    },
    "shots": {
     "before": "shots/WH-1/desktop-en-before.jpg",
@@ -49,7 +49,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Traceability forward/backward pages answer for a lot",
-   "ms": 3584,
+   "ms": 5389,
    "click_log": [
     "1. open /dashboard/traceability/search",
     "2. fill 8 required field(s) with synthetic values",
@@ -72,7 +72,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
-   "ms": 5337,
+   "ms": 8154,
    "click_log": [
     "1. open /dashboard/inventory",
     "2. click \"Stock Entry (IN)\"",
@@ -82,7 +82,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values",
     "8. click \"Receive Stock\"",
-    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"0b83c0fb-318d-4c25-a606-2907f36731e3\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"53a8066f-a939-45c7-a891-73eee6bd272b\"",
     "10. click \"Stock Issue (OUT)\"",
     "11. type \"M52-DS-750\" in \"Product\"",
     "12. pick the first suggestion",
@@ -90,7 +90,7 @@
     "14. fill \"Quantity *\" = 1",
     "15. fill 0 required field(s) with synthetic values",
     "16. click \"Issue Stock\"",
-    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"a9dc0c16-6708-4cee-b39f-4bd759d3121d\""
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"6ae055f4-da42-413a-b22e-a38a221b7954\""
    ],
    "xhr": [
     "201 POST /api/v1/inventory/stock/entry",
@@ -100,8 +100,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/inventory/movements?limit=200",
-    "contains": "a9dc0c16-6708-4cee-b39f-4bd759d3121d",
-    "bytes": 65737
+    "contains": "6ae055f4-da42-413a-b22e-a38a221b7954",
+    "bytes": 92629
    },
    "shots": {
     "before": "shots/WH-1/desktop-sw-before.jpg",
@@ -114,7 +114,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Traceability forward/backward pages answer for a lot",
-   "ms": 3999,
+   "ms": 6657,
    "click_log": [
     "1. open /dashboard/traceability/search",
     "2. fill 8 required field(s) with synthetic values",
@@ -137,7 +137,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
-   "ms": 4716,
+   "ms": 6878,
    "click_log": [
     "1. open /dashboard/inventory",
     "2. click \"Stock Entry (IN)\"",
@@ -147,7 +147,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values",
     "8. click \"Receive Stock\"",
-    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"5977c304-d43d-424f-a024-afbf1382f48e\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"22069911-53d5-413b-a022-d1d7701350ee\"",
     "10. click \"Stock Issue (OUT)\"",
     "11. type \"M52-DS-750\" in \"Product\"",
     "12. pick the first suggestion",
@@ -155,7 +155,7 @@
     "14. fill \"Quantity *\" = 1",
     "15. fill 0 required field(s) with synthetic values",
     "16. click \"Issue Stock\"",
-    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"6841ee57-0963-4b84-9b4d-126fc25f7f31\""
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"6ab923d4-0ef2-4d70-82ff-c12e277d898d\""
    ],
    "xhr": [
     "201 POST /api/v1/inventory/stock/entry",
@@ -165,8 +165,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/inventory/movements?limit=200",
-    "contains": "6841ee57-0963-4b84-9b4d-126fc25f7f31",
-    "bytes": 67231
+    "contains": "6ab923d4-0ef2-4d70-82ff-c12e277d898d",
+    "bytes": 94123
    },
    "shots": {
     "before": "shots/WH-1/desktop-tr-before.jpg",
@@ -179,7 +179,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Traceability forward/backward pages answer for a lot",
-   "ms": 4925,
+   "ms": 5681,
    "click_log": [
     "1. open /dashboard/traceability/search",
     "2. fill 8 required field(s) with synthetic values",
@@ -202,7 +202,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
-   "ms": 5597,
+   "ms": 7490,
    "click_log": [
     "1. open /dashboard/inventory",
     "2. click \"Stock Entry (IN)\"",
@@ -212,7 +212,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values",
     "8. click \"Receive Stock\"",
-    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"65463f70-042c-4a57-8f78-ff20b1ca61f3\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"ad837da7-b297-45c8-b6a3-3bd1e8a7ffbe\"",
     "10. click \"Stock Issue (OUT)\"",
     "11. type \"M52-DS-750\" in \"Product\"",
     "12. pick the first suggestion",
@@ -220,7 +220,7 @@
     "14. fill \"Quantity *\" = 1",
     "15. fill 0 required field(s) with synthetic values",
     "16. click \"Issue Stock\"",
-    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"f44d290c-2768-470a-891e-beacdd4748a9\""
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"e6003acd-9e6b-4e22-bdbe-942ac49771b5\""
    ],
    "xhr": [
     "201 POST /api/v1/inventory/stock/entry",
@@ -230,8 +230,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/inventory/movements?limit=200",
-    "contains": "f44d290c-2768-470a-891e-beacdd4748a9",
-    "bytes": 68725
+    "contains": "e6003acd-9e6b-4e22-bdbe-942ac49771b5",
+    "bytes": 95617
    },
    "shots": {
     "before": "shots/WH-1/mobile-en-before.jpg",
@@ -244,7 +244,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Traceability forward/backward pages answer for a lot",
-   "ms": 3710,
+   "ms": 5156,
    "click_log": [
     "1. open /dashboard/traceability/search",
     "2. fill 8 required field(s) with synthetic values",
@@ -267,7 +267,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
-   "ms": 4656,
+   "ms": 5487,
    "click_log": [
     "1. open /dashboard/inventory",
     "2. click \"Stock Entry (IN)\"",
@@ -277,7 +277,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values",
     "8. click \"Receive Stock\"",
-    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"0d435b84-60a6-43ca-806f-186e8d23fa7f\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"daba9f5d-13b5-44a7-b1e5-1a4c530c1c98\"",
     "10. click \"Stock Issue (OUT)\"",
     "11. type \"M52-DS-750\" in \"Product\"",
     "12. pick the first suggestion",
@@ -285,7 +285,7 @@
     "14. fill \"Quantity *\" = 1",
     "15. fill 0 required field(s) with synthetic values",
     "16. click \"Issue Stock\"",
-    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"71c0c1e2-ecb4-4c67-b423-90fff17ae1b5\""
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"d0f3ed3c-055e-47e1-838a-a48eb93f8c6f\""
    ],
    "xhr": [
     "201 POST /api/v1/inventory/stock/entry",
@@ -295,8 +295,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/inventory/movements?limit=200",
-    "contains": "71c0c1e2-ecb4-4c67-b423-90fff17ae1b5",
-    "bytes": 70219
+    "contains": "d0f3ed3c-055e-47e1-838a-a48eb93f8c6f",
+    "bytes": 97111
    },
    "shots": {
     "before": "shots/WH-1/mobile-sw-before.jpg",
@@ -309,7 +309,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Traceability forward/backward pages answer for a lot",
-   "ms": 3804,
+   "ms": 4763,
    "click_log": [
     "1. open /dashboard/traceability/search",
     "2. fill 8 required field(s) with synthetic values",
@@ -332,7 +332,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Stock received by entry, then issued",
-   "ms": 4615,
+   "ms": 6677,
    "click_log": [
     "1. open /dashboard/inventory",
     "2. click \"Stock Entry (IN)\"",
@@ -342,7 +342,7 @@
     "6. fill \"Quantity *\" = 100",
     "7. fill 0 required field(s) with synthetic values",
     "8. click \"Receive Stock\"",
-    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"fc59ca4b-050b-4345-897d-8189b2b1bd61\"",
+    "9. backend readback GET /api/v1/inventory/movements?limit=200 contains \"9803c2c1-e50a-448d-8dea-1dcbb73be1f2\"",
     "10. click \"Stock Issue (OUT)\"",
     "11. type \"M52-DS-750\" in \"Product\"",
     "12. pick the first suggestion",
@@ -350,7 +350,7 @@
     "14. fill \"Quantity *\" = 1",
     "15. fill 0 required field(s) with synthetic values",
     "16. click \"Issue Stock\"",
-    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"041a7377-de57-450a-87d5-938cafc68815\""
+    "17. backend readback GET /api/v1/inventory/movements?limit=200 contains \"a89b4501-8fc1-4d3b-90c5-4409c8b5c5e6\""
    ],
    "xhr": [
     "201 POST /api/v1/inventory/stock/entry",
@@ -360,8 +360,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/inventory/movements?limit=200",
-    "contains": "041a7377-de57-450a-87d5-938cafc68815",
-    "bytes": 71713
+    "contains": "a89b4501-8fc1-4d3b-90c5-4409c8b5c5e6",
+    "bytes": 98605
    },
    "shots": {
     "before": "shots/WH-1/mobile-tr-before.jpg",
@@ -374,7 +374,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Traceability forward/backward pages answer for a lot",
-   "ms": 4475,
+   "ms": 6295,
    "click_log": [
     "1. open /dashboard/traceability/search",
     "2. fill 8 required field(s) with synthetic values",

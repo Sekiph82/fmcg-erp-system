@@ -1,6 +1,6 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-11-30T00:31:50.549Z",
+ "updated": "2026-11-30T10:11:13.796Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
@@ -16,7 +16,7 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 j4a6hxc refill guide"
+    "2. fill \"New page title\" = M52 3dicnkg refill guide"
    ]
   },
   "CMS-2|desktop.en": {
@@ -50,7 +50,7 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 iqfuin6 refill guide"
+    "2. fill \"New page title\" = M52 3kgly8m refill guide"
    ]
   },
   "CMS-2|desktop.sw": {
@@ -84,7 +84,7 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 ixm6tup refill guide"
+    "2. fill \"New page title\" = M52 3shcyjh refill guide"
    ]
   },
   "CMS-2|desktop.tr": {
@@ -118,7 +118,7 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 j6lg8xh refill guide"
+    "2. fill \"New page title\" = M52 3fp71wi refill guide"
    ]
   },
   "CMS-2|mobile.en": {
@@ -152,7 +152,7 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 it9ikj4 refill guide"
+    "2. fill \"New page title\" = M52 3neb7zp refill guide"
    ]
   },
   "CMS-2|mobile.sw": {
@@ -186,7 +186,7 @@
    },
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 j01eiif refill guide"
+    "2. fill \"New page title\" = M52 3v9bmaz refill guide"
    ]
   },
   "CMS-2|mobile.tr": {

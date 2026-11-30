@@ -1,20 +1,20 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-11-30T01:33:10.670Z",
+ "updated": "2026-11-30T10:48:02.537Z",
  "cells": {
   "COM-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2789,
+   "ms": 3819,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 keh9atg meeting",
-    "4. fill \"Date & Time *\" = 2680-03-04T10:00",
+    "3. fill \"Title *\" = M52 45dzga6 meeting",
+    "4. fill \"Date & Time *\" = 2594-03-04T10:00",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"keh9atg\""
+    "6. backend readback GET /api/v1/meetings contains \"45dzga6\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -23,8 +23,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "keh9atg",
-    "bytes": 5598
+    "contains": "45dzga6",
+    "bytes": 17740
    },
    "shots": {
     "before": "shots/COM-2/desktop-en-before.jpg",
@@ -37,16 +37,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 2569,
+   "ms": 4504,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 kejftkf call summary",
+    "4. fill \"Notes\" = M52 45gz9wy call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"kejftkf\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"45gz9wy\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -55,8 +55,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "kejftkf",
-    "bytes": 28768
+    "contains": "45gz9wy",
+    "bytes": 40810
    },
    "shots": {
     "before": "shots/COM-3/desktop-en-before.jpg",
@@ -69,14 +69,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2791,
+   "ms": 4891,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 kjxbd6s meeting",
-    "4. fill \"Date & Time *\" = 2200-03-04T10:00",
+    "3. fill \"Title *\" = M52 4av86qm meeting",
+    "4. fill \"Date & Time *\" = 2482-03-04T10:00",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"kjxbd6s\""
+    "6. backend readback GET /api/v1/meetings contains \"4av86qm\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -85,8 +85,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "kjxbd6s",
-    "bytes": 6273
+    "contains": "4av86qm",
+    "bytes": 18413
    },
    "shots": {
     "before": "shots/COM-2/desktop-sw-before.jpg",
@@ -99,16 +99,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 2679,
+   "ms": 6303,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 kjzi27y call summary",
+    "4. fill \"Notes\" = M52 4az22lq call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"kjzi27y\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"4az22lq\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -117,8 +117,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "kjzi27y",
-    "bytes": 29437
+    "contains": "4az22lq",
+    "bytes": 41479
    },
    "shots": {
     "before": "shots/COM-3/desktop-sw-before.jpg",
@@ -131,14 +131,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2810,
+   "ms": 5250,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 kphtgwj meeting",
-    "4. fill \"Date & Time *\" = 2823-03-04T10:00",
+    "3. fill \"Title *\" = M52 4h3js9y meeting",
+    "4. fill \"Date & Time *\" = 2394-03-04T10:00",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"kphtgwj\""
+    "6. backend readback GET /api/v1/meetings contains \"4h3js9y\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -147,8 +147,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "kphtgwj",
-    "bytes": 6948
+    "contains": "4h3js9y",
+    "bytes": 19088
    },
    "shots": {
     "before": "shots/COM-2/desktop-tr-before.jpg",
@@ -161,16 +161,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 2554,
+   "ms": 4102,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 kpk0jfk call summary",
+    "4. fill \"Notes\" = M52 4h7nsgv call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"kpk0jfk\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"4h7nsgv\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -179,8 +179,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "kpk0jfk",
-    "bytes": 30106
+    "contains": "4h7nsgv",
+    "bytes": 42148
    },
    "shots": {
     "before": "shots/COM-3/desktop-tr-before.jpg",
@@ -193,14 +193,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2743,
+   "ms": 3380,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 kv0ypph meeting",
-    "4. fill \"Date & Time *\" = 2297-03-04T10:00",
+    "3. fill \"Title *\" = M52 4maqgel meeting",
+    "4. fill \"Date & Time *\" = 2593-03-04T10:00",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"kv0ypph\""
+    "6. backend readback GET /api/v1/meetings contains \"4maqgel\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -209,8 +209,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "kv0ypph",
-    "bytes": 7621
+    "contains": "4maqgel",
+    "bytes": 19762
    },
    "shots": {
     "before": "shots/COM-2/mobile-en-before.jpg",
@@ -223,16 +223,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 3257,
+   "ms": 3350,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 kv33y5y call summary",
+    "4. fill \"Notes\" = M52 4mde5l0 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"kv33y5y\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"4mde5l0\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -241,8 +241,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "kv33y5y",
-    "bytes": 30775
+    "contains": "4mde5l0",
+    "bytes": 42817
    },
    "shots": {
     "before": "shots/COM-3/mobile-en-before.jpg",
@@ -255,14 +255,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2743,
+   "ms": 4285,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 l0hz1aw meeting",
-    "4. fill \"Date & Time *\" = 2476-03-04T10:00",
+    "3. fill \"Title *\" = M52 4rp30ay meeting",
+    "4. fill \"Date & Time *\" = 2558-03-04T10:00",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"l0hz1aw\""
+    "6. backend readback GET /api/v1/meetings contains \"4rp30ay\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -271,8 +271,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "l0hz1aw",
-    "bytes": 8295
+    "contains": "4rp30ay",
+    "bytes": 20436
    },
    "shots": {
     "before": "shots/COM-2/mobile-sw-before.jpg",
@@ -285,16 +285,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 3186,
+   "ms": 4655,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 l0k4d9q call summary",
+    "4. fill \"Notes\" = M52 4rsgfmr call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"l0k4d9q\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"4rsgfmr\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -303,8 +303,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "l0k4d9q",
-    "bytes": 31444
+    "contains": "4rsgfmr",
+    "bytes": 43486
    },
    "shots": {
     "before": "shots/COM-3/mobile-sw-before.jpg",
@@ -317,14 +317,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3282,
+   "ms": 3516,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 l61h2ht meeting",
-    "4. fill \"Date & Time *\" = 2613-03-04T10:00",
+    "3. fill \"Title *\" = M52 4wxvd9e meeting",
+    "4. fill \"Date & Time *\" = 2326-03-04T10:00",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"l61h2ht\""
+    "6. backend readback GET /api/v1/meetings contains \"4wxvd9e\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -333,8 +333,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "l61h2ht",
-    "bytes": 8970
+    "contains": "4wxvd9e",
+    "bytes": 21110
    },
    "shots": {
     "before": "shots/COM-2/mobile-tr-before.jpg",
@@ -347,16 +347,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 2632,
+   "ms": 3575,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 l641fo5 call summary",
+    "4. fill \"Notes\" = M52 4x0mvpz call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"l641fo5\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"4x0mvpz\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -365,8 +365,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "l641fo5",
-    "bytes": 32113
+    "contains": "4x0mvpz",
+    "bytes": 44155
    },
    "shots": {
     "before": "shots/COM-3/mobile-tr-before.jpg",

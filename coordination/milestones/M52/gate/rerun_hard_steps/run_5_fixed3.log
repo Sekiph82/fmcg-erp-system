@@ -1,0 +1,19 @@
+{"flow":"CRM-2b|desktop.en","status":"PASS","reason":""}
+{"flow":"SA-1|desktop.en","status":"PASS","reason":""}
+{"flow":"CMS-1|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-2b|desktop.sw","status":"PASS","reason":""}
+{"flow":"SA-1|desktop.sw","status":"FAIL","reason":"control \"Mark replied\" not found or disabled (Enrolled. | )"}
+{"flow":"CMS-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-2b|desktop.tr","status":"PASS","reason":""}
+{"flow":"SA-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"CMS-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-2b|mobile.en","status":"PASS","reason":""}
+{"flow":"SA-1|mobile.en","status":"PASS","reason":""}
+{"flow":"CMS-1|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-2b|mobile.sw","status":"PASS","reason":""}
+{"flow":"SA-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"CMS-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-2b|mobile.tr","status":"PASS","reason":""}
+{"flow":"SA-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"CMS-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":77,"FAIL":1}

@@ -1,0 +1,7 @@
+{"flow":"SA-2|desktop.en","status":"PASS","reason":""}
+{"flow":"SA-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"SA-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"SA-2|mobile.en","status":"PASS","reason":""}
+{"flow":"SA-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"SA-2|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":252,"BLOCKED":6}

@@ -1,6 +1,6 @@
 {
  "category": "4.18 HR / payroll",
- "updated": "2026-11-30T00:31:50.547Z",
+ "updated": "2026-11-30T10:11:13.793Z",
  "cells": {
   "HR-2|desktop.en": {
    "status": "PASS",
@@ -18,9 +18,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2639-03-04",
-    "5. fill \"End Date\" = 2639-03-07",
-    "6. fill \"Reason\" = M52 j985tln family visit"
+    "4. fill \"Start Date\" = 2799-12-04",
+    "5. fill \"End Date\" = 2799-12-07",
+    "6. fill \"Reason\" = M52 3ijrel7 family visit"
    ]
   },
   "HR-2|desktop.sw": {
@@ -39,9 +39,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2772-03-04",
-    "5. fill \"End Date\" = 2772-03-07",
-    "6. fill \"Reason\" = M52 iw0caqo family visit"
+    "4. fill \"Start Date\" = 2260-11-04",
+    "5. fill \"End Date\" = 2260-11-07",
+    "6. fill \"Reason\" = M52 3qh5nmo family visit"
    ]
   },
   "HR-2|desktop.tr": {
@@ -60,9 +60,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2222-03-04",
-    "5. fill \"End Date\" = 2222-03-07",
-    "6. fill \"Reason\" = M52 j2qv2ca family visit"
+    "4. fill \"Start Date\" = 2869-12-04",
+    "5. fill \"End Date\" = 2869-12-07",
+    "6. fill \"Reason\" = M52 3yb6d0h family visit"
    ]
   },
   "HR-2|mobile.en": {
@@ -81,9 +81,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2507-03-04",
-    "5. fill \"End Date\" = 2507-03-07",
-    "6. fill \"Reason\" = M52 j9bwzjr family visit"
+    "4. fill \"Start Date\" = 2664-12-04",
+    "5. fill \"End Date\" = 2664-12-07",
+    "6. fill \"Reason\" = M52 3innixg family visit"
    ]
   },
   "HR-2|mobile.sw": {
@@ -102,9 +102,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2556-03-04",
-    "5. fill \"End Date\" = 2556-03-07",
-    "6. fill \"Reason\" = M52 iw49u94 family visit"
+    "4. fill \"Start Date\" = 2660-11-04",
+    "5. fill \"End Date\" = 2660-11-07",
+    "6. fill \"Reason\" = M52 3qlkpv4 family visit"
    ]
   },
   "HR-2|mobile.tr": {
@@ -123,9 +123,9 @@
     "1. open /dashboard/ess/leave",
     "2. click \"+ Apply Leave\"",
     "3. select \"Leave Type\" = Annual leave",
-    "4. fill \"Start Date\" = 2139-03-04",
-    "5. fill \"End Date\" = 2139-03-07",
-    "6. fill \"Reason\" = M52 j2ur7yf family visit"
+    "4. fill \"Start Date\" = 2321-04-04",
+    "5. fill \"End Date\" = 2321-04-07",
+    "6. fill \"Reason\" = M52 3yf2ybh family visit"
    ]
   },
   "HR-1|desktop.en": {
@@ -143,7 +143,8 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2439"
+    "3. select \"Month *\" = October",
+    "4. fill \"Year\" = 2837"
    ]
   },
   "HR-1|desktop.sw": {
@@ -161,7 +162,8 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2727"
+    "3. select \"Month *\" = February",
+    "4. fill \"Year\" = 2751"
    ]
   },
   "HR-1|desktop.tr": {
@@ -179,7 +181,8 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2458"
+    "3. select \"Month *\" = September",
+    "4. fill \"Year\" = 2482"
    ]
   },
   "HR-1|mobile.en": {
@@ -197,7 +200,8 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2842"
+    "3. select \"Month *\" = June",
+    "4. fill \"Year\" = 2519"
    ]
   },
   "HR-1|mobile.sw": {
@@ -215,7 +219,8 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2702"
+    "3. select \"Month *\" = April",
+    "4. fill \"Year\" = 2373"
    ]
   },
   "HR-1|mobile.tr": {
@@ -233,7 +238,8 @@
    "click_log": [
     "1. open /dashboard/payroll",
     "2. click \"New Payroll Run\"",
-    "3. fill \"Year\" = 2173"
+    "3. select \"Month *\" = February",
+    "4. fill \"Year\" = 2730"
    ]
   }
  }

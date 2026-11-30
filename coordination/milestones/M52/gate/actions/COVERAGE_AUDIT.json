@@ -1,14 +1,14 @@
 {
- "at": "2026-11-30T06:31:55.922Z",
+ "at": "2026-11-30T09:45:15.427Z",
  "applicable_cells": 65034,
  "with_result": 65004,
  "without_result": 30,
  "orphan_result_keys": 264,
  "orphans_pruned": false,
  "status_of_covered": {
-  "PASS": 61176,
-  "ACTION_VISIBLE_ONLY": 598,
-  "BLOCKED": 3230
+  "PASS": 61250,
+  "ACTION_VISIBLE_ONLY": 590,
+  "BLOCKED": 3164
  },
  "personas_with_missing": 3,
  "missing_by_persona_and_screen": {
