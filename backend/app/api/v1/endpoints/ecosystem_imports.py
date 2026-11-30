@@ -25,3 +25,15 @@ async def import_formula_release(response: Response, doc: dict = Body(...), db: 
     if not created:
         response.status_code = 200
     return out
+
+
+@router.post("/packaging-releases", status_code=201)
+async def import_packaging_release(response: Response, doc: dict = Body(...), db: AsyncSession = Depends(get_db),
+                                   p=Depends(require_service_scope("packaging_release.import"))):
+    """M57.S03.T006: validated PackLab release -> DRAFT ERP packaging specification. Idempotent on release_id."""
+    from app.services.packaging_import import import_release
+    out, created = await import_release(db, doc, p.service)
+    await db.commit()
+    if not created:
+        response.status_code = 200
+    return out

@@ -1,0 +1,24 @@
+# M57.S03.T006 tests. PackLab server and company IdP are MOCKS (the three packaging golden fixtures + generated key/JWKS); real PL-0502+ acceptance BLOCKED.
+
+## own test (own disposable PostgreSQL m57c-pg:37432)
+== tests/test_m57_packaging_release_import.py (eco_81fbb722003346b7b62b4fa7)
+.                                                                        [100%]
+1 passed in 23.42s
+
+## route guard / authz / tenancy DB files, then formula import + identity (one DB per file)
+[1/4] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 32.25s
+[2/4] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.27s
+[3/4] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 29.70s
+[4/4] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 213.57s (0:03:33)
+TOTAL files=4 PASS=4
+1 passed in 27.25s
+2 passed in 23.88s
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2401 passed, 979 skipped in 189.31s (0:03:09)
+
+## frontend: only backend_messages.json (1 refusal text EN/SW/TR)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0

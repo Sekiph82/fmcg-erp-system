@@ -1,0 +1,69 @@
+"""M57.S03.T006 ERP release gate for packaging specifications imported from PackLab (staff side)."""
+from __future__ import annotations
+
+import uuid
+from typing import List
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.deps import require_permission
+from app.db.session import get_db
+from app.models.ecosystem_packaging import PackagingSpec
+from app.services import packaging_import as svc
+from app.services.ecosystem_identity import require_step_up
+
+router = APIRouter()
+
+
+class Measurement(BaseModel):
+    name: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
+    value: str = Field(pattern=r"^-?\d+(\.\d+)?$")
+    unit: str = Field(min_length=1, max_length=10)
+    scale_state: str
+    calibration_ref: str = Field(min_length=1, max_length=100)
+
+
+class FirstArticleIn(BaseModel):
+    reference: str = Field(min_length=1, max_length=100)     # QC inspection / first-article report number
+    measurements: List[Measurement] = Field(min_length=1)
+
+
+async def _spec(db: AsyncSession, spec_id: uuid.UUID) -> PackagingSpec:
+    spec = await db.get(PackagingSpec, spec_id)
+    if spec is None:
+        raise HTTPException(404, detail="Packaging specification not found")
+    return spec
+
+
+@router.get("", dependencies=[Depends(require_permission("quality", "view"))])
+async def list_specs(db: AsyncSession = Depends(get_db)):
+    rows = (await db.execute(select(PackagingSpec).order_by(PackagingSpec.imported_at.desc()).limit(200))).scalars().all()
+    return [svc.out(s) for s in rows]
+
+
+@router.get("/{spec_id}", dependencies=[Depends(require_permission("quality", "view"))])
+async def get_spec(spec_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    s = await _spec(db, spec_id)
+    return {**svc.out(s), "dimensions": s.dimensions, "first_article": s.first_article}
+
+
+@router.post("/{spec_id}/first-article")
+async def first_article(spec_id: uuid.UUID, body: FirstArticleIn, db: AsyncSession = Depends(get_db),
+                        user=Depends(require_permission("quality", "create"))):
+    s = await _spec(db, spec_id)
+    svc.record_first_article(s, [m.model_dump() for m in body.measurements], user.id, body.reference)
+    await db.commit()
+    return svc.out(s)
+
+
+@router.post("/{spec_id}/approve")
+async def approve_spec(spec_id: uuid.UUID, request: Request, db: AsyncSession = Depends(get_db),
+                       user=Depends(require_permission("quality", "approve"))):
+    s = await _spec(db, spec_id)
+    require_step_up(request, user, "packaging_spec.approve")
+    svc.approve(s, user.id)
+    await db.commit()
+    return svc.out(s)
