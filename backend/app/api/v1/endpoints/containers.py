@@ -4,6 +4,7 @@ Prefix: /api/v1/containers
 """
 from __future__ import annotations
 
+import secrets
 import uuid
 from datetime import datetime, date, timedelta
 from typing import List, Optional
@@ -22,13 +23,10 @@ from app.models.containers import (
 
 router = APIRouter()
 
-_SEQ_COUNTER: int = 0
 
 
 def _gen_ref(prefix: str) -> str:
-    global _SEQ_COUNTER
-    _SEQ_COUNTER += 1
-    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{_SEQ_COUNTER:04d}"
+    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 # ── Container Types ───────────────────────────────────────────────────────────

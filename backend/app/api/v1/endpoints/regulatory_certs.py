@@ -4,6 +4,7 @@ Prefix: /api/v1/regulatory-certs
 """
 from __future__ import annotations
 
+import secrets
 import uuid
 from datetime import datetime, date, timedelta
 from typing import List, Optional
@@ -21,13 +22,10 @@ from app.models.regulatory_certs import (
 )
 
 router = APIRouter()
-_SEQ = 0
 
 
 def _ref() -> str:
-    global _SEQ
-    _SEQ += 1
-    return f"CERT-{datetime.utcnow().strftime('%Y%m')}-{_SEQ:04d}"
+    return f"CERT-{datetime.utcnow().strftime('%Y%m')}-{secrets.token_hex(4).upper()}"
 
 
 def _out(c: RegulatoryCertificate) -> dict:

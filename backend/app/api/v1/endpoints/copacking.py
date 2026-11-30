@@ -4,6 +4,7 @@ Prefix: /api/v1/copacking
 """
 from __future__ import annotations
 
+import secrets
 import uuid
 from datetime import datetime, date
 from typing import List, Optional
@@ -21,13 +22,10 @@ from app.models.copacking import (
 )
 
 router = APIRouter()
-_SEQ = 0
 
 
 def _ref(prefix: str) -> str:
-    global _SEQ
-    _SEQ += 1
-    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{_SEQ:04d}"
+    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 def _contract_out(c: CoPackingContract) -> dict:

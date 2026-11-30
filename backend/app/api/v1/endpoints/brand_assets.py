@@ -4,6 +4,7 @@ Prefix: /api/v1/brand-assets
 """
 from __future__ import annotations
 
+import secrets
 import uuid
 from datetime import datetime
 from typing import List, Optional
@@ -22,7 +23,6 @@ from app.models.brand_assets import (
 )
 
 router = APIRouter()
-_SEQ = 0
 
 _DEFAULT_COMPLIANCE = {
     "allergen_declared": False,
@@ -37,9 +37,7 @@ _DEFAULT_COMPLIANCE = {
 
 
 def _ref() -> str:
-    global _SEQ
-    _SEQ += 1
-    return f"DA-{datetime.utcnow().strftime('%Y%m%d')}-{_SEQ:04d}"
+    return f"DA-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 def _asset_out(a: BrandAsset) -> dict:

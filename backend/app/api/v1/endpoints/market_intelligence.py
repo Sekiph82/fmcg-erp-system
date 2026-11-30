@@ -4,6 +4,7 @@ Prefix: /api/v1/market-intel
 """
 from __future__ import annotations
 
+import secrets
 import uuid
 from datetime import datetime, date, timedelta
 from typing import List, Optional
@@ -19,13 +20,10 @@ from app.models.market_intelligence import (
 )
 
 router = APIRouter()
-_SEQ = 0
 
 
 def _ref() -> str:
-    global _SEQ
-    _SEQ += 1
-    return f"OBS-{datetime.utcnow().strftime('%Y%m%d')}-{_SEQ:04d}"
+    return f"OBS-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 def _obs_out(o: MarketObservation) -> dict:
