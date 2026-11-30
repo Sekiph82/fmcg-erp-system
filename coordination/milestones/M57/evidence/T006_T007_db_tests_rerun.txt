@@ -1,0 +1,16 @@
+== test_m52_s01_t013_integrated_regression
+....                                                                     [100%]
+4 passed in 47.39s
+== test_m48_s01_t010_card_payments
+FAILED tests/test_m48_s01_t010_card_payments.py::test_ipn_inside_requery_gap_is_not_acknowledged_and_poller_settles
+FAILED tests/test_m48_s01_t010_card_payments.py::test_rbac_on_card_routes - A...
+FAILED tests/test_m48_s01_t010_card_payments.py::test_mpesa_double_callback_and_concurrent_stk_post_once
+9 failed, 1 passed in 31.02s
+== test_m57_mpesa_callback_checks
+....                                                                     [100%]
+4 passed in 18.28s
+== test_m57_allocation_journal
+.                                                                        [100%]
+1 passed in 39.44s
+
+[exited with code 0]

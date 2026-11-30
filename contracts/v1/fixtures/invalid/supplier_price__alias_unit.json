@@ -1,0 +1,29 @@
+{
+  "$def": "supplier_price",
+  "document": {
+    "id": "00000000-0000-4000-8000-000000000401",
+    "version": 2,
+    "supplier": {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "code": "SUP-NAIROBI-CHEM"
+    },
+    "item": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "code": "RM-SLES-70"
+    },
+    "price": {
+      "amount": "185.50",
+      "currency": "KES"
+    },
+    "per": {
+      "value": "1",
+      "unit": "ml"
+    },
+    "moq": {
+      "value": "200",
+      "unit": "kg"
+    },
+    "effective_from": "2026-12-01",
+    "status": "approved"
+  }
+}

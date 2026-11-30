@@ -1,0 +1,29 @@
+{
+  "command_id": "00000000-0000-4000-8000-000000000501",
+  "idempotency_key": "formulab-price-7f3a9c2e1b",
+  "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+  "type": "supplier_price.propose",
+  "target": {
+    "entity": "supplier_price",
+    "id": "00000000-0000-4000-8000-000000000401"
+  },
+  "expected_version": 2,
+  "issued_at": "2026-11-30T09:00:00Z",
+  "issued_by": {
+    "user_id": "00000000-0000-4000-8000-000000000103",
+    "display_name": "POVU buyer (synthetic)",
+    "role": "procurement_officer"
+  },
+  "source_system": "formulab",
+  "payload": {
+    "price": {
+      "amount": "190.00",
+      "currency": "KES"
+    },
+    "per": {
+      "value": "1",
+      "unit": "kg"
+    },
+    "effective_from": "2027-01-01"
+  }
+}

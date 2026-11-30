@@ -1,0 +1,54 @@
+{
+  "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+  "events": [
+    {
+      "sequence": 1041,
+      "event_id": "00000000-0000-4000-8000-000000000701",
+      "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+      "entity": "supplier_price",
+      "record_id": "00000000-0000-4000-8000-000000000401",
+      "op": "upsert",
+      "version": 2,
+      "committed_at": "2026-11-30T09:00:00Z",
+      "data": {
+        "id": "00000000-0000-4000-8000-000000000401",
+        "version": 2,
+        "supplier": {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "code": "SUP-NAIROBI-CHEM"
+        },
+        "item": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "code": "RM-SLES-70"
+        },
+        "price": {
+          "amount": "185.50",
+          "currency": "KES"
+        },
+        "per": {
+          "value": "1",
+          "unit": "kg"
+        },
+        "moq": {
+          "value": "200",
+          "unit": "kg"
+        },
+        "effective_from": "2026-12-01",
+        "status": "approved"
+      }
+    },
+    {
+      "sequence": 1042,
+      "event_id": "00000000-0000-4000-8000-000000000702",
+      "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+      "entity": "material",
+      "record_id": "00000000-0000-4000-8000-000000000009",
+      "op": "tombstone",
+      "version": 5,
+      "committed_at": "2026-11-30T09:00:00Z"
+    }
+  ],
+  "next_cursor": "c1.1042",
+  "has_more": false,
+  "high_watermark": 1042
+}

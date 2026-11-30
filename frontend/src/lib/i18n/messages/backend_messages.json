@@ -3569,7 +3569,12 @@
   "The {stage_name} stage is decided by holders of {perm}.": "The {stage_name} stage is decided by holders of {perm}.",
   "BOM is {lifecycle}; clone it to a new version to change it": "BOM is {lifecycle}; clone it to a new version to change it",
   "You authored this BOM; another reviewer must approve it": "You authored this BOM; another reviewer must approve it",
-  "You approved this BOM; another user must release it": "You approved this BOM; another user must release it"
+  "You approved this BOM; another user must release it": "You approved this BOM; another user must release it",
+  "Set the allocation debit and credit accounts on the rule before posting": "Set the allocation debit and credit accounts on the rule before posting",
+  "The allocation debit or credit account does not exist in the chart of accounts": "The allocation debit or credit account does not exist in the chart of accounts",
+  "Nothing to post: the allocation is zero": "Nothing to post: the allocation is zero",
+  "M-Pesa could not be reached; no payment request was sent.": "M-Pesa could not be reached; no payment request was sent.",
+  "M-Pesa is not configured.": "M-Pesa is not configured."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7141,7 +7146,12 @@
   "The {stage_name} stage is decided by holders of {perm}.": "Hatua ya {stage_name} inaamuliwa na wenye ruhusa ya {perm}.",
   "BOM is {lifecycle}; clone it to a new version to change it": "BOM iko katika hali ya {lifecycle}; inakili kwa toleo jipya ili kuibadilisha",
   "You authored this BOM; another reviewer must approve it": "Uliandika BOM hii; mkaguzi mwingine lazima aiidhinishe",
-  "You approved this BOM; another user must release it": "Uliidhinisha BOM hii; mtumiaji mwingine lazima aitoe"
+  "You approved this BOM; another user must release it": "Uliidhinisha BOM hii; mtumiaji mwingine lazima aitoe",
+  "Set the allocation debit and credit accounts on the rule before posting": "Weka akaunti za debiti na krediti za mgao kwenye kanuni kabla ya kuchapisha",
+  "The allocation debit or credit account does not exist in the chart of accounts": "Akaunti ya debiti au krediti ya mgao haipo kwenye orodha ya akaunti",
+  "Nothing to post: the allocation is zero": "Hakuna cha kuchapisha: mgao ni sifuri",
+  "M-Pesa could not be reached; no payment request was sent.": "M-Pesa haikupatikana; hakuna ombi la malipo lililotumwa.",
+  "M-Pesa is not configured.": "M-Pesa haijasanidiwa."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10713,6 +10723,11 @@
   "The {stage_name} stage is decided by holders of {perm}.": "{stage_name} aşamasına {perm} yetkisine sahip olanlar karar verir.",
   "BOM is {lifecycle}; clone it to a new version to change it": "BOM {lifecycle} durumunda; değiştirmek için yeni bir sürüme kopyalayın",
   "You authored this BOM; another reviewer must approve it": "Bu BOM'u siz hazırladınız; başka bir inceleyici onaylamalı",
-  "You approved this BOM; another user must release it": "Bu BOM'u siz onayladınız; başka bir kullanıcı yayına almalı"
+  "You approved this BOM; another user must release it": "Bu BOM'u siz onayladınız; başka bir kullanıcı yayına almalı",
+  "Set the allocation debit and credit accounts on the rule before posting": "Kaydetmeden önce kurala dağıtım borç ve alacak hesaplarını girin",
+  "The allocation debit or credit account does not exist in the chart of accounts": "Dağıtım borç veya alacak hesabı hesap planında yok",
+  "Nothing to post: the allocation is zero": "Kaydedilecek bir şey yok: dağıtım sıfır",
+  "M-Pesa could not be reached; no payment request was sent.": "M-Pesa'ya ulaşılamadı; ödeme isteği gönderilmedi.",
+  "M-Pesa is not configured.": "M-Pesa yapılandırılmamış."
  }
 }

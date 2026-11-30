@@ -1,0 +1,61 @@
+{
+  "$def": "formula_release",
+  "document": {
+    "release_id": "00000000-0000-4000-8000-000000000201",
+    "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+    "product": {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "code": "POVU-DW-500"
+    },
+    "source": {
+      "system": "formulab",
+      "formula_id": "FRM-0042",
+      "formula_code": "DW-LEMON",
+      "version_id": "FRM-0042-v3",
+      "version_number": 3
+    },
+    "basis": {
+      "value": "100",
+      "unit": "kg"
+    },
+    "lines": [
+      {
+        "material": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "code": "RM-SLES-70"
+        },
+        "source_material_id": "SLES70",
+        "percent": "12.5",
+        "sequence": 1
+      },
+      {
+        "material": {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "code": "RM-WATER-DI"
+        },
+        "source_material_id": "AQUA",
+        "percent": "87.5",
+        "sequence": 2
+      }
+    ],
+    "status": "pilot_approved",
+    "shelf_life_days": 730,
+    "approved_claims": [
+      "Cuts grease"
+    ],
+    "content_sha256": "4f0d72f7123988d487df2fcdf3e93912ef218b14e06e5a0a3b6dad131cc6958a",
+    "approval": {
+      "decision": "approved",
+      "approver": {
+        "user_id": "00000000-0000-4000-8000-000000000101",
+        "display_name": "POVU R&D manager (synthetic)",
+        "role": "rnd_manager"
+      },
+      "decided_at": "2026-11-30T09:00:00Z",
+      "content_sha256": "4f0d72f7123988d487df2fcdf3e93912ef218b14e06e5a0a3b6dad131cc6958a",
+      "reason": "Stability 12 weeks passed; synthetic fixture",
+      "source_approval_id": "APR-0042-3"
+    },
+    "released_at": "2026-11-30T09:00:00Z"
+  }
+}

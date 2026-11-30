@@ -1,0 +1,8 @@
+{
+  "error": "Version conflict",
+  "code": "version_conflict",
+  "detail": "The record changed since version 2.",
+  "retryable": false,
+  "correlation_id": "c0ffee00-synthetic",
+  "current_version": 3
+}

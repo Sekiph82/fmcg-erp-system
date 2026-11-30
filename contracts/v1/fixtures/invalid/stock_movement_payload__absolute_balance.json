@@ -1,0 +1,25 @@
+{
+  "$def": "stock_movement_payload",
+  "document": {
+    "item": {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "code": "RM-SLES-70"
+    },
+    "warehouse": {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "code": "WH-MAIN"
+    },
+    "location_code": "A-01-02",
+    "lot_no": "LOT-2611-07",
+    "quantity": {
+      "value": "50",
+      "unit": "kg"
+    },
+    "direction": "out",
+    "reason": "Issue to batch DW-LEMON pilot (synthetic)",
+    "balance": {
+      "value": "1150",
+      "unit": "kg"
+    }
+  }
+}

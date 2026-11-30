@@ -1,0 +1,19 @@
+{
+  "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+  "snapshot_id": "00000000-0000-4000-8000-000000000801",
+  "as_of_sequence": 1042,
+  "entities": [
+    {
+      "entity": "material",
+      "count": 2,
+      "pages": 1
+    },
+    {
+      "entity": "supplier",
+      "count": 1,
+      "pages": 1
+    }
+  ],
+  "resume_cursor": "c1.1042",
+  "expires_at": "2026-11-30T10:00:00Z"
+}

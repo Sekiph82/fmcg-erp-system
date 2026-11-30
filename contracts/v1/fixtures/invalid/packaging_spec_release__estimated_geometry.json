@@ -1,0 +1,84 @@
+{
+  "$def": "packaging_spec_release",
+  "document": {
+    "release_id": "00000000-0000-4000-8000-000000000202",
+    "company_id": "0b5c2f4e-7a1d-4e6b-9c3a-2f8e1d4c6a01",
+    "packaging_item": {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "code": "PK-BTL-500-PET"
+    },
+    "source": {
+      "system": "packlab",
+      "asset_id": "pet_bottle_500",
+      "revision_id": "packaging-asset:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "family": "bottle",
+    "dimensions": [
+      {
+        "name": "overall_height",
+        "nominal": {
+          "value": "210.0",
+          "unit": "mm"
+        },
+        "tolerance_minus": {
+          "value": "0.5",
+          "unit": "mm"
+        },
+        "tolerance_plus": {
+          "value": "0.5",
+          "unit": "mm"
+        },
+        "evidence": {
+          "provenance": "estimate",
+          "scale_state": "metric_unverified"
+        }
+      },
+      {
+        "name": "neck_finish_diameter",
+        "nominal": {
+          "value": "28",
+          "unit": "mm"
+        },
+        "evidence": {
+          "provenance": "supplier_fact",
+          "scale_state": "not_applicable"
+        }
+      }
+    ],
+    "supplier": {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "code": "SUP-NAIROBI-CHEM"
+    },
+    "nominal_volume": {
+      "value": "500",
+      "unit": "mL"
+    },
+    "empty_weight": {
+      "value": "24.5",
+      "unit": "g"
+    },
+    "artifacts": [
+      {
+        "artifact_id": "00000000-0000-4000-8000-000000000301",
+        "media_type": "application/pdf",
+        "byte_size": 48213,
+        "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "file_name": "PK-BTL-500-PET_drawing_rev3.pdf",
+        "kind": "drawing"
+      }
+    ],
+    "content_sha256": "7d623412b2ea56ecd5647ce59e1226bdc9086fcdf5154548d699ee9ab87dd205",
+    "approval": {
+      "decision": "approved",
+      "approver": {
+        "user_id": "00000000-0000-4000-8000-000000000102",
+        "display_name": "POVU packaging engineer (synthetic)",
+        "role": "packaging_engineer"
+      },
+      "decided_at": "2026-11-30T09:00:00Z",
+      "content_sha256": "7d623412b2ea56ecd5647ce59e1226bdc9086fcdf5154548d699ee9ab87dd205",
+      "reason": "Measured against calibrated caliper; synthetic fixture"
+    },
+    "released_at": "2026-11-30T09:00:00Z"
+  }
+}

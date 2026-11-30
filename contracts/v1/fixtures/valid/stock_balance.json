@@ -1,0 +1,27 @@
+{
+  "item": {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "code": "RM-SLES-70"
+  },
+  "warehouse": {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "code": "WH-MAIN"
+  },
+  "physical": {
+    "value": "1200",
+    "unit": "kg"
+  },
+  "reserved": {
+    "value": "300",
+    "unit": "kg"
+  },
+  "quarantine": {
+    "value": "100",
+    "unit": "kg"
+  },
+  "available": {
+    "value": "800",
+    "unit": "kg"
+  },
+  "as_of_sequence": 1042
+}
