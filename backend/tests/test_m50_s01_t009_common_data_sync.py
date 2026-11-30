@@ -451,6 +451,7 @@ async def test_stock_and_invoices_read_only_export_and_reconciliation():
         assert rec["balanced"] is False and any(d["on_hand"] == "40.000" and d["ledger"] == "0" for d in rec["differences"])
         inv = await api.reconcile_invoices(db, await _user(db, "fin", ("finance.view",)))
         assert "problems" in inv and "invoices_checked" in inv
+        assert isinstance(inv["problem_count"], int) and inv["problem_count"] >= len(inv["problems"]) and inv["balanced"] is (inv["problem_count"] == 0)
         with pytest.raises(HTTPException) as e:
             await api.reconcile_invoices(db, sales_only)
         assert e.value.status_code == 403

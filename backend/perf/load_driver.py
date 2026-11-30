@@ -104,13 +104,24 @@ def sample_resources(port, stop, out):
     proc = None
     for c in psutil.net_connections(kind="tcp"):
         if c.status == "LISTEN" and c.laddr.port == port: proc = psutil.Process(c.pid); break
-    if proc: proc.cpu_percent(None)
+    def tree():   # with --workers the listening process is only the supervisor: measure it and every worker under it
+        try: return [proc] + proc.children(recursive=True)
+        except psutil.Error: return []
+    seen = {}
+    def cpu_rss():
+        cpu = rss = 0.0
+        for q in tree():
+            q = seen.setdefault(q.pid, q)   # cpu_percent needs the same Process object between calls
+            try: cpu += q.cpu_percent(None); rss += q.memory_info().rss
+            except psutil.Error: pass
+        return cpu, rss
+    if proc: cpu_rss()
     psutil.cpu_percent(None)
     while not stop.is_set():
         time.sleep(3)
         s = {"t": round(time.time(), 1), "host_cpu_pct": psutil.cpu_percent(None), "host_ram_pct": psutil.virtual_memory().percent}
         if proc and proc.is_running():
-            s["backend_cpu_pct"] = proc.cpu_percent(None); s["backend_rss_mb"] = round(proc.memory_info().rss / 1e6, 1)
+            cpu, rss = cpu_rss(); s["backend_cpu_pct"] = round(cpu, 1); s["backend_rss_mb"] = round(rss / 1e6, 1)   # sum over the process tree; 100% = one full core
         try:
             r = subprocess.run(["docker", "stats", "--no-stream", "--format", "{{.CPUPerc}}|{{.MemUsage}}", "m49-gate-pg"],
                                capture_output=True, text=True, timeout=10).stdout.strip().split("|")

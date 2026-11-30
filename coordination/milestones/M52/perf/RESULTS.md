@@ -753,3 +753,35 @@ Integrity after runs 12 and 13: 28 of 28 checks passed (607 successful driver wr
 
 Not done: no measurement on the production-class server (owner decision, open item); no run with the load driver on a separate machine;
 the 100-user budgets are not met on this machine.
+
+
+## Runs 14-16 (2026-11-30): the shipped configuration
+
+Answers the review finding that run 12 was not the shipped configuration. Settings now: 2 workers (WEB_CONCURRENCY default), AUTH_SNAPSHOT_TTL_S=10
+(as in .env.production.example), heavy endpoints included, backend connected as the restricted application role (row level security on). The
+load driver's backend CPU/RSS columns now sum the whole process tree (before, with --workers they measured the supervisor only): 100% = one core.
+
+| run | what | 25 users: classes inside budget | 25 users: errors | backend CPU max at 25 users |
+|---|---|---|---|---|
+| 14 | shipped settings, before the fix | 0 of 8 (p95 3.3-7.1 s) | 0 | 178% |
+| 15 | same, heavy endpoints left out (comparison) | 8 of 8 | 0 | 105% |
+| 16 | shipped settings, after the fix | 8 of 8 | 0 | 129% |
+
+Cause found with run 14 and 15: `GET /data-sync/reconcile/invoices` took 5 s per call (p50) and held the event loop, so every other request of
+that worker waited. On a ledger where many invoices have no posted entry it fetched every problem row (250,000) into Python. Fix in
+`app/services/m50_sync.py`: one row per invoice and the count are computed in SQL, only the first 200 invoices are fetched. Same data, old
+algorithm against new (`reconcile_invoices_equivalence_check.py`): 250,000 problems both, first 200 identical, 3.88 s -> 0.26 s.
+
+Run 16, nominal p95 (ms) against budget: list 345 / 500, crm 196 / 600, search 286 / 800, warehouse 551 / 1200, dashboard 581 / 1500,
+report 597 / 2500, sync 1486 / 1500, write 373 / 800. Full tables: run_16_shipped_2workers_heavy_after_fix.md.
+
+Verdicts for run 16:
+- **25 users: 8 of 8 classes inside budget, 0 errors.** sync is at the limit (p95 1486 ms of 1500): `GET /data-sync/reconcile/stock` is still 0.8 s per
+  call (it loads every stock row into Python) and is the next candidate.
+- **100 users: 0 errors, budgets not met**; both workers are at 100% CPU (200% of one core). On two workers this is the limit of the process count,
+  not of the machine (host CPU 64%).
+- **250 users: 4 errors in 1773 requests (0.2%)**, budget <= 5%. Recovery: 0 errors.
+- Integrity after runs 14-16: 28 of 28 checks (611 driver writes, none lost): integrity_after_runs_14_16.json.
+- Tests after the fix: DB tests for data sync and all M52 files, 38 of 38 files passed (db_tests_after_reconcile_fix.md); no-DB suite 2304 passed.
+
+Not done: production-class server measurement (owner, open); the 100-user budgets with two workers; stock reconciliation not optimised.

@@ -664,16 +664,20 @@ async def reconcile_invoices(db: AsyncSession) -> dict:
           .where(JournalEntry.source_module == "sales", JournalEntry.status == JournalStatus.POSTED)
           .group_by(JournalEntry.id, JournalEntry.source_id).subquery())
     bad_total = Invoice.total_amount != Invoice.subtotal + Invoice.tax_amount
-    rows = (await db.execute(
-        select(Invoice.id, Invoice.invoice_no, Invoice.total_amount, bad_total, je.c.eid, je.c.debit, je.c.credit)
-        .outerjoin(je, je.c.sid == Invoice.id).where(*live, or_(bad_total, je.c.eid.is_(None), je.c.debit != je.c.credit, je.c.debit != Invoice.total_amount))
-        .order_by(Invoice.id)
-    )).all()
-    problems, seen = [], set()
-    for iid, no, total, wrong_total, eid, debit, credit in rows:
-        if iid in seen:      # several posted entries for one invoice: judge the first, as before
-            continue
-        seen.add(iid)
+    # M52 perf: on a ledger with many unposted invoices the old code pulled every problem row into Python (250k rows, 5 s of
+    # event-loop time per call). Now: one row per invoice (first posted entry, as before) inside SQL, counted there, and only
+    # the first 200 invoices are fetched for the list that is returned.
+    from sqlalchemy import case
+    first = (select(Invoice.id.label("iid"), Invoice.invoice_no.label("no"), Invoice.total_amount.label("total"), bad_total.label("wrong_total"),
+                    je.c.eid.label("eid"), je.c.debit.label("debit"), je.c.credit.label("credit"))
+             .outerjoin(je, je.c.sid == Invoice.id).where(*live, or_(bad_total, je.c.eid.is_(None), je.c.debit != je.c.credit, je.c.debit != Invoice.total_amount))
+             .distinct(Invoice.id).order_by(Invoice.id).subquery())
+    ledger_issue = or_(first.c.eid.is_(None), first.c.debit != first.c.credit, first.c.debit != first.c.total)
+    problem_count = (await db.execute(select(
+        func.coalesce(func.sum(case((first.c.wrong_total, 1), else_=0)), 0) + func.coalesce(func.sum(case((ledger_issue, 1), else_=0)), 0)))).scalar_one()
+    rows = (await db.execute(select(first.c.no, first.c.total, first.c.wrong_total, first.c.eid, first.c.debit, first.c.credit).order_by(first.c.iid).limit(200))).all()
+    problems = []
+    for no, total, wrong_total, eid, debit, credit in rows:
         if wrong_total:
             problems.append({"invoice_no": no, "issue": "total is not subtotal + tax"})
         if eid is None:
@@ -682,7 +686,7 @@ async def reconcile_invoices(db: AsyncSession) -> dict:
             problems.append({"invoice_no": no, "issue": "journal entry does not balance"})
         elif debit != total:
             problems.append({"invoice_no": no, "issue": f"journal total {debit} differs from invoice total {total}"})
-    return {"invoices_checked": n, "problems": problems[:200], "problem_count": len(problems), "balanced": not problems}
+    return {"invoices_checked": n, "problems": problems[:200], "problem_count": int(problem_count), "balanced": not problem_count}
 
 
 # ── conflict resolution ──────────────────────────────────────────────────────
