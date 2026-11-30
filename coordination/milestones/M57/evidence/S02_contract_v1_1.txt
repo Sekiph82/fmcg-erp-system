@@ -1,0 +1,6 @@
+# Contract 1.1.0 self-test and release check (pytest test_m57_contract_v1.py; release.py --check)
+
+## output
+.........................                                                [100%]
+25 passed in 1.09s
+ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c

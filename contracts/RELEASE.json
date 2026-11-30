@@ -1,14 +1,32 @@
 {
   "contract": "povu-ecosystem",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "released",
   "released_at": "2026-11-30",
   "schema": "v1/povu-contract.schema.json",
   "schema_id": "urn:povu:contract:v1",
-  "content_sha256": "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6",
+  "content_sha256": "ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c",
   "consumers": {
     "formulab": "pin version + content_sha256; dependency ECO-03.001",
     "packlab": "pin version + content_sha256; dependency PL-0507"
   },
-  "compatibility": "1.x adds optional fields or new $defs only; a removed/renamed field, a new required field or a narrowed enum is 2.0.0"
+  "compatibility": "1.x adds optional fields or new $defs only; a removed/renamed field, a new required field or a narrowed enum is 2.0.0",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "change": "optional formula_release.source.version_content_sha256 (FormuLab request a7831ec, additive; 1.0.0 payloads stay valid)"
+    },
+    {
+      "version": "1.0.0",
+      "change": "initial release"
+    }
+  ],
+  "previous": [
+    {
+      "version": "1.0.0",
+      "released_at": "2026-11-30",
+      "content_sha256": "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6",
+      "erp_commit": "b77a43f"
+    }
+  ]
 }

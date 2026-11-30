@@ -169,6 +169,8 @@
                                                                  "formula_code": {"$ref": "#/$defs/code"},
                                                                  "version_id": {"$ref": "#/$defs/external_id"},
                                                                  "version_number": {"type": "integer", "minimum": 1},
+                                                                 "version_content_sha256": {"$ref": "#/$defs/sha256",
+                                                                                            "description": "1.1.0: FormuLab's own digest of the approved version (internal binding); ERP stores it, the release digest stays content_sha256"},
                                                                  "supersedes_release_id": {"$ref": "#/$defs/uuid"}}},
                                        "status": {"const": "production_approved"},
                                        "basis": {"$ref": "#/$defs/quantity"},

@@ -1,6 +1,6 @@
 # POVU integration contract v1 (ERP lead)
 
-Status: **released 1.0.0, 2026-11-30** (M57.S02.T001). Machine contract: `contracts/v1/povu-contract.schema.json` (JSON Schema 2020-12, `$id urn:povu:contract:v1`), golden fixtures `contracts/v1/fixtures/{valid,invalid}/`, pin `contracts/RELEASE.json` (`version` + `content_sha256`, computed by `contracts/release.py`). Self-test: `backend/tests/test_m57_contract_v1.py`.
+Status: **released 1.1.0, 2026-11-30** (1.0.0 `9ad4385e...` from M57.S02.T001 stays valid; 1.1.0 `content_sha256` `ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c` adds the optional `formula_release.source.version_content_sha256`). Machine contract: `contracts/v1/povu-contract.schema.json` (JSON Schema 2020-12, `$id urn:povu:contract:v1`), golden fixtures `contracts/v1/fixtures/{valid,invalid}/`, pin `contracts/RELEASE.json` (`version` + `content_sha256`, computed by `contracts/release.py`). Self-test: `backend/tests/test_m57_contract_v1.py`.
 
 Consumers pin `version` and `content_sha256` from `RELEASE.json` at an exact ERP commit and report conflicts in their own repository handoff file; ERP records their pins and review results in root `TASKS.md` (M57.S02.T002). Contract mocks used before the ERP endpoints exist must be labelled as mocks.
 
@@ -85,6 +85,8 @@ Server-side RBAC and company isolation apply to every endpoint; desktop apps hol
 | `change_feed_page`, `command`, `error` | client mode planned (ECO-02/03) | server planned (PL-0502..0506) | ERP S03.T001/T002 first |
 
 Doc revision 2026-11-30b (no schema change, `content_sha256` unchanged `9ad4385e...`): FormuLab rows updated from its HEAD 3e0c85c (`docs/ecosystem/FORMULAB_HANDOFF_STATUS.md`, read-only check). FormuLab's open ask (IdP, PKCE, service accounts) is ERP M57.S03.T003.
+
+Doc revision 2026-11-30c, contract **1.1.0** (additive): `formula_release.source.version_content_sha256` (optional, lowercase SHA-256) carries FormuLab's own digest of the approved version (ECO-01.005), requested by FormuLab at a7831ec. ERP-lead rules agreed with FormuLab (FormuLab 78cfa58/a7831ec, discrepancies 1-2): (a) `approval.approver.user_id` must be an IdP subject UUID; local FormuLab ids are refused, so a conformant export waits on E3 = M57.S03.T003; (b) `formula_release.content_sha256` = `approval.content_sha256` = SHA-256 of canonical `{product, source, basis, lines}` exactly as sent (after crosswalk, unit and decimal mapping; with 1.1.0 `source` includes `version_content_sha256` when sent); the ERP import (M57.S03.T005) recomputes it and refuses a mismatch. New golden fixture `formula_release__with_version_digest.json`; every 1.0.0 payload stays valid. `RELEASE.json` keeps the 1.0.0 pin under `previous`.
 
 ## 8. Compatibility policy
 
