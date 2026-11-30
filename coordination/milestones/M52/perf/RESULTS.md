@@ -719,3 +719,37 @@ Verdicts:
 - **Peak (100 users):** 0 errors; dashboard and report inside budget, the other six classes over on one worker. Recovery: all classes inside budget.
 - Integrity checks were not re-run after this run.
 - Not a production claim: a measurement on the production-class server is still required before go-live (owner decision, open item).
+
+
+## Runs 12 and 13 (2026-11-30): same revision of the data and indexes as run 11, four and eight workers, AUTH_SNAPSHOT_TTL_S=30
+
+Same machine (16 logical CPUs, 16.9 GB), load driver, PostgreSQL container, a second idle test stack and Docker all on it. Backend connects as the
+database owner, as in the earlier runs (the restricted application role has no grants on this database).
+
+Run 12, four workers:
+
+| phase | users | requests | req/s | errors | host CPU max | host RAM max |
+|---|---|---|---|---|---|---|
+| nominal | 25 | 1550 | 34.4 | 0 | 66.7% | 94.2% |
+| peak | 100 | 2878 | 64.0 | 0 | 97.4% | 94.7% |
+| stress | 250 | 2368 | 52.6 | 1 (ReadError on GET /sales/invoices/) | 82.6% | 95.3% |
+| recovery | 25 | 1509 | 33.5 | 0 | 50.5% | 95.3% |
+
+Nominal p95 (ms) against budget: list 113 / 500, crm 65 / 600, search 146 / 800, warehouse 74 / 1200, dashboard 406 / 1500, report 500 / 2500,
+sync 1018 / 1500, write 214 / 800. Full table: run_12_fkidx_snapshot_4workers.md.
+
+Verdicts for run 12:
+- **Per-class budgets at 25 users: 8 of 8 met** (p50, p95 and p99), 0 errors. Recovery: 8 of 8 met, 0 errors.
+- **Peak (100 users): 0 errors; 3 of 8 classes inside budget** (warehouse, dashboard, report). list, crm, search, sync and write are over
+  (p95 2.7-3.4 s). The host was at 97% CPU with the load driver on the same machine, so this is the limit of this machine, not a measured limit of the code.
+- **Stress (250 users): 1 error in 2368 requests (0.04%)**, budget <= 5%.
+
+Run 13, eight workers: worse. 2 errors at 100 users and 36 at 250 (HTTP 500), host RAM 99%. Cause read from the backend log:
+`asyncpg.exceptions.TooManyConnectionsError: sorry, too many clients already` - eight workers' connection pools exceed the test PostgreSQL's
+max_connections. Not a setting to use on this rig; a deployment with more workers needs the pool size and max_connections sized together
+(or a pooler). Full table: run_13_fkidx_snapshot_8workers.md.
+
+Integrity after runs 12 and 13: 28 of 28 checks passed (607 successful driver writes, none lost): integrity_after_runs_12_13.json.
+
+Not done: no measurement on the production-class server (owner decision, open item); no run with the load driver on a separate machine;
+the 100-user budgets are not met on this machine.
