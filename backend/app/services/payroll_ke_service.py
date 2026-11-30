@@ -190,7 +190,8 @@ def _calc_paye(taxable_income: Decimal, bands: List[KeTaxBand]) -> Decimal:
         if taxable_income < lower:
             continue
         band_upper = upper if upper else taxable_income
-        taxable_in_band = min(taxable_income, band_upper) - lower + 1
+        # bands are whole shillings with inclusive limits (0-24,000, 24,001-32,333 ...): the first band holds 24,000, not 24,001
+        taxable_in_band = min(taxable_income, band_upper) - max(lower - 1, ZERO)
         if taxable_in_band <= ZERO:
             continue
         tax += taxable_in_band * band.rate
@@ -214,6 +215,7 @@ def _calc_nhif(gross: Decimal, tiers: List[KeNhifTier]) -> Decimal:
 # Figures follow the NSSF/SHA/KRA published rate notices; re-verify against the current gazette before each tax year.
 SHIF_RATE, SHIF_MIN = D("0.0275"), D("300")
 SHIF_FROM = (2024, 10)
+SHIF_AHL_DEDUCTIBLE_FROM = (2024, 12)  # SHIF and AHL reduce taxable pay from the Dec 2024 payroll
 NSSF_RATE = D("0.06")
 NSSF_LIMITS = [((2025, 2), D("8000"), D("72000")), ((2024, 2), D("7000"), D("36000"))]  # newest first
 
@@ -264,8 +266,21 @@ async def calculate_employee(
     period = (tax_year, period_month or 12)
     nssf_emp = sum(nssf_split(gross, period), ZERO)
 
-    # Taxable income = gross - NSSF
-    taxable = max(gross - nssf_emp, ZERO)
+    # SHIF from Oct 2024 (stored in the nhif_amount column); NHIF tiers before that
+    if period >= SHIF_FROM:
+        nhif = calc_shif(gross)
+    else:
+        nhif = _calc_nhif(gross, nhif_tiers) if nhif_tiers else D("1700")
+
+    # Housing/AHL Levy
+    if ahl_rate and ahl_rate.is_percentage:
+        ahl = _round(gross * ahl_rate.rate_value)
+    else:
+        ahl = _round(gross * D("0.015"))
+
+    # Taxable income = gross - NSSF; from the Dec 2024 computation SHIF and the housing levy are deductible too
+    # (Tax Laws (Amendment) Act 2024, in force 27 Dec 2024; KRA public notice on the PAYE computation, audit D1).
+    taxable = max(gross - nssf_emp - (nhif + ahl if period >= SHIF_AHL_DEDUCTIBLE_FROM else ZERO), ZERO)
 
     # PAYE
     if bands:
@@ -281,19 +296,6 @@ async def calculate_employee(
         personal_relief = PERSONAL_RELIEF_MONTHLY
 
     paye_net = _round(max(paye_gross - personal_relief, ZERO))
-
-    # NHIF
-    # SHIF from Oct 2024 (stored in the nhif_amount column); NHIF tiers before that
-    if period >= SHIF_FROM:
-        nhif = calc_shif(gross)
-    else:
-        nhif = _calc_nhif(gross, nhif_tiers) if nhif_tiers else D("1700")
-
-    # Housing/AHL Levy
-    if ahl_rate and ahl_rate.is_percentage:
-        ahl = _round(gross * ahl_rate.rate_value)
-    else:
-        ahl = _round(gross * D("0.015"))
 
     total_deductions = _round(paye_net + nhif + nssf_emp + ahl + _round(other_deductions))
     net = _round(gross - total_deductions)
@@ -370,7 +372,7 @@ def _calc_paye_builtin(taxable: Decimal) -> Decimal:
         if taxable < lower:
             continue
         band_upper = upper if upper else taxable
-        in_band = min(taxable, band_upper) - lower + 1
+        in_band = min(taxable, band_upper) - max(lower - 1, ZERO)
         if in_band <= ZERO:
             continue
         tax += in_band * rate
