@@ -4,6 +4,7 @@ Enforces FEFO picking, tracks expiry, validates issues/shipments,
 manages retest workflow, and runs 3 AI agents.
 """
 from __future__ import annotations
+import secrets
 
 import uuid
 from datetime import date, datetime, timedelta
@@ -685,8 +686,7 @@ async def get_fefo_compliance_report(db: AsyncSession, date_from: Optional[date]
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _gen_retest_number() -> str:
-    import random
-    return f"RTT-{date.today().strftime('%Y%m%d')}-{random.randint(1000,9999)}"
+    return f"RTT-{date.today().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 async def create_retest_request(db: AsyncSession, data: RetestRequestCreate) -> RetestRequest:

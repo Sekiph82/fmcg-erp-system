@@ -2,8 +2,8 @@
 CRUD operations for BoilerSteamRecord.
 """
 from __future__ import annotations
+import secrets
 
-import random
 from datetime import date, datetime
 from typing import List, Optional
 from uuid import UUID
@@ -24,7 +24,7 @@ from app.schemas.steam import BoilerRecordCreate, BoilerRecordRead, BoilerRecord
 
 def _gen_record_no(dt: datetime) -> str:
     d = dt.strftime("%Y%m%d") if dt else datetime.utcnow().strftime("%Y%m%d")
-    return f"BLR-{d}-{random.randint(10000, 99999)}"
+    return f"BLR-{d}-{secrets.token_hex(4).upper()}"
 
 
 def _to_read(rec: BoilerSteamRecord) -> BoilerRecordRead:

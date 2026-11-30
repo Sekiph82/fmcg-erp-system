@@ -12,6 +12,7 @@ GET  /bulk-import/history/{id}/errors        – download error CSV for one run
 Permissions: {perm_module}.import_template / {perm_module}.import
 """
 from __future__ import annotations
+import secrets
 
 import io
 import uuid as _uuid
@@ -1694,11 +1695,10 @@ class ElectricityTransactionAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         from datetime import date as _date
         d = data.get("transaction_date")
         date_str = d.strftime("%Y%m%d") if isinstance(d, _date) else str(d)[:8].replace("-", "")
-        tx_no = f"TX-{date_str}-{random.randint(10000, 99999)}"
+        tx_no = f"TX-{date_str}-{secrets.token_hex(4).upper()}"
         obj = _UtilityTransaction(
             transaction_no=tx_no,
             utility_type=_UtilityType.ELECTRICITY,
@@ -1814,11 +1814,10 @@ class WaterTransactionAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         from datetime import date as _date
         d = data.get("transaction_date")
         date_str = d.strftime("%Y%m%d") if isinstance(d, _date) else str(d)[:8].replace("-", "")
-        tx_no = f"WTX-{date_str}-{random.randint(10000, 99999)}"
+        tx_no = f"WTX-{date_str}-{secrets.token_hex(4).upper()}"
         ut_str = (data.get("utility_type") or "WATER").upper()
         try:
             ut = _UtilityType(ut_str)
@@ -1929,11 +1928,10 @@ class SoftWaterRecordAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         from app.models.utility_management import SoftWaterRecord as _SWR, SoftenerStatus
         dt = data.get("record_datetime")
         date_str = dt.strftime("%Y%m%d") if hasattr(dt, "strftime") else str(dt)[:10].replace("-", "")
-        rec_no = f"SW-{date_str}-{random.randint(10000, 99999)}"
+        rec_no = f"SW-{date_str}-{secrets.token_hex(4).upper()}"
         sm_val = data.get("source_method", "IMPORTED")
         try:
             sm = _SourceMethod(sm_val)
@@ -2070,10 +2068,9 @@ class BoilerRecordAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         dt = data.get("record_datetime")
         date_str = dt.strftime("%Y%m%d") if hasattr(dt, "strftime") else str(dt)[:10].replace("-", "")
-        rec_no = f"BLR-{date_str}-{random.randint(10000, 99999)}"
+        rec_no = f"BLR-{date_str}-{secrets.token_hex(4).upper()}"
         try:
             status = _BoilerStatus(data.get("status", "RUNNING"))
         except ValueError:
@@ -2193,10 +2190,9 @@ class SteamTransactionAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         td = data.get("transaction_date")
         date_str = td.strftime("%Y%m%d") if hasattr(td, "strftime") else str(td).replace("-", "")
-        tx_no = f"STX-{date_str}-{random.randint(10000, 99999)}"
+        tx_no = f"STX-{date_str}-{secrets.token_hex(4).upper()}"
         qty = data.get("quantity") or Decimal("0")
         unit_cost = data.get("unit_cost")
         total_cost = data.get("total_cost") or (qty * unit_cost if unit_cost else None)
@@ -2326,10 +2322,9 @@ class CompressorRecordAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         dt = data.get("record_datetime")
         date_str = dt.strftime("%Y%m%d") if hasattr(dt, "strftime") else str(dt)[:10].replace("-", "")
-        rec_no = f"CPR-{date_str}-{random.randint(10000, 99999)}"
+        rec_no = f"CPR-{date_str}-{secrets.token_hex(4).upper()}"
         try:
             status = _CompressorStatus(data.get("status", "RUNNING"))
         except ValueError:
@@ -2438,10 +2433,9 @@ class AirTransactionAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         td = data.get("transaction_date")
         date_str = td.strftime("%Y%m%d") if hasattr(td, "strftime") else str(td).replace("-", "")
-        tx_no = f"ATX-{date_str}-{random.randint(10000, 99999)}"
+        tx_no = f"ATX-{date_str}-{secrets.token_hex(4).upper()}"
         qty = data.get("quantity") or Decimal("0")
         unit_cost = data.get("unit_cost")
         total_cost = data.get("total_cost") or (qty * unit_cost if unit_cost else None)
@@ -2555,10 +2549,9 @@ class UtilityReadingAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         dt = data.get("reading_datetime")
         date_str = dt.strftime("%Y%m%d") if hasattr(dt, "strftime") else str(dt)[:10].replace("-", "")
-        rec_no = f"RDG-{date_str}-{random.randint(10000, 99999)}"
+        rec_no = f"RDG-{date_str}-{secrets.token_hex(4).upper()}"
         try:
             sm = _SourceMethod(data.get("source_method", "IMPORTED"))
         except ValueError:
@@ -2626,11 +2619,10 @@ class ElectricityConsumptionAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         from datetime import date as _date
         d = data.get("transaction_date")
         date_str = d.strftime("%Y%m%d") if isinstance(d, _date) else str(d)[:8].replace("-", "")
-        tx_no = f"TX-{date_str}-{random.randint(10000, 99999)}"
+        tx_no = f"TX-{date_str}-{secrets.token_hex(4).upper()}"
         obj = _UtilityTransaction(
             transaction_no=tx_no,
             utility_type=_UtilityType.ELECTRICITY,
@@ -2708,11 +2700,10 @@ class WaterConsumptionAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         from datetime import date as _date
         d = data.get("transaction_date")
         date_str = d.strftime("%Y%m%d") if isinstance(d, _date) else str(d)[:8].replace("-", "")
-        tx_no = f"WTX-{date_str}-{random.randint(10000, 99999)}"
+        tx_no = f"WTX-{date_str}-{secrets.token_hex(4).upper()}"
         ut_str = (data.get("utility_type") or "WATER").upper()
         try:
             ut = _UtilityType(ut_str)
@@ -2862,11 +2853,10 @@ class UtilityTransactionImportAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         from datetime import date as _date
         d = data.get("transaction_date")
         date_str = d.strftime("%Y%m%d") if isinstance(d, _date) else str(d)[:8].replace("-", "")
-        tx_no = f"UTX-{date_str}-{random.randint(10000, 99999)}"
+        tx_no = f"UTX-{date_str}-{secrets.token_hex(4).upper()}"
         try:
             ut = _UtilityType(data.get("utility_type", "ELECTRICITY"))
         except ValueError:
@@ -2972,10 +2962,9 @@ class SolarRecordImportAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         dt = data.get("record_datetime")
         date_str = dt.strftime("%Y%m%d") if hasattr(dt, "strftime") else str(dt)[:10].replace("-", "")
-        rec_no = f"SLR-{date_str}-{random.randint(10000, 99999)}"
+        rec_no = f"SLR-{date_str}-{secrets.token_hex(4).upper()}"
         try:
             sm = _SourceMethod(data.get("source_method", "IOT"))
         except ValueError:
@@ -3155,11 +3144,10 @@ class TreatmentChemicalRecordAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         from datetime import date as _date
         dt = data.get("record_datetime")
         date_str = dt.strftime("%Y%m%d") if hasattr(dt, "strftime") else str(dt)[:10].replace("-", "")
-        rec_no = f"TCR-{date_str}-{random.randint(10000, 99999)}"
+        rec_no = f"TCR-{date_str}-{secrets.token_hex(4).upper()}"
         rec_date = dt.date() if hasattr(dt, "date") else None
         try:
             sm = _SourceMethod(data.get("source_method", "MANUAL"))
@@ -3325,10 +3313,9 @@ class WastewaterRecordAdapter(BaseImportAdapter):
         return False
 
     async def insert(self, data: dict, db: AsyncSession) -> Any:
-        import random
         dt = data.get("record_datetime")
         date_str = dt.strftime("%Y%m%d") if hasattr(dt, "strftime") else str(dt)[:10].replace("-", "")
-        rec_no = f"WW-{date_str}-{random.randint(10000, 99999)}"
+        rec_no = f"WW-{date_str}-{secrets.token_hex(4).upper()}"
         try:
             ps = _WastewaterProcess(data.get("process_stage", "SECONDARY"))
         except ValueError:

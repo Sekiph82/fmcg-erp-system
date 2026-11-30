@@ -1,0 +1,32 @@
+# M57.S01.T022 (D8 follow-up, M52 finding NPD create 500) tests
+
+## own test (no DB): every generator 2000 draws unique + format regex; source scan for randint
+22 passed in 5.93s
+
+## touched-module DB files (own disposable PostgreSQL m57c-pg:37432, one DB per file)
+[1/20] PASS             test_m03_master_duplicate_detection.py: 4 passed in 6.73s
+[2/20] PASS             test_m03_master_stewardship.py: 23 passed in 6.70s
+[3/20] PASS             test_m03_recipe_version_effective_dates.py: 10 passed in 6.25s
+[4/20] PASS             test_m17_s02_t003_bank_statement_import_db.py: 1 passed in 5.80s
+[5/20] PASS             test_m34_s02_t004_contract_consumption.py: 2 passed, 1 warning in 8.74s
+[6/20] PASS             test_m35_s06_t003_receive_to_dispatch_db.py: 2 passed, 25 warnings in 10.39s
+[7/20] PASS             test_m40_s01_t004_shelf_check_db.py: 1 passed in 7.74s
+[8/20] PASS             test_m42_business_cards_db.py: 2 passed in 8.92s
+[9/20] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 102 warnings in 36.25s
+[10/20] PASS             test_m47_s01_t009_sales_depth.py: 8 passed, 81 warnings in 35.53s
+[11/20] PASS             test_m48_s01_t024_field_persona.py: 4 passed, 86 warnings in 28.39s
+[12/20] PASS             test_m52_chemical_kpi_scope.py: 2 passed in 7.59s
+[13/20] PASS             test_m52_s01_t003_closeout_db.py: 7 passed in 15.37s
+[14/20] PASS             test_m52_s01_t003_followups_db.py: 11 passed in 26.05s
+[15/20] PASS             test_m52_s01_t003_job_claims.py: 6 passed in 7.22s
+[16/20] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 29.79s
+[17/20] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 89 warnings in 37.38s
+[18/20] PASS             test_m52_s01_t016_fifo_cogs_returns_db.py: 4 passed in 8.10s
+[19/20] PASS             test_m52_s01_t016_mpesa_so_db.py: 7 passed in 6.61s
+[20/20] PASS             test_m52_s01_t016_review_fixes_db.py: 14 passed in 20.86s
+TOTAL files=20 PASS=20
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+1 failed, 2400 passed, 975 skipped in 174.02s (0:02:54)
+No frontend change.
+(the 1 failure is test_m52_backend_message_catalog naming refusal texts of the uncommitted, in-progress S03.T003 identity files; not part of this commit; catalogued with T003)

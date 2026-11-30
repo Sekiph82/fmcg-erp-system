@@ -3,6 +3,7 @@
 Prefix: /api/v1/npd-workflow
 """
 from __future__ import annotations
+import secrets
 
 import uuid
 from datetime import datetime, date
@@ -33,8 +34,7 @@ _GATE_DEPARTMENTS = ["R&D", "Marketing", "Operations", "Finance", "Regulatory"]
 
 
 def _counter() -> str:
-    import random
-    return f"NPD-{datetime.utcnow().strftime('%Y%m')}-{random.randint(1000,9999)}"
+    return f"NPD-{datetime.utcnow().strftime('%Y%m')}-{secrets.token_hex(4).upper()}"
 
 
 def _proj_out(p: NPDProject) -> dict:

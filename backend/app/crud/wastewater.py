@@ -2,8 +2,8 @@
 CRUD operations for WastewaterRecord.
 """
 from __future__ import annotations
+import secrets
 
-import random
 from datetime import date, datetime
 from typing import List, Optional
 from uuid import UUID
@@ -29,7 +29,7 @@ from app.schemas.wastewater import (
 
 def _gen_record_no(dt: datetime) -> str:
     d = dt.strftime("%Y%m%d") if dt else datetime.utcnow().strftime("%Y%m%d")
-    return f"WWT-{d}-{random.randint(10000, 99999)}"
+    return f"WWT-{d}-{secrets.token_hex(4).upper()}"
 
 
 def _to_read(rec: WastewaterRecord) -> WastewaterRecordRead:

@@ -2,8 +2,8 @@
 CRUD operations for SoftWaterRecord.
 """
 from __future__ import annotations
+import secrets
 
-import random
 from datetime import date, datetime
 from typing import List, Optional
 from uuid import UUID
@@ -21,7 +21,7 @@ from app.schemas.water import SoftWaterRecordCreate, SoftWaterRecordRead, SoftWa
 
 def _gen_record_no(record_datetime: datetime) -> str:
     d = record_datetime.strftime("%Y%m%d") if record_datetime else datetime.utcnow().strftime("%Y%m%d")
-    return f"SW-{d}-{random.randint(10000, 99999)}"
+    return f"SW-{d}-{secrets.token_hex(4).upper()}"
 
 
 def _to_read(rec: SoftWaterRecord) -> SoftWaterRecordRead:

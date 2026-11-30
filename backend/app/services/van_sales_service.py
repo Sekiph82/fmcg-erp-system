@@ -1,5 +1,6 @@
 """Van Sales / Mobile POS service — route sales, stock, payments, offline sync."""
 from __future__ import annotations
+import secrets
 
 import uuid
 from datetime import date, datetime, timedelta, timezone
@@ -31,15 +32,13 @@ def _D(v) -> Decimal:
 
 
 def _gen_txn_no(prefix: str = "VS") -> str:
-    import random
     ts = datetime.utcnow().strftime("%Y%m%d%H%M%S")
-    rnd = random.randint(100, 999)
+    rnd = secrets.token_hex(4).upper()
     return f"{prefix}-{ts}-{rnd}"
 
 
 def _gen_receipt_no() -> str:
-    import random
-    return f"RCP-{datetime.utcnow().strftime('%Y%m%d')}-{random.randint(1000, 9999)}"
+    return f"RCP-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 # ── Van CRUD ──────────────────────────────────────────────────────────────────

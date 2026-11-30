@@ -2,8 +2,8 @@
 Recall Management Service — initiation, scope, containment, actions, returns, AI.
 """
 from __future__ import annotations
+import secrets
 
-import random
 import uuid
 from datetime import date, datetime, timedelta
 from decimal import Decimal
@@ -41,7 +41,7 @@ from app.services import traceability_service as trace_svc
 
 def _gen_recall_no(recall_type: str) -> str:
     prefix = {"mock_recall": "MOCK", "regulatory": "REG", "market": "MKT"}.get(recall_type, "RCL")
-    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{random.randint(1000, 9999)}"
+    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
 
 
 # ─────────────────────────────────────────────────────────────────────────────

@@ -1,5 +1,6 @@
 """Contract Management service — lifecycle, terms, rebates, performance, AI."""
 from __future__ import annotations
+import secrets
 
 import uuid
 from datetime import date, datetime, timedelta
@@ -30,8 +31,7 @@ def _D(v) -> Decimal:
 
 
 def _gen_code() -> str:
-    import random
-    return f"CT-{datetime.utcnow().strftime('%Y%m')}-{random.randint(1000, 9999)}"
+    return f"CT-{datetime.utcnow().strftime('%Y%m')}-{secrets.token_hex(4).upper()}"
 
 
 def _snapshot(contract: Contract) -> dict:

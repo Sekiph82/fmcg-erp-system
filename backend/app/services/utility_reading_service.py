@@ -15,6 +15,7 @@ Pipeline:
   8. Persist                — delegate to CRUD layer
 """
 from __future__ import annotations
+import secrets
 
 import abc
 import logging
@@ -79,9 +80,8 @@ class IoTIngestionAdapter(abc.ABC):
 
 def _generate_reading_no() -> str:
     import time
-    import random
     ts = int(time.time() * 1000)
-    rnd = random.randint(100, 999)
+    rnd = secrets.token_hex(4).upper()
     return f"{READING_NO_PREFIX}-{ts}-{rnd}"
 
 

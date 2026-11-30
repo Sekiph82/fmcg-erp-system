@@ -19,6 +19,7 @@ DELETE/compressor/transactions/{id}       – delete transaction
 GET  /compressor/transactions/export/csv  – CSV export of transactions
 """
 from __future__ import annotations
+import secrets
 
 import csv
 import io
@@ -383,9 +384,8 @@ async def create_transaction(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    import random as _rand
     from datetime import datetime as _dt
-    tx_no = f"ATX-{data.transaction_date.strftime('%Y%m%d')}-{_rand.randint(10000, 99999)}"
+    tx_no = f"ATX-{data.transaction_date.strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
     obj = UtilityTransaction(
         transaction_no=tx_no,
         utility_type=UtilityType.COMPRESSED_AIR,

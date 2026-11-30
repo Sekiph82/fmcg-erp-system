@@ -2,8 +2,8 @@
 CRUD operations for Chemical Water Treatment module.
 """
 from __future__ import annotations
+import secrets
 
-import random
 from datetime import date, datetime
 from decimal import Decimal
 from typing import List, Optional
@@ -38,12 +38,12 @@ from app.schemas.chemical_treatment import (
 
 def _gen_record_no(dt: datetime) -> str:
     d = dt.strftime("%Y%m%d") if dt else datetime.utcnow().strftime("%Y%m%d")
-    return f"CTX-{d}-{random.randint(10000, 99999)}"
+    return f"CTX-{d}-{secrets.token_hex(4).upper()}"
 
 
 def _gen_chem_code(name: str) -> str:
     slug = "".join(c for c in name.upper() if c.isalnum())[:6]
-    return f"CHM-{slug}-{random.randint(1000, 9999)}"
+    return f"CHM-{slug}-{secrets.token_hex(4).upper()}"
 
 
 # ── Denormalize helpers ────────────────────────────────────────────────────────

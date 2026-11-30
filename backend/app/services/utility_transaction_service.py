@@ -22,10 +22,10 @@ The service also handles:
   • Enrichment helpers for read responses
 """
 from __future__ import annotations
+import secrets
 
 import logging
 import time
-import random
 import uuid
 from datetime import date, datetime
 from decimal import Decimal
@@ -57,7 +57,7 @@ TX_NO_PREFIX = "TX"
 
 def _generate_tx_no(tx_date: date) -> str:
     date_str = tx_date.strftime("%Y%m%d")
-    seq = f"{random.randint(10000, 99999)}"
+    seq = f"{secrets.token_hex(4).upper()}"
     return f"{TX_NO_PREFIX}-{date_str}-{seq}"
 
 
