@@ -119,8 +119,27 @@ async def get_bom(db: AsyncSession, bom_id: UUID) -> Optional[AdvancedBOM]:
     return await _load_bom(db, bom_id)
 
 
+_EDITABLE = (BOMLifecycle.DRAFT, BOMLifecycle.UNDER_REVIEW)
+
+
+def _require_editable(bom: AdvancedBOM) -> None:
+    """Approved, released and later versions are immutable: change them by cloning a new version."""
+    if bom.lifecycle not in _EDITABLE:
+        raise HTTPException(status_code=409, detail=f"BOM is {bom.lifecycle.value}; clone it to a new version to change it")
+
+
+async def _editable_bom(db: AsyncSession, bom_id: UUID) -> AdvancedBOM:
+    bom = (await db.execute(select(AdvancedBOM).where(AdvancedBOM.id == bom_id))).scalar_one_or_none()
+    if not bom:
+        raise HTTPException(status_code=404, detail="BOM not found")
+    _require_editable(bom)
+    return bom
+
+
 async def update_bom(db: AsyncSession, bom: AdvancedBOM, req: BOMUpdate) -> AdvancedBOM:
     updates = req.model_dump(exclude_unset=True)
+    if bom.lifecycle not in _EDITABLE and set(updates) - {"effective_to"}:
+        _require_editable(bom)  # only ending the effectivity of a frozen version is allowed
     effective_from = updates.get("effective_from", bom.effective_from)
     effective_to = updates.get("effective_to", bom.effective_to)
     _validate_effective_window(effective_from, effective_to)
@@ -226,8 +245,13 @@ async def advance_lifecycle(db: AsyncSession, bom: AdvancedBOM, user_id: UUID) -
     if next_lc == BOMLifecycle.UNDER_REVIEW:
         pass
     elif next_lc == BOMLifecycle.APPROVED:
+        if bom.created_by_id == user_id:  # four-eyes: the author cannot review/approve their own BOM
+            raise HTTPException(status_code=403, detail="You authored this BOM; another reviewer must approve it")
+        bom.reviewed_by_id = user_id
         bom.approved_by_id = user_id
     elif next_lc == BOMLifecycle.RELEASED:
+        if bom.approved_by_id == user_id:  # four-eyes: release is a second, independent decision
+            raise HTTPException(status_code=403, detail="You approved this BOM; another user must release it")
         bom.released_by_id = user_id
         # Supersede any other released BOM for same product
         if bom.product_id:
@@ -260,6 +284,7 @@ async def archive_bom(db: AsyncSession, bom: AdvancedBOM) -> AdvancedBOM:
 # ── BOM Lines ─────────────────────────────────────────────────────────────────
 
 async def add_line(db: AsyncSession, bom_id: UUID, req: BOMLineCreate) -> AdvancedBOMLine:
+    await _editable_bom(db, bom_id)
     line = AdvancedBOMLine(bom_id=bom_id, **req.model_dump())
     db.add(line)
     await db.flush()
@@ -268,6 +293,7 @@ async def add_line(db: AsyncSession, bom_id: UUID, req: BOMLineCreate) -> Advanc
 
 
 async def update_line(db: AsyncSession, line: AdvancedBOMLine, req: BOMLineUpdate) -> AdvancedBOMLine:
+    await _editable_bom(db, line.bom_id)
     for k, v in req.model_dump(exclude_unset=True).items():
         setattr(line, k, v)
     await db.flush()
@@ -276,6 +302,7 @@ async def update_line(db: AsyncSession, line: AdvancedBOMLine, req: BOMLineUpdat
 
 
 async def delete_line(db: AsyncSession, line: AdvancedBOMLine) -> None:
+    await _editable_bom(db, line.bom_id)
     await db.delete(line)
     await db.flush()
 

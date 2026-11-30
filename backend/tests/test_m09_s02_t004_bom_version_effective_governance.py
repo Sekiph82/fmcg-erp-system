@@ -7,7 +7,7 @@ import pytest
 from fastapi import HTTPException
 from pydantic import ValidationError
 
-from app.models.bom import AdvancedBOM
+from app.models.bom import AdvancedBOM, BOMLifecycle
 from app.schemas.bom import BOMCreate, BOMUpdate
 from app.services.bom_service import clone_bom, update_bom
 
@@ -62,6 +62,7 @@ async def test_partial_bom_update_validates_merged_persisted_window_before_mutat
         effective_from=date(2026, 11, 1),
         effective_to=date(2026, 11, 30),
         bom_name="Original",
+        lifecycle=BOMLifecycle.DRAFT,  # M57.S01.T001: header edits are checked against the lifecycle
     )
     db = SimpleNamespace(flush=AsyncMock(), refresh=AsyncMock())
 

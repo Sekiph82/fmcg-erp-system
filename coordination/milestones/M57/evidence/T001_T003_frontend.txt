@@ -1,0 +1,8 @@
+M57.S01.T001 + T003 frontend checks (worktree, npm ci from package-lock.json), 2026-11-30
+Only frontend change: frontend/src/lib/i18n/messages/backend_messages.json (6 new EN/SW/TR refusal texts).
+
+npx tsc --noEmit            -> exit 0
+npx eslint .                -> 0 errors, 70 warnings (pre-existing warnings, none in changed files)
+node --test tests/unit/i18n.test.mjs -> tests 5, pass 5, fail 0
+NEXT_DIST_DIR=.next-eco npx next build -> exit 0 (route table printed; build dir deleted afterwards)
+backend tests/test_m52_backend_message_catalog.py -> pass (every backend refusal text in the catalogue, sw/tr placeholders match)

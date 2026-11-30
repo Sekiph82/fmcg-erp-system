@@ -1,0 +1,38 @@
+== test_bom_explosion_nested_db
+.                                                                        [100%]
+1 passed in 11.84s
+== test_m09_s02_t004_bom_version_effective_governance_db
+..                                                                       [100%]
+2 passed in 10.70s
+== test_m20_postgres_scenario_savepoint
+.                                                                        [100%]
+1 passed in 11.59s
+== test_m20_v03_acceptance
+....................                                                     [100%]
+20 passed in 64.99s (0:01:04)
+== test_m21_s01_t003_package_components_db
+.                                                                        [100%]
+1 passed in 8.97s
+== test_m21_s01_t004_profile_versions_db
+.                                                                        [100%]
+1 passed in 11.02s
+== test_m21_s02_t001_expected_yield_db
+.                                                                        [100%]
+1 passed in 12.47s
+== test_m21_s02_t002_loss_categories_db
+.                                                                        [100%]
+1 passed in 12.05s
+== test_m21_s03_t002_multi_output_db
+.                                                                        [100%]
+1 passed in 11.40s
+== test_m21_s03_t003_substitution_governance_db
+.                                                                        [100%]
+1 passed in 12.82s
+== test_m21_s05_t002_mps_mrp_integration_db
+.                                                                        [100%]
+1 passed in 10.38s
+== test_m57_bom_governance
+.                                                                        [100%]
+1 passed in 48.76s
+
+[exited with code 0]

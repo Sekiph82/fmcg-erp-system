@@ -37,6 +37,9 @@ class ApprovalStageStatus(str, PyEnum):
 
 # Approval workflow: R&D → Regulatory → Marketing → Print
 APPROVAL_STAGES = ["R&D", "Regulatory", "Marketing", "Print"]
+# M57.S01.T003 (audit D4): each stage is decided only by holders of its permission; unknown stage names need a superuser.
+STAGE_PERMISSION = {"R&D": "npd.approve", "Regulatory": "quality.approve", "Marketing": "marketing.approve",
+                    "Print": "production.approve"}
 
 
 class BrandAsset(Base):
@@ -91,7 +94,8 @@ class AssetApprovalStage(Base):
     stage_name = Column(String(100), nullable=False)             # R&D | Regulatory | Marketing | Print
     stage_order = Column(Integer, nullable=False)
     status = Column(Enum(ApprovalStageStatus), nullable=False, default=ApprovalStageStatus.PENDING)
-    approved_by = Column(String(200), nullable=True)
+    approved_by = Column(String(200), nullable=True)             # display name; the decider is approved_by_id
+    approved_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
     approved_at = Column(DateTime, nullable=True)
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)

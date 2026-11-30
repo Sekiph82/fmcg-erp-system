@@ -79,7 +79,8 @@ MODULE_GUARDS: dict[str, tuple[str, ...]] = {
 # Master data many modules must read (pick lists), while changing it stays with the owning module.
 _OPS = ("production", "production_execution", "planning", "shop_floor", "sales", "procurement", "logistics", "quality",
         "qms", "inventory", "wms", "warehouses", "finance", "maintenance", "field", "mrp", "mps")
-READ_EXTRA: dict[str, tuple[str, ...]] = {"/warehouses": _OPS, "/materials": _OPS, "/products": _OPS}
+READ_EXTRA: dict[str, tuple[str, ...]] = {"/warehouses": _OPS, "/materials": _OPS, "/products": _OPS,
+                                           "/brand-assets": ("npd", "production")}   # R&D and Print stage deciders read the asset (M57.S01.T003)
 # single collections inside a module router that other modules read for pick lists
 READ_EXTRA_SEGMENTS: dict[str, frozenset[str]] = {"work-centers": frozenset({"maintenance", "tpm"})}
 

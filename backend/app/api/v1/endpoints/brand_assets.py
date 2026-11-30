@@ -14,10 +14,11 @@ from sqlalchemy import select, func, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core.access_control import has_permission
 from app.core.deps import get_current_user, get_db
 from app.models.brand_assets import (
     BrandAsset, AssetApprovalStage,
-    AssetType, AssetStatus, ApprovalStageStatus, APPROVAL_STAGES,
+    AssetType, AssetStatus, ApprovalStageStatus, APPROVAL_STAGES, STAGE_PERMISSION,
 )
 
 router = APIRouter()
@@ -113,6 +114,7 @@ async def create_asset(payload: AssetIn, db: AsyncSession = Depends(get_db), cur
         compliance_checklist=_DEFAULT_COMPLIANCE.copy(),
     )
     db.add(asset)
+    await db.flush()  # the stages need the asset id (create returned 500 before)
 
     # Seed approval stages
     for order, stage in enumerate(APPROVAL_STAGES, 1):
@@ -189,6 +191,8 @@ async def get_asset(asset_id: str, db: AsyncSession = Depends(get_db), _=Depends
     out["approval_stages"] = [
         {"id": str(s.id), "stage_name": s.stage_name, "stage_order": s.stage_order,
          "status": s.status, "approved_by": s.approved_by,
+         "approved_by_id": str(s.approved_by_id) if s.approved_by_id else None,
+         "required_permission": STAGE_PERMISSION.get(s.stage_name),
          "approved_at": s.approved_at.isoformat() if s.approved_at else None,
          "notes": s.notes}
         for s in asset.approval_stages
@@ -197,6 +201,15 @@ async def get_asset(asset_id: str, db: AsyncSession = Depends(get_db), _=Depends
 
 
 # ── Approval Stages ───────────────────────────────────────────────────────────
+
+def ensure_stage_decider(stage: AssetApprovalStage, user) -> None:
+    perm = STAGE_PERMISSION.get(stage.stage_name)
+    if not perm:
+        if not getattr(user, "is_superuser", False):
+            raise HTTPException(403, "Only a superuser can decide this approval stage.")
+    elif not has_permission(user, perm):
+        raise HTTPException(403, f"The {stage.stage_name} stage is decided by holders of {perm}.")
+
 
 @router.post("/{asset_id}/stages/{stage_id}/approve")
 async def approve_stage(
@@ -222,8 +235,15 @@ async def approve_stage(
         AssetApprovalStage.status != ApprovalStageStatus.APPROVED).limit(1))).first()
     if earlier:
         raise HTTPException(409, "An earlier approval stage is still open.")
+    ensure_stage_decider(stage, current_user)
+    already = (await db.execute(select(AssetApprovalStage.id).where(
+        AssetApprovalStage.asset_id == stage.asset_id, AssetApprovalStage.approved_by_id == current_user.id,
+        AssetApprovalStage.status == ApprovalStageStatus.APPROVED).limit(1))).first()
+    if already:
+        raise HTTPException(403, "You approved another stage of this asset; each stage needs a different approver.")
     stage.status = ApprovalStageStatus.APPROVED
     stage.approved_by = current_user.full_name or current_user.username
+    stage.approved_by_id = current_user.id
     stage.approved_at = datetime.utcnow()
     stage.notes = payload.notes
 
@@ -261,8 +281,10 @@ async def reject_stage(
         raise HTTPException(404, "Stage not found")
     if stage.status != ApprovalStageStatus.PENDING:
         raise HTTPException(409, "This stage was already decided.")
+    ensure_stage_decider(stage, current_user)
     stage.status = ApprovalStageStatus.REJECTED
     stage.approved_by = current_user.full_name or current_user.username
+    stage.approved_by_id = current_user.id
     stage.notes = payload.notes
 
     # Set asset status to IN_REVIEW
@@ -336,6 +358,7 @@ async def new_version(
         compliance_checklist=dict(prev.compliance_checklist or _DEFAULT_COMPLIANCE),
     )
     db.add(asset)
+    await db.flush()  # the stages need the new version's id
     for order, stage in enumerate(APPROVAL_STAGES, 1):
         db.add(AssetApprovalStage(asset_id=asset.id, stage_name=stage, stage_order=order))
 
