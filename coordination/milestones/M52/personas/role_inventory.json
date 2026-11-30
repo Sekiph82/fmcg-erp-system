@@ -403,19 +403,21 @@
     "field_app": false,
     "my_hr": false,
     "my_jobs": false,
-    "my_approvals": false,
+    "my_approvals": true,
     "superuser": false
    },
    "needs_2fa": false,
    "scope_variants": [
     "own_scope"
    ],
-   "sidebar_entries": 11,
+   "sidebar_entries": 12,
    "menu_drift_since_M40": {
     "historical_only": [
      "Communication"
     ],
-    "current_only": []
+    "current_only": [
+     "My Approvals"
+    ]
    }
   },
   {
@@ -647,19 +649,21 @@
     "field_app": false,
     "my_hr": false,
     "my_jobs": false,
-    "my_approvals": false,
+    "my_approvals": true,
     "superuser": false
    },
    "needs_2fa": false,
    "scope_variants": [
     "own_scope"
    ],
-   "sidebar_entries": 9,
+   "sidebar_entries": 10,
    "menu_drift_since_M40": {
     "historical_only": [
      "Communication"
     ],
-    "current_only": []
+    "current_only": [
+     "My Approvals"
+    ]
    }
   },
   {

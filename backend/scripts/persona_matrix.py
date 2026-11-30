@@ -240,7 +240,13 @@ def guards_in(text: str):
         window = text[end:end + 500]
         if re.match(r"\s*(?:const|let|var)\s+\w+\s*=", src_line):
             window = ""   # `const canX = hasPermission(..)`: the control that uses it is elsewhere, the next tx() is an unrelated heading
-        hint = re.search(r'tx\(\s*"((?:[^"\\]|\\.)*)"', window)
+        hint = None   # the first label that names a control: not a pending text ("Running AI…"), not a heading, label, paragraph or placeholder
+        for hm in re.finditer(r'tx\(\s*"((?:[^"\\]|\\.)*)"', window):
+            tag = re.search(r"<(\w+)[^<>]*$", window[:hm.start()])
+            if hm.group(1).rstrip().endswith(("…", "...")) or (tag and tag.group(1) in ("h1", "h2", "h3", "h4", "label", "p")) or re.search(r"placeholder=\{\s*$", window[:hm.start()]):
+                continue
+            hint = hm
+            break
         tid = re.search(r'data-testid="([^"]+)"', window)   # a stable id needs no translation
         use_tid = tid and (not hint or tid.start() < hint.start())
         if not use_tid and f'data-testid="{slug}"' in text:
@@ -652,7 +658,7 @@ EXT_SCREENS = {
         ("tab:route", "/dashboard/field", "My route tab (moto label for motorbike)", "rep", "route"),
         ("act:check_in", "/dashboard/field", "Check in at stop (GPS)", "rep", "action"), ("act:shelf_check", "/dashboard/field", "Shelf check", "rep", "action"),
         ("act:take_order", "/dashboard/field", "Take order at stop", "rep", "action"), ("act:collect_at_stop", "/dashboard/field", "Collect payment at stop", "rep", "action"),
-        ("act:mpesa_stk", "/dashboard/field", "M-Pesa STK push (moto)", "moto", "action"), ("act:van_stock", "/dashboard/van-sales", "Van stock load / sell", "van", "action"),
+        ("act:mpesa_stk", "/dashboard/field", "M-Pesa STK push from the collection form (at a route stop or in the collect tab)", "rep|collector", "action"), ("act:van_stock", "/dashboard/van-sales", "Van stock load / sell", "van", "action"),
         ("tab:collect", "/dashboard/field?tab=collect", "Collect tab (open balances)", "collector", "route"),
         ("act:record_collection", "/dashboard/field", "Record cash / M-Pesa / cheque collection", "collector", "action"),
         ("tab:trips", "/dashboard/field?tab=trips", "My deliveries tab", "driver", "route"),
@@ -908,7 +914,7 @@ def ext_rows(p: Persona, ep, realm_screens):
                 ex, why = "ALLOW", "any persona of the realm"
             elif need == "never":
                 ex, why = "DENY", "outside the persona's rights"
-            elif need in caps:
+            elif any(n in caps for n in need.split("|")):   # "a|b": either capability
                 ex, why = "ALLOW", f"holds {need}"
             else:
                 ex, why = "DENY", f"lacks {need}"

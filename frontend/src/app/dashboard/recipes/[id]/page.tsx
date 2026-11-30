@@ -197,7 +197,7 @@ export default function RecipeDetailPage() {
                 <PermissionGuard permission="recipe.obsolete">
                 <Button
                   variant="secondary"
-                  onClick={() => obsolete.mutate()}
+                  onClick={() => { if (confirm(tx("Mark this recipe obsolete? It can no longer be used for new orders."))) obsolete.mutate(); }}
                   loading={obsolete.isPending}
                 >
                   {tx("Mark Obsolete")}
@@ -270,7 +270,7 @@ export default function RecipeDetailPage() {
                   <PermissionGuard permission="recipe.delete">
                   <Button
                     variant="secondary"
-                    onClick={() => deleteItem.mutate(r.id)}
+                    onClick={() => { if (confirm(tx("Remove this item?"))) deleteItem.mutate(r.id); }}
                   >
                     {tx("Remove")}
                   </Button>
@@ -335,7 +335,7 @@ export default function RecipeDetailPage() {
                   <PermissionGuard permission="recipe.delete">
                   <Button
                     variant="secondary"
-                    onClick={() => deleteParam.mutate(r.id)}
+                    onClick={() => { if (confirm(tx("Remove this step?"))) deleteParam.mutate(r.id); }}
                   >
                     {tx("Remove")}
                   </Button>

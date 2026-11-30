@@ -438,10 +438,15 @@ async function partnerRow(page, spec, row, ctx) {
       // a control of the SAME realm page that the persona's right hides (the row route is the page that holds it, not a route to refuse)
       await page.goto(BASE + home, { waitUntil: "domcontentloaded" }); await settle(page);
       await decided(page);
-      const tabIdx = (realm === "portal" ? PORTAL_TAB_INDEX : SUPPLIER_TAB_INDEX)[{ "act:reorder": "tab:orders", "act:submit_claim": "tab:claims", "act:upload_document": "tab:docs" }[sid]];
+      const tabIdx = (realm === "portal" ? PORTAL_TAB_INDEX : SUPPLIER_TAB_INDEX)[{ "act:reorder": "tab:orders", "act:pay_mpesa": "tab:orders", "act:submit_claim": "tab:claims", "act:upload_document": "tab:docs" }[sid]];
       if (tabIdx !== undefined) { const tabs = page.locator("main nav[aria-label] button"); if ((await tabs.count()) > tabIdx) { await tabs.nth(tabIdx).click(); await settle(page); } }
+      if (realm === "portal" && (sid === "act:reorder" || sid === "act:pay_mpesa")) {   // both buttons live inside an opened order: open the seeded M-Pesa order first, else absence proves nothing
+        const ord = page.locator("button[aria-expanded]", { hasText: "M52-SO-" }).first();
+        if (!(await ord.count())) return { status: "BLOCKED", why: ["no seeded M52-SO- order in this account's list to open, so the absence of the button proves nothing"], ms: Date.now() - t0 };
+        await ord.click(); await settle(page);
+      }
       const present = realm === "portal"
-        ? { "act:place_order": [ptr(ctx.locale, "portal.cart.place")], "act:reorder": [ptr(ctx.locale, "portal.orders.again")], "act:submit_claim": [ptr(ctx.locale, "portal.claim.submit")] }[sid]
+        ? { "act:place_order": [ptr(ctx.locale, "portal.cart.place")], "act:reorder": [ptr(ctx.locale, "portal.orders.again")], "act:pay_mpesa": [ptr(ctx.locale, "portal.orders.payMpesa")], "act:submit_claim": [ptr(ctx.locale, "portal.claim.submit")] }[sid]
         : { "act:acknowledge_po": ["Send response"], "act:propose_eta": ["Propose date"], "act:upload_document": ["Upload"] }[sid];   // supplier pages are English-only
       if (!present) return { status: "BLOCKED", why: [`no control label known for ${sid}`], ms: Date.now() - t0 };
       let enabled = 0;
@@ -537,12 +542,19 @@ async function revealControl(page, scan, url) {
     async () => { const row = page.locator("main tbody tr, main [role=row]:not(:first-child), main [role=listitem], main li").first(); if (!(await row.count())) return false; const a = row.locator("a, button").first(); await ((await a.count()) ? a : row).click({ timeout: 3000 }); return true; },
     async () => { const b = page.locator("main button[aria-expanded=false]").first(); if (!(await b.count())) return false; await b.click({ timeout: 3000 }); return true; },
     async () => { const tabs = page.locator("main [role=tab][aria-selected=false]"); const n = Math.min(await tabs.count(), 4); for (let i = 0; i < n; i++) { await tabs.nth(i).click({ timeout: 3000 }).catch(() => {}); await sleep(500); const s = await scan(); if (s.enabled) return true; } return false; },
+    // in-page tab bars built from plain buttons (no role=tab): a row of 2+ sibling buttons under one bar, e.g. the BOM page's Overview/Formula/Yield
+    async () => { const tabs = page.locator("main div:has(> button + button) > button:not([aria-expanded])"); const n = Math.min(await tabs.count(), 8); const here = page.url(); for (let i = 0; i < n; i++) { await tabs.nth(i).click({ timeout: 3000 }).catch(() => {}); await sleep(500); if (page.url() !== here) { await page.goto(here, { waitUntil: "domcontentloaded" }).catch(() => {}); await settle(page); continue; } const s = await scan(); if (s.enabled) return true; await page.keyboard.press("Escape").catch(() => {}); } return false; },
   ];
-  for (const open of attempts) {
-    try { if (!(await open())) continue; } catch { continue; }
-    await sleep(700); const s = await scan(); if (s.enabled) return s;
-    await page.keyboard.press("Escape").catch(() => {});
-  }
+  // revealing only reads: any write a reveal click would send (a row's first button can be Send or Accept) is aborted
+  const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
+  await page.route(`${API}/**`, guard);
+  try {
+    for (const open of attempts) {
+      try { if (!(await open())) continue; } catch { continue; }
+      await sleep(700); const s = await scan(); if (s.enabled) return s;
+      await page.keyboard.press("Escape").catch(() => {});
+    }
+  } finally { await page.unroute(`${API}/**`, guard).catch(() => {}); }
   try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); } catch { /* the next row navigates again */ }
   return null;
 }
@@ -554,6 +566,11 @@ const ROW_FLOW = {
   "page:/dashboard/npd/[id]::npd.approve": "VO-NPD", "page:/dashboard/bom/[id]::bom.delete": "VO-BL", "nav:bom#conversion::bom.export": "VO-BX",
   "nav:payroll#reports::payroll_ke.export": "VO-PX", "nav:crm#inbox::crm.edit|crm.edit_all|crm.edit_own_region": "VO-IN",
   "nav:production#warehouse-links::production.approve": "VO-WL",
+  "page:/dashboard/recipes/[id]::recipe.delete": "VO-RI", "page:/dashboard/recipes/[id]::recipe.obsolete": "VO-RO",
+  "page:/dashboard/bom/[id]::bom.archive": "VO-BA", "page:/dashboard/bom/[id]::bom.ai": "VO-BAI", "nav:maintenance#predictive::maintenance.predict": "VO-MP",
+  "page:/dashboard/marketing/trade-spend/[id]::trade_spend.edit": "VO-TS", "page:/dashboard/marketing/brand-spend/[id]::brand_spend.edit": "VO-BS",
+  "page:/dashboard/marketing/influencers/[id]::influencers.create": "VO-IL",
+  "page:/dashboard/payroll/runs/[id]::payroll_ke.create": "VO-PRC", "page:/dashboard/payroll/runs/[id]::payroll_ke.approve": "VO-PRA",
 };
 let FLOW_CELLS = null;
 function flowProof(pid, rowId, cellKey) {
@@ -576,7 +593,7 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   if (page.url().replace(BASE, "") !== url || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { /* the exact screen, tab included: a row run on its own must not inherit another tab of the same page */ try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page, 15000); } catch { /* checked below */ } }
   const isTid = hint.startsWith("testid:");
   const label = isTid ? hint.slice(7) : tr(locale, hint);
-  const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
+  const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("main").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
   const scan = async () => {
     // a control whose whole text is the label wins over one that only contains it (sw "Usimamizi" is also the start of 50 "Usimamizi wa ..." labels)
     const exact = isTid ? null : page.locator("main").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`) });
@@ -763,7 +780,7 @@ async function fieldAct(page, sid, ctx) {
       await readback("/api/v1/field/collections", [w.body.id, w.body.receipt_no]); return out(true, "");
     }
     if (sid === "act:mpesa_stk") {
-      await openTab("My route"); await openStop(); await mode(3);
+      if ((extDefs[ctx.pid]?.caps || []).includes("rep")) { await openTab("My route"); await openStop(); await mode(3); } else { await openTab("My collections"); await openStop(); }   // the same collection form: at a stop, or in the collect tab
       await page.getByRole("combobox", { name: rxOf("Invoice") }).first().selectOption({ index: 1 }).catch(() => { throw new Error("no open invoice for the STK push"); });
       await page.getByRole("combobox", { name: rxOf("Payment method") }).first().selectOption("MPESA").catch(() => {});   // the phone field only exists for M-Pesa
       await page.getByLabel(rxOf("Amount")).first().fill("1");
@@ -833,10 +850,10 @@ async function fieldRow(page, spec, r, ctx) {
       return { status: txt.length > 15 ? "PASS" : "FAIL", why: ["mode opened; nothing submitted"], ms: Date.now() - t0 };
     }
     if (sid === "act:offline_reconnect") return await offlineCheck(page, page.context(), null, caps.has("van"));
-    if (r.expect === "DENY" && ["act:record_collection", "act:start_trip", "act:pod"].includes(sid)) {
+    if (r.expect === "DENY" && ["act:record_collection", "act:mpesa_stk", "act:start_trip", "act:pod"].includes(sid)) {
       await page.goto(BASE + "/dashboard/field", { waitUntil: "domcontentloaded" }); await settle(page);
       const n = await page.locator("main nav[aria-label] button").count();
-      return { status: n <= order.length ? "PASS" : "FAIL", why: [`the ${sid === "act:record_collection" ? "collect" : "trips"} tab is absent (${n} tabs, ${order.length} expected), so its actions are unreachable`], ms: Date.now() - t0 };
+      return { status: n <= order.length ? "PASS" : "FAIL", why: [`the ${sid === "act:record_collection" ? "collect" : sid === "act:mpesa_stk" ? "route and collect" : "trips"} tab is absent (${n} tabs, ${order.length} expected), so its actions are unreachable`], ms: Date.now() - t0 };
     }
     if (sid === "act:mpesa_stk" || sid === "act:van_stock" || sid === "act:start_trip" || sid === "act:pod" || sid === "act:record_collection")
       return { status: "BLOCKED", why: ["a DENY row here is asserted by the tab being absent (above); nothing to submit"], ms: 0 };
@@ -892,7 +909,7 @@ async function tokenRow(page, spec, r, ctx) {
     return res;
   }
   if (key === "impersonating_admin") {
-    const list = await (await call("GET", "/api/v1/users?limit=50&search=m52_field_rep_foot", {})).json().catch(() => []);
+    const list = await (await call("GET", "/api/v1/users/?limit=50&search=m52_field_rep_foot", {})).json().catch(() => []);
     const arr = Array.isArray(list) ? list : (list.items || list.users || []);
     const target = arr.find((u) => u.username === "m52_field_rep_foot");
     if (!target) return { status: "BLOCKED", why: ["target user not found through /users"], ms: 0 };
@@ -1002,7 +1019,13 @@ async function runJob(browser, pid, locale, vpName, results) {
       else if (/\|ext:(field|ess):/.test(r.id)) res = await fieldRow(page, spec, r, cx);
       else if (spec.kind === "portal" || spec.kind === "supplier") res = await partnerRow(page, spec, r, cx);
       else if (r.id.includes("::") && (r.type === "action" || r.type === "action_denied")) {
-        const { url } = rowUrl(pid, r); res = url ? await actionRow(page, pid, r, url, locale, vpName) : { status: "BLOCKED", why: ["no url"], ms: 0 };
+        let { url } = rowUrl(pid, r);
+        if (url && url.includes("[")) {   // a detail page: open a real record (resolved from its list, or seeded in _ids.json), never the literal "[id]" (that renders "not found", where absence proves nothing)
+          const pat = url.split("?")[0]; const id = IDS[pat] || (r.expect === "ALLOW" ? await resolveId(page, pat) : null);
+          url = id ? url.replace(/\[[^/\]]+\]/, id) : null;
+          if (!url) res = { status: "BLOCKED", why: ["no record of this detail page to open (none in its list for an ALLOW persona yet, and none seeded)"], ms: 0 };
+        }
+        if (!res) res = url ? await actionRow(page, pid, r, url, locale, vpName) : { status: "BLOCKED", why: ["no url"], ms: 0 };
       }
       else if (r.id.includes("|nav:") || r.id.includes("|page:")) {
         let { url, screen } = rowUrl(pid, r);

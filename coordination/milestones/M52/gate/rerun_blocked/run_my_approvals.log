@@ -1,0 +1,13 @@
+{"pid":"S.production_supervisor","locale":"en","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"S.production_supervisor","locale":"en","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"S.production_supervisor","locale":"sw","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"S.production_supervisor","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"S.production_supervisor","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"S.production_supervisor","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"S.production_manager","locale":"en","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"S.production_manager","locale":"en","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"S.production_manager","locale":"sw","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"S.production_manager","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"S.production_manager","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"S.production_manager","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+TOTAL {"BLOCKED":12}

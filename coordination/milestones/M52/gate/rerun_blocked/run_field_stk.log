@@ -1,0 +1,57 @@
+{"pid":"M52.S02.T045.P01","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P01","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P01","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P01","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P01","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P01","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P02","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P02","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P02","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P02","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P02","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P02","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P03","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P03","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P03","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P03","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P03","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P03","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P05","locale":"t{"pid":"M52.S02.T045.P03","locale":"sw","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P03","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P03","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P03","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P06","locale":"en","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P06","locale":"en","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P06","locale":"sw","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P06","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P06","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P06","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P07","locale":"en","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P07","locale":"en","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Invalid username or password."}
+{"pid":"M52.S02.T045.P07","locale":"sw","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P07","locale":"sw","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Jina la mtumiaji au nenosiri si sahihi."}
+{"pid":"M52.S02.T045.P07","locale":"tr","vpName":"desktop","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+{"pid":"M52.S02.T045.P07","locale":"tr","vpName":"mobile","ran":1,"BLOCKED":1,"loginFailed":"no redirect after login: Kullanıcı adı veya şifre hatalı."}
+TOTAL {"BLOCKED":42}

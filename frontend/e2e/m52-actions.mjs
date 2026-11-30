@@ -732,12 +732,12 @@ flow("VO-RD", "mfg", "Draft recipe deleted (deactivated) from its list row after
 flow("VO-RA", "mfg", "Draft recipe with an item approved on its page", [
   ["goto", "/dashboard/recipes/{k:rec}"], ["act", "Approve", { expect: "POST /api/v1/recipes/[^/]+/approve" }],
   ["api", "GET", "/api/v1/recipes/{k:rec}", { contains: "\"status\":\"APPROVED\"" }],
-], { personas: ["owner", "admin", "coo", "quality_manager"], setup: [...RECIPE, ["apiKeep", "ma", "POST /api/v1/materials", { code: "M52-M-{u}", name: "M52 {u} POVU surfactant", material_type: "RAW" }],
+], { personas: ["owner", "admin", "coo", "quality_manager", "production_manager"], setup: [...RECIPE, ["apiKeep", "ma", "POST /api/v1/materials", { code: "M52-M-{u}", name: "M52 {u} POVU surfactant", material_type: "RAW" }],
   ["apiKeep", "item", "POST /api/v1/recipes/{k:rec}/items", { material_id: "{k:ma}", line_no: 1, quantity: 1, unit: "KG" }]] });
 flow("VO-NPD", "mfg", "NPD stage gate approved; the signed-in user is recorded as approver", [
   ["goto", "/dashboard/npd/{k:npd}"], ["act", "Approve", { expect: "POST /api/v1/npd-workflow/projects/[^/]+/gates/[^/]+/approve" }], ["expectLast", "({me})"],
   ["api", "GET", "/api/v1/npd-workflow/projects/{k:npd}", { contains: "({me})" }],
-], { personas: ["owner", "admin", "coo", "quality_manager"], setup: [["apiKeep", "npd", "POST /api/v1/npd-workflow/projects", { name: "M52 {u} POVU stain remover" }]] });
+], { personas: ["owner", "admin", "coo", "quality_manager", "production_manager"], setup: [["apiKeep", "npd", "POST /api/v1/npd-workflow/projects", { name: "M52 {u} POVU stain remover" }]] });
 flow("VO-BL", "mfg", "BOM line deleted after the browser confirmation", [
   ["goto", "/dashboard/bom/{k:bom}"], ["click", "Formula"], ["clickRow", "M52 {u} line", "Del", { expect: "DELETE /api/v1/bom/lines/" }],
   ["api", "GET", "/api/v1/bom/{k:bom}", { absent: "{k:line}" }],
@@ -756,13 +756,60 @@ flow("VO-PX", "hr", "Payroll report of an approved run exported as CSV", [
 const INBOX_PICK = ["pickTid", "m52-crm-edit-crm-edit-all-crm-edit-own-region", 0, "other", { expect: "PATCH /api/v1/crm/inbox/" }];
 flow("VO-IN", "crm", "Inbox conversation reassigned from its row; the list shows the new assignee", [   // run with --workers 1: the personas reassign the same first conversation
   ["goto", "/dashboard/crm/inbox"], INBOX_PICK, ["expectLast", "\"assignee_id\":\"{k:picked}\""], ["api", "GET", "/api/v1/crm/inbox", { contains: "{k:picked}" }],
-], { personas: ["owner", "cmo", "field_marketing_agent", "sso_user"] });
+], { personas: ["owner", "cmo", "field_marketing_agent", "sso_user", "crm_manager", "regional_sales_manager", "sales_manager"] });
 flow("VO-WL", "mfg", "Production warehouse link changed, saved, then put back", [   // run with --workers 1: two personas must not change the shared links at once
   ["goto", "/dashboard/production/warehouse-links"], ["pickTid", "m52-production-approve", 0, "other"], ["submit", "Save links", { expect: "PUT /api/v1/production/warehouse-links" }],
   ["api", "GET", "/api/v1/production/warehouse-links", { contains: "{k:picked}" }],
   ["pickTid", "m52-production-approve", 0, "{k:orig}"], ["submit", "Save links", { expect: "PUT /api/v1/production/warehouse-links" }],
   ["api", "GET", "/api/v1/production/warehouse-links", { absent: "{k:picked}" }],
 ], { personas: ["owner", "ceo", "coo", "production_supervisor"] });
+// G31: controls that became reachable once detail pages open a real record
+const APPROVED_RECIPE = [...RECIPE, ["apiKeep", "ma", "POST /api/v1/materials", { code: "M52-M-{u}", name: "M52 {u} POVU surfactant", material_type: "RAW" }],
+  ["apiKeep", "item", "POST /api/v1/recipes/{k:rec}/items", { material_id: "{k:ma}", line_no: 1, quantity: 1, unit: "KG" }]];
+flow("VO-RI", "mfg", "Draft recipe item removed on the recipe page after the browser confirmation", [
+  ["goto", "/dashboard/recipes/{k:rec}"], ["clickRow", "{u}", "Remove", { expect: "DELETE /api/v1/recipes/[^/]+/items/" }],
+  ["api", "GET", "/api/v1/recipes/{k:rec}", { absent: "{k:item}" }],
+], { personas: ["owner"], setup: APPROVED_RECIPE });
+flow("VO-RO", "mfg", "Approved recipe marked obsolete after the browser confirmation", [
+  ["goto", "/dashboard/recipes/{k:rec}"], ["act", "Mark Obsolete", { expect: "POST /api/v1/recipes/[^/]+/obsolete" }],
+  ["api", "GET", "/api/v1/recipes/{k:rec}", { contains: "\"status\":\"OBSOLETE\"" }],
+], { personas: ["owner", "coo", "production_manager"], setup: [...APPROVED_RECIPE, ["api", "POST", "/api/v1/recipes/{k:rec}/approve"]] });
+flow("VO-BA", "mfg", "BOM archived after the browser confirmation", [
+  ["goto", "/dashboard/bom/{k:bom}"], ["act", "Archive", { expect: "POST /api/v1/bom/[^/]+/archive" }],
+  ["api", "GET", "/api/v1/bom/{k:bom}", { contains: "ARCHIVED" }],
+], { personas: ["owner", "coo"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM to archive" }]] });
+flow("VO-BAI", "mfg", "BOM AI review run from the BOM page; its recommendations are listed", [
+  ["goto", "/dashboard/bom/{k:bom}"], ["act", "Run AI", { expect: "POST /api/v1/bom/[^/]+/run-ai" }],
+  ["api", "GET", "/api/v1/bom/{k:bom}/ai-recommendations", { status: 200 }],
+], { personas: ["owner", "coo"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM for AI" }],
+  ["api", "POST", "/api/v1/bom/{k:bom}/lines", { status: 201, body: { line_no: 1, item_name: "M52 {u} SLES", required_qty: 120 } }]] });
+flow("VO-MP", "mfg", "Maintenance predictions generated; the list answers", [
+  ["goto", "/dashboard/maintenance?tab=predictive"], ["act", "Generate Predictions", { expect: "POST /api/v1/maintenance/predictions/generate" }],
+  ["api", "GET", "/api/v1/maintenance/predictions", { status: 200 }],
+], { personas: ["owner", "coo", "factory_manager"] });
+flow("VO-TS", "mkt", "Trade spend approved on its page", [
+  ["goto", "/dashboard/marketing/trade-spend/{k:ts}"], ["act", "Approve", { expect: "POST /api/v1/marketing/trade-spend/[^/]+/approve" }],
+  ["api", "GET", "/api/v1/marketing/trade-spend/{k:ts}", { contains: "APPROVED" }],
+], { personas: ["owner", "cmo", "marketing_manager", "trade_marketing_manager"], setup: [["apiKeep", "ts", "POST /api/v1/marketing/trade-spend", { spend_type: "SHELF_PLACEMENT", amount: 1500, spend_date: "{yr}-{mo}-05", notes: "M52 {u} POVU shelf display" }]] });
+flow("VO-BS", "mkt", "Brand spend approved on its page", [
+  ["goto", "/dashboard/marketing/brand-spend/{k:bs}"], ["act", "Approve", { expect: "POST /api/v1/marketing/brand-spend/[^/]+/approve" }],
+  ["api", "GET", "/api/v1/marketing/brand-spend/{k:bs}", { contains: "APPROVED" }],
+], { personas: ["owner", "cmo", "marketing_manager", "brand_manager"], setup: [["apiKeep", "bs", "POST /api/v1/marketing/brand-spend", { spend_category: "RADIO", amount: 2500, spend_date: "{yr}-{mo}-05", notes: "M52 {u} POVU radio spot" }]] });
+flow("VO-IL", "mkt", "Influencer linked to a campaign from the influencer page", [
+  ["goto", "/dashboard/marketing/influencers/{k:inf}"], ["click", "Campaigns"], ["click", "+ Link Campaign"], ["type", "Campaign", "M52"], ["pickFirstOption"],
+  ["submit", "Add Link", { expect: "POST /api/v1/marketing/influencer-links" }], ["readback", { url: "/api/v1/marketing/influencers/{k:inf}/links", contains: "$id" }],
+], { personas: ["owner", "cmo", "brand_manager", "digital_marketing_manager"], setup: [["apiKeep", "inf", "POST /api/v1/marketing/influencers", { influencer_name: "M52 {u} Home Tips", platform: "INSTAGRAM" }]] });
+flow("VO-PRC", "hr", "Payroll run calculated, then approved after the browser confirmation, on its page", [
+  ["goto", "/dashboard/payroll/runs/{k:run}"], ["act", "Calculate", { expect: "POST /api/v1/payroll-ke/runs/[^/]+/calculate" }],
+  ["api", "GET", "/api/v1/payroll-ke/runs/{k:run}", { contains: "CALCULATED" }],
+], { personas: ["owner", "finance_manager", "hr_manager", "payroll_officer"], setup: [
+  ["apiKeep", "run", "POST /api/v1/payroll-ke/runs", { period_month: "{mi}", period_year: "{yr}", period_start: "{yr}-{mo}-01", period_end: "{yr}-{mo}-28", notes: "M52 {u} run" }]] });
+flow("VO-PRA", "hr", "Calculated payroll run approved on its page after the browser confirmation", [
+  ["goto", "/dashboard/payroll/runs/{k:run}"], ["clickTid", "m52-payroll-ke-approve", { expect: "POST /api/v1/payroll-ke/runs/[^/]+/approve" }],
+  ["api", "GET", "/api/v1/payroll-ke/runs/{k:run}", { contains: "APPROVED" }],
+], { personas: ["owner", "finance_manager", "hr_manager"], setup: [
+  ["apiKeep", "run", "POST /api/v1/payroll-ke/runs", { period_month: "{mi}", period_year: "{yr}", period_start: "{yr}-{mo}-01", period_end: "{yr}-{mo}-28", notes: "M52 {u} run to approve" }],
+  ["api", "POST", "/api/v1/payroll-ke/runs/{k:run}/calculate"]] });
 
 // 4.19 Localization / mobile
 flow("LM-1", "loc", "No raw translation keys on key pages in this locale", [["rawKeyScan"]]);

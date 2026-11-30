@@ -173,7 +173,7 @@ export default function BOMDetailPage() {
           )}
           {!["ARCHIVED"].includes(bom.lifecycle) && (
             <PermissionGuard permission="bom.archive">
-              <button onClick={() => archive.mutate()} disabled={archive.isPending} className="px-3 py-1.5 text-xs border border-red-200 text-red-500 rounded-lg hover:bg-red-50">{tx("Archive")}</button>
+              <button onClick={() => { if (confirm(tx("Archive this BOM?"))) archive.mutate(); }} disabled={archive.isPending} className="px-3 py-1.5 text-xs border border-red-200 text-red-500 rounded-lg hover:bg-red-50">{tx("Archive")}</button>
             </PermissionGuard>
           )}
         </div>

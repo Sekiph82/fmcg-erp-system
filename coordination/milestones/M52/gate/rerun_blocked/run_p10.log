@@ -1,0 +1,7 @@
+{"pid":"M52.S02.T045.P10","locale":"en","vpName":"desktop","ran":3,"PASS":3}
+{"pid":"M52.S02.T045.P10","locale":"en","vpName":"mobile","ran":3,"PASS":3}
+{"pid":"M52.S02.T045.P10","locale":"sw","vpName":"desktop","ran":3,"PASS":3}
+{"pid":"M52.S02.T045.P10","locale":"sw","vpName":"mobile","ran":3,"PASS":3}
+{"pid":"M52.S02.T045.P10","locale":"tr","vpName":"desktop","ran":3,"PASS":3}
+{"pid":"M52.S02.T045.P10","locale":"tr","vpName":"mobile","ran":3,"PASS":3}
+TOTAL {"PASS":18}

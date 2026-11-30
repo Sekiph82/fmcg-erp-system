@@ -651,13 +651,98 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         q = await ensure(db, M["Quotation"], {"quote_no": "M52-Q-0002"}, {"customer_id": fx["shops"][1].id, "quote_date": today})
         tokens["quote:sent"] = str(q.id)
 
+    # ---- G31: records the persona matrix needs to show guarded controls (each step isolated; see gate/rerun_blocked/README.md) ----
+    async def g31_bom():
+        bom = await ensure(db, M["AdvancedBOM"], {"bom_code": "M52-BOM-DISHSOAP"}, {"bom_name": "POVU lemon dish soap 750 ml"})
+        mat = await ensure(db, M["Material"], {"code": "M52-MAT-SLES"}, {"name": "POVU SLES 70% surfactant", "material_type": M["Material"].material_type.type.enum_class.RAW})
+        line = await ensure(db, M["AdvancedBOMLine"], {"bom_id": bom.id, "line_no": 10}, {"item_id": mat.id, "item_name": "POVU SLES 70% surfactant", "item_code": mat.code, "required_qty": Decimal("120")})
+        await ensure(db, M["BOMAIRec"], {"bom_id": bom.id, "title": "M52 reduce SLES by 2% (synthetic)"}, {"agent_type": M["BOMAIRec"].agent_type.type.enum_class.FORMULA_ANALYZER})
+        await ensure(db, M["BOMConversionProfile"], {"profile_code": "M52-CP-750"}, {"profile_name": "POVU 750 ml bottle fill"})
+        grp = await ensure(db, M["BOMSubstituteGroup"], {"group_code": "M52-SG-SURF"}, {"group_name": "POVU surfactants"})
+        alt = await ensure(db, M["Material"], {"code": "M52-MAT-LABSA"}, {"name": "POVU LABSA 96% surfactant", "material_type": M["Material"].material_type.type.enum_class.RAW})
+        sub = await ensure(db, M["BOMSubstitute"], {"group_id": grp.id, "material_id": alt.id} if "material_id" in M["BOMSubstitute"].__table__.columns else {"group_id": grp.id}, {"is_active": True})
+        pol = M["BOMSubstitutionRequest"].policy.type
+        policy = getattr(getattr(pol, "enum_class", None), "BOTH_REQUIRED", "BOTH_REQUIRED")
+        await ensure(db, M["BOMSubstitutionRequest"], {"context_reference": "M52-SUBREQ-01"}, {"bom_id": bom.id, "bom_line_id": line.id, "substitute_id": sub.id, "policy": policy, "status": "PENDING",
+                     "target_qty": Decimal("120"), "substitute_qty": Decimal("118"), "reason": "M52 SLES shortage (synthetic)", "requester_email": "planner@povu-demo.example.com", "requester_name": "M52 Planner"})
+
+    async def g31_recipe_draft():   # a fixed DRAFT recipe with an item and a step: approve, edit, add/remove item and step, obsolete, delete all show on it
+        dish = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml"})
+        mat = await ensure(db, M["Material"], {"code": "M52-MAT-SLES"}, {"name": "POVU SLES 70% surfactant", "material_type": M["Material"].material_type.type.enum_class.RAW})
+        from app.models.recipe import RecipeStatus
+        r = await ensure(db, M["Recipe"], {"product_id": dish.id, "version": "M52-DRAFT"}, {"name": "POVU lemon dish soap draft recipe", "status": RecipeStatus.DRAFT})
+        r.status, r.is_active = RecipeStatus.DRAFT, True   # flows may have approved or deactivated it
+        await ensure(db, M["RecipeItem"], {"recipe_id": r.id, "line_no": 1}, {"material_id": mat.id, "quantity": Decimal("120"), "unit": "KG"})
+        await ensure(db, M["ProcessParameter"], {"recipe_id": r.id, "step_no": 1}, {"step_name": "Mix surfactant into water"})
+        ids["/dashboard/recipes/[id]"] = str(r.id)
+
+    async def g31_npd():   # an unapproved IDEA gate set (Approve) and checklists (edit) on M52-NPD-01
+        p = await ensure(db, M["NPDProject"], {"project_code": "M52-NPD-01"}, {"name": "POVU lavender floor cleaner"})
+        from app.api.v1.endpoints.npd_workflow import _DEFAULT_LAUNCH, _DEFAULT_REGULATORY, _GATE_DEPARTMENTS
+        from app.models.npd import NPDStage
+        p.regulatory_checklist = p.regulatory_checklist or _DEFAULT_REGULATORY.copy()
+        p.launch_readiness_checklist = p.launch_readiness_checklist or _DEFAULT_LAUNCH.copy()
+        for dept in _GATE_DEPARTMENTS:
+            g = await ensure(db, M["NPDStageGate"], {"project_id": p.id, "stage": NPDStage.IDEA, "department": dept}, {"approved_flag": False})
+            g.approved_flag, g.approved_by, g.approved_at = False, None, None
+        ids["/dashboard/npd/[id]"] = str(p.id)
+
+    async def g31_states():   # records whose controls depend on a state the flows change: put the state back
+        run = (await db.execute(select(M["PayrollRun"]).filter_by(run_no="M52-PR-2026-11"))).scalars().first()
+        if run is not None:
+            run.status = M["PayrollRun"].status.type.enum_class.CALCULATED   # Approve shows on CALCULATED; Recalculate covers create
+        for model, marker in (("TradeSpend", None), ("BrandSpend", None), ("Campaign", {"campaign_code": "M52-CMP-01"})):
+            mdl = M[model]
+            if "approval_status" not in mdl.__table__.columns:
+                continue
+            rows = (await db.execute(select(mdl).filter_by(**marker) if marker else select(mdl).where(mdl.id == uuid.UUID(ids.get(f"/dashboard/marketing/{'trade-spend' if model == 'TradeSpend' else 'brand-spend'}/[id]", str(uuid.uuid4())))))).scalars().all()
+            for r in rows:
+                t = mdl.approval_status.type
+                r.approval_status = getattr(getattr(t, "enum_class", None), "PENDING", "PENDING")
+
+    async def g31_quality():
+        await ensure(db, M["InstrumentCalibration"], {"instrument_id": "M52-INS-PH01"}, {"instrument_name": "POVU pH meter line 1", "instrument_type": "pH meter"})
+        await ensure(db, M["ConsumerComplaint"], {"complaint_ref": "M52-CC-0001"}, {"product_name": "POVU lemon dish soap 750 ml", "description": "M52 cap leaking on delivery (synthetic)"})
+
+    async def g31_maintenance():
+        asset = await ensure(db, M["Asset"], {"asset_no": "M52-AST-MIX1"}, {"name": "POVU mixing tank 1"})
+        await ensure(db, M["PMPlan"], {"asset_id": asset.id, "name": "M52 monthly mixer service"}, {})
+        mach = (await db.execute(select(M["Machine"]).limit(1))).scalars().first() if "Machine" in M else None
+        if mach is not None:
+            for st, mode in (("OPEN", "M52 bearing wear"), ("REVIEWED", "M52 seal leak")):
+                pr = await ensure(db, M["MaintenancePrediction"], {"machine_id": mach.id, "failure_mode": mode}, {"predicted_failure_date": next_year, "recommended_action": "Inspect and replace (synthetic)"})
+                pr.status = st
+                if hasattr(pr, "work_order_id"):
+                    pr.work_order_id = None
+
+    async def g31_finance():
+        from app.services.posting_rules_catalog import PROPOSED_NOTE
+        r = await ensure(db, M["AccountingPostingRule"], {"source_module": "m52", "source_event": "m52_proposed"}, {"rule_name": "M52 proposed rule (synthetic)", "is_active": False})
+        r.is_active, r.notes = False, PROPOSED_NOTE
+        cfg = await ensure(db, M["SystemConfig"], {"key": "m52.demo.editable"}, {"value": "1"} if "value" in M["SystemConfig"].__table__.columns else {})
+        if hasattr(cfg, "is_editable"):
+            cfg.is_editable = True
+
+    async def g31_logistics_crm():
+        shp = await ensure(db, M["InternationalShipment"], {"shipment_no": "M52-ISHP-0001"}, {})
+        await ensure(db, M["ArrivalNotification"], {"shipment_id": shp.id}, {})
+        conv = await ensure(db, M["CRMConversation"], {"source_ref": "m52-wa-0001"}, {"channel": "WHATSAPP", "status": "OPEN", "subject": "M52 duka asks for POVU price list"} )
+        conv.status = "OPEN"
+
+    async def g31_stock():   # a stock row in the main warehouse, and scope rows that allow adjust and transfer there (delete stays off: flow VO-MV@warehouse_operator proves that refusal)
+        prod = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml"})
+        await ensure(db, M["Stock"], {"warehouse_id": fx["warehouse"].id, "product_id": prod.id} if "product_id" in M["Stock"].__table__.columns else {"warehouse_id": fx["warehouse"].id}, {})
+        await db.execute(text("UPDATE access_scopes SET can_adjust = true, can_transfer = true WHERE scope_type = 'warehouse' AND scope_id = :w"), {"w": str(fx["warehouse"].id)})
+
     tokens["company:a"], tokens["company:b"] = str(fx["company"].id), str(fx["company_b"].id)
     for name, fn in (("povu_products", povu_products), ("trip_stops", trip_stops), ("partner_orders", partner_orders), ("video_message", video_message), ("esign_ready_quote", esign_ready_quote),
                      ("quote_link", quote_link), ("deal_plan", deal_plan), ("landing_page", landing_page), ("business_card", business_card),
                      ("pack_qr", pack_qr), ("payment_link", pay_link)):
         await step(name, fn)
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
-                     ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media)):
+                     ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media),
+                     ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
+                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock)):
         await step(name, fn)
     return ids, tokens, report
 
@@ -718,11 +803,14 @@ async def main():
         await db.flush()
         tokens = await seed_public(db, fx)
         owner_user = await one(db, User, username="m52_owner")
-        # the owner administers POVU-KE: the signer picker (e-signature) and the users list show only the users a company ADMIN may manage
-        owner_acc = await one(db, UserCompanyAccess, user_id=owner_user.id, company_id=fx["company"].id)
-        if owner_acc is not None:
-            owner_acc.role = CompanyUserRole.ADMIN
-            await db.flush()
+        # the owner, the administrators and the support admin administer POVU-KE: the signer picker (e-signature), the users list and
+        # impersonation show only the users a company ADMIN may manage (company_users.manageable_clause)
+        for uname in ("m52_owner", "m52_admin", "m52_company_admin", "m52_impersonating_admin"):
+            u = await one(db, User, username=uname)
+            acc = u and await one(db, UserCompanyAccess, user_id=u.id, company_id=fx["company"].id)
+            if acc is not None:
+                acc.role = CompanyUserRole.ADMIN
+        await db.flush()
         ids, more_tokens, report = await seed_data_fixtures(db, fx, {"owner": owner_user})
         tokens.update(more_tokens)
         report["saml_config"] = await seed_saml(db)
