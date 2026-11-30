@@ -3574,7 +3574,8 @@
   "The allocation debit or credit account does not exist in the chart of accounts": "The allocation debit or credit account does not exist in the chart of accounts",
   "Nothing to post: the allocation is zero": "Nothing to post: the allocation is zero",
   "M-Pesa could not be reached; no payment request was sent.": "M-Pesa could not be reached; no payment request was sent.",
-  "M-Pesa is not configured.": "M-Pesa is not configured."
+  "M-Pesa is not configured.": "M-Pesa is not configured.",
+  "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.": "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7151,7 +7152,8 @@
   "The allocation debit or credit account does not exist in the chart of accounts": "Akaunti ya debiti au krediti ya mgao haipo kwenye orodha ya akaunti",
   "Nothing to post: the allocation is zero": "Hakuna cha kuchapisha: mgao ni sifuri",
   "M-Pesa could not be reached; no payment request was sent.": "M-Pesa haikupatikana; hakuna ombi la malipo lililotumwa.",
-  "M-Pesa is not configured.": "M-Pesa haijasanidiwa."
+  "M-Pesa is not configured.": "M-Pesa haijasanidiwa.",
+  "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.": "Fomula za AI ni mapendekezo ya R&D yaliyohifadhiwa. Uidhinishaji wa fomula umehamia FormuLab; toleo la FormuLab lililoidhinishwa hufika kama rasimu ya mapishi kwa uidhinishaji wa uzalishaji wa ERP."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10728,6 +10730,7 @@
   "The allocation debit or credit account does not exist in the chart of accounts": "Dağıtım borç veya alacak hesabı hesap planında yok",
   "Nothing to post: the allocation is zero": "Kaydedilecek bir şey yok: dağıtım sıfır",
   "M-Pesa could not be reached; no payment request was sent.": "M-Pesa'ya ulaşılamadı; ödeme isteği gönderilmedi.",
-  "M-Pesa is not configured.": "M-Pesa yapılandırılmamış."
+  "M-Pesa is not configured.": "M-Pesa yapılandırılmamış.",
+  "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.": "Yapay zekâ formülasyonları arşivlenmiş Ar-Ge adaylarıdır. Formül onayı FormuLab'e taşındı; onaylı bir FormuLab sürümü, ERP üretim onayı için taslak reçete olarak gelir."
  }
 }

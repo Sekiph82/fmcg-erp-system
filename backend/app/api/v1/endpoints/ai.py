@@ -389,21 +389,19 @@ async def get_formulation(
     return _form_to_dict(f)
 
 
-@router.post("/formulations/{form_id}/approve/")
+@router.post("/formulations/{form_id}/approve/", status_code=410)
 async def approve_formulation(
     form_id: uuid.UUID,
-    db: AsyncSession = Depends(get_db),
     _=Depends(require_permission("ai", "approve")),
 ):
-    _require_live_ai_for_high_risk("Formulation approval")
-    f = (await db.execute(
-        select(AIFormulation).where(AIFormulation.id == form_id)
-    )).scalar_one_or_none()
-    if not f:
-        raise HTTPException(404, "Formulation not found")
-    f.is_approved = True
-    await db.commit()
-    return {"status": "approved"}
+    """M57.S01.T004 (audit D6/X1): frozen. One click set is_approved on an AI draft with no review, digest or named approver.
+    Formula approval belongs to FormuLab (contract v1 `formula_release`, imported as a DRAFT recipe, M57.S03.T005); these rows stay
+    as archived R&D candidates and are never production formulas."""
+    raise HTTPException(status_code=410, detail={
+        "code": "LEGACY_FORMULATION_APPROVAL_FROZEN",
+        "message": "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release "
+                   "arrives as a draft recipe for ERP production approval.",
+    })
 
 
 @router.post("/formulations/{form_id}/favorite/")
@@ -520,7 +518,9 @@ def _form_to_dict(f: AIFormulation) -> dict:
         "performance_priority": f.performance_priority,
         "formulation_data": f.formulation_data,
         "estimated_cost_per_kg": float(f.estimated_cost_per_kg) if f.estimated_cost_per_kg else None,
-        "is_approved": f.is_approved,
+        "is_approved": f.is_approved,      # historical one-click flag, not a production approval (M57.S01.T004)
+        "legacy": True,
+        "status": "ARCHIVED_RD_CANDIDATE",
         "is_favorite": f.is_favorite,
         "notes": f.notes,
         "created_at": str(f.created_at),

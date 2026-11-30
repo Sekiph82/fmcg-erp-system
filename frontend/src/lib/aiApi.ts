@@ -148,7 +148,9 @@ export interface AIFormulation {
   performance_priority?: string;
   formulation_data: FormulationData;
   estimated_cost_per_kg?: number;
-  is_approved: boolean;
+  is_approved: boolean;   // historical one-click flag; not a production approval (M57.S01.T004)
+  legacy?: boolean;
+  status?: "ARCHIVED_RD_CANDIDATE";
   is_favorite: boolean;
   notes?: string;
   created_at: string;
@@ -373,8 +375,6 @@ export const aiApi = {
   getFormulation: (id: string): Promise<AIFormulation> =>
     apiClient.get<AIFormulation>(`/api/v1/ai/formulations/${id}/`).then((r) => r.data),
 
-  approveFormulation: (id: string): Promise<void> =>
-    apiClient.post(`/api/v1/ai/formulations/${id}/approve/`).then(() => undefined),
 
   toggleFavorite: (id: string): Promise<{ is_favorite: boolean }> =>
     apiClient.post<{ is_favorite: boolean }>(`/api/v1/ai/formulations/${id}/favorite/`).then((r) => r.data),

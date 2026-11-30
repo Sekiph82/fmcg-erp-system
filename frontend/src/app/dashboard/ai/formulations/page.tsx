@@ -65,13 +65,11 @@ function IngredientRow({ ing }: { ing: FormulationIngredient }) {
   );
 }
 
-function FormulationCard({ f, onApprove, onFavorite, onSelect, isSelected, approvalDisabled }: {
+function FormulationCard({ f, onFavorite, onSelect, isSelected }: {
   f: AIFormulation;
-  onApprove: () => void;
   onFavorite: () => void;
   onSelect: () => void;
   isSelected: boolean;
-  approvalDisabled: boolean;
 }) {
   return (
     <div
@@ -98,21 +96,9 @@ function FormulationCard({ f, onApprove, onFavorite, onSelect, isSelected, appro
             ${f.estimated_cost_per_kg.toFixed(2)}/kg
           </span>
         )}
-        {f.is_approved && (
-          <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">{tx("Approved")}</span>
-        )}
+        <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium">{tx("Legacy R&D candidate")}</span>
         <span className="text-xs text-gray-400">{f.formulation_data.ingredients?.length ?? 0} {tx("ingredients")}</span>
       </div>
-      {!f.is_approved && (
-        <button
-          onClick={(e) => { e.stopPropagation(); onApprove(); }}
-          disabled={approvalDisabled}
-          className="mt-2 w-full text-xs py-1 bg-green-50 text-green-700 rounded hover:bg-green-100 disabled:cursor-not-allowed disabled:opacity-50"
-          title={approvalDisabled ? tx("Approval is disabled in AI mock mode") : undefined}
-        >
-          {approvalDisabled ? tx("Approval Disabled") : tx("Approve")}
-        </button>
-      )}
     </div>
   );
 }
@@ -132,12 +118,6 @@ export default function FormulationsPage() {
   const [selected, setSelected] = useState<AIFormulation | null>(null);
   const [categoryFilter, setCategoryFilter] = useState("");
   const [showApprovedOnly, setShowApprovedOnly] = useState(false);
-  const { data: aiStatus } = useQuery({
-    queryKey: ["ai-status"],
-    queryFn: () => aiApi.status(),
-    staleTime: 30_000,
-  });
-  const approvalDisabled = aiStatus?.mode === "mock";
 
   const { data: formulations = [], isLoading } = useQuery<AIFormulation[]>({
     queryKey: ["ai-formulations", categoryFilter, showApprovedOnly],
@@ -165,14 +145,6 @@ export default function FormulationsPage() {
     },
   });
 
-  const approve = useMutation({
-    mutationFn: (id: string) => aiApi.approveFormulation(id),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["ai-formulations"] });
-      if (selected) setSelected((prev) => prev ? { ...prev, is_approved: true } : null);
-    },
-  });
-
   const favorite = useMutation({
     mutationFn: (id: string) => aiApi.toggleFavorite(id),
     onSuccess: (data, id) => {
@@ -194,6 +166,9 @@ export default function FormulationsPage() {
       <div>
         <h1 className="text-2xl font-bold text-gray-900">{tx("Formulation Engine")}</h1>
         <p className="text-sm text-gray-500 mt-0.5">{tx("AI-generated FMCG chemical formulations with real INCI names, CAS numbers, and cost estimates")}</p>
+        <p data-testid="legacy-formulation-notice" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800">
+          {tx("Legacy: these AI drafts are archived R&D candidates and cannot be approved here. Formula approval happens in FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.")}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
@@ -326,7 +301,7 @@ export default function FormulationsPage() {
               </select>
               <label className="flex items-center gap-1 text-xs text-gray-500">
                 <input type="checkbox" checked={showApprovedOnly} onChange={(e) => setShowApprovedOnly(e.target.checked)} />
-                {tx("Approved")}
+                {tx("Legacy approved")}
               </label>
             </div>
             {isLoading ? (
@@ -341,9 +316,7 @@ export default function FormulationsPage() {
                     f={f}
                     isSelected={selected?.id === f.id}
                     onSelect={() => setSelected(f)}
-                    onApprove={() => approve.mutate(f.id)}
                     onFavorite={() => favorite.mutate(f.id)}
-                    approvalDisabled={approvalDisabled}
                   />
                 ))}
               </div>
@@ -377,9 +350,9 @@ export default function FormulationsPage() {
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="text-xl font-bold text-gray-900">{fd.name}</h2>
+                    <h2 className="text-xl font-bold text-gray-900">{fd.name ?? selected.name}</h2>
                     <p className="text-sm text-gray-500 capitalize mt-0.5">
-                      {fd.product_category.replace(/_/g, " ")} {tx("· Version")} {fd.version}
+                      {(fd.product_category ?? selected.product_category).replace(/_/g, " ")} {tx("· Version")} {fd.version ?? selected.version}
                     </p>
                     {fd.description && <p className="text-sm text-gray-600 mt-1">{fd.description}</p>}
                   </div>
@@ -388,19 +361,7 @@ export default function FormulationsPage() {
                       onClick={() => favorite.mutate(selected.id)}
                       className={`text-xl ${selected.is_favorite ? "text-yellow-400" : "text-gray-300 hover:text-yellow-300"}`}
                     >★</button>
-                    {!selected.is_approved && (
-                      <button
-                        onClick={() => approve.mutate(selected.id)}
-                        disabled={approvalDisabled}
-                        title={approvalDisabled ? tx("Approval is disabled in AI mock mode") : undefined}
-                        className="px-3 py-1.5 text-sm bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        {approvalDisabled ? tx("Approval Disabled") : tx("Approve")}
-                      </button>
-                    )}
-                    {selected.is_approved && (
-                      <span className="px-3 py-1.5 text-sm bg-green-100 text-green-700 rounded-lg font-medium">{tx("✓ Approved")}</span>
-                    )}
+                    <span className="px-3 py-1.5 text-sm bg-gray-100 text-gray-600 rounded-lg font-medium">{tx("Legacy R&D candidate")}</span>
                   </div>
                 </div>
 

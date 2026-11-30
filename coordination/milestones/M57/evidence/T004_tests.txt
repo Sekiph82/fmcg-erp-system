@@ -1,0 +1,54 @@
+# M57.S01.T004 tests (own disposable PG 36432 for DB files; no-DB suite; frontend)
+
+## AI DB test files
+== tests/test_m50_s01_t007_agent_workflow.py (fmcg_test_m50_s01_t007_agent__8ebe34a425a34c8592380b50)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 19 warnings in 8.15s
+== tests/test_m50_s01_t008_budget_concurrency.py (fmcg_test_m50_s01_t008_budget_7b4fca825ded488da6b7c7e7)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 12 warnings in 10.18s
+== tests/test_m50_s01_t012_ai_eval.py (fmcg_test_m50_s01_t012_ai_eva_e85818f9e5c949b789874d27)
+.....................                                                    [100%]
+21 passed in 7.02s
+
+## backend no-DB suite (card-payment file deselected: port 25432 guard)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2346 passed, 959 skipped, 10 deselected, 10137 warnings in 159.73s (0:02:39)
+
+## tsc
+tsc exit=0
+
+## eslint changed files
+eslint exit=0
+
+## i18n unit
+✔ missing-key report is empty for customer screens (2312.8705ms)
+✔ number, money and date formats follow the locale (22.6916ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (1507.1146ms)
+✔ the option scanner flags the unsafe patterns (1.3998ms)
+✔ the codemod is idempotent and leaves option text alone (1492.6628ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5619.0068
+
+## next build (route table omitted)
+├ ○ /unsubscribe
+├ ƒ /v/[token]
+├ ○ /verify-email
+└ ƒ /verify/[token]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+exit=0
