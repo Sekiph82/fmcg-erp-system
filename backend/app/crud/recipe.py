@@ -121,6 +121,7 @@ async def duplicate_recipe(
         valid_to=source.valid_to,
         created_by=user_id,
         approved_by=None,
+        bom_id=source.bom_id,
     )
     db.add(new_recipe)
     await db.flush()

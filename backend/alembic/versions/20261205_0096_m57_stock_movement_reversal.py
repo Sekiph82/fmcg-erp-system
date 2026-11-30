@@ -52,4 +52,42 @@ def downgrade() -> None:
     op.execute("ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS uq_stock_movements_reversal_of_id")
     op.execute("DROP INDEX IF EXISTS uq_stock_movements_reversal_of_id")
     op.execute("ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS fk_stock_movements_reversal_of_id")
-    op.execute("ALTER TABLE stock_movements DROP COLUMN IF EXISTS reversal_of_id")
+    drop_column_under_company_triggers("stock_movements", "reversal_of_id")
+
+
+def drop_column_under_company_triggers(table: str, column: str) -> None:
+    """A database built fresh from the baseline (create_all of the current models) already had this column when 0090 created
+    the per-table company-reference triggers, so tr_company_refs(_upd) name it. Drop the column's foreign keys, rebuild those
+    two triggers exactly as 0090 does for the remaining keys, then drop the column (a no-op on step-by-step upgraded databases)."""
+    import importlib.util
+    from pathlib import Path
+
+    bind = op.get_bind()
+    for (name,) in bind.execute(sa.text(
+            "SELECT k.conname FROM pg_constraint k JOIN pg_attribute a ON a.attrelid = k.conrelid AND a.attnum = ANY(k.conkey) "
+            "WHERE k.contype = 'f' AND k.conrelid = CAST(:t AS regclass) AND a.attname = :c"), {"t": table, "c": column}).all():
+        op.execute(f'ALTER TABLE {table} DROP CONSTRAINT "{name}"')
+    named = bind.execute(sa.text(
+        "SELECT count(*) FROM pg_trigger t WHERE t.tgrelid = CAST(:t AS regclass) AND t.tgname = 'tr_company_refs_upd' "
+        "AND pg_get_triggerdef(t.oid) LIKE :c"), {"t": table, "c": f"%{column}%"}).scalar()
+    if named:
+        spec = importlib.util.spec_from_file_location("m52_0090", Path(__file__).with_name("20261202_0090_m52_tenancy_no_bypass.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        q = m.T.q
+        for trg in ("tr_company_refs", "tr_company_refs_upd"):
+            op.execute(f"DROP TRIGGER IF EXISTS {trg} ON {q(table)}")
+        pairs = m._fk_pairs(bind, table)
+        if pairs:
+            args = ", ".join("'" + f"{c}:{r}" + "'" for c, r in pairs)
+            op.execute(f"CREATE TRIGGER tr_company_refs BEFORE INSERT ON {q(table)} "
+                       f"FOR EACH ROW EXECUTE FUNCTION app_check_company_refs({args})")
+            cols = ["company_id"] + [c for c, _ in pairs]
+            when = " OR ".join(f"OLD.{q(c)} IS DISTINCT FROM NEW.{q(c)}" for c in cols)
+            op.execute(f"CREATE TRIGGER tr_company_refs_upd BEFORE UPDATE OF {', '.join(q(c) for c in cols)} ON {q(table)} "
+                       f"FOR EACH ROW WHEN ({when}) EXECUTE FUNCTION app_check_company_refs({args})")
+    if bind.execute(sa.text("SELECT to_regclass('m52_tenancy_log') IS NOT NULL")).scalar():
+        # 0088 logged the baseline's unique key on this column for its own downgrade; that key goes away with the column
+        bind.execute(sa.text("DELETE FROM m52_tenancy_log WHERE table_name = :t AND kind IN ('unique_constraint', 'unique_index') "
+                             "AND definition ~ :c"), {"t": table, "c": rf"\m{column}\M"})
+    op.execute(f"ALTER TABLE {table} DROP COLUMN IF EXISTS {column}")

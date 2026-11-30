@@ -7,6 +7,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+from sqlalchemy.schema import FetchedValue
 
 from app.db.base import Base, TimestampMixin
 from app.models.finance import OperationalPostingStatus
@@ -99,6 +100,9 @@ class ProductionOrder(Base, TimestampMixin):
     plan_line_id = Column(UUID(as_uuid=True), ForeignKey("production_plan_lines.id", ondelete="SET NULL"), nullable=True)
     product_id = Column(UUID(as_uuid=True), ForeignKey("products.id", ondelete="RESTRICT"), nullable=False, index=True)
     recipe_id = Column(UUID(as_uuid=True), ForeignKey("recipes.id", ondelete="RESTRICT"), nullable=False)
+    # M57.S01.T002: snapshot of recipes.bom_id taken by a database trigger on insert; never changes once set
+    bom_id = Column(UUID(as_uuid=True), ForeignKey("advanced_boms.id", ondelete="RESTRICT"), nullable=True,
+                    server_default=FetchedValue())
     planned_quantity = Column(Numeric(14, 3), nullable=False)
     actual_quantity = Column(Numeric(14, 3), nullable=True)
     backorder_of_id = Column(

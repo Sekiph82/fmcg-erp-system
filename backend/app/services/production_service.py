@@ -808,6 +808,7 @@ async def _create_partial_backorder(
         plan_line_id=source.plan_line_id,
         product_id=source.product_id,
         recipe_id=source.recipe_id,
+        bom_id=source.bom_id,
         planned_quantity=quantity,
         actual_quantity=None,
         backorder_of_id=source.id,

@@ -19,6 +19,24 @@ from app.api.v1.endpoints.master_lifecycle import deactivate_master, merge_maste
 
 router = APIRouter()
 
+_FROZEN_BOM = ("APPROVED", "RELEASED")
+
+
+async def _check_bom_link(db: AsyncSession, product_id, bom_id) -> None:
+    """M57.S01.T002: a recipe may link only an exact immutable BOM version of its own product."""
+    if bom_id is None:
+        return
+    from app.models.bom import AdvancedBOM
+    bom = await db.get(AdvancedBOM, bom_id)
+    if bom is None:
+        raise HTTPException(404, "BOM not found")
+    if getattr(bom.lifecycle, "value", bom.lifecycle) not in _FROZEN_BOM:
+        raise HTTPException(409, detail={"code": "recipe_bom_not_frozen",
+                                         "message": "Only an APPROVED or RELEASED BOM version can be linked to a recipe."})
+    if bom.product_id != product_id:
+        raise HTTPException(409, detail={"code": "recipe_bom_product_mismatch",
+                                         "message": "The BOM belongs to a different product."})
+
 
 def _assert_draft(recipe) -> None:
     if recipe.status != RecipeStatus.DRAFT:
@@ -58,6 +76,7 @@ async def create_recipe(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(require_permission("recipe", "create")),
 ):
+    await _check_bom_link(db, data.product_id, data.bom_id)
     obj = await crud.create_recipe(db, data, current_user.id)
     await db.commit()
     await db.refresh(obj)
@@ -103,6 +122,8 @@ async def update_recipe(
     if not obj:
         raise HTTPException(status_code=404, detail="Recipe not found")
     _assert_draft(obj)
+    if data.bom_id is not None:
+        await _check_bom_link(db, obj.product_id, data.bom_id)
     try:
         validate_recipe_update_window(
             obj.valid_from, obj.valid_to, data.model_dump(exclude_unset=True)
@@ -177,6 +198,7 @@ async def approve_recipe(
         raise HTTPException(status_code=422, detail="Only DRAFT recipes can be approved.")
     if not obj.items:
         raise HTTPException(status_code=422, detail="Cannot approve a recipe with no items.")
+    await _check_bom_link(db, obj.product_id, obj.bom_id)
     obj = await crud.approve_recipe(db, obj, current_user.id)
     await db.commit()
     await db.refresh(obj)

@@ -41,6 +41,9 @@ class Recipe(Base, TimestampMixin):
     valid_to = Column(Date, nullable=True)
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     approved_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    # M57.S01.T002 (E1): the exact immutable (APPROVED/RELEASED) BOM version this recipe produces from; the recipe stays the
+    # production source, production orders snapshot this link.
+    bom_id = Column(UUID(as_uuid=True), ForeignKey("advanced_boms.id", ondelete="RESTRICT"), nullable=True, index=True)
 
     product = relationship("Product", foreign_keys=[product_id])
     creator = relationship("User", foreign_keys=[created_by])

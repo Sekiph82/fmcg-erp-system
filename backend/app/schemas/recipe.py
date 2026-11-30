@@ -84,6 +84,7 @@ class RecipeBase(BaseModel):
     is_active: bool = True
     valid_from: Optional[date] = None
     valid_to: Optional[date] = None
+    bom_id: Optional[uuid.UUID] = None  # M57.S01.T002: exact APPROVED/RELEASED BOM version
 
     @field_validator("version")
     @classmethod
@@ -105,6 +106,7 @@ class RecipeCreate(RecipeBase):
 class RecipeUpdate(BaseModel):
     name: Optional[str] = None
     description: Optional[str] = None
+    bom_id: Optional[uuid.UUID] = None
     is_active: Optional[bool] = None
     valid_from: Optional[date] = None
     valid_to: Optional[date] = None

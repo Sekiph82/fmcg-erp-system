@@ -1,0 +1,45 @@
+# M57.S01.T002 tests (own disposable PostgreSQL 16 m57c-pg:37432, template eco_tmpl = fresh alembic upgrade head incl. 0099; one DB per file)
+
+## own test
+== tests/test_m57_recipe_bom_link.py (eco_32ad33d6c4f14a3cbddf7671)
+.                                                                        [100%]
+1 passed in 22.51s
+
+## touched-module DB files (recipe, BOM, production orders, MPS/MRP, backorders, work orders, tenancy replay) - run 1
+[1/26] PASS             test_bom_explosion_nested_db.py: 1 passed in 6.22s
+[2/26] PASS             test_m03_recipe_version_effective_dates.py: 10 passed in 6.99s
+[3/26] PASS             test_m08_s03_t001_transition_guards_db.py: 15 passed, 11 warnings in 9.19s
+[4/26] PASS             test_m08_s03_t002_production_inventory_atomicity_db.py: 5 passed, 11 warnings in 9.98s
+[5/26] PASS             test_m08_s03_t003_qc_finance_closure.py: 26 passed, 11 warnings in 10.90s
+[6/26] PASS             test_m09_s02_t004_bom_version_effective_governance_db.py: 2 passed in 6.49s
+[7/26] PASS             test_m20_s01_t001_v03_mps_remediation.py: 6 passed in 7.73s
+[8/26] PASS             test_m21_s03_t002_multi_output_db.py: 1 passed in 6.03s
+[9/26] PASS             test_m21_s03_t003_substitution_governance_db.py: 1 passed in 6.94s
+[10/26] PASS             test_m21_s05_t002_mps_mrp_integration_db.py: 1 passed in 8.07s
+[11/26] PASS             test_m21_s05_t003_costing_integration_db.py: 1 passed in 7.57s
+[12/26] PASS             test_m22_s02_t001_routing_sequence_db.py: 2 passed in 6.80s
+[13/26] PASS             test_m22_s02_t002_work_order_split_merge_db.py: 2 passed in 6.56s
+[14/26] PASS             test_m22_s02_t003_partial_backorder_db.py: 4 passed, 11 warnings in 7.54s
+[15/26] PASS             test_m22_s02_t004_work_order_rework_db.py: 3 passed in 7.10s
+[16/26] PASS             test_m22_s03_t001_subcontract_work_order_link_db.py: 2 passed in 6.37s
+[17/26] PASS             test_m22_s03_t002_work_order_predecessors_db.py: 5 passed in 6.63s
+[18/26] PASS             test_m22_s03_t003_material_release_gate_db.py: 6 passed in 6.67s
+[19/26] PASS             test_m22_s03_t004_mps_schedule_linkage_db.py: 3 passed in 5.94s
+[20/26] PASS             test_m22_s04_t001_lifecycle_state_db.py: 2 passed in 8.10s
+[21/26] PASS             test_m22_s04_t003_cross_module_transaction_db.py: 2 passed in 8.31s
+[22/26] PASS             test_m27_s02_t002_production_gate_db.py: 1 passed in 6.60s
+[23/26] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.21s
+[24/26] PASS             test_m52_rf_mf2_mrp_shortfall_to_pr.py: 1 passed in 6.55s
+[25/26] FAIL             test_m52_s01_t017_tenancy_db.py: 1 failed, 44 passed, 83 warnings in 48.21s
+[26/26] PASS             test_waste_recipe_standard_loss_db.py: 1 passed in 1.00s
+TOTAL files=26 FAIL=1 PASS=25
+
+run 1 FAIL explained: test_m52_s01_t017 downgrades to 0087 on a FRESH-baseline DB; 0096 downgrade could not drop stock_movements.reversal_of_id (the 0090 company-reference trigger and the 0088 unique-key log name it because the baseline create_all already had the column). Fixed in 0096 downgrade (drop_column_under_company_triggers). Rerun:
+[1/1] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 190.48s (0:03:10)
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2359 passed, 973 skipped in 159.94s (first run stopped at test_m52_backend_message_catalog: 2 new refusal texts; added EN/SW/TR to backend_messages.json, catalog test 4 passed)
+
+## frontend (only backend_messages.json changed)
+node --test tests/unit/i18n.test.mjs -> tests 5, pass 5, fail 0
+npx tsc --noEmit -> exit 0

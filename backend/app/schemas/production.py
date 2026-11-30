@@ -87,6 +87,7 @@ class ProductionOrderRead(BaseModel):
     plan_line_id: Optional[uuid.UUID] = None
     product_id: uuid.UUID
     recipe_id: uuid.UUID
+    bom_id: Optional[uuid.UUID] = None  # M57.S01.T002 snapshot of the recipe's BOM version
     planned_quantity: Decimal
     actual_quantity: Optional[Decimal] = None
     backorder_of_id: Optional[uuid.UUID] = None
