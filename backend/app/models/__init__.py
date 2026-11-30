@@ -312,7 +312,7 @@ from app.models.subcontracting import (
 from app.models.procurement_suggestion import (
     PSRunStatus, PSSuggestionStatus, PSUrgencyLevel, PSGroupStatus,
     PSAIAgentType, SupplierItemPriority,
-    SupplierItemPrice,
+    SupplierItemPrice, SupplierItemPriceRevision,
     ProcurementSuggestionRun, ProcurementSuggestionLine,
     ProcurementSuggestionGroup, PSAIRecommendation,
 )
@@ -834,6 +834,7 @@ __all__ = [
     "PSRunStatus", "PSSuggestionStatus", "PSUrgencyLevel", "PSGroupStatus",
     "PSAIAgentType", "SupplierItemPriority",
     "SupplierItemPrice",
+    "SupplierItemPriceRevision",
     "ProcurementSuggestionRun", "ProcurementSuggestionLine",
     "ProcurementSuggestionGroup", "PSAIRecommendation",
     # 3-Way Invoice Matching

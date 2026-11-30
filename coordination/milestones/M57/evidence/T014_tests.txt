@@ -1,0 +1,37 @@
+# M57.S01.T014 tests (own disposable PostgreSQL 16 m57c-pg:37432; template eco_tmpl rebuilt fresh = alembic upgrade head incl. 0100; one DB per file)
+
+## own test (API revisions, immutability, SQL writer covered, DELETE deactivates; migration of an existing 0099 row to revision 1 with its unit)
+== tests/test_m57_supplier_price_revisions.py (eco_24e600eb643b4794949312d7)
+..                                                                       [100%]
+2 passed in 32.69s
+
+## run 1 of touched DB files (explained non-passes):
+[1/9] PASS             test_m03_master_duplicate_detection.py: 4 passed in 10.27s
+[2/9] PASS             test_m03_master_lifecycle.py: 5 passed, 1 warning in 7.93s
+[3/9] PASS             test_m03_master_referential_integrity.py: 2 passed, 1 warning in 8.11s
+[4/9] PASS             test_m03_master_stewardship.py: 23 passed in 12.13s
+[5/9] PASS             test_m19_s02_t002_company_isolation.py: 1 passed, 75 warnings in 35.02s
+[6/9] PASS             test_m20_v03_acceptance.py: 20 passed, 75 warnings in 46.47s
+[7/9] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.70s
+[8/9] PASS             test_m52_rf_mf2_mrp_shortfall_to_pr.py: 1 passed in 6.61s
+[9/9] FAIL             test_m52_s01_t017_tenancy_db.py: 2 failed, 43 passed, 83 warnings in 211.48s (0:03:31)
+TOTAL files=9 FAIL=1 PASS=8
+run 1: test_m52_s01_t017 -> the new history table was not classified as a tenant table (no company_id/RLS). Fixed: 0100 applies the tenancy layer (apply_tenant_table, convert_uniques; trigger copies company_id). Then a fully fresh database created the table from the model without an id default: the trigger now supplies uuid_generate_v4(), model has server_default.
+
+## final run of touched DB files
+[1/9] PASS             test_m03_master_duplicate_detection.py: 4 passed in 7.84s
+[2/9] PASS             test_m03_master_lifecycle.py: 5 passed, 1 warning in 7.37s
+[3/9] PASS             test_m03_master_referential_integrity.py: 2 passed, 1 warning in 7.85s
+[4/9] PASS             test_m03_master_stewardship.py: 23 passed in 9.86s
+[5/9] PASS             test_m19_s02_t002_company_isolation.py: 1 passed, 75 warnings in 37.37s
+[6/9] PASS             test_m20_v03_acceptance.py: 20 passed, 75 warnings in 55.63s
+[7/9] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.43s
+[8/9] PASS             test_m52_rf_mf2_mrp_shortfall_to_pr.py: 1 passed in 7.97s
+[9/9] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 220.78s (0:03:40)
+TOTAL files=9 PASS=9
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider; the not-yet-implemented T017 test file excluded)
+1 failed, 2360 passed, 975 skipped in 188.98s (0:03:08)
+
+No frontend change (API adds uom and /supplier-prices/{id}/revisions; DELETE now deactivates).
+(the 1 failure is test_m52_backend_message_catalog reacting to two refusal texts of the uncommitted T017 file app/core/file_types.py, which is not part of this commit; catalogued in the T017 commit)

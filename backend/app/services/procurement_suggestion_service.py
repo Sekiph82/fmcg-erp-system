@@ -867,11 +867,15 @@ async def list_supplier_prices(
 async def create_supplier_price(
     db: AsyncSession,
     payload,
+    user_id: Optional[UUID] = None,
 ) -> SupplierItemPrice:
-    from app.schemas.procurement_suggestion import SupplierItemPriceCreate
-    sip = SupplierItemPrice(**payload.model_dump())
+    data = payload.model_dump()
+    if not data.get("uom"):   # M57.S01.T014: a price is per purchase unit; default to the material's stock unit
+        material = await db.get(Material, data["material_id"])
+        data["uom"] = getattr(getattr(material, "uom", None), "value", getattr(material, "uom", None))
+    sip = SupplierItemPrice(**data, changed_by=user_id)
     db.add(sip)
-    await db.flush()
+    await db.flush()   # the trigger writes revision 1
     return sip
 
 
@@ -879,22 +883,33 @@ async def update_supplier_price(
     db: AsyncSession,
     sip_id: UUID,
     payload,
+    user_id: Optional[UUID] = None,
 ) -> SupplierItemPrice:
     sip = await db.get(SupplierItemPrice, sip_id)
     if not sip:
         raise ValueError(f"SupplierItemPrice {sip_id} not found")
     for field, val in payload.model_dump(exclude_unset=True).items():
         setattr(sip, field, val)
-    await db.flush()
+    sip.changed_by = user_id
+    await db.flush()   # a changed price/currency/UoM/MOQ/pack size/validity becomes a new revision (trigger)
     return sip
 
 
-async def delete_supplier_price(db: AsyncSession, sip_id: UUID) -> None:
+async def delete_supplier_price(db: AsyncSession, sip_id: UUID, user_id: Optional[UUID] = None) -> None:
+    """M57.S01.T014: deactivate instead of deleting, so the price history stays."""
     sip = await db.get(SupplierItemPrice, sip_id)
     if not sip:
         raise ValueError(f"SupplierItemPrice {sip_id} not found")
-    await db.delete(sip)
+    sip.is_active = False
+    sip.changed_by = user_id
     await db.flush()
+
+
+async def list_supplier_price_revisions(db: AsyncSession, sip_id: UUID):
+    from app.models.procurement_suggestion import SupplierItemPriceRevision
+    rows = await db.execute(select(SupplierItemPriceRevision).where(SupplierItemPriceRevision.price_id == sip_id)
+                            .order_by(SupplierItemPriceRevision.revision_no.desc()))
+    return list(rows.scalars().all())
 
 
 # ── AI Agents ─────────────────────────────────────────────────────────────────

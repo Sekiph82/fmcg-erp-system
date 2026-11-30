@@ -3,7 +3,7 @@ import enum
 from datetime import date
 from sqlalchemy import (
     Column, String, Text, Numeric, Integer, Boolean,
-    ForeignKey, Enum, Date, DateTime, JSON, UniqueConstraint,
+    ForeignKey, Enum, Date, DateTime, JSON, UniqueConstraint, text,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -80,9 +80,34 @@ class SupplierItemPrice(Base, TimestampMixin):
     valid_from       = Column(Date, nullable=True)
     valid_to         = Column(Date, nullable=True)
     notes            = Column(Text, nullable=True)
+    # M57.S01.T014: purchase unit of the price; last changer (copied into the revision the trigger writes)
+    uom              = Column(String(20), nullable=True)
+    changed_by       = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
     supplier = relationship("Supplier")
     material = relationship("Material")
+
+
+class SupplierItemPriceRevision(Base):
+    """M57.S01.T014: immutable, effective-dated history of a supplier-item price, written by a database trigger on every change of
+    price, currency, UoM, MOQ, pack size or validity (migration 20261209_0100)."""
+    __tablename__ = "supplier_item_price_revisions"
+    __table_args__ = (UniqueConstraint("price_id", "revision_no", name="uq_sip_revision_no"),)
+
+    id          = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, server_default=text("uuid_generate_v4()"))
+    price_id    = Column(UUID(as_uuid=True), ForeignKey("supplier_item_prices.id", ondelete="CASCADE"), nullable=False)
+    revision_no = Column(Integer, nullable=False)
+    supplier_id = Column(UUID(as_uuid=True), nullable=False)
+    material_id = Column(UUID(as_uuid=True), nullable=False)
+    unit_price  = Column(Numeric(14, 4), nullable=False)
+    currency    = Column(String(10), nullable=False)
+    uom         = Column(String(20), nullable=True)
+    moq         = Column(Numeric(14, 3), nullable=False)
+    pack_size   = Column(Numeric(14, 3), nullable=True)
+    valid_from  = Column(Date, nullable=True)
+    valid_to    = Column(Date, nullable=True)
+    changed_by  = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at  = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
 
 
 # ── Procurement Suggestion Run (header) ────────────────────────────────────────

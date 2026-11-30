@@ -16,12 +16,16 @@ from app.models.procurement_suggestion import (
 
 # ── SupplierItemPrice ─────────────────────────────────────────────────────────
 
+_CURRENCY = r"^[A-Z]{3}$"   # M57.S01.T014: ISO 4217 code
+
+
 class SupplierItemPriceCreate(BaseModel):
     supplier_id:       uuid.UUID
     material_id:       uuid.UUID
-    unit_price:        Decimal
-    currency:          str = "KES"
-    moq:               Decimal = Decimal("1")
+    unit_price:        Decimal = Field(gt=0)
+    currency:          str = Field("KES", pattern=_CURRENCY)
+    uom:               Optional[str] = Field(None, min_length=1, max_length=20)
+    moq:               Decimal = Field(Decimal("1"), gt=0)
     pack_size:         Optional[Decimal] = None
     lead_time_days:    int = 0
     buffer_days:       int = 0
@@ -36,9 +40,10 @@ class SupplierItemPriceCreate(BaseModel):
 
 
 class SupplierItemPriceUpdate(BaseModel):
-    unit_price:        Optional[Decimal] = None
-    currency:          Optional[str] = None
-    moq:               Optional[Decimal] = None
+    unit_price:        Optional[Decimal] = Field(None, gt=0)
+    currency:          Optional[str] = Field(None, pattern=_CURRENCY)
+    uom:               Optional[str] = Field(None, min_length=1, max_length=20)
+    moq:               Optional[Decimal] = Field(None, gt=0)
     pack_size:         Optional[Decimal] = None
     lead_time_days:    Optional[int] = None
     buffer_days:       Optional[int] = None
@@ -60,6 +65,7 @@ class SupplierItemPriceOut(BaseModel):
     material_id:       uuid.UUID
     unit_price:        Decimal
     currency:          str
+    uom:               Optional[str] = None
     moq:               Decimal
     pack_size:         Optional[Decimal]
     lead_time_days:    int
@@ -80,6 +86,22 @@ class SupplierItemPriceOut(BaseModel):
 
 
 # ── Run ───────────────────────────────────────────────────────────────────────
+
+
+class SupplierItemPriceRevisionOut(BaseModel):
+    """M57.S01.T014: one immutable, effective-dated revision of a supplier-item price."""
+    model_config = ConfigDict(from_attributes=True)
+
+    revision_no: int
+    unit_price:  Decimal
+    currency:    str
+    uom:         Optional[str]
+    moq:         Decimal
+    pack_size:   Optional[Decimal]
+    valid_from:  Optional[date]
+    valid_to:    Optional[date]
+    changed_by:  Optional[uuid.UUID]
+    created_at:  datetime
 
 class PSRunCreate(BaseModel):
     warehouse_id:          Optional[uuid.UUID] = None

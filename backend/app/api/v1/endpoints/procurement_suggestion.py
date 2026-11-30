@@ -7,6 +7,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.deps import get_current_user
 from app.db.session import get_db
 from app.models.procurement_suggestion import PSUrgencyLevel, PSSuggestionStatus
 from app.schemas.procurement_suggestion import (
@@ -21,6 +22,7 @@ from app.schemas.procurement_suggestion import (
     SupplierCompareResult,
     SupplierItemPriceCreate,
     SupplierItemPriceOut,
+    SupplierItemPriceRevisionOut,
     SupplierItemPriceUpdate,
     PSAIRecOut,
 )
@@ -226,9 +228,10 @@ async def list_supplier_prices(
 async def create_supplier_price(
     payload: SupplierItemPriceCreate,
     db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
     try:
-        sip = await svc.create_supplier_price(db, payload)
+        sip = await svc.create_supplier_price(db, payload, current_user.id)
         await db.commit()
         await db.refresh(sip)
         return SupplierItemPriceOut.model_validate(sip)
@@ -241,9 +244,10 @@ async def update_supplier_price(
     sip_id: UUID,
     payload: SupplierItemPriceUpdate,
     db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
 ):
     try:
-        sip = await svc.update_supplier_price(db, sip_id, payload)
+        sip = await svc.update_supplier_price(db, sip_id, payload, current_user.id)
         await db.commit()
         await db.refresh(sip)
         return SupplierItemPriceOut.model_validate(sip)
@@ -252,12 +256,19 @@ async def update_supplier_price(
 
 
 @router.delete("/supplier-prices/{sip_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_supplier_price(sip_id: UUID, db: AsyncSession = Depends(get_db)):
+async def delete_supplier_price(sip_id: UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """M57.S01.T014: deactivates the price; the row and its revision history stay."""
     try:
-        await svc.delete_supplier_price(db, sip_id)
+        await svc.delete_supplier_price(db, sip_id, current_user.id)
         await db.commit()
     except ValueError as e:
         raise HTTPException(404, str(e))
+
+
+@router.get("/supplier-prices/{sip_id}/revisions", response_model=List[SupplierItemPriceRevisionOut])
+async def supplier_price_revisions(sip_id: UUID, db: AsyncSession = Depends(get_db)):
+    """M57.S01.T014: the price's effective-dated history, newest first."""
+    return await svc.list_supplier_price_revisions(db, sip_id)
 
 
 # ── AI Agents ─────────────────────────────────────────────────────────────────
