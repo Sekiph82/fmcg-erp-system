@@ -98,6 +98,7 @@ async def create_project(
         launch_readiness_checklist=_DEFAULT_LAUNCH.copy(),
     )
     db.add(proj)
+    await db.flush()   # proj.id is assigned at flush; the gates below need it
     # Seed stage gates for all departments at IDEA stage
     for dept in _GATE_DEPARTMENTS:
         gate = NPDStageGate(project_id=proj.id, stage=NPDStage.IDEA, department=dept)
@@ -219,7 +220,7 @@ async def advance_stage(
 # ── Stage Gate Approval ───────────────────────────────────────────────────────
 
 class GateApproveIn(BaseModel):
-    approved_by: str
+    approved_by: Optional[str] = None  # ignored: the approver is the signed-in user, never a typed name
     notes: Optional[str] = None
 
 
@@ -229,7 +230,7 @@ async def approve_gate(
     gate_id: str,
     payload: GateApproveIn,
     db: AsyncSession = Depends(get_db),
-    _=Depends(require_permission("npd", "approve")),
+    current_user=Depends(require_permission("npd", "approve")),
 ):
     r = await db.execute(
         select(NPDStageGate).where(
@@ -240,12 +241,13 @@ async def approve_gate(
     gate = r.scalar_one_or_none()
     if not gate:
         raise HTTPException(404, "Gate not found")
+    approver = f"{current_user.full_name} ({current_user.username})"[:200]
     gate.approved_flag = True
-    gate.approved_by = payload.approved_by
+    gate.approved_by = approver
     gate.approved_at = datetime.utcnow()
     gate.notes = payload.notes
     await db.commit()
-    return {"gate_id": gate_id, "approved": True, "approved_by": payload.approved_by}
+    return {"gate_id": gate_id, "approved": True, "approved_by": approver}
 
 
 # ── Checklist Updates ─────────────────────────────────────────────────────────

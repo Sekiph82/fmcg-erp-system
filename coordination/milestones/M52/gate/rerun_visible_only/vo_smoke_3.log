@@ -1,0 +1,13 @@
+{"flow":"VO-MV@owner|desktop.en","status":"FAIL","reason":"DELETE /api/v1/inventory/movements/8c37476b-61bd-4a12-8329-d578bae17689 answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detail\":{\"err"}
+{"flow":"VO-MV@warehouse_operator|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BL@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PX@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BL@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PX@finance_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PX@hr_manager|desktop.en","status":"PASS","reason":""}
+TOTAL {"PASS":284,"BLOCKED":7,"FAIL":1}

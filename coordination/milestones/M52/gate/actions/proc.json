@@ -1,6 +1,6 @@
 {
  "category": "4.16 Procurement",
- "updated": "2026-11-30T10:48:02.542Z",
+ "updated": "2026-11-30T16:25:01.702Z",
  "cells": {
   "PR-1|desktop.en": {
    "status": "PASS",
@@ -35,6 +35,31 @@
    "shots": {
     "before": "shots/PR-1/desktop-en-before.jpg",
     "after": "shots/PR-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SU@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Supplier deleted (deactivated) from its list row after confirmation",
+   "ms": 2828,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 1ca0a7d7-6b97-4e2f-995b-4f9d6e4dce34",
+    "2. open /dashboard/suppliers",
+    "3. click \"Delete\" in the row \"fkrx2us\"",
+    "4. click \"Delete\"",
+    "5. API GET /api/v1/suppliers/1ca0a7d7-6b97-4e2f-995b-4f9d6e4dce34 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/suppliers/1ca0a7d7-6b97-4e2f-995b-4f9d6e4dce34"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SU_owner/desktop-en-before.jpg",
+    "after": "shots/VO-SU_owner/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -74,6 +99,31 @@
    },
    "notes": []
   },
+  "VO-SU@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Supplier deleted (deactivated) from its list row after confirmation",
+   "ms": 3205,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 1d89cb21-1013-45ac-9c6b-f804cbfca568",
+    "2. open /dashboard/suppliers",
+    "3. click \"Delete\" in the row \"fowfb09\"",
+    "4. click \"Delete\"",
+    "5. API GET /api/v1/suppliers/1d89cb21-1013-45ac-9c6b-f804cbfca568 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/suppliers/1d89cb21-1013-45ac-9c6b-f804cbfca568"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SU_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-SU_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "PR-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -107,6 +157,31 @@
    "shots": {
     "before": "shots/PR-1/desktop-tr-before.jpg",
     "after": "shots/PR-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SU@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Supplier deleted (deactivated) from its list row after confirmation",
+   "ms": 3790,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id ae1832ff-3bde-4d06-ada7-ba4f4fa56486",
+    "2. open /dashboard/suppliers",
+    "3. click \"Delete\" in the row \"h7h06ow\"",
+    "4. click \"Delete\"",
+    "5. API GET /api/v1/suppliers/ae1832ff-3bde-4d06-ada7-ba4f4fa56486 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/suppliers/ae1832ff-3bde-4d06-ada7-ba4f4fa56486"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SU_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-SU_owner/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -146,6 +221,31 @@
    },
    "notes": []
   },
+  "VO-SU@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Supplier deleted (deactivated) from its list row after confirmation",
+   "ms": 2763,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 71ed9aae-1836-4867-915f-8d93da405dca",
+    "2. open /dashboard/suppliers",
+    "3. click \"Delete\" in the row \"fln3bew\"",
+    "4. click \"Delete\"",
+    "5. API GET /api/v1/suppliers/71ed9aae-1836-4867-915f-8d93da405dca -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/suppliers/71ed9aae-1836-4867-915f-8d93da405dca"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SU_owner/mobile-en-before.jpg",
+    "after": "shots/VO-SU_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "PR-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -182,6 +282,31 @@
    },
    "notes": []
   },
+  "VO-SU@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Supplier deleted (deactivated) from its list row after confirmation",
+   "ms": 3244,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id a6d1f1be-881c-42ba-a0ac-1d8eae0389a2",
+    "2. open /dashboard/suppliers",
+    "3. click \"Delete\" in the row \"fmgu0ub\"",
+    "4. click \"Delete\"",
+    "5. API GET /api/v1/suppliers/a6d1f1be-881c-42ba-a0ac-1d8eae0389a2 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/suppliers/a6d1f1be-881c-42ba-a0ac-1d8eae0389a2"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SU_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-SU_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "PR-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -215,6 +340,31 @@
    "shots": {
     "before": "shots/PR-1/mobile-tr-before.jpg",
     "after": "shots/PR-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SU@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Supplier deleted (deactivated) from its list row after confirmation",
+   "ms": 2666,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 7a410f0b-85d9-459b-997e-a81b66634c53",
+    "2. open /dashboard/suppliers",
+    "3. click \"Delete\" in the row \"fnasdop\"",
+    "4. click \"Delete\"",
+    "5. API GET /api/v1/suppliers/7a410f0b-85d9-459b-997e-a81b66634c53 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/suppliers/7a410f0b-85d9-459b-997e-a81b66634c53"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SU_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-SU_owner/mobile-tr-after.jpg"
    },
    "notes": []
   }

@@ -1,0 +1,25 @@
+{"flow":"VO-IN@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|desktop.en","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@field_marketing_agent|desktop.sw","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@field_marketing_agent|desktop.tr","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@field_marketing_agent|mobile.en","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@field_marketing_agent|mobile.sw","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@field_marketing_agent|mobile.tr","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@sso_user|desktop.en","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@sso_user|desktop.sw","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@sso_user|desktop.tr","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@sso_user|mobile.en","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@sso_user|mobile.sw","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+{"flow":"VO-IN@sso_user|mobile.tr","status":"FAIL","reason":"GET /api/v1/crm/inbox body still has \"f18e70e4-6f5b-4450-b204-1216e59433c7\""}
+TOTAL {"PASS":457,"FAIL":12,"BLOCKED":17}

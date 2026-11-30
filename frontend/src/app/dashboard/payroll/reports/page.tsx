@@ -5,6 +5,7 @@ import { payrollKeApi, PayrollRun, MONTH_NAMES } from "@/lib/payrollKe";
 import { RequirePermission } from "@/components/PermissionGuard";
 import { useAuth } from "@/context/AuthContext";
 import { tx } from "@/lib/i18n/core";
+import { toCsv } from "@/lib/csv";
 
 export default function PayrollReportsPage() {
   return (
@@ -52,8 +53,7 @@ function PayrollReportsContent() {
 
   const exportCSV = () => {
     if (!reportData.length) return;
-    const keys = Object.keys(reportData[0]);
-    const csv = [keys.join(","), ...reportData.map((r) => keys.map((k) => r[k] ?? "").join(","))].join("\n");
+    const csv = toCsv(reportData);
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

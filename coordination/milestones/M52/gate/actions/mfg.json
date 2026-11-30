@@ -1,7 +1,1663 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-11-30T10:48:02.540Z",
+ "updated": "2026-11-30T16:25:01.679Z",
  "cells": {
+  "VO-RD@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 3233,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 1d8ee462-5b9a-434d-b2cc-f9825fb67ae4",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = fqxqo5n",
+    "5. click \"Delete\" in the row \"fqxqo5n\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/1d8ee462-5b9a-434d-b2cc-f9825fb67ae4 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/1d8ee462-5b9a-434d-b2cc-f9825fb67ae4"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_admin/desktop-en-before.jpg",
+    "after": "shots/VO-RD_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3055,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id adc8a152-29f5-4329-abb8-1f6c61ffa444",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id d5fa0c02-3af1-4bb1-b16c-57237d737c1e",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444/items -> id 28e6c400-4d7c-4595-bfcf-bb501a6b883e",
+    "5. open /dashboard/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_admin/desktop-en-before.jpg",
+    "after": "shots/VO-RA_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2237,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 44e40b4c-3aa2-4cb2-88d6-ec2dc790a727",
+    "2. open /dashboard/npd/44e40b4c-3aa2-4cb2-88d6-ec2dc790a727",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/44e40b4c-3aa2-4cb2-88d6-ec2dc790a727 -> 200 contains \"(m52_admin)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/44e40b4c-3aa2-4cb2-88d6-ec2dc790a727/gates/28f0a523-e24b-4397-80dc-f4be381aefcd/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_admin/desktop-en-before.jpg",
+    "after": "shots/VO-NPD_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 2589,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id b6578054-ba6c-4c29-85cf-ae7b20b896cf",
+    "setup (m52_owner): 2. API POST /api/v1/bom/b6578054-ba6c-4c29-85cf-ae7b20b896cf/lines -> id 76536107-0f9e-4a5c-802b-e09b1fdcacc4",
+    "3. open /dashboard/bom/b6578054-ba6c-4c29-85cf-ae7b20b896cf",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 fr4glvs line\"",
+    "6. API GET /api/v1/bom/b6578054-ba6c-4c29-85cf-ae7b20b896cf -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/76536107-0f9e-4a5c-802b-e09b1fdcacc4"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_admin/desktop-en-before.jpg",
+    "after": "shots/VO-BL_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 1846,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 1e6b2ada-d866-4b66-8e67-dc763207ffd8",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 20 line(s), 2394 bytes, contains \"M52 fr6i427 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_admin/desktop-en-before.jpg",
+    "after": "shots/VO-BX_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 3567,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 4d9dccfd-1a60-4d5a-a75e-b202d7b6cd01",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = frcn9e3",
+    "5. click \"Delete\" in the row \"frcn9e3\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/4d9dccfd-1a60-4d5a-a75e-b202d7b6cd01 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/4d9dccfd-1a60-4d5a-a75e-b202d7b6cd01"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-RD_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3808,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 23a2f2ef-8e23-4479-a46d-258c6e70ef00",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e37fc105-44f6-4953-ae02-f3a7d91d5ca8",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00/items -> id 7f735e05-ce95-4d0f-9e52-5f8b38998653",
+    "5. open /dashboard/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-RA_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 4526,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id e676049c-0938-4c9c-9bb0-7993f0b12699",
+    "2. open /dashboard/npd/e676049c-0938-4c9c-9bb0-7993f0b12699",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/e676049c-0938-4c9c-9bb0-7993f0b12699 -> 200 contains \"(m52_admin)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/e676049c-0938-4c9c-9bb0-7993f0b12699/gates/6f3ce3de-09fe-4632-a23a-c546ab3dc7c5/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-NPD_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 4378,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 98270d57-ad0d-4467-8d5c-70d09f777dfb",
+    "setup (m52_owner): 2. API POST /api/v1/bom/98270d57-ad0d-4467-8d5c-70d09f777dfb/lines -> id 547387f6-e5a4-4b38-9a09-15f693f1df5f",
+    "3. open /dashboard/bom/98270d57-ad0d-4467-8d5c-70d09f777dfb",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 frm27q2 line\"",
+    "6. API GET /api/v1/bom/98270d57-ad0d-4467-8d5c-70d09f777dfb -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/547387f6-e5a4-4b38-9a09-15f693f1df5f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-BL_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 5212,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 5c4175ca-ef76-4e5f-89ab-300b9dbd5fc2",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 21 line(s), 2498 bytes, contains \"M52 frpmp15 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-BX_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 4538,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 85bc7e0e-4533-43ec-b08d-12c2ac88e886",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = h95vfoh",
+    "5. click \"Delete\" in the row \"h95vfoh\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/85bc7e0e-4533-43ec-b08d-12c2ac88e886 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/85bc7e0e-4533-43ec-b08d-12c2ac88e886"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-RD_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 5003,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 0705209e-b7ef-48e6-a03a-f881ddd21d37",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e80e44e6-a2f8-4782-a540-d2cacaa69df7",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37/items -> id f503f3f7-3588-493b-8763-85b96937e338",
+    "5. open /dashboard/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-RA_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 3277,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 7e32fc44-2bf8-46e0-a875-bd2639b7b704",
+    "2. open /dashboard/npd/7e32fc44-2bf8-46e0-a875-bd2639b7b704",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/7e32fc44-2bf8-46e0-a875-bd2639b7b704 -> 200 contains \"(m52_admin)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/7e32fc44-2bf8-46e0-a875-bd2639b7b704/gates/40833cea-2653-4540-b71d-ca60e46ff7de/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-NPD_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 3467,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id e8556b1a-830c-40dc-813f-30779afd3b02",
+    "setup (m52_owner): 2. API POST /api/v1/bom/e8556b1a-830c-40dc-813f-30779afd3b02/lines -> id 42583a1f-6613-4849-af84-4ae6b92d0e10",
+    "3. open /dashboard/bom/e8556b1a-830c-40dc-813f-30779afd3b02",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 h9fziru line\"",
+    "6. API GET /api/v1/bom/e8556b1a-830c-40dc-813f-30779afd3b02 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/42583a1f-6613-4849-af84-4ae6b92d0e10"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-BL_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2581,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id a8dfaa30-74ed-4b36-b404-f82df8b23908",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 52 line(s), 5722 bytes, contains \"M52 h9iqe5r POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-BX_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 4361,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id fdd5b4c3-8b96-4544-8d5a-03de5c6d0ca6",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = fsoprwp",
+    "5. click \"Delete\" in the row \"fsoprwp\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/fdd5b4c3-8b96-4544-8d5a-03de5c6d0ca6 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/fdd5b4c3-8b96-4544-8d5a-03de5c6d0ca6"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_admin/mobile-en-before.jpg",
+    "after": "shots/VO-RD_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 5046,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3e02f24d-a968-44f6-a914-9d4745237238",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id f8aabb86-a55a-4053-9582-be02cdd006cd",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/3e02f24d-a968-44f6-a914-9d4745237238/items -> id a3b92931-5679-4bfc-b9dc-082afebebbb6",
+    "5. open /dashboard/recipes/3e02f24d-a968-44f6-a914-9d4745237238",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/3e02f24d-a968-44f6-a914-9d4745237238 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/3e02f24d-a968-44f6-a914-9d4745237238/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_admin/mobile-en-before.jpg",
+    "after": "shots/VO-RA_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2948,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 6fd063cc-c678-4620-8f0f-a7593a5f5722",
+    "2. open /dashboard/npd/6fd063cc-c678-4620-8f0f-a7593a5f5722",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/6fd063cc-c678-4620-8f0f-a7593a5f5722 -> 200 contains \"(m52_admin)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/6fd063cc-c678-4620-8f0f-a7593a5f5722/gates/3b56109a-e506-4aa3-8b8b-cb207493fda7/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_admin/mobile-en-before.jpg",
+    "after": "shots/VO-NPD_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 2929,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 4251f4fa-02ef-4045-b208-216fc0c215f2",
+    "setup (m52_owner): 2. API POST /api/v1/bom/4251f4fa-02ef-4045-b208-216fc0c215f2/lines -> id f007cff2-0205-46e7-8669-f6ba7887df46",
+    "3. open /dashboard/bom/4251f4fa-02ef-4045-b208-216fc0c215f2",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 fsyfe44 line\"",
+    "6. API GET /api/v1/bom/4251f4fa-02ef-4045-b208-216fc0c215f2 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/f007cff2-0205-46e7-8669-f6ba7887df46"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_admin/mobile-en-before.jpg",
+    "after": "shots/VO-BL_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2205,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 9c837a80-e037-4f14-bc76-481d835ae3a0",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 23 line(s), 2706 bytes, contains \"M52 ft0qscf POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_admin/mobile-en-before.jpg",
+    "after": "shots/VO-BX_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 4796,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 98fa0b54-4cdf-4f8e-9e79-58a1a62fbee3",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = fss9k41",
+    "5. click \"Delete\" in the row \"fss9k41\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/98fa0b54-4cdf-4f8e-9e79-58a1a62fbee3 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/98fa0b54-4cdf-4f8e-9e79-58a1a62fbee3"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-RD_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3254,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e5bd9a10-3fd0-4326-89f9-3da8a70c7c39",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 46f95d6e-25f1-4406-abef-157d1795daa2",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39/items -> id d9adae66-8eba-4e74-a583-a783332c7210",
+    "5. open /dashboard/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-RA_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 3128,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 85af3fb4-4086-48fe-a867-5048e05d7695",
+    "2. open /dashboard/npd/85af3fb4-4086-48fe-a867-5048e05d7695",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/85af3fb4-4086-48fe-a867-5048e05d7695 -> 200 contains \"(m52_admin)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/85af3fb4-4086-48fe-a867-5048e05d7695/gates/1cbbb6c4-528d-4197-a0c7-4410a2bbbaad/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-NPD_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 3065,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id e05fdd4e-4be2-412f-b98d-c0c08c4bde04",
+    "setup (m52_owner): 2. API POST /api/v1/bom/e05fdd4e-4be2-412f-b98d-c0c08c4bde04/lines -> id e5e2b6b7-cb46-4fc2-b7e3-b9de847df4dc",
+    "3. open /dashboard/bom/e05fdd4e-4be2-412f-b98d-c0c08c4bde04",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 ft12xvo line\"",
+    "6. API GET /api/v1/bom/e05fdd4e-4be2-412f-b98d-c0c08c4bde04 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/e5e2b6b7-cb46-4fc2-b7e3-b9de847df4dc"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-BL_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2248,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id dff2550f-e0ae-42f3-887d-a80ee6ae5230",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 24 line(s), 2810 bytes, contains \"M52 ft3i7li POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-BX_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 5830,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id dc3ff906-fdc0-4922-afd9-f963980d3ef6",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = ft746ev",
+    "5. click \"Delete\" in the row \"ft746ev\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/dc3ff906-fdc0-4922-afd9-f963980d3ef6 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/dc3ff906-fdc0-4922-afd9-f963980d3ef6"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-RD_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 7381,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id c6480790-5e3d-46ca-8792-2b67f2f5c358",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e028f78d-ad02-41a9-971e-adda8e1918ac",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358/items -> id 461052a9-e6ef-457e-822a-50ce63ed6047",
+    "5. open /dashboard/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-RA_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 7055,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 30d14e95-202f-4e6e-9981-3081b24b0d65",
+    "2. open /dashboard/npd/30d14e95-202f-4e6e-9981-3081b24b0d65",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/30d14e95-202f-4e6e-9981-3081b24b0d65 -> 200 contains \"(m52_admin)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/30d14e95-202f-4e6e-9981-3081b24b0d65/gates/8bd5a076-dbd9-4371-bb05-4ee53793fbf0/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-NPD_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 7242,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 130d887b-0057-4d19-8023-a4bf37bb064a",
+    "setup (m52_owner): 2. API POST /api/v1/bom/130d887b-0057-4d19-8023-a4bf37bb064a/lines -> id 6cb83698-7b8e-4701-aca1-f0cb82081d68",
+    "3. open /dashboard/bom/130d887b-0057-4d19-8023-a4bf37bb064a",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 ftn4086 line\"",
+    "6. API GET /api/v1/bom/130d887b-0057-4d19-8023-a4bf37bb064a -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/6cb83698-7b8e-4701-aca1-f0cb82081d68"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-BL_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3911,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id c1cd0978-fa44-4289-b6c2-e372a820609d",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 26 line(s), 3018 bytes, contains \"M52 ftstxr9 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-BX_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@ceo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 4290,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 9208c61e-ab08-4c80-8c13-a4ed9da43254",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 32 line(s), 3642 bytes, contains \"M52 fuol2m9 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_ceo/desktop-en-before.jpg",
+    "after": "shots/VO-BX_ceo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@ceo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3890,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_ceo/desktop-en-before.jpg",
+    "after": "shots/VO-WL_ceo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@ceo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 5053,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id bbceeae5-f2e4-4d11-bf7d-e039fb915eca",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 34 line(s), 3850 bytes, contains \"M52 futudc1 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_ceo/desktop-sw-before.jpg",
+    "after": "shots/VO-BX_ceo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@ceo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3665,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_ceo/desktop-sw-before.jpg",
+    "after": "shots/VO-WL_ceo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@ceo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2973,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 8ea7661f-6e4e-4d20-a843-1e6a465a1a87",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 54 line(s), 5930 bytes, contains \"M52 ha2015v POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_ceo/desktop-tr-before.jpg",
+    "after": "shots/VO-BX_ceo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@ceo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 4988,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_ceo/desktop-tr-before.jpg",
+    "after": "shots/VO-WL_ceo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@ceo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3124,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 9118db3c-2984-49f5-b812-8c280aecec5d",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 35 line(s), 3954 bytes, contains \"M52 fuyeghc POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_ceo/mobile-en-before.jpg",
+    "after": "shots/VO-BX_ceo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@ceo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 5093,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_ceo/mobile-en-before.jpg",
+    "after": "shots/VO-WL_ceo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@ceo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 5135,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id c2a1b6ba-1399-410b-8ac4-071ee690a9e5",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 38 line(s), 4266 bytes, contains \"M52 fv3jrrs POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_ceo/mobile-sw-before.jpg",
+    "after": "shots/VO-BX_ceo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@ceo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 4955,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_ceo/mobile-sw-before.jpg",
+    "after": "shots/VO-WL_ceo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@ceo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3403,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id d69fd688-7295-4b97-b9c4-72b624bed045",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 38 line(s), 4266 bytes, contains \"M52 fv5o6it POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_ceo/mobile-tr-before.jpg",
+    "after": "shots/VO-BX_ceo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@ceo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3865,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_ceo/mobile-tr-before.jpg",
+    "after": "shots/VO-WL_ceo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 2682,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e156a865-52ad-4d2a-bf6e-ead131981383",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e5c71195-cb3d-4ff4-afe9-e077352bf2c9",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/e156a865-52ad-4d2a-bf6e-ead131981383/items -> id f00342f6-f05f-4a05-bfa6-a6a47837b4f2",
+    "5. open /dashboard/recipes/e156a865-52ad-4d2a-bf6e-ead131981383",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/e156a865-52ad-4d2a-bf6e-ead131981383 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/e156a865-52ad-4d2a-bf6e-ead131981383/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_coo/desktop-en-before.jpg",
+    "after": "shots/VO-RA_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 1784,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id a89f9b1e-c927-40ca-8b82-b89b6d4d6d39",
+    "2. open /dashboard/npd/a89f9b1e-c927-40ca-8b82-b89b6d4d6d39",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/a89f9b1e-c927-40ca-8b82-b89b6d4d6d39 -> 200 contains \"(m52_coo)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/a89f9b1e-c927-40ca-8b82-b89b6d4d6d39/gates/0087cf7c-8fa5-49ce-8122-6fc49238e4bb/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_coo/desktop-en-before.jpg",
+    "after": "shots/VO-NPD_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 1615,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 4dc0c8d7-9b31-44f4-8180-28c0edb8d2ad",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 13 line(s), 1666 bytes, contains \"M52 fo9d6j0 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_coo/desktop-en-before.jpg",
+    "after": "shots/VO-BX_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 2707,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_coo/desktop-en-before.jpg",
+    "after": "shots/VO-WL_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 2912,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 88f68793-7c00-4eab-9910-944d496a2ed9",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5b7693d9-abae-4aba-82cb-e6225af52995",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/88f68793-7c00-4eab-9910-944d496a2ed9/items -> id 9a1aa4da-5fd9-485a-9ff1-d34550c0b722",
+    "5. open /dashboard/recipes/88f68793-7c00-4eab-9910-944d496a2ed9",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/88f68793-7c00-4eab-9910-944d496a2ed9 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/88f68793-7c00-4eab-9910-944d496a2ed9/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-RA_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2943,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 52631d9b-8869-4ee4-8a4a-a6bbe82f8a55",
+    "2. open /dashboard/npd/52631d9b-8869-4ee4-8a4a-a6bbe82f8a55",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/52631d9b-8869-4ee4-8a4a-a6bbe82f8a55 -> 200 contains \"(m52_coo)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/52631d9b-8869-4ee4-8a4a-a6bbe82f8a55/gates/a292b0c1-c21f-407a-aba1-690c484bfd42/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-NPD_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3251,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 7085d02c-3b30-48e9-96c3-7073f9d6b111",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 14 line(s), 1770 bytes, contains \"M52 fooaj22 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-BX_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3190,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-WL_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 4139,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7a7d6f07-9b30-4db1-9f97-97b33ec0285f",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 9679048b-42c3-4e18-8331-90ea66bab4d2",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f/items -> id b3d02d12-f424-43db-aeb2-ec404f5ce769",
+    "5. open /dashboard/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-RA_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 3116,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id fdfcd04a-7063-4dd7-9d13-7841615cbc7b",
+    "2. open /dashboard/npd/fdfcd04a-7063-4dd7-9d13-7841615cbc7b",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/fdfcd04a-7063-4dd7-9d13-7841615cbc7b -> 200 contains \"(m52_coo)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/fdfcd04a-7063-4dd7-9d13-7841615cbc7b/gates/8b8169c4-fb1a-4385-90bd-7957c316d45f/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-NPD_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2389,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 70cef3f1-3daf-45a3-b689-7ce9dee89315",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 51 line(s), 5618 bytes, contains \"M52 h8p8a83 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-BX_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3750,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-WL_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 2954,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id bde57f55-36c7-428a-9927-becf5675d6a7",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1dd6c1c2-1a94-45cf-befe-e361b46397d3",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/bde57f55-36c7-428a-9927-becf5675d6a7/items -> id 4731f380-4dee-4852-bae1-fd5c6c197bcf",
+    "5. open /dashboard/recipes/bde57f55-36c7-428a-9927-becf5675d6a7",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/bde57f55-36c7-428a-9927-becf5675d6a7 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/bde57f55-36c7-428a-9927-becf5675d6a7/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_coo/mobile-en-before.jpg",
+    "after": "shots/VO-RA_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2291,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id bb69efca-4537-4dd8-9f43-4ef4ace060ef",
+    "2. open /dashboard/npd/bb69efca-4537-4dd8-9f43-4ef4ace060ef",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/bb69efca-4537-4dd8-9f43-4ef4ace060ef -> 200 contains \"(m52_coo)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/bb69efca-4537-4dd8-9f43-4ef4ace060ef/gates/cd8495cc-d061-44e5-b26e-50805a4c72c3/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_coo/mobile-en-before.jpg",
+    "after": "shots/VO-NPD_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 1770,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 18700916-1bb6-40d3-8e53-1c04349f78cf",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 17 line(s), 2082 bytes, contains \"M52 fpm4469 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_coo/mobile-en-before.jpg",
+    "after": "shots/VO-BX_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 2909,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_coo/mobile-en-before.jpg",
+    "after": "shots/VO-WL_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3283,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 39b55625-6ae2-4dc6-a46b-23447a9cf519",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c989c2da-e51b-4ded-9641-3c7ab6587944",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519/items -> id c883f133-3ec2-4262-8eb9-d011b74e9a94",
+    "5. open /dashboard/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-RA_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2376,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 85b38c76-38b6-42ed-8c9d-b875af55bc57",
+    "2. open /dashboard/npd/85b38c76-38b6-42ed-8c9d-b875af55bc57",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/85b38c76-38b6-42ed-8c9d-b875af55bc57 -> 200 contains \"(m52_coo)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/85b38c76-38b6-42ed-8c9d-b875af55bc57/gates/845eb6f9-e751-413d-a99c-39e6cd449e20/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-NPD_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 1666,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 10aa3b7c-9248-4ff8-8b1f-dfd11aa93513",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 18 line(s), 2186 bytes, contains \"M52 fq01n09 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-BX_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3266,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-WL_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 2960,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 8fde66e3-96fd-4905-b633-f60f402894c8",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0c28099e-ac25-4b88-9ade-12d2b22956c6",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/8fde66e3-96fd-4905-b633-f60f402894c8/items -> id 2f8ef54e-1f20-4b37-a460-c30d39d963d1",
+    "5. open /dashboard/recipes/8fde66e3-96fd-4905-b633-f60f402894c8",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/8fde66e3-96fd-4905-b633-f60f402894c8 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/8fde66e3-96fd-4905-b633-f60f402894c8/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-RA_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2372,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 393f6d20-5b39-4d06-85ce-21a9c1744896",
+    "2. open /dashboard/npd/393f6d20-5b39-4d06-85ce-21a9c1744896",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/393f6d20-5b39-4d06-85ce-21a9c1744896 -> 200 contains \"(m52_coo)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/393f6d20-5b39-4d06-85ce-21a9c1744896/gates/d8d18ab4-ee49-4e42-afe1-3c4dfb6d8b3d/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-NPD_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 1884,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 39dc4937-0f05-4dda-b01f-c6e31df87d19",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 19 line(s), 2290 bytes, contains \"M52 fq17fch POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-BX_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3684,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-WL_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "MF-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -57,6 +1713,160 @@
    "shots": {
     "before": "shots/MF-2/desktop-en-before.jpg",
     "after": "shots/MF-2/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 3330,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id d9badc2d-76e8-4daf-ba1f-efe8512f2301",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = fkweq1k",
+    "5. click \"Delete\" in the row \"fkweq1k\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/d9badc2d-76e8-4daf-ba1f-efe8512f2301 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/d9badc2d-76e8-4daf-ba1f-efe8512f2301"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_owner/desktop-en-before.jpg",
+    "after": "shots/VO-RD_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3427,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3f639118-f841-42e9-ae7c-e98672d6d7e3",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0fd9d178-7f19-42aa-8b3d-e6118a337cbc",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3/items -> id a29e2869-286d-4df7-b34f-55a6a4dcd8d8",
+    "5. open /dashboard/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_owner/desktop-en-before.jpg",
+    "after": "shots/VO-RA_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2248,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id be35de30-b75c-4a06-9182-e3caea8b61b1",
+    "2. open /dashboard/npd/be35de30-b75c-4a06-9182-e3caea8b61b1",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/be35de30-b75c-4a06-9182-e3caea8b61b1 -> 200 contains \"(m52_owner)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/be35de30-b75c-4a06-9182-e3caea8b61b1/gates/0370f5d3-15b2-4131-9300-3cef2705e0e7/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_owner/desktop-en-before.jpg",
+    "after": "shots/VO-NPD_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 3717,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id ca3e70a9-3102-4fb8-910d-9674ebe0f311",
+    "setup (m52_owner): 2. API POST /api/v1/bom/ca3e70a9-3102-4fb8-910d-9674ebe0f311/lines -> id 37ecdc53-668d-4e8d-a341-f6682569e798",
+    "3. open /dashboard/bom/ca3e70a9-3102-4fb8-910d-9674ebe0f311",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 fl3hu3m line\"",
+    "6. API GET /api/v1/bom/ca3e70a9-3102-4fb8-910d-9674ebe0f311 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/37ecdc53-668d-4e8d-a341-f6682569e798"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_owner/desktop-en-before.jpg",
+    "after": "shots/VO-BL_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2290,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id cf192808-a5ca-4337-bcaf-5d3349b02097",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 9 line(s), 1250 bytes, contains \"M52 fl6eqw8 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_owner/desktop-en-before.jpg",
+    "after": "shots/VO-BX_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3717,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_owner/desktop-en-before.jpg",
+    "after": "shots/VO-WL_owner/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -118,6 +1928,160 @@
    },
    "notes": []
   },
+  "VO-RD@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 4498,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id edddcb50-0784-4533-9d7c-4b7464a2c4a4",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = fp1wlrc",
+    "5. click \"Delete\" in the row \"fp1wlrc\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/edddcb50-0784-4533-9d7c-4b7464a2c4a4 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/edddcb50-0784-4533-9d7c-4b7464a2c4a4"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-RD_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3148,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 150908fc-a52d-4950-8805-588d10dc01da",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 9f01a2ab-1f36-48e6-8968-a406d16659f4",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/150908fc-a52d-4950-8805-588d10dc01da/items -> id e76d9e3b-496e-478f-9308-47a55cf1396c",
+    "5. open /dashboard/recipes/150908fc-a52d-4950-8805-588d10dc01da",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/150908fc-a52d-4950-8805-588d10dc01da -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/150908fc-a52d-4950-8805-588d10dc01da/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-RA_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2572,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id a8a2eada-a865-45bc-911f-6385594787f8",
+    "2. open /dashboard/npd/a8a2eada-a865-45bc-911f-6385594787f8",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/a8a2eada-a865-45bc-911f-6385594787f8 -> 200 contains \"(m52_owner)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/a8a2eada-a865-45bc-911f-6385594787f8/gates/44f17821-cc2c-413e-9c4a-7c9754d5b598/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-NPD_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 3258,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 0163683a-4437-4e7a-9416-a9ab394fa10b",
+    "setup (m52_owner): 2. API POST /api/v1/bom/0163683a-4437-4e7a-9416-a9ab394fa10b/lines -> id e6f066cf-916b-448c-b7ed-025d87792516",
+    "3. open /dashboard/bom/0163683a-4437-4e7a-9416-a9ab394fa10b",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 fp9xf8z line\"",
+    "6. API GET /api/v1/bom/0163683a-4437-4e7a-9416-a9ab394fa10b -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/e6f066cf-916b-448c-b7ed-025d87792516"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-BL_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2636,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id e9789415-95f1-4f53-b83c-94e7f90cb569",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 16 line(s), 1978 bytes, contains \"M52 fpchfan POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-BX_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 4831,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-WL_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "MF-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -173,6 +2137,160 @@
    "shots": {
     "before": "shots/MF-2/desktop-tr-before.jpg",
     "after": "shots/MF-2/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 4477,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3c7b3ca1-ceb0-44df-b370-87d29a8bfa4f",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = h7mya05",
+    "5. click \"Delete\" in the row \"h7mya05\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/3c7b3ca1-ceb0-44df-b370-87d29a8bfa4f -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/3c7b3ca1-ceb0-44df-b370-87d29a8bfa4f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-RD_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 7578,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b9e39051-80e9-4f70-90f1-0e65b547faa5",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0d384018-e66f-490b-8bfe-a73eac751f8b",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5/items -> id 6b3fd719-2828-44be-9b09-4166ba3df4b5",
+    "5. open /dashboard/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-RA_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 3589,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 5fe845c6-e411-41a0-a49b-e819436d7b3f",
+    "2. open /dashboard/npd/5fe845c6-e411-41a0-a49b-e819436d7b3f",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/5fe845c6-e411-41a0-a49b-e819436d7b3f -> 200 contains \"(m52_owner)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/5fe845c6-e411-41a0-a49b-e819436d7b3f/gates/38faa37f-1d7a-41df-8765-5d9f9ec14ac5/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-NPD_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 3573,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 38f4ac93-c456-4c41-a547-a60d93a39ac5",
+    "setup (m52_owner): 2. API POST /api/v1/bom/38f4ac93-c456-4c41-a547-a60d93a39ac5/lines -> id d983c3f6-8a97-44a4-9e61-1356d1bacc87",
+    "3. open /dashboard/bom/38f4ac93-c456-4c41-a547-a60d93a39ac5",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 h7z85jh line\"",
+    "6. API GET /api/v1/bom/38f4ac93-c456-4c41-a547-a60d93a39ac5 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/d983c3f6-8a97-44a4-9e61-1356d1bacc87"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-BL_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2909,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id c71fed9b-e814-443f-b2d6-94f54e027565",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 50 line(s), 5514 bytes, contains \"M52 h822nhc POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-BX_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3507,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-WL_owner/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -234,6 +2352,160 @@
    },
    "notes": []
   },
+  "VO-RD@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 3134,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 89e5a6e6-2f3d-48e7-9a74-5ccd5d0289d1",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = flrkcpk",
+    "5. click \"Delete\" in the row \"flrkcpk\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/89e5a6e6-2f3d-48e7-9a74-5ccd5d0289d1 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/89e5a6e6-2f3d-48e7-9a74-5ccd5d0289d1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_owner/mobile-en-before.jpg",
+    "after": "shots/VO-RD_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 4172,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 474dfef1-5fc3-4113-8a9f-e466ecbb09e3",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id b1846d89-3c03-4144-a0fa-0e541d254006",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3/items -> id 7b7c89c4-fe0b-4ee5-912c-c4b643e7fa61",
+    "5. open /dashboard/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_owner/mobile-en-before.jpg",
+    "after": "shots/VO-RA_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2312,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id d3c5c9db-7d87-449d-ba86-160dc02c0d20",
+    "2. open /dashboard/npd/d3c5c9db-7d87-449d-ba86-160dc02c0d20",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/d3c5c9db-7d87-449d-ba86-160dc02c0d20 -> 200 contains \"(m52_owner)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/d3c5c9db-7d87-449d-ba86-160dc02c0d20/gates/6d67b881-090d-44d6-8989-c2721387ca11/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_owner/mobile-en-before.jpg",
+    "after": "shots/VO-NPD_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 2631,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 734616a9-6e47-4ef7-aa32-5762e36f194e",
+    "setup (m52_owner): 2. API POST /api/v1/bom/734616a9-6e47-4ef7-aa32-5762e36f194e/lines -> id 5da936a4-4c4f-4a08-844f-3cb2b2ed2fa7",
+    "3. open /dashboard/bom/734616a9-6e47-4ef7-aa32-5762e36f194e",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 flz4h2n line\"",
+    "6. API GET /api/v1/bom/734616a9-6e47-4ef7-aa32-5762e36f194e -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/5da936a4-4c4f-4a08-844f-3cb2b2ed2fa7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_owner/mobile-en-before.jpg",
+    "after": "shots/VO-BL_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2041,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 44134b45-6de7-4d0b-8d46-094fe5ab55de",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 10 line(s), 1354 bytes, contains \"M52 fm17829 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_owner/mobile-en-before.jpg",
+    "after": "shots/VO-BX_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 2870,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_owner/mobile-en-before.jpg",
+    "after": "shots/VO-WL_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "MF-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -292,6 +2564,160 @@
    },
    "notes": []
   },
+  "VO-RD@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 2692,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a612ce05-87b9-4290-aa8a-a6a4002f2ba8",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = fmle6lw",
+    "5. click \"Delete\" in the row \"fmle6lw\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/a612ce05-87b9-4290-aa8a-a6a4002f2ba8 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/a612ce05-87b9-4290-aa8a-a6a4002f2ba8"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-RD_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 2824,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 4ffea6bc-7dca-44a5-bdd5-9c1309351177",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id a0d7f924-d572-4d20-a5f2-22bdc53e1230",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177/items -> id bef7d9c2-b198-444a-a19a-48d936ce82eb",
+    "5. open /dashboard/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-RA_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 1963,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 238adbed-2603-49f7-abae-304b8b37ec87",
+    "2. open /dashboard/npd/238adbed-2603-49f7-abae-304b8b37ec87",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/238adbed-2603-49f7-abae-304b8b37ec87 -> 200 contains \"(m52_owner)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/238adbed-2603-49f7-abae-304b8b37ec87/gates/ed7fa5a5-6956-46a6-a20e-be3f7ae1d56b/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-NPD_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 2462,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 94a27ff9-a792-4711-b4b9-5156e0c0ce49",
+    "setup (m52_owner): 2. API POST /api/v1/bom/94a27ff9-a792-4711-b4b9-5156e0c0ce49/lines -> id 2ba7bc07-43c9-46d5-af9c-55935044cc7e",
+    "3. open /dashboard/bom/94a27ff9-a792-4711-b4b9-5156e0c0ce49",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 fmr9kb9 line\"",
+    "6. API GET /api/v1/bom/94a27ff9-a792-4711-b4b9-5156e0c0ce49 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/2ba7bc07-43c9-46d5-af9c-55935044cc7e"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-BL_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 1936,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 748df1bb-d42a-4ded-b991-18700aba6489",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 11 line(s), 1458 bytes, contains \"M52 fmt770m POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-BX_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3642,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-WL_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "MF-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -347,6 +2773,1018 @@
    "shots": {
     "before": "shots/MF-2/mobile-tr-before.jpg",
     "after": "shots/MF-2/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RD@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe deleted (deactivated) from its list row after confirmation",
+   "ms": 2775,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 679f1b7d-c88a-495f-92ef-3daccfa67ccd",
+    "3. open /dashboard/recipes",
+    "4. fill \"Search by name, product, version…\" = fnf43pe",
+    "5. click \"Delete\" in the row \"fnf43pe\"",
+    "6. click \"Delete\"",
+    "7. API GET /api/v1/recipes/679f1b7d-c88a-495f-92ef-3daccfa67ccd -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/679f1b7d-c88a-495f-92ef-3daccfa67ccd"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RD_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-RD_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 2951,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 459a717f-6a6c-4bcf-85a1-d3c4d6231250",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7/items -> id d1f95a0d-1af0-4f8c-a29c-5cfb743645e8",
+    "5. open /dashboard/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-RA_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2123,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id bb11be46-e979-4228-bd50-287bc35e1eb4",
+    "2. open /dashboard/npd/bb11be46-e979-4228-bd50-287bc35e1eb4",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/bb11be46-e979-4228-bd50-287bc35e1eb4 -> 200 contains \"(m52_owner)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/bb11be46-e979-4228-bd50-287bc35e1eb4/gates/52fde043-83e0-40a0-ac05-18a89177fb68/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-NPD_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BL@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM line deleted after the browser confirmation",
+   "ms": 2992,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id ae696ce8-c67a-4532-a443-1e415a87e5a8",
+    "setup (m52_owner): 2. API POST /api/v1/bom/ae696ce8-c67a-4532-a443-1e415a87e5a8/lines -> id e41c10e3-8825-48b0-a84f-536b357ffbd7",
+    "3. open /dashboard/bom/ae696ce8-c67a-4532-a443-1e415a87e5a8",
+    "4. click \"Formula\"",
+    "5. click \"Del @ M52 fnl9ros line\"",
+    "6. API GET /api/v1/bom/ae696ce8-c67a-4532-a443-1e415a87e5a8 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/bom/lines/e41c10e3-8825-48b0-a84f-536b357ffbd7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BL_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-BL_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 1798,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 865c54c8-9d17-446b-b310-164191618094",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 12 line(s), 1562 bytes, contains \"M52 fnnmful POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-BX_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3678,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-WL_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@production_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3268,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 89dad8b1-810a-417f-b37c-20fcf3455a6d",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 38 line(s), 4266 bytes, contains \"M52 fv6g5al POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_production_manager/desktop-en-before.jpg",
+    "after": "shots/VO-BX_production_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@production_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 4082,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 2c5f00a0-9150-46d7-af96-da548d774c38",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 41 line(s), 4578 bytes, contains \"M52 fvcmmdb POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_production_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-BX_production_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@production_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3157,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id c7b547dc-f266-446c-bfc1-2c94e9997bbf",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 55 line(s), 6034 bytes, contains \"M52 ha8u45o POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_production_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-BX_production_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@production_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2855,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id fdfb8666-b892-486b-a434-6d8c0ba38614",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 41 line(s), 4578 bytes, contains \"M52 fveilms POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_production_manager/mobile-en-before.jpg",
+    "after": "shots/VO-BX_production_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@production_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 5336,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 01cbf482-dfd1-42c3-91be-80b1cf2fa345",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 44 line(s), 4890 bytes, contains \"M52 fvk47mq POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_production_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-BX_production_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@production_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 4005,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 8e096720-1c9c-41e0-b762-9160a4f26412",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 44 line(s), 4890 bytes, contains \"M52 fvloo76 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_production_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-BX_production_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@production_supervisor|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_supervisor",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3088,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_production_supervisor/desktop-en-before.jpg",
+    "after": "shots/VO-WL_production_supervisor/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@production_supervisor|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_supervisor",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3765,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_production_supervisor/desktop-sw-before.jpg",
+    "after": "shots/VO-WL_production_supervisor/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@production_supervisor|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_supervisor",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 4505,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_production_supervisor/desktop-tr-before.jpg",
+    "after": "shots/VO-WL_production_supervisor/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@production_supervisor|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_supervisor",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3031,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_production_supervisor/mobile-en-before.jpg",
+    "after": "shots/VO-WL_production_supervisor/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@production_supervisor|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_supervisor",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3581,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_production_supervisor/mobile-sw-before.jpg",
+    "after": "shots/VO-WL_production_supervisor/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-WL@production_supervisor|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_supervisor",
+   "flow": "Production warehouse link changed, saved, then put back",
+   "ms": 3964,
+   "click_log": [
+    "1. open /dashboard/production/warehouse-links",
+    "2. select m52-production-approve[0] = 4d2ba958-e64e-40d6-99eb-fd0a206dfa54",
+    "3. click \"Save links\"",
+    "4. API GET /api/v1/production/warehouse-links -> 200 contains \"4d2ba958-e64e-40d6-99eb-fd0a206dfa54\"",
+    "5. select m52-production-approve[0] = (empty)",
+    "6. click \"Save links\"",
+    "7. API GET /api/v1/production/warehouse-links -> 200"
+   ],
+   "xhr": [
+    "200 PUT /api/v1/production/warehouse-links",
+    "200 PUT /api/v1/production/warehouse-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-WL_production_supervisor/mobile-tr-before.jpg",
+    "after": "shots/VO-WL_production_supervisor/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@quality_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 7271,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 36c8cd07-4cd1-4a56-b96a-af4689d36ca2",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c24302ad-8b3a-44f7-8cad-019aca082d6e",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2/items -> id 7e88333d-1721-4305-8541-8c518543daf3",
+    "5. open /dashboard/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_quality_manager/desktop-en-before.jpg",
+    "after": "shots/VO-RA_quality_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@quality_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 6304,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 5853c3b8-5141-4fe0-9643-66fc3b7c3f49",
+    "2. open /dashboard/npd/5853c3b8-5141-4fe0-9643-66fc3b7c3f49",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/5853c3b8-5141-4fe0-9643-66fc3b7c3f49 -> 200 contains \"(m52_quality_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/5853c3b8-5141-4fe0-9643-66fc3b7c3f49/gates/d6837069-6f09-4750-9c36-0119d8a39ddc/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_quality_manager/desktop-en-before.jpg",
+    "after": "shots/VO-NPD_quality_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@quality_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 4551,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 4254aa3e-ad0d-4e14-9448-09bb015f0b5b",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 25 line(s), 2914 bytes, contains \"M52 ftkfivb POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_quality_manager/desktop-en-before.jpg",
+    "after": "shots/VO-BX_quality_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@quality_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 7220,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id c13d57b5-dcd3-4e49-9fec-350e80857b92",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id d44c8e6f-cf1f-4a30-a84a-c1236294fa23",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92/items -> id 473e5fc6-fff4-4a4c-9926-2691024d9cc1",
+    "5. open /dashboard/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_quality_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-RA_quality_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@quality_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 3907,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id af3d334c-d57d-41f4-b25a-a4eb4d6a3485",
+    "2. open /dashboard/npd/af3d334c-d57d-41f4-b25a-a4eb4d6a3485",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/af3d334c-d57d-41f4-b25a-a4eb4d6a3485 -> 200 contains \"(m52_quality_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/af3d334c-d57d-41f4-b25a-a4eb4d6a3485/gates/ae8d35f9-ebb2-4647-8483-64c18597771e/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_quality_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-NPD_quality_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@quality_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2404,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id e57e42f3-908c-4049-9b4e-85ef819f7534",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 27 line(s), 3122 bytes, contains \"M52 fu3dfo5 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_quality_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-BX_quality_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@quality_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 4565,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 0b61f699-9d91-454c-8ce2-f2d985385aba",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id b579d1ad-b550-4d2f-bda3-fc9469e0a4a7",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba/items -> id 3e7f8242-c2cc-417e-a474-b5764246e061",
+    "5. open /dashboard/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_quality_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-RA_quality_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@quality_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2929,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 458096b0-79af-43c8-a8c4-a622f3d0d1c0",
+    "2. open /dashboard/npd/458096b0-79af-43c8-a8c4-a622f3d0d1c0",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/458096b0-79af-43c8-a8c4-a622f3d0d1c0 -> 200 contains \"(m52_quality_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/458096b0-79af-43c8-a8c4-a622f3d0d1c0/gates/16e161ef-8bb2-47d5-ae1e-196f28353dd3/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_quality_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-NPD_quality_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@quality_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2174,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 64709de7-2995-4e51-8a1a-c21699a2240a",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 53 line(s), 5826 bytes, contains \"M52 h9v6dn5 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_quality_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-BX_quality_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@quality_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 4762,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3c2aaf7d-72da-451c-8f6c-4a99a9caea18",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5fd7d667-37b9-4f07-987c-7d798efc6845",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18/items -> id 1d1de717-7ed2-4cf6-9ee2-8cf414215070",
+    "5. open /dashboard/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_quality_manager/mobile-en-before.jpg",
+    "after": "shots/VO-RA_quality_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@quality_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 4295,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 3f72a8ed-c1a4-4eb0-9e91-64431e771a06",
+    "2. open /dashboard/npd/3f72a8ed-c1a4-4eb0-9e91-64431e771a06",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/3f72a8ed-c1a4-4eb0-9e91-64431e771a06 -> 200 contains \"(m52_quality_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/3f72a8ed-c1a4-4eb0-9e91-64431e771a06/gates/4ef4825f-ff90-4889-a63d-99195000b720/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_quality_manager/mobile-en-before.jpg",
+    "after": "shots/VO-NPD_quality_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@quality_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2761,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id d10b9ada-5133-425c-91ed-b940147a2cba",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 29 line(s), 3330 bytes, contains \"M52 fugoh3k POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_quality_manager/mobile-en-before.jpg",
+    "after": "shots/VO-BX_quality_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@quality_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 6449,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id da5c3929-3646-41de-bf2a-e5c3839d1515",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 380d4869-c818-4557-a582-cb56cbc560a4",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515/items -> id b662a348-c7bc-4b92-9709-8fad3a9830fd",
+    "5. open /dashboard/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_quality_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-RA_quality_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@quality_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 3947,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 69d86134-b586-403b-a6c8-ee7f4fe64228",
+    "2. open /dashboard/npd/69d86134-b586-403b-a6c8-ee7f4fe64228",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/69d86134-b586-403b-a6c8-ee7f4fe64228 -> 200 contains \"(m52_quality_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/69d86134-b586-403b-a6c8-ee7f4fe64228/gates/68fa216a-9529-4606-b782-ea250548d8a1/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_quality_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-NPD_quality_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@quality_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3228,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 5d888809-fef2-41f6-ac04-ac7af7f29a4c",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 31 line(s), 3538 bytes, contains \"M52 fulixux POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_quality_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-BX_quality_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@quality_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3934,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id abb4c19b-c357-432c-b6e0-284b9ef927e2",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id bc9736fe-fc34-4012-9e4e-a39793dccbfb",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2/items -> id 3fb60aff-9544-41de-86ab-7a52c436988e",
+    "5. open /dashboard/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_quality_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-RA_quality_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@quality_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 4195,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 9e807477-dad6-436f-8f98-c47a00b5f80c",
+    "2. open /dashboard/npd/9e807477-dad6-436f-8f98-c47a00b5f80c",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/9e807477-dad6-436f-8f98-c47a00b5f80c -> 200 contains \"(m52_quality_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/9e807477-dad6-436f-8f98-c47a00b5f80c/gates/b44e8fa7-6b00-4acc-83fa-9df098171df6/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_quality_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-NPD_quality_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@quality_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2971,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 7e97d0da-dbf3-48a2-8a78-d92011d0f2e3",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 32 line(s), 3642 bytes, contains \"M52 fun99ty POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_quality_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-BX_quality_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@read_only_auditor|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "read_only_auditor",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3836,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 95ce7596-5d22-4c9c-a3eb-cf5282471869",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 44 line(s), 4890 bytes, contains \"M52 fvmlf61 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_read_only_auditor/desktop-en-before.jpg",
+    "after": "shots/VO-BX_read_only_auditor/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@read_only_auditor|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "read_only_auditor",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3365,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 8be7553a-b017-431e-8089-5be6f87944de",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 48 line(s), 5306 bytes, contains \"M52 fzuurd1 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_read_only_auditor/desktop-sw-before.jpg",
+    "after": "shots/VO-BX_read_only_auditor/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@read_only_auditor|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "read_only_auditor",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2929,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 35f70044-c62b-4399-b75a-b57ee9b49ee5",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 56 line(s), 6138 bytes, contains \"M52 hagcvk1 POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_read_only_auditor/desktop-tr-before.jpg",
+    "after": "shots/VO-BX_read_only_auditor/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@read_only_auditor|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "read_only_auditor",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2110,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id ca660d33-079d-43f3-b76a-ee05f1c17a84",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 46 line(s), 5098 bytes, contains \"M52 fvuvp4h POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_read_only_auditor/mobile-en-before.jpg",
+    "after": "shots/VO-BX_read_only_auditor/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@read_only_auditor|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "read_only_auditor",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 3608,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 634d6f47-dad4-4632-9621-476506078fab",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 49 line(s), 5410 bytes, contains \"M52 g02z77o POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_read_only_auditor/mobile-sw-before.jpg",
+    "after": "shots/VO-BX_read_only_auditor/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BX@read_only_auditor|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "read_only_auditor",
+   "flow": "Conversion profiles exported as a CSV file holding the flow's own profile",
+   "ms": 2766,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom/conversion-profiles -> id 4447a844-c9db-4546-815e-786084b78a67",
+    "2. open /dashboard/bom?tab=conversion",
+    "3. download conversion_profiles.csv: 47 line(s), 5202 bytes, contains \"M52 fw0svft POVU 750ml fill\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BX_read_only_auditor/mobile-tr-before.jpg",
+    "after": "shots/VO-BX_read_only_auditor/mobile-tr-after.jpg"
    },
    "notes": []
   },

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { esgApi, EmissionSummary, EmissionBySource, ResourceSummary, SOURCE_TYPE_LABELS } from "@/lib/esg";
 import { tx } from "@/lib/i18n/core";
+import { toCsv } from "@/lib/csv";
 
 const SCOPE_COLORS: Record<string, string> = {
   SCOPE1: "bg-red-50 border-red-200 text-red-700",
@@ -42,8 +43,7 @@ export default function ESGReportsPage() {
 
   const exportCSV = (data: any[], filename: string) => {
     if (!data.length) return;
-    const keys = Object.keys(data[0]);
-    const csv = [keys.join(","), ...data.map((row) => keys.map((k) => row[k]).join(","))].join("\n");
+    const csv = toCsv(data);
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

@@ -1,0 +1,93 @@
+{
+  "sha": "0e4a5c9722eb75cba97a08d128f3d2d509728258",
+  "template": "m52_tmpl",
+  "totals": {
+    "PASS": 3
+  },
+  "results": [
+    {
+      "file": "test_m05_s03_t003_stock_concurrency_db.py",
+      "flags": [
+        "M05_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M05_S03_T003_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m05_s03_t003_b55b72fe6408ca6b538db008",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m05_s03_t003_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "5 passed, 13 warnings in 10.97s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m08_s03_t002_production_inventory_atomicity_db.py",
+      "flags": [
+        "M08_S03_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M08_S03_T002_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m08_s03_t002_e6b4271c84b6b3b5e9cd1780",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m08_s03_t002_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "5 passed, 12 warnings in 10.03s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m25_s03_t001_inventory_valuation.py",
+      "flags": [
+        "M25_S03_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M25_S03_T001_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m25_s03_t001_a75fe72b3245d0df3d12c991",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m25_s03_t001_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "16 passed, 1 warning in 13.50s",
+      "counts": {
+        "passed": 16
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

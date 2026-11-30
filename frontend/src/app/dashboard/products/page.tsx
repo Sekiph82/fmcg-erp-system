@@ -171,7 +171,7 @@ function ProductsListTab() {
             { header: tx("Category"), accessor: (r) => <Badge label={r.category} variant="blue" /> },
             { header: "UOM", accessor: "uom" },
             { header: tx("Reorder Point"), accessor: (r) => Number(r.reorder_point).toLocaleString() },
-            { header: tx("Selling Price"), accessor: (r) => r.selling_price ? `Rp ${Number(r.selling_price).toLocaleString()}` : "—" },
+            { header: tx("Selling Price"), accessor: (r) => r.selling_price ? `KES ${Number(r.selling_price).toLocaleString()}` : "—" },
             { header: tx("Status"), accessor: (r) => <Badge label={r.is_active ? tx("Active") : tx("Inactive")} variant={r.is_active ? "green" : "red"} /> },
             {
               header: "",
@@ -214,9 +214,9 @@ function ProductsListTab() {
               onChange={(e) => set("uom", e.target.value as UnitOfMeasure)} />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Input label={tx("Selling Price (Rp)")} type="number" step="0.01"
+            <Input label={tx("Selling Price (KES)")} type="number" step="0.01"
               onChange={(e) => set("selling_price", parseFloat(e.target.value) || undefined)} />
-            <Input label={tx("Standard Cost (Rp)")} type="number" step="0.01"
+            <Input label={tx("Standard Cost (KES)")} type="number" step="0.01"
               onChange={(e) => set("standard_cost", parseFloat(e.target.value) || undefined)} />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -338,10 +338,10 @@ function ProductsListTab() {
               onChange={(e) => setEdit("uom", e.target.value as UnitOfMeasure)} />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <Input label={tx("Selling Price (Rp)")} type="number" step="0.01"
+            <Input label={tx("Selling Price (KES)")} type="number" step="0.01"
               value={editForm.selling_price ?? ""}
               onChange={(e) => setEdit("selling_price", parseFloat(e.target.value) || undefined)} />
-            <Input label={tx("Standard Cost (Rp)")} type="number" step="0.01"
+            <Input label={tx("Standard Cost (KES)")} type="number" step="0.01"
               value={editForm.standard_cost ?? ""}
               onChange={(e) => setEdit("standard_cost", parseFloat(e.target.value) || undefined)} />
           </div>

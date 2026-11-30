@@ -28,7 +28,6 @@ export default function NPDProjectDetailPage() {
   const [loading, setLoading] = useState(true);
   const [advancing, setAdvancing] = useState(false);
   const [approving, setApproving] = useState<string | null>(null);
-  const [approver, setApprover] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [batchForm, setBatchForm] = useState({ batch_ref: "", qty_produced: "", outcome: "IN_PROGRESS", notes: "" });
   const [addingBatch, setAddingBatch] = useState(false);
@@ -52,13 +51,13 @@ export default function NPDProjectDetailPage() {
   };
 
   const approveGate = async (gateId: string) => {
-    if (!approver.trim()) { setError(tx("Enter approver name first.")); return; }
     setApproving(gateId);
-    try {
-      await apiFetch(`/api/v1/npd-workflow/projects/${id}/gates/${gateId}/approve`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ approved_by: approver }),
+    setError(null);
+    try {   // the backend records the signed-in user as the approver
+      const r = await apiFetch(`/api/v1/npd-workflow/projects/${id}/gates/${gateId}/approve`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
       });
+      if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.detail || String(r.status)); }
       load();
     } catch (e) { setError(String(e)); }
     setApproving(null);
@@ -132,13 +131,6 @@ export default function NPDProjectDetailPage() {
         </div>
       </div>
 
-      {/* Approver input */}
-      <div className="flex items-center gap-3">
-        <label className="text-xs text-gray-500">{tx("Approver Name:")}</label>
-        <input type="text" value={approver} onChange={(e) => setApprover(e.target.value)} placeholder={tx("Your name")}
-          className="border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 w-48" />
-      </div>
-
       {/* Stage Gates */}
       <div className="bg-white border rounded-lg shadow-sm overflow-hidden">
         <div className="px-4 py-3 border-b bg-gray-50">
@@ -155,7 +147,7 @@ export default function NPDProjectDetailPage() {
                 <span className="text-xs text-green-600 bg-green-100 rounded-full px-3 py-1 font-medium">{tx("✓ Approved")}</span>
               ) : (
                 <PermissionGuard permission="npd.approve">
-                  <button onClick={() => approveGate(g.id)} disabled={approving === g.id || !approver.trim()}
+                  <button onClick={() => approveGate(g.id)} disabled={approving === g.id}
                     className="text-xs bg-blue-600 hover:bg-blue-700 text-white rounded px-3 py-1 disabled:opacity-50">
                     {approving === g.id ? "…" : tx("Approve")}
                   </button>

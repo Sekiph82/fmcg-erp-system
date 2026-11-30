@@ -547,6 +547,25 @@ async function revealControl(page, scan, url) {
   return null;
 }
 
+// matrix action row -> the scripted flow (m52-actions.mjs) that performs it on its own record; the flow runs per persona as `${flow}@${persona}`
+const ROW_FLOW = {
+  "nav:products::products.delete": "VO-PD", "nav:inventory#movements::stock_movement.delete": "VO-MV", "nav:suppliers::suppliers.delete": "VO-SU",
+  "nav:materials::materials.delete": "VO-MA", "nav:recipes::recipe.delete": "VO-RD", "page:/dashboard/recipes/[id]::recipe.approve": "VO-RA",
+  "page:/dashboard/npd/[id]::npd.approve": "VO-NPD", "page:/dashboard/bom/[id]::bom.delete": "VO-BL", "nav:bom#conversion::bom.export": "VO-BX",
+  "nav:payroll#reports::payroll_ke.export": "VO-PX", "nav:crm#inbox::crm.edit|crm.edit_all|crm.edit_own_region": "VO-IN",
+  "nav:production#warehouse-links::production.approve": "VO-WL",
+};
+let FLOW_CELLS = null;
+function flowProof(pid, rowId, cellKey) {
+  const id = ROW_FLOW[rowId.replace(/^[^|]+\|/, "")]; if (!id) return null;
+  if (!FLOW_CELLS) {
+    const dir = path.join(ROOT, "coordination", "milestones", "M52", "gate", "actions"); FLOW_CELLS = {};
+    try { for (const f of fs.readdirSync(dir).filter((x) => /^[a-z]+\.json$/.test(x))) Object.assign(FLOW_CELLS, JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).cells || {}); } catch { /* no flow run yet */ }
+  }
+  const who = (loginSpec(pid).username || "").replace(/^m52_/, ""); const flow = `${id}@${who}`;
+  const c = FLOW_CELLS[`${flow}|${cellKey}`] || { status: "NOT_RUN" }; return { ...c, flow, title: c.flow || "" };
+}
+
 async function actionRow(page, pid, r, url, locale, vpName) {
   const t0 = Date.now(); const hint = r.controls?.find((c) => c.hint)?.hint; const probe = r.controls?.find((c) => c.probe)?.probe;
   const base = (st, why, extra = {}) => ({ status: st, why: why ? [why] : [], ms: Date.now() - t0, ...extra });
@@ -559,7 +578,9 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   const label = isTid ? hint.slice(7) : tr(locale, hint);
   const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
   const scan = async () => {
-    const loc = mkLoc(); const n = await loc.count(); let visible = 0, enabled = 0, firstEnabled = null;
+    // a control whose whole text is the label wins over one that only contains it (sw "Usimamizi" is also the start of 50 "Usimamizi wa ..." labels)
+    const exact = isTid ? null : page.locator("main").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`) });
+    const loc = exact && (await exact.count()) ? exact : mkLoc(); const n = await loc.count(); let visible = 0, enabled = 0, firstEnabled = null;
     for (let i = 0; i < Math.min(n, 8); i++) {
       const el = loc.nth(i);
       if (!(await el.isVisible().catch(() => false))) continue;
@@ -574,12 +595,19 @@ async function actionRow(page, pid, r, url, locale, vpName) {
     if (!s.enabled) { const rv = await revealControl(page, scan, url); if (rv) s = rv; }
     if (!s.enabled) return base("BLOCKED", s.visible ? "label found but disabled even after opening a row, a panel and the tabs (the page needs data the seed lacks)" : `label "${label}" not found on the screen after opening the first row, a panel and each tab (the seed lacks the record that shows it, or the hint is a heading)`);
     SEEN[screenKey] = true;
+    // a control whose effect a scripted flow proved for THIS persona in this locale and viewport (m52-actions.mjs, gate/actions): its cell is that flow's result
+    const fp = flowProof(pid, r.id, `${vpName}.${locale}`);
+    if (fp?.status === "PASS") return base("PASS", `visible and enabled; proven by flow ${fp.flow} "${fp.title}" on its own record (same persona, locale, viewport): ${(fp.click_log || []).slice(-2).join(" ")}`.slice(0, 400), { flow: fp.flow });
+    const notProven = fp ? ` Flow ${fp.flow} is ${fp.status}${fp.reason ? ": " + String(fp.reason).slice(0, 120) : ""}.` : "";
+    // a test id on a section, form or text (not a control): the permission shows or hides content, which the scan above has proven
+    const tag = isTid ? await s.loc.nth(s.firstEnabled).evaluate((e) => (e.matches("button, a, input, select, textarea, summary, [role=button], [role=tab], [onclick]") ? "" : e.tagName.toLowerCase())).catch(() => "") : "";
+    if (tag) return base("PASS", `guarded <${tag}> is shown to this persona; it is a container or text, not a control, so there is nothing of its own to click`);
     // decided on the English source label, so every locale treats the same control the same way (the Turkish "kaydet" is in "+ Log ..." buttons too)
-    if (!isTid && SKIP_RE.test(hint)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked (no scripted flow proves its effect unless one is named in gate/actions)");
+    if (!isTid && SKIP_RE.test(hint)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked here and no scripted flow of this persona proves its effect." + notProven);
     const sw = await sweepOne(page, s.loc.nth(s.firstEnabled));
     if (sw.opened) return base("PASS", "", { opened: true, mutationsAborted: sw.blocked });
     if (sw.navigated) return base(sw.landed ? "PASS" : "FAIL", sw.landed ? `navigates to ${sw.navigated}; the page rendered` : `navigates to ${sw.navigated}, which did not render for this persona (${sw.landedWhy})`, { opened: false, navigated: sw.navigated });
-    return base("ACTION_VISIBLE_ONLY", sw.blocked.length ? `visible and enabled; the click sends ${sw.blocked[0]} directly (aborted in the sweep, effect not verified here)` : "visible and enabled; click opened no dialog/form and went nowhere, nothing submitted", { opened: false, mutationsAborted: sw.blocked });
+    return base("ACTION_VISIBLE_ONLY", (sw.blocked.length ? `visible and enabled; the click sends ${sw.blocked[0]} directly (aborted in the sweep, effect not verified here).` : "visible and enabled; click opened no dialog/form and went nowhere, nothing submitted.") + notProven, { opened: false, mutationsAborted: sw.blocked });
   }
   // DENY: the control must be absent or disabled. A stable data-testid proves absence once the screen has rendered (the id exists in the source on a
   // control gated by exactly this permission); a label needs an ALLOW sighting first, because a translated label might simply never match.

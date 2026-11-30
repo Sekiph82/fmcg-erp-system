@@ -1,0 +1,25 @@
+{"flow":"VO-WL@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-WL@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-WL@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-WL@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-WL@ceo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-WL@ceo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@ceo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-WL@ceo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-WL@ceo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@ceo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-WL@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-WL@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-WL@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-WL@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-WL@production_supervisor|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-WL@production_supervisor|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@production_supervisor|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-WL@production_supervisor|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-WL@production_supervisor|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-WL@production_supervisor|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":461,"FAIL":7,"BLOCKED":18}

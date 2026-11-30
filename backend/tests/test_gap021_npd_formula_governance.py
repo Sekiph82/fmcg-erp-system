@@ -194,3 +194,12 @@ def test_reconciliation_migration_owns_expected_tables_and_merges_heads():
         "bom_ai_recs",
     ):
         assert table_name in migration
+
+
+def test_npd_gate_approver_is_the_signed_in_user_not_typed_text():
+    # M52 G30: the approver used to be a free-text name from the page; it is now the authenticated user (the end-to-end proof is flow VO-NPD)
+    api = _source("app/api/v1/endpoints/npd_workflow.py")
+    page = (ROOT.parent / "frontend/src/app/dashboard/npd/[id]/page.tsx").read_text(encoding="utf-8")
+    assert 'approver = f"{current_user.full_name} ({current_user.username})"' in api
+    assert "gate.approved_by = approver" in api and "gate.approved_by = payload.approved_by" not in api
+    assert "approved_by: approver" not in page and "Approver Name:" not in page

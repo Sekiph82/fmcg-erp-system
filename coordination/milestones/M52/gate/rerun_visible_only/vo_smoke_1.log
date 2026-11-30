@@ -1,0 +1,34 @@
+{"flow":"VO-PD@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PD@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MV@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|desktop.en","status":"FAIL","reason":"DELETE /api/v1/inventory/movements/b98a9eaa-60cd-41b4-8706-dcbe18f77316 answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detail\":{\"err"}
+{"flow":"VO-SU@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|desktop.en","status":"FAIL","reason":"POST /api/v1/npd-workflow/projects answered 500: {\"error\":\"internal_server_error\",\"code\":\"internal_server_error\",\"detail\":\"An unexpected err"}
+{"flow":"VO-MA@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BX@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RD@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|desktop.en","status":"FAIL","reason":"POST /api/v1/npd-workflow/projects answered 500: {\"error\":\"internal_server_error\",\"code\":\"internal_server_error\",\"detail\":\"An unexpected err"}
+{"flow":"VO-BL@owner|desktop.en","status":"FAIL","reason":"no \"Del\" control in the row \"M52 expom3x line\""}
+{"flow":"VO-BX@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RD@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|desktop.en","status":"FAIL","reason":"POST /api/v1/npd-workflow/projects answered 500: {\"error\":\"internal_server_error\",\"code\":\"internal_server_error\",\"detail\":\"An unexpected err"}
+{"flow":"VO-BL@admin|desktop.en","status":"FAIL","reason":"no \"Del\" control in the row \"M52 exxbn2d line\""}
+{"flow":"VO-BX@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@quality_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|desktop.en","status":"FAIL","reason":"POST /api/v1/npd-workflow/projects answered 500: {\"error\":\"internal_server_error\",\"code\":\"internal_server_error\",\"detail\":\"An unexpected err"}
+{"flow":"VO-BX@quality_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PX@owner|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+{"flow":"VO-BX@ceo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BX@production_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BX@read_only_auditor|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PX@finance_manager|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+{"flow":"VO-PX@hr_manager|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+{"flow":"VO-IN@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@sso_user|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PX@payroll_officer|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+TOTAL {"PASS":274,"FAIL":11,"BLOCKED":7}

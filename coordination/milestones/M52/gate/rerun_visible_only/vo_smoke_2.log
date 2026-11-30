@@ -1,0 +1,14 @@
+{"flow":"VO-MV@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MV@warehouse_operator|desktop.en","status":"FAIL","reason":"DELETE /api/v1/inventory/movements/80ab4795-df1c-4221-b11a-371a470bf15d answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detail\":{\"err"}
+{"flow":"VO-NPD@owner|desktop.en","status":"FAIL","reason":"last response lacks ({me}): {\"gate_id\":\"7277b2ae-ed55-4fb9-9b43-fe25f5a151ee\",\"approved\":true,\"approved_by\":\"M52 Owner (synthetic) (m52_owne"}
+{"flow":"VO-BL@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|desktop.en","status":"FAIL","reason":"last response lacks ({me}): {\"gate_id\":\"82beadbd-3b8b-40d6-bb23-ae726cbe7a9d\",\"approved\":true,\"approved_by\":\"M52 Admin (synthetic) (m52_admi"}
+{"flow":"VO-BL@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|desktop.en","status":"FAIL","reason":"text \"Delete failed\" not shown (UI: POVU Demo Main Warehouse | POVU Demo Main Warehouse | POVU Demo Main Warehouse | POVU Demo Main Warehous"}
+{"flow":"VO-NPD@coo|desktop.en","status":"FAIL","reason":"last response lacks ({me}): {\"gate_id\":\"ea0ec2f2-eec4-460e-a9c7-07d531ae8b35\",\"approved\":true,\"approved_by\":\"M52 Coo (synthetic) (m52_coo)\"}"}
+{"flow":"VO-NPD@quality_manager|desktop.en","status":"FAIL","reason":"last response lacks ({me}): {\"gate_id\":\"9ef6c32e-bd76-41f0-8962-bbb299d2bd1f\",\"approved\":true,\"approved_by\":\"M52 Quality Manager (synthetic)"}
+{"flow":"VO-PX@owner|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+{"flow":"VO-PX@finance_manager|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+{"flow":"VO-PX@hr_manager|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+{"flow":"VO-PX@payroll_officer|desktop.en","status":"FAIL","reason":"page.waitForEvent: Timeout 20000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\n"}
+TOTAL {"PASS":276,"FAIL":10,"BLOCKED":6}

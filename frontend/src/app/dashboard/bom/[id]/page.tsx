@@ -349,7 +349,7 @@ export default function BOMDetailPage() {
                             <button onClick={() => { setLineForm(line); setEditLineId(line.id); }} className="text-xs text-blue-600 hover:underline">{tx("Edit")}</button>
                           </PermissionGuard>
                           <PermissionGuard permission="bom.delete">
-                            <button onClick={() => deleteLine.mutate(line.id)} className="text-xs text-red-400 hover:text-red-600 hover:underline">{tx("Del")}</button>
+                            <button onClick={() => { if (confirm(tx("Delete this line?"))) deleteLine.mutate(line.id); }} className="text-xs text-red-400 hover:text-red-600 hover:underline">{tx("Del")}</button>
                           </PermissionGuard>
                         </div>
                       </td>

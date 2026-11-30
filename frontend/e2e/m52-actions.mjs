@@ -171,7 +171,14 @@ class Run {
     this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
     this.log = []; this.mut = []; this.last = null; this.kept = {}; this.notes = []; this.shots = {};
   }
-  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 800))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12))) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused)
+  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 800))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
+  xo(v) { return typeof v === "string" ? this.x(v) : Array.isArray(v) ? v.map((x) => this.xo(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, this.xo(x)])) : v; }
+  async apiJson(method, url, body) {
+    const r = await this.page.request.fetch(this.env.API + this.x(url), { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: body === undefined ? undefined : JSON.stringify(this.xo(body)) });
+    const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch { /* not json */ }
+    if (r.status() >= 300) throw new Error(`${method} ${this.x(url)} answered ${r.status()}: ${txt.slice(0, 160)}`);
+    return j;
+  }
   L(s) { this.log.push(`${this.log.length + 1}. ${s}`); }
   rx(label) {
     const base = this.env.rxVariants(this.x(label), this.locale);
@@ -379,7 +386,43 @@ class Run {
         await this.doClick(el, this.x(b), c || {}); return;
       }
       case "keep": { const id = this.last?.body?.id; if (!id) throw new Error("keep: the last write returned no id"); this.kept[a] = id; return; }   // {k:name} in later steps
-      case "expectLast": { const t = JSON.stringify(this.last?.body ?? null); if (!t.includes(a)) throw new Error(`last response lacks ${a}: ${t.slice(0, 160)}`); this.L(`last response has ${a}`); return; }
+      // a record the flow acts on, made through the API (by the setup persona when the actor may not create it): ["apiKeep", name, "POST /url", body]
+      case "apiKeep": { const [m, u] = b.split(" "); const j = await this.apiJson(m, u, c); const id = j?.id; if (!id) throw new Error(`apiKeep ${a}: ${b} returned no id`); this.kept[a] = id; this.L(`API ${m} ${this.x(u)} -> id ${id}`); return; }
+      // the id of the first listed record whose JSON contains the text: ["apiFind", name, "/url", text]
+      case "apiFind": {
+        const j = await this.apiJson("GET", b); const arr = Array.isArray(j) ? j : j?.items || j?.data || [];
+        const hit = arr.find((it) => JSON.stringify(it).toLowerCase().includes(this.x(c).toLowerCase()));
+        if (!hit?.id) throw new Error(`apiFind ${a}: nothing in GET ${this.x(b)} contains "${this.x(c)}"`); this.kept[a] = hit.id; this.L(`found ${a} "${this.x(c)}" in GET ${this.x(b)}`); return;
+      }
+      case "rowOpen": {   // click control b inside the row that holds the marker a when it opens a dialog (no request): e.g. a row's Delete before its confirmation
+        const rx = new RegExp(esc(this.x(a)), "i");
+        const row = p.locator("tr, li, [role=row], article").filter({ hasText: rx }).filter({ has: p.locator("button, a") }).last();
+        await row.waitFor({ state: "visible", timeout: 12000 }).catch(() => {});
+        const el = await this.firstVisible(row.locator("button, a").filter({ hasText: this.rx(b) }), { enabled: true });
+        if (!el) throw new Error(`no "${b}" control in the row "${this.x(a)}"`);
+        this.L(`click "${b}" in the row "${this.x(a)}"`); await el.click({ timeout: 8000 }); await this.env.settle(p); return;
+      }
+      case "pickTid": {   // select of testid a (nth b): "other" = a value other than the current one (the current one is kept as {k:orig}), else the given value; c.expect = the write it sends
+        const el = p.getByTestId(a).nth(b || 0); await el.waitFor({ state: "visible", timeout: 12000 });
+        const cur = await el.inputValue(); const opts = await el.evaluate((e) => [...e.options].filter((o) => !o.disabled).map((o) => o.value));
+        let v = this.x(st[3]);
+        if (v === "other") { this.kept.orig = cur; v = opts.find((o) => o && o !== cur); if (!v) throw new Error(`select ${a} has no other option than "${cur}"`); this.kept.picked = v; }
+        const wait = st[4]?.expect ? this.page.waitForResponse((r) => this.respMatches(r, st[4].expect), { timeout: 20000 }).catch(() => null) : null;
+        await el.selectOption(v); this.L(`select ${a}[${b || 0}] = ${v || "(empty)"}`);
+        if (wait) { const r = await wait; if (!r) throw new Error(`no ${st[4].expect} after choosing ${v}`); this.mut.push(`${r.status()} ${r.request().method()} ${r.url().replace(this.env.API, "")}`); let body = null; try { body = await r.json(); } catch { /* not json */ } this.last = { method: r.request().method(), url: r.url().replace(this.env.API, ""), status: r.status(), body }; if (body?.id) this.kept.target = body.id; if (r.status() >= 400) throw new Error(`${r.request().method()} answered ${r.status()}`); await this.env.settle(p); }
+        return;
+      }
+      case "download": {   // click a (label, or "testid:x") and read the file the browser saves: b.contains = text the file must hold, b.lines = minimum line count
+        const el = a.startsWith("testid:") ? p.getByTestId(a.slice(7)).first() : await this.waitClickable(a, { enabled: true });
+        if (!el) throw new Error(`no "${a}" control`);
+        const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), el.click({ timeout: 8000 })]);
+        const fp = await dl.path(); const txt = fp ? fs.readFileSync(fp, "utf8") : ""; await dl.delete().catch(() => {});
+        const lines = txt.split(/\r?\n/).filter((l) => l.trim()).length;
+        if (b?.lines && lines < b.lines) throw new Error(`download ${dl.suggestedFilename()} has ${lines} line(s), expected at least ${b.lines}`);
+        if (b?.contains && !txt.toLowerCase().includes(this.x(b.contains).toLowerCase())) throw new Error(`download ${dl.suggestedFilename()} lacks "${this.x(b.contains)}"`);
+        this.L(`download ${dl.suggestedFilename()}: ${lines} line(s), ${txt.length} bytes${b?.contains ? `, contains "${this.x(b.contains)}"` : ""}`); return;
+      }
+      case "expectLast": { const t = JSON.stringify(this.last?.body ?? null); if (!t.includes(this.x(a))) throw new Error(`last response lacks ${a}: ${t.slice(0, 160)}`); this.L(`last response has ${a}`); return; }
       case "readback": return void (await this.readback(a));
       case "api": { await this.apiCheck(a, b, c); return; }
       case "soft": { try { await this.step(a); } catch (e) { this.notes.push(`soft step ${a[0]} ${a[1] ?? ""}: ${String(e.message).slice(0, 100)}`); } return; }
@@ -427,7 +470,9 @@ const FIXTURES = {   // generated on demand under gate/actions/fixtures (synthet
 // persona: staff key (m52_<key>) or portal_/supplier_ key; allow: intended 4xx; geo: grant geolocation; steps: see Run.step.
 // status: "script" (default), "delegate" (driven by social-ads-matrix.mjs against the provider simulators), "ns" (not scripted: reason).
 const F = [];
-const flow = (id, cat, title, steps, extra = {}) => F.push({ id, cat, title, steps, persona: "owner", ...extra });
+// extra.personas: the flow runs once per persona as `${id}@${persona}` (the matrix links a control's cell to the flow of the same persona);
+// extra.setup: steps run first with the owner's session, for records the acting persona may act on but not create
+const flow = (id, cat, title, steps, extra = {}) => { const { personas, ...rest } = extra; for (const pe of personas || [null]) F.push({ id: pe ? `${id}@${pe}` : id, cat, title, steps, persona: pe || "owner", ...rest }); };
 const ns = (id, cat, title, reason) => F.push({ id, cat, title, status: "ns", reason, steps: [] });
 const dg = (id, cat, title, domain) => F.push({ id, cat, title, status: "delegate", domain, steps: [] });
 const NEW = (open, route, fields, submit, expect, extra = []) => [["goto", route], ["click", open], ...fields.map(([l, v]) => ["fill", l, v]), ["fillAll"], ["submit", submit, { expect }], ["readback"], ...extra];
@@ -653,6 +698,72 @@ flow("HR-2", "hr", "Leave requested through self-service", [
   ["submit", "Submit Request", { expect: "POST /api/v1/ess-self/leave" }], ["expectText", "Leave request submitted"], ["api", "GET", "/api/v1/ess-self/leave", { contains: "M52 {u} family visit" }],
 ], { persona: "ess_employee" });
 
+// G30: destructive, approve and export controls of the persona matrix, each proven on the flow's OWN record by the persona that sees the control
+// (persona-matrix.mjs links the control's cell to `${id}@${persona}` in the same locale and viewport). Records the persona may act on but not
+// create are made first with the owner's session (setup).
+const PROD = ["apiFind", "prod", "/api/v1/products?limit=200", "M52-DS-750"];
+flow("VO-PD", "stock", "Product deleted (deactivated) from its list row after confirmation", [
+  ["goto", "/dashboard/products"], ["fill", "Search by name or SKU…", "{u}"], ["rowOpen", "{u}", "Delete"], ["submit", "Delete", { expect: "DELETE /api/v1/products/" }],
+  ["api", "GET", "/api/v1/products/{k:pd}", { contains: "\"is_active\":false" }],
+], { personas: ["owner", "coo"], setup: [["apiKeep", "pd", "POST /api/v1/products", { sku: "M52-P-{u}", name: "M52 {u} POVU floor cleaner 1L", category: "HOUSEHOLD" }]] });
+const MV_SETUP = [PROD, ["apiFind", "wh", "/api/v1/warehouses?limit=200", "M52-WH-1"],
+  ["apiKeep", "mv", "POST /api/v1/inventory/stock/entry", { product_id: "{k:prod}", warehouse_id: "{k:wh}", quantity: 5, reference: "M52-MV-{u}", notes: "M52 {u} receipt to reverse" }]];
+flow("VO-MV", "stock", "Stock movement deleted and its stock reversed", [
+  ["goto", "/dashboard/inventory?tab=movements"], ["rowOpen", "M52-MV-{u}", "Delete"], ["submit", "Delete & Reverse", { expect: "DELETE /api/v1/inventory/movements/" }],
+  ["api", "GET", "/api/v1/inventory/movements?limit=200", { absent: "{k:mv}" }],
+], { personas: ["owner", "coo"], setup: MV_SETUP });
+flow("VO-MV", "stock", "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays", [   // the operator holds stock_movement.delete, but its scope row on the main warehouse has can_delete=false
+  ["goto", "/dashboard/inventory?tab=movements"], ["rowOpen", "M52-MV-{u}", "Delete"], ["submit", "Delete & Reverse", { expect: "DELETE /api/v1/inventory/movements/", allowStatus: [403] }],
+  ["expectText", "Permission denied"], ["api", "GET", "/api/v1/inventory/movements?limit=200", { contains: "{k:mv}" }],
+], { personas: ["warehouse_operator"], setup: MV_SETUP, allow: ["^403 DELETE /api/v1/inventory/movements/", "^console \\[MutationCache\\] AxiosError"] });
+flow("VO-SU", "proc", "Supplier deleted (deactivated) from its list row after confirmation", [
+  ["goto", "/dashboard/suppliers"], ["rowOpen", "{u}", "Delete"], ["submit", "Delete", { expect: "DELETE /api/v1/suppliers/" }],
+  ["api", "GET", "/api/v1/suppliers/{k:su}", { contains: "\"is_active\":false" }],
+], { personas: ["owner"], setup: [["apiKeep", "su", "POST /api/v1/suppliers", { code: "M52-S-{u}", name: "M52 {u} POVU bottle supplier" }]] });
+flow("VO-MA", "stock", "Material deleted (deactivated) from its list row after confirmation", [
+  ["goto", "/dashboard/materials"], ["fill", "Search code or name…", "{u}"], ["rowOpen", "{u}", "Delete"], ["submit", "Delete", { expect: "DELETE /api/v1/materials/" }],
+  ["api", "GET", "/api/v1/materials/{k:ma}", { contains: "\"is_active\":false" }],
+], { personas: ["owner"], setup: [["apiKeep", "ma", "POST /api/v1/materials", { code: "M52-M-{u}", name: "M52 {u} POVU surfactant", material_type: "RAW" }]] });
+const RECIPE = [PROD, ["apiKeep", "rec", "POST /api/v1/recipes/", { product_id: "{k:prod}", version: "{u}", name: "M52 {u} POVU dish liquid recipe" }]];
+flow("VO-RD", "mfg", "Draft recipe deleted (deactivated) from its list row after confirmation", [
+  ["goto", "/dashboard/recipes"], ["fill", "Search by name, product, version…", "{u}"], ["rowOpen", "{u}", "Delete"], ["submit", "Delete", { expect: "DELETE /api/v1/recipes/" }],
+  ["api", "GET", "/api/v1/recipes/{k:rec}", { contains: "\"is_active\":false" }],
+], { personas: ["owner", "admin"], setup: RECIPE });
+flow("VO-RA", "mfg", "Draft recipe with an item approved on its page", [
+  ["goto", "/dashboard/recipes/{k:rec}"], ["act", "Approve", { expect: "POST /api/v1/recipes/[^/]+/approve" }],
+  ["api", "GET", "/api/v1/recipes/{k:rec}", { contains: "\"status\":\"APPROVED\"" }],
+], { personas: ["owner", "admin", "coo", "quality_manager"], setup: [...RECIPE, ["apiKeep", "ma", "POST /api/v1/materials", { code: "M52-M-{u}", name: "M52 {u} POVU surfactant", material_type: "RAW" }],
+  ["apiKeep", "item", "POST /api/v1/recipes/{k:rec}/items", { material_id: "{k:ma}", line_no: 1, quantity: 1, unit: "KG" }]] });
+flow("VO-NPD", "mfg", "NPD stage gate approved; the signed-in user is recorded as approver", [
+  ["goto", "/dashboard/npd/{k:npd}"], ["act", "Approve", { expect: "POST /api/v1/npd-workflow/projects/[^/]+/gates/[^/]+/approve" }], ["expectLast", "({me})"],
+  ["api", "GET", "/api/v1/npd-workflow/projects/{k:npd}", { contains: "({me})" }],
+], { personas: ["owner", "admin", "coo", "quality_manager"], setup: [["apiKeep", "npd", "POST /api/v1/npd-workflow/projects", { name: "M52 {u} POVU stain remover" }]] });
+flow("VO-BL", "mfg", "BOM line deleted after the browser confirmation", [
+  ["goto", "/dashboard/bom/{k:bom}"], ["click", "Formula"], ["clickRow", "M52 {u} line", "Del", { expect: "DELETE /api/v1/bom/lines/" }],
+  ["api", "GET", "/api/v1/bom/{k:bom}", { absent: "{k:line}" }],
+], { personas: ["owner", "admin"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM" }],
+  ["apiKeep", "line", "POST /api/v1/bom/{k:bom}/lines", { line_no: 1, item_name: "M52 {u} line", required_qty: 1 }]] });
+flow("VO-BX", "mfg", "Conversion profiles exported as a CSV file holding the flow's own profile", [
+  ["goto", "/dashboard/bom?tab=conversion"], ["download", "testid:m52-bom-export", { contains: "M52 {u} POVU 750ml fill", lines: 2 }],
+], { personas: ["owner", "admin", "ceo", "coo", "production_manager", "quality_manager", "read_only_auditor"], setup: [["apiKeep", "cp", "POST /api/v1/bom/conversion-profiles", { profile_name: "M52 {u} POVU 750ml fill" }]] });
+flow("VO-PX", "hr", "Payroll report of an approved run exported as CSV", [
+  ["goto", "/dashboard/payroll/reports"], ["select", "Payroll Run", "{k:run}"], ["expectText", "M52 Employee"], ["download", "testid:m52-payroll-ke-export", { contains: "M52 Employee", lines: 2 }],
+], { personas: ["owner", "finance_manager", "hr_manager", "payroll_officer"], setup: [   // the seed has no payroll profile: one employee gets one (409 when an earlier run made it)
+  ["apiFind", "emp", "/api/v1/hr/employees/?limit=200", "M52-EMP-ess_employee"],
+  ["soft", ["apiKeep", "prof", "POST /api/v1/payroll-ke/profiles", { employee_id: "{k:emp}", basic_salary: 85000 }]],
+  ["apiKeep", "run", "POST /api/v1/payroll-ke/runs", { period_month: "{mi}", period_year: "{yr}", period_start: "{yr}-{mo}-01", period_end: "{yr}-{mo}-28", notes: "M52 {u} export run" }],
+  ["api", "POST", "/api/v1/payroll-ke/runs/{k:run}/calculate"], ["api", "POST", "/api/v1/payroll-ke/runs/{k:run}/approve"]] });
+const INBOX_PICK = ["pickTid", "m52-crm-edit-crm-edit-all-crm-edit-own-region", 0, "other", { expect: "PATCH /api/v1/crm/inbox/" }];
+flow("VO-IN", "crm", "Inbox conversation reassigned from its row; the list shows the new assignee", [   // run with --workers 1: the personas reassign the same first conversation
+  ["goto", "/dashboard/crm/inbox"], INBOX_PICK, ["expectLast", "\"assignee_id\":\"{k:picked}\""], ["api", "GET", "/api/v1/crm/inbox", { contains: "{k:picked}" }],
+], { personas: ["owner", "cmo", "field_marketing_agent", "sso_user"] });
+flow("VO-WL", "mfg", "Production warehouse link changed, saved, then put back", [   // run with --workers 1: two personas must not change the shared links at once
+  ["goto", "/dashboard/production/warehouse-links"], ["pickTid", "m52-production-approve", 0, "other"], ["submit", "Save links", { expect: "PUT /api/v1/production/warehouse-links" }],
+  ["api", "GET", "/api/v1/production/warehouse-links", { contains: "{k:picked}" }],
+  ["pickTid", "m52-production-approve", 0, "{k:orig}"], ["submit", "Save links", { expect: "PUT /api/v1/production/warehouse-links" }],
+  ["api", "GET", "/api/v1/production/warehouse-links", { absent: "{k:picked}" }],
+], { personas: ["owner", "ceo", "coo", "production_supervisor"] });
+
 // 4.19 Localization / mobile
 flow("LM-1", "loc", "No raw translation keys on key pages in this locale", [["rawKeyScan"]]);
 flow("LM-3", "loc", "PWA manifest, service worker (no API caching), camera permission prompt", [["pwa"]]);
@@ -726,12 +837,17 @@ function personaSpec(key) {
   return { kind: "staff", username: "m52_" + key };
 }
 
-async function runFlow(page, env, flow, vpName, locale) {
+async function runFlow(page, env, flow, vpName, locale, setupPage = null) {
   const run = new Run(page, env, flow, vpName, locale);
   const col = strictCollect(page, env, { allow: flow.allow || [], partner: flow.realm === "portal" || flow.realm === "supplier" });
   page.on("dialog", (d) => d.accept().catch(() => {}));
   const t0 = Date.now(); let status = "PASS", reason = ""; const until = env.until;
   try {
+    if (flow.setup) {   // same marker {u}, kept ids handed to the acting persona
+      const sr = new Run(setupPage || page, env, flow, vpName, locale); sr.u = run.u;
+      for (const st of flow.setup) await sr.step(st);
+      Object.assign(run.kept, sr.kept); run.log.push(...sr.log.map((l) => `setup (m52_owner): ${l}`));
+    }
     for (let i = 0; i < flow.steps.length; i++) {
       const st = flow.steps[i];
       if (until && ["submit", "act"].includes(st[0]) && i > 0) break;   // --a11y stops at the first write: the form is open
@@ -756,18 +872,23 @@ async function actionsJob(browser, env, persona, vpName, locale, flows, out) {
   await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
   if (flows.some((f) => f.geo)) { await ctx.grantPermissions(["geolocation"]).catch(() => {}); await ctx.setGeolocation({ latitude: -1.286389, longitude: 36.817223 }).catch(() => {}); }
   let page = await ctx.newPage(); page.setDefaultTimeout(20000);
+  let ownerCtx = null, ownerPage = null;
   let lg = await env.login(page, spec); if (!lg.ok) { await sleep(3000); lg = await env.login(page, spec); }
   for (const f of flows) {
     const key = `${f.id}|${vpName}.${locale}`;
     if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note, persona, flow: f.title }; continue; }
     const p2 = await ctx.newPage(); p2.setDefaultTimeout(20000);
     let r;
-    try { r = await runFlow(p2, env, f, vpName, locale); } catch (e) { r = { status: "FAIL", reason: "driver exception: " + String(e.message).slice(0, 200), run: { log: [], mut: [], shots: {} }, col: { whitelisted: [], tolerated: [] }, ms: 0 }; }
+    if (f.setup && persona !== "owner" && !ownerPage) {   // one owner session per job for the setup steps
+      ownerCtx = await browser.newContext(); ownerPage = await ownerCtx.newPage(); const lo = await env.login(ownerPage, personaSpec("owner"));
+      if (!lo.ok) { out[key] = { status: "BLOCKED", reason: "setup login (m52_owner) failed: " + lo.note, persona, flow: f.title }; ownerPage = null; continue; }
+    }
+    try { r = await runFlow(p2, env, f, vpName, locale, f.setup && persona !== "owner" ? ownerPage : null); } catch (e) { r = { status: "FAIL", reason: "driver exception: " + String(e.message).slice(0, 200), run: { log: [], mut: [], shots: {} }, col: { whitelisted: [], tolerated: [] }, ms: 0 }; }
     out[key] = { status: r.status, reason: r.reason, persona, flow: f.title, ms: r.ms, click_log: r.run.log, xhr: r.run.mut, whitelisted_4xx: r.col.whitelisted, tolerated: r.col.tolerated, readback: r.run.readbackInfo || null, shots: r.run.shots, notes: r.run.notes };
     console.log(JSON.stringify({ flow: key, status: r.status, reason: r.reason.slice(0, 140) }));
     await p2.close().catch(() => {});
   }
-  await ctx.close().catch(() => {});
+  await ctx.close().catch(() => {}); if (ownerCtx) await ownerCtx.close().catch(() => {});
 }
 
 const CAT_NAMES = { crm: "4.1 Core CRM", comm: "4.2 Sales / communication", auto: "4.3 Sales automation", ads: "4.4 Advertising", audience: "4.5 Audience", social: "4.6 Social", mkt: "4.7 Marketing", svc: "4.8 Service", data: "4.9 Data / integration", ai: "4.10 AI", fin: "4.11 CPQ / finance", cms: "4.12 CMS", mfg: "4.13 Manufacturing", stock: "4.14 Stock / warehouse", quality: "4.15 Quality", proc: "4.16 Procurement", log: "4.17 Logistics / field", hr: "4.18 HR / payroll", loc: "4.19 Localization / mobile", sec: "4.20 Security" };

@@ -1,7 +1,325 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-11-30T10:48:02.541Z",
+ "updated": "2026-11-30T16:25:01.690Z",
  "cells": {
+  "VO-PD@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 2812,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id a1cb561a-2638-4bf0-98a2-2268399ee8cf",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fo15dy2",
+    "4. click \"Delete\" in the row \"fo15dy2\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/a1cb561a-2638-4bf0-98a2-2268399ee8cf -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/a1cb561a-2638-4bf0-98a2-2268399ee8cf"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_coo/desktop-en-before.jpg",
+    "after": "shots/VO-PD_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3187,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e76f36be-7089-4274-aee5-2a50cece6125",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fo3czkk\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/e76f36be-7089-4274-aee5-2a50cece6125"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_coo/desktop-en-before.jpg",
+    "after": "shots/VO-MV_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 3195,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id fc2ec08e-3794-4d99-85aa-64eb4f210056",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = foeqowl",
+    "4. click \"Delete\" in the row \"foeqowl\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/fc2ec08e-3794-4d99-85aa-64eb4f210056 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/fc2ec08e-3794-4d99-85aa-64eb4f210056"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-PD_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3133,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 13c45f88-0619-427a-ad0c-d927a91580cf",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-foh8ipl\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/13c45f88-0619-427a-ad0c-d927a91580cf"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-MV_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 4093,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 3b293abe-73c0-472d-a1ae-eddf1ec6ba35",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = h8cr5ql",
+    "4. click \"Delete\" in the row \"h8cr5ql\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/3b293abe-73c0-472d-a1ae-eddf1ec6ba35 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/3b293abe-73c0-472d-a1ae-eddf1ec6ba35"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-PD_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 4491,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1c563218-a8b3-4db7-8b93-e4f7396a6ba1",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-h8fzafo\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/1c563218-a8b3-4db7-8b93-e4f7396a6ba1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-MV_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 3751,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 531f3dad-001d-462e-a3ca-29bc7be6b42e",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fpchx2s",
+    "4. click \"Delete\" in the row \"fpchx2s\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/531f3dad-001d-462e-a3ca-29bc7be6b42e -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/531f3dad-001d-462e-a3ca-29bc7be6b42e"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_coo/mobile-en-before.jpg",
+    "after": "shots/VO-PD_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3246,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 8635dd4f-7dbf-4b77-b250-ccb9a4c45a50",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fpffjy4\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/8635dd4f-7dbf-4b77-b250-ccb9a4c45a50"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_coo/mobile-en-before.jpg",
+    "after": "shots/VO-MV_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 3623,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 28052ac8-ffd8-4c67-90a7-dff87f99af44",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fppz0cd",
+    "4. click \"Delete\" in the row \"fppz0cd\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/28052ac8-ffd8-4c67-90a7-dff87f99af44 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/28052ac8-ffd8-4c67-90a7-dff87f99af44"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-PD_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3561,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 748dae2f-18d7-4ad3-9dcf-29c2a4e32453",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fpsthb9\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/748dae2f-18d7-4ad3-9dcf-29c2a4e32453"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-MV_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 3120,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 7ded67c3-b670-4a21-9eea-e7d4ed89b19c",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fprv1tw",
+    "4. click \"Delete\" in the row \"fprv1tw\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/7ded67c3-b670-4a21-9eea-e7d4ed89b19c -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/7ded67c3-b670-4a21-9eea-e7d4ed89b19c"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-PD_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3433,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 78426cb3-7ff2-4522-b3c4-9a642285068e",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fpub785\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/78426cb3-7ff2-4522-b3c4-9a642285068e"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-MV_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "WH-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -64,6 +382,85 @@
    "shots": {
     "before": "shots/WH-2/desktop-en-before.jpg",
     "after": "shots/WH-2/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 3552,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 35fdc7b2-db81-4884-91fb-cae5bb82d68b",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fkmatu9",
+    "4. click \"Delete\" in the row \"fkmatu9\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/35fdc7b2-db81-4884-91fb-cae5bb82d68b -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/35fdc7b2-db81-4884-91fb-cae5bb82d68b"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_owner/desktop-en-before.jpg",
+    "after": "shots/VO-PD_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3604,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 01e8c758-c185-4bcb-b2a6-05ea02537e03",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fkp3cb2\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/01e8c758-c185-4bcb-b2a6-05ea02537e03"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_owner/desktop-en-before.jpg",
+    "after": "shots/VO-MV_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "ms": 2884,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 634745df-f2b0-481d-9785-47a1a55cb26f",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = fku50u0",
+    "4. click \"Delete\" in the row \"fku50u0\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/materials/634745df-f2b0-481d-9785-47a1a55cb26f -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/materials/634745df-f2b0-481d-9785-47a1a55cb26f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MA_owner/desktop-en-before.jpg",
+    "after": "shots/VO-MA_owner/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -132,6 +529,85 @@
    },
    "notes": []
   },
+  "VO-PD@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 4761,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id d1307b4a-e3cc-4d88-8430-3323a6d75532",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fopb6hm",
+    "4. click \"Delete\" in the row \"fopb6hm\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/d1307b4a-e3cc-4d88-8430-3323a6d75532 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/d1307b4a-e3cc-4d88-8430-3323a6d75532"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-PD_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 4316,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id bbccd850-1f97-444a-9caf-2a84b007f302",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fot1qf8\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/bbccd850-1f97-444a-9caf-2a84b007f302"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-MV_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "ms": 3778,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id b9c19f38-8e0f-4a0d-a9a4-267b410083b8",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = foyy5r8",
+    "4. click \"Delete\" in the row \"foyy5r8\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/materials/b9c19f38-8e0f-4a0d-a9a4-267b410083b8 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/materials/b9c19f38-8e0f-4a0d-a9a4-267b410083b8"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MA_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-MA_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "WH-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -194,6 +670,85 @@
    "shots": {
     "before": "shots/WH-2/desktop-tr-before.jpg",
     "after": "shots/WH-2/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 5232,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 85519437-9b6d-4b11-be39-dbe103b39f20",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = h79177e",
+    "4. click \"Delete\" in the row \"h79177e\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/85519437-9b6d-4b11-be39-dbe103b39f20 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/85519437-9b6d-4b11-be39-dbe103b39f20"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-PD_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 4928,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b6cfbb3f-3b7d-4fd7-8e62-aaac6352fb04",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-h7d51go\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/b6cfbb3f-3b7d-4fd7-8e62-aaac6352fb04"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-MV_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "ms": 3757,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 7a20369b-1e34-480b-b968-5f7e97709d79",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = h7jztvy",
+    "4. click \"Delete\" in the row \"h7jztvy\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/materials/7a20369b-1e34-480b-b968-5f7e97709d79 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/materials/7a20369b-1e34-480b-b968-5f7e97709d79"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MA_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-MA_owner/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -262,6 +817,85 @@
    },
    "notes": []
   },
+  "VO-PD@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 3037,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 805e6c1e-a7a1-46b8-8f10-4e467d9e53db",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = flhvxsd",
+    "4. click \"Delete\" in the row \"flhvxsd\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/805e6c1e-a7a1-46b8-8f10-4e467d9e53db -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/805e6c1e-a7a1-46b8-8f10-4e467d9e53db"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_owner/mobile-en-before.jpg",
+    "after": "shots/VO-PD_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3599,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id d401ff7d-6465-4f96-b518-dc9693516866",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-flk9tuj\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/d401ff7d-6465-4f96-b518-dc9693516866"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_owner/mobile-en-before.jpg",
+    "after": "shots/VO-MV_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "ms": 2924,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 34f65292-308e-4e7b-9dca-374a0074062f",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = flp9ksc",
+    "4. click \"Delete\" in the row \"flp9ksc\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/materials/34f65292-308e-4e7b-9dca-374a0074062f -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/materials/34f65292-308e-4e7b-9dca-374a0074062f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MA_owner/mobile-en-before.jpg",
+    "after": "shots/VO-MA_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "WH-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -327,6 +961,85 @@
    },
    "notes": []
   },
+  "VO-PD@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 2798,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 063ba736-ddb6-4309-939b-2f2817291ae0",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fmc49pr",
+    "4. click \"Delete\" in the row \"fmc49pr\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/063ba736-ddb6-4309-939b-2f2817291ae0 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/063ba736-ddb6-4309-939b-2f2817291ae0"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-PD_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3227,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4161ac74-1aec-4dca-a6d5-456755c4bb84",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fmeb5p3\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/4161ac74-1aec-4dca-a6d5-456755c4bb84"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-MV_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "ms": 2568,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id bf424892-1cb7-40d1-9ccb-ac6d6375650e",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = fmjdpjy",
+    "4. click \"Delete\" in the row \"fmjdpjy\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/materials/bf424892-1cb7-40d1-9ccb-ac6d6375650e -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/materials/bf424892-1cb7-40d1-9ccb-ac6d6375650e"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MA_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-MA_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "WH-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -389,6 +1102,271 @@
    "shots": {
     "before": "shots/WH-2/mobile-tr-before.jpg",
     "after": "shots/WH-2/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PD@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "ms": 4556,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 4cfc9359-d196-4c6b-bb1a-9f8601626c91",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = fn4i2d2",
+    "4. click \"Delete\" in the row \"fn4i2d2\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/products/4cfc9359-d196-4c6b-bb1a-9f8601626c91 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/products/4cfc9359-d196-4c6b-bb1a-9f8601626c91"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PD_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-PD_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement deleted and its stock reversed",
+   "ms": 3470,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2589bca7-8d11-453c-8778-3fed114e6df5",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fn82on3\"",
+    "6. click \"Delete & Reverse\"",
+    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/inventory/movements/2589bca7-8d11-453c-8778-3fed114e6df5"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-MV_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "ms": 2845,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id eb75992e-1ea8-43da-a247-27ef80aa6583",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = fncvv2j",
+    "4. click \"Delete\" in the row \"fncvv2j\"",
+    "5. click \"Delete\"",
+    "6. API GET /api/v1/materials/eb75992e-1ea8-43da-a247-27ef80aa6583 -> 200 contains \"\"is_active\":false\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/materials/eb75992e-1ea8-43da-a247-27ef80aa6583"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MA_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-MA_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@warehouse_operator|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
+   "ms": 5252,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1c0f5683-5b42-4cbe-a9f4-12c36bb97304",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fq5e6jv\"",
+    "6. click \"Delete & Reverse\"",
+    "7. see text \"Permission denied\"",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"1c0f5683-5b42-4cbe-a9f4-12c36bb97304\""
+   ],
+   "xhr": [
+    "403 DELETE /api/v1/inventory/movements/1c0f5683-5b42-4cbe-a9f4-12c36bb97304"
+   ],
+   "whitelisted_4xx": [
+    "403 DELETE /api/v1/inventory/movements/1c0f5683-5b42-4cbe-a9f4-12c36bb97304",
+    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_warehouse_operator/desktop-en-before.jpg",
+    "after": "shots/VO-MV_warehouse_operator/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@warehouse_operator|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
+   "ms": 4489,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id f136a687-dcaf-4359-b535-1fee140a2d19",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fq6khp7\"",
+    "6. click \"Delete & Reverse\"",
+    "7. see text \"Permission denied\"",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"f136a687-dcaf-4359-b535-1fee140a2d19\""
+   ],
+   "xhr": [
+    "403 DELETE /api/v1/inventory/movements/f136a687-dcaf-4359-b535-1fee140a2d19"
+   ],
+   "whitelisted_4xx": [
+    "403 DELETE /api/v1/inventory/movements/f136a687-dcaf-4359-b535-1fee140a2d19",
+    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_warehouse_operator/desktop-sw-before.jpg",
+    "after": "shots/VO-MV_warehouse_operator/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@warehouse_operator|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
+   "ms": 6383,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 01ad4c48-8321-41b7-ba2b-f0efc7959b99",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-h8voxvv\"",
+    "6. click \"Delete & Reverse\"",
+    "7. see text \"Permission denied\"",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"01ad4c48-8321-41b7-ba2b-f0efc7959b99\""
+   ],
+   "xhr": [
+    "403 DELETE /api/v1/inventory/movements/01ad4c48-8321-41b7-ba2b-f0efc7959b99"
+   ],
+   "whitelisted_4xx": [
+    "403 DELETE /api/v1/inventory/movements/01ad4c48-8321-41b7-ba2b-f0efc7959b99",
+    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_warehouse_operator/desktop-tr-before.jpg",
+    "after": "shots/VO-MV_warehouse_operator/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@warehouse_operator|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
+   "ms": 3765,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 64f410f8-17ad-4d2e-a106-e4a140603231",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fqdpuoa\"",
+    "6. click \"Delete & Reverse\"",
+    "7. see text \"Permission denied\"",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"64f410f8-17ad-4d2e-a106-e4a140603231\""
+   ],
+   "xhr": [
+    "403 DELETE /api/v1/inventory/movements/64f410f8-17ad-4d2e-a106-e4a140603231"
+   ],
+   "whitelisted_4xx": [
+    "403 DELETE /api/v1/inventory/movements/64f410f8-17ad-4d2e-a106-e4a140603231",
+    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_warehouse_operator/mobile-en-before.jpg",
+    "after": "shots/VO-MV_warehouse_operator/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@warehouse_operator|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
+   "ms": 3423,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 3acff5da-f096-4c3a-85c8-2012f6a90bdd",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fqkbzv3\"",
+    "6. click \"Delete & Reverse\"",
+    "7. see text \"Permission denied\"",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"3acff5da-f096-4c3a-85c8-2012f6a90bdd\""
+   ],
+   "xhr": [
+    "403 DELETE /api/v1/inventory/movements/3acff5da-f096-4c3a-85c8-2012f6a90bdd"
+   ],
+   "whitelisted_4xx": [
+    "403 DELETE /api/v1/inventory/movements/3acff5da-f096-4c3a-85c8-2012f6a90bdd",
+    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_warehouse_operator/mobile-sw-before.jpg",
+    "after": "shots/VO-MV_warehouse_operator/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MV@warehouse_operator|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
+   "ms": 3529,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1a47e562-3a51-408e-a6bd-7e8c634a744e",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Delete\" in the row \"M52-MV-fqqswhc\"",
+    "6. click \"Delete & Reverse\"",
+    "7. see text \"Permission denied\"",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"1a47e562-3a51-408e-a6bd-7e8c634a744e\""
+   ],
+   "xhr": [
+    "403 DELETE /api/v1/inventory/movements/1a47e562-3a51-408e-a6bd-7e8c634a744e"
+   ],
+   "whitelisted_4xx": [
+    "403 DELETE /api/v1/inventory/movements/1a47e562-3a51-408e-a6bd-7e8c634a744e",
+    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MV_warehouse_operator/mobile-tr-before.jpg",
+    "after": "shots/VO-MV_warehouse_operator/mobile-tr-after.jpg"
    },
    "notes": []
   }

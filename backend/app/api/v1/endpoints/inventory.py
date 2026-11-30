@@ -94,6 +94,17 @@ def _require_movement_scope(user, movement: StockMovement, action: str = "edit")
     raise _inventory_forbidden()
 
 
+def _require_movement_delete_scope(user, movement: StockMovement) -> None:
+    """M52 G30: deleting is the stock_movement.delete right (the page shows Delete for it), limited by the warehouse scope of every
+    warehouse the movement touches: delete_all anywhere, a plain right company-wide when the user has no scopes, else a scope row allowing delete.
+    It used to ask only inventory.receive/dispatch, so holders of stock_movement.delete were always refused and the right itself was never
+    checked. That warehouse right (e.g. inventory.receive_all of a role with a global scope) still counts as the scope part."""
+    whs = {movement.source_warehouse_id, movement.destination_warehouse_id} - {None}
+    if all(can_modify_scope(user, "stock_movement", "delete", "warehouse", wh) for wh in whs):
+        return
+    _require_movement_scope(user, movement)
+
+
 # ── Lots ───────────────────────────────────────────────────────────────────────
 
 @router.get("/lots", response_model=List[LotRead],
@@ -287,7 +298,7 @@ async def update_movement(
 async def delete_movement(
     movement_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
+    current_user=Depends(require_permission("stock_movement", "delete")),
 ):
     """
     Delete a stock movement and reverse its effect on the Stock record.
@@ -297,7 +308,7 @@ async def delete_movement(
     movement = result.scalar_one_or_none()
     if not movement:
         raise HTTPException(status_code=404, detail="Stock movement not found")
-    _require_movement_scope(current_user, movement)
+    _require_movement_delete_scope(current_user, movement)
     await svc.delete_movement_record(db, movement_id, current_user.id)
     await db.commit()
     logger.info("Movement %s deleted by user %s", movement_id, current_user.id)

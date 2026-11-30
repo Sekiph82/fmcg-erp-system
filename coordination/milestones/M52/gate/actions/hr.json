@@ -1,6 +1,6 @@
 {
  "category": "4.18 HR / payroll",
- "updated": "2026-11-30T10:48:02.537Z",
+ "updated": "2026-11-30T16:25:01.691Z",
  "cells": {
   "HR-2|desktop.en": {
    "status": "PASS",
@@ -176,6 +176,318 @@
    },
    "notes": []
   },
+  "VO-PX@finance_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 4314,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 5fbadcaa-40a1-462f-bc58-135686fb473e",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/5fbadcaa-40a1-462f-bc58-135686fb473e/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/5fbadcaa-40a1-462f-bc58-135686fb473e/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-260006 — June 2600",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_finance_manager/desktop-en-before.jpg",
+    "after": "shots/VO-PX_finance_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@finance_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3171,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 1d361e55-4a0d-4790-844b-607c2d54efd5",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/1d361e55-4a0d-4790-844b-607c2d54efd5/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/1d361e55-4a0d-4790-844b-607c2d54efd5/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-263109 — September 2631",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_finance_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-PX_finance_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@finance_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 4924,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 379d8746-4146-4685-adc2-47e753f2ac02",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/379d8746-4146-4685-adc2-47e753f2ac02/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/379d8746-4146-4685-adc2-47e753f2ac02/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-270005 — May 2700",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_finance_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-PX_finance_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@finance_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3417,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id d07582c5-a5c3-4890-a272-2681d8d1617f",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/d07582c5-a5c3-4890-a272-2681d8d1617f/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/d07582c5-a5c3-4890-a272-2681d8d1617f/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-280506 — June 2805",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_finance_manager/mobile-en-before.jpg",
+    "after": "shots/VO-PX_finance_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@finance_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3010,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 9f86ccf0-d570-4efc-929a-d86361e9e27e",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/9f86ccf0-d570-4efc-929a-d86361e9e27e/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/9f86ccf0-d570-4efc-929a-d86361e9e27e/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-270212 — December 2702",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_finance_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-PX_finance_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@finance_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2928,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 84fb9563-95f6-4452-b205-7b8d63e455a3",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/84fb9563-95f6-4452-b205-7b8d63e455a3/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/84fb9563-95f6-4452-b205-7b8d63e455a3/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-285703 — March 2857",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_finance_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-PX_finance_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@hr_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2787,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 9b67049d-0937-473b-97f6-e9f579ad2131",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/9b67049d-0937-473b-97f6-e9f579ad2131/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/9b67049d-0937-473b-97f6-e9f579ad2131/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-248504 — April 2485",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_hr_manager/desktop-en-before.jpg",
+    "after": "shots/VO-PX_hr_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@hr_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3129,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id d03d7e85-b67d-418b-a250-e1441d6c1835",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/d03d7e85-b67d-418b-a250-e1441d6c1835/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/d03d7e85-b67d-418b-a250-e1441d6c1835/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-281209 — September 2812",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_hr_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-PX_hr_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@hr_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3813,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id f1390ad2-24bd-4507-b2f3-41f1efb95c34",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/f1390ad2-24bd-4507-b2f3-41f1efb95c34/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/f1390ad2-24bd-4507-b2f3-41f1efb95c34/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-210502 — February 2105",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_hr_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-PX_hr_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@hr_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2648,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 191cae0c-9f8a-406b-b88e-ea0009465ebb",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/191cae0c-9f8a-406b-b88e-ea0009465ebb/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/191cae0c-9f8a-406b-b88e-ea0009465ebb/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-259906 — June 2599",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_hr_manager/mobile-en-before.jpg",
+    "after": "shots/VO-PX_hr_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@hr_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2731,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 02f0cb91-95f6-4b21-9cb6-06c6b46765d3",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/02f0cb91-95f6-4b21-9cb6-06c6b46765d3/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/02f0cb91-95f6-4b21-9cb6-06c6b46765d3/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-272510 — October 2725",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_hr_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-PX_hr_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@hr_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "hr_manager",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3286,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id fb9b575d-38b8-4fed-94b6-2771ab06f6b9",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/fb9b575d-38b8-4fed-94b6-2771ab06f6b9/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/fb9b575d-38b8-4fed-94b6-2771ab06f6b9/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-272609 — September 2726",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_hr_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-PX_hr_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "HR-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -207,6 +519,32 @@
    "shots": {
     "before": "shots/HR-1/desktop-en-before.jpg",
     "after": "shots/HR-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2946,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 35094976-724a-4263-9062-801a66a7e430",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/35094976-724a-4263-9062-801a66a7e430/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/35094976-724a-4263-9062-801a66a7e430/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-233411 — November 2334",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_owner/desktop-en-before.jpg",
+    "after": "shots/VO-PX_owner/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -244,6 +582,32 @@
    },
    "notes": []
   },
+  "VO-PX@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2614,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id ee187d4c-dcd5-467b-b877-6f17ae2e8665",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/ee187d4c-dcd5-467b-b877-6f17ae2e8665/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/ee187d4c-dcd5-467b-b877-6f17ae2e8665/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-280010 — October 2800",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-PX_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "HR-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -275,6 +639,32 @@
    "shots": {
     "before": "shots/HR-1/desktop-tr-before.jpg",
     "after": "shots/HR-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3894,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 14ab108e-cf89-4571-bd9d-dc8b746eeb56",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/14ab108e-cf89-4571-bd9d-dc8b746eeb56/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/14ab108e-cf89-4571-bd9d-dc8b746eeb56/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-220106 — June 2201",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-PX_owner/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -312,6 +702,32 @@
    },
    "notes": []
   },
+  "VO-PX@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2785,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 710b8872-5f67-4363-9fd7-110ef2e7ce8c",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/710b8872-5f67-4363-9fd7-110ef2e7ce8c/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/710b8872-5f67-4363-9fd7-110ef2e7ce8c/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-251703 — March 2517",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_owner/mobile-en-before.jpg",
+    "after": "shots/VO-PX_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "HR-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -346,6 +762,32 @@
    },
    "notes": []
   },
+  "VO-PX@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3204,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 451dd3ea-d3fc-49be-be80-f1834d4c2485",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/451dd3ea-d3fc-49be-be80-f1834d4c2485/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/451dd3ea-d3fc-49be-be80-f1834d4c2485/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-283207 — July 2832",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-PX_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "HR-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -377,6 +819,188 @@
    "shots": {
     "before": "shots/HR-1/mobile-tr-before.jpg",
     "after": "shots/HR-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2477,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id b144a0c0-c6f7-4b26-8ba2-2040a2b468cb",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/b144a0c0-c6f7-4b26-8ba2-2040a2b468cb/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/b144a0c0-c6f7-4b26-8ba2-2040a2b468cb/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-222804 — April 2228",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-PX_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@payroll_officer|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "payroll_officer",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2815,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 2d78e706-2a18-4f99-9c58-e59bb513038f",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/2d78e706-2a18-4f99-9c58-e59bb513038f/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/2d78e706-2a18-4f99-9c58-e59bb513038f/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-220703 — March 2207",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_payroll_officer/desktop-en-before.jpg",
+    "after": "shots/VO-PX_payroll_officer/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@payroll_officer|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "payroll_officer",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2951,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id b87d5900-a1f7-4e6e-9eaf-7b35b376dfc6",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/b87d5900-a1f7-4e6e-9eaf-7b35b376dfc6/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/b87d5900-a1f7-4e6e-9eaf-7b35b376dfc6/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-285612 — December 2856",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_payroll_officer/desktop-sw-before.jpg",
+    "after": "shots/VO-PX_payroll_officer/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@payroll_officer|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "payroll_officer",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3539,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id a8a30861-4e26-432d-9035-e3b2c4f06ff7",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/a8a30861-4e26-432d-9035-e3b2c4f06ff7/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/a8a30861-4e26-432d-9035-e3b2c4f06ff7/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-212804 — April 2128",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_payroll_officer/desktop-tr-before.jpg",
+    "after": "shots/VO-PX_payroll_officer/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@payroll_officer|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "payroll_officer",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3127,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 82c638f5-043f-4c50-8f3a-3f1e7710325a",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/82c638f5-043f-4c50-8f3a-3f1e7710325a/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/82c638f5-043f-4c50-8f3a-3f1e7710325a/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-253103 — March 2531",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_payroll_officer/mobile-en-before.jpg",
+    "after": "shots/VO-PX_payroll_officer/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@payroll_officer|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "payroll_officer",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 3917,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 9e592f7e-f9f0-4205-bc9a-22d3e2b553eb",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/9e592f7e-f9f0-4205-bc9a-22d3e2b553eb/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/9e592f7e-f9f0-4205-bc9a-22d3e2b553eb/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-251602 — February 2516",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_payroll_officer/mobile-sw-before.jpg",
+    "after": "shots/VO-PX_payroll_officer/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PX@payroll_officer|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "payroll_officer",
+   "flow": "Payroll report of an approved run exported as CSV",
+   "ms": 2938,
+   "click_log": [
+    "setup (m52_owner): 1. found emp \"M52-EMP-ess_employee\" in GET /api/v1/hr/employees/?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/payroll-ke/runs -> id 566ea1b3-a01d-4927-912c-894622f261f6",
+    "setup (m52_owner): 3. API POST /api/v1/payroll-ke/runs/566ea1b3-a01d-4927-912c-894622f261f6/calculate -> 200",
+    "setup (m52_owner): 4. API POST /api/v1/payroll-ke/runs/566ea1b3-a01d-4927-912c-894622f261f6/approve -> 200",
+    "5. open /dashboard/payroll/reports",
+    "6. select \"Payroll Run\" = PR-237907 — July 2379",
+    "7. see text \"M52 Employee\"",
+    "8. download kenya-payroll-summary-report.csv: 2 line(s), 215 bytes, contains \"M52 Employee\""
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PX_payroll_officer/mobile-tr-before.jpg",
+    "after": "shots/VO-PX_payroll_officer/mobile-tr-after.jpg"
    },
    "notes": []
   }

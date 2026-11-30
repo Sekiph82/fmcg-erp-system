@@ -1,0 +1,25 @@
+{"flow":"VO-IN@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@field_marketing_agent|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@sso_user|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IN@sso_user|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@sso_user|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IN@sso_user|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IN@sso_user|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IN@sso_user|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":469,"BLOCKED":17}

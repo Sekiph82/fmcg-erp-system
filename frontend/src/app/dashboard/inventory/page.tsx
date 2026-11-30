@@ -326,7 +326,7 @@ function InventoryContent() {
               <Input label={tx("Quantity *")} type="number" step="0.001" min="0.001"
                 value={entry.quantity ?? ""}
                 onChange={(e) => setE("quantity", parseFloat(e.target.value))} required />
-              <Input label={tx("Unit Cost (Rp)")} type="number" step="0.01"
+              <Input label={tx("Unit Cost (KES)")} type="number" step="0.01"
                 value={entry.unit_cost ?? ""}
                 onChange={(e) => setE("unit_cost", parseFloat(e.target.value) || undefined)} />
             </div>

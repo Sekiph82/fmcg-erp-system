@@ -150,7 +150,7 @@ export default function MovementsPage() {
             {
               header: tx("Unit Cost"),
               accessor: (r) => r.unit_cost
-                ? <span className="tabular-nums">{tx("Rp")} {Number(r.unit_cost).toLocaleString()}</span>
+                ? <span className="tabular-nums">{tx("KES")} {Number(r.unit_cost).toLocaleString()}</span>
                 : "—",
             },
             { header: tx("By"), accessor: (r) => r.created_by_username ?? "—" },
