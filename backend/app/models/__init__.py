@@ -983,3 +983,6 @@ __all__ = [
     "ESSLeaveRequest", "ESSAttendanceRecord", "ESSRequest", "ESSNotification",
     "ESSDocument", "ESSActivityLog", "ESSAIRecommendation",
 ]
+
+# M57.S01.T012: catalogued business events are staged in the same flush as the change (registers a Session before_flush hook)
+from app.services import business_events as _business_events  # noqa: E402,F401

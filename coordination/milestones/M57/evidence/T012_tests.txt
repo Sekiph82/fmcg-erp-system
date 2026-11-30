@@ -1,0 +1,920 @@
+# M57.S01.T012 tests (own disposable PG 36432, one DB per file). Run 1 covered 121 DB files touching webhooks, stock movements, QC, sales orders, shipments, production orders, invoice match. Explained non-passes: m20 x2 = runner DB-name guess (green on rerun); m52_re22_flutterwave = pinned to the M52 gate port 25432 (environment guard, owed to the next gate like the card-payment file); m43 quotas and m45 cpq = need pre-seeded customers/products (select ... limit 1 on an empty template DB), not touched by this change; m52 tenancy = real finding: the 0096 migration was not replay-safe on the 0087 round trip, made idempotent, green on rerun.
+
+## run 1 (121 files)
+== tests/m49_calmail_helpers.py (fmcg_m49_calmail_helpers_73179d4fbc5746bd897f043e)
+
+no tests ran in 0.85s
+== tests/test_m05_s03_t001_reservation_integrity_db.py (fmcg_m05_s03_t001_c305c4bb1233405ea875)
+.........                                                                [100%]
+9 passed in 7.50s
+== tests/test_m05_s03_t002_transaction_integrity_db.py (fmcg_m05_s03_t002_e58d9acac965444e814d)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 11 warnings in 8.39s
+== tests/test_m05_s03_t003_stock_concurrency_db.py (fmcg_m05_s03_t003_671fca040ab84fc9a428)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 12 warnings in 7.74s
+== tests/test_m06_s03_t001_three_way_match_db.py (fmcg_m06_s03_t001_601292cbe7c342698664)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 9 warnings in 8.14s
+== tests/test_m07_s03_t001_order_to_cash_db.py (fmcg_m07_s03_t001_5d3fc9b4be574e3687b2)
+..                                                                       [100%]
+2 passed in 7.23s
+== tests/test_m08_s03_t001_transition_guards_db.py (fmcg_m08_s03_t001_b55e9412baa444b9aa3d)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 11 warnings in 7.27s
+== tests/test_m08_s03_t002_production_inventory_atomicity_db.py (fmcg_m08_s03_t002_7794326b6ce942c0a2bd)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 11 warnings in 7.52s
+== tests/test_m08_s03_t003_qc_finance_closure.py (fmcg_m08_s03_t003_99477ed7ea8e45f3bf34)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 11 warnings in 8.05s
+== tests/test_m13_landed_cost_posting.py (fmcg_m13_s03_t001_3ec26a20deee4f3c89f1)
+............                                                             [100%]
+12 passed in 11.81s
+== tests/test_m17_s02_t005_shopify_db.py (fmcg_m17_s02_t005_f5da9755ea944d1ab15c9a73)
+.                                                                        [100%]
+1 passed in 5.87s
+== tests/test_m19_s02_t002_company_isolation.py (fmcg_m19_s02_t002_749f8e4991f24cb08fab)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 23.03s
+== tests/test_m20_s01_t001_v03_mps_remediation.py (fmcg_m20_031088c933f14228a9ad31ec)
+FAILED tests/test_m20_s01_t001_v03_mps_remediation.py::test_concurrent_postgres_mps_releases_allocate_distinct_order_numbers
+1 failed, 5 passed in 6.62s
+== tests/test_m20_strict_findings.py (fmcg_test_m20_strict_findings_0e8836e9b44f43b99858d481)
+..                                                                       [100%]
+2 passed in 5.52s
+== tests/test_m20_v03_acceptance.py (fmcg_m20_b58105c1aede4b88b8ff1ed1)
+FAILED tests/test_m20_v03_acceptance.py::test_campaign_grouping_is_stable_and_fails_closed_on_invalid_scope
+16 failed, 4 passed in 6.61s
+== tests/test_m21_s05_t003_costing_integration_db.py (fmcg_m21_s05_t003_3f640d3849674dff89c6)
+.                                                                        [100%]
+1 passed in 5.44s
+== tests/test_m22_s02_t001_routing_sequence_db.py (fmcg_m22_s02_t001_1c9479eaac4a4b3e8fc7)
+..                                                                       [100%]
+2 passed in 5.35s
+== tests/test_m22_s02_t002_work_order_split_merge_db.py (fmcg_m22_s02_t002_428d163d95b842348d69)
+..                                                                       [100%]
+2 passed in 5.64s
+== tests/test_m22_s02_t003_partial_backorder_db.py (fmcg_m22_s02_t003_98376fe033e84000b488)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 11 warnings in 6.93s
+== tests/test_m22_s02_t004_work_order_rework_db.py (fmcg_m22_s02_t004_e3b9690d6fa642d5b461)
+...                                                                      [100%]
+3 passed in 5.88s
+== tests/test_m22_s03_t001_subcontract_work_order_link_db.py (fmcg_m22_s03_t001_381fce9ddaf441dfb664)
+..                                                                       [100%]
+2 passed in 5.69s
+== tests/test_m22_s03_t002_work_order_predecessors_db.py (fmcg_m22_s03_t002_5a696663d50641f28964)
+.....                                                                    [100%]
+5 passed in 5.97s
+== tests/test_m22_s03_t003_material_release_gate_db.py (fmcg_m22_s03_t003_e01b816a72e8420583b6)
+......                                                                   [100%]
+6 passed in 6.19s
+== tests/test_m22_s03_t004_mps_schedule_linkage_db.py (fmcg_m22_s03_t004_24934214574c44d2bd2c)
+...                                                                      [100%]
+3 passed in 5.43s
+== tests/test_m22_s04_t001_lifecycle_state_db.py (fmcg_m22_s04_t001_77efeda2e02f4404a0a9)
+..                                                                       [100%]
+2 passed in 5.43s
+== tests/test_m22_s04_t003_cross_module_transaction_db.py (fmcg_m22_s04_t003_b54018f5f3ec41a4adba)
+..                                                                       [100%]
+2 passed in 5.63s
+== tests/test_m24_s01_t001_material_reservation_db.py (fmcg_m24_s01_t001_80833432aaee4b69a5c6)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 16 warnings in 6.95s
+== tests/test_m24_s02_t001_material_issue_db.py (fmcg_m24_s02_t001_bec3456e87cf490cacbf)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 18 warnings in 6.77s
+== tests/test_m24_s02_t002_actual_consumption_db.py (fmcg_m24_s02_t002_5e6f1c25af8a435abdf9)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 15 warnings in 6.20s
+== tests/test_m24_s02_t003_material_return_db.py (fmcg_m24_s02_t003_2dd2d0c7d2f24f6dbf25)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 18 warnings in 6.31s
+== tests/test_m24_s02_t004_material_scrap_db.py (fmcg_m24_s02_t004_bc58a9cd4076473bbb5f)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 19 warnings in 6.48s
+== tests/test_m24_s03_t001_wip_location_db.py (fmcg_m24_s03_t001_556bc5c1e6db49dea1f2)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 13 warnings in 6.25s
+== tests/test_m24_s03_t002_bulk_transfer_db.py (fmcg_m24_s03_t002_8755462d085a48cba8e7)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 16 warnings in 5.81s
+== tests/test_m24_s03_t003_finished_goods_receipt_db.py (fmcg_m24_s03_t003_2a9feb107407440689c0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 18 warnings in 6.32s
+== tests/test_m24_s03_t004_packaging_genealogy_db.py (fmcg_m24_s03_t004_58e0b6b57f2741de8f53)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 5.66s
+== tests/test_m24_s04_t001_atomic_posting_db.py (fmcg_m24_s04_t001_ccb1ae60e6f346fcbe80)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 5.94s
+== tests/test_m24_s04_t002_genealogy_db.py (fmcg_m24_s04_t002_119033b0521e46699be7)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 13 warnings in 6.68s
+== tests/test_m25_s01_t001_shipment_linkage_db.py (fmcg_m25_s01_t001_b6e960ee3f0346d38a0b)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 18.56s
+== tests/test_m25_s01_t002_shipment_ownership_db.py (fmcg_m25_s01_t002_1b7432d8c5da468f889d)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 18.39s
+== tests/test_m25_s01_t003_customs_milestones_db.py (fmcg_m25_s01_t003_7d7081491d134f96a9c6)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 76 warnings in 18.52s
+== tests/test_m25_s01_t004_receipt_closure_db.py (fmcg_m25_s01_t004_1ce12897dcbc42ecb1ad)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 76 warnings in 17.97s
+== tests/test_m25_s03_t001_inventory_valuation.py (fmcg_m25_s03_t001_7019658dff954a28805e)
+................                                                         [100%]
+16 passed in 8.76s
+== tests/test_m25_s03_t002_landed_cost_variance_posting.py (fmcg_m25_s03_t002_b7fddc2893f642b8b34f)
+........                                                                 [100%]
+8 passed in 8.35s
+== tests/test_m27_s02_t002_production_gate_db.py (fmcg_m27_s02_t002_1bb85d92d3c640f79e0c)
+.                                                                        [100%]
+1 passed in 5.56s
+== tests/test_m27_s02_t003_finished_goods_release_gate_db.py (fmcg_m27_s02_t003_633a3a86958743078768)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 19.42s
+== tests/test_m27_s02_t004_dispatch_gate_db.py (fmcg_m27_s02_t004_943d280ebb534985a477)
+.                                                                        [100%]
+1 passed in 5.86s
+== tests/test_m27_s03_t001_hold_quarantine_db.py (fmcg_m27_s03_t001_9492fc88267e4d3fb87f)
+.                                                                        [100%]
+1 passed in 5.73s
+== tests/test_m27_s03_t002_waiver_approval_db.py (fmcg_m27_s03_t002_b75b73e22094447ea270)
+.                                                                        [100%]
+1 passed in 6.75s
+== tests/test_m27_s03_t003_ncr_capa_db.py (fmcg_m27_s03_t003_0a0e4f2000af4fdb8fd2)
+.                                                                        [100%]
+1 passed in 6.60s
+== tests/test_m27_s03_t004_gate_audit_db.py (fmcg_m27_s03_t004_1f72a0a0ee424015bcc4)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 7 warnings in 7.00s
+== tests/test_m27_s04_t002_cross_module_blocking_db.py (fmcg_m27_s04_t002_0fc171dc37e34e4dae1a)
+.                                                                        [100%]
+1 passed in 6.37s
+== tests/test_m31_s02_t002_event_schema_governance_db.py (fmcg_m31_s02_t002_270d05b044e14512a608)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 1 skipped, 75 warnings in 19.95s
+== tests/test_m31_s02_t003_event_idempotency_db.py (fmcg_m31_s02_t003_897365d7eff040b28d56)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 75 warnings in 23.54s
+== tests/test_m31_s02_t004_transactional_outbox_db.py (fmcg_m31_s02_t004_400012ea68624052b647)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 20.64s
+== tests/test_m31_s03_t003_dead_letter_replay_db.py (fmcg_m31_s03_t003_e3dd5336e3da4e12bb035c3b)
+...                                                                      [100%]
+3 passed in 6.77s
+== tests/test_m31_s03_t004_webhook_secret_rotation_db.py (fmcg_m31_s03_t004_9cd271409fb74eebb1503053)
+..                                                                       [100%]
+2 passed in 6.99s
+== tests/test_m31_s04_t003_failure_replay_idempotency_db.py (fmcg_m31_s04_t003_945cd225421342e7a81637ee)
+..                                                                       [100%]
+2 passed in 10.11s
+== tests/test_m34_s02_t004_contract_consumption.py (fmcg_m34_s02_t004_6e632c5fe6a049f299d8073f)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 7.99s
+== tests/test_m34_s03_t004_supplier_capa_db.py (fmcg_m34_s03_t004_9461e99d0d454b74abc6a149)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 7 warnings in 7.33s
+== tests/test_m34_s04_t001_invoice_match_db.py (fmcg_m34_s04_t001_41002c5d7f7244d48bb01339)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 15 warnings in 8.85s
+== tests/test_m34_s04_t002_tolerance_exception_db.py (fmcg_m34_s04_t002_7a7e292efa9d4ab68eda2fda)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 passed, 18 warnings in 11.27s
+== tests/test_m34_s04_t003_landed_cost_linkage_db.py (fmcg_m34_s04_t003_2e1b9c423e48470c980f57ca)
+.....                                                                    [100%]
+5 passed in 10.71s
+== tests/test_m34_s04_t004_purchase_invoice_posting_db.py (fmcg_m34_s04_t004_aa9c005817ba4466b72e31be)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 12 warnings in 12.51s
+== tests/test_m34_s05_t003_three_way_finance_workflow_db.py (fmcg_m34_s05_t003_0bf28927b6a0494e85691267)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 78 warnings in 27.30s
+== tests/test_m35_s06_t003_receive_to_dispatch_db.py (fmcg_m35_s06_t003_4fcc79e131504f9f93ecbb48)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 25 warnings in 12.17s
+== tests/test_m36_s02_t005_campaigns_db.py (fmcg_m36_s02_e0c2d2f7f58e49a7a11de9b7)
+ss                                                                       [100%]
+2 skipped in 4.22s
+== tests/test_m36_s03_customer_timeline_db.py (fmcg_m36_s03_25324b8079d046d39ba03edf)
+.                                                                        [100%]
+1 passed in 7.97s
+== tests/test_m36_s05_t001_attribution_db.py (fmcg_m36_s05_t001_10aa383dfef14500a15047da)
+.                                                                        [100%]
+1 passed in 7.12s
+== tests/test_m36_s05_t005_abm_db.py (fmcg_m36_s05_t005_3fde0e424a7741a1888941b7)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 7.07s
+== tests/test_m38_s01_distributor_portal_db.py (fmcg_m38_s01_95ec5232ac5941568d36f8f6)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 114 warnings in 36.71s
+== tests/test_m38_s02_field_app_db.py (fmcg_m38_s02_17517b7a91684287affda2d7)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 77 warnings in 26.48s
+== tests/test_m38_s06_scan_pick_putaway_db.py (fmcg_m38_s06_3dbdddd3e0e1413290fe555e)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 75 warnings in 32.79s
+== tests/test_m39_invoicing_db.py (fmcg_m39_inv_fc52d940eece4e66a20fbf39)
+......                                                                   [100%]
+6 passed in 11.78s
+== tests/test_m39_screen_endpoints_db.py (fmcg_m39_s01_13c63c77ec7e4c31ac97900d)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 34.13s
+== tests/test_m40_s01_t001_feedback_loyalty_db.py (fmcg_m40_s01_t001_9efb413764d44a62acd63e5e)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 5 warnings in 7.53s
+== tests/test_m41_s01_db.py (fmcg_m41_s01_12df7feda0044c1e99f992bf)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 16 warnings in 11.38s
+== tests/test_m43_s01_t007_quotas_db.py (fmcg_test_m43_s01_t007_quotas_3c33bf756a6a47ecaf5c21fc)
+ERROR tests/test_m43_s01_t007_quotas_db.py::test_attainment_currency_and_categories
+1 error in 8.29s
+== tests/test_m44_s01_t006_t008_social.py (fmcg_test_m44_s01_t006_t008_s_02603e1e541445d293eed343)
+......                                                                   [100%]
+6 passed in 7.89s
+== tests/test_m44_s01_t013_messaging.py (pcc_fb7dff5b92e549ec849f2d6e)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 75 warnings in 25.89s
+== tests/test_m45_s01_t004_t006_customer_intel.py (fmcg_test_m45_s01_t004_t006_c_28eb9586eb384204a64f02a5)
+.....                                                                    [100%]
+5 passed in 7.91s
+== tests/test_m45_s01_t007_service_agent.py (fmcg_test_m45_s01_t007_servic_dcfa5c37cc784bcf86081a83)
+..                                                                       [100%]
+2 passed in 6.91s
+== tests/test_m45_s01_t008_t009_agents.py (fmcg_test_m45_s01_t008_t009_a_aeee15c9e29d4c39a207b033)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 13 warnings in 7.98s
+== tests/test_m45_s01_t010_dedupe_merge.py (fmcg_test_m45_s01_t010_dedupe_733b52d8604a452e905d7741)
+...                                                                      [100%]
+3 passed in 7.83s
+== tests/test_m45_s01_t011_data_sync.py (fmcg_test_m45_s01_t011_data_s_3505f8d1fc914d3486a2e5c3)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 75 warnings in 25.81s
+== tests/test_m45_s01_t012_t022_tokens_addin_mcp.py (fmcg_test_m45_s01_t012_t022_t_6baa1798a9bf4104afa0b8f4)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3 passed, 76 warnings in 24.35s
+== tests/test_m45_s01_t013_sales_docs.py (fmcg_test_m45_s01_t013_sales__a18e475f405c4c638bcb6723)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 28.53s
+== tests/test_m45_s01_t014_cpq.py (fmcg_test_m45_s01_t014_cpq_f0df7a8ca4924a51a26c0e71)
+FAILED tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle - AttributeError: '...
+1 failed, 1 passed, 75 warnings in 28.18s
+== tests/test_m45_s01_t017_sensitive.py (fmcg_test_m45_s01_t017_sensit_a9be2441604c4c62a9ba8569)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 79 warnings in 37.63s
+== tests/test_m45_s01_t021_payment_links.py (fmcg_test_m45_s01_t021_paymen_4b57ea50c2fd45629ab5291e)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 37.89s
+== tests/test_m46_s01_t008_carryovers.py (fmcg_test_m46_s01_t008_carryo_39824b75a42a41daa3b05c21)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 9 warnings in 9.96s
+== tests/test_m47_s01_t002_integrated_flow.py (fmcg_test_m47_s01_t002_integr_9b743358973f49ac96f2f29d)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 102 warnings in 60.76s (0:01:00)
+== tests/test_m47_s01_t003_audit_fixes.py (fmcg_test_m47_s01_t003_audit__2b536148695247bba4756c95)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 80 warnings in 41.50s
+== tests/test_m47_s01_t005_followups.py (fmcg_test_m47_s01_t005_follow_420ee05e8fe54553a76984f7)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 75 warnings in 36.49s
+== tests/test_m47_s01_t005_review_fixes.py (sim_3e9d69a1295849a7a16370ef)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 77 warnings in 42.79s
+== tests/test_m47_s01_t008_automation_data.py (fmcg_test_m47_s01_t008_automa_9818e1e669684335b3e38245)
+.........                                                                [100%]
+9 passed in 14.59s
+== tests/test_m47_s01_t009_sales_depth.py (fmcg_test_m47_s01_t009_sales__6243ba49e07d4c6096684462)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 81 warnings in 70.30s (0:01:10)
+== tests/test_m47_s01_t010_platform_depth.py (fmcg_test_m47_s01_t010_platfo_e9d8fef1e1ce465ba57276ab)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 79 warnings in 51.86s
+== tests/test_m48_s01_t005_social_publish_state.py (fmcg_test_m48_s01_t005_social_2bf3439379724a8da0671ab4)
+...........                                                              [100%]
+11 passed in 23.25s
+== tests/test_m48_s01_t009_esign_providers.py (fmcg_test_m48_s01_t009_esign__92c833c8cc7e42a3903dc077)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 77 warnings in 86.07s (0:01:26)
+== tests/test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py (fmcg_test_m48_s01_t018_t019_t_b7660ed0312e4ee98c9f0f1f)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 76 warnings in 45.12s
+== tests/test_m48_s01_t024_field_persona.py (fmcg_test_m48_s01_t024_field__f065a9919cf340f5869b4f0e)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 86 warnings in 49.89s
+== tests/test_m49_s01_t004_contact_center.py (declinedba95fe574e99467dbd5966c1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 27 warnings in 48.80s
+== tests/test_m50_s01_t005_service_agent.py (fmcg_test_m50_s01_t005_servic_31a4590ec13947b2916a97d0)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 75 warnings in 80.17s (0:01:20)
+== tests/test_m50_s01_t009_common_data_sync.py (fmcg_test_m50_s01_t009_common_4d2b8de2b57f4e57ab39d8a3)
+.........                                                                [100%]
+9 passed in 16.36s
+== tests/test_m50_s01_t013_review_fixes.py (fmcg_test_m50_s01_t013_review_cf5aee6958b6488d9183ffcf)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 9 warnings in 22.63s
+== tests/test_m52_auth_snapshot.py (fmcg_test_m52_auth_snapshot_9f7dd2de0d694e69996d9d2b)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 75 warnings in 39.02s
+== tests/test_m52_re22_flutterwave.py (completedb52a5afd167448dfb307548d)
+FAILED tests/test_m52_re22_flutterwave.py::test_public_card_checkout_starts_flutterwave_when_it_is_the_configured_provider
+5 failed, 3 passed in 7.87s
+== tests/test_m52_re22_mpesa_reversal.py (fmcg_test_m52_re22_mpesa_reve_57f4a7af208b4dae9089f8ac)
+...                                                                      [100%]
+3 passed in 8.49s
+== tests/test_m52_rf_lg3_collection_self_confirm.py (fmcg_test_m52_rf_lg3_collecti_84160ee8695044089e48cfc2)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 26.12s
+== tests/test_m52_rf_mk1_campaign_chain.py (fmcg_test_m52_rf_mk1_campaign_2ea4233707404185be8d4a21)
+.                                                                        [100%]
+1 passed in 8.81s
+== tests/test_m52_s01_t003_followups_db.py (fmcg_test_m52_s01_t003_follow_59e4432d94214a7c84c96527)
+...........                                                              [100%]
+11 passed in 28.85s
+== tests/test_m52_s01_t003_job_claims.py (fmcg_test_m52_s01_t003_job_cl_077d0841cc274df0be475520)
+......                                                                   [100%]
+6 passed in 8.70s
+== tests/test_m52_s01_t013_integrated_regression.py (fmcg_test_m52_s01_t013_integr_2533d26a65804725b6c3bca9)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 89 warnings in 41.11s
+== tests/test_m52_s01_t016_fifo_cogs_returns_db.py (fmcg_test_m52_s01_t016_fifo_c_5111a3698d4548179c9f2672)
+....                                                                     [100%]
+4 passed in 9.19s
+== tests/test_m52_s01_t016_mpesa_so_db.py (fmcg_test_m52_s01_t016_mpesa__b5dc802fe9c14d7f95c12687)
+.......                                                                  [100%]
+7 passed in 8.56s
+== tests/test_m52_s01_t016_review_fixes_db.py (fmcg_test_m52_s01_t016_review_1c1c5371d6f241df81fa2c53)
+..............                                                           [100%]
+14 passed in 24.12s
+== tests/test_m52_s01_t017_tenancy_db.py (fmcg_test_m52_s01_t017_tenanc_01a99af2506e4af0aef3093b)
+FAILED tests/test_m52_s01_t017_tenancy_db.py::test_migration_from_a_populated_0087_backfills_to_the_default_company_and_loses_nothing
+1 failed, 44 passed, 83 warnings in 250.69s (0:04:10)
+== tests/test_m52_sales_summary_set_based.py (fmcg_test_m52_sales_summary_s_57b87fd05dc843e39b66ff18)
+.                                                                        [100%]
+1 passed in 9.70s
+== tests/test_m57_business_events.py (fmcg_test_m57_business_events_787fdc6ba6244cc2b175b02f)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 33.73s
+== tests/test_m57_mpesa_callback_checks.py (fmcg_test_m57_mpesa_callback__17665cd98b27487b96104fe8)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 3 warnings in 8.83s
+== tests/test_m57_stock_movement_reversal.py (fmcg_test_m57_stock_movement__74b712518902490d82758a77)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 38.77s
+
+## reruns with detail
+== tests/test_m20_s01_t001_v03_mps_remediation.py (fmcg_m20_t57_2789f5cacfe54ebe865a)
+......                                                                   [100%]
+6 passed in 10.30s
+== tests/test_m20_v03_acceptance.py (fmcg_m20_t57_6e3b0e5b760a48468d93)
+    class ReportFilterOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m20_v03_acceptance.py::test_postgres_whatif_http_permissions_scope_lifecycle_and_comparison
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRequestRead(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 75 warnings in 64.43s (0:01:04)
+== tests/test_m43_s01_t007_quotas_db.py (fmcg_test_m43_s01_t007_quotas_30415086e6f641a9b9ceb198)
+E                                                                        [100%]
+=================================== ERRORS ====================================
+__________ ERROR at setup of test_attainment_currency_and_categories __________
+
+    @pytest.fixture
+    async def world():
+        from app.db.session import AsyncSessionLocal
+        from app.models.crm import CRMRecord, CRMRecordType, CRMStatus, SalesQuota
+        from app.models.master import Product
+        from app.models.sales import Customer, SalesOrder, SOLine, SOStatus
+        from app.models.user import User
+        async with AsyncSessionLocal() as db:
+            rep = User(id=uuid.uuid4(), email=f"rep-{uuid.uuid4().hex[:6]}@povu-demo.test", username=f"syn-{uuid.uuid4().hex[:12]}", hashed_password="x",
+                       full_name="Synthetic Rep", is_active=True)
+            db.add(rep)
+>           cust = (await db.execute(select(Customer).limit(1))).scalar_one()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_m43_s01_t007_quotas_db.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\result.py:1469: in scalar_one
+    return self._only_one_row(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.result.ChunkedIteratorResult object at 0x00000235D87AD450>
+raise_for_second_row = True, raise_for_none = True, scalar = True
+
+    def _only_one_row(
+        self,
+        raise_for_second_row: bool,
+        raise_for_none: bool,
+        scalar: bool,
+    ) -> Optional[_R]:
+        onerow = self._fetchone_impl
+    
+        row: Optional[_InterimRowType[Any]] = onerow(hard_close=True)
+        if row is None:
+            if raise_for_none:
+>               raise exc.NoResultFound(
+                    "No row was found when one was required"
+                )
+E               sqlalchemy.exc.NoResultFound: No row was found when one was required
+
+C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\result.py:760: NoResultFound
+=========================== short test summary info ===========================
+ERROR tests/test_m43_s01_t007_quotas_db.py::test_attainment_currency_and_categories
+1 error in 13.23s
+== tests/test_m45_s01_t014_cpq.py (fmcg_test_m45_s01_t014_cpq_cb57e91e3d33407b973084e9)
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRequestRead(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_m45_s01_t014_cpq.py::test_cpq_lifecycle - AttributeError: '...
+1 failed, 1 passed, 75 warnings in 32.58s
+== tests/test_m52_re22_flutterwave.py (completedda7f7bde7a254dfb85ba9b66)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_m52_re22_flutterwave.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+total = '5000.00', credit_limit = '8000', allow_partial = True, currency = 'KES'
+
+    async def _world(total="5000.00", credit_limit="8000", allow_partial=True, currency="KES"):
+        """Customer + issued invoice with its receivables journal, ledger rules for bank receipts, people, a payment link."""
+        from app.db.session import AsyncSessionLocal, engine
+        from app.models.finance import AccountingPeriod, AccountingPostingRule, AccountType, ChartOfAccount, PeriodStatus
+        from app.models.sales import Customer, CustomerChannel, Invoice, InvoiceStatus, SalesOrder
+        from app.services import payment_link_service as pls
+        from app.services import sales_service as ss
+>       assert engine.url.port == 25432 and engine.url.host == "127.0.0.1", "only the disposable gate database"
+E       AssertionError: only the disposable gate database
+E       assert (36432 == 25432)
+E        +  where 36432 = postgresql+asyncpg://postgres@127.0.0.1:36432/completedda7f7bde7a254dfb85ba9b66.port
+E        +    where postgresql+asyncpg://postgres@127.0.0.1:36432/completedda7f7bde7a254dfb85ba9b66 = <sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x0000026266A8E410>.url
+
+tests\test_m48_s01_t010_card_payments.py:141: AssertionError
+_ test_public_card_checkout_starts_flutterwave_when_it_is_the_configured_provider _
+
+sim = <fastapi.applications.FastAPI object at 0x000002626744DF70>
+
+    @DB
+    @pytest.mark.asyncio
+    async def test_public_card_checkout_starts_flutterwave_when_it_is_the_configured_provider(sim):
+        from app.api.v1.endpoints import payment_links as pl
+        from app.db.session import AsyncSessionLocal
+        from tests.test_m48_s01_t010_card_payments import _world
+>       w = await _world()
+            ^^^^^^^^^^^^^^
+
+tests\test_m52_re22_flutterwave.py:290: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+total = '5000.00', credit_limit = '8000', allow_partial = True, currency = 'KES'
+
+    async def _world(total="5000.00", credit_limit="8000", allow_partial=True, currency="KES"):
+        """Customer + issued invoice with its receivables journal, ledger rules for bank receipts, people, a payment link."""
+        from app.db.session import AsyncSessionLocal, engine
+        from app.models.finance import AccountingPeriod, AccountingPostingRule, AccountType, ChartOfAccount, PeriodStatus
+        from app.models.sales import Customer, CustomerChannel, Invoice, InvoiceStatus, SalesOrder
+        from app.services import payment_link_service as pls
+        from app.services import sales_service as ss
+>       assert engine.url.port == 25432 and engine.url.host == "127.0.0.1", "only the disposable gate database"
+E       AssertionError: only the disposable gate database
+E       assert (36432 == 25432)
+E        +  where 36432 = postgresql+asyncpg://postgres@127.0.0.1:36432/completedda7f7bde7a254dfb85ba9b66.port
+E        +    where postgresql+asyncpg://postgres@127.0.0.1:36432/completedda7f7bde7a254dfb85ba9b66 = <sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x0000026266A8E410>.url
+
+tests\test_m48_s01_t010_card_payments.py:141: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m52_re22_flutterwave.py::test_success_pending_late_callback_decline_each_reconcile_once
+FAILED tests/test_m52_re22_flutterwave.py::test_webhook_verifies_hash_replays_and_late_delivery_settle_once
+FAILED tests/test_m52_re22_flutterwave.py::test_refund_two_people_reverses_once
+FAILED tests/test_m52_re22_flutterwave.py::test_kes_and_usd_order_to_cash_settle_in_their_own_currency
+FAILED tests/test_m52_re22_flutterwave.py::test_public_card_checkout_starts_flutterwave_when_it_is_the_configured_provider
+5 failed, 3 passed in 9.51s
+
+## tenancy round trip after the 0096 fix
+== tests/test_m52_s01_t017_tenancy_db.py (fmcg_test_m52_s01_t017_tenanc_00ab25d049c947ae83a5bc54)
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TankOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CardOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[customers]
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRequestRead(BaseModel):
+
+tests/test_m52_s01_t017_tenancy_db.py::test_user_of_a_sees_only_a_and_user_of_b_only_b[journal_entries]
+  C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\type_adapter.py:607: UserWarning: Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `decimal` - serialized value may not be as expected [field_name='total_debit', input_value=0, input_type=int])
+    PydanticSerializationUnexpectedValue(Expected `decimal` - serialized value may not be as expected [field_name='total_credit', input_value=0, input_type=int])
+    return self.serializer.to_python(
+
+tests/test_m52_s01_t017_tenancy_db.py::test_search_and_export_and_report_stay_inside_the_active_company
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\api\v1\endpoints\audit.py:180: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    filename = f"audit_export_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}.csv"
+
+tests/test_m52_s01_t017_tenancy_db.py::test_r2_impersonation_stays_inside_the_actors_companies_and_ceiling
+tests/test_m52_s01_t017_tenancy_db.py::test_r2_impersonation_stays_inside_the_actors_companies_and_ceiling
+tests/test_m52_s01_t017_tenancy_db.py::test_t018_impersonation_session_is_pinned_to_its_company
+  C:\Users\sekip\Desktop\fmcg-erp-system\.claude\worktrees\agent-a03eee759939f1466\backend\app\services\impersonation_service.py:97: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    channel=NotificationChannel.IN_APP, status=NotificationStatus.SENT, sent_at=datetime.utcnow(),
+
+tests/test_m52_s01_t017_tenancy_db.py::test_r2_impersonation_stays_inside_the_actors_companies_and_ceiling
+tests/test_m52_s01_t017_tenancy_db.py::test_r2_impersonation_stays_inside_the_actors_companies_and_ceiling
+tests/test_m52_s01_t017_tenancy_db.py::test_t018_impersonation_session_is_pinned_to_its_company
+  C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\schema.py:3624: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+45 passed, 83 warnings in 247.88s (0:04:07)
+
+## final reruns (reversal, business events, m34 teardown)
+== tests/test_m57_stock_movement_reversal.py (fmcg_test_m57_stock_movement__53abf5704a6a4a9c9311e270)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 75 warnings in 33.18s
+== tests/test_m57_business_events.py (fmcg_test_m57_business_events_2e41d0a1427e484e8c751fa1)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 75 warnings in 32.31s
+== tests/test_m34_s02_t004_contract_consumption.py (fmcg_m34_s02_t004_df57dae3f7a745cb86bcb04c)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 9.45s
+
+## no-DB suite
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2346 passed, 962 skipped, 10 deselected, 10137 warnings in 228.96s (0:03:48)

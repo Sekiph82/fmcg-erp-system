@@ -2,7 +2,7 @@ from __future__ import annotations
 import uuid
 from enum import Enum as PyEnum
 from sqlalchemy import (
-    Column, String, Boolean, Integer, DateTime, Text, ForeignKey, Enum, UniqueConstraint, CheckConstraint, func,
+    Column, String, Boolean, Integer, DateTime, Text, ForeignKey, Enum, UniqueConstraint, CheckConstraint, func, BigInteger, text,
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import relationship
@@ -101,7 +101,8 @@ class EventLog(Base, TimestampMixin):
     payload = Column(JSONB, nullable=False, default=dict)
     actor_id = Column(String(100), nullable=True)                   # user who triggered
     partition_key = Column(String(100), nullable=True, index=True)  # for ordering guarantees
-    sequence_no = Column(Integer, nullable=True)
+    # M57.S01.T012: filled from the webhook_event_log_seq sequence on insert (monotonic, insert-ordered; S03.T001 adds the commit-safe cursor)
+    sequence_no = Column(BigInteger, nullable=True, server_default=text("nextval('webhook_event_log_seq')"), index=True)
     idempotency_key = Column(String(255), nullable=True)
     idempotency_fingerprint = Column(String(64), nullable=True)
 

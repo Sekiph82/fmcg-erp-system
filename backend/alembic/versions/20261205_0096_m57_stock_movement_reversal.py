@@ -33,10 +33,15 @@ CREATE TRIGGER trg_stock_movements_immutable BEFORE UPDATE OR DELETE ON stock_mo
 
 
 def upgrade() -> None:
-    op.add_column("stock_movements", sa.Column("reversal_of_id", postgresql.UUID(as_uuid=True), nullable=True))
+    # idempotent: the tenancy round-trip test (m52 t017) replays this migration on a database that went down to 0087 and back
+    op.execute("ALTER TABLE stock_movements ADD COLUMN IF NOT EXISTS reversal_of_id uuid")
+    op.execute("ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS fk_stock_movements_reversal_of_id")
     op.create_foreign_key("fk_stock_movements_reversal_of_id", "stock_movements", "stock_movements",
                           ["reversal_of_id"], ["id"], ondelete="RESTRICT")
+    op.execute("ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS uq_stock_movements_reversal_of_id")
+    op.execute("DROP INDEX IF EXISTS uq_stock_movements_reversal_of_id")
     op.create_unique_constraint("uq_stock_movements_reversal_of_id", "stock_movements", ["reversal_of_id"])
+    op.execute("DROP TRIGGER IF EXISTS trg_stock_movements_immutable ON stock_movements")
     for statement in _GUARD.split("---"):   # asyncpg runs one statement per call
         op.execute(statement)
 
@@ -44,6 +49,7 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.execute("DROP TRIGGER IF EXISTS trg_stock_movements_immutable ON stock_movements")
     op.execute("DROP FUNCTION IF EXISTS stock_movements_immutable()")
-    op.drop_constraint("uq_stock_movements_reversal_of_id", "stock_movements", type_="unique")
-    op.drop_constraint("fk_stock_movements_reversal_of_id", "stock_movements", type_="foreignkey")
-    op.drop_column("stock_movements", "reversal_of_id")
+    op.execute("ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS uq_stock_movements_reversal_of_id")
+    op.execute("DROP INDEX IF EXISTS uq_stock_movements_reversal_of_id")
+    op.execute("ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS fk_stock_movements_reversal_of_id")
+    op.execute("ALTER TABLE stock_movements DROP COLUMN IF EXISTS reversal_of_id")
