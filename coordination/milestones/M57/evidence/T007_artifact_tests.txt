@@ -1,0 +1,29 @@
+# M57.S03.T007 tests. FormuLab/PackLab clients and the IdP are MOCKS (service-account token from a generated key).
+# Found and fixed while testing: the upload handler answered 500 (file handle shadowed the out() helper).
+
+## own test (own disposable PostgreSQL m57c-pg:37432)
+== tests/test_m57_artifact_storage.py (eco_ed2be171bc604cce8a51b630)
+.                                                                        [100%]
+1 passed in 20.58s
+
+## storage / portal / route guard / authz / tenancy DB files, then packaging + formula import + identity (one DB per file)
+[1/7] PASS             test_document_storage_pipeline.py: 18 passed in 8.71s
+[2/7] PASS             test_m38_s01_distributor_portal_db.py: 6 passed, 114 warnings in 38.94s
+[3/7] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 36.76s
+[4/7] PASS             test_m51_s01_t010_storage.py: 4 passed, 1 skipped in 13.43s
+[5/7] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.54s
+[6/7] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 33.97s
+[7/7] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 194.53s (0:03:14)
+TOTAL files=7 PASS=7
+1 passed in 23.62s
+1 passed in 24.75s
+2 passed in 23.31s
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider) incl. public-route allowlist scanners
+2401 passed, 980 skipped in 202.51s (0:03:22)
+
+## frontend: only backend_messages.json (9 refusal texts EN/SW/TR)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0

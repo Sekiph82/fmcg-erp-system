@@ -277,6 +277,7 @@ from app.models.api_portal import ApiClientApplication, ApiKey, ApiKeyUsageLog, 
 from app.models.ecosystem_identity import IdentityDevice, IdentityLink, ServiceAccount  # noqa: F401  M57.S03.T003
 from app.models.ecosystem_imports import FormulaReleaseImport  # noqa: F401  M57.S03.T005
 from app.models.ecosystem_packaging import PackagingSpec  # noqa: F401  M57.S03.T006
+from app.models.ecosystem_artifacts import EcosystemArtifact  # noqa: F401  M57.S03.T007
 
 # ── Machine + Operator Intelligence ──────────────────────────────────────────
 from app.models.machine_operator import (

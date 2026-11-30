@@ -5,13 +5,15 @@ the request runs inside that account's company.
 """
 from __future__ import annotations
 
-from fastapi import APIRouter, Body, Depends, Response
+import uuid
+
+from fastapi import APIRouter, Body, Depends, HTTPException, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
 from app.services.ecosystem_identity import require_service_scope
 
-public = APIRouter()   # nothing is public here
+public = APIRouter()   # only the signed artifact download (the HMAC link is the credential)
 router = APIRouter()
 
 
@@ -37,3 +39,41 @@ async def import_packaging_release(response: Response, doc: dict = Body(...), db
     if not created:
         response.status_code = 200
     return out
+
+
+@router.post("/artifacts/upload-requests", status_code=201)
+async def artifact_upload_request(doc: dict = Body(...), db: AsyncSession = Depends(get_db),
+                                  p=Depends(require_service_scope("artifacts.write"))):
+    """M57.S03.T007: contract artifact_upload_request -> artifact_upload_grant (single-use signed URL, or already_stored)."""
+    from app.services.ecosystem_artifacts import request_upload
+    grant = await request_upload(db, doc, p.service)
+    await db.commit()
+    return grant
+
+
+@router.put("/artifacts/upload/{artifact_id}")
+async def artifact_upload(artifact_id: uuid.UUID, request: Request, exp: str = "", sig: str = "",
+                          db: AsyncSession = Depends(get_db), p=Depends(require_service_scope("artifacts.write"))):
+    """M57.S03.T007: the bytes for a granted artifact; exact size, SHA-256 and type are checked before it is stored."""
+    from app.services import ecosystem_artifacts as art
+    art.check_signature("upload", artifact_id, exp, sig)
+    out = await art.receive_upload(db, artifact_id, request.stream())
+    await db.commit()
+    return out
+
+
+@public.get("/artifacts/download/{artifact_id}")
+async def artifact_download(artifact_id: uuid.UUID, exp: str = "", sig: str = "", db: AsyncSession = Depends(get_db)):
+    """M57.S03.T007: short-lived signed download (issued to signed-in staff by /packaging-specs/artifacts/{id}/download-url).
+    Always an attachment, never rendered by the ERP origin."""
+    from fastapi.responses import FileResponse
+
+    from app.models.ecosystem_artifacts import EcosystemArtifact
+    from app.services import ecosystem_artifacts as art
+    art.check_signature("download", artifact_id, exp, sig)
+    a = await db.get(EcosystemArtifact, artifact_id)
+    if a is None:
+        raise HTTPException(404, detail="Artifact not found")
+    return FileResponse(art.path_of(a), media_type=a.media_type, filename=a.file_name, content_disposition_type="attachment",
+                        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store",
+                                 "Content-Security-Policy": "default-src 'none'; sandbox"})

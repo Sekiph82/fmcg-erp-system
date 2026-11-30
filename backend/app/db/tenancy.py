@@ -89,6 +89,7 @@ RESOLVER_KEYS = (
     ("van_mpesa_payments", "checkout_request_id"), ("mpesa_transactions", "mpesa_request_id"),
     ("whatsapp_configs", "webhook_verify_token"), ("whatsapp_configs", "business_phone_id"), ("call_logs", "provider_session_id"),
     ("portal_users", "email"), ("portal_users", "id"), ("sp_users", "email"), ("sp_users", "id"), ("iot_devices", "device_code"),
+    ("ecosystem_artifacts", "id"),   # M57.S03.T007 signed artifact download
 )
 
 # Tables the application role may only READ (M52.S01.T018 R1): it must not extend the resolver allow-list or touch the schema version / audit log.

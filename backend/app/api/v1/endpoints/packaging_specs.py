@@ -44,6 +44,18 @@ async def list_specs(db: AsyncSession = Depends(get_db)):
     return [svc.out(s) for s in rows]
 
 
+@router.get("/artifacts/{artifact_id}/download-url", dependencies=[Depends(require_permission("quality", "view"))])
+async def artifact_download_url(artifact_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    """M57.S03.T007: a 5-minute signed download link for a stored engineering artifact (drawing, dieline, 3D model)."""
+    from app.models.ecosystem_artifacts import EcosystemArtifact
+    from app.services import ecosystem_artifacts as art
+    a = await db.get(EcosystemArtifact, artifact_id)
+    if a is None or a.status != "READY":
+        raise HTTPException(404, detail="Artifact not found")
+    url, exp = art.signed_url("download", a.id, int(art._cfg("ECOSYSTEM_DOWNLOAD_TTL_SECONDS", 300)))
+    return {**art.out(a), "url": url, "expires_at": exp.isoformat()}
+
+
 @router.get("/{spec_id}", dependencies=[Depends(require_permission("quality", "view"))])
 async def get_spec(spec_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     s = await _spec(db, spec_id)

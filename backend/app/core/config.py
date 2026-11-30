@@ -111,6 +111,10 @@ class Settings(BaseSettings):
     # remain quarantined until a configured malware scanner reports CLEAN.
     DOCUMENT_STORAGE_PROVIDER: str = "local"
     DOCUMENT_STORAGE_PATH: str = "data/documents"
+    # M57.S03.T007 content-addressed engineering artifacts (FormuLab/PackLab); signed links point at the public https base URL
+    ECOSYSTEM_ARTIFACT_PATH: str = "data/ecosystem_artifacts"
+    ECOSYSTEM_PUBLIC_BASE_URL: str = "https://erp.povu.example"
+    ECOSYSTEM_ARTIFACT_MAX_BYTES: int = 200 * 1024 * 1024
     DOCUMENT_MAX_UPLOAD_BYTES: int = 26_214_400  # 25 MiB
     MEDIA_STORAGE_PATH: str = "data/media"           # M46 CMS video/audio (local)
     SLACK_SIGNING_SECRET: str = ""                    # M47 Slack interactive approvals (NOT_CONFIGURED when empty)
