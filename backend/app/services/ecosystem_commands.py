@@ -1,0 +1,185 @@
+"""M57.S03.T002 command API for the FormuLab/PackLab servers (contract `command` -> `command_result`).
+
+POST /api/v1/sync/commands, service account scope commands.write, own company only.
+1. The payload must be a valid contract `command` (422 validation_failed) for the account's company (403 forbidden).
+2. Idempotency per company and key: same key + same canonical payload = the stored result again; same key + different payload =
+   409 idempotency_conflict. Every outcome (applied, pending_approval, rejected) is stored, so a replay never runs twice.
+3. Re-authorization on receipt (queued offline commands too): issued_by.user_id is an IdP subject linked to an active ERP user who
+   holds the type's ERP right now (stock -> inventory.create/edit, imports -> recipe.create / quality.create, proposals ->
+   procurement.create / bom.create / products.edit); otherwise rejected forbidden. The service account alone never authorizes.
+4. expected_version (required with target.id): compared with the record's change-feed version; stale -> 409 version_conflict with
+   current_version.
+5. Stock only through movement, count and correction commands (products; ERP ledger rules apply: no negative stock, reversal
+   rules). Imports reuse the S03.T005/T006 import paths (DRAFT). Proposals (supplier_price.propose, bom.propose_draft,
+   crosswalk.link) are queued as pending_approval for ERP staff: a command never changes master data or releases anything itself.
+6. Dead letter: an unexpected failure is stored as rejected internal_error (retryable) and recorded in the reliability console.
+"""
+from __future__ import annotations
+
+import uuid
+from decimal import Decimal
+
+from fastapi import HTTPException
+from sqlalchemy import select, text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.services.ecosystem_contract import canonical_sha256, validate
+
+RIGHTS = {"stock.movement": "inventory.create", "stock.count": "inventory.edit", "stock.correction": "inventory.edit",
+          "recipe.import_formula_release": "recipe.create", "packaging_spec.import_release": "quality.create",
+          "supplier_price.propose": "procurement.create", "bom.propose_draft": "bom.create", "crosswalk.link": "products.edit"}
+PROPOSALS = {"supplier_price.propose", "bom.propose_draft", "crosswalk.link"}
+
+
+class CommandError(Exception):
+    def __init__(self, status: int, code: str, detail: str, retryable: bool = False, current_version: int | None = None):
+        super().__init__(detail)
+        self.status, self.code, self.detail, self.retryable, self.current_version = status, code, detail, retryable, current_version
+
+    def envelope(self, correlation_id: str) -> dict:
+        out = {"error": self.detail, "code": self.code, "detail": self.detail, "retryable": self.retryable,
+               "correlation_id": correlation_id}
+        if self.current_version is not None:
+            out["current_version"] = self.current_version
+        return out
+
+
+def _refusal(exc: HTTPException) -> str:
+    d = exc.detail
+    if isinstance(d, dict):
+        return str(d.get("message") or d.get("detail") or d.get("error") or d)
+    return str(d)
+
+
+async def _actor_user(db: AsyncSession, subject: str):
+    """The active ERP user behind the IdP subject, with roles loaded for the permission check (None if not linked)."""
+    from sqlalchemy.orm import selectinload
+
+    from app.models.ecosystem_identity import IdentityLink
+    from app.models.role import Role
+    from app.models.user import User
+    from app.services.ecosystem_identity import _issuer
+    link = (await db.execute(select(IdentityLink).where(IdentityLink.issuer == await _issuer(db),
+                                                        IdentityLink.subject == subject))).scalar_one_or_none()
+    if link is None:
+        return None
+    user = (await db.execute(select(User).where(User.id == link.user_id)
+                             .options(selectinload(User.roles).selectinload(Role.permissions),
+                                      selectinload(User.access_scopes)))).scalar_one_or_none()
+    return user if user is not None and user.is_active else None
+
+
+async def current_version(db: AsyncSession, company_id, record_id) -> int:
+    return (await db.execute(text("SELECT COALESCE(max(version), 0) FROM sync_change_events WHERE company_id = :c AND record_id = :r "
+                                  "AND sequence IS NOT NULL"), {"c": company_id, "r": record_id})).scalar()
+
+
+async def _stock(db: AsyncSession, cmd: dict, user_id) -> dict:
+    """stock.movement / stock.count / stock.correction on the ERP ledger (products)."""
+    from app.models.inventory import Stock
+    from app.models.master import Product, Warehouse
+    from app.schemas.inventory import StockEntryRequest, StockIssueRequest
+    from app.services import inventory_service as inv
+    p = cmd["payload"]
+    try:
+        validate("stock_movement_payload", p)
+    except HTTPException as exc:
+        raise CommandError(422, "validation_failed", "The stock payload does not match the integration contract.") from exc
+    ref = f"CMD-{cmd['command_id'][:8]}"
+    if cmd["type"] == "stock.correction":
+        if not p.get("reverses_movement_id"):
+            raise CommandError(422, "validation_failed", "A correction names the movement it reverses (reverses_movement_id).")
+        mv = await inv.reverse_movement_record(db, uuid.UUID(p["reverses_movement_id"]), user_id)
+        return {"entity": "stock_balance", "record_id": str(mv.id)}
+    item, wh = await db.get(Product, uuid.UUID(p["item"]["id"])), await db.get(Warehouse, uuid.UUID(p["warehouse"]["id"]))
+    if wh is None or wh.code != p["warehouse"]["code"]:
+        raise CommandError(422, "validation_failed", "Unknown warehouse (ERP id and code must both match).")
+    if item is None or item.sku != p["item"]["code"]:
+        raise CommandError(422, "validation_failed", "Stock commands move ERP products (id and SKU must both match); materials are "
+                                                     "received and issued through ERP goods receipt and production.")
+    qty = Decimal(p["quantity"]["value"])
+    if cmd["type"] == "stock.count":
+        stock = (await db.execute(select(Stock).where(Stock.warehouse_id == wh.id, Stock.product_id == item.id,
+                                                      Stock.lot_id.is_(None)))).scalar_one_or_none()
+        if stock is None:
+            mv = await inv.stock_entry(db, StockEntryRequest(product_id=item.id, warehouse_id=wh.id, quantity=qty, reference=ref,
+                                                             notes=f"count: {p['reason']}"), user_id)
+        else:
+            mv = await inv.adjust_stock_record(db, stock.id, qty, p["reason"], ref, user_id)
+        return {"entity": "stock_balance", "record_id": str(mv.id)}
+    if p.get("direction") not in ("in", "out"):
+        raise CommandError(422, "validation_failed", "A stock movement needs direction in or out.")
+    req = dict(product_id=item.id, warehouse_id=wh.id, quantity=qty, lot_number=p.get("lot_no"), reference=ref, notes=p["reason"],
+               idempotency_key=cmd["idempotency_key"][:64])
+    mv = await (inv.stock_entry(db, StockEntryRequest(**req), user_id) if p["direction"] == "in"
+                else inv.stock_issue(db, StockIssueRequest(**req), user_id))
+    return {"entity": "stock_balance", "record_id": str(mv.id)}
+
+
+async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
+    t = cmd["type"]
+    if t in PROPOSALS:
+        return {"status": "pending_approval", "approval_request_id": cmd["command_id"]}
+    if t.startswith("stock."):
+        return {"status": "applied", **await _stock(db, cmd, user_id)}
+    if t == "recipe.import_formula_release":
+        from app.services.formula_import import import_release
+        out, _ = await import_release(db, cmd["payload"], service)
+        return {"status": "applied", "entity": "recipe", "record_id": out["recipe_id"]}
+    from app.services.packaging_import import import_release
+    out, _ = await import_release(db, cmd["payload"], service)
+    return {"status": "applied", "entity": "packaging_spec_release", "record_id": out["id"]}
+
+
+async def handle(db: AsyncSession, doc: dict, service) -> tuple[dict, bool]:
+    """(command_result, replayed). Raises CommandError for refusals before acceptance (nothing stored)."""
+    from app.core.access_control import has_permission
+    from app.models.ecosystem_sync import SyncCommand
+    try:
+        validate("command", doc)
+    except HTTPException as exc:
+        raise CommandError(422, "validation_failed", "The command does not match the integration contract.") from exc
+    if uuid.UUID(doc["company_id"]) != service.company_id:
+        raise CommandError(403, "forbidden", "The command names another company than this service account.")
+    digest = canonical_sha256({k: v for k, v in doc.items() if k != "issued_at"})
+    prior = (await db.execute(select(SyncCommand).where(SyncCommand.idempotency_key == doc["idempotency_key"],
+                                                        text("company_id = :c").bindparams(c=service.company_id)))
+             ).scalar_one_or_none()
+    if prior is not None:
+        if prior.payload_sha256 != digest:
+            raise CommandError(409, "idempotency_conflict", "This idempotency key was already used with a different command.")
+        return prior.result, True
+    target = doc.get("target") or {}
+    if target.get("id"):
+        have = await current_version(db, service.company_id, uuid.UUID(target["id"]))
+        if have != doc["expected_version"]:
+            raise CommandError(409, "version_conflict", "The record changed since the client read it.", current_version=have)
+
+    result = {"command_id": doc["command_id"]}
+    user = await _actor_user(db, doc["issued_by"]["user_id"])
+    try:
+        if user is None:
+            raise CommandError(403, "forbidden", "The issuing person is not an IdP identity linked to an active ERP user.")
+        if not has_permission(user, RIGHTS[doc["type"]]):
+            raise CommandError(403, "forbidden", f"The issuing person lacks the ERP right {RIGHTS[doc['type']]}.")
+        async with db.begin_nested():
+            result.update(await _apply(db, doc, service, user.id))
+    except CommandError as exc:
+        result.update(status="rejected", error=exc.envelope(doc["command_id"]))
+    except HTTPException as exc:      # an ERP rule refused it (stock below zero, reversal rule, import refusal, ...)
+        code = "version_conflict" if exc.status_code == 409 else "forbidden" if exc.status_code == 403 else "validation_failed"
+        result.update(status="rejected", error=CommandError(exc.status_code, code, _refusal(exc)).envelope(doc["command_id"]))
+    except Exception as exc:          # dead letter: stored, retryable, visible in the reliability console
+        from app.services import reliability_service as rel
+        result.update(status="rejected", error=CommandError(500, "internal_error", "The command could not be applied.",
+                                                            retryable=True).envelope(doc["command_id"]))
+        await rel.record_isolated("ecosystem_command", f"cmd:{doc['command_id']}", kind="FAILED", provider=service.app,
+                                  reference_type="sync_command", reference_id=doc["command_id"], error=str(exc)[:500],
+                                  error_code="internal_error")
+    validate("command_result", result)
+    db.add(SyncCommand(id=uuid.UUID(doc["command_id"]), idempotency_key=doc["idempotency_key"], payload_sha256=digest, type=doc["type"],
+                       status=result["status"], service_account_id=service.id, issued_by_subject=doc["issued_by"]["user_id"],
+                       target_id=uuid.UUID(target["id"]) if target.get("id") else None,
+                       payload=doc["payload"], result=result))
+    await db.flush()
+    return result, False

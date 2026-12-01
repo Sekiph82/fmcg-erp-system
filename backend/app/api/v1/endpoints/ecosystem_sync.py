@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Body, Depends, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
@@ -29,6 +29,26 @@ async def _feed_call(fn, *args):
         return JSONResponse(status_code=exc.status_code, content={
             "error": exc.detail, "code": exc.code, "detail": exc.detail, "retryable": False,
             "correlation_id": correlation.get_id() or str(uuid.uuid4())})
+
+
+@router.post("/commands")
+async def submit_command(response: Response, doc: dict = Body(...), db: AsyncSession = Depends(get_db),
+                         p=Depends(require_service_scope("commands.write"))):
+    """M57.S03.T002 contract command -> command_result (200 applied / pending_approval / rejected, stored and replayed per
+    idempotency key). Refusals before acceptance answer the contract error envelope: 422 validation_failed, 403 forbidden,
+    409 idempotency_conflict, 409 version_conflict (with current_version)."""
+    from fastapi.responses import JSONResponse
+
+    from app.core import correlation
+    from app.services.ecosystem_commands import CommandError, handle
+    try:
+        result, replayed = await handle(db, doc, p.service)
+    except CommandError as exc:
+        await db.rollback()
+        return JSONResponse(status_code=exc.status, content=exc.envelope(correlation.get_id() or str(uuid.uuid4())))
+    await db.commit()
+    response.headers["Idempotent-Replay"] = "true" if replayed else "false"
+    return result
 
 
 @router.get("/feed")

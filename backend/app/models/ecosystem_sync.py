@@ -24,6 +24,27 @@ class SyncChangeEvent(Base):
     committed_at = Column(DateTime(timezone=True), nullable=True)
 
 
+class SyncCommand(Base):
+    """M57.S03.T002: every accepted command and its outcome (idempotency per company and key; the outcome is replayed)."""
+    __tablename__ = "sync_commands"
+    __table_args__ = (UniqueConstraint("idempotency_key", name="uq_sync_commands_idempotency_key"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True)                # the contract command_id
+    idempotency_key = Column(String(128), nullable=False)
+    payload_sha256 = Column(String(64), nullable=False)
+    type = Column(String(40), nullable=False)
+    status = Column(String(20), nullable=False)                      # applied | pending_approval | rejected
+    service_account_id = Column(UUID(as_uuid=True), nullable=False)
+    issued_by_subject = Column(String(255), nullable=False)
+    target_id = Column(UUID(as_uuid=True), nullable=True)            # contract target.id (the record a proposal changes)
+    payload = Column(JSONB, nullable=False)
+    result = Column(JSONB, nullable=False)
+    received_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    decision = Column(String(10), nullable=True)                     # approved | rejected (staff decision on a proposal)
+    decided_by = Column(UUID(as_uuid=True), nullable=True)
+    decided_at = Column(DateTime(timezone=True), nullable=True)
+
+
 class SyncSnapshot(Base):
     """A consistent snapshot handed to a client at one sequence (pages are rebuilt from the event log as of that sequence)."""
     __tablename__ = "sync_snapshots"

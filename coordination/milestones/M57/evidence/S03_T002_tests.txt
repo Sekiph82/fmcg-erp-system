@@ -1,0 +1,40 @@
+# M57.S03.T002 command API tests (template at head 20261217_0108)
+
+## own/M57 DB files (ECO_DB=1, own disposable PostgreSQL 16 m57d-pg:37532, one DB per file from template m57d_tmpl)
+== tests/test_m57_commands.py (eco_58b3bd11570047e58c7e1ada)
+1 passed in 26.52s
+== tests/test_m57_change_feed.py (eco_d3ab60f01820493a86b3fc9b)
+2 passed in 25.30s
+== tests/test_m57_formula_release_import.py (eco_0228d6ac5f3d413ba70fa807)
+1 passed in 27.14s
+== tests/test_m57_packaging_release_import.py (eco_a6316dded81246ec85e33c4f)
+1 passed in 25.94s
+== tests/test_m57_review_fixes.py (eco_ed1cd91f0318406380e33d42)
+2 passed in 24.71s
+== tests/test_m57_identity_bearer.py (eco_e4af630c8a994134887f0454)
+3 passed in 26.36s
+== tests/test_m57_stock_movement_reversal.py (eco_741308807f524fed9c77be12)
+2 passed in 26.18s
+== tests/test_m57_stock_semantics.py (eco_c203212ebea74d79ab5e2489)
+2 passed in 24.18s
+== tests/test_m57_contract_v1.py (eco_b52386a7a5c047d0ad3e406e)
+35 passed in 0.89s
+
+## touched-module DB files (M48 runner copy pointed at the own container)
+[1/7] PASS             test_m05_s03_t002_transaction_integrity_db.py: 7 passed, 11 warnings in 9.97s
+[2/7] PASS             test_m05_s03_t003_stock_concurrency_db.py: 5 passed, 12 warnings in 8.70s
+[3/7] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 26.78s
+[4/7] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.08s
+[5/7] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed in 108.64s (0:01:48)
+[6/7] PASS             test_m52_s01_t003_closeout_db.py: 7 passed in 14.46s
+[7/7] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 239.95s (0:03:59)
+TOTAL files=7 PASS=7
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2404 passed, 987 skipped, 20137 warnings in 177.71s (0:02:57)
+
+## after the run: sync_commands gained target_id and decision (used by S03.T004 staff decisions) before commit; migration 0108 downgrade/upgrade roundtrip on the template, then rerun:
+== tests/test_m57_commands.py
+1 passed (eco_t002b)
+
+Clients/IdP are MOCKS (mock-IdP client-credentials tokens, contract command documents); every command_result and error envelope is validated against contract 1.2.1.
