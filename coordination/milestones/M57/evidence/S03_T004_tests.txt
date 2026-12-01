@@ -1,0 +1,32 @@
+# M57.S03.T004 crosswalks + staff decisions on proposals (template at head 20261218_0109)
+
+## own/M57 DB files (ECO_DB=1, own disposable PostgreSQL 16 m57d-pg:37532, one DB per file from template m57d_tmpl)
+== tests/test_m57_crosswalks.py (eco_ea865b59f82746cbb3ec01d3)
+1 passed in 21.26s
+== tests/test_m57_commands.py (eco_260ddccb37324b428b92c51c)
+1 passed in 21.13s
+== tests/test_m57_change_feed.py (eco_b1b8775cfff54d21ba5ec8fe)
+2 passed in 21.15s
+== tests/test_m57_supplier_price_revisions.py (eco_30a14471761a48b0a843a396)
+2 passed in 29.18s
+== tests/test_m57_identity_bearer.py (eco_fb8c8cc8573a428081f2f35f)
+3 passed in 24.58s
+== tests/test_m57_contract_v1.py (eco_725ecfef326d4b9cbeb27394)
+35 passed in 0.80s
+
+## touched-module DB files (M48 runner copy pointed at the own container)
+[1/7] PASS             test_m03_master_lifecycle.py: 5 passed, 1 warning in 6.21s
+[2/7] PASS             test_m34_s02_t002_bpa_price_breaks.py: 3 passed in 6.15s
+[3/7] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 26.31s
+[4/7] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.06s
+[5/7] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed in 102.76s (0:01:42)
+[6/7] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 33.11s
+[7/7] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 207.89s (0:03:27)
+TOTAL files=7 PASS=7
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2404 passed, 988 skipped, 20137 warnings in 169.45s (0:02:49)
+
+## migration 0109 downgrade/upgrade roundtrip on the template: clean.
+
+Specialists and IdP are MOCKS (mock-IdP client-credentials tokens, contract command/crosswalk documents).

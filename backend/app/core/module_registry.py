@@ -550,6 +550,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="ecosystem_identity", route_prefix="/identity", import_path="app.api.v1.endpoints.ecosystem_identity", tags=('identity',)),  # M57.S03.T003
     # M57.S03.T005+: FormuLab/PackLab servers, service-account Bearer only (no staff session): an external realm
     EndpointRouteDefinition(key="ecosystem_imports", route_prefix="/ecosystem", import_path="app.api.v1.endpoints.ecosystem_imports", tags=('ecosystem',), external_realm=True),
+    EndpointRouteDefinition(key="ecosystem_proposals", route_prefix="/ecosystem-proposals", import_path="app.api.v1.endpoints.ecosystem_proposals", tags=('ecosystem',)),  # M57.S03.T004 staff decisions
     EndpointRouteDefinition(key="ecosystem_sync", route_prefix="/sync", import_path="app.api.v1.endpoints.ecosystem_sync", tags=('ecosystem',), external_realm=True),  # M57.S03.T001
     EndpointRouteDefinition(key="packaging_specs", route_prefix="/packaging-specs", import_path="app.api.v1.endpoints.packaging_specs", tags=('quality',)),  # M57.S03.T006 release gate
     EndpointRouteDefinition(key="payment_links", route_prefix="/payment-links", import_path="app.api.v1.endpoints.payment_links", tags=('sales',)),

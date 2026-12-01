@@ -278,7 +278,7 @@ from app.models.ecosystem_identity import IdentityDevice, IdentityLink, ServiceA
 from app.models.ecosystem_imports import FormulaReleaseImport  # noqa: F401  M57.S03.T005
 from app.models.ecosystem_packaging import PackagingSpec  # noqa: F401  M57.S03.T006
 from app.models.ecosystem_artifacts import EcosystemArtifact  # noqa: F401  M57.S03.T007
-from app.models.ecosystem_sync import SyncChangeEvent, SyncSnapshot  # noqa: F401  M57.S03.T001
+from app.models.ecosystem_sync import EcosystemCrosswalk, SyncChangeEvent, SyncCommand, SyncSnapshot  # noqa: F401  M57.S03.T001-T004
 
 # ── Machine + Operator Intelligence ──────────────────────────────────────────
 from app.models.machine_operator import (

@@ -53,3 +53,21 @@ class SyncSnapshot(Base):
     as_of_sequence = Column(BigInteger, nullable=False)
     expires_at = Column(DateTime(timezone=True), nullable=False)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class EcosystemCrosswalk(Base):
+    """M57.S03.T004: explicit mapping ERP record (UUID + code) <-> FormuLab/PackLab id. Never derived from names; created only by an
+    ERP decision on a crosswalk.link proposal (four-eyes) and published in the change feed as entity `crosswalk`."""
+    __tablename__ = "ecosystem_crosswalks"
+    __table_args__ = (UniqueConstraint("system", "entity", "external_id", name="uq_ecosystem_crosswalks_external"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True)
+    entity = Column(String(30), nullable=False)
+    erp_id = Column(UUID(as_uuid=True), nullable=False)
+    erp_code = Column(String(100), nullable=False)
+    system = Column(String(20), nullable=False)
+    external_id = Column(String(200), nullable=False)
+    status = Column(String(10), nullable=False, default="active")      # active | retired | conflict
+    linked_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    linked_by = Column(UUID(as_uuid=True), nullable=True)
+    command_id = Column(UUID(as_uuid=True), nullable=True)

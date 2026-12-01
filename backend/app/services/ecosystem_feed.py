@@ -26,7 +26,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 
-FEED_ENTITIES = ("product", "material", "packaging_item", "supplier", "supplier_price", "warehouse", "fx_rate")
+FEED_ENTITIES = ("product", "material", "packaging_item", "supplier", "supplier_price", "warehouse", "fx_rate", "crosswalk")
 PAGE_MAX, SNAPSHOT_PAGE = 1000, 500
 
 
