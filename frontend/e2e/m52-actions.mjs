@@ -394,6 +394,14 @@ class Run {
         const hit = arr.find((it) => JSON.stringify(it).toLowerCase().includes(this.x(c).toLowerCase()));
         if (!hit?.id) throw new Error(`apiFind ${a}: nothing in GET ${this.x(b)} contains "${this.x(c)}"`); this.kept[a] = hit.id; this.L(`found ${a} "${this.x(c)}" in GET ${this.x(b)}`); return;
       }
+      case "rowLacks": {   // the row that holds marker a is listed and has NO control b (a right the backend withholds for this record)
+        const rx = new RegExp(esc(this.x(a)), "i");
+        const row = p.locator("tr, li, [role=row], article").filter({ hasText: rx }).last();
+        await row.waitFor({ state: "visible", timeout: 12000 }).catch(() => {});
+        if (!(await row.count())) throw new Error(`no list row containing "${this.x(a)}"`);
+        if (await this.firstVisible(row.locator("button, a").filter({ hasText: this.rx(b) }))) throw new Error(`the row "${this.x(a)}" offers "${b}"`);
+        this.L(`row "${this.x(a)}" has no "${b}"`); return;
+      }
       case "rowOpen": {   // click control b inside the row that holds the marker a when it opens a dialog (no request): e.g. a row's Delete before its confirmation
         const rx = new RegExp(esc(this.x(a)), "i");
         const row = p.locator("tr, li, [role=row], article").filter({ hasText: rx }).filter({ has: p.locator("button, a") }).last();
@@ -708,14 +716,13 @@ flow("VO-PD", "stock", "Product deleted (deactivated) from its list row after co
 ], { personas: ["owner", "coo"], setup: [["apiKeep", "pd", "POST /api/v1/products", { sku: "M52-P-{u}", name: "M52 {u} POVU floor cleaner 1L", category: "HOUSEHOLD" }]] });
 const MV_SETUP = [PROD, ["apiFind", "wh", "/api/v1/warehouses?limit=200", "M52-WH-1"],
   ["apiKeep", "mv", "POST /api/v1/inventory/stock/entry", { product_id: "{k:prod}", warehouse_id: "{k:wh}", quantity: 5, reference: "M52-MV-{u}", notes: "M52 {u} receipt to reverse" }]];
-flow("VO-MV", "stock", "Stock movement deleted and its stock reversed", [
-  ["goto", "/dashboard/inventory?tab=movements"], ["rowOpen", "M52-MV-{u}", "Delete"], ["submit", "Delete & Reverse", { expect: "DELETE /api/v1/inventory/movements/" }],
-  ["api", "GET", "/api/v1/inventory/movements?limit=200", { absent: "{k:mv}" }],
+flow("VO-MV", "stock", "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed", [
+  ["goto", "/dashboard/inventory?tab=movements"], ["rowOpen", "M52-MV-{u}", "Reverse"], ["submit", "Post Reversal", { expect: "POST /api/v1/inventory/movements/[^/]+/reverse" }],
+  ["expectLast", "{k:mv}"], ["keep", "rev"], ["api", "GET", "/api/v1/inventory/movements?limit=200", { contains: "{k:rev}" }],   // the reversal row names the original and is in the ledger
 ], { personas: ["owner", "coo"], setup: MV_SETUP });
-flow("VO-MV", "stock", "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays", [   // the operator holds stock_movement.delete, but its scope row on the main warehouse has can_delete=false
-  ["goto", "/dashboard/inventory?tab=movements"], ["rowOpen", "M52-MV-{u}", "Delete"], ["submit", "Delete & Reverse", { expect: "DELETE /api/v1/inventory/movements/", allowStatus: [403] }],
-  ["expectText", "Permission denied"], ["api", "GET", "/api/v1/inventory/movements?limit=200", { contains: "{k:mv}" }],
-], { personas: ["warehouse_operator"], setup: MV_SETUP, allow: ["^403 DELETE /api/v1/inventory/movements/", "^console \\[MutationCache\\] AxiosError"] });
+flow("VO-MV", "stock", "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)", [
+  ["goto", "/dashboard/inventory?tab=movements"], ["rowLacks", "M52-MV-{u}", "Reverse"],
+], { personas: ["warehouse_operator"], setup: MV_SETUP });
 flow("VO-SU", "proc", "Supplier deleted (deactivated) from its list row after confirmation", [
   ["goto", "/dashboard/suppliers"], ["rowOpen", "{u}", "Delete"], ["submit", "Delete", { expect: "DELETE /api/v1/suppliers/" }],
   ["api", "GET", "/api/v1/suppliers/{k:su}", { contains: "\"is_active\":false" }],
@@ -781,20 +788,20 @@ flow("VO-BA", "mfg", "BOM archived after the browser confirmation", [
 flow("VO-BAI", "mfg", "BOM AI review run from the BOM page; its recommendations are listed", [
   ["goto", "/dashboard/bom/{k:bom}"], ["act", "Run AI", { expect: "POST /api/v1/bom/[^/]+/run-ai" }],
   ["api", "GET", "/api/v1/bom/{k:bom}/ai-recommendations", { status: 200 }],
-], { personas: ["owner", "coo"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM for AI" }],
+], { personas: ["owner", "coo", "admin"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM for AI" }],
   ["api", "POST", "/api/v1/bom/{k:bom}/lines", { status: 201, body: { line_no: 1, item_name: "M52 {u} SLES", required_qty: 120 } }]] });
 flow("VO-MP", "mfg", "Maintenance predictions generated; the list answers", [
   ["goto", "/dashboard/maintenance?tab=predictive"], ["act", "Generate Predictions", { expect: "POST /api/v1/maintenance/predictions/generate" }],
   ["api", "GET", "/api/v1/maintenance/predictions", { status: 200 }],
-], { personas: ["owner", "coo", "factory_manager"] });
+], { personas: ["owner", "coo", "factory_manager", "admin"] });
 flow("VO-TS", "mkt", "Trade spend approved on its page", [
   ["goto", "/dashboard/marketing/trade-spend/{k:ts}"], ["act", "Approve", { expect: "POST /api/v1/marketing/trade-spend/[^/]+/approve" }],
   ["api", "GET", "/api/v1/marketing/trade-spend/{k:ts}", { contains: "APPROVED" }],
-], { personas: ["owner", "cmo", "marketing_manager", "trade_marketing_manager"], setup: [["apiKeep", "ts", "POST /api/v1/marketing/trade-spend", { spend_type: "SHELF_PLACEMENT", amount: 1500, spend_date: "{yr}-{mo}-05", notes: "M52 {u} POVU shelf display" }]] });
+], { personas: ["owner", "cmo"], setup: [["apiKeep", "ts", "POST /api/v1/marketing/trade-spend", { spend_type: "SHELF_PLACEMENT", amount: 1500, spend_date: "{yr}-{mo}-05", notes: "M52 {u} POVU shelf display" }]] });
 flow("VO-BS", "mkt", "Brand spend approved on its page", [
   ["goto", "/dashboard/marketing/brand-spend/{k:bs}"], ["act", "Approve", { expect: "POST /api/v1/marketing/brand-spend/[^/]+/approve" }],
   ["api", "GET", "/api/v1/marketing/brand-spend/{k:bs}", { contains: "APPROVED" }],
-], { personas: ["owner", "cmo", "marketing_manager", "brand_manager"], setup: [["apiKeep", "bs", "POST /api/v1/marketing/brand-spend", { spend_category: "RADIO", amount: 2500, spend_date: "{yr}-{mo}-05", notes: "M52 {u} POVU radio spot" }]] });
+], { personas: ["owner", "cmo"], setup: [["apiKeep", "bs", "POST /api/v1/marketing/brand-spend", { spend_category: "RADIO", amount: 2500, spend_date: "{yr}-{mo}-05", notes: "M52 {u} POVU radio spot" }]] });
 flow("VO-IL", "mkt", "Influencer linked to a campaign from the influencer page", [
   ["goto", "/dashboard/marketing/influencers/{k:inf}"], ["click", "Campaigns"], ["click", "+ Link Campaign"], ["type", "Campaign", "M52"], ["pickFirstOption"],
   ["submit", "Add Link", { expect: "POST /api/v1/marketing/influencer-links" }], ["readback", { url: "/api/v1/marketing/influencers/{k:inf}/links", contains: "$id" }],
@@ -976,11 +983,11 @@ export async function runMode(mode, env) {
     const merged = {};
     for (const f of fs.readdirSync(path.join(outDir, "runs")).filter((x) => x.startsWith(mode + "-"))) Object.assign(merged, JSON.parse(fs.readFileSync(path.join(outDir, "runs", f), "utf8")));
     const byCat = {}; const idCat = Object.fromEntries(FLOWS.map((f) => [f.id, f.cat]));
-    for (const [k, v] of Object.entries(merged)) (byCat[idCat[k.split("|")[0]] || "other"] ||= {})[k] = v;
+    for (const [k, v] of Object.entries(merged)) { if (!idCat[k.split("|")[0]]) continue; (byCat[idCat[k.split("|")[0]]] ||= {})[k] = v; }   // cells of a flow (or persona variant) no longer defined are dropped
     for (const f of FLOWS) if (f.status === "ns") (byCat[f.cat] ||= {})[`${f.id}|*`] = { status: "NOT_SCRIPTED", reason: f.reason, flow: f.title };
     for (const f of FLOWS) if (f.status === "delegate") (byCat[f.cat] ||= {})[`${f.id}|*`] = { status: "DELEGATED", reason: `driven by social-ads-matrix.mjs --domain ${f.domain} against the provider simulators (its cells are in results/social_ads); not run by this mode`, flow: f.title };
     for (const [c, cells] of Object.entries(byCat)) fs.writeFileSync(path.join(outDir, `${mode === "a11y" ? "a11y_" : ""}${c}.json`), JSON.stringify({ category: CAT_NAMES[c] || c, updated: new Date().toISOString(), cells }, null, 1));
-    const tally = {}; for (const v of Object.values(merged)) tally[v.status] = (tally[v.status] || 0) + 1;
+    const tally = {}; for (const v of Object.values(byCat).flatMap((c) => Object.values(c)).filter((x) => !["NOT_SCRIPTED", "DELEGATED"].includes(x.status))) tally[v.status] = (tally[v.status] || 0) + 1;
     const summary = { mode, at: new Date().toISOString(), viewports: Object.fromEntries(env.VIEWPORTS.map((v) => [v, VPA[v]])), locales: env.LOCALES, cell_status: tally,
       flows_scripted: FLOWS.filter((f) => !f.status).map((f) => f.id), flows_delegated: FLOWS.filter((f) => f.status === "delegate").map((f) => f.id), flows_not_scripted: FLOWS.filter((f) => f.status === "ns").map((f) => ({ id: f.id, reason: f.reason })),
       delegated_results: ingestDelegates(env) };

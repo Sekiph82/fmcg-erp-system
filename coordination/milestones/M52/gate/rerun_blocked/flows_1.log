@@ -1,0 +1,258 @@
+{"flow":"VO-MV@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-RI@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-RO@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-BA@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-BAI@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-MP@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-BS@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IL@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRA@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-MV@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RI@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-BA@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-BAI@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-BS@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IL@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRA@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-MV@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-RA@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|mobile.en","status":"FAIL","reason":"POST /api/v1/npd-workflow/projects answered 500: {\"error\":\"internal_server_error\",\"code\":\"internal_server_error\",\"detail\":\"An unexpected err"}
+{"flow":"VO-RI@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-RO@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BA@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BAI@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-MP@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BS@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IL@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRC@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRA@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-MV@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RI@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RO@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-BA@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-BAI@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-MP@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-BS@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IL@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRA@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-MV@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RI@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BA@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BAI@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BS@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IL@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRA@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MV@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RO@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RI@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BA@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RO@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BAI@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BA@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MP@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BAI@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MP@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BS@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IL@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRA@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RO@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-BA@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-BAI@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BA@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BAI@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-MP@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BA@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BAI@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-MP@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-MV@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-BA@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BAI@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RO@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BA@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BAI@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MV@warehouse_operator|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-MP@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MV@warehouse_operator|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-MV@warehouse_operator|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-MV@warehouse_operator|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-MV@warehouse_operator|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-MV@warehouse_operator|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@admin|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@admin|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@admin|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-RA@admin|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@admin|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@quality_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@admin|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@quality_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@quality_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@quality_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-RA@quality_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@quality_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@production_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@quality_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-NPD@production_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RO@production_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-RA@production_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@production_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@production_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@production_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-NPD@production_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@production_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-RA@production_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@production_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-RA@production_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RO@production_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@production_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RO@production_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-RA@production_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@factory_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-NPD@production_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-RO@production_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@factory_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-MP@factory_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@factory_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-MP@factory_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-MP@factory_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-BS@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IL@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-BS@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IL@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-BS@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IL@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-BS@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-IL@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-BS@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IL@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@marketing_manager|desktop.en","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/3a8c8187-c679-4806-b696-b3d125424726/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-BS@marketing_manager|desktop.en","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/a7298e6a-9bdc-405e-bea3-57d677f40ef9/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@marketing_manager|desktop.sw","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/513790e6-1a70-4b42-b2a4-f9a8f225c9a1/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-BS@marketing_manager|desktop.sw","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/3bbabe48-3de3-4c7c-9809-c3642f427d49/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@marketing_manager|desktop.tr","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/e4b88c63-4139-4f59-a674-edbda2fd26fb/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-BS@marketing_manager|desktop.tr","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/3411c38c-cfd1-44a1-a6fb-311e197406a1/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@marketing_manager|mobile.en","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/0c6d3ab4-be49-4bdd-b7b0-0b7a40df37b8/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-BS@marketing_manager|mobile.en","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/22e65661-8cc6-4238-84eb-0ac59c3850fa/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@marketing_manager|mobile.sw","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/6ad27c10-f94c-4e0f-8577-0fd29fdaa2a9/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-BS@marketing_manager|mobile.sw","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/eb99df19-589e-491f-8ffd-76706dc31ce1/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@marketing_manager|mobile.tr","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/515a0f39-d60c-4339-a22b-28d7c10f2da0/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-BS@marketing_manager|mobile.tr","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/4651f991-16ab-404f-b29f-83d4a735636d/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@trade_marketing_manager|desktop.en","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/ed1abd9d-5fa8-4431-9466-e97c6dc5aaca/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@trade_marketing_manager|desktop.sw","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/1ac39000-eba2-4b1f-9e1a-57603234e97a/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@trade_marketing_manager|desktop.tr","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/f118dfbb-b0e9-4e24-84c4-73fc3ebb97ca/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@trade_marketing_manager|mobile.en","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/d9615999-d693-4f7f-a6b6-1a78c1912910/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@trade_marketing_manager|mobile.sw","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/c11aa63f-2b43-422d-a5db-c39251489d8b/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-TS@trade_marketing_manager|mobile.tr","status":"FAIL","reason":"POST /api/v1/marketing/trade-spend/b8aa4943-bf3d-447c-b6fc-89f93ab691ef/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-BS@brand_manager|desktop.en","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/1ca5468d-8b69-4437-ba4a-c2794e3e8118/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-IL@brand_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BS@brand_manager|desktop.sw","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/4b0f6c53-ccff-4bc2-b9bb-53db6dfe3ee7/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-IL@brand_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-BS@brand_manager|desktop.tr","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/98af2a66-ea43-4dd2-8aa4-bfd558547499/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-IL@brand_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-BS@brand_manager|mobile.en","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/dee1906a-b813-4b33-84fe-ab47c6a4b5ea/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-IL@brand_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BS@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-BS@brand_manager|mobile.sw","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/ae1edcf7-e34f-4e1d-baa0-4fbbe840f8fa/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-IL@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IL@brand_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-BS@brand_manager|mobile.tr","status":"FAIL","reason":"POST /api/v1/marketing/brand-spend/2ef640b8-e1f8-4d4d-bebe-a3b102506668/approve answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detai"}
+{"flow":"VO-IL@brand_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-IL@digital_marketing_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IL@digital_marketing_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-IL@digital_marketing_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-IL@digital_marketing_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-IL@digital_marketing_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@finance_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-IL@digital_marketing_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRA@finance_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRC@finance_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@finance_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRA@finance_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRA@finance_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@finance_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRC@finance_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRA@finance_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRA@finance_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@hr_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRA@hr_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRC@hr_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRA@hr_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@hr_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRA@hr_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@hr_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRA@hr_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRC@hr_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRA@hr_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@hr_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRA@hr_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@payroll_officer|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-PRC@payroll_officer|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@payroll_officer|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@payroll_officer|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-PRC@payroll_officer|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-PRC@payroll_officer|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRA@finance_manager|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":646,"FAIL":25,"BLOCKED":7}

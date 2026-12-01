@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-11-30T16:25:01.687Z",
+ "updated": "2026-12-01T00:55:40.276Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -42,7 +42,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 5245,
+   "ms": 3527,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -101,7 +101,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 8022,
+   "ms": 5228,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -160,7 +160,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 7463,
+   "ms": 4142,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -219,7 +219,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 5713,
+   "ms": 3113,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -278,7 +278,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 6321,
+   "ms": 3911,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -337,7 +337,7 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 7436,
+   "ms": 3932,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -356,12 +356,156 @@
    },
    "notes": []
   },
+  "VO-IN@crm_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 3618,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_crm_manager/desktop-en-before.jpg",
+    "after": "shots/VO-IN_crm_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@crm_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4697,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_crm_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-IN_crm_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@crm_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 5645,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_crm_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-IN_crm_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@crm_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4014,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_crm_manager/mobile-en-before.jpg",
+    "after": "shots/VO-IN_crm_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@crm_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4464,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_crm_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-IN_crm_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@crm_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4829,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_crm_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-IN_crm_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-IN@field_marketing_agent|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "field_marketing_agent",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 5752,
+   "ms": 3450,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -385,7 +529,7 @@
    "reason": "",
    "persona": "field_marketing_agent",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 8646,
+   "ms": 4343,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -409,7 +553,7 @@
    "reason": "",
    "persona": "field_marketing_agent",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 7665,
+   "ms": 4574,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -433,7 +577,7 @@
    "reason": "",
    "persona": "field_marketing_agent",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 5567,
+   "ms": 3814,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -457,7 +601,7 @@
    "reason": "",
    "persona": "field_marketing_agent",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 6910,
+   "ms": 4379,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -481,7 +625,7 @@
    "reason": "",
    "persona": "field_marketing_agent",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 6687,
+   "ms": 4592,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -693,7 +837,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 5385,
+   "ms": 3841,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -905,7 +1049,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 7708,
+   "ms": 4291,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -1117,7 +1261,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 7213,
+   "ms": 4281,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -1329,7 +1473,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 6262,
+   "ms": 4150,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -1541,7 +1685,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 8980,
+   "ms": 4223,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -1753,7 +1897,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 6965,
+   "ms": 4187,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -1772,12 +1916,300 @@
    },
    "notes": []
   },
+  "VO-IN@regional_sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 3901,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_regional_sales_manager/desktop-en-before.jpg",
+    "after": "shots/VO-IN_regional_sales_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@regional_sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4530,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_regional_sales_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-IN_regional_sales_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@regional_sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4626,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_regional_sales_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-IN_regional_sales_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@regional_sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 3720,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_regional_sales_manager/mobile-en-before.jpg",
+    "after": "shots/VO-IN_regional_sales_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@regional_sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4285,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_regional_sales_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-IN_regional_sales_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@regional_sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4764,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_regional_sales_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-IN_regional_sales_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4575,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_sales_manager/desktop-en-before.jpg",
+    "after": "shots/VO-IN_sales_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 5390,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_sales_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-IN_sales_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4713,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_sales_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-IN_sales_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4421,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_sales_manager/mobile-en-before.jpg",
+    "after": "shots/VO-IN_sales_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 4885,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"d316b3e5-340d-4f79-85ad-6fb3b0f54784\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_sales_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-IN_sales_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IN@sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "ms": 6262,
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
+    "3. last response has \"assignee_id\":\"{k:picked}\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b31077a1-8d7a-4b57-88e1-f110bc786d96\""
+   ],
+   "xhr": [
+    "200 PATCH /api/v1/crm/inbox/f18e70e4-6f5b-4450-b204-1216e59433c7"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IN_sales_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-IN_sales_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-IN@sso_user|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sso_user",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 5292,
+   "ms": 3956,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -1801,7 +2233,7 @@
    "reason": "",
    "persona": "sso_user",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 8074,
+   "ms": 4790,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -1825,7 +2257,7 @@
    "reason": "",
    "persona": "sso_user",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 9303,
+   "ms": 4766,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -1849,7 +2281,7 @@
    "reason": "",
    "persona": "sso_user",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 7755,
+   "ms": 3856,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",
@@ -1873,7 +2305,7 @@
    "reason": "",
    "persona": "sso_user",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 9166,
+   "ms": 4651,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = d316b3e5-340d-4f79-85ad-6fb3b0f54784",
@@ -1897,7 +2329,7 @@
    "reason": "",
    "persona": "sso_user",
    "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
-   "ms": 11819,
+   "ms": 5785,
    "click_log": [
     "1. open /dashboard/crm/inbox",
     "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b31077a1-8d7a-4b57-88e1-f110bc786d96",

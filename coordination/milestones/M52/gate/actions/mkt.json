@@ -1,7 +1,871 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-11-30T16:25:01.695Z",
+ "updated": "2026-12-01T00:55:40.275Z",
  "cells": {
+  "VO-IL@brand_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "brand_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3262,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 1c12479e-b715-402d-a00b-fe9729380a5a",
+    "2. open /dashboard/marketing/influencers/1c12479e-b715-402d-a00b-fe9729380a5a",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/1c12479e-b715-402d-a00b-fe9729380a5a/links contains \"b82faeb4-562c-4300-b93a-a3f4685d6321\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/1c12479e-b715-402d-a00b-fe9729380a5a/links",
+    "contains": "b82faeb4-562c-4300-b93a-a3f4685d6321",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_brand_manager/desktop-en-before.jpg",
+    "after": "shots/VO-IL_brand_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@brand_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "brand_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3328,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 6efc9ed2-1007-4f3a-af75-0d02108f0d8c",
+    "2. open /dashboard/marketing/influencers/6efc9ed2-1007-4f3a-af75-0d02108f0d8c",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/6efc9ed2-1007-4f3a-af75-0d02108f0d8c/links contains \"c43d5a34-1ed4-45ac-bd3b-7c8cb16d203d\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/6efc9ed2-1007-4f3a-af75-0d02108f0d8c/links",
+    "contains": "c43d5a34-1ed4-45ac-bd3b-7c8cb16d203d",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_brand_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-IL_brand_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@brand_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "brand_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3406,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 91c651d7-34c9-478b-b602-a17a046cf7f2",
+    "2. open /dashboard/marketing/influencers/91c651d7-34c9-478b-b602-a17a046cf7f2",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/91c651d7-34c9-478b-b602-a17a046cf7f2/links contains \"6839575a-1366-4a32-b725-bc480efea05f\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/91c651d7-34c9-478b-b602-a17a046cf7f2/links",
+    "contains": "6839575a-1366-4a32-b725-bc480efea05f",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_brand_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-IL_brand_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@brand_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "brand_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3615,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id dba95187-fbe4-4094-87f1-bff4ed31a7aa",
+    "2. open /dashboard/marketing/influencers/dba95187-fbe4-4094-87f1-bff4ed31a7aa",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/dba95187-fbe4-4094-87f1-bff4ed31a7aa/links contains \"760624e5-7ac4-4de4-902e-bcdfba58e39c\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/dba95187-fbe4-4094-87f1-bff4ed31a7aa/links",
+    "contains": "760624e5-7ac4-4de4-902e-bcdfba58e39c",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_brand_manager/mobile-en-before.jpg",
+    "after": "shots/VO-IL_brand_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@brand_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "brand_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3409,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ab7bd6cc-e47c-492a-8ca1-427ff6b528ee",
+    "2. open /dashboard/marketing/influencers/ab7bd6cc-e47c-492a-8ca1-427ff6b528ee",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/ab7bd6cc-e47c-492a-8ca1-427ff6b528ee/links contains \"4f2aebbb-01cf-46e7-a14b-035b0428d1f3\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/ab7bd6cc-e47c-492a-8ca1-427ff6b528ee/links",
+    "contains": "4f2aebbb-01cf-46e7-a14b-035b0428d1f3",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_brand_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-IL_brand_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@brand_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "brand_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3636,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id f45f991d-b27e-4455-9e07-dd6a95d3053a",
+    "2. open /dashboard/marketing/influencers/f45f991d-b27e-4455-9e07-dd6a95d3053a",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/f45f991d-b27e-4455-9e07-dd6a95d3053a/links contains \"8c1d6a4c-c077-49f2-9e9b-ed948232716d\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/f45f991d-b27e-4455-9e07-dd6a95d3053a/links",
+    "contains": "8c1d6a4c-c077-49f2-9e9b-ed948232716d",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_brand_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-IL_brand_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Trade spend approved on its page",
+   "ms": 2237,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id a517a2d0-a994-4304-bc59-f6be6d8797e5",
+    "2. open /dashboard/marketing/trade-spend/a517a2d0-a994-4304-bc59-f6be6d8797e5",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/a517a2d0-a994-4304-bc59-f6be6d8797e5 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/a517a2d0-a994-4304-bc59-f6be6d8797e5/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_cmo/desktop-en-before.jpg",
+    "after": "shots/VO-TS_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Brand spend approved on its page",
+   "ms": 1733,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id c6f15d01-5ac4-48b5-8e6a-5e54c04f6376",
+    "2. open /dashboard/marketing/brand-spend/c6f15d01-5ac4-48b5-8e6a-5e54c04f6376",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/c6f15d01-5ac4-48b5-8e6a-5e54c04f6376 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/c6f15d01-5ac4-48b5-8e6a-5e54c04f6376/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_cmo/desktop-en-before.jpg",
+    "after": "shots/VO-BS_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3248,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id abde66d3-b70a-4f21-8a35-3ee8502bdf8d",
+    "2. open /dashboard/marketing/influencers/abde66d3-b70a-4f21-8a35-3ee8502bdf8d",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/abde66d3-b70a-4f21-8a35-3ee8502bdf8d/links contains \"a4899fdc-c5ff-499b-9d11-56c53eaa787a\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/abde66d3-b70a-4f21-8a35-3ee8502bdf8d/links",
+    "contains": "a4899fdc-c5ff-499b-9d11-56c53eaa787a",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_cmo/desktop-en-before.jpg",
+    "after": "shots/VO-IL_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Trade spend approved on its page",
+   "ms": 3027,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 7cab7535-ba53-462b-b2c9-47f5bd2a7c76",
+    "2. open /dashboard/marketing/trade-spend/7cab7535-ba53-462b-b2c9-47f5bd2a7c76",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/7cab7535-ba53-462b-b2c9-47f5bd2a7c76 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/7cab7535-ba53-462b-b2c9-47f5bd2a7c76/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_cmo/desktop-sw-before.jpg",
+    "after": "shots/VO-TS_cmo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Brand spend approved on its page",
+   "ms": 1816,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 39805272-4859-4ef0-8a02-778149d38aee",
+    "2. open /dashboard/marketing/brand-spend/39805272-4859-4ef0-8a02-778149d38aee",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/39805272-4859-4ef0-8a02-778149d38aee -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/39805272-4859-4ef0-8a02-778149d38aee/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_cmo/desktop-sw-before.jpg",
+    "after": "shots/VO-BS_cmo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3202,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3",
+    "2. open /dashboard/marketing/influencers/c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3/links contains \"4920200c-1baf-455b-8ad5-44dfe572a81f\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3/links",
+    "contains": "4920200c-1baf-455b-8ad5-44dfe572a81f",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_cmo/desktop-sw-before.jpg",
+    "after": "shots/VO-IL_cmo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Trade spend approved on its page",
+   "ms": 2160,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 6b31942c-f7a4-4681-90ff-5cc6dc06bb5e",
+    "2. open /dashboard/marketing/trade-spend/6b31942c-f7a4-4681-90ff-5cc6dc06bb5e",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/6b31942c-f7a4-4681-90ff-5cc6dc06bb5e -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/6b31942c-f7a4-4681-90ff-5cc6dc06bb5e/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_cmo/desktop-tr-before.jpg",
+    "after": "shots/VO-TS_cmo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Brand spend approved on its page",
+   "ms": 1844,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1",
+    "2. open /dashboard/marketing/brand-spend/6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_cmo/desktop-tr-before.jpg",
+    "after": "shots/VO-BS_cmo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 2961,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ad7185f5-d2a0-40fd-a20c-138d9002603f",
+    "2. open /dashboard/marketing/influencers/ad7185f5-d2a0-40fd-a20c-138d9002603f",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/ad7185f5-d2a0-40fd-a20c-138d9002603f/links contains \"63463eb2-51f4-4d8e-8cf9-b33277b4778a\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/ad7185f5-d2a0-40fd-a20c-138d9002603f/links",
+    "contains": "63463eb2-51f4-4d8e-8cf9-b33277b4778a",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_cmo/desktop-tr-before.jpg",
+    "after": "shots/VO-IL_cmo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Trade spend approved on its page",
+   "ms": 2112,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id abcca70a-049b-4e96-b498-ca30c0fa9c7d",
+    "2. open /dashboard/marketing/trade-spend/abcca70a-049b-4e96-b498-ca30c0fa9c7d",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/abcca70a-049b-4e96-b498-ca30c0fa9c7d -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/abcca70a-049b-4e96-b498-ca30c0fa9c7d/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_cmo/mobile-en-before.jpg",
+    "after": "shots/VO-TS_cmo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Brand spend approved on its page",
+   "ms": 1783,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 8ba31f8e-530f-4760-b811-ee81a136278a",
+    "2. open /dashboard/marketing/brand-spend/8ba31f8e-530f-4760-b811-ee81a136278a",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/8ba31f8e-530f-4760-b811-ee81a136278a -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/8ba31f8e-530f-4760-b811-ee81a136278a/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_cmo/mobile-en-before.jpg",
+    "after": "shots/VO-BS_cmo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 2934,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24",
+    "2. open /dashboard/marketing/influencers/08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24/links contains \"0f316051-d7e7-4a7c-9f14-a7eb9bc0cced\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24/links",
+    "contains": "0f316051-d7e7-4a7c-9f14-a7eb9bc0cced",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_cmo/mobile-en-before.jpg",
+    "after": "shots/VO-IL_cmo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Trade spend approved on its page",
+   "ms": 2182,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 147ebf60-69a8-452e-b1ea-428fd1c76438",
+    "2. open /dashboard/marketing/trade-spend/147ebf60-69a8-452e-b1ea-428fd1c76438",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/147ebf60-69a8-452e-b1ea-428fd1c76438 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/147ebf60-69a8-452e-b1ea-428fd1c76438/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_cmo/mobile-sw-before.jpg",
+    "after": "shots/VO-TS_cmo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Brand spend approved on its page",
+   "ms": 1841,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 32de3a25-e638-49ac-a326-79574366787f",
+    "2. open /dashboard/marketing/brand-spend/32de3a25-e638-49ac-a326-79574366787f",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/32de3a25-e638-49ac-a326-79574366787f -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/32de3a25-e638-49ac-a326-79574366787f/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_cmo/mobile-sw-before.jpg",
+    "after": "shots/VO-BS_cmo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3072,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id d4a52e83-db94-4087-874c-abc600794528",
+    "2. open /dashboard/marketing/influencers/d4a52e83-db94-4087-874c-abc600794528",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/d4a52e83-db94-4087-874c-abc600794528/links contains \"cc4b2116-d0ed-4e5e-86bc-089d2828d1c5\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/d4a52e83-db94-4087-874c-abc600794528/links",
+    "contains": "cc4b2116-d0ed-4e5e-86bc-089d2828d1c5",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_cmo/mobile-sw-before.jpg",
+    "after": "shots/VO-IL_cmo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Trade spend approved on its page",
+   "ms": 1957,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id d507c48a-e4a2-49a4-90be-d881fec11f15",
+    "2. open /dashboard/marketing/trade-spend/d507c48a-e4a2-49a4-90be-d881fec11f15",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/d507c48a-e4a2-49a4-90be-d881fec11f15 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/d507c48a-e4a2-49a4-90be-d881fec11f15/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_cmo/mobile-tr-before.jpg",
+    "after": "shots/VO-TS_cmo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Brand spend approved on its page",
+   "ms": 1889,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 91fba6bb-5f7f-401f-ab5f-48713f53e6a0",
+    "2. open /dashboard/marketing/brand-spend/91fba6bb-5f7f-401f-ab5f-48713f53e6a0",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/91fba6bb-5f7f-401f-ab5f-48713f53e6a0 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/91fba6bb-5f7f-401f-ab5f-48713f53e6a0/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_cmo/mobile-tr-before.jpg",
+    "after": "shots/VO-BS_cmo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3227,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 132a6b91-3b34-4572-bbf8-4696c2b7f04a",
+    "2. open /dashboard/marketing/influencers/132a6b91-3b34-4572-bbf8-4696c2b7f04a",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/132a6b91-3b34-4572-bbf8-4696c2b7f04a/links contains \"b09d7674-c09f-4d53-b448-c984c7df08cc\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/132a6b91-3b34-4572-bbf8-4696c2b7f04a/links",
+    "contains": "b09d7674-c09f-4d53-b448-c984c7df08cc",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_cmo/mobile-tr-before.jpg",
+    "after": "shots/VO-IL_cmo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@digital_marketing_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3626,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 1a8c82b4-653b-489b-9b59-30d4c9ff6deb",
+    "2. open /dashboard/marketing/influencers/1a8c82b4-653b-489b-9b59-30d4c9ff6deb",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/1a8c82b4-653b-489b-9b59-30d4c9ff6deb/links contains \"0617e6e1-d55a-4a14-aabd-2441d8a7cdc6\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/1a8c82b4-653b-489b-9b59-30d4c9ff6deb/links",
+    "contains": "0617e6e1-d55a-4a14-aabd-2441d8a7cdc6",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_digital_marketing_manager/desktop-en-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@digital_marketing_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 4040,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 41f6a6e1-cfc5-405b-b8c5-4337eb19253f",
+    "2. open /dashboard/marketing/influencers/41f6a6e1-cfc5-405b-b8c5-4337eb19253f",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/41f6a6e1-cfc5-405b-b8c5-4337eb19253f/links contains \"68aed9c6-d6fd-4533-bba9-a6cb23c3e941\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/41f6a6e1-cfc5-405b-b8c5-4337eb19253f/links",
+    "contains": "68aed9c6-d6fd-4533-bba9-a6cb23c3e941",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_digital_marketing_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@digital_marketing_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3621,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id cd2308b9-332a-4b8b-8158-9d6b76edd731",
+    "2. open /dashboard/marketing/influencers/cd2308b9-332a-4b8b-8158-9d6b76edd731",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/cd2308b9-332a-4b8b-8158-9d6b76edd731/links contains \"077661fd-25de-488e-ad12-a34f5a280084\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/cd2308b9-332a-4b8b-8158-9d6b76edd731/links",
+    "contains": "077661fd-25de-488e-ad12-a34f5a280084",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_digital_marketing_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@digital_marketing_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3929,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 4f5d4bb2-534f-4980-812d-2207d07b980b",
+    "2. open /dashboard/marketing/influencers/4f5d4bb2-534f-4980-812d-2207d07b980b",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/4f5d4bb2-534f-4980-812d-2207d07b980b/links contains \"1cdee03e-b46a-40a2-b6e9-fa26c76d8970\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/4f5d4bb2-534f-4980-812d-2207d07b980b/links",
+    "contains": "1cdee03e-b46a-40a2-b6e9-fa26c76d8970",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_digital_marketing_manager/mobile-en-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@digital_marketing_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3681,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 9e4300bf-2675-47ce-9be9-d6553e86dc3d",
+    "2. open /dashboard/marketing/influencers/9e4300bf-2675-47ce-9be9-d6553e86dc3d",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/9e4300bf-2675-47ce-9be9-d6553e86dc3d/links contains \"1eab7aa8-13f5-47c3-bbeb-5edbeeaa75a1\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/9e4300bf-2675-47ce-9be9-d6553e86dc3d/links",
+    "contains": "1eab7aa8-13f5-47c3-bbeb-5edbeeaa75a1",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_digital_marketing_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 4462,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 353711a4-73bb-4b6f-9efc-74092bba6503",
+    "2. open /dashboard/marketing/influencers/353711a4-73bb-4b6f-9efc-74092bba6503",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/353711a4-73bb-4b6f-9efc-74092bba6503/links contains \"a33f7036-8f78-47a3-bf56-5c5ea8921407\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/353711a4-73bb-4b6f-9efc-74092bba6503/links",
+    "contains": "a33f7036-8f78-47a3-bf56-5c5ea8921407",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_digital_marketing_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "MK-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -86,6 +950,86 @@
    "shots": {
     "before": "shots/MK-C/desktop-en-before.jpg",
     "after": "shots/MK-C/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Trade spend approved on its page",
+   "ms": 1997,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 8b577c1e-6d9e-4ace-8297-04871216d612",
+    "2. open /dashboard/marketing/trade-spend/8b577c1e-6d9e-4ace-8297-04871216d612",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/8b577c1e-6d9e-4ace-8297-04871216d612 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/8b577c1e-6d9e-4ace-8297-04871216d612/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_owner/desktop-en-before.jpg",
+    "after": "shots/VO-TS_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Brand spend approved on its page",
+   "ms": 1803,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id c210861c-6e45-4739-b609-2608821ab9b6",
+    "2. open /dashboard/marketing/brand-spend/c210861c-6e45-4739-b609-2608821ab9b6",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/c210861c-6e45-4739-b609-2608821ab9b6 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/c210861c-6e45-4739-b609-2608821ab9b6/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_owner/desktop-en-before.jpg",
+    "after": "shots/VO-BS_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 4575,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 68f0f4d4-cf22-4875-bfa8-ce9cfb505c08",
+    "2. open /dashboard/marketing/influencers/68f0f4d4-cf22-4875-bfa8-ce9cfb505c08",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/68f0f4d4-cf22-4875-bfa8-ce9cfb505c08/links contains \"4bdca4c3-4b66-4435-a420-a71f726d9831\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/68f0f4d4-cf22-4875-bfa8-ce9cfb505c08/links",
+    "contains": "4bdca4c3-4b66-4435-a420-a71f726d9831",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_owner/desktop-en-before.jpg",
+    "after": "shots/VO-IL_owner/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -176,6 +1120,86 @@
    },
    "notes": []
   },
+  "VO-TS@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Trade spend approved on its page",
+   "ms": 1926,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id e949d1ed-d7ad-4f8f-8de5-b2e423897e88",
+    "2. open /dashboard/marketing/trade-spend/e949d1ed-d7ad-4f8f-8de5-b2e423897e88",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/e949d1ed-d7ad-4f8f-8de5-b2e423897e88 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/e949d1ed-d7ad-4f8f-8de5-b2e423897e88/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-TS_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Brand spend approved on its page",
+   "ms": 1911,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id d2f302ad-dea6-41e3-a2f6-ab4539f720c5",
+    "2. open /dashboard/marketing/brand-spend/d2f302ad-dea6-41e3-a2f6-ab4539f720c5",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/d2f302ad-dea6-41e3-a2f6-ab4539f720c5 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/d2f302ad-dea6-41e3-a2f6-ab4539f720c5/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-BS_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3997,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 66e954da-b372-4ded-831a-b2129c9beb92",
+    "2. open /dashboard/marketing/influencers/66e954da-b372-4ded-831a-b2129c9beb92",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/66e954da-b372-4ded-831a-b2129c9beb92/links contains \"b4298770-c2c1-4220-8fc7-e316f935357a\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/66e954da-b372-4ded-831a-b2129c9beb92/links",
+    "contains": "b4298770-c2c1-4220-8fc7-e316f935357a",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-IL_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "MK-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -260,6 +1284,86 @@
    "shots": {
     "before": "shots/MK-C/desktop-tr-before.jpg",
     "after": "shots/MK-C/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Trade spend approved on its page",
+   "ms": 1918,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 59f6b47d-5b71-41a8-b67d-8a9f9e816ab0",
+    "2. open /dashboard/marketing/trade-spend/59f6b47d-5b71-41a8-b67d-8a9f9e816ab0",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/59f6b47d-5b71-41a8-b67d-8a9f9e816ab0 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/59f6b47d-5b71-41a8-b67d-8a9f9e816ab0/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-TS_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Brand spend approved on its page",
+   "ms": 1954,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 824d9621-b27e-44e1-a3dd-ed29a0b6309c",
+    "2. open /dashboard/marketing/brand-spend/824d9621-b27e-44e1-a3dd-ed29a0b6309c",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/824d9621-b27e-44e1-a3dd-ed29a0b6309c -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/824d9621-b27e-44e1-a3dd-ed29a0b6309c/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-BS_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3204,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id d42c101e-aba9-4606-9c8e-a3c9f457ba1c",
+    "2. open /dashboard/marketing/influencers/d42c101e-aba9-4606-9c8e-a3c9f457ba1c",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/d42c101e-aba9-4606-9c8e-a3c9f457ba1c/links contains \"62a2d951-44e9-4f09-84f7-62f4a17a61de\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/d42c101e-aba9-4606-9c8e-a3c9f457ba1c/links",
+    "contains": "62a2d951-44e9-4f09-84f7-62f4a17a61de",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-IL_owner/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -350,6 +1454,86 @@
    },
    "notes": []
   },
+  "VO-TS@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Trade spend approved on its page",
+   "ms": 1805,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 003e98e1-b463-4d5a-b841-d4e5ba5a38a7",
+    "2. open /dashboard/marketing/trade-spend/003e98e1-b463-4d5a-b841-d4e5ba5a38a7",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/003e98e1-b463-4d5a-b841-d4e5ba5a38a7 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/003e98e1-b463-4d5a-b841-d4e5ba5a38a7/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_owner/mobile-en-before.jpg",
+    "after": "shots/VO-TS_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Brand spend approved on its page",
+   "ms": 2427,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 1f42352a-b482-48b1-bc1e-870b866e2db1",
+    "2. open /dashboard/marketing/brand-spend/1f42352a-b482-48b1-bc1e-870b866e2db1",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/1f42352a-b482-48b1-bc1e-870b866e2db1 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/1f42352a-b482-48b1-bc1e-870b866e2db1/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_owner/mobile-en-before.jpg",
+    "after": "shots/VO-BS_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3319,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id f7ca432c-bffc-49c9-a4bd-f187b554274b",
+    "2. open /dashboard/marketing/influencers/f7ca432c-bffc-49c9-a4bd-f187b554274b",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/f7ca432c-bffc-49c9-a4bd-f187b554274b/links contains \"acaa217a-befc-4930-a86a-06f1df54f41b\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/f7ca432c-bffc-49c9-a4bd-f187b554274b/links",
+    "contains": "acaa217a-befc-4930-a86a-06f1df54f41b",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_owner/mobile-en-before.jpg",
+    "after": "shots/VO-IL_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "MK-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -437,6 +1621,86 @@
    },
    "notes": []
   },
+  "VO-TS@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Trade spend approved on its page",
+   "ms": 1944,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58",
+    "2. open /dashboard/marketing/trade-spend/f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-TS_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Brand spend approved on its page",
+   "ms": 1916,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 26af643c-33dc-40ae-9619-85de621222a7",
+    "2. open /dashboard/marketing/brand-spend/26af643c-33dc-40ae-9619-85de621222a7",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/26af643c-33dc-40ae-9619-85de621222a7 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/26af643c-33dc-40ae-9619-85de621222a7/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-BS_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3212,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50",
+    "2. open /dashboard/marketing/influencers/fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50/links contains \"4882d760-9033-4293-9303-585c10f48de5\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50/links",
+    "contains": "4882d760-9033-4293-9303-585c10f48de5",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-IL_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "MK-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -521,6 +1785,86 @@
    "shots": {
     "before": "shots/MK-C/mobile-tr-before.jpg",
     "after": "shots/MK-C/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-TS@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Trade spend approved on its page",
+   "ms": 1990,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3",
+    "2. open /dashboard/marketing/trade-spend/2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/trade-spend/2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/trade-spend/2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-TS_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-TS_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BS@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Brand spend approved on its page",
+   "ms": 2295,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id c517a92e-88dc-48b5-9eaa-33a523978654",
+    "2. open /dashboard/marketing/brand-spend/c517a92e-88dc-48b5-9eaa-33a523978654",
+    "3. click \"Approve\"",
+    "4. API GET /api/v1/marketing/brand-spend/c517a92e-88dc-48b5-9eaa-33a523978654 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/brand-spend/c517a92e-88dc-48b5-9eaa-33a523978654/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BS_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-BS_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IL@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3911,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id c1ac2c97-c32a-478b-86ef-f219ddc88a4e",
+    "2. open /dashboard/marketing/influencers/c1ac2c97-c32a-478b-86ef-f219ddc88a4e",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/c1ac2c97-c32a-478b-86ef-f219ddc88a4e/links contains \"cf2127aa-a031-414a-bf72-dbaabcd64e0b\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/c1ac2c97-c32a-478b-86ef-f219ddc88a4e/links",
+    "contains": "cf2127aa-a031-414a-bf72-dbaabcd64e0b",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-IL_owner/mobile-tr-after.jpg"
    },
    "notes": []
   },

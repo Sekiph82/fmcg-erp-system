@@ -1,0 +1,5 @@
+{"flow":"VO-PRC@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@finance_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@hr_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-PRC@payroll_officer|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":678,"BLOCKED":6}

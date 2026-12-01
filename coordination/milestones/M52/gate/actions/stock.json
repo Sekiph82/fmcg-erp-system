@@ -1,6 +1,6 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-11-30T16:25:01.690Z",
+ "updated": "2026-12-01T00:55:40.277Z",
  "cells": {
   "VO-PD@coo|desktop.en": {
    "status": "PASS",
@@ -32,19 +32,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "coo",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3187,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3949,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e76f36be-7089-4274-aee5-2a50cece6125",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 0651f172-cfb9-42de-86f4-8c765448b097",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fo3czkk\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tjzc2gp\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"806aa680-e3d0-4fc8-b925-a307d9f770fa\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/e76f36be-7089-4274-aee5-2a50cece6125"
+    "201 POST /api/v1/inventory/movements/0651f172-cfb9-42de-86f4-8c765448b097/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -85,19 +86,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "coo",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3133,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3838,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 13c45f88-0619-427a-ad0c-d927a91580cf",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 6a119b0e-488e-4ee5-9e8c-78c891abb633",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-foh8ipl\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tkjygwu\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"4324c8e6-1c4e-4131-b744-e589b3a9a090\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/13c45f88-0619-427a-ad0c-d927a91580cf"
+    "201 POST /api/v1/inventory/movements/6a119b0e-488e-4ee5-9e8c-78c891abb633/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -138,19 +140,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "coo",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 4491,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3603,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1c563218-a8b3-4db7-8b93-e4f7396a6ba1",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 3ea5e536-3ce6-478a-bf6b-b5c1808204e5",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-h8fzafo\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tkxj617\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"e0125532-7ec7-4d41-b5dd-e8e028ad5716\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/1c563218-a8b3-4db7-8b93-e4f7396a6ba1"
+    "201 POST /api/v1/inventory/movements/3ea5e536-3ce6-478a-bf6b-b5c1808204e5/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -191,19 +194,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "coo",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3246,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 4301,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 8635dd4f-7dbf-4b77-b250-ccb9a4c45a50",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 48f7f9cb-344b-4d5b-82e7-215b80c6bdf1",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fpffjy4\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tl5eyhq\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"cf8fba93-0d7b-4f79-ae56-62671376c8cc\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/8635dd4f-7dbf-4b77-b250-ccb9a4c45a50"
+    "201 POST /api/v1/inventory/movements/48f7f9cb-344b-4d5b-82e7-215b80c6bdf1/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -244,19 +248,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "coo",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3561,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 4072,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 748dae2f-18d7-4ad3-9dcf-29c2a4e32453",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 0ebdd773-c0d1-49d5-a35d-a4545841bbde",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fpsthb9\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tljbf4k\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"f3e07974-ae32-4c31-8995-0d76baab04b3\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/748dae2f-18d7-4ad3-9dcf-29c2a4e32453"
+    "201 POST /api/v1/inventory/movements/0ebdd773-c0d1-49d5-a35d-a4545841bbde/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -297,19 +302,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "coo",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3433,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3990,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 78426cb3-7ff2-4522-b3c4-9a642285068e",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e509d1df-71d3-4c1b-ba9e-960b94024e9f",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fpub785\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tlqu8k6\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"05cbea09-f4fe-45a6-8d95-30e663b1a674\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/78426cb3-7ff2-4522-b3c4-9a642285068e"
+    "201 POST /api/v1/inventory/movements/e509d1df-71d3-4c1b-ba9e-960b94024e9f/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -415,19 +421,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3604,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3886,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 01e8c758-c185-4bcb-b2a6-05ea02537e03",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e8b8b54f-3079-4b73-8609-53a9db203fb4",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fkp3cb2\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tk0lgtj\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"7282679e-0ad7-41dd-8c1c-0f884a96b1da\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/01e8c758-c185-4bcb-b2a6-05ea02537e03"
+    "201 POST /api/v1/inventory/movements/e8b8b54f-3079-4b73-8609-53a9db203fb4/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -559,19 +566,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 4316,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 4854,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id bbccd850-1f97-444a-9caf-2a84b007f302",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id aebe31ae-5d46-4627-b0ce-414c1467f119",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fot1qf8\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tfyt5dd\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"93fc88b0-4cc4-4a94-b1f6-addcca1b551e\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/bbccd850-1f97-444a-9caf-2a84b007f302"
+    "201 POST /api/v1/inventory/movements/aebe31ae-5d46-4627-b0ce-414c1467f119/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -703,19 +711,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 4928,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3644,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b6cfbb3f-3b7d-4fd7-8e62-aaac6352fb04",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id ba5b6ac5-6604-4c8d-b9d0-08d69903a991",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-h7d51go\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tguqpjb\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"bbb81185-89b3-4d28-aab5-8efd7d27c91b\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/b6cfbb3f-3b7d-4fd7-8e62-aaac6352fb04"
+    "201 POST /api/v1/inventory/movements/ba5b6ac5-6604-4c8d-b9d0-08d69903a991/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -847,19 +856,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3599,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3445,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id d401ff7d-6465-4f96-b518-dc9693516866",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4d120c3b-3e48-4c3f-bb4c-2d7b5b8ab1a1",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-flk9tuj\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-thnuth2\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"88aaa580-1c24-4100-88a0-9501b15fa7e6\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/d401ff7d-6465-4f96-b518-dc9693516866"
+    "201 POST /api/v1/inventory/movements/4d120c3b-3e48-4c3f-bb4c-2d7b5b8ab1a1/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -991,19 +1001,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3227,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3369,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4161ac74-1aec-4dca-a6d5-456755c4bb84",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4c0b3273-6c98-4765-8d29-efa15be60ac3",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fmeb5p3\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-ticsq20\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"5f8fce7a-82b8-4fb3-a1c5-85500e7794e4\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/4161ac74-1aec-4dca-a6d5-456755c4bb84"
+    "201 POST /api/v1/inventory/movements/4c0b3273-6c98-4765-8d29-efa15be60ac3/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1135,19 +1146,20 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "Stock movement deleted and its stock reversed",
-   "ms": 3470,
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "ms": 3540,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2589bca7-8d11-453c-8778-3fed114e6df5",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id dd7f243c-72f1-44a8-aa0e-767ef86f810f",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fn82on3\"",
-    "6. click \"Delete & Reverse\"",
-    "7. API GET /api/v1/inventory/movements?limit=200 -> 200"
+    "5. click \"Reverse\" in the row \"M52-MV-tj4l28l\"",
+    "6. click \"Post Reversal\"",
+    "7. last response has {k:mv}",
+    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"f511494f-e47d-4961-9db4-a4f15764d335\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/inventory/movements/2589bca7-8d11-453c-8778-3fed114e6df5"
+    "201 POST /api/v1/inventory/movements/dd7f243c-72f1-44a8-aa0e-767ef86f810f/reverse"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1188,25 +1200,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "warehouse_operator",
-   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
-   "ms": 5252,
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "ms": 3778,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1c0f5683-5b42-4cbe-a9f4-12c36bb97304",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 15060dd6-36ed-42e9-89b0-b1c2c250e286",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fq5e6jv\"",
-    "6. click \"Delete & Reverse\"",
-    "7. see text \"Permission denied\"",
-    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"1c0f5683-5b42-4cbe-a9f4-12c36bb97304\""
+    "5. row \"M52-MV-tm406ij\" has no \"Reverse\""
    ],
-   "xhr": [
-    "403 DELETE /api/v1/inventory/movements/1c0f5683-5b42-4cbe-a9f4-12c36bb97304"
-   ],
-   "whitelisted_4xx": [
-    "403 DELETE /api/v1/inventory/movements/1c0f5683-5b42-4cbe-a9f4-12c36bb97304",
-    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
-   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
@@ -1219,25 +1223,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "warehouse_operator",
-   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
-   "ms": 4489,
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "ms": 3315,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id f136a687-dcaf-4359-b535-1fee140a2d19",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 876bb205-6baa-42f7-a739-1a27ffc1a53e",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fq6khp7\"",
-    "6. click \"Delete & Reverse\"",
-    "7. see text \"Permission denied\"",
-    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"f136a687-dcaf-4359-b535-1fee140a2d19\""
+    "5. row \"M52-MV-tmb8h36\" has no \"Reverse\""
    ],
-   "xhr": [
-    "403 DELETE /api/v1/inventory/movements/f136a687-dcaf-4359-b535-1fee140a2d19"
-   ],
-   "whitelisted_4xx": [
-    "403 DELETE /api/v1/inventory/movements/f136a687-dcaf-4359-b535-1fee140a2d19",
-    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
-   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
@@ -1250,25 +1246,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "warehouse_operator",
-   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
-   "ms": 6383,
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "ms": 2805,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 01ad4c48-8321-41b7-ba2b-f0efc7959b99",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 934039b4-f84d-408c-b280-e627a2d0cbdf",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-h8voxvv\"",
-    "6. click \"Delete & Reverse\"",
-    "7. see text \"Permission denied\"",
-    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"01ad4c48-8321-41b7-ba2b-f0efc7959b99\""
+    "5. row \"M52-MV-tmd2h9k\" has no \"Reverse\""
    ],
-   "xhr": [
-    "403 DELETE /api/v1/inventory/movements/01ad4c48-8321-41b7-ba2b-f0efc7959b99"
-   ],
-   "whitelisted_4xx": [
-    "403 DELETE /api/v1/inventory/movements/01ad4c48-8321-41b7-ba2b-f0efc7959b99",
-    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
-   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
@@ -1281,25 +1269,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "warehouse_operator",
-   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
-   "ms": 3765,
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "ms": 3650,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 64f410f8-17ad-4d2e-a106-e4a140603231",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4ed57d96-5d68-4f2f-b219-dbb45ac7f497",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fqdpuoa\"",
-    "6. click \"Delete & Reverse\"",
-    "7. see text \"Permission denied\"",
-    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"64f410f8-17ad-4d2e-a106-e4a140603231\""
+    "5. row \"M52-MV-tmi3p68\" has no \"Reverse\""
    ],
-   "xhr": [
-    "403 DELETE /api/v1/inventory/movements/64f410f8-17ad-4d2e-a106-e4a140603231"
-   ],
-   "whitelisted_4xx": [
-    "403 DELETE /api/v1/inventory/movements/64f410f8-17ad-4d2e-a106-e4a140603231",
-    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
-   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
@@ -1312,25 +1292,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "warehouse_operator",
-   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
-   "ms": 3423,
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "ms": 3065,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 3acff5da-f096-4c3a-85c8-2012f6a90bdd",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 837cabbf-1bd5-41bf-b5be-2330411b84c6",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fqkbzv3\"",
-    "6. click \"Delete & Reverse\"",
-    "7. see text \"Permission denied\"",
-    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"3acff5da-f096-4c3a-85c8-2012f6a90bdd\""
+    "5. row \"M52-MV-tmjec01\" has no \"Reverse\""
    ],
-   "xhr": [
-    "403 DELETE /api/v1/inventory/movements/3acff5da-f096-4c3a-85c8-2012f6a90bdd"
-   ],
-   "whitelisted_4xx": [
-    "403 DELETE /api/v1/inventory/movements/3acff5da-f096-4c3a-85c8-2012f6a90bdd",
-    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
-   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
@@ -1343,25 +1315,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "warehouse_operator",
-   "flow": "Stock movement delete refused where the warehouse scope does not allow delete: the message is shown and the movement stays",
-   "ms": 3529,
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "ms": 4160,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
     "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
-    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1a47e562-3a51-408e-a6bd-7e8c634a744e",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id daa4a3a6-2448-4898-b028-a2f355fc400d",
     "4. open /dashboard/inventory?tab=movements",
-    "5. click \"Delete\" in the row \"M52-MV-fqqswhc\"",
-    "6. click \"Delete & Reverse\"",
-    "7. see text \"Permission denied\"",
-    "8. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"1a47e562-3a51-408e-a6bd-7e8c634a744e\""
+    "5. row \"M52-MV-tmoyp11\" has no \"Reverse\""
    ],
-   "xhr": [
-    "403 DELETE /api/v1/inventory/movements/1a47e562-3a51-408e-a6bd-7e8c634a744e"
-   ],
-   "whitelisted_4xx": [
-    "403 DELETE /api/v1/inventory/movements/1a47e562-3a51-408e-a6bd-7e8c634a744e",
-    "console [MutationCache] AxiosError: Request failed with status code 403\n    at eZ (http://localhost:3252/_next/static/chunks/1vn"
-   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {

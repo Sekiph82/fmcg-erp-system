@@ -99,7 +99,7 @@ export default function BrandSpendDetailPage() {
                 {bs.approval_status}
               </span>
               {bs.approval_status === "PENDING" && (
-                <PermissionGuard permission="brand_spend.edit">
+                <PermissionGuard permission="brand_spend.approve">
                   <button onClick={() => approveMut.mutate()}
                     disabled={approveMut.isPending}
                     className="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-400 text-sm font-medium">

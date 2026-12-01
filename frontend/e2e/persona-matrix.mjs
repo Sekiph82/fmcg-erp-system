@@ -561,14 +561,14 @@ async function revealControl(page, scan, url) {
 
 // matrix action row -> the scripted flow (m52-actions.mjs) that performs it on its own record; the flow runs per persona as `${flow}@${persona}`
 const ROW_FLOW = {
-  "nav:products::products.delete": "VO-PD", "nav:inventory#movements::stock_movement.delete": "VO-MV", "nav:suppliers::suppliers.delete": "VO-SU",
+  "nav:products::products.delete": "VO-PD", "nav:suppliers::suppliers.delete": "VO-SU",
   "nav:materials::materials.delete": "VO-MA", "nav:recipes::recipe.delete": "VO-RD", "page:/dashboard/recipes/[id]::recipe.approve": "VO-RA",
   "page:/dashboard/npd/[id]::npd.approve": "VO-NPD", "page:/dashboard/bom/[id]::bom.delete": "VO-BL", "nav:bom#conversion::bom.export": "VO-BX",
   "nav:payroll#reports::payroll_ke.export": "VO-PX", "nav:crm#inbox::crm.edit|crm.edit_all|crm.edit_own_region": "VO-IN",
   "nav:production#warehouse-links::production.approve": "VO-WL",
   "page:/dashboard/recipes/[id]::recipe.delete": "VO-RI", "page:/dashboard/recipes/[id]::recipe.obsolete": "VO-RO",
   "page:/dashboard/bom/[id]::bom.archive": "VO-BA", "page:/dashboard/bom/[id]::bom.ai": "VO-BAI", "nav:maintenance#predictive::maintenance.predict": "VO-MP",
-  "page:/dashboard/marketing/trade-spend/[id]::trade_spend.edit": "VO-TS", "page:/dashboard/marketing/brand-spend/[id]::brand_spend.edit": "VO-BS",
+  "page:/dashboard/marketing/trade-spend/[id]::trade_spend.approve": "VO-TS", "page:/dashboard/marketing/brand-spend/[id]::brand_spend.approve": "VO-BS",
   "page:/dashboard/marketing/influencers/[id]::influencers.create": "VO-IL",
   "page:/dashboard/payroll/runs/[id]::payroll_ke.create": "VO-PRC", "page:/dashboard/payroll/runs/[id]::payroll_ke.approve": "VO-PRA",
 };

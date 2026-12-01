@@ -1,17 +1,17 @@
 {
  "mode": "actions",
- "at": "2026-11-30T16:25:01.709Z",
+ "at": "2026-12-01T00:55:40.283Z",
  "viewports": {
-  "desktop": {
-   "width": 1440,
-   "height": 900
+  "mobile": {
+   "width": 390,
+   "height": 844
   }
  },
  "locales": [
   "tr"
  ],
  "cell_status": {
-  "PASS": 480,
+  "PASS": 678,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -68,10 +68,12 @@
   "VO-RA@admin",
   "VO-RA@coo",
   "VO-RA@quality_manager",
+  "VO-RA@production_manager",
   "VO-NPD@owner",
   "VO-NPD@admin",
   "VO-NPD@coo",
   "VO-NPD@quality_manager",
+  "VO-NPD@production_manager",
   "VO-BL@owner",
   "VO-BL@admin",
   "VO-BX@owner",
@@ -89,10 +91,41 @@
   "VO-IN@cmo",
   "VO-IN@field_marketing_agent",
   "VO-IN@sso_user",
+  "VO-IN@crm_manager",
+  "VO-IN@regional_sales_manager",
+  "VO-IN@sales_manager",
   "VO-WL@owner",
   "VO-WL@ceo",
   "VO-WL@coo",
   "VO-WL@production_supervisor",
+  "VO-RI@owner",
+  "VO-RO@owner",
+  "VO-RO@coo",
+  "VO-RO@production_manager",
+  "VO-BA@owner",
+  "VO-BA@coo",
+  "VO-BAI@owner",
+  "VO-BAI@coo",
+  "VO-BAI@admin",
+  "VO-MP@owner",
+  "VO-MP@coo",
+  "VO-MP@factory_manager",
+  "VO-MP@admin",
+  "VO-TS@owner",
+  "VO-TS@cmo",
+  "VO-BS@owner",
+  "VO-BS@cmo",
+  "VO-IL@owner",
+  "VO-IL@cmo",
+  "VO-IL@brand_manager",
+  "VO-IL@digital_marketing_manager",
+  "VO-PRC@owner",
+  "VO-PRC@finance_manager",
+  "VO-PRC@hr_manager",
+  "VO-PRC@payroll_officer",
+  "VO-PRA@owner",
+  "VO-PRA@finance_manager",
+  "VO-PRA@hr_manager",
   "LM-1",
   "LM-3",
   "SE-1"

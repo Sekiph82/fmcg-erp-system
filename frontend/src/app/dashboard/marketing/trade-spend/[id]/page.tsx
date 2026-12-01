@@ -100,7 +100,7 @@ export default function TradeSpendDetailPage() {
                 {ts.approval_status}
               </span>
               {ts.approval_status === "PENDING" && (
-                <PermissionGuard permission="trade_spend.edit">
+                <PermissionGuard permission="trade_spend.approve">
                   <button onClick={() => approveMut.mutate()}
                     disabled={approveMut.isPending}
                     className="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-400 text-sm font-medium">

@@ -1,6 +1,6 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-11-30T16:25:01.679Z",
+ "updated": "2026-12-01T00:55:40.272Z",
  "cells": {
   "VO-RD@admin|desktop.en": {
    "status": "PASS",
@@ -34,18 +34,18 @@
    "reason": "",
    "persona": "admin",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 3055,
+   "ms": 4239,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id adc8a152-29f5-4329-abb8-1f6c61ffa444",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id d5fa0c02-3af1-4bb1-b16c-57237d737c1e",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444/items -> id 28e6c400-4d7c-4595-bfcf-bb501a6b883e",
-    "5. open /dashboard/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 5a1a3d50-215b-4710-8bae-b5d7beed9f10",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 06623996-2b2c-4d1a-a084-7150b5636e80",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/5a1a3d50-215b-4710-8bae-b5d7beed9f10/items -> id 353e6337-a6b1-4c74-a16c-a2699c4c4410",
+    "5. open /dashboard/recipes/5a1a3d50-215b-4710-8bae-b5d7beed9f10",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/5a1a3d50-215b-4710-8bae-b5d7beed9f10 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/adc8a152-29f5-4329-abb8-1f6c61ffa444/approve"
+    "200 POST /api/v1/recipes/5a1a3d50-215b-4710-8bae-b5d7beed9f10/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -61,16 +61,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2237,
+   "ms": 2927,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 44e40b4c-3aa2-4cb2-88d6-ec2dc790a727",
-    "2. open /dashboard/npd/44e40b4c-3aa2-4cb2-88d6-ec2dc790a727",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id f0f41c0a-860f-4b2f-b4fd-029d1b69a3a2",
+    "2. open /dashboard/npd/f0f41c0a-860f-4b2f-b4fd-029d1b69a3a2",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/44e40b4c-3aa2-4cb2-88d6-ec2dc790a727 -> 200 contains \"(m52_admin)\""
+    "5. API GET /api/v1/npd-workflow/projects/f0f41c0a-860f-4b2f-b4fd-029d1b69a3a2 -> 200 contains \"(m52_admin)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/44e40b4c-3aa2-4cb2-88d6-ec2dc790a727/gates/28f0a523-e24b-4397-80dc-f4be381aefcd/approve"
+    "200 POST /api/v1/npd-workflow/projects/f0f41c0a-860f-4b2f-b4fd-029d1b69a3a2/gates/490800b1-0e69-4099-ada0-27f3f2ab5970/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -128,6 +128,54 @@
    },
    "notes": []
   },
+  "VO-BAI@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2319,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 17fb6e40-2fe8-42b3-8520-ea91bddb0e9c",
+    "setup (m52_owner): 2. API POST /api/v1/bom/17fb6e40-2fe8-42b3-8520-ea91bddb0e9c/lines -> 201",
+    "3. open /dashboard/bom/17fb6e40-2fe8-42b3-8520-ea91bddb0e9c",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/17fb6e40-2fe8-42b3-8520-ea91bddb0e9c/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/17fb6e40-2fe8-42b3-8520-ea91bddb0e9c/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_admin/desktop-en-before.jpg",
+    "after": "shots/VO-BAI_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1905,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_admin/desktop-en-before.jpg",
+    "after": "shots/VO-MP_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RD@admin|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -160,18 +208,18 @@
    "reason": "",
    "persona": "admin",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 3808,
+   "ms": 3712,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 23a2f2ef-8e23-4479-a46d-258c6e70ef00",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e37fc105-44f6-4953-ae02-f3a7d91d5ca8",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00/items -> id 7f735e05-ce95-4d0f-9e52-5f8b38998653",
-    "5. open /dashboard/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7ac159e5-26d7-4db7-a979-c4104ff7588b",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 81e678a8-65f2-408e-9aeb-75bb576fb530",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7ac159e5-26d7-4db7-a979-c4104ff7588b/items -> id a3cd4fd5-9c33-48d2-bc47-d87b376d5d53",
+    "5. open /dashboard/recipes/7ac159e5-26d7-4db7-a979-c4104ff7588b",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/7ac159e5-26d7-4db7-a979-c4104ff7588b -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/23a2f2ef-8e23-4479-a46d-258c6e70ef00/approve"
+    "200 POST /api/v1/recipes/7ac159e5-26d7-4db7-a979-c4104ff7588b/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -187,16 +235,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 4526,
+   "ms": 2467,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id e676049c-0938-4c9c-9bb0-7993f0b12699",
-    "2. open /dashboard/npd/e676049c-0938-4c9c-9bb0-7993f0b12699",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 7ff184f3-e392-4e36-869d-1560333c50b7",
+    "2. open /dashboard/npd/7ff184f3-e392-4e36-869d-1560333c50b7",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/e676049c-0938-4c9c-9bb0-7993f0b12699 -> 200 contains \"(m52_admin)\""
+    "5. API GET /api/v1/npd-workflow/projects/7ff184f3-e392-4e36-869d-1560333c50b7 -> 200 contains \"(m52_admin)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/e676049c-0938-4c9c-9bb0-7993f0b12699/gates/6f3ce3de-09fe-4632-a23a-c546ab3dc7c5/approve"
+    "200 POST /api/v1/npd-workflow/projects/7ff184f3-e392-4e36-869d-1560333c50b7/gates/37df00c6-b5cc-4134-8317-b1341ca769f6/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -254,6 +302,54 @@
    },
    "notes": []
   },
+  "VO-BAI@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2468,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id d3e1b7e6-3411-4d34-a9a8-ebfdc77b0a95",
+    "setup (m52_owner): 2. API POST /api/v1/bom/d3e1b7e6-3411-4d34-a9a8-ebfdc77b0a95/lines -> 201",
+    "3. open /dashboard/bom/d3e1b7e6-3411-4d34-a9a8-ebfdc77b0a95",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/d3e1b7e6-3411-4d34-a9a8-ebfdc77b0a95/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/d3e1b7e6-3411-4d34-a9a8-ebfdc77b0a95/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-BAI_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1969,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-MP_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RD@admin|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -286,18 +382,18 @@
    "reason": "",
    "persona": "admin",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 5003,
+   "ms": 3533,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 0705209e-b7ef-48e6-a03a-f881ddd21d37",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e80e44e6-a2f8-4782-a540-d2cacaa69df7",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37/items -> id f503f3f7-3588-493b-8763-85b96937e338",
-    "5. open /dashboard/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 22f2068a-91f9-4f7b-b1a7-b8e96daf3ce4",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id de9cf085-8355-4267-a7c6-74c47854fb1c",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/22f2068a-91f9-4f7b-b1a7-b8e96daf3ce4/items -> id 94e66ab3-55cf-4aec-9cf2-c6ffe5d56709",
+    "5. open /dashboard/recipes/22f2068a-91f9-4f7b-b1a7-b8e96daf3ce4",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/22f2068a-91f9-4f7b-b1a7-b8e96daf3ce4 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/0705209e-b7ef-48e6-a03a-f881ddd21d37/approve"
+    "200 POST /api/v1/recipes/22f2068a-91f9-4f7b-b1a7-b8e96daf3ce4/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -313,16 +409,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 3277,
+   "ms": 2471,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 7e32fc44-2bf8-46e0-a875-bd2639b7b704",
-    "2. open /dashboard/npd/7e32fc44-2bf8-46e0-a875-bd2639b7b704",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id c6eb349c-a191-46fd-8786-39eda8bf1804",
+    "2. open /dashboard/npd/c6eb349c-a191-46fd-8786-39eda8bf1804",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/7e32fc44-2bf8-46e0-a875-bd2639b7b704 -> 200 contains \"(m52_admin)\""
+    "5. API GET /api/v1/npd-workflow/projects/c6eb349c-a191-46fd-8786-39eda8bf1804 -> 200 contains \"(m52_admin)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/7e32fc44-2bf8-46e0-a875-bd2639b7b704/gates/40833cea-2653-4540-b71d-ca60e46ff7de/approve"
+    "200 POST /api/v1/npd-workflow/projects/c6eb349c-a191-46fd-8786-39eda8bf1804/gates/a47d499d-1905-4387-a9bf-d9bc1189bc5c/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -380,6 +476,54 @@
    },
    "notes": []
   },
+  "VO-BAI@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2563,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id c0aa85b9-bdc4-4440-aee7-6cc946bc4c2d",
+    "setup (m52_owner): 2. API POST /api/v1/bom/c0aa85b9-bdc4-4440-aee7-6cc946bc4c2d/lines -> 201",
+    "3. open /dashboard/bom/c0aa85b9-bdc4-4440-aee7-6cc946bc4c2d",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/c0aa85b9-bdc4-4440-aee7-6cc946bc4c2d/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/c0aa85b9-bdc4-4440-aee7-6cc946bc4c2d/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-BAI_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1891,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-MP_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RD@admin|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -412,18 +556,18 @@
    "reason": "",
    "persona": "admin",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 5046,
+   "ms": 3324,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3e02f24d-a968-44f6-a914-9d4745237238",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id f8aabb86-a55a-4053-9582-be02cdd006cd",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/3e02f24d-a968-44f6-a914-9d4745237238/items -> id a3b92931-5679-4bfc-b9dc-082afebebbb6",
-    "5. open /dashboard/recipes/3e02f24d-a968-44f6-a914-9d4745237238",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e8aaa556-76a3-4e7f-8280-551e446a11da",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e16e4cc6-18e4-4bbf-bcc1-29b3daa523b4",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/e8aaa556-76a3-4e7f-8280-551e446a11da/items -> id cceb7881-5ceb-4ec4-af56-0427169ab7b4",
+    "5. open /dashboard/recipes/e8aaa556-76a3-4e7f-8280-551e446a11da",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/3e02f24d-a968-44f6-a914-9d4745237238 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/e8aaa556-76a3-4e7f-8280-551e446a11da -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/3e02f24d-a968-44f6-a914-9d4745237238/approve"
+    "200 POST /api/v1/recipes/e8aaa556-76a3-4e7f-8280-551e446a11da/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -439,16 +583,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2948,
+   "ms": 2180,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 6fd063cc-c678-4620-8f0f-a7593a5f5722",
-    "2. open /dashboard/npd/6fd063cc-c678-4620-8f0f-a7593a5f5722",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id a9ee12d4-3bde-43e7-b9a7-fdbaaa3c575a",
+    "2. open /dashboard/npd/a9ee12d4-3bde-43e7-b9a7-fdbaaa3c575a",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/6fd063cc-c678-4620-8f0f-a7593a5f5722 -> 200 contains \"(m52_admin)\""
+    "5. API GET /api/v1/npd-workflow/projects/a9ee12d4-3bde-43e7-b9a7-fdbaaa3c575a -> 200 contains \"(m52_admin)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/6fd063cc-c678-4620-8f0f-a7593a5f5722/gates/3b56109a-e506-4aa3-8b8b-cb207493fda7/approve"
+    "200 POST /api/v1/npd-workflow/projects/a9ee12d4-3bde-43e7-b9a7-fdbaaa3c575a/gates/04134224-cfcf-4b95-8880-42be56af56a9/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -506,6 +650,54 @@
    },
    "notes": []
   },
+  "VO-BAI@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2412,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 45cb9c03-59aa-4439-981e-a2d95bf025ed",
+    "setup (m52_owner): 2. API POST /api/v1/bom/45cb9c03-59aa-4439-981e-a2d95bf025ed/lines -> 201",
+    "3. open /dashboard/bom/45cb9c03-59aa-4439-981e-a2d95bf025ed",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/45cb9c03-59aa-4439-981e-a2d95bf025ed/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/45cb9c03-59aa-4439-981e-a2d95bf025ed/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_admin/mobile-en-before.jpg",
+    "after": "shots/VO-BAI_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1892,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_admin/mobile-en-before.jpg",
+    "after": "shots/VO-MP_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RD@admin|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -538,18 +730,18 @@
    "reason": "",
    "persona": "admin",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 3254,
+   "ms": 3387,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e5bd9a10-3fd0-4326-89f9-3da8a70c7c39",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 46f95d6e-25f1-4406-abef-157d1795daa2",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39/items -> id d9adae66-8eba-4e74-a583-a783332c7210",
-    "5. open /dashboard/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7d5d47ae-2e14-472b-bb74-f67e97bd7dd3",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 86c2e395-6b31-4f1e-b858-eef1a5750734",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7d5d47ae-2e14-472b-bb74-f67e97bd7dd3/items -> id 97224216-22b2-4721-8212-1f496b32f25a",
+    "5. open /dashboard/recipes/7d5d47ae-2e14-472b-bb74-f67e97bd7dd3",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/7d5d47ae-2e14-472b-bb74-f67e97bd7dd3 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/e5bd9a10-3fd0-4326-89f9-3da8a70c7c39/approve"
+    "200 POST /api/v1/recipes/7d5d47ae-2e14-472b-bb74-f67e97bd7dd3/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -565,16 +757,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 3128,
+   "ms": 2350,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 85af3fb4-4086-48fe-a867-5048e05d7695",
-    "2. open /dashboard/npd/85af3fb4-4086-48fe-a867-5048e05d7695",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id fb55c33a-7cd9-43b7-8c40-3bd34f9f7252",
+    "2. open /dashboard/npd/fb55c33a-7cd9-43b7-8c40-3bd34f9f7252",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/85af3fb4-4086-48fe-a867-5048e05d7695 -> 200 contains \"(m52_admin)\""
+    "5. API GET /api/v1/npd-workflow/projects/fb55c33a-7cd9-43b7-8c40-3bd34f9f7252 -> 200 contains \"(m52_admin)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/85af3fb4-4086-48fe-a867-5048e05d7695/gates/1cbbb6c4-528d-4197-a0c7-4410a2bbbaad/approve"
+    "200 POST /api/v1/npd-workflow/projects/fb55c33a-7cd9-43b7-8c40-3bd34f9f7252/gates/fb8723e0-0f70-401e-a0c2-37676e766248/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -632,6 +824,54 @@
    },
    "notes": []
   },
+  "VO-BAI@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2452,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 3a1f58a7-7d2d-4c0b-8f59-de28c680fffb",
+    "setup (m52_owner): 2. API POST /api/v1/bom/3a1f58a7-7d2d-4c0b-8f59-de28c680fffb/lines -> 201",
+    "3. open /dashboard/bom/3a1f58a7-7d2d-4c0b-8f59-de28c680fffb",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/3a1f58a7-7d2d-4c0b-8f59-de28c680fffb/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/3a1f58a7-7d2d-4c0b-8f59-de28c680fffb/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-BAI_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1923,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-MP_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RD@admin|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -664,18 +904,18 @@
    "reason": "",
    "persona": "admin",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 7381,
+   "ms": 4480,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id c6480790-5e3d-46ca-8792-2b67f2f5c358",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e028f78d-ad02-41a9-971e-adda8e1918ac",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358/items -> id 461052a9-e6ef-457e-822a-50ce63ed6047",
-    "5. open /dashboard/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id ee1a56af-74c0-4ccb-974f-999a50b45d4f",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 011b3a54-75ae-496d-b67a-e7f1587cbffb",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/ee1a56af-74c0-4ccb-974f-999a50b45d4f/items -> id 2214ab39-e55e-452f-b31b-fada979e9aa1",
+    "5. open /dashboard/recipes/ee1a56af-74c0-4ccb-974f-999a50b45d4f",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/ee1a56af-74c0-4ccb-974f-999a50b45d4f -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/c6480790-5e3d-46ca-8792-2b67f2f5c358/approve"
+    "200 POST /api/v1/recipes/ee1a56af-74c0-4ccb-974f-999a50b45d4f/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -691,16 +931,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 7055,
+   "ms": 2332,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 30d14e95-202f-4e6e-9981-3081b24b0d65",
-    "2. open /dashboard/npd/30d14e95-202f-4e6e-9981-3081b24b0d65",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id fce305f7-eb82-49a6-bb5f-3375eaea3e5f",
+    "2. open /dashboard/npd/fce305f7-eb82-49a6-bb5f-3375eaea3e5f",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/30d14e95-202f-4e6e-9981-3081b24b0d65 -> 200 contains \"(m52_admin)\""
+    "5. API GET /api/v1/npd-workflow/projects/fce305f7-eb82-49a6-bb5f-3375eaea3e5f -> 200 contains \"(m52_admin)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/30d14e95-202f-4e6e-9981-3081b24b0d65/gates/8bd5a076-dbd9-4371-bb05-4ee53793fbf0/approve"
+    "200 POST /api/v1/npd-workflow/projects/fce305f7-eb82-49a6-bb5f-3375eaea3e5f/gates/c520f477-1c98-495a-b187-36456916277b/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -755,6 +995,54 @@
    "shots": {
     "before": "shots/VO-BX_admin/mobile-tr-before.jpg",
     "after": "shots/VO-BX_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2389,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 09359acb-8dda-488b-ad2b-66629b950b09",
+    "setup (m52_owner): 2. API POST /api/v1/bom/09359acb-8dda-488b-ad2b-66629b950b09/lines -> 201",
+    "3. open /dashboard/bom/09359acb-8dda-488b-ad2b-66629b950b09",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/09359acb-8dda-488b-ad2b-66629b950b09/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/09359acb-8dda-488b-ad2b-66629b950b09/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-BAI_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1942,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-MP_admin/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1057,18 +1345,18 @@
    "reason": "",
    "persona": "coo",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 2682,
+   "ms": 3610,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e156a865-52ad-4d2a-bf6e-ead131981383",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e5c71195-cb3d-4ff4-afe9-e077352bf2c9",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/e156a865-52ad-4d2a-bf6e-ead131981383/items -> id f00342f6-f05f-4a05-bfa6-a6a47837b4f2",
-    "5. open /dashboard/recipes/e156a865-52ad-4d2a-bf6e-ead131981383",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id c63a33a4-a61e-49ca-8f40-f5b3cc87913d",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 6baaff09-5048-4dcc-a1e3-4fe8d8a54f20",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/c63a33a4-a61e-49ca-8f40-f5b3cc87913d/items -> id 60aee4be-3d5b-4819-9972-7ec7e75b22b6",
+    "5. open /dashboard/recipes/c63a33a4-a61e-49ca-8f40-f5b3cc87913d",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/e156a865-52ad-4d2a-bf6e-ead131981383 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/c63a33a4-a61e-49ca-8f40-f5b3cc87913d -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/e156a865-52ad-4d2a-bf6e-ead131981383/approve"
+    "200 POST /api/v1/recipes/c63a33a4-a61e-49ca-8f40-f5b3cc87913d/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1084,16 +1372,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 1784,
+   "ms": 2185,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id a89f9b1e-c927-40ca-8b82-b89b6d4d6d39",
-    "2. open /dashboard/npd/a89f9b1e-c927-40ca-8b82-b89b6d4d6d39",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 68732409-a00b-4a02-b0ae-f3687ed82d45",
+    "2. open /dashboard/npd/68732409-a00b-4a02-b0ae-f3687ed82d45",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/a89f9b1e-c927-40ca-8b82-b89b6d4d6d39 -> 200 contains \"(m52_coo)\""
+    "5. API GET /api/v1/npd-workflow/projects/68732409-a00b-4a02-b0ae-f3687ed82d45 -> 200 contains \"(m52_coo)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/a89f9b1e-c927-40ca-8b82-b89b6d4d6d39/gates/0087cf7c-8fa5-49ce-8122-6fc49238e4bb/approve"
+    "200 POST /api/v1/npd-workflow/projects/68732409-a00b-4a02-b0ae-f3687ed82d45/gates/e969d937-1634-4c0e-9145-48b6f61394c8/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1153,23 +1441,123 @@
    },
    "notes": []
   },
+  "VO-RO@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3749,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 2b258a87-f661-4c6d-b424-8122b8528f3c",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e49fe3f8-eede-4f4c-b084-25402a900c95",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/2b258a87-f661-4c6d-b424-8122b8528f3c/items -> id 74f957fd-3e5a-404e-ad9a-51fc1bf56942",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/2b258a87-f661-4c6d-b424-8122b8528f3c/approve -> 200",
+    "6. open /dashboard/recipes/2b258a87-f661-4c6d-b424-8122b8528f3c",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/2b258a87-f661-4c6d-b424-8122b8528f3c -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/2b258a87-f661-4c6d-b424-8122b8528f3c/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_coo/desktop-en-before.jpg",
+    "after": "shots/VO-RO_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2655,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id f953251a-15ec-41d2-af22-ee7b57179bb6",
+    "2. open /dashboard/bom/f953251a-15ec-41d2-af22-ee7b57179bb6",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/f953251a-15ec-41d2-af22-ee7b57179bb6 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/f953251a-15ec-41d2-af22-ee7b57179bb6/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_coo/desktop-en-before.jpg",
+    "after": "shots/VO-BA_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2588,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 4bcd56cd-b295-4c50-9ce7-0ae8a4c728e7",
+    "setup (m52_owner): 2. API POST /api/v1/bom/4bcd56cd-b295-4c50-9ce7-0ae8a4c728e7/lines -> 201",
+    "3. open /dashboard/bom/4bcd56cd-b295-4c50-9ce7-0ae8a4c728e7",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/4bcd56cd-b295-4c50-9ce7-0ae8a4c728e7/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/4bcd56cd-b295-4c50-9ce7-0ae8a4c728e7/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_coo/desktop-en-before.jpg",
+    "after": "shots/VO-BAI_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1989,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_coo/desktop-en-before.jpg",
+    "after": "shots/VO-MP_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "coo",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 2912,
+   "ms": 3296,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 88f68793-7c00-4eab-9910-944d496a2ed9",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5b7693d9-abae-4aba-82cb-e6225af52995",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/88f68793-7c00-4eab-9910-944d496a2ed9/items -> id 9a1aa4da-5fd9-485a-9ff1-d34550c0b722",
-    "5. open /dashboard/recipes/88f68793-7c00-4eab-9910-944d496a2ed9",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 92f81583-1f35-4845-a76b-a69fa6db3faf",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id b6188898-a9e0-4399-a4b5-d5fa14c865a1",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/92f81583-1f35-4845-a76b-a69fa6db3faf/items -> id 16ceb308-2fc1-4e67-b19f-c314b69b81bf",
+    "5. open /dashboard/recipes/92f81583-1f35-4845-a76b-a69fa6db3faf",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/88f68793-7c00-4eab-9910-944d496a2ed9 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/92f81583-1f35-4845-a76b-a69fa6db3faf -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/88f68793-7c00-4eab-9910-944d496a2ed9/approve"
+    "200 POST /api/v1/recipes/92f81583-1f35-4845-a76b-a69fa6db3faf/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1185,16 +1573,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2943,
+   "ms": 2981,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 52631d9b-8869-4ee4-8a4a-a6bbe82f8a55",
-    "2. open /dashboard/npd/52631d9b-8869-4ee4-8a4a-a6bbe82f8a55",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id ffbbb175-2309-4286-a74f-3c3e83e0d9e9",
+    "2. open /dashboard/npd/ffbbb175-2309-4286-a74f-3c3e83e0d9e9",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/52631d9b-8869-4ee4-8a4a-a6bbe82f8a55 -> 200 contains \"(m52_coo)\""
+    "5. API GET /api/v1/npd-workflow/projects/ffbbb175-2309-4286-a74f-3c3e83e0d9e9 -> 200 contains \"(m52_coo)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/52631d9b-8869-4ee4-8a4a-a6bbe82f8a55/gates/a292b0c1-c21f-407a-aba1-690c484bfd42/approve"
+    "200 POST /api/v1/npd-workflow/projects/ffbbb175-2309-4286-a74f-3c3e83e0d9e9/gates/e8eda58c-04c0-46f2-bfb5-e38325b1376a/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1254,23 +1642,123 @@
    },
    "notes": []
   },
+  "VO-RO@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3167,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id bfd4f134-1f29-4e65-94a4-6d44bc5976fd",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id aaa98cac-d1f1-40ec-9567-efd98cf696f7",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/bfd4f134-1f29-4e65-94a4-6d44bc5976fd/items -> id c09778d4-bd2f-4e2f-8f15-fe752f04c9d4",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/bfd4f134-1f29-4e65-94a4-6d44bc5976fd/approve -> 200",
+    "6. open /dashboard/recipes/bfd4f134-1f29-4e65-94a4-6d44bc5976fd",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/bfd4f134-1f29-4e65-94a4-6d44bc5976fd -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/bfd4f134-1f29-4e65-94a4-6d44bc5976fd/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-RO_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2986,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 0988f5ca-0799-4729-b4dc-e384fdddfce3",
+    "2. open /dashboard/bom/0988f5ca-0799-4729-b4dc-e384fdddfce3",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/0988f5ca-0799-4729-b4dc-e384fdddfce3 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/0988f5ca-0799-4729-b4dc-e384fdddfce3/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-BA_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 3378,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id c0df89b1-66f6-44ca-9764-a314bc20df41",
+    "setup (m52_owner): 2. API POST /api/v1/bom/c0df89b1-66f6-44ca-9764-a314bc20df41/lines -> 201",
+    "3. open /dashboard/bom/c0df89b1-66f6-44ca-9764-a314bc20df41",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/c0df89b1-66f6-44ca-9764-a314bc20df41/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/c0df89b1-66f6-44ca-9764-a314bc20df41/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-BAI_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1915,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-MP_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "coo",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 4139,
+   "ms": 3218,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7a7d6f07-9b30-4db1-9f97-97b33ec0285f",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 9679048b-42c3-4e18-8331-90ea66bab4d2",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f/items -> id b3d02d12-f424-43db-aeb2-ec404f5ce769",
-    "5. open /dashboard/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e1de1322-62cc-4160-bdbe-be2cd66e48f8",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id f9d96bcd-3bfc-4c28-8d30-17934117f516",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/e1de1322-62cc-4160-bdbe-be2cd66e48f8/items -> id d9038307-8f21-426f-95c3-0bbe42e2f712",
+    "5. open /dashboard/recipes/e1de1322-62cc-4160-bdbe-be2cd66e48f8",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/e1de1322-62cc-4160-bdbe-be2cd66e48f8 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/7a7d6f07-9b30-4db1-9f97-97b33ec0285f/approve"
+    "200 POST /api/v1/recipes/e1de1322-62cc-4160-bdbe-be2cd66e48f8/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1286,16 +1774,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 3116,
+   "ms": 2479,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id fdfcd04a-7063-4dd7-9d13-7841615cbc7b",
-    "2. open /dashboard/npd/fdfcd04a-7063-4dd7-9d13-7841615cbc7b",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 949ca56f-c0be-4c77-aebd-271495e9e1f6",
+    "2. open /dashboard/npd/949ca56f-c0be-4c77-aebd-271495e9e1f6",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/fdfcd04a-7063-4dd7-9d13-7841615cbc7b -> 200 contains \"(m52_coo)\""
+    "5. API GET /api/v1/npd-workflow/projects/949ca56f-c0be-4c77-aebd-271495e9e1f6 -> 200 contains \"(m52_coo)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/fdfcd04a-7063-4dd7-9d13-7841615cbc7b/gates/8b8169c4-fb1a-4385-90bd-7957c316d45f/approve"
+    "200 POST /api/v1/npd-workflow/projects/949ca56f-c0be-4c77-aebd-271495e9e1f6/gates/27e836a3-c27e-4fdb-a3ad-d365d4030a8d/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1355,23 +1843,123 @@
    },
    "notes": []
   },
+  "VO-RO@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 4020,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7bc24b67-ba1f-487c-8569-d08a19050ccc",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5173f11b-c122-476d-9b5a-27af98deb6de",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7bc24b67-ba1f-487c-8569-d08a19050ccc/items -> id 3928310a-252a-4e4f-bf56-846dcd3fec18",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/7bc24b67-ba1f-487c-8569-d08a19050ccc/approve -> 200",
+    "6. open /dashboard/recipes/7bc24b67-ba1f-487c-8569-d08a19050ccc",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/7bc24b67-ba1f-487c-8569-d08a19050ccc -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/7bc24b67-ba1f-487c-8569-d08a19050ccc/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-RO_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 3027,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 38ca0584-a7e8-44e5-ab7d-deb6b071b0f8",
+    "2. open /dashboard/bom/38ca0584-a7e8-44e5-ab7d-deb6b071b0f8",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/38ca0584-a7e8-44e5-ab7d-deb6b071b0f8 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/38ca0584-a7e8-44e5-ab7d-deb6b071b0f8/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-BA_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2467,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 172cd5f7-26eb-48fd-b44b-1bd090cc3b93",
+    "setup (m52_owner): 2. API POST /api/v1/bom/172cd5f7-26eb-48fd-b44b-1bd090cc3b93/lines -> 201",
+    "3. open /dashboard/bom/172cd5f7-26eb-48fd-b44b-1bd090cc3b93",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/172cd5f7-26eb-48fd-b44b-1bd090cc3b93/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/172cd5f7-26eb-48fd-b44b-1bd090cc3b93/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-BAI_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1938,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-MP_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "coo",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 2954,
+   "ms": 4182,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id bde57f55-36c7-428a-9927-becf5675d6a7",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1dd6c1c2-1a94-45cf-befe-e361b46397d3",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/bde57f55-36c7-428a-9927-becf5675d6a7/items -> id 4731f380-4dee-4852-bae1-fd5c6c197bcf",
-    "5. open /dashboard/recipes/bde57f55-36c7-428a-9927-becf5675d6a7",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id ac6ac039-a21f-44b7-9201-4384e2b52441",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0003be57-a8cc-401e-974b-b0f1a1358f79",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/ac6ac039-a21f-44b7-9201-4384e2b52441/items -> id 6cae8efc-a392-42da-ad80-32e3d4685caa",
+    "5. open /dashboard/recipes/ac6ac039-a21f-44b7-9201-4384e2b52441",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/bde57f55-36c7-428a-9927-becf5675d6a7 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/ac6ac039-a21f-44b7-9201-4384e2b52441 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/bde57f55-36c7-428a-9927-becf5675d6a7/approve"
+    "200 POST /api/v1/recipes/ac6ac039-a21f-44b7-9201-4384e2b52441/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1387,16 +1975,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2291,
+   "ms": 2220,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id bb69efca-4537-4dd8-9f43-4ef4ace060ef",
-    "2. open /dashboard/npd/bb69efca-4537-4dd8-9f43-4ef4ace060ef",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id fde8eeb8-4962-4449-9fad-805e5205dbef",
+    "2. open /dashboard/npd/fde8eeb8-4962-4449-9fad-805e5205dbef",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/bb69efca-4537-4dd8-9f43-4ef4ace060ef -> 200 contains \"(m52_coo)\""
+    "5. API GET /api/v1/npd-workflow/projects/fde8eeb8-4962-4449-9fad-805e5205dbef -> 200 contains \"(m52_coo)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/bb69efca-4537-4dd8-9f43-4ef4ace060ef/gates/cd8495cc-d061-44e5-b26e-50805a4c72c3/approve"
+    "200 POST /api/v1/npd-workflow/projects/fde8eeb8-4962-4449-9fad-805e5205dbef/gates/408a5aa9-15d7-4f75-8991-1ffffc491d3f/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1456,23 +2044,123 @@
    },
    "notes": []
   },
+  "VO-RO@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3122,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id f59c2c9e-1d5d-42ff-9870-1c727d3d6248",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e6152b6d-cad8-4b2e-b404-a4fe300f5e7b",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/f59c2c9e-1d5d-42ff-9870-1c727d3d6248/items -> id 39fce1da-0866-45e1-a53f-e8a630b33058",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/f59c2c9e-1d5d-42ff-9870-1c727d3d6248/approve -> 200",
+    "6. open /dashboard/recipes/f59c2c9e-1d5d-42ff-9870-1c727d3d6248",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/f59c2c9e-1d5d-42ff-9870-1c727d3d6248 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/f59c2c9e-1d5d-42ff-9870-1c727d3d6248/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_coo/mobile-en-before.jpg",
+    "after": "shots/VO-RO_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2556,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 2b6241c9-1e5a-4efc-8e91-e746d6349a49",
+    "2. open /dashboard/bom/2b6241c9-1e5a-4efc-8e91-e746d6349a49",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/2b6241c9-1e5a-4efc-8e91-e746d6349a49 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/2b6241c9-1e5a-4efc-8e91-e746d6349a49/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_coo/mobile-en-before.jpg",
+    "after": "shots/VO-BA_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2334,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 71ae992d-4e7a-434d-8c58-028a052837d7",
+    "setup (m52_owner): 2. API POST /api/v1/bom/71ae992d-4e7a-434d-8c58-028a052837d7/lines -> 201",
+    "3. open /dashboard/bom/71ae992d-4e7a-434d-8c58-028a052837d7",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/71ae992d-4e7a-434d-8c58-028a052837d7/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/71ae992d-4e7a-434d-8c58-028a052837d7/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_coo/mobile-en-before.jpg",
+    "after": "shots/VO-BAI_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1906,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_coo/mobile-en-before.jpg",
+    "after": "shots/VO-MP_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "coo",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 3283,
+   "ms": 3532,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 39b55625-6ae2-4dc6-a46b-23447a9cf519",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id c989c2da-e51b-4ded-9641-3c7ab6587944",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519/items -> id c883f133-3ec2-4262-8eb9-d011b74e9a94",
-    "5. open /dashboard/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 582b7216-8df4-4ef3-a924-b5c7c870568a",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id efcd05cb-58da-4826-bc37-723cb9a45c72",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/582b7216-8df4-4ef3-a924-b5c7c870568a/items -> id 85094ca3-b79a-4d13-b2d4-6d0b7a43cd4f",
+    "5. open /dashboard/recipes/582b7216-8df4-4ef3-a924-b5c7c870568a",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/582b7216-8df4-4ef3-a924-b5c7c870568a -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/39b55625-6ae2-4dc6-a46b-23447a9cf519/approve"
+    "200 POST /api/v1/recipes/582b7216-8df4-4ef3-a924-b5c7c870568a/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1488,16 +2176,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2376,
+   "ms": 2097,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 85b38c76-38b6-42ed-8c9d-b875af55bc57",
-    "2. open /dashboard/npd/85b38c76-38b6-42ed-8c9d-b875af55bc57",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 38ea9c7c-687a-4f19-9901-5a8507744a58",
+    "2. open /dashboard/npd/38ea9c7c-687a-4f19-9901-5a8507744a58",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/85b38c76-38b6-42ed-8c9d-b875af55bc57 -> 200 contains \"(m52_coo)\""
+    "5. API GET /api/v1/npd-workflow/projects/38ea9c7c-687a-4f19-9901-5a8507744a58 -> 200 contains \"(m52_coo)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/85b38c76-38b6-42ed-8c9d-b875af55bc57/gates/845eb6f9-e751-413d-a99c-39e6cd449e20/approve"
+    "200 POST /api/v1/npd-workflow/projects/38ea9c7c-687a-4f19-9901-5a8507744a58/gates/d73d780f-be1f-4075-93ac-d950a5320a4b/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1557,23 +2245,123 @@
    },
    "notes": []
   },
+  "VO-RO@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3616,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b3260a82-076c-4cf0-865d-5f3d2d790745",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c1b5ba0c-c292-4e74-8a62-c51aa59bd6e4",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/b3260a82-076c-4cf0-865d-5f3d2d790745/items -> id 87db53d8-2898-47a1-95ba-2fb7d9f56dca",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/b3260a82-076c-4cf0-865d-5f3d2d790745/approve -> 200",
+    "6. open /dashboard/recipes/b3260a82-076c-4cf0-865d-5f3d2d790745",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/b3260a82-076c-4cf0-865d-5f3d2d790745 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/b3260a82-076c-4cf0-865d-5f3d2d790745/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-RO_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2583,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 88f97a56-9e58-4359-99c3-e385ee5342aa",
+    "2. open /dashboard/bom/88f97a56-9e58-4359-99c3-e385ee5342aa",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/88f97a56-9e58-4359-99c3-e385ee5342aa -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/88f97a56-9e58-4359-99c3-e385ee5342aa/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-BA_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2427,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 7d4ef467-adb6-4b7a-89f4-d3d5b07efbd8",
+    "setup (m52_owner): 2. API POST /api/v1/bom/7d4ef467-adb6-4b7a-89f4-d3d5b07efbd8/lines -> 201",
+    "3. open /dashboard/bom/7d4ef467-adb6-4b7a-89f4-d3d5b07efbd8",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/7d4ef467-adb6-4b7a-89f4-d3d5b07efbd8/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/7d4ef467-adb6-4b7a-89f4-d3d5b07efbd8/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-BAI_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1932,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-MP_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "coo",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 2960,
+   "ms": 3672,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 8fde66e3-96fd-4905-b633-f60f402894c8",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0c28099e-ac25-4b88-9ade-12d2b22956c6",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/8fde66e3-96fd-4905-b633-f60f402894c8/items -> id 2f8ef54e-1f20-4b37-a460-c30d39d963d1",
-    "5. open /dashboard/recipes/8fde66e3-96fd-4905-b633-f60f402894c8",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id cd384c65-5134-42a9-a693-4e8184527b2c",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1aacca23-731e-4e95-bc26-eb9801afc139",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/cd384c65-5134-42a9-a693-4e8184527b2c/items -> id 0cf22fac-a2e3-47e1-b867-374ca08d1368",
+    "5. open /dashboard/recipes/cd384c65-5134-42a9-a693-4e8184527b2c",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/8fde66e3-96fd-4905-b633-f60f402894c8 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/cd384c65-5134-42a9-a693-4e8184527b2c -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/8fde66e3-96fd-4905-b633-f60f402894c8/approve"
+    "200 POST /api/v1/recipes/cd384c65-5134-42a9-a693-4e8184527b2c/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1589,16 +2377,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2372,
+   "ms": 2075,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 393f6d20-5b39-4d06-85ce-21a9c1744896",
-    "2. open /dashboard/npd/393f6d20-5b39-4d06-85ce-21a9c1744896",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id bf03081b-d3f6-4218-b644-2164c2762146",
+    "2. open /dashboard/npd/bf03081b-d3f6-4218-b644-2164c2762146",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/393f6d20-5b39-4d06-85ce-21a9c1744896 -> 200 contains \"(m52_coo)\""
+    "5. API GET /api/v1/npd-workflow/projects/bf03081b-d3f6-4218-b644-2164c2762146 -> 200 contains \"(m52_coo)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/393f6d20-5b39-4d06-85ce-21a9c1744896/gates/d8d18ab4-ee49-4e42-afe1-3c4dfb6d8b3d/approve"
+    "200 POST /api/v1/npd-workflow/projects/bf03081b-d3f6-4218-b644-2164c2762146/gates/263d4900-c0c3-4ff8-9955-13a1e3e06cd8/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1655,6 +2443,244 @@
    "shots": {
     "before": "shots/VO-WL_coo/mobile-tr-before.jpg",
     "after": "shots/VO-WL_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2891,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e86ed925-0d3c-4d1c-9c83-10d1e41e650e",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ff9a804c-dea7-4a01-bbe1-493c0f2c8338",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/e86ed925-0d3c-4d1c-9c83-10d1e41e650e/items -> id ae62457f-ec7f-4669-a7a9-97e339b733c4",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/e86ed925-0d3c-4d1c-9c83-10d1e41e650e/approve -> 200",
+    "6. open /dashboard/recipes/e86ed925-0d3c-4d1c-9c83-10d1e41e650e",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/e86ed925-0d3c-4d1c-9c83-10d1e41e650e -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/e86ed925-0d3c-4d1c-9c83-10d1e41e650e/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-RO_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 3912,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 8e976147-a124-4fd5-81e7-f950edc9648f",
+    "2. open /dashboard/bom/8e976147-a124-4fd5-81e7-f950edc9648f",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/8e976147-a124-4fd5-81e7-f950edc9648f -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/8e976147-a124-4fd5-81e7-f950edc9648f/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-BA_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2516,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id b657047a-cfe9-4693-8141-4ddb4a126d3d",
+    "setup (m52_owner): 2. API POST /api/v1/bom/b657047a-cfe9-4693-8141-4ddb4a126d3d/lines -> 201",
+    "3. open /dashboard/bom/b657047a-cfe9-4693-8141-4ddb4a126d3d",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/b657047a-cfe9-4693-8141-4ddb4a126d3d/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/b657047a-cfe9-4693-8141-4ddb4a126d3d/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-BAI_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1985,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-MP_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@factory_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "factory_manager",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2353,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_factory_manager/desktop-en-before.jpg",
+    "after": "shots/VO-MP_factory_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@factory_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "factory_manager",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2679,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_factory_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-MP_factory_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@factory_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "factory_manager",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2373,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_factory_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-MP_factory_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@factory_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "factory_manager",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2268,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_factory_manager/mobile-en-before.jpg",
+    "after": "shots/VO-MP_factory_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@factory_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "factory_manager",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2484,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_factory_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-MP_factory_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@factory_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "factory_manager",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2301,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_factory_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-MP_factory_manager/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1748,18 +2774,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 3427,
+   "ms": 3152,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3f639118-f841-42e9-ae7c-e98672d6d7e3",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0fd9d178-7f19-42aa-8b3d-e6118a337cbc",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3/items -> id a29e2869-286d-4df7-b34f-55a6a4dcd8d8",
-    "5. open /dashboard/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a85aaee1-013c-4857-a3b4-360565b10db7",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 16ecd46f-6d6f-40e5-a86b-32b49ce1b15c",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/a85aaee1-013c-4857-a3b4-360565b10db7/items -> id af0cacc3-7f37-4ef6-83c7-4771c41d8c73",
+    "5. open /dashboard/recipes/a85aaee1-013c-4857-a3b4-360565b10db7",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/a85aaee1-013c-4857-a3b4-360565b10db7 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/3f639118-f841-42e9-ae7c-e98672d6d7e3/approve"
+    "200 POST /api/v1/recipes/a85aaee1-013c-4857-a3b4-360565b10db7/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1775,16 +2801,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2248,
+   "ms": 2957,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id be35de30-b75c-4a06-9182-e3caea8b61b1",
-    "2. open /dashboard/npd/be35de30-b75c-4a06-9182-e3caea8b61b1",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id ebc55be1-1faa-4f75-a30d-a1311a6d07b1",
+    "2. open /dashboard/npd/ebc55be1-1faa-4f75-a30d-a1311a6d07b1",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/be35de30-b75c-4a06-9182-e3caea8b61b1 -> 200 contains \"(m52_owner)\""
+    "5. API GET /api/v1/npd-workflow/projects/ebc55be1-1faa-4f75-a30d-a1311a6d07b1 -> 200 contains \"(m52_owner)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/be35de30-b75c-4a06-9182-e3caea8b61b1/gates/0370f5d3-15b2-4131-9300-3cef2705e0e7/approve"
+    "200 POST /api/v1/npd-workflow/projects/ebc55be1-1faa-4f75-a30d-a1311a6d07b1/gates/f96a74ed-9174-4ba1-965b-58eb8b0ac402/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1867,6 +2893,133 @@
    "shots": {
     "before": "shots/VO-WL_owner/desktop-en-before.jpg",
     "after": "shots/VO-WL_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 3600,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id fe455289-ffb6-4ff5-a54e-837f7457ab51",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 29a12743-31f9-44b9-be68-e7f9483989e3",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/fe455289-ffb6-4ff5-a54e-837f7457ab51/items -> id 85405b85-4bc2-45f3-bd72-7766fb081e64",
+    "5. open /dashboard/recipes/fe455289-ffb6-4ff5-a54e-837f7457ab51",
+    "6. click \"Remove @ tk7wav1\"",
+    "7. API GET /api/v1/recipes/fe455289-ffb6-4ff5-a54e-837f7457ab51 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/fe455289-ffb6-4ff5-a54e-837f7457ab51/items/85405b85-4bc2-45f3-bd72-7766fb081e64"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_owner/desktop-en-before.jpg",
+    "after": "shots/VO-RI_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2915,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 6bbcac85-be0a-491c-b9d5-103688eeac51",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1b38851c-d379-438d-afed-1a3c2c72f84d",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/6bbcac85-be0a-491c-b9d5-103688eeac51/items -> id 8e493633-a7e7-4d32-b091-8f82d48f36df",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/6bbcac85-be0a-491c-b9d5-103688eeac51/approve -> 200",
+    "6. open /dashboard/recipes/6bbcac85-be0a-491c-b9d5-103688eeac51",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/6bbcac85-be0a-491c-b9d5-103688eeac51 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/6bbcac85-be0a-491c-b9d5-103688eeac51/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_owner/desktop-en-before.jpg",
+    "after": "shots/VO-RO_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2129,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 2ee456ee-ede5-46d1-b3c5-c83dc49dbf05",
+    "2. open /dashboard/bom/2ee456ee-ede5-46d1-b3c5-c83dc49dbf05",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/2ee456ee-ede5-46d1-b3c5-c83dc49dbf05 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/2ee456ee-ede5-46d1-b3c5-c83dc49dbf05/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_owner/desktop-en-before.jpg",
+    "after": "shots/VO-BA_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2702,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 55ee3433-bdff-4a5f-8e07-246bf66f642e",
+    "setup (m52_owner): 2. API POST /api/v1/bom/55ee3433-bdff-4a5f-8e07-246bf66f642e/lines -> 201",
+    "3. open /dashboard/bom/55ee3433-bdff-4a5f-8e07-246bf66f642e",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/55ee3433-bdff-4a5f-8e07-246bf66f642e/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/55ee3433-bdff-4a5f-8e07-246bf66f642e/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_owner/desktop-en-before.jpg",
+    "after": "shots/VO-BAI_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2036,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_owner/desktop-en-before.jpg",
+    "after": "shots/VO-MP_owner/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -1960,18 +3113,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 3148,
+   "ms": 4909,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 150908fc-a52d-4950-8805-588d10dc01da",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 9f01a2ab-1f36-48e6-8968-a406d16659f4",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/150908fc-a52d-4950-8805-588d10dc01da/items -> id e76d9e3b-496e-478f-9308-47a55cf1396c",
-    "5. open /dashboard/recipes/150908fc-a52d-4950-8805-588d10dc01da",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 4a3dfbfd-0260-42f7-8cd3-4e1cd5de4066",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 07f8c5d4-d116-4673-b81e-5097222a4ee8",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/4a3dfbfd-0260-42f7-8cd3-4e1cd5de4066/items -> id adf74aae-e6cb-4f67-b155-da3baceb8a51",
+    "5. open /dashboard/recipes/4a3dfbfd-0260-42f7-8cd3-4e1cd5de4066",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/150908fc-a52d-4950-8805-588d10dc01da -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/4a3dfbfd-0260-42f7-8cd3-4e1cd5de4066 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/150908fc-a52d-4950-8805-588d10dc01da/approve"
+    "200 POST /api/v1/recipes/4a3dfbfd-0260-42f7-8cd3-4e1cd5de4066/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1987,16 +3140,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2572,
+   "ms": 3274,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id a8a2eada-a865-45bc-911f-6385594787f8",
-    "2. open /dashboard/npd/a8a2eada-a865-45bc-911f-6385594787f8",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id ef76d71b-c302-4ef1-a184-c78fe0904b60",
+    "2. open /dashboard/npd/ef76d71b-c302-4ef1-a184-c78fe0904b60",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/a8a2eada-a865-45bc-911f-6385594787f8 -> 200 contains \"(m52_owner)\""
+    "5. API GET /api/v1/npd-workflow/projects/ef76d71b-c302-4ef1-a184-c78fe0904b60 -> 200 contains \"(m52_owner)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/a8a2eada-a865-45bc-911f-6385594787f8/gates/44f17821-cc2c-413e-9c4a-7c9754d5b598/approve"
+    "200 POST /api/v1/npd-workflow/projects/ef76d71b-c302-4ef1-a184-c78fe0904b60/gates/f10ce549-52bd-4c43-bcaf-7b3f4b8ec1e2/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2079,6 +3232,133 @@
    "shots": {
     "before": "shots/VO-WL_owner/desktop-sw-before.jpg",
     "after": "shots/VO-WL_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2898,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 5ba22910-d8bd-464f-8411-94efe0ccee17",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 96ef24be-8206-496a-8844-7f58f7f1b3b2",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/5ba22910-d8bd-464f-8411-94efe0ccee17/items -> id cac0fc8c-d958-49b7-86a9-caa160e3335a",
+    "5. open /dashboard/recipes/5ba22910-d8bd-464f-8411-94efe0ccee17",
+    "6. click \"Remove @ tg895c9\"",
+    "7. API GET /api/v1/recipes/5ba22910-d8bd-464f-8411-94efe0ccee17 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/5ba22910-d8bd-464f-8411-94efe0ccee17/items/cac0fc8c-d958-49b7-86a9-caa160e3335a"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-RI_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3096,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 221d4cc7-d85b-4770-b3a8-a50d9fb0a93d",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 6854d409-8b21-49e3-a7c5-6ce61f77cb34",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/221d4cc7-d85b-4770-b3a8-a50d9fb0a93d/items -> id f155d271-c272-48c1-b7a2-47e3cecd1377",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/221d4cc7-d85b-4770-b3a8-a50d9fb0a93d/approve -> 200",
+    "6. open /dashboard/recipes/221d4cc7-d85b-4770-b3a8-a50d9fb0a93d",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/221d4cc7-d85b-4770-b3a8-a50d9fb0a93d -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/221d4cc7-d85b-4770-b3a8-a50d9fb0a93d/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-RO_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2761,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 4e7a296e-2871-4ae8-ba35-4a33a8582ed5",
+    "2. open /dashboard/bom/4e7a296e-2871-4ae8-ba35-4a33a8582ed5",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/4e7a296e-2871-4ae8-ba35-4a33a8582ed5 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/4e7a296e-2871-4ae8-ba35-4a33a8582ed5/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-BA_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2378,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 2fb8c8d4-434d-4428-982e-ddca65abbe10",
+    "setup (m52_owner): 2. API POST /api/v1/bom/2fb8c8d4-434d-4428-982e-ddca65abbe10/lines -> 201",
+    "3. open /dashboard/bom/2fb8c8d4-434d-4428-982e-ddca65abbe10",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/2fb8c8d4-434d-4428-982e-ddca65abbe10/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/2fb8c8d4-434d-4428-982e-ddca65abbe10/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-BAI_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1958,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-MP_owner/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -2172,18 +3452,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 7578,
+   "ms": 3129,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b9e39051-80e9-4f70-90f1-0e65b547faa5",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0d384018-e66f-490b-8bfe-a73eac751f8b",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5/items -> id 6b3fd719-2828-44be-9b09-4166ba3df4b5",
-    "5. open /dashboard/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 14292d28-5646-41d9-8601-b4ff164ab057",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id aaa2878d-6b09-4166-bdc5-09584ea27fba",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/14292d28-5646-41d9-8601-b4ff164ab057/items -> id 9a479f61-b2dc-4855-9c3c-e904fe341114",
+    "5. open /dashboard/recipes/14292d28-5646-41d9-8601-b4ff164ab057",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/14292d28-5646-41d9-8601-b4ff164ab057 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/b9e39051-80e9-4f70-90f1-0e65b547faa5/approve"
+    "200 POST /api/v1/recipes/14292d28-5646-41d9-8601-b4ff164ab057/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2199,16 +3479,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 3589,
+   "ms": 2397,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 5fe845c6-e411-41a0-a49b-e819436d7b3f",
-    "2. open /dashboard/npd/5fe845c6-e411-41a0-a49b-e819436d7b3f",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 81144af5-6f25-4904-b55b-1397ce7cba20",
+    "2. open /dashboard/npd/81144af5-6f25-4904-b55b-1397ce7cba20",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/5fe845c6-e411-41a0-a49b-e819436d7b3f -> 200 contains \"(m52_owner)\""
+    "5. API GET /api/v1/npd-workflow/projects/81144af5-6f25-4904-b55b-1397ce7cba20 -> 200 contains \"(m52_owner)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/5fe845c6-e411-41a0-a49b-e819436d7b3f/gates/38faa37f-1d7a-41df-8765-5d9f9ec14ac5/approve"
+    "200 POST /api/v1/npd-workflow/projects/81144af5-6f25-4904-b55b-1397ce7cba20/gates/228ca7d8-4b93-4fca-aecf-18ca5b1e38ba/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2291,6 +3571,133 @@
    "shots": {
     "before": "shots/VO-WL_owner/desktop-tr-before.jpg",
     "after": "shots/VO-WL_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2839,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id dcd0bf4b-adde-4ee6-83ac-3d880fabc15a",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 2fb68273-342a-4bed-bfc6-20b22eca6da4",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/dcd0bf4b-adde-4ee6-83ac-3d880fabc15a/items -> id db0ed637-5069-4af1-8b31-9f5f6bf3c19f",
+    "5. open /dashboard/recipes/dcd0bf4b-adde-4ee6-83ac-3d880fabc15a",
+    "6. click \"Remove @ th1okns\"",
+    "7. API GET /api/v1/recipes/dcd0bf4b-adde-4ee6-83ac-3d880fabc15a -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/dcd0bf4b-adde-4ee6-83ac-3d880fabc15a/items/db0ed637-5069-4af1-8b31-9f5f6bf3c19f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-RI_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3618,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 5548736c-22db-495a-acb4-6a0d8db2f3c6",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id df2b93ba-9d8c-4cac-aa29-9a058ba11551",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/5548736c-22db-495a-acb4-6a0d8db2f3c6/items -> id c4d2dc94-4040-4fae-ba1b-5211b5b68651",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/5548736c-22db-495a-acb4-6a0d8db2f3c6/approve -> 200",
+    "6. open /dashboard/recipes/5548736c-22db-495a-acb4-6a0d8db2f3c6",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/5548736c-22db-495a-acb4-6a0d8db2f3c6 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/5548736c-22db-495a-acb4-6a0d8db2f3c6/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-RO_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2521,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 1d8b00cb-b7bd-4583-b759-a874d7238505",
+    "2. open /dashboard/bom/1d8b00cb-b7bd-4583-b759-a874d7238505",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/1d8b00cb-b7bd-4583-b759-a874d7238505 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/1d8b00cb-b7bd-4583-b759-a874d7238505/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-BA_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2458,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id fa658610-fca4-466f-88ee-dd0c029c56b4",
+    "setup (m52_owner): 2. API POST /api/v1/bom/fa658610-fca4-466f-88ee-dd0c029c56b4/lines -> 201",
+    "3. open /dashboard/bom/fa658610-fca4-466f-88ee-dd0c029c56b4",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/fa658610-fca4-466f-88ee-dd0c029c56b4/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/fa658610-fca4-466f-88ee-dd0c029c56b4/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-BAI_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1978,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-MP_owner/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -2384,18 +3791,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 4172,
+   "ms": 2809,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 474dfef1-5fc3-4113-8a9f-e466ecbb09e3",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id b1846d89-3c03-4144-a0fa-0e541d254006",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3/items -> id 7b7c89c4-fe0b-4ee5-912c-c4b643e7fa61",
-    "5. open /dashboard/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7cd18a27-6711-4257-a08b-09418435746f",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5d212f0d-c8fd-4c05-b2ee-e3eb17a71417",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7cd18a27-6711-4257-a08b-09418435746f/items -> id 6965e6da-1a87-4081-a40c-f78561c84681",
+    "5. open /dashboard/recipes/7cd18a27-6711-4257-a08b-09418435746f",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/7cd18a27-6711-4257-a08b-09418435746f -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/474dfef1-5fc3-4113-8a9f-e466ecbb09e3/approve"
+    "200 POST /api/v1/recipes/7cd18a27-6711-4257-a08b-09418435746f/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2411,16 +3818,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2312,
+   "ms": 2102,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id d3c5c9db-7d87-449d-ba86-160dc02c0d20",
-    "2. open /dashboard/npd/d3c5c9db-7d87-449d-ba86-160dc02c0d20",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id b5f0d13d-dd50-40a8-9e9b-e58454266341",
+    "2. open /dashboard/npd/b5f0d13d-dd50-40a8-9e9b-e58454266341",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/d3c5c9db-7d87-449d-ba86-160dc02c0d20 -> 200 contains \"(m52_owner)\""
+    "5. API GET /api/v1/npd-workflow/projects/b5f0d13d-dd50-40a8-9e9b-e58454266341 -> 200 contains \"(m52_owner)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/d3c5c9db-7d87-449d-ba86-160dc02c0d20/gates/6d67b881-090d-44d6-8989-c2721387ca11/approve"
+    "200 POST /api/v1/npd-workflow/projects/b5f0d13d-dd50-40a8-9e9b-e58454266341/gates/5a4cadac-9062-4952-a3dd-ead8dbe35ded/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2503,6 +3910,133 @@
    "shots": {
     "before": "shots/VO-WL_owner/mobile-en-before.jpg",
     "after": "shots/VO-WL_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2603,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id dc3960b0-b6d7-4867-b4e1-3fe5c9ad0988",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c404b939-7289-4169-a48c-8c49d77e7d88",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/dc3960b0-b6d7-4867-b4e1-3fe5c9ad0988/items -> id 4d24363a-a78a-46a3-b738-dda2b6a185ae",
+    "5. open /dashboard/recipes/dc3960b0-b6d7-4867-b4e1-3fe5c9ad0988",
+    "6. click \"Remove @ thsv5ue\"",
+    "7. API GET /api/v1/recipes/dc3960b0-b6d7-4867-b4e1-3fe5c9ad0988 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/dc3960b0-b6d7-4867-b4e1-3fe5c9ad0988/items/4d24363a-a78a-46a3-b738-dda2b6a185ae"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_owner/mobile-en-before.jpg",
+    "after": "shots/VO-RI_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2704,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 0446db19-d920-47a6-b87c-a472f68f3e30",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id b0626802-bb86-4cde-bd87-4164fc2d7e34",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/0446db19-d920-47a6-b87c-a472f68f3e30/items -> id 06962cea-9650-4328-a127-cbfc703b7eb3",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/0446db19-d920-47a6-b87c-a472f68f3e30/approve -> 200",
+    "6. open /dashboard/recipes/0446db19-d920-47a6-b87c-a472f68f3e30",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/0446db19-d920-47a6-b87c-a472f68f3e30 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/0446db19-d920-47a6-b87c-a472f68f3e30/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_owner/mobile-en-before.jpg",
+    "after": "shots/VO-RO_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 1927,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 5abe78dc-26fe-4595-bbda-87da6409e1e5",
+    "2. open /dashboard/bom/5abe78dc-26fe-4595-bbda-87da6409e1e5",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/5abe78dc-26fe-4595-bbda-87da6409e1e5 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/5abe78dc-26fe-4595-bbda-87da6409e1e5/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_owner/mobile-en-before.jpg",
+    "after": "shots/VO-BA_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 3111,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id db798af7-6e7a-49be-b115-4369914f860a",
+    "setup (m52_owner): 2. API POST /api/v1/bom/db798af7-6e7a-49be-b115-4369914f860a/lines -> 201",
+    "3. open /dashboard/bom/db798af7-6e7a-49be-b115-4369914f860a",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/db798af7-6e7a-49be-b115-4369914f860a/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/db798af7-6e7a-49be-b115-4369914f860a/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_owner/mobile-en-before.jpg",
+    "after": "shots/VO-BAI_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1894,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_owner/mobile-en-before.jpg",
+    "after": "shots/VO-MP_owner/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -2596,18 +4130,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 2824,
+   "ms": 2885,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 4ffea6bc-7dca-44a5-bdd5-9c1309351177",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id a0d7f924-d572-4d20-a5f2-22bdc53e1230",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177/items -> id bef7d9c2-b198-444a-a19a-48d936ce82eb",
-    "5. open /dashboard/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 31c053b4-4fdf-4558-96d8-d64b594ca6a7",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 491c6b9d-f636-41ae-9290-f764bb73ecc2",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/31c053b4-4fdf-4558-96d8-d64b594ca6a7/items -> id 9f7abd3b-15a5-4f30-ab49-f18051e2d8e5",
+    "5. open /dashboard/recipes/31c053b4-4fdf-4558-96d8-d64b594ca6a7",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/31c053b4-4fdf-4558-96d8-d64b594ca6a7 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/4ffea6bc-7dca-44a5-bdd5-9c1309351177/approve"
+    "200 POST /api/v1/recipes/31c053b4-4fdf-4558-96d8-d64b594ca6a7/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2623,16 +4157,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 1963,
+   "ms": 2663,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 238adbed-2603-49f7-abae-304b8b37ec87",
-    "2. open /dashboard/npd/238adbed-2603-49f7-abae-304b8b37ec87",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 280d42c1-c504-43f2-9cf7-6c9f87ad23bf",
+    "2. open /dashboard/npd/280d42c1-c504-43f2-9cf7-6c9f87ad23bf",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/238adbed-2603-49f7-abae-304b8b37ec87 -> 200 contains \"(m52_owner)\""
+    "5. API GET /api/v1/npd-workflow/projects/280d42c1-c504-43f2-9cf7-6c9f87ad23bf -> 200 contains \"(m52_owner)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/238adbed-2603-49f7-abae-304b8b37ec87/gates/ed7fa5a5-6956-46a6-a20e-be3f7ae1d56b/approve"
+    "200 POST /api/v1/npd-workflow/projects/280d42c1-c504-43f2-9cf7-6c9f87ad23bf/gates/f55fd650-e1e4-4ca7-8c15-b5c64d38d5f4/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2715,6 +4249,133 @@
    "shots": {
     "before": "shots/VO-WL_owner/mobile-sw-before.jpg",
     "after": "shots/VO-WL_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2998,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id ec3225d6-496d-434f-80ab-468617d5d77e",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 415df30b-4540-4b16-8146-c6ff24eae6aa",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/ec3225d6-496d-434f-80ab-468617d5d77e/items -> id 5335f7c0-eafa-43e4-95b9-a9d65c5d7606",
+    "5. open /dashboard/recipes/ec3225d6-496d-434f-80ab-468617d5d77e",
+    "6. click \"Remove @ tijb961\"",
+    "7. API GET /api/v1/recipes/ec3225d6-496d-434f-80ab-468617d5d77e -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/ec3225d6-496d-434f-80ab-468617d5d77e/items/5335f7c0-eafa-43e4-95b9-a9d65c5d7606"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-RI_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3030,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3c68619d-a35e-45b6-a142-ab97e53ed0fc",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ecdcaae4-0b2a-4957-8460-eb8cbdbfc1a9",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/3c68619d-a35e-45b6-a142-ab97e53ed0fc/items -> id 9aa8c1e0-3130-4491-aa69-df9f860a9be7",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/3c68619d-a35e-45b6-a142-ab97e53ed0fc/approve -> 200",
+    "6. open /dashboard/recipes/3c68619d-a35e-45b6-a142-ab97e53ed0fc",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/3c68619d-a35e-45b6-a142-ab97e53ed0fc -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/3c68619d-a35e-45b6-a142-ab97e53ed0fc/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-RO_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 3041,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 195c613c-cb54-426f-a1fd-6c2cfe96f694",
+    "2. open /dashboard/bom/195c613c-cb54-426f-a1fd-6c2cfe96f694",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/195c613c-cb54-426f-a1fd-6c2cfe96f694 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/195c613c-cb54-426f-a1fd-6c2cfe96f694/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-BA_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2389,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id ba2a008c-780d-41cc-84b8-c99f96b34075",
+    "setup (m52_owner): 2. API POST /api/v1/bom/ba2a008c-780d-41cc-84b8-c99f96b34075/lines -> 201",
+    "3. open /dashboard/bom/ba2a008c-780d-41cc-84b8-c99f96b34075",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/ba2a008c-780d-41cc-84b8-c99f96b34075/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/ba2a008c-780d-41cc-84b8-c99f96b34075/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-BAI_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 1990,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-MP_owner/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -2808,18 +4469,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 2951,
+   "ms": 3693,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 459a717f-6a6c-4bcf-85a1-d3c4d6231250",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7/items -> id d1f95a0d-1af0-4f8c-a29c-5cfb743645e8",
-    "5. open /dashboard/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 9fd96ac3-0f61-4420-b9d8-7816ebc00873",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ef4431f4-397c-428e-af6c-22cd59bcd1dc",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/9fd96ac3-0f61-4420-b9d8-7816ebc00873/items -> id b1a9b6e0-2d00-41a4-aa44-0f1f336314f8",
+    "5. open /dashboard/recipes/9fd96ac3-0f61-4420-b9d8-7816ebc00873",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/9fd96ac3-0f61-4420-b9d8-7816ebc00873 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/7c3cdcef-0f40-4fec-b2d4-9ca89ad38bc7/approve"
+    "200 POST /api/v1/recipes/9fd96ac3-0f61-4420-b9d8-7816ebc00873/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2835,16 +4496,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2123,
+   "ms": 2439,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id bb11be46-e979-4228-bd50-287bc35e1eb4",
-    "2. open /dashboard/npd/bb11be46-e979-4228-bd50-287bc35e1eb4",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id c2efe9a5-2fb3-463f-bc04-4a55ec1a58d0",
+    "2. open /dashboard/npd/c2efe9a5-2fb3-463f-bc04-4a55ec1a58d0",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/bb11be46-e979-4228-bd50-287bc35e1eb4 -> 200 contains \"(m52_owner)\""
+    "5. API GET /api/v1/npd-workflow/projects/c2efe9a5-2fb3-463f-bc04-4a55ec1a58d0 -> 200 contains \"(m52_owner)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/bb11be46-e979-4228-bd50-287bc35e1eb4/gates/52fde043-83e0-40a0-ac05-18a89177fb68/approve"
+    "200 POST /api/v1/npd-workflow/projects/c2efe9a5-2fb3-463f-bc04-4a55ec1a58d0/gates/f5a4e6b8-d8aa-4c11-867a-abeb3ecee383/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2930,6 +4591,133 @@
    },
    "notes": []
   },
+  "VO-RI@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2871,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 01f23775-891d-44c3-aec0-24135d723942",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e3d3faae-d56b-404a-a4c1-4f5e8a5ce09c",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/01f23775-891d-44c3-aec0-24135d723942/items -> id d089ed32-4cd2-4e83-b79d-807d77b2b68f",
+    "5. open /dashboard/recipes/01f23775-891d-44c3-aec0-24135d723942",
+    "6. click \"Remove @ tjbyds8\"",
+    "7. API GET /api/v1/recipes/01f23775-891d-44c3-aec0-24135d723942 -> 200"
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/01f23775-891d-44c3-aec0-24135d723942/items/d089ed32-4cd2-4e83-b79d-807d77b2b68f"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-RI_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3126,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 73e5bb75-5f18-46dd-bde4-9e2d0a6ccc64",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 6fdd4aa1-55bb-4836-b390-8ad30bac671e",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/73e5bb75-5f18-46dd-bde4-9e2d0a6ccc64/items -> id 645d51cf-bc93-422f-8025-321efe58c1ab",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/73e5bb75-5f18-46dd-bde4-9e2d0a6ccc64/approve -> 200",
+    "6. open /dashboard/recipes/73e5bb75-5f18-46dd-bde4-9e2d0a6ccc64",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/73e5bb75-5f18-46dd-bde4-9e2d0a6ccc64 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/73e5bb75-5f18-46dd-bde4-9e2d0a6ccc64/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-RO_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2456,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 9d13c634-e5f0-49a5-a2cf-7422e627e743",
+    "2. open /dashboard/bom/9d13c634-e5f0-49a5-a2cf-7422e627e743",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/9d13c634-e5f0-49a5-a2cf-7422e627e743 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/9d13c634-e5f0-49a5-a2cf-7422e627e743/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-BA_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BAI@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BOM AI review run from the BOM page; its recommendations are listed",
+   "ms": 2333,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id a3a8e020-a206-429d-b304-f8799a40109f",
+    "setup (m52_owner): 2. API POST /api/v1/bom/a3a8e020-a206-429d-b304-f8799a40109f/lines -> 201",
+    "3. open /dashboard/bom/a3a8e020-a206-429d-b304-f8799a40109f",
+    "4. click \"Run AI\"",
+    "5. API GET /api/v1/bom/a3a8e020-a206-429d-b304-f8799a40109f/ai-recommendations -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/a3a8e020-a206-429d-b304-f8799a40109f/run-ai"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BAI_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-BAI_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-MP@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Maintenance predictions generated; the list answers",
+   "ms": 2162,
+   "click_log": [
+    "1. open /dashboard/maintenance?tab=predictive",
+    "2. click \"Generate Predictions\"",
+    "3. API GET /api/v1/maintenance/predictions -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/maintenance/predictions/generate?horizon_days=30"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-MP_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-MP_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -2948,6 +4736,86 @@
    "shots": {
     "before": "shots/VO-BX_production_manager/desktop-en-before.jpg",
     "after": "shots/VO-BX_production_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@production_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 4311,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3f88c7a3-cf99-455a-bdfd-1a4e17b923fc",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 92289502-ea8a-4443-96ef-7bea393b6150",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/3f88c7a3-cf99-455a-bdfd-1a4e17b923fc/items -> id e18b33b0-67d2-4850-b567-ccd3c602b59f",
+    "5. open /dashboard/recipes/3f88c7a3-cf99-455a-bdfd-1a4e17b923fc",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/3f88c7a3-cf99-455a-bdfd-1a4e17b923fc -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/3f88c7a3-cf99-455a-bdfd-1a4e17b923fc/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_production_manager/desktop-en-before.jpg",
+    "after": "shots/VO-RA_production_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@production_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2404,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id d783e992-5e81-48ef-9078-854d9e41747c",
+    "2. open /dashboard/npd/d783e992-5e81-48ef-9078-854d9e41747c",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/d783e992-5e81-48ef-9078-854d9e41747c -> 200 contains \"(m52_production_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/d783e992-5e81-48ef-9078-854d9e41747c/gates/564d40c2-40c6-4733-be0f-9d762da546ed/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_production_manager/desktop-en-before.jpg",
+    "after": "shots/VO-NPD_production_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@production_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3425,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 58815ae9-8935-45f7-abdd-05004bb3e284",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 7f136359-e65e-46ae-862d-2a30eecf53ea",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/58815ae9-8935-45f7-abdd-05004bb3e284/items -> id 2e9e37e9-4f5e-4058-b0a7-5a5104aec8a7",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/58815ae9-8935-45f7-abdd-05004bb3e284/approve -> 200",
+    "6. open /dashboard/recipes/58815ae9-8935-45f7-abdd-05004bb3e284",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/58815ae9-8935-45f7-abdd-05004bb3e284 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/58815ae9-8935-45f7-abdd-05004bb3e284/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_production_manager/desktop-en-before.jpg",
+    "after": "shots/VO-RO_production_manager/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -2972,6 +4840,86 @@
    },
    "notes": []
   },
+  "VO-RA@production_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3716,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a965dfec-e9b0-4244-a0f7-0cf809a96ce6",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ab922fd4-646a-42b6-84ea-92c3dc67d8c2",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/a965dfec-e9b0-4244-a0f7-0cf809a96ce6/items -> id b91a028d-69be-4629-982e-588b6ec18f39",
+    "5. open /dashboard/recipes/a965dfec-e9b0-4244-a0f7-0cf809a96ce6",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/a965dfec-e9b0-4244-a0f7-0cf809a96ce6 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/a965dfec-e9b0-4244-a0f7-0cf809a96ce6/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_production_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-RA_production_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@production_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2412,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id f467b8b8-7111-4b23-9eaa-5ee3b36dc32d",
+    "2. open /dashboard/npd/f467b8b8-7111-4b23-9eaa-5ee3b36dc32d",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/f467b8b8-7111-4b23-9eaa-5ee3b36dc32d -> 200 contains \"(m52_production_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/f467b8b8-7111-4b23-9eaa-5ee3b36dc32d/gates/d43417e3-5139-45ac-bc0f-c030498ae37c/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_production_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-NPD_production_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@production_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3182,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 62c98760-f353-48a4-a1f5-19b162db7a67",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1f947582-5a50-48f9-a213-ddbe5e9bab42",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/62c98760-f353-48a4-a1f5-19b162db7a67/items -> id 66cc4585-8ccc-4b3b-a375-6e080430cce5",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/62c98760-f353-48a4-a1f5-19b162db7a67/approve -> 200",
+    "6. open /dashboard/recipes/62c98760-f353-48a4-a1f5-19b162db7a67",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/62c98760-f353-48a4-a1f5-19b162db7a67 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/62c98760-f353-48a4-a1f5-19b162db7a67/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_production_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-RO_production_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -2990,6 +4938,86 @@
    "shots": {
     "before": "shots/VO-BX_production_manager/desktop-tr-before.jpg",
     "after": "shots/VO-BX_production_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@production_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3173,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 800f8587-7cb5-494e-9b82-34fc9f4d4cb4",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0b9d2e4e-ddd7-4c83-9117-ec02d559a9ac",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/800f8587-7cb5-494e-9b82-34fc9f4d4cb4/items -> id 7e81aa00-2de9-4aa3-9cbd-3d5fe966d609",
+    "5. open /dashboard/recipes/800f8587-7cb5-494e-9b82-34fc9f4d4cb4",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/800f8587-7cb5-494e-9b82-34fc9f4d4cb4 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/800f8587-7cb5-494e-9b82-34fc9f4d4cb4/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_production_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-RA_production_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@production_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2398,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 29c1a02d-4c58-459a-b9fd-77ff0e0a9503",
+    "2. open /dashboard/npd/29c1a02d-4c58-459a-b9fd-77ff0e0a9503",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/29c1a02d-4c58-459a-b9fd-77ff0e0a9503 -> 200 contains \"(m52_production_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/29c1a02d-4c58-459a-b9fd-77ff0e0a9503/gates/b24cc062-cf51-42f9-80be-87543d6fe8b7/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_production_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-NPD_production_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@production_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3387,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 01c7b764-e78f-449a-b27a-d5ea1ba7f574",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ec95624a-342f-4d5d-9619-1976cd7d289c",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/01c7b764-e78f-449a-b27a-d5ea1ba7f574/items -> id e22edcc1-809f-4ba7-83db-31826688902a",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/01c7b764-e78f-449a-b27a-d5ea1ba7f574/approve -> 200",
+    "6. open /dashboard/recipes/01c7b764-e78f-449a-b27a-d5ea1ba7f574",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/01c7b764-e78f-449a-b27a-d5ea1ba7f574 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/01c7b764-e78f-449a-b27a-d5ea1ba7f574/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_production_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-RO_production_manager/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -3014,6 +5042,86 @@
    },
    "notes": []
   },
+  "VO-RA@production_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3126,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 20221484-b449-47dd-b95a-988843d966ab",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 50b6636a-7e65-4665-b0d7-06beec57bd29",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/20221484-b449-47dd-b95a-988843d966ab/items -> id ba84f86a-7299-4038-8060-a71c5fbea239",
+    "5. open /dashboard/recipes/20221484-b449-47dd-b95a-988843d966ab",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/20221484-b449-47dd-b95a-988843d966ab -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/20221484-b449-47dd-b95a-988843d966ab/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_production_manager/mobile-en-before.jpg",
+    "after": "shots/VO-RA_production_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@production_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2420,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id faca89c5-5acc-4f6d-9474-062c41e41938",
+    "2. open /dashboard/npd/faca89c5-5acc-4f6d-9474-062c41e41938",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/faca89c5-5acc-4f6d-9474-062c41e41938 -> 200 contains \"(m52_production_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/faca89c5-5acc-4f6d-9474-062c41e41938/gates/73880c6e-c3d2-427d-9c46-b5a3c73a7682/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_production_manager/mobile-en-before.jpg",
+    "after": "shots/VO-NPD_production_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@production_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2863,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id da0ce7c7-9c22-4ccf-9836-519bc2c7d840",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5a5a9ffb-6dc5-46f4-8178-57f8e1a80dc0",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/da0ce7c7-9c22-4ccf-9836-519bc2c7d840/items -> id 0d128506-6ee4-4253-8a9a-237fbc492d3b",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/da0ce7c7-9c22-4ccf-9836-519bc2c7d840/approve -> 200",
+    "6. open /dashboard/recipes/da0ce7c7-9c22-4ccf-9836-519bc2c7d840",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/da0ce7c7-9c22-4ccf-9836-519bc2c7d840 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/da0ce7c7-9c22-4ccf-9836-519bc2c7d840/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_production_manager/mobile-en-before.jpg",
+    "after": "shots/VO-RO_production_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -3035,6 +5143,86 @@
    },
    "notes": []
   },
+  "VO-RA@production_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3050,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e1e1e81c-8589-40be-b0f1-b7d3598cca88",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 9e7b4199-984d-402e-aa21-3a6a59286cae",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/e1e1e81c-8589-40be-b0f1-b7d3598cca88/items -> id fe6ba2b2-3257-464a-ad40-98ac456b1f0b",
+    "5. open /dashboard/recipes/e1e1e81c-8589-40be-b0f1-b7d3598cca88",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/e1e1e81c-8589-40be-b0f1-b7d3598cca88 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/e1e1e81c-8589-40be-b0f1-b7d3598cca88/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_production_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-RA_production_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@production_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2276,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 242fbe05-19df-42c7-9249-56a1d118cc5d",
+    "2. open /dashboard/npd/242fbe05-19df-42c7-9249-56a1d118cc5d",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/242fbe05-19df-42c7-9249-56a1d118cc5d -> 200 contains \"(m52_production_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/242fbe05-19df-42c7-9249-56a1d118cc5d/gates/7da9f00f-dfdb-4959-8133-24b10a02692d/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_production_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-NPD_production_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@production_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3270,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7a29e503-0810-4013-bab7-600e8bbab16e",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 51debd2c-214b-42d2-92c7-8d79072c941c",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7a29e503-0810-4013-bab7-600e8bbab16e/items -> id 621db6c0-b447-4490-8280-ff2a905b1ab2",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/7a29e503-0810-4013-bab7-600e8bbab16e/approve -> 200",
+    "6. open /dashboard/recipes/7a29e503-0810-4013-bab7-600e8bbab16e",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/7a29e503-0810-4013-bab7-600e8bbab16e -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/7a29e503-0810-4013-bab7-600e8bbab16e/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_production_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-RO_production_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -3053,6 +5241,86 @@
    "shots": {
     "before": "shots/VO-BX_production_manager/mobile-tr-before.jpg",
     "after": "shots/VO-BX_production_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RA@production_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Draft recipe with an item approved on its page",
+   "ms": 3178,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 37616046-a45e-4707-ab27-ca5efa3d7144",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 198a9752-b23b-4328-bd6f-2dd35256982b",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/37616046-a45e-4707-ab27-ca5efa3d7144/items -> id 71ec38f9-a01b-4203-8e1a-10bb08ac3c77",
+    "5. open /dashboard/recipes/37616046-a45e-4707-ab27-ca5efa3d7144",
+    "6. click \"Approve\"",
+    "7. API GET /api/v1/recipes/37616046-a45e-4707-ab27-ca5efa3d7144 -> 200 contains \"\"status\":\"APPROVED\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/37616046-a45e-4707-ab27-ca5efa3d7144/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RA_production_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-RA_production_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-NPD@production_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
+   "ms": 2412,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 05dc25fe-619d-4e01-bea0-6d068a659cc0",
+    "2. open /dashboard/npd/05dc25fe-619d-4e01-bea0-6d068a659cc0",
+    "3. click \"Approve\"",
+    "4. last response has ({me})",
+    "5. API GET /api/v1/npd-workflow/projects/05dc25fe-619d-4e01-bea0-6d068a659cc0 -> 200 contains \"(m52_production_manager)\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/npd-workflow/projects/05dc25fe-619d-4e01-bea0-6d068a659cc0/gates/03ba5c2c-3544-4e90-a7ff-7626b9020adc/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-NPD_production_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-NPD_production_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@production_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3512,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b368a944-7149-4cd1-b6d2-e754ea81a25b",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ed434c04-a128-4ade-94e3-728ac1ab9e34",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/b368a944-7149-4cd1-b6d2-e754ea81a25b/items -> id e96b7d08-ab4e-4b04-bb3f-15ed072acf2f",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/b368a944-7149-4cd1-b6d2-e754ea81a25b/approve -> 200",
+    "6. open /dashboard/recipes/b368a944-7149-4cd1-b6d2-e754ea81a25b",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/b368a944-7149-4cd1-b6d2-e754ea81a25b -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/b368a944-7149-4cd1-b6d2-e754ea81a25b/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_production_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-RO_production_manager/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -3229,18 +5497,18 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 7271,
+   "ms": 3802,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 36c8cd07-4cd1-4a56-b96a-af4689d36ca2",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id c24302ad-8b3a-44f7-8cad-019aca082d6e",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2/items -> id 7e88333d-1721-4305-8541-8c518543daf3",
-    "5. open /dashboard/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 606ab082-65a8-4e27-b47b-b6d6f6f2ed66",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 8d6d054f-9e89-41aa-a0c3-560b6047c991",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/606ab082-65a8-4e27-b47b-b6d6f6f2ed66/items -> id 57a77365-6a4f-4d5d-8460-3f14c15e1f11",
+    "5. open /dashboard/recipes/606ab082-65a8-4e27-b47b-b6d6f6f2ed66",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/606ab082-65a8-4e27-b47b-b6d6f6f2ed66 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/36c8cd07-4cd1-4a56-b96a-af4689d36ca2/approve"
+    "200 POST /api/v1/recipes/606ab082-65a8-4e27-b47b-b6d6f6f2ed66/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3256,16 +5524,16 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 6304,
+   "ms": 2253,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 5853c3b8-5141-4fe0-9643-66fc3b7c3f49",
-    "2. open /dashboard/npd/5853c3b8-5141-4fe0-9643-66fc3b7c3f49",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id d46f1d24-35d0-4bb5-9d9a-0f23559859b0",
+    "2. open /dashboard/npd/d46f1d24-35d0-4bb5-9d9a-0f23559859b0",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/5853c3b8-5141-4fe0-9643-66fc3b7c3f49 -> 200 contains \"(m52_quality_manager)\""
+    "5. API GET /api/v1/npd-workflow/projects/d46f1d24-35d0-4bb5-9d9a-0f23559859b0 -> 200 contains \"(m52_quality_manager)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/5853c3b8-5141-4fe0-9643-66fc3b7c3f49/gates/d6837069-6f09-4750-9c36-0119d8a39ddc/approve"
+    "200 POST /api/v1/npd-workflow/projects/d46f1d24-35d0-4bb5-9d9a-0f23559859b0/gates/9413debc-e307-488f-8e22-06a9817bed28/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3302,18 +5570,18 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 7220,
+   "ms": 3666,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id c13d57b5-dcd3-4e49-9fec-350e80857b92",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id d44c8e6f-cf1f-4a30-a84a-c1236294fa23",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92/items -> id 473e5fc6-fff4-4a4c-9926-2691024d9cc1",
-    "5. open /dashboard/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a3c26d43-9e2b-42cf-8c3f-d6c321cdf98a",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 597f6a46-ed11-4f96-9772-5f0fde755094",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/a3c26d43-9e2b-42cf-8c3f-d6c321cdf98a/items -> id ea41a178-c5a1-4603-a01c-ac3e23f00a7a",
+    "5. open /dashboard/recipes/a3c26d43-9e2b-42cf-8c3f-d6c321cdf98a",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/a3c26d43-9e2b-42cf-8c3f-d6c321cdf98a -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/c13d57b5-dcd3-4e49-9fec-350e80857b92/approve"
+    "200 POST /api/v1/recipes/a3c26d43-9e2b-42cf-8c3f-d6c321cdf98a/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3329,16 +5597,16 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 3907,
+   "ms": 2470,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id af3d334c-d57d-41f4-b25a-a4eb4d6a3485",
-    "2. open /dashboard/npd/af3d334c-d57d-41f4-b25a-a4eb4d6a3485",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 44a1722e-c9d4-47ba-9dc2-6af43864ac69",
+    "2. open /dashboard/npd/44a1722e-c9d4-47ba-9dc2-6af43864ac69",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/af3d334c-d57d-41f4-b25a-a4eb4d6a3485 -> 200 contains \"(m52_quality_manager)\""
+    "5. API GET /api/v1/npd-workflow/projects/44a1722e-c9d4-47ba-9dc2-6af43864ac69 -> 200 contains \"(m52_quality_manager)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/af3d334c-d57d-41f4-b25a-a4eb4d6a3485/gates/ae8d35f9-ebb2-4647-8483-64c18597771e/approve"
+    "200 POST /api/v1/npd-workflow/projects/44a1722e-c9d4-47ba-9dc2-6af43864ac69/gates/237f7a92-2a03-46fb-8491-18a240ed8cba/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3375,18 +5643,18 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 4565,
+   "ms": 3009,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 0b61f699-9d91-454c-8ce2-f2d985385aba",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id b579d1ad-b550-4d2f-bda3-fc9469e0a4a7",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba/items -> id 3e7f8242-c2cc-417e-a474-b5764246e061",
-    "5. open /dashboard/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 9e6fbf31-c094-4fe4-bc0c-6aedff99dc65",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5d373ced-dbfa-4b4e-b694-c6f724d023e7",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/9e6fbf31-c094-4fe4-bc0c-6aedff99dc65/items -> id 01981e21-1ba1-4b43-b0e2-4a43ba55bbec",
+    "5. open /dashboard/recipes/9e6fbf31-c094-4fe4-bc0c-6aedff99dc65",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/9e6fbf31-c094-4fe4-bc0c-6aedff99dc65 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/0b61f699-9d91-454c-8ce2-f2d985385aba/approve"
+    "200 POST /api/v1/recipes/9e6fbf31-c094-4fe4-bc0c-6aedff99dc65/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3402,16 +5670,16 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 2929,
+   "ms": 2455,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 458096b0-79af-43c8-a8c4-a622f3d0d1c0",
-    "2. open /dashboard/npd/458096b0-79af-43c8-a8c4-a622f3d0d1c0",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 4175717f-ac17-45f2-98fa-8aefad9db296",
+    "2. open /dashboard/npd/4175717f-ac17-45f2-98fa-8aefad9db296",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/458096b0-79af-43c8-a8c4-a622f3d0d1c0 -> 200 contains \"(m52_quality_manager)\""
+    "5. API GET /api/v1/npd-workflow/projects/4175717f-ac17-45f2-98fa-8aefad9db296 -> 200 contains \"(m52_quality_manager)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/458096b0-79af-43c8-a8c4-a622f3d0d1c0/gates/16e161ef-8bb2-47d5-ae1e-196f28353dd3/approve"
+    "200 POST /api/v1/npd-workflow/projects/4175717f-ac17-45f2-98fa-8aefad9db296/gates/0cc47dd7-4843-4f99-8ca8-bfc7e2859f39/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3448,18 +5716,18 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 4762,
+   "ms": 3867,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3c2aaf7d-72da-451c-8f6c-4a99a9caea18",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5fd7d667-37b9-4f07-987c-7d798efc6845",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18/items -> id 1d1de717-7ed2-4cf6-9ee2-8cf414215070",
-    "5. open /dashboard/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id de3a6e9a-4fb8-4c44-9d61-ca4bd78d2605",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id fbf86a92-6b7a-4bab-b088-bde418ef6c83",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/de3a6e9a-4fb8-4c44-9d61-ca4bd78d2605/items -> id 0cfa9c0d-7e6f-4764-9ef0-882bcdc44156",
+    "5. open /dashboard/recipes/de3a6e9a-4fb8-4c44-9d61-ca4bd78d2605",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/de3a6e9a-4fb8-4c44-9d61-ca4bd78d2605 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/3c2aaf7d-72da-451c-8f6c-4a99a9caea18/approve"
+    "200 POST /api/v1/recipes/de3a6e9a-4fb8-4c44-9d61-ca4bd78d2605/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3475,16 +5743,16 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 4295,
+   "ms": 2344,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 3f72a8ed-c1a4-4eb0-9e91-64431e771a06",
-    "2. open /dashboard/npd/3f72a8ed-c1a4-4eb0-9e91-64431e771a06",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id a80e8011-6524-417d-8f99-49fc1bf6215c",
+    "2. open /dashboard/npd/a80e8011-6524-417d-8f99-49fc1bf6215c",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/3f72a8ed-c1a4-4eb0-9e91-64431e771a06 -> 200 contains \"(m52_quality_manager)\""
+    "5. API GET /api/v1/npd-workflow/projects/a80e8011-6524-417d-8f99-49fc1bf6215c -> 200 contains \"(m52_quality_manager)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/3f72a8ed-c1a4-4eb0-9e91-64431e771a06/gates/4ef4825f-ff90-4889-a63d-99195000b720/approve"
+    "200 POST /api/v1/npd-workflow/projects/a80e8011-6524-417d-8f99-49fc1bf6215c/gates/a8e249b4-2211-412c-8900-98ec9e72b10a/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3521,18 +5789,18 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 6449,
+   "ms": 3461,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id da5c3929-3646-41de-bf2a-e5c3839d1515",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 380d4869-c818-4557-a582-cb56cbc560a4",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515/items -> id b662a348-c7bc-4b92-9709-8fad3a9830fd",
-    "5. open /dashboard/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id bbb9378b-d3b2-41b1-90a6-0688891b1454",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id f0da80e7-423f-49fc-991b-58c707ac341f",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/bbb9378b-d3b2-41b1-90a6-0688891b1454/items -> id 8051dc90-0177-4fb6-858f-a80ccabbf6d9",
+    "5. open /dashboard/recipes/bbb9378b-d3b2-41b1-90a6-0688891b1454",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/bbb9378b-d3b2-41b1-90a6-0688891b1454 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/da5c3929-3646-41de-bf2a-e5c3839d1515/approve"
+    "200 POST /api/v1/recipes/bbb9378b-d3b2-41b1-90a6-0688891b1454/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3548,16 +5816,16 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 3947,
+   "ms": 3233,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 69d86134-b586-403b-a6c8-ee7f4fe64228",
-    "2. open /dashboard/npd/69d86134-b586-403b-a6c8-ee7f4fe64228",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 414d78b5-9d2b-4c3a-b83c-092734d416a7",
+    "2. open /dashboard/npd/414d78b5-9d2b-4c3a-b83c-092734d416a7",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/69d86134-b586-403b-a6c8-ee7f4fe64228 -> 200 contains \"(m52_quality_manager)\""
+    "5. API GET /api/v1/npd-workflow/projects/414d78b5-9d2b-4c3a-b83c-092734d416a7 -> 200 contains \"(m52_quality_manager)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/69d86134-b586-403b-a6c8-ee7f4fe64228/gates/68fa216a-9529-4606-b782-ea250548d8a1/approve"
+    "200 POST /api/v1/npd-workflow/projects/414d78b5-9d2b-4c3a-b83c-092734d416a7/gates/6fcf6a69-5e0f-4a10-ac0a-dcca3c557777/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3594,18 +5862,18 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "Draft recipe with an item approved on its page",
-   "ms": 3934,
+   "ms": 4591,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id abb4c19b-c357-432c-b6e0-284b9ef927e2",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id bc9736fe-fc34-4012-9e4e-a39793dccbfb",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2/items -> id 3fb60aff-9544-41de-86ab-7a52c436988e",
-    "5. open /dashboard/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 691ee024-6ba9-46ce-bd1c-55f0a078a691",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c63ca73d-d1ba-49b4-98ba-dad6e8441954",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/691ee024-6ba9-46ce-bd1c-55f0a078a691/items -> id b2f0b3cc-2a85-4eef-be3c-3235630b9bb8",
+    "5. open /dashboard/recipes/691ee024-6ba9-46ce-bd1c-55f0a078a691",
     "6. click \"Approve\"",
-    "7. API GET /api/v1/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2 -> 200 contains \"\"status\":\"APPROVED\"\""
+    "7. API GET /api/v1/recipes/691ee024-6ba9-46ce-bd1c-55f0a078a691 -> 200 contains \"\"status\":\"APPROVED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/abb4c19b-c357-432c-b6e0-284b9ef927e2/approve"
+    "200 POST /api/v1/recipes/691ee024-6ba9-46ce-bd1c-55f0a078a691/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3621,16 +5889,16 @@
    "reason": "",
    "persona": "quality_manager",
    "flow": "NPD stage gate approved; the signed-in user is recorded as approver",
-   "ms": 4195,
+   "ms": 2455,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id 9e807477-dad6-436f-8f98-c47a00b5f80c",
-    "2. open /dashboard/npd/9e807477-dad6-436f-8f98-c47a00b5f80c",
+    "setup (m52_owner): 1. API POST /api/v1/npd-workflow/projects -> id ffdf3af2-0ffa-4180-8e96-a92822e9ad90",
+    "2. open /dashboard/npd/ffdf3af2-0ffa-4180-8e96-a92822e9ad90",
     "3. click \"Approve\"",
     "4. last response has ({me})",
-    "5. API GET /api/v1/npd-workflow/projects/9e807477-dad6-436f-8f98-c47a00b5f80c -> 200 contains \"(m52_quality_manager)\""
+    "5. API GET /api/v1/npd-workflow/projects/ffdf3af2-0ffa-4180-8e96-a92822e9ad90 -> 200 contains \"(m52_quality_manager)\""
    ],
    "xhr": [
-    "200 POST /api/v1/npd-workflow/projects/9e807477-dad6-436f-8f98-c47a00b5f80c/gates/b44e8fa7-6b00-4acc-83fa-9df098171df6/approve"
+    "200 POST /api/v1/npd-workflow/projects/ffdf3af2-0ffa-4180-8e96-a92822e9ad90/gates/ebd71736-3f93-47d4-8843-2e3b449862dc/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
