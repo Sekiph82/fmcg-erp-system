@@ -144,6 +144,11 @@ class IntegrationMpesaTransaction(Base, TimestampMixin):
 
     retry_count = Column(Integer, nullable=False, default=0)
     initiated_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    # M57.S01.T006 (E9): this table is the one STK ledger. `integration` rows are written here (payment links); `sales_order`
+    # and `van_sales` rows are mirrored by a database trigger from their channel tables (source_id = that row) and are
+    # read-only here: the integration paths (callback, retry, status query, reconcile job) act only on `integration` rows.
+    channel = Column(String(20), nullable=False, server_default="integration", default="integration")
+    source_id = Column(UUID(as_uuid=True), nullable=True)
 
     initiated_by = relationship("User")
 

@@ -74,6 +74,7 @@ async def _integration_pending(db: AsyncSession, limit: int, now: datetime | Non
     for _ in range(limit):
         tx = (await db.execute(select(IntegrationMpesaTransaction).where(
             IntegrationMpesaTransaction.status == MpesaTxStatus.PENDING, IntegrationMpesaTransaction.checkout_request_id.isnot(None),
+            IntegrationMpesaTransaction.channel == "integration",
             IntegrationMpesaTransaction.created_at < now - MPESA_GRACE, IntegrationMpesaTransaction.created_at > now - MPESA_WINDOW,
             IntegrationMpesaTransaction.id.notin_(seen)).order_by(IntegrationMpesaTransaction.created_at).limit(1)
             .with_for_update(skip_locked=True))).scalars().first()

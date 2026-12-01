@@ -274,7 +274,7 @@ async def initiate_payment(
     existing = await db.execute(
         select(IntegrationMpesaTransaction).where(
             IntegrationMpesaTransaction.merchant_reference == merchant_reference,
-            IntegrationMpesaTransaction.status == MpesaTxStatus.PENDING,
+            IntegrationMpesaTransaction.status == MpesaTxStatus.PENDING, IntegrationMpesaTransaction.channel == "integration",
         )
     )
     if existing.scalar_one_or_none():
@@ -372,7 +372,7 @@ async def handle_callback(
     # Find transaction
     result = await db.execute(
         select(IntegrationMpesaTransaction).where(
-            IntegrationMpesaTransaction.checkout_request_id == checkout_id
+            IntegrationMpesaTransaction.checkout_request_id == checkout_id, IntegrationMpesaTransaction.channel == "integration"
         )
     )
     tx = result.scalar_one_or_none()
@@ -456,7 +456,7 @@ async def check_transaction_status(
     Updates the DB record from the query response.
     """
     result = await db.execute(
-        select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.id == transaction_id)
+        select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.id == transaction_id, IntegrationMpesaTransaction.channel == "integration")
     )
     tx = result.scalar_one_or_none()
     if not tx:
@@ -509,7 +509,7 @@ async def retry_transaction(
     Increments retry_count. PENDING and SUCCESS transactions cannot be retried.
     """
     result = await db.execute(
-        select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.id == transaction_id)
+        select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.id == transaction_id, IntegrationMpesaTransaction.channel == "integration")
     )
     tx = result.scalar_one_or_none()
     if not tx:

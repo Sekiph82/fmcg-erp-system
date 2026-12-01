@@ -65,7 +65,7 @@ function MpesaReconciliationContent() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{tx("M-Pesa Reconciliation")}</h1>
-          <p className="text-sm text-gray-500 mt-1">{tx("Match M-Pesa receipts to invoices and sales orders")}</p>
+          <p className="text-sm text-gray-500 mt-1">{tx("Match M-Pesa receipts to invoices and sales orders")} · <a className="text-indigo-600 underline" href="/dashboard/finance/mpesa/ledger">{tx("M-Pesa transaction ledger")}</a></p>
         </div>
         <Button onClick={() => autoMatch.mutate()} loading={autoMatch.isPending}>
           {tx("Run Auto-Match")}

@@ -275,11 +275,60 @@ async def list_mpesa_transactions(
     db: AsyncSession = Depends(get_db),
 ):
     from app.models.integrations import MpesaTxStatus
-    q = select(IntegrationMpesaTransaction).order_by(IntegrationMpesaTransaction.created_at.desc())
+    q = select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.channel == "integration").order_by(IntegrationMpesaTransaction.created_at.desc())
     if status:
         q = q.where(IntegrationMpesaTransaction.status == MpesaTxStatus(status))
     result = await db.execute(q.limit(limit))
     return [_tx_read(tx) for tx in result.scalars().all()]
+
+
+@router.get("/mpesa/ledger", dependencies=[Depends(require_permission("mpesa", "view_transactions"))])
+async def mpesa_ledger(channel: Optional[str] = None, status: Optional[str] = None, attention: bool = False,
+                       limit: int = Query(200, le=500), db: AsyncSession = Depends(get_db)):
+    """M57.S01.T006 (E9): the one STK ledger across payment links, sales orders and van sales, with what needs a person:
+    stale PENDING (no callback after 15 minutes), SUCCESS without a receipt, a checkout id seen on two channels, or an open
+    reliability item (e.g. a callback whose amount did not match). Counts and amounts per channel and status on top."""
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import func
+
+    from app.models.integrations import MpesaTxStatus
+    from app.models.m52_reliability import M52DeadLetter as DeadLetter
+    T = IntegrationMpesaTransaction
+    summary = (await db.execute(select(T.channel, T.status, func.count(), func.coalesce(func.sum(T.amount), 0))
+                                .group_by(T.channel, T.status))).all()
+    q = select(T).order_by(T.created_at.desc())
+    if channel:
+        q = q.where(T.channel == channel)
+    if status:
+        q = q.where(T.status == MpesaTxStatus(status))
+    rows = (await db.execute(q.limit(1000 if attention else limit))).scalars().all()
+    keys = [f"mpesa-amount:{r.checkout_request_id}" for r in rows if r.checkout_request_id]
+    open_dl = set((await db.execute(select(DeadLetter.idempotency_key).where(
+        DeadLetter.idempotency_key.in_(keys), DeadLetter.status.in_(("OPEN", "NEEDS_RECONCILIATION"))))).scalars().all()) if keys else set()
+    stale = datetime.now(timezone.utc) - timedelta(minutes=15)
+
+    def reasons(r) -> list[str]:
+        out = []
+        if r.status == MpesaTxStatus.PENDING and r.created_at and r.created_at < stale:
+            out.append("stale_pending")
+        if r.status == MpesaTxStatus.SUCCESS and not r.mpesa_receipt_number:
+            out.append("success_without_receipt")
+        if (r.error_message or "").startswith("duplicate_checkout_id"):
+            out.append("duplicate_checkout_id")
+        if r.checkout_request_id and f"mpesa-amount:{r.checkout_request_id}" in open_dl:
+            out.append("amount_mismatch_open")
+        return out
+    items = [{"id": str(r.id), "channel": r.channel, "reference": r.merchant_reference, "related_entity_type": r.related_entity_type,
+              "related_entity_id": str(r.related_entity_id) if r.related_entity_id else None,
+              "phone": ("***" + r.phone_number[-3:]) if r.phone_number else None, "amount": str(r.amount), "currency": r.currency,
+              "status": getattr(r.status, "value", r.status), "receipt": r.mpesa_receipt_number, "checkout_request_id": r.checkout_request_id,
+              "result_description": r.result_description, "created_at": r.created_at.isoformat() if r.created_at else None,
+              "attention": reasons(r)} for r in rows]
+    if attention:
+        items = [i for i in items if i["attention"]][:limit]
+    return {"summary": [{"channel": c, "status": getattr(s, "value", s), "count": n, "amount": str(a)} for c, s, n, a in summary],
+            "items": items}
 
 
 @router.get("/mpesa/transactions/{transaction_id}", response_model=MpesaTransactionRead,
@@ -289,7 +338,7 @@ async def get_mpesa_transaction(
     db: AsyncSession = Depends(get_db),
 ):
     tx = (await db.execute(
-        select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.id == transaction_id)
+        select(IntegrationMpesaTransaction).where(IntegrationMpesaTransaction.id == transaction_id, IntegrationMpesaTransaction.channel == "integration")
     )).scalar_one_or_none()
     if not tx:
         raise HTTPException(404, "Transaction not found")

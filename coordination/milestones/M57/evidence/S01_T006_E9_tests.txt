@@ -1,0 +1,50 @@
+# M57.S01.T006 E9 one M-Pesa STK ledger + reconciliation view (template at head 20261216_0107)
+
+## own/M57 DB files (ECO_DB=1, own disposable PostgreSQL 16 m57d-pg:37532, one DB per file from template m57d_tmpl)
+== tests/test_m57_mpesa_ledger.py (eco_9a5d359fdc75453e8372aa75)
+1 passed in 20.24s
+== tests/test_m57_mpesa_callback_checks.py (eco_e0a27280f56c4f52a4497624)
+4 passed in 9.61s
+== tests/test_m57_change_feed.py (eco_97149d2cc73c4255a7d4b31c)
+2 passed in 33.58s
+
+## touched-module DB files (M48 runner copy pointed at the own container)
+[1/20] PASS             test_m31_s03_t003_dead_letter_replay_db.py: 3 passed in 7.72s
+[2/20] PASS             test_m45_s01_t021_payment_links.py: 1 passed, 75 warnings in 34.00s
+[3/20] PASS             test_m46_s01_t008_carryovers.py: 4 passed, 9 warnings in 9.03s
+[4/20] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 102 warnings in 34.99s
+[5/20] PASS             test_m47_s01_t005_followups.py: 4 passed, 75 warnings in 39.13s
+[6/20] PASS             test_m47_s01_t005_review_fixes.py: 12 passed, 77 warnings in 34.92s
+[7/20] PASS             test_m48_s01_t024_field_persona.py: 4 passed, 86 warnings in 26.08s
+[8/20] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.18s
+[9/20] PASS             test_m52_re22_mpesa_reversal.py: 3 passed in 6.03s
+[10/20] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed in 100.07s (0:01:40)
+[11/20] PASS             test_m52_s01_t003_closeout_db.py: 7 passed in 13.36s
+[12/20] PASS             test_m52_s01_t003_followups_db.py: 11 passed in 21.21s
+[13/20] PASS             test_m52_s01_t003_job_claims.py: 6 passed in 7.14s
+[14/20] PASS             test_m52_s01_t004_dead_letter_db.py: 6 passed in 12.39s
+[15/20] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 28.46s
+[16/20] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 89 warnings in 33.04s
+[17/20] PASS             test_m52_s01_t016_fifo_cogs_returns_db.py: 4 passed in 8.72s
+[18/20] PASS             test_m52_s01_t016_mpesa_so_db.py: 7 passed in 6.71s
+[19/20] PASS             test_m52_s01_t016_review_fixes_db.py: 14 passed in 19.20s
+[20/20] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 218.34s (0:03:38)
+TOTAL files=20 PASS=20
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2404 passed, 986 skipped, 20137 warnings in 165.14s (0:02:45)
+
+## migration 0107 roundtrip on the template: alembic downgrade 20261215_0106 then upgrade head, both clean.
+
+## frontend: npx tsc --noEmit exit 0; eslint (finance/mpesa) 0 problems; node --test tests/unit/i18n.test.mjs pass 5 fail 0 (21 new staff_ui keys en/sw/tr, labels as lazy tx maps after the codemod check flagged plain literals); next build exit 0.
+
+## real-app run (own DB m57d_ui from the head template, own Redis, backend :8362, built frontend :3362, Playwright; synthetic POVU payments on the three channels seeded as a callback would leave them: no provider called; local finance lead with TOTP, credentials never printed)
+rows 6   (payment link x2, sales order x2, van sales x2 in one ledger; summary per channel and status)
+shot S01_T006_1_mpesa_ledger_three_channels
+attention rows 2   (van payment whose checkout id was already used by a payment link: kept and flagged; payment link pending 2 h with an open amount-mismatch reliability item)
+shot S01_T006_2_mpesa_ledger_needs_attention
+phone scrollWidth 390 (table scrolls in its own box)
+shot S01_T006_3_mpesa_ledger_phone
+First render used a light row highlight that was unreadable on the dark theme; changed to a left amber marker and re-shot.
+
+Owed (port 25432 guard, not run here): test_m48_s01_t010_card_payments.py on the gate DB.
