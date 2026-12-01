@@ -17,7 +17,7 @@ from typing import Optional, List
 import uuid
 
 from fastapi import HTTPException
-from sqlalchemy import select, and_, func
+from sqlalchemy import select, and_, func, text
 from sqlalchemy.exc import MultipleResultsFound
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -472,6 +472,33 @@ async def _receipt_finished_goods(
     return movement, lot_id
 
 
+def merged_downtime_minutes(records) -> float:
+    """M57.S01.T019 (E2): downtime of canonical records (all five capture stores) with overlapping intervals counted once, so
+    the same stop recorded in two stores is not double counted. A record's interval is start + its recorded duration, else
+    start..end; open records without either do not count yet."""
+    spans = []
+    for r in records:
+        if r.duration_minutes is not None:
+            end = r.start_time + timedelta(minutes=float(r.duration_minutes))
+        elif r.end_time is not None:
+            end = r.end_time
+        else:
+            continue
+        if end > r.start_time:
+            spans.append((r.start_time, end))
+    total, cur_s, cur_e = 0.0, None, None
+    for s, e in sorted(spans):
+        if cur_e is None or s > cur_e:
+            if cur_e is not None:
+                total += (cur_e - cur_s).total_seconds() / 60
+            cur_s, cur_e = s, e
+        else:
+            cur_e = max(cur_e, e)
+    if cur_e is not None:
+        total += (cur_e - cur_s).total_seconds() / 60
+    return round(total, 2)
+
+
 def _compute_oee(order: ProductionOrder) -> OEEMetrics:
     scheduled_minutes = 0.0
     if order.scheduled_start and order.scheduled_end:
@@ -485,9 +512,7 @@ def _compute_oee(order: ProductionOrder) -> OEEMetrics:
             (order.actual_end - order.actual_start).total_seconds() / 60
         )
 
-    downtime_minutes = sum(
-        (log.duration_minutes or 0) for log in order.downtime_logs
-    )
+    downtime_minutes = merged_downtime_minutes(order.downtime_records)
 
     components = calculate_oee_components(
         planned_time_min=Decimal(str(scheduled_minutes)),
@@ -1252,6 +1277,61 @@ async def get_order_oee(db: AsyncSession, order_id: uuid.UUID) -> OEEMetrics:
     return _compute_oee(order)
 
 
+# ── Canonical downtime (M57.S01.T019) ─────────────────────────────────────────
+
+DOWNTIME_STORES = {"production_log": "downtime_logs", "work_center_event": "downtime_events", "shop_floor": "sf_downtime_logs",
+                   "machine_intelligence": "downtime_intelligence", "breakdown": "breakdown_records"}
+
+
+async def list_canonical_downtime(db: AsyncSession, order_id: Optional[uuid.UUID] = None, limit: int = 200) -> list[dict]:
+    from app.models.production import DowntimeRecord
+    q = select(DowntimeRecord).order_by(DowntimeRecord.start_time.desc(), DowntimeRecord.id).limit(limit)
+    if order_id:
+        q = q.where(DowntimeRecord.production_order_id == order_id)
+    cols = ("id", "source", "source_id", "production_order_id", "exec_production_order_id", "work_center_id", "asset_id",
+            "machine_ref", "line_ref", "start_time", "end_time", "duration_minutes", "category", "reason_code", "reason", "units_lost")
+    return [{c: getattr(r, c) for c in cols} for r in (await db.execute(q)).scalars().all()]
+
+
+async def downtime_reconciliation(db: AsyncSession) -> dict:
+    stores = []
+    for source, table in DOWNTIME_STORES.items():
+        row = (await db.execute(text(
+            f"SELECT (SELECT count(*) FROM {table}) AS source_rows, "
+            f"(SELECT count(*) FROM downtime_records WHERE source = :s) AS canonical_rows, "
+            f"(SELECT count(*) FROM {table} t WHERE NOT EXISTS (SELECT 1 FROM downtime_records d "
+            f"  WHERE d.source = :s AND d.source_id = t.id)) AS missing, "
+            f"(SELECT count(*) FROM downtime_records d WHERE d.source = :s AND NOT EXISTS (SELECT 1 FROM {table} t "
+            f"  WHERE t.id = d.source_id)) AS orphaned"), {"s": source})).mappings().one()
+        stores.append({"source": source, "table": table, **row})
+    overlaps = (await db.execute(text(
+        "SELECT a.id AS record_id, a.source, a.source_id, b.id AS other_record_id, b.source AS other_source, "
+        "b.source_id AS other_source_id, a.production_order_id, a.machine_ref, a.start_time, a.end_time "
+        "FROM downtime_records a JOIN downtime_records b ON a.id < b.id AND a.source <> b.source "
+        " AND ((a.production_order_id IS NOT NULL AND a.production_order_id = b.production_order_id) "
+        "      OR (a.machine_ref IS NOT NULL AND a.machine_ref = b.machine_ref)) "
+        " AND a.start_time < COALESCE(b.end_time, b.start_time + make_interval(mins => COALESCE(b.duration_minutes, 0)::int)) "
+        " AND b.start_time < COALESCE(a.end_time, a.start_time + make_interval(mins => COALESCE(a.duration_minutes, 0)::int)) "
+        "ORDER BY a.start_time DESC LIMIT 100"))).mappings().all()
+    unlinked = (await db.execute(text(
+        "SELECT id, order_no, product_id, source_type, status, planned_qty FROM exec_production_orders "
+        "WHERE production_order_id IS NULL ORDER BY created_at DESC LIMIT 100"))).mappings().all()
+    unlinked_count = (await db.execute(text(
+        "SELECT count(*) FROM exec_production_orders WHERE production_order_id IS NULL"))).scalar_one()
+    over = (await db.execute(text(
+        "SELECT p.id AS production_order_id, p.order_no, p.planned_quantity, sum(e.planned_qty) AS execution_planned_qty, "
+        "count(*) AS execution_orders FROM production_orders p JOIN exec_production_orders e ON e.production_order_id = p.id "
+        "AND e.status <> 'CANCELLED' AND NOT COALESCE(e.is_rework, false) GROUP BY p.id, p.order_no, p.planned_quantity "
+        "HAVING sum(e.planned_qty) > p.planned_quantity ORDER BY p.order_no LIMIT 100"))).mappings().all()
+    return {
+        "stores": stores,
+        "consistent": all(s["missing"] == 0 and s["orphaned"] == 0 for s in stores),
+        "cross_store_overlaps": [dict(r) for r in overlaps],
+        "unlinked_execution_orders": {"count": unlinked_count, "rows": [dict(r) for r in unlinked]},
+        "execution_above_plan": [dict(r) for r in over],
+    }
+
+
 # ── Reports ───────────────────────────────────────────────────────────────────
 
 async def get_production_report(
@@ -1268,7 +1348,7 @@ async def get_production_report(
         )
         .options(
             selectinload(ProductionOrder.product),
-            selectinload(ProductionOrder.downtime_logs),
+            selectinload(ProductionOrder.downtime_records),
         )
     )
     if product_id:
@@ -1285,15 +1365,16 @@ async def get_production_report(
     oee_values: List[float] = []
 
     for o in orders:
-        dt_minutes = sum(log.duration_minutes or 0 for log in o.downtime_logs)
+        dt_minutes = merged_downtime_minutes(o.downtime_records)
         total_downtime += dt_minutes
 
-        for log in o.downtime_logs:
-            key = (log.reason.value, log.machine_id)
+        for rec in o.downtime_records:
+            reason = rec.category or "OTHER"
+            key = (reason, rec.machine_ref)
             if key not in downtime_map:
-                downtime_map[key] = {"reason": log.reason.value, "count": 0, "total_minutes": 0.0, "machine_id": log.machine_id}
+                downtime_map[key] = {"reason": reason, "count": 0, "total_minutes": 0.0, "machine_id": rec.machine_ref}
             downtime_map[key]["count"] += 1
-            downtime_map[key]["total_minutes"] += log.duration_minutes or 0
+            downtime_map[key]["total_minutes"] += float(rec.duration_minutes or 0)
 
         backordered_quantity = Decimal(o.backordered_quantity or 0)
         effective_planned_quantity = Decimal(o.planned_quantity) - backordered_quantity

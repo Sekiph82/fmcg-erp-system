@@ -65,7 +65,7 @@ def test_production_order_without_actual_end_has_unknown_availability():
         scheduled_end=scheduled_start + timedelta(hours=8),
         actual_start=scheduled_start,
         actual_end=None,
-        downtime_logs=[],
+        downtime_records=[],
     )
 
     metrics = _compute_oee(order)
@@ -85,7 +85,7 @@ def test_production_order_with_invalid_actual_interval_is_not_reported_as_zero_r
         scheduled_end=actual_end,
         actual_start=actual_end + timedelta(minutes=5),
         actual_end=actual_end,
-        downtime_logs=[],
+        downtime_records=[],
     )
 
     metrics = _compute_oee(order)

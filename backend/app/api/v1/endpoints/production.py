@@ -460,6 +460,27 @@ async def list_downtime(
     return [DowntimeLogRead.model_validate(l) for l in logs]
 
 
+@router.get("/downtime/canonical")
+async def list_canonical_downtime(
+    order_id: Optional[uuid.UUID] = None,
+    limit: int = Query(200, ge=1, le=1000),
+    db: AsyncSession = Depends(get_db),
+    _=Depends(require_any_permission(("production.view", "production.view_all"))),
+):
+    """M57.S01.T019 (E2): canonical downtime across the five capture stores (source + source id kept)."""
+    return await svc.list_canonical_downtime(db, order_id=order_id, limit=limit)
+
+
+@router.get("/downtime/reconciliation")
+async def downtime_reconciliation(
+    db: AsyncSession = Depends(get_db),
+    _=Depends(require_any_permission(("production.view", "production.view_all"))),
+):
+    """M57.S01.T019 (E2/E3): every capture-store row mirrored exactly once, cross-store overlaps (possible double entry),
+    execution orders without a production-order link and linked execution quantities above the planned order."""
+    return await svc.downtime_reconciliation(db)
+
+
 # ── Reports ───────────────────────────────────────────────────────────────────
 
 @router.get("/reports/summary", response_model=ProductionSummary)

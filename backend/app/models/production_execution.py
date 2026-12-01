@@ -100,7 +100,11 @@ class ProdExecOrder(Base):
     # Source
     source_type        = Column(String(30), default="MANUAL")
     source_document_id = Column(UUID(as_uuid=True), nullable=True)
-    priority           = Column(Integer, default=5)
+    # M57.S01.T019 (E3): the planning/costing order this execution order runs. Filled by a DB trigger from source_document_id
+    # when it names a production order; never changes once set; product must match (migration 20261219_0110).
+    production_order_id = Column(UUID(as_uuid=True), ForeignKey("production_orders.id", ondelete="RESTRICT"), nullable=True,
+                                 index=True)
+    priority          = Column(Integer, default=5)
 
     # Scheduling
     planned_start = Column(DateTime(timezone=True), nullable=True)

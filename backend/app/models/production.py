@@ -175,6 +175,10 @@ class ProductionOrder(Base, TimestampMixin):
         cascade="all, delete-orphan",
         order_by="DowntimeLog.start_time",
     )
+    downtime_records = relationship(   # M57.S01.T019 canonical downtime (all five stores), read-only
+        "DowntimeRecord", viewonly=True, order_by="DowntimeRecord.start_time",
+        primaryjoin="ProductionOrder.id == foreign(DowntimeRecord.production_order_id)",
+    )
 
 
 class MaterialConsumption(Base, TimestampMixin):
@@ -256,3 +260,32 @@ class DowntimeLog(Base, TimestampMixin):
     notes = Column(Text, nullable=True)
 
     production_order = relationship("ProductionOrder", back_populates="downtime_logs")
+
+
+class DowntimeRecord(Base):
+    """M57.S01.T019 (audit E2): the one canonical downtime model. Each row mirrors exactly one event of one of the five
+    capture stores (downtime_logs, downtime_events, sf_downtime_logs, downtime_intelligence, breakdown_records), written by a
+    database trigger of the store in the writer's transaction (migration 20261219_0110). The stores keep their workflows, ids and
+    history; OEE and downtime reports read this table. Never written by the application."""
+    __tablename__ = "downtime_records"
+    __table_args__ = (UniqueConstraint("source", "source_id", name="uq_downtime_records_source"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    source = Column(String(30), nullable=False)
+    source_id = Column(UUID(as_uuid=True), nullable=False)
+    production_order_id = Column(UUID(as_uuid=True), ForeignKey("production_orders.id", ondelete="SET NULL"), nullable=True, index=True)
+    exec_production_order_id = Column(UUID(as_uuid=True), ForeignKey("exec_production_orders.id", ondelete="SET NULL"), nullable=True,
+                                      index=True)
+    work_center_id = Column(UUID(as_uuid=True), nullable=True)
+    asset_id = Column(UUID(as_uuid=True), nullable=True, index=True)
+    machine_ref = Column(String(200), nullable=True, index=True)
+    line_ref = Column(String(50), nullable=True)
+    start_time = Column(DateTime(timezone=True), nullable=False)
+    end_time = Column(DateTime(timezone=True), nullable=True)
+    duration_minutes = Column(Numeric(12, 2), nullable=True)
+    category = Column(String(60), nullable=True)
+    reason_code = Column(String(100), nullable=True)
+    reason = Column(Text, nullable=True)
+    units_lost = Column(Numeric(14, 3), nullable=True)
+    created_at = Column(DateTime(timezone=True), nullable=False)
+    updated_at = Column(DateTime(timezone=True), nullable=False)

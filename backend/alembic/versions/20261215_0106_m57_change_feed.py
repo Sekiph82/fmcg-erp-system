@@ -87,7 +87,9 @@ def upgrade() -> None:
             f"SELECT t.company_id, sync_entity(:e, p.j), t.id, "
             f"CASE WHEN COALESCE((p.j->>'is_active')::boolean, true) THEN 'upsert' ELSE 'tombstone' END, "
             f"CASE WHEN COALESCE((p.j->>'is_active')::boolean, true) THEN p.j END "
-            f"FROM {table} t CROSS JOIN LATERAL (SELECT sync_project(to_jsonb(t), :f) AS j) p ORDER BY t.id"),
+            f"FROM {table} t CROSS JOIN LATERAL (SELECT sync_project(to_jsonb(t), :f) AS j) p "
+            # replay-safe (M57.S01.T019 finding: the m52 tenancy stamp/upgrade replay added a second upsert per record)
+            f"WHERE NOT EXISTS (SELECT 1 FROM sync_change_events e WHERE e.record_id = t.id) ORDER BY t.id"),
             {"e": entity, "f": fields})
         op.execute(f"DROP TRIGGER IF EXISTS trg_sync_capture ON {table}")
         op.execute(f"CREATE TRIGGER trg_sync_capture AFTER INSERT OR UPDATE OR DELETE ON {table} "

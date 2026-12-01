@@ -173,6 +173,7 @@ class ProdExecOrderCreate(BaseModel):
     batch_no: Optional[str] = None
     source_type: str = "MANUAL"
     source_document_id: Optional[UUID] = None
+    production_order_id: Optional[UUID] = None
     priority: int = 5
     planned_start: Optional[datetime] = None
     planned_end: Optional[datetime] = None
@@ -198,6 +199,7 @@ class ProdExecOrderSummary(BaseModel):
     uom: str
     batch_no: Optional[str]
     source_type: str
+    production_order_id: Optional[UUID] = None
     priority: int
     planned_start: Optional[datetime]
     planned_end: Optional[datetime]

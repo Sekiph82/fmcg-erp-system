@@ -15,7 +15,7 @@ from app.models.maintenance import (
     MaintenancePrediction, MaintenancePredictionRisk, MaintenancePredictionStatus,
 )
 from app.models.iot import SensorDataPoint, MachineStateEvent, IoTAlert, AlertSeverity, MachineState
-from app.models.production import DowntimeLog
+from app.models.production import DowntimeRecord
 from app.schemas.maintenance import MtbfMttrRow, DowntimeByMachineRow, OverduePMRow
 
 
@@ -153,29 +153,16 @@ async def compute_mtbf_mttr(db: AsyncSession) -> List[MtbfMttrRow]:
 
 
 async def compute_downtime_by_machine(db: AsyncSession) -> List[DowntimeByMachineRow]:
-    """Aggregated downtime per machine, including open breakdowns."""
+    """Aggregated downtime per machine, including open breakdowns. M57.S01.T019 (E2): totals come from the canonical
+    downtime_records (breakdowns plus every other capture store whose machine reference is the asset number)."""
     q = (
         select(
             BreakdownRecord.asset_id,
-            func.count(BreakdownRecord.id).label("cnt"),
-            func.coalesce(func.sum(BreakdownRecord.downtime_minutes), 0).label("total_dt"),
             func.count(BreakdownRecord.id).filter(BreakdownRecord.status.in_([BreakdownStatus.OPEN, BreakdownStatus.IN_REPAIR])).label("open_cnt"),
         )
         .group_by(BreakdownRecord.asset_id)
     )
     rows = (await db.execute(q)).all()
-
-    # Also pull in MES DowntimeLogs that have machine_id matching asset.asset_no
-    mes_q = (
-        select(
-            DowntimeLog.machine_id,
-            func.count(DowntimeLog.id).label("mes_cnt"),
-            func.coalesce(func.sum(DowntimeLog.duration_minutes), 0).label("mes_dt"),
-        )
-        .where(DowntimeLog.machine_id.isnot(None))
-        .group_by(DowntimeLog.machine_id)
-    )
-    mes_rows = {r.machine_id: r for r in (await db.execute(mes_q)).all()}
 
     asset_ids = [r.asset_id for r in rows]
     assets = {}
@@ -188,17 +175,18 @@ async def compute_downtime_by_machine(db: AsyncSession) -> List[DowntimeByMachin
         asset = assets.get(row.asset_id)
         if not asset:
             continue
-        # Add MES downtime if asset_no matches a machine_id in DowntimeLogs
-        mes = mes_rows.get(asset.asset_no)
-        extra_dt = int(mes.mes_dt) if mes else 0
+        cnt, total_dt = (await db.execute(
+            select(func.count(DowntimeRecord.id), func.coalesce(func.sum(DowntimeRecord.duration_minutes), 0))
+            .where((DowntimeRecord.asset_id == asset.id) | (DowntimeRecord.machine_ref == asset.asset_no))
+        )).one()
 
         result.append(DowntimeByMachineRow(
             asset_id=str(asset.id),
             asset_no=asset.asset_no,
             asset_name=asset.name,
             line=asset.line,
-            breakdown_count=int(row.cnt) + (int(mes.mes_cnt) if mes else 0),
-            total_downtime_minutes=int(row.total_dt) + extra_dt,
+            breakdown_count=int(cnt),
+            total_downtime_minutes=int(total_dt),
             open_breakdowns=int(row.open_cnt or 0),
         ))
 

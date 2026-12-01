@@ -99,7 +99,7 @@ def _order(scheduled_start, scheduled_end, actual_start=None, actual_end=None, d
         scheduled_end=scheduled_end,
         actual_start=actual_start,
         actual_end=actual_end,
-        downtime_logs=downtime_logs or [],
+        downtime_records=downtime_logs or [],  # M57.S01.T019: OEE reads the canonical records
     )
 
 
@@ -114,7 +114,7 @@ def test_full_run_no_downtime_availability_one():
 
 
 def test_downtime_reduces_availability():
-    log = SimpleNamespace(duration_minutes=60)
+    log = SimpleNamespace(start_time=BASE, end_time=None, duration_minutes=60)
     o = _order(
         BASE, BASE + timedelta(hours=8),
         BASE, BASE + timedelta(hours=8),

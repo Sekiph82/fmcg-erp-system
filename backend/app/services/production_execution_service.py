@@ -72,7 +72,7 @@ def _require_order_unapproved_for_planning_changes(order: ProdExecOrder) -> None
 
 ORDER_EDITABLE_FIELDS = frozenset({
     "product_id", "bom_id", "routing_id", "product_name", "bom_code",
-    "planned_qty", "uom", "batch_no", "source_type", "source_document_id",
+    "planned_qty", "uom", "batch_no", "source_type", "source_document_id", "production_order_id",
     "priority", "planned_start", "planned_end", "plant_id", "section_id",
     "line_id", "preferred_machine_id", "remarks",
 })
@@ -204,7 +204,27 @@ async def _populate_materials_from_bom(db: AsyncSession, order: ProdExecOrder) -
 
 # ── CRUD ────────────────────────────────────────────────────────────────────────
 
+async def _check_production_link(db: AsyncSession, data: dict, order: Optional[ProdExecOrder] = None) -> None:
+    """M57.S01.T019 (E3): readable refusals for the rules the DB trigger enforces for every writer."""
+    current = order.production_order_id if order is not None else None
+    if current is not None and "production_order_id" in data and data["production_order_id"] is None:
+        raise ValueError("exec_order_link_immutable: this execution order stays linked to its production order")
+    po_id = data.get("production_order_id") or current
+    if po_id is None:
+        return
+    if current is not None and current != po_id:
+        raise ValueError("exec_order_link_immutable: this execution order stays linked to its production order")
+    from app.models.production import ProductionOrder
+    po = await db.get(ProductionOrder, po_id)
+    if po is None:
+        raise ValueError("production_order_not_found")
+    product_id = data.get("product_id", order.product_id if order is not None else None)
+    if product_id is not None and po.product_id is not None and po.product_id != product_id:
+        raise ValueError("exec_order_product_mismatch: the production order is for another product")
+
+
 async def create_order(db: AsyncSession, data: dict, user_id: uuid.UUID) -> ProdExecOrder:
+    await _check_production_link(db, data)
     order_no = await _next_order_no(db)
     batch_no = data.get("batch_no") or f"BATCH-{order_no}"
 
@@ -217,6 +237,7 @@ async def create_order(db: AsyncSession, data: dict, user_id: uuid.UUID) -> Prod
     order.batch_no = batch_no
     db.add(order)
     await db.flush()
+    await db.refresh(order, ["production_order_id"])   # filled by the E3 link trigger from source_document_id
 
     # Generate work orders from routing
     record_transition(
@@ -264,6 +285,7 @@ async def update_order(db: AsyncSession, order_id: uuid.UUID, data: dict) -> Pro
         raise ValueError(f"Fields cannot be edited directly: {', '.join(sorted(forbidden))}")
     order = await _load_order(db, order_id, for_update=True)
     _require_order_unapproved_for_planning_changes(order)
+    await _check_production_link(db, data, order)
     for k, v in data.items():
         setattr(order, k, v)
     await db.commit()
@@ -542,6 +564,7 @@ async def split_order(
             planned_qty=qty,
             uom=order.uom,
             source_type=order.source_type,
+            production_order_id=order.production_order_id,
             priority=order.priority,
             planned_start=order.planned_start,
             planned_end=order.planned_end,
@@ -618,6 +641,7 @@ async def merge_orders(
             o.line_id,
             o.source_type,
             o.source_document_id,
+            o.production_order_id,
             o.planned_start,
             o.planned_end,
         )
@@ -640,6 +664,7 @@ async def merge_orders(
         uom=orders[0].uom,
         source_type=orders[0].source_type,
         source_document_id=orders[0].source_document_id,
+        production_order_id=orders[0].production_order_id,
         priority=min(o.priority for o in orders),
         planned_start=orders[0].planned_start,
         planned_end=orders[0].planned_end,
@@ -712,6 +737,7 @@ async def create_rework_order(
         planned_qty=qty,
         uom=order.uom,
         source_type="MANUAL",
+        production_order_id=order.production_order_id,
         priority=1,
         plant_id=order.plant_id,
         section_id=order.section_id,

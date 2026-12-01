@@ -1,0 +1,67 @@
+# M57.S01.T019 (E2 canonical downtime, E3 execution order link) - raw test output
+Own disposable PostgreSQL 16 container m57e-pg (127.0.0.1:37642); template m57e_tmpl = alembic head 20261219_0110 + minimal synthetic POVU rows; one database per file.
+Migration 0110: upgrade, downgrade 20261218_0109, upgrade on the template: clean. Fresh empty database alembic upgrade head (with the replay-safe 0106): clean.
+## touched-module DB files (M48 runner copy pointed at the own container)
+ test_m08_s03_t001_transition_guards_db.py | PASS | 15 passed, 11 warnings in 8.56s 
+ test_m08_s03_t002_production_inventory_atomicity_db.py | PASS | 5 passed, 11 warnings in 9.13s 
+ test_m08_s03_t003_qc_finance_closure.py | PASS | 26 passed, 11 warnings in 9.90s 
+ test_m20_auth_transaction_boundary.py | PASS | 1 passed, 2 warnings in 8.37s 
+ test_m20_postgres_scenario_savepoint.py | PASS | 1 passed in 7.43s 
+ test_m20_s01_t001_v03_mps_remediation.py | PASS | 6 passed in 8.71s 
+ test_m20_strict_findings.py | PASS | 2 passed in 7.51s 
+ test_m20_v03_acceptance.py | PASS | 20 passed, 75 warnings in 51.97s 
+ test_m23_s03_t003_execution_idempotency.py | PASS | 8 passed, 14 warnings in 8.57s 
+ test_m23_s04_t003_shop_floor_integration_db.py | PASS | 3 passed, 14 warnings in 6.74s 
+ test_m27_s02_t002_production_gate_db.py | PASS | 1 passed in 6.95s 
+ test_m36_s02_sales_intelligence_db.py | PASS | 1 passed in 6.85s 
+ test_m39_screen_endpoints_db.py | PASS | 2 passed, 75 warnings in 28.10s 
+ test_m40_review_fixes_db.py | PASS | 1 passed, 79 warnings in 26.52s 
+ test_m40_s01_t001_feedback_loyalty_db.py | PASS | 1 passed, 5 warnings in 6.59s 
+ test_m40_s01_t002_technician_jobs_db.py | PASS | 1 passed in 8.01s 
+ test_m40_s01_t004_shelf_check_db.py | PASS | 1 passed in 7.32s 
+ test_m40_s02_t001_approval_inbox_db.py | PASS | 6 passed, 93 warnings in 31.24s 
+ test_m40_s02_t001_lookup_db.py | PASS | 1 passed in 8.66s 
+ test_m40_s02_t001_route_guard_db.py | PASS | 2 passed, 75 warnings in 30.40s 
+ test_m47_s01_t005_followups.py | PASS | 4 passed, 75 warnings in 23.45s 
+ test_m47_s01_t005_review_fixes.py | PASS | 12 passed, 77 warnings in 33.17s 
+ test_m52_fk_indexes_after_tenancy.py | PASS | 2 passed in 1.45s 
+ test_m52_rf_se4_populated_downgrade.py | PASS | 1 passed in 108.79s (0:01:48) 
+ test_m52_s01_t016_fifo_cogs_returns_db.py | PASS | 4 passed in 8.40s 
+ test_m52_s01_t016_mpesa_so_db.py | PASS | 7 passed in 7.27s 
+ test_m52_s01_t016_review_fixes_db.py | PASS | 14 passed in 18.81s 
+ test_m52_s01_t017_tenancy_db.py | FAIL | 1 failed, 44 passed, 83 warnings in 209.71s (0:03:29) 
+TOTAL files=28 FAIL=1 PASS=27
+
+tenancy failure above: populated 0087 stamp/upgrade replay found sync_change_events 2 != 1 -> migration 0106 backfill was not replay-safe (S03.T001); fixed (skips records that already have an event).
+## rerun test_m52_s01_t017_tenancy_db.py after the 0106 fix
+45 passed in 283.43s (0:04:43)
+
+## own/M57 DB files (ECO_DB=1, one DB per file)
+== tests/test_m57_canonical_downtime.py (eco_efe4dc23129d43ee8df0b305)
+1 passed in 35.17s
+== tests/test_m57_recipe_bom_link.py (eco_e01e7973b9984d8fa6af1ff1)
+1 passed in 26.94s
+== tests/test_m57_change_feed.py (eco_3851ea0f634746f98efb3f36)
+2 passed in 28.56s
+== tests/test_m57_bom_governance.py (eco_ed99660ba906475d95d5265d)
+1 passed in 29.49s
+
+## backend no-DB suite run 1 (before fixes)
+FAILED tests/test_m29_s03_t004_oee_source_facts.py::test_production_order_with_invalid_actual_interval_is_not_reported_as_zero_run
+FAILED tests/test_m29_s04_t003_oee_reconciliation.py::test_full_run_no_downtime_availability_one
+FAILED tests/test_m29_s04_t003_oee_reconciliation.py::test_downtime_reduces_availability
+FAILED tests/test_m29_s04_t003_oee_reconciliation.py::test_no_actual_end_means_no_oee
+FAILED tests/test_m29_s04_t003_oee_reconciliation.py::test_scheduled_time_zero_means_no_availability
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+FAILED tests/test_m52_s01_t017_sql_guard.py::test_no_new_dynamic_sql_in_app
+8 failed, 2396 passed, 989 skipped in 197.85s (0:03:17)
+
+Fixed: m29 OEE unit tests fed downtime_logs (now canonical records); 3 new refusal texts added to the backend catalogue (en/sw/tr); reviewed fixed-table dynamic SQL allow-listed. After the fixes: m29 files 14 passed; SQL guard and message catalogue passed.
+## backend no-DB suite run 2 (same tree plus uncommitted T020 edits; its 2 failures are T020 texts/SQL, re-checked on the T019 commit tree below)
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+FAILED tests/test_m52_s01_t017_sql_guard.py::test_no_new_dynamic_sql_in_app
+2 failed, 2402 passed, 989 skipped in 230.28s (0:03:50)
+
+
+## re-check on the T019 commit tree 3bc929b4 (clean temporary worktree): message catalogue + SQL guard + m29 OEE files
+19 passed in 14.23s

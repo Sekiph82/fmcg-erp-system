@@ -37,3 +37,4 @@ app/services/tenancy_audit.py::cross_company_references::f'SELECT count(*) FROM 
 app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT id::text FROM "{spec['table']}"'''
 app/services/warehouse_export_service.py::_run_job_locked::f'''SELECT {', '.join((chr(34) + c + chr(34) for c in cols))} FROM "{spec['table']}" {wher
 app/db/tenancy.py::revoke_app_role_writes::f'REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON {q(t)} FROM {q(role)}'
+app/services/production_service.py::downtime_reconciliation::f'SELECT (SELECT count(*) FROM {table}) AS source_rows, (SELECT count(*) FROM downtime_rec
