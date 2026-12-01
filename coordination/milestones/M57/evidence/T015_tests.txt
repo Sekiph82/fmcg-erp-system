@@ -1,0 +1,36 @@
+# M57.S01.T015 tests (own disposable PostgreSQL m57c-pg:37432; template at 0105; one DB per file)
+
+## own test
+== tests/test_m57_fx_single_source.py (eco_7bc445ed229f4c41a5864ff1)
+..                                                                       [100%]
+2 passed in 23.46s
+
+## procurement / landed cost / FX / CBK / valuation / payroll GL / integrated flows / tenancy DB files
+[1/23] PASS             test_m05_s03_t002_transaction_integrity_db.py: 7 passed, 11 warnings in 12.18s
+[2/23] PASS             test_m05_s03_t003_stock_concurrency_db.py: 5 passed, 12 warnings in 11.04s
+[3/23] PASS             test_m06_s03_t001_three_way_match_db.py: 5 passed, 9 warnings in 10.55s
+[4/23] PASS             test_m13_landed_cost_posting.py: 12 passed in 17.20s
+[5/23] PASS             test_m19_s02_t002_company_isolation.py: 1 passed, 75 warnings in 32.49s
+[6/23] PASS             test_m20_v03_acceptance.py: 20 passed, 75 warnings in 48.87s
+[7/23] PASS             test_m25_s01_t001_shipment_linkage_db.py: 1 passed, 75 warnings in 26.66s
+[8/23] PASS             test_m25_s01_t002_shipment_ownership_db.py: 1 passed, 75 warnings in 20.88s
+[9/23] PASS             test_m25_s01_t004_receipt_closure_db.py: 1 passed, 76 warnings in 20.77s
+[10/23] PASS             test_m25_s02_t003_landed_cost_actuals.py: 4 passed in 6.95s
+[11/23] PASS             test_m25_s02_t004_currency_rates.py: 8 passed in 6.93s
+[12/23] PASS             test_m25_s03_t001_inventory_valuation.py: 16 passed in 10.87s
+[13/23] PASS             test_m25_s03_t002_landed_cost_variance_posting.py: 8 passed in 9.51s
+[14/23] PASS             test_m34_s05_t002_supplier_scorecard_db.py: 2 passed, 75 warnings in 25.79s
+[15/23] PASS             test_m35_s06_t003_receive_to_dispatch_db.py: 2 passed, 25 warnings in 9.13s
+[16/23] PASS             test_m38_s05_supplier_portal_db.py: 1 passed, 75 warnings in 24.55s
+[17/23] PASS             test_m39_cbk_rates_db.py: 3 passed in 5.80s
+[18/23] PASS             test_m39_payroll_gl_db.py: 10 passed, 2 warnings in 8.47s
+[19/23] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 102 warnings in 30.68s
+[20/23] PASS             test_m48_s01_t014_scan_flows.py: 3 passed, 77 warnings in 27.19s
+[21/23] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.44s
+[22/23] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 89 warnings in 29.88s
+[23/23] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 203.64s (0:03:23)
+TOTAL files=23 PASS=23
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2401 passed, 982 skipped in 206.60s (0:03:26)
+No frontend change.

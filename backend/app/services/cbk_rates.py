@@ -15,7 +15,7 @@ from decimal import Decimal
 
 from app.core.provider_http import provider_client
 import httpx
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 log = logging.getLogger(__name__)
 CBK_URL = "https://www.centralbank.go.ke/"
@@ -62,7 +62,8 @@ async def store(db, posted: date, rates: dict[str, Decimal]) -> int:
             continue
         row = (await db.execute(select(ExchangeRate).where(ExchangeRate.currency == cur,
                                                            ExchangeRate.rate_date == posted))).scalar_one()
-        if row.source == RateSource.CBK and Decimal(str(row.rate_to_kes)) != value:
+        in_use = (await db.execute(text("SELECT exchange_rate_in_use(:i)"), {"i": row.id})).scalar()
+        if row.source == RateSource.CBK and Decimal(str(row.rate_to_kes)) != value and not in_use:   # M57.S01.T015: used = history
             row.rate_to_kes = value
             n += 1
     await db.flush()

@@ -157,18 +157,48 @@ async def get_base_currency(db: AsyncSession) -> Optional[Currency]:
     return result.scalar_one_or_none()
 
 
+async def record_registry_rate(db: AsyncSession, obj: Currency, rate) -> None:
+    """M57.S01.T015: the registry has no rate store of its own; a rate typed here is today's MANUAL rate in exchange_rates."""
+    from datetime import date
+    from decimal import Decimal
+
+    from app.models.finance import ExchangeRate, RateSource
+    code = obj.code.upper()
+    if obj.is_base or code == "KES" or rate is None or Decimal(str(rate)) in (0, 1):
+        return
+    row = (await db.execute(select(ExchangeRate).where(ExchangeRate.currency == code,
+                                                       ExchangeRate.rate_date == date.today()))).scalar_one_or_none()
+    if row is None:
+        db.add(ExchangeRate(currency=code, rate_date=date.today(), rate_to_kes=Decimal(str(rate)), source=RateSource.MANUAL,
+                            notes="Entered in the currency registry"))
+    else:
+        row.rate_to_kes = Decimal(str(rate))   # same-day correction; refused by the database once a document used the rate
+    await db.flush()
+
+
+async def registry_rate(db: AsyncSession, obj: Currency):
+    """The rate the registry shows: the latest exchange_rates record (KES and the base currency are 1)."""
+    from app.services.finance_service import get_rate
+    r = await get_rate(db, obj.code, None)
+    return r.rate_to_kes if r is not None else obj.exchange_rate
+
+
 async def create_currency(db: AsyncSession, data: CurrencyCreate) -> Currency:
     obj = Currency(**data.model_dump())
     db.add(obj)
     await db.flush()
+    await record_registry_rate(db, obj, data.exchange_rate)
     await db.refresh(obj)
     return obj
 
 
 async def update_currency(db: AsyncSession, obj: Currency, data: CurrencyUpdate) -> Currency:
-    for k, v in data.model_dump(exclude_unset=True).items():
+    changes = data.model_dump(exclude_unset=True)
+    for k, v in changes.items():
         setattr(obj, k, v)
     await db.flush()
+    if "exchange_rate" in changes:
+        await record_registry_rate(db, obj, changes["exchange_rate"])
     await db.refresh(obj)
     return obj
 

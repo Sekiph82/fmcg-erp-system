@@ -246,7 +246,14 @@ async def get_next_number(
 @router.get("/currencies", response_model=List[CurrencyRead],
             dependencies=[Depends(require_permission("utilities", "view"))])
 async def list_currencies(skip: int = 0, limit: int = 100, db: AsyncSession = Depends(get_db)):
-    return await crud.list_currencies(db, skip=skip, limit=limit)
+    return [await _currency_out(db, c) for c in await crud.list_currencies(db, skip=skip, limit=limit)]
+
+
+async def _currency_out(db: AsyncSession, obj) -> CurrencyRead:
+    """M57.S01.T015: the rate shown is the latest exchange_rates record, the one FX source."""
+    out = CurrencyRead.model_validate(obj)
+    out.exchange_rate = await crud.registry_rate(db, obj)
+    return out
 
 
 @router.get("/currencies/{currency_id}", response_model=CurrencyRead,
@@ -255,7 +262,7 @@ async def get_currency(currency_id: uuid.UUID, db: AsyncSession = Depends(get_db
     obj = await crud.get_currency(db, currency_id)
     if not obj:
         raise HTTPException(status_code=404, detail="Currency not found")
-    return obj
+    return await _currency_out(db, obj)
 
 
 @router.post("/currencies", response_model=CurrencyRead, status_code=201)
@@ -274,7 +281,7 @@ async def create_currency(
     obj = await crud.create_currency(db, data)
     await db.commit()
     logger.info("Currency created: %s by user=%s", data.code, current_user.id)
-    return obj
+    return await _currency_out(db, obj)
 
 
 @router.patch("/currencies/{currency_id}", response_model=CurrencyRead)
@@ -294,7 +301,7 @@ async def update_currency(
     obj = await crud.update_currency(db, obj, data)
     await db.commit()
     logger.info("Currency updated: %s by user=%s", obj.code, current_user.id)
-    return obj
+    return await _currency_out(db, obj)
 
 
 @router.delete("/currencies/{currency_id}", status_code=204)

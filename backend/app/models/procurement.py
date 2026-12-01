@@ -7,6 +7,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+from sqlalchemy.schema import FetchedValue
 
 from app.db.base import Base, TimestampMixin
 from app.models.finance import OperationalPostingStatus
@@ -121,6 +122,10 @@ class PurchaseOrder(Base, TimestampMixin):
     payment_terms = Column(String(100), nullable=True)
     currency = Column(String(10), nullable=False, default="USD")
     exchange_rate = Column(Numeric(10, 6), nullable=False, default=1.0)
+    # M57.S01.T015: the exchange_rates record (and its date) the rate came from; set by a database trigger for every writer
+    exchange_rate_id = Column(UUID(as_uuid=True), ForeignKey("exchange_rates.id", ondelete="SET NULL"), nullable=True,
+                              server_default=FetchedValue())
+    exchange_rate_date = Column(Date, nullable=True, server_default=FetchedValue())
     status = Column(Enum(POStatus), nullable=False, default=POStatus.DRAFT)
     notes = Column(Text, nullable=True)
     approved_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
