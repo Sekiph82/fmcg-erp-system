@@ -107,7 +107,7 @@ function QCInspectionsTab() {
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{tx("QC Inspections")}</h1>
-          <p className="text-sm text-gray-500 mt-1">{inspections.length} {tx("total ·")} {pending} {tx("open ·")} {failed} {tx("failed")}</p>
+          <p className="text-sm text-gray-500 mt-1">{inspections.length} {tx("total ·")} {pending} {tx("open ·")} {failed} {tx("failed")} · <a className="text-indigo-600 underline" href="/dashboard/quality/packaging-specs">{tx("Packaging specifications from PackLab")}</a></p>
         </div>
         <Button onClick={() => setOpen(true)} data-testid="quality-create-inspection-button">{tx("+ New Inspection")}</Button>
       </div>

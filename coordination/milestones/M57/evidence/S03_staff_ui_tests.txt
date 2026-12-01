@@ -1,0 +1,46 @@
+# M57 staff UI for S03.T003/T005/T006 (identity admin, formula-release review, packaging-spec gate)
+
+## own/M57 DB files (ECO_DB=1, own disposable PostgreSQL 16 m57d-pg:37532, one DB per file from template m57d_tmpl)
+== tests/test_m57_identity_bearer.py (eco_fb0cdaee11364d7198060939)
+3 passed in 24.16s
+== tests/test_m57_formula_release_import.py (eco_64984b3415084cb19c321c00)
+1 passed in 27.56s
+== tests/test_m57_packaging_release_import.py (eco_88326c3e0cb34e9b8b9f5658)
+1 passed in 34.05s
+== tests/test_m57_review_fixes.py (eco_3c88ee58b59a475987923728)
+2 passed in 32.26s
+== tests/test_m57_artifact_storage.py (eco_8dc1aad73c1247ce910420f0)
+1 passed in 35.72s
+== tests/test_m57_recipe_bom_link.py (eco_dada9703b1b2480386b379ff)
+1 passed in 33.37s
+
+## touched-module DB files (M48 runner copy pointed at the own container)
+[1/5] PASS             test_m09_s02_t004_bom_version_effective_governance_db.py: 2 passed in 6.04s
+[2/5] PASS             test_m20_s01_t001_v03_mps_remediation.py: 6 passed in 7.48s
+[3/5] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 33.60s
+[4/5] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 33.59s
+[5/5] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 248.80s (0:04:08)
+TOTAL files=5 PASS=5
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2403 passed, 985 skipped, 20137 warnings in 206.81s (0:03:26)
+
+## frontend
+npx tsc --noEmit -> exit 0; npx eslint . -> 0 errors (70 pre-existing warnings); node --test tests/unit/i18n.test.mjs -> pass 5 fail 0 (46 new staff_ui keys en/sw/tr; one option label moved to a product-name map after the codemod check flagged it); NEXT_DIST_DIR=.next-m57d next build -> exit 0 (790 pages); backend catalogue test 4 passed (new refusal text en/sw/tr).
+
+## real-app verification (local stack: own PostgreSQL DB m57d_ui from the head template, own Redis :46580, backend uvicorn :8362 PROVIDER_EGRESS=local, built frontend next start :3362; Playwright chromium; synthetic POVU data; FormuLab/PackLab/IdP-side rows SEEDED = MOCK; login as a local superuser QA lead with TOTP 2FA; credentials generated locally, never printed)
+shot S03_UI_1_identity_service_accounts_devices_links
+create SA: Service account created.   (company defaulted to the active company)
+revoke: Device revoked.   (after the confirm dialog)
+shot S03_UI_2_identity_account_created_device_revoked
+approve before FA: 409 -> 'Designed dimensions need first-article metric_verified QC evidence before production approval.' (2FA code accepted, gate refused)
+shot S03_UI_3_packaging_gate_first_article_required
+FA: First-article evidence recorded.   (overall_height measured, calibration reference CAL-POVU-1)
+approve after FA: Specification approved for production.
+shot S03_UI_4_packaging_gate_approved_after_first_article
+shot S03_UI_5_formula_release_draft_review
+recipe approve: Recipe POVU dishwashing liquid FL3 approved for production.   (QA lead is not the FormuLab approver; 2FA step-up)
+shot S03_UI_6_formula_release_approved
+phone 390 px: document scrollWidth 390 on all three pages (no horizontal page scroll; the service-account table scrolls inside its own box); S03_UI_8 retaken after wrapping long PackLab revision ids (break-all).
+
+Not shown in the UI run (covered by DB tests): the FormuLab/PackLab approver being refused (independent_approval_required) and the missing-step-up 401.

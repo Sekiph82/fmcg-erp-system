@@ -106,7 +106,7 @@ function RecipesListTab() {
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{tx("Recipes / Formulations")}</h1>
-          <p className="text-sm text-gray-500 mt-1">{recipes.length} {tx("total")}</p>
+          <p className="text-sm text-gray-500 mt-1">{recipes.length} {tx("total")} · <a className="text-indigo-600 underline" href="/dashboard/recipes/formula-releases">{tx("FormuLab formula releases")}</a></p>
         </div>
         <div className="flex items-center gap-2">
           <PermissionGuard permission="recipe.create">

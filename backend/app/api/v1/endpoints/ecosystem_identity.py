@@ -39,7 +39,7 @@ class ServiceAccountIn(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     client_id: str = Field(min_length=1, max_length=255)
     app: str = Field(pattern=_APP)
-    company_id: uuid.UUID
+    company_id: Optional[uuid.UUID] = None      # default: the administrator's active company
     scopes: List[str] = Field(min_length=1)
 
 
@@ -84,6 +84,30 @@ async def my_devices(db: AsyncSession = Depends(get_db), user=Depends(get_curren
     return [_device_out(d) for d in rows]
 
 
+@router.get("/service-scopes", dependencies=[Depends(require_permission("users", "view"))])
+async def service_scopes():
+    """The scopes a service account can hold, with what each allows (staff UI)."""
+    return SERVICE_SCOPES
+
+
+@router.get("/devices/all", dependencies=[Depends(require_permission("users", "view"))])
+async def all_devices(db: AsyncSession = Depends(get_db)):
+    """Every registered desktop with its owner (user administrators revoke from here)."""
+    from app.models.user import User
+    rows = (await db.execute(select(IdentityDevice, User.username).join(User, User.id == IdentityDevice.user_id)
+                             .order_by(IdentityDevice.created_at.desc()).limit(500))).all()
+    return [{**_device_out(d), "username": u} for d, u in rows]
+
+
+@router.get("/links", dependencies=[Depends(require_permission("users", "view"))])
+async def list_links(db: AsyncSession = Depends(get_db)):
+    from app.models.user import User
+    rows = (await db.execute(select(IdentityLink, User.username).join(User, User.id == IdentityLink.user_id)
+                             .order_by(User.username).limit(500))).all()
+    return [{"id": str(link.id), "user_id": str(link.user_id), "username": u, "issuer": link.issuer, "subject": link.subject}
+            for link, u in rows]
+
+
 @router.post("/devices/{device_id}/revoke")
 async def revoke_device(device_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     d = await db.get(IdentityDevice, device_id)
@@ -117,7 +141,11 @@ async def create_service_account(body: ServiceAccountIn, db: AsyncSession = Depe
         raise HTTPException(422, detail="Unknown service-account scope.")
     if (await db.execute(select(ServiceAccount).where(ServiceAccount.client_id == body.client_id))).scalar_one_or_none():
         raise HTTPException(409, detail="A service account for this client already exists.")
-    s = ServiceAccount(name=body.name, client_id=body.client_id, app=body.app, company_id=body.company_id,
+    from app.core.tenant_context import current_company_id
+    company = body.company_id or current_company_id.get()
+    if company is None:
+        raise HTTPException(422, detail="Choose the company of the service account.")
+    s = ServiceAccount(name=body.name, client_id=body.client_id, app=body.app, company_id=company,
                        scopes=sorted(set(body.scopes)), created_by=user.id)
     db.add(s)
     await db.flush()

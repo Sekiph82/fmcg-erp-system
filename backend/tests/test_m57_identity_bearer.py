@@ -174,3 +174,55 @@ async def test_service_scope_dependency_and_step_up(_mock_idp):
     with pytest.raises(HTTPException) as e:
         eid.require_step_up(req({"amr": ["pwd"], "auth_time": now}), SimpleNamespace(id="u1"), "approve")
     assert e.value.status_code == 401 and "insufficient_user_authentication" in e.value.headers["WWW-Authenticate"]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_staff_identity_admin_lists(_mock_idp):
+    """Staff UI (security/ecosystem-access): scopes, every desktop with its owner, IdP links; a new service account defaults to
+    the administrator's active company; viewers (users.view) cannot change anything."""
+    from sqlalchemy import select
+
+    from app.core.deps import get_current_user
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.company import Company
+    from app.models.ecosystem_identity import IdentityDevice, IdentityLink, ServiceAccount
+    from app.models.user import User
+
+    s = uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        u = User(email=f"pk-{s}@povu.example", username=f"pk{s}", full_name="POVU packaging planner", hashed_password="x")
+        db.add(u)
+        await db.flush()
+        db.add_all([IdentityDevice(user_id=u.id, app="packlab", name=f"Packaging lab PC {s}"),
+                    IdentityLink(user_id=u.id, issuer=ISS, subject=f"sub-{s}")])
+        company = (await db.execute(select(Company).limit(1))).scalar_one()
+        await db.commit()
+        cid, uid = company.id, u.id     # the audited actor must be a real user row
+
+    def staff(*codes):
+        perms = [SimpleNamespace(code=c, module=c.split(".")[0], action=c.split(".", 1)[1], is_active=True) for c in codes]
+        return SimpleNamespace(id=uid, username="admin", email="admin@povu.example", full_name="POVU admin", is_superuser=False,
+                               is_active=True, access_scopes=[], roles=[SimpleNamespace(name="r", is_active=True, permissions=perms,
+                                                                                        access_scopes=[])])
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+            app.dependency_overrides[get_current_user] = lambda: staff("users.view")
+            assert "feed.read" in (await c.get("/api/v1/identity/service-scopes")).json()
+            devs = {d["name"]: d for d in (await c.get("/api/v1/identity/devices/all")).json()}
+            assert devs[f"Packaging lab PC {s}"]["username"] == f"pk{s}"
+            links = {x["subject"]: x for x in (await c.get("/api/v1/identity/links")).json()}
+            assert links[f"sub-{s}"]["username"] == f"pk{s}" and links[f"sub-{s}"]["issuer"] == ISS
+            body = {"name": "PackLab server", "client_id": f"packlab-ui-{s}", "app": "packlab", "scopes": ["feed.read"]}
+            assert (await c.post("/api/v1/identity/service-accounts", json=body)).status_code == 403          # viewer
+            app.dependency_overrides[get_current_user] = lambda: staff("users.view", "users.edit")
+            # the override skips the session's company activation: no active company -> the company must be named
+            assert (await c.post("/api/v1/identity/service-accounts", json=body)).status_code == 422
+            r = await c.post("/api/v1/identity/service-accounts", json={**body, "company_id": str(cid)})
+            assert r.status_code == 201 and r.json()["company_id"] == str(cid), r.text
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
+    async with AsyncSessionLocal() as db:
+        sa = (await db.execute(select(ServiceAccount).where(ServiceAccount.client_id == f"packlab-ui-{s}"))).scalar_one()
+        assert sa.company_id == cid and sa.scopes == ["feed.read"]

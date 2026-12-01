@@ -189,7 +189,8 @@ export default function SecurityPage() {
           <a className="text-sm text-indigo-600 underline" href="/dashboard/security/sso">{tx("Single sign-on")}</a>
           <a className="text-sm text-indigo-600 underline" href="/dashboard/security/config-sandbox">{tx("Configuration sandbox")}</a>
           <a className="text-sm text-indigo-600 underline" href="/dashboard/security/warehouse-exports">{tx("Warehouse exports")}</a>
-          <a className="text-sm text-indigo-600 underline" href="/dashboard/security/reliability">{tx("Reliability console")}</a></div>}
+          <a className="text-sm text-indigo-600 underline" href="/dashboard/security/reliability">{tx("Reliability console")}</a>
+          <a className="text-sm text-indigo-600 underline" href="/dashboard/security/ecosystem-access">{tx("FormuLab and PackLab access")}</a></div>}
       </div>
 
       {/* Current status */}

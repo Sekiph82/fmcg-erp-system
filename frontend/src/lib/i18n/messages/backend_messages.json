@@ -3604,7 +3604,8 @@
   "Only a price list under review can be approved or rejected.": "Only a price list under review can be approved or rejected.",
   "You submitted this price list; another approver must review it.": "You submitted this price list; another approver must review it.",
   "Cannot activate: not found or not APPROVED": "Cannot activate: not found or not APPROVED",
-  "Artifact {file_name} is not uploaded and verified for this company.": "Artifact {file_name} is not uploaded and verified for this company."
+  "Artifact {file_name} is not uploaded and verified for this company.": "Artifact {file_name} is not uploaded and verified for this company.",
+  "Choose the company of the service account.": "Choose the company of the service account."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7211,7 +7212,8 @@
   "Only a price list under review can be approved or rejected.": "Orodha ya bei iliyo chini ya ukaguzi pekee ndiyo inaweza kuidhinishwa au kukataliwa.",
   "You submitted this price list; another approver must review it.": "Uliwasilisha orodha hii ya bei; mwidhinishaji mwingine lazima aikague.",
   "Cannot activate: not found or not APPROVED": "Haiwezi kuamilishwa: haipatikani au haijaidhinishwa",
-  "Artifact {file_name} is not uploaded and verified for this company.": "Faili {file_name} haijapakiwa na kuthibitishwa kwa kampuni hii."
+  "Artifact {file_name} is not uploaded and verified for this company.": "Faili {file_name} haijapakiwa na kuthibitishwa kwa kampuni hii.",
+  "Choose the company of the service account.": "Chagua kampuni ya akaunti ya huduma."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10818,6 +10820,7 @@
   "Only a price list under review can be approved or rejected.": "Yalnızca incelemedeki bir fiyat listesi onaylanabilir veya reddedilebilir.",
   "You submitted this price list; another approver must review it.": "Bu fiyat listesini siz gönderdiniz; başka bir onaylayıcı incelemelidir.",
   "Cannot activate: not found or not APPROVED": "Etkinleştirilemez: bulunamadı veya ONAYLI değil",
-  "Artifact {file_name} is not uploaded and verified for this company.": "{file_name} dosyası bu şirket için yüklenip doğrulanmadı."
+  "Artifact {file_name} is not uploaded and verified for this company.": "{file_name} dosyası bu şirket için yüklenip doğrulanmadı.",
+  "Choose the company of the service account.": "Servis hesabının şirketini seçin."
  }
 }

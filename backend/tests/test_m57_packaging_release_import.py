@@ -157,5 +157,10 @@ async def test_packaging_release_import_and_release_gate():
             assert r.status_code == 200 and r.json()["status"] == "APPROVED", r.text
             d = (await c.get(f"/api/v1/packaging-specs/{ids['designed']}")).json()
             assert d["first_article"]["reference"] == "FAI-0001" and d["source_revision_id"].startswith("packaging-asset:")
+            # staff UI (packaging-specs page): material code/name in list and detail, the release's READY files to download
+            assert d["material"]["code"] == jc.code and [a["file_name"] for a in d["artifacts"]] == \
+                [a["file_name"] for a in designed["artifacts"]]
+            listed = {x["id"]: x for x in (await c.get("/api/v1/packaging-specs")).json()}
+            assert listed[ids["measured"]]["material"]["code"] == btl.code
         finally:
             app.dependency_overrides.pop(get_current_user, None)

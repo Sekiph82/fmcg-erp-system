@@ -83,6 +83,29 @@ async def create_recipe(
     return RecipeRead.model_validate(obj)
 
 
+@router.get("/formula-releases")
+async def list_formula_releases(db: AsyncSession = Depends(get_db), current_user=Depends(require_permission("recipe", "view"))):
+    """M57.S03.T005 staff review: FormuLab releases imported as DRAFT recipes (no composition here; that stays on the recipe,
+    behind recipe.composition)."""
+    from sqlalchemy import select
+
+    from app.models.ecosystem_imports import FormulaReleaseImport
+    from app.models.master import Product
+    from app.models.recipe import Recipe
+    from app.models.user import User
+    rows = (await db.execute(
+        select(FormulaReleaseImport, Recipe, Product, User.full_name)
+        .join(Recipe, Recipe.id == FormulaReleaseImport.recipe_id).join(Product, Product.id == FormulaReleaseImport.product_id)
+        .join(User, User.id == FormulaReleaseImport.approver_user_id)
+        .order_by(FormulaReleaseImport.imported_at.desc()).limit(200))).all()
+    return [{"id": str(f.id), "release_id": str(f.release_id), "recipe_id": str(r.id), "recipe_code": f"{r.name} {r.version}",
+             "recipe_status": getattr(r.status, "value", r.status), "product": {"sku": p.sku, "name": p.name},
+             "formula_code": f.formula_code, "version_number": f.version_number, "content_sha256": f.content_sha256,
+             "formulab_approver": who, "approved_at": f.approved_at.isoformat(), "released_at": f.released_at.isoformat(),
+             "shelf_life_days": f.shelf_life_days, "approved_claims": f.approved_claims, "imported_at": f.imported_at.isoformat()}
+            for f, r, p, who in rows]
+
+
 @router.get("/{recipe_id}", response_model=RecipeDetailRead)
 async def get_recipe(
     recipe_id: uuid.UUID,

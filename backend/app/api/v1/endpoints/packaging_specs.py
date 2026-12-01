@@ -40,8 +40,10 @@ async def _spec(db: AsyncSession, spec_id: uuid.UUID) -> PackagingSpec:
 
 @router.get("", dependencies=[Depends(require_permission("quality", "view"))])
 async def list_specs(db: AsyncSession = Depends(get_db)):
-    rows = (await db.execute(select(PackagingSpec).order_by(PackagingSpec.imported_at.desc()).limit(200))).scalars().all()
-    return [svc.out(s) for s in rows]
+    from app.models.master import Material
+    rows = (await db.execute(select(PackagingSpec, Material.code, Material.name).join(Material, Material.id == PackagingSpec.material_id)
+                             .order_by(PackagingSpec.imported_at.desc()).limit(200))).all()
+    return [{**svc.out(s), "material": {"code": code, "name": name}} for s, code, name in rows]
 
 
 @router.get("/artifacts/{artifact_id}/download-url", dependencies=[Depends(require_permission("quality", "view"))])
@@ -58,8 +60,16 @@ async def artifact_download_url(artifact_id: uuid.UUID, db: AsyncSession = Depen
 
 @router.get("/{spec_id}", dependencies=[Depends(require_permission("quality", "view"))])
 async def get_spec(spec_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    from app.models.ecosystem_artifacts import EcosystemArtifact
+    from app.models.master import Material
     s = await _spec(db, spec_id)
-    return {**svc.out(s), "dimensions": s.dimensions, "first_article": s.first_article}
+    m = await db.get(Material, s.material_id)
+    digests = list(s.release_body.get("artifacts") or [])
+    files = (await db.execute(select(EcosystemArtifact).where(EcosystemArtifact.content_sha256.in_(digests),
+                                                              EcosystemArtifact.status == "READY"))).scalars().all() if digests else []
+    return {**svc.out(s), "material": {"code": m.code, "name": m.name} if m else None, "dimensions": s.dimensions,
+            "first_article": s.first_article,
+            "artifacts": [{"id": str(a.id), "file_name": a.file_name, "kind": a.kind, "media_type": a.media_type} for a in files]}
 
 
 @router.post("/{spec_id}/first-article")

@@ -134,6 +134,9 @@ async def test_formula_release_becomes_a_draft_recipe_with_independent_approval(
             app.dependency_overrides[get_current_user] = lambda: U[k]
         try:
             who("planner")      # field-level secrecy: no recipe.composition -> no quantities
+            rel = {x["recipe_id"]: x for x in (await c.get("/api/v1/recipes/formula-releases")).json()}[rid]   # staff review list
+            assert rel["recipe_status"] == "DRAFT" and rel["content_sha256"] == digest and "items" not in rel
+            assert rel["formulab_approver"] and rel["product"]["sku"]
             d = (await c.get(f"/api/v1/recipes/{rid}")).json()
             assert d["composition_restricted"] is True and {i["quantity"] for i in d["items"]} == {None}
             who("rnd")
