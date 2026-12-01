@@ -3603,7 +3603,8 @@
   "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.": "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.",
   "Only a price list under review can be approved or rejected.": "Only a price list under review can be approved or rejected.",
   "You submitted this price list; another approver must review it.": "You submitted this price list; another approver must review it.",
-  "Cannot activate: not found or not APPROVED": "Cannot activate: not found or not APPROVED"
+  "Cannot activate: not found or not APPROVED": "Cannot activate: not found or not APPROVED",
+  "Artifact {file_name} is not uploaded and verified for this company.": "Artifact {file_name} is not uploaded and verified for this company."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7209,7 +7210,8 @@
   "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.": "Fomula za AI ni mapendekezo ya R&D yaliyohifadhiwa. Uidhinishaji wa fomula umehamia FormuLab; toleo la FormuLab lililoidhinishwa hufika kama rasimu ya mapishi kwa uidhinishaji wa uzalishaji wa ERP.",
   "Only a price list under review can be approved or rejected.": "Orodha ya bei iliyo chini ya ukaguzi pekee ndiyo inaweza kuidhinishwa au kukataliwa.",
   "You submitted this price list; another approver must review it.": "Uliwasilisha orodha hii ya bei; mwidhinishaji mwingine lazima aikague.",
-  "Cannot activate: not found or not APPROVED": "Haiwezi kuamilishwa: haipatikani au haijaidhinishwa"
+  "Cannot activate: not found or not APPROVED": "Haiwezi kuamilishwa: haipatikani au haijaidhinishwa",
+  "Artifact {file_name} is not uploaded and verified for this company.": "Faili {file_name} haijapakiwa na kuthibitishwa kwa kampuni hii."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10815,6 +10817,7 @@
   "AI formulations are archived R&D candidates. Formula approval moved to FormuLab; an approved FormuLab release arrives as a draft recipe for ERP production approval.": "Yapay zekâ formülasyonları arşivlenmiş Ar-Ge adaylarıdır. Formül onayı FormuLab'e taşındı; onaylı bir FormuLab sürümü, ERP üretim onayı için taslak reçete olarak gelir.",
   "Only a price list under review can be approved or rejected.": "Yalnızca incelemedeki bir fiyat listesi onaylanabilir veya reddedilebilir.",
   "You submitted this price list; another approver must review it.": "Bu fiyat listesini siz gönderdiniz; başka bir onaylayıcı incelemelidir.",
-  "Cannot activate: not found or not APPROVED": "Etkinleştirilemez: bulunamadı veya ONAYLI değil"
+  "Cannot activate: not found or not APPROVED": "Etkinleştirilemez: bulunamadı veya ONAYLI değil",
+  "Artifact {file_name} is not uploaded and verified for this company.": "{file_name} dosyası bu şirket için yüklenip doğrulanmadı."
  }
 }

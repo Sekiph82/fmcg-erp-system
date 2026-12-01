@@ -45,6 +45,8 @@ async def import_release(db: AsyncSession, doc: dict, service) -> tuple[dict, bo
         if existing.content_sha256 != digest:
             raise _err(409, "release_conflict", "This release id was already imported with different content.")
         return out(existing), False
+    from app.services.ecosystem_artifacts import require_ready
+    await require_ready(db, doc.get("artifacts"), service.company_id)
     approver = await approver_user_id(db, doc["approval"]["approver"]["user_id"])
     item = await _ref(db, Material, doc["packaging_item"], "packaging item")
     designed = sum(1 for d in doc["dimensions"] if d["evidence"]["provenance"] == "designed")

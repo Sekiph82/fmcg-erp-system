@@ -145,3 +145,16 @@ def path_of(a) -> Path:
 def out(a) -> dict:
     return {"artifact_id": str(a.id), "media_type": a.media_type, "byte_size": a.byte_size, "content_sha256": a.content_sha256,
             "file_name": a.file_name, "kind": a.kind, "status": a.status}
+
+
+async def require_ready(db: AsyncSession, artifacts, company_id) -> None:
+    """Every artifact a release references must be stored for this company, READY (uploaded with verified size, digest and type)
+    and match the referenced size and type; otherwise the release is refused (409 artifact_not_available)."""
+    from sqlalchemy import text
+    for ref in artifacts or []:
+        row = (await db.execute(text("SELECT status, byte_size, media_type FROM ecosystem_artifacts "
+                                     "WHERE content_sha256 = :h AND company_id = :c"),
+                                {"h": ref["content_sha256"], "c": company_id})).first()
+        if row is None or row.status != "READY" or row.byte_size != ref["byte_size"] or row.media_type != ref["media_type"]:
+            raise HTTPException(409, detail={"code": "artifact_not_available",
+                                             "message": f"Artifact {ref['file_name']} is not uploaded and verified for this company."})

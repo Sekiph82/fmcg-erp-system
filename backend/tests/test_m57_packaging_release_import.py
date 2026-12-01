@@ -86,6 +86,11 @@ async def test_packaging_release_import_and_release_gate():
         db.add_all([IdentityLink(user_id=eng.id, issuer=ISS, subject=eng_sub),
                     ServiceAccount(name="PackLab server", client_id=f"packlab-{s}", app="packlab", company_id=company.id,
                                    scopes=["packaging_release.import"])])
+        from app.models.ecosystem_artifacts import EcosystemArtifact     # S03.T011: referenced files must be uploaded (READY)
+        for name in ("packaging_spec_release", "packaging_spec_release__designed_jerrycan"):
+            for a in json.loads((VALID / f"{name}.json").read_text(encoding="utf-8"))["artifacts"]:
+                db.add(EcosystemArtifact(content_sha256=a["content_sha256"], byte_size=a["byte_size"], media_type=a["media_type"],
+                                         file_name=a["file_name"], status="READY"))
         await db.commit()
         cid = str(company.id)
         U = {"eng": _perm_user(eng, "quality.view", "quality.create", "quality.approve"),

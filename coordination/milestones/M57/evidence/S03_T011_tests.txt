@@ -1,0 +1,34 @@
+# M57.S03.T011 tests (PackLab review findings: scope least privilege, referenced artifacts READY)
+
+## own/M57 DB files (ECO_DB=1, own disposable PostgreSQL 16 m57d-pg:37532, one DB per file from template m57d_tmpl)
+== tests/test_m57_review_fixes.py (eco_2448093e8b57425daaf7e9b5)
+2 passed in 25.21s
+== tests/test_m57_identity_bearer.py (eco_022919f21d5441ff802315e2)
+2 passed in 23.85s
+== tests/test_m57_formula_release_import.py (eco_0ed6a6d940c84f5380d664cf)
+1 passed in 24.02s
+== tests/test_m57_packaging_release_import.py (eco_04cf00a65434454da52039b3)
+1 passed in 24.29s
+== tests/test_m57_artifact_storage.py (eco_7ee3955f6d0d461685c2acbf)
+1 passed in 22.23s
+== tests/test_m57_change_feed.py (eco_752081efe5e449aeaf26be79)
+2 passed in 21.57s
+== tests/test_m57_upload_allowlist.py (eco_30a168e28e1249f895fc1f2f)
+23 passed in 0.71s
+== tests/test_m57_contract_v1.py (eco_1d010d19f3b947d78df0e34c)
+35 passed in 0.77s
+
+## touched-module DB files (M48 runner copy pointed at the own container)
+[1/7] PASS             test_m19_s02_t002_company_isolation.py: 1 passed, 75 warnings in 24.98s
+[2/7] PASS             test_m31_s01_t002_credential_lifecycle.py: 2 passed, 78 warnings in 70.20s (0:01:10)
+[3/7] PASS             test_m31_s01_t003_scope_rate_policy.py: 2 passed, 82 warnings in 22.08s
+[4/7] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 25.26s
+[5/7] PASS             test_m45_s01_t012_t022_tokens_addin_mcp.py: 3 passed, 76 warnings in 24.09s
+[6/7] PASS             test_m45_s01_t016_sso.py: 1 passed, 75 warnings in 27.63s
+[7/7] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 26.12s
+TOTAL files=7 PASS=7
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+1 failed, 2402 passed, 984 skipped, 20137 warnings in 173.64s (0:02:53)
+
+The no-DB run above failed only test_m52_backend_message_catalog (new refusal text not catalogued); the en/sw/tr entry was added to frontend backend_messages.json and the file rerun: 4 passed. node --test tests/unit/i18n.test.mjs: pass 5, fail 0.

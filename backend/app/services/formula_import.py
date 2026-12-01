@@ -74,6 +74,8 @@ async def import_release(db: AsyncSession, doc: dict, service) -> tuple[dict, bo
             raise _err(409, "release_conflict", "This release id was already imported with different content.")
         return _out(existing), False
 
+    from app.services.ecosystem_artifacts import require_ready
+    await require_ready(db, doc.get("artifacts"), service.company_id)
     approver = await approver_user_id(db, doc["approval"]["approver"]["user_id"])
     product = await _ref(db, Product, doc["product"], "product")
     basis, unit = Decimal(doc["basis"]["value"]), doc["basis"]["unit"]

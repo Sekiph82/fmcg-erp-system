@@ -143,6 +143,16 @@ async def _api_key(db: AsyncSession, request: Request, raw: str) -> Principal:
     return Principal("user", user_id=str(key.user_id), scopes=frozenset(scopes), read_only="write" not in scopes)
 
 
+def requested_scopes(claims: dict) -> set:
+    """Scopes the token asks for: OAuth `scope`, Entra `scp` (space-separated or list) and app roles `roles` (list).
+    Least privilege: the principal gets only requested AND account scopes; nothing requested = nothing granted (403)."""
+    out = set()
+    for name in ("scope", "scp", "roles"):
+        v = claims.get(name)
+        out |= set(v.split()) if isinstance(v, str) else {str(x) for x in v} if isinstance(v, list) else set()
+    return out
+
+
 # ── resolution ───────────────────────────────────────────────────────────────
 
 async def resolve(db: AsyncSession, request: Request) -> Optional[Principal]:
@@ -163,8 +173,8 @@ async def resolve(db: AsyncSession, request: Request) -> Optional[Principal]:
         if sa is not None and link is None:
             if not sa.is_active:
                 raise _unauthorized("This service account is disabled.")
-            granted = set(str(claims.get("scope", "")).split()) & set(sa.scopes or [])
-            principal = Principal("service", service=sa, claims=claims, scopes=frozenset(granted or set(sa.scopes or [])))
+            principal = Principal("service", service=sa, claims=claims,
+                                  scopes=frozenset(requested_scopes(claims) & set(sa.scopes or [])))
         elif link is None:
             raise _unauthorized("This identity is not linked to an ERP user.", "invalid_token")
         else:
