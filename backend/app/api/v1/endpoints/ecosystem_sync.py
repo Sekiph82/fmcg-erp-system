@@ -1,0 +1,58 @@
+"""M57.S03.T001 change feed and snapshots for the FormuLab/PackLab servers (contract change_feed_page / snapshot_manifest).
+
+External realm like /ecosystem: no staff session; a service account with feed.read, scoped to its own company.
+GET /api/v1/sync/feed?cursor=&limit= | POST /api/v1/sync/snapshots | GET /api/v1/sync/snapshots/{snapshot_id}/{entity}?page=
+"""
+from __future__ import annotations
+
+import uuid
+
+from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.session import get_db
+from app.services.ecosystem_identity import require_service_scope
+
+public = APIRouter()   # no public routes (the external-realm registration includes one)
+router = APIRouter()
+
+
+async def _feed_call(fn, *args):
+    """Contract error envelope for feed errors (cursor_expired, validation_failed, not_found)."""
+    from fastapi.responses import JSONResponse
+
+    from app.core import correlation
+    from app.services.ecosystem_feed import FeedError
+    try:
+        return await fn(*args)
+    except FeedError as exc:
+        return JSONResponse(status_code=exc.status_code, content={
+            "error": exc.detail, "code": exc.code, "detail": exc.detail, "retryable": False,
+            "correlation_id": correlation.get_id() or str(uuid.uuid4())})
+
+
+@router.get("/feed")
+async def change_feed(cursor: str = "", limit: int = 500, db: AsyncSession = Depends(get_db),
+                      p=Depends(require_service_scope("feed.read"))):
+    """M57.S03.T001 contract change_feed_page: committed changes after the cursor, in commit order (410 cursor_expired: snapshot)."""
+    from app.services.ecosystem_feed import feed_page
+    out = await _feed_call(feed_page, db, p.service.company_id, cursor, limit)
+    await db.commit()
+    return out
+
+
+@router.post("/snapshots", status_code=201)
+async def create_snapshot(db: AsyncSession = Depends(get_db), p=Depends(require_service_scope("feed.read"))):
+    """M57.S03.T001 contract snapshot_manifest: a consistent snapshot at one sequence; follow the feed from resume_cursor."""
+    from app.services.ecosystem_feed import create_snapshot as make
+    out = await make(db, p.service.company_id)
+    await db.commit()
+    return out
+
+
+@router.get("/snapshots/{snapshot_id}/{entity}")
+async def snapshot_page(snapshot_id: uuid.UUID, entity: str, page: int = 1, db: AsyncSession = Depends(get_db),
+                        p=Depends(require_service_scope("feed.read"))):
+    """M57.S03.T001: one page (500 records) of an entity as of the snapshot's sequence, as contract change_event upserts."""
+    from app.services.ecosystem_feed import snapshot_page as read
+    return await _feed_call(read, db, p.service.company_id, snapshot_id, entity, page)

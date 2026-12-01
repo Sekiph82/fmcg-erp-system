@@ -1,0 +1,77 @@
+# M57.S03.T001 tests (template at head 20261215_0106)
+
+## own/M57 DB files (ECO_DB=1, own disposable PostgreSQL 16 m57d-pg:37532, one DB per file from template m57d_tmpl)
+== tests/test_m57_allocation_journal.py (eco_74771f4451ea4837aac34dad)
+1 passed in 22.72s
+== tests/test_m57_artifact_storage.py (eco_e31b6a400efb4b42801c212a)
+1 passed in 23.33s
+== tests/test_m57_artwork_stage_rbac.py (eco_92e25fedd66d43bc9ae66bdb)
+2 passed in 22.98s
+== tests/test_m57_audit_row_seal.py (eco_6481ec04bd664bd29e4b64e9)
+2 passed in 18.76s
+== tests/test_m57_bom_governance.py (eco_5cfd67d25a414765baaef8a3)
+1 passed in 25.91s
+== tests/test_m57_business_events.py (eco_94f0314869c4452d9e7ae091)
+1 passed in 24.57s
+== tests/test_m57_change_feed.py (eco_589ed6ede3c1441c86b7d54c)
+2 passed in 25.12s
+== tests/test_m57_contract_v1.py (eco_f1d800044f3a42a8adc7f10c)
+35 passed in 0.91s
+== tests/test_m57_formula_release_import.py (eco_ae2048b7e3e84108b842c027)
+1 passed in 25.29s
+== tests/test_m57_fx_single_source.py (eco_4b769358fb3a4d4b820ce6db)
+2 passed in 24.50s
+== tests/test_m57_g30_carryover.py (eco_f988b7fab9a2405c8cf0cc63)
+2 passed in 22.21s
+== tests/test_m57_identity_bearer.py (eco_0cd13bd9c8c841f1b8ed7134)
+2 passed in 25.79s
+== tests/test_m57_legacy_formulation_frozen.py (eco_298415643727489e96c9ff14)
+3 passed in 26.23s
+== tests/test_m57_mpesa_callback_checks.py (eco_5b7f4dc9df454f1098e320b2)
+4 passed in 6.53s
+== tests/test_m57_packaging_release_import.py (eco_1332339b0eba467fa0775d8a)
+1 passed in 24.52s
+== tests/test_m57_paye_deductible_levies.py (eco_e2a2e44839ed46cc875c2e56)
+3 passed in 3.77s
+== tests/test_m57_recipe_bom_link.py (eco_1bea892dd87e47daad6f30ef)
+1 passed in 22.91s
+== tests/test_m57_reference_numbers.py (eco_e94c974129954a8182124438)
+22 passed in 6.56s
+== tests/test_m57_stock_movement_reversal.py (eco_2c2001bee68e44bab02d09f5)
+2 passed in 24.28s
+== tests/test_m57_stock_semantics.py (eco_3be2add07ad64dfea34d9af9)
+2 passed in 22.87s
+== tests/test_m57_supplier_price_revisions.py (eco_7af281a1731246e9b3da1638)
+2 passed in 36.27s
+== tests/test_m57_upload_allowlist.py (eco_42723ab23f6a4278aabf798d)
+23 passed in 0.94s
+
+## touched-module DB files (M48 runner copy pointed at the own container)
+[1/19] PASS             test_m03_master_duplicate_detection.py: 4 passed in 7.85s
+[2/19] PASS             test_m03_master_lifecycle.py: 5 passed, 1 warning in 6.81s
+[3/19] PASS             test_m03_master_referential_integrity.py: 2 passed, 1 warning in 6.99s
+[4/19] PASS             test_m03_master_stewardship.py: 23 passed in 8.09s
+[5/19] PASS             test_m05_s03_t002_transaction_integrity_db.py: 7 passed, 11 warnings in 10.45s
+[6/19] PASS             test_m05_s03_t003_stock_concurrency_db.py: 5 passed, 12 warnings in 8.81s
+[7/19] PASS             test_m19_s02_t002_company_isolation.py: 1 passed, 75 warnings in 30.19s
+[8/19] PASS             test_m20_v03_acceptance.py: 20 passed, 75 warnings in 43.61s
+[9/19] PASS             test_m25_s02_t004_currency_rates.py: 8 passed in 6.51s
+[10/19] PASS             test_m34_s02_t002_bpa_price_breaks.py: 3 passed in 7.87s
+[11/19] PASS             test_m38_s05_supplier_portal_db.py: 1 passed, 75 warnings in 35.89s
+[12/19] PASS             test_m39_cbk_rates_db.py: 3 passed in 7.03s
+[13/19] PASS             test_m45_s01_t020_warehouse_export.py: 2 passed, 2 warnings in 12.44s
+[14/19] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 102 warnings in 42.10s
+[15/19] PASS             test_m48_s01_t014_scan_flows.py: 3 passed, 77 warnings in 33.60s
+[16/19] PASS             test_m52_fk_indexes_after_tenancy.py: 2 passed in 1.70s
+[17/19] PASS             test_m52_rf_se4_populated_downgrade.py: 1 passed in 127.32s (0:02:07)
+[18/19] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 89 warnings in 30.92s
+[19/19] PASS             test_m52_s01_t017_tenancy_db.py: 45 passed, 83 warnings in 216.30s (0:03:36)
+TOTAL files=19 PASS=19
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2402 passed, 983 skipped, 20137 warnings in 217.73s (0:03:37)
+
+## migration 0106 roundtrip on the template
+alembic downgrade 20261214_0105 -> sync_change_events gone, 0 sync_* functions; alembic upgrade head -> company FK ON DELETE CASCADE (confdeltype c).
+
+First DB run: 2 failures (m03 duplicate detection, m19 company isolation): deleting a test company was blocked by the RESTRICT FK of sync_change_events.company_id; fixed (feed rows are derived data: ON DELETE CASCADE); the rerun above is all green. An earlier no-DB run flagged the M52 dynamic-SQL guard for the snapshot queries; they are static SQL now (rerun above: 0 failed).

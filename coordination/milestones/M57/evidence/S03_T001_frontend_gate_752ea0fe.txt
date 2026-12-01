@@ -1,0 +1,22 @@
+# M57 frontend gate owed by the previous run (eslint + next build were never run), on origin/main 752ea0fe
+Run 2026-12-01 in the M57 worktree (npm ci from package-lock.json; own dist dir .next-m57d, deleted after; next-env.d.ts/tsconfig.json
+build edits restored). S03.T001 is backend-only, so this is the gate of 752ea0fe's frontend tree.
+
+## npx tsc --noEmit
+tsc exit=0
+
+## npx eslint .
+✖ 70 problems (0 errors, 70 warnings)
+eslint exit=0
+(the 70 warnings are pre-existing: unused variables, react-hooks/exhaustive-deps, unused eslint-disable directives; no errors, nothing to fix)
+
+## node --test tests/unit/i18n.test.mjs
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+i18n exit=0
+
+## NEXT_DIST_DIR=.next-m57d npx next build
+✓ Compiled successfully in 42s
+✓ Generating static pages using 15 workers (787/787) in 10.3s
+build exit=0

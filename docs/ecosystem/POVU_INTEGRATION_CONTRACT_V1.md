@@ -60,6 +60,14 @@ Server-side RBAC and company isolation apply to every endpoint; desktop apps hol
 6. Deactivation and deletion are `tombstone` events. Nothing is hard-deleted from a client without one.
 7. A disconnected client keeps its local queue and cache (bounded, protected) and cannot change ERP data until it reconnects.
 
+**ERP implementation (M57.S03.T001).** Service account with scope `feed.read`, own company only:
+- `GET /api/v1/sync/feed?cursor=<opaque>&limit=<1..1000, default 500>` -> `change_feed_page`. No cursor = from the beginning (only valid while nothing has been pruned; first load should use a snapshot). Apply events in `sequence` order, store `next_cursor` after applying; `has_more` = read again.
+- `POST /api/v1/sync/snapshots` -> `snapshot_manifest` (201): consistent as of `as_of_sequence`, open for 60 minutes (`expires_at`).
+- `GET /api/v1/sync/snapshots/{snapshot_id}/{entity}?page=1..pages` -> `{snapshot_id, as_of_sequence, entity, page, events: [change_event upserts]}`, 500 records per page, ordered by record id. After the last page follow the feed from `resume_cursor`.
+- Errors use the `error` envelope: `cursor_expired` (410: cursor before pruned history, cursor past the end e.g. after a restore, or snapshot expired -> take a snapshot), `validation_failed` (422: malformed cursor, another company's cursor, unknown entity), 401/403 for token or scope.
+- Entities published: `product`, `material`, `packaging_item` (a material of type PACKAGING; a type change tombstones the old entity), `supplier`, `supplier_price`, `warehouse`, `fx_rate`. `data` is a published projection (no bank, M-Pesa, tax or contact data, no costs or selling prices); `record_id` is the ERP UUID, `data.code`/`data.sku` the ERP code. `version` counts the record's published changes (1, 2, ...). `stock_balance`, `bom`, `recipe` are not in the feed yet.
+- Capture is a database trigger in the writer's transaction (every writer); numbering happens when the feed is read, in commit-visibility order, gap-free per company. Superseded events older than 30 days are pruned; the latest event of every record (also tombstones) is kept.
+
 ## 6. Integration milestone entry criteria
 
 | Gate | Entry criterion | State 2026-11-30 |
@@ -67,8 +75,8 @@ Server-side RBAC and company isolation apply to every endpoint; desktop apps hol
 | E0 Stabilization | M57.S01 confirmed defects closed (BOM governance, artwork RBAC, M-Pesa, allocation journal, payroll D1/D3, audit seal, references, worker split; stock reversal after G30) | in progress: see TASKS.md M57.S01 |
 | E1 Contract | v1 released with hash, self-test green | **met** (this release) |
 | E2 Specialist pins | FormuLab ECO-03.001 and PackLab PL-0507 record the pinned version/hash and their conflict review | waiting on specialists |
-| E3 Identity | standards-based IdP, PKCE desktop flow, service accounts (M57.S03.T003) | not started |
-| E4 Feed + commands live | M57.S03.T001/T002 with DB tests (replay, gaps, expiry, idempotency, version conflict, company isolation) | not started |
+| E3 Identity | standards-based IdP, PKCE desktop flow, service accounts (M57.S03.T003) | done with a mock IdP (S03.T003); real company IdP acceptance open |
+| E4 Feed + commands live | M57.S03.T001/T002 with DB tests (replay, gaps, expiry, idempotency, version conflict, company isolation) | feed + snapshots done (S03.T001, mock clients); commands S03.T002 open |
 | E5 Release imports | M57.S03.T005/T006 against real specialist servers (not mocks) | blocked by E2 and the specialist servers (FormuLab ECO-02, PackLab PL-0502..0506) |
 | E6 Three-app acceptance | M57.S04.T001 | blocked by E5 |
 
