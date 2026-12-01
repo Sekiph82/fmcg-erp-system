@@ -15,7 +15,8 @@ def test_shif_is_2_75_percent_with_a_300_minimum():
 def test_nssf_feb_2025_tiers():
     assert nssf_split(D("50000"), (2025, 3)) == (D("480.00"), D("2520.00"))   # 6 % of 8,000 + 6 % of 42,000 = 3,000
     assert nssf_split(D("72000"), (2025, 2)) == (D("480.00"), D("3840.00"))   # UEL: 480 + 3,840 = 4,320
-    assert sum(nssf_split(D("500000"), (2026, 11))) == D("4320.00")           # capped at the UEL
+    assert sum(nssf_split(D("500000"), (2026, 1))) == D("4320.00")            # capped at the UEL (Year 3 ends 31 Jan 2026)
+    assert sum(nssf_split(D("500000"), (2026, 11))) == D("6480.00")           # M57 D2: Year 4 from Feb 2026 (9,000 / 108,000)
     assert nssf_split(D("5000"), (2025, 6)) == (D("300.00"), D("0.00"))       # below the LEL: tier I only
 
 

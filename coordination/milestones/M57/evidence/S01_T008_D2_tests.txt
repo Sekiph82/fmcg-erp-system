@@ -1,0 +1,22 @@
+# M57.S01.T008 D2 NSSF Year 4 (Feb 2026) tests
+
+## own/M57 DB files (ECO_DB=1, own disposable PostgreSQL 16 m57d-pg:37532, one DB per file from template m57d_tmpl)
+== tests/test_m57_paye_deductible_levies.py (eco_b8e154eff5374b6ab1856021)
+4 passed in 3.41s
+
+## touched-module DB files (M48 runner copy pointed at the own container)
+[1/7] PASS             test_m38_s04_ess_self_db.py: 1 passed, 104 warnings in 24.41s
+[2/7] PASS             test_m39_payroll_gl_db.py: 10 passed, 2 warnings in 7.78s
+[3/7] PASS             test_m39_screen_endpoints_db.py: 2 passed, 75 warnings in 23.33s
+[4/7] PASS             test_m40_review_fixes_db.py: 1 passed, 79 warnings in 21.89s
+[5/7] PASS             test_m40_s02_t001_approval_inbox_db.py: 6 passed, 93 warnings in 25.17s
+[6/7] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 102 warnings in 29.04s
+[7/7] PASS             test_m52_s01_t013_integrated_regression.py: 4 passed, 89 warnings in 29.16s
+TOTAL files=7 PASS=7
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+1 failed, 2403 passed, 985 skipped, 20137 warnings in 169.33s (0:02:49)
+
+The no-DB run above failed only test_m52_t019_payroll_ke_rules::test_nssf_feb_2025_tiers: it asserted the Year 3 cap (4,320) for November 2026, i.e. the D2 defect itself. Assertion corrected (Jan 2026 = 4,320; Nov 2026 = 6,480); rerun: tests/test_m52_t019_payroll_ke_rules.py + tests/test_m57_paye_deductible_levies.py 7 passed.
+
+Source of the statutory values: NSSF 'Notice to Employers - Year 4 (2026) NSSF Contribution Rates', in accordance with the Third Schedule of the NSSF Act (Cap 258), signed David Koross, Managing Trustee/CEO; published by the Government Advertising Agency: https://gaa.go.ke/sites/default/files/2026-02/Notice%20To%20Employers%20%E2%80%94%20Year%204%20%282026%29%20NSSF%20Contribution%20Rates%20.pdf (read 2026-12-01). Figures: LEL 9,000.00; employee max Tier I 540.00, employer 540.00; UEL 108,000.00; Tier II band 99,000.00; employee max Tier II 5,940.00, employer 5,940.00; maximum monthly per employee (both sides) 12,960.00; effective February 2026.

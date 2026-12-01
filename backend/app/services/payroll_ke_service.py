@@ -212,12 +212,17 @@ def _calc_nhif(gross: Decimal, tiers: List[KeNhifTier]) -> Decimal:
 # Dated statutory rules (employee side). Sources: Social Health Insurance Act 2023 (SHIF 2.75 % of gross, minimum
 # KES 300, in force from 1 Oct 2024, replacing NHIF); NSSF Act 2013 Tiers (Legal Notice, Feb 2025 rates: LEL KES 8,000,
 # UEL KES 72,000, 6 % employee and 6 % employer; the Feb 2024 year-1 rates were LEL 7,000 / UEL 36,000).
+# Year 4 from Feb 2026 (M57.S01.T008 D2): LEL KES 9,000, UEL KES 108,000, 6 % + 6 %, at most KES 540 Tier I + 5,940 Tier II
+# per side; source: NSSF "Notice to Employers - Year 4 (2026) NSSF Contribution Rates" (Third Schedule, NSSF Act Cap 258),
+# signed by the Managing Trustee/CEO, published by the Government Advertising Agency (gaa.go.ke, 2026-02). Year 4 is the
+# last phase of the Third Schedule: later changes come by Gazette Notice and must be added here as a new dated row.
 # Figures follow the NSSF/SHA/KRA published rate notices; re-verify against the current gazette before each tax year.
 SHIF_RATE, SHIF_MIN = D("0.0275"), D("300")
 SHIF_FROM = (2024, 10)
 SHIF_AHL_DEDUCTIBLE_FROM = (2024, 12)  # SHIF and AHL reduce taxable pay from the Dec 2024 payroll
 NSSF_RATE = D("0.06")
-NSSF_LIMITS = [((2025, 2), D("8000"), D("72000")), ((2024, 2), D("7000"), D("36000"))]  # newest first
+NSSF_LIMITS = [((2026, 2), D("9000"), D("108000")), ((2025, 2), D("8000"), D("72000")),
+               ((2024, 2), D("7000"), D("36000"))]  # newest first
 
 
 def calc_shif(gross: Decimal) -> Decimal:

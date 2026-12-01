@@ -22,6 +22,18 @@ def test_first_band_taxes_exactly_24000():
     assert svc._calc_paye(D("100000"), bands) == svc._calc_paye_builtin(D("100000")) == D("24783.35")
 
 
+def test_nssf_year4_limits_from_february_2026():
+    """D2: NSSF notice "Year 4 (2026) NSSF Contribution Rates" (Third Schedule, NSSF Act Cap 258): LEL 9,000, UEL 108,000,
+    6 %: employee Tier I at most 540, Tier II at most 5,940 (employer the same); Year 3 (8,000 / 72,000) until 31 Jan 2026."""
+    assert svc.nssf_split(D("120000"), (2026, 2)) == (D("540.00"), D("5940.00"))     # capped: 6,480 per side
+    assert svc.nssf_split(D("108000"), (2026, 12)) == (D("540.00"), D("5940.00"))
+    assert svc.nssf_split(D("50000"), (2026, 2)) == (D("540.00"), D("2460.00"))      # (50,000 - 9,000) x 6 %
+    assert svc.nssf_split(D("6000"), (2026, 2)) == (D("360.00"), D("0.00"))
+    assert svc.nssf_split(D("120000"), (2026, 1)) == (D("480.00"), D("3840.00"))     # Year 3 still in January 2026
+    emp = sum(svc.nssf_split(D("120000"), (2026, 2)), D("0"))
+    assert svc.employer_contributions(emp, D("0"))["NSSF (Employer)"] == 6480.0     # 12,960 a month together
+
+
 async def _calc(monkeypatch, year, month):
     async def none(*a, **k):
         return None
