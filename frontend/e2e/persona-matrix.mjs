@@ -486,7 +486,10 @@ function sameWord(locale, label, hint) {
 const shared = {
   file: (n) => path.join(RESULTS, n),
   read(n, d) { try { return JSON.parse(fs.readFileSync(this.file(n), "utf8")); } catch { return d; } },
-  write(n, v) { fs.mkdirSync(RESULTS, { recursive: true }); fs.writeFileSync(this.file(n), JSON.stringify(v)); },
+  write(n, v) {   // Windows can refuse an open while another worker or a scanner holds the file: retry briefly instead of losing the run
+    fs.mkdirSync(RESULTS, { recursive: true });
+    for (let i = 0; ; i++) { try { fs.writeFileSync(this.file(n), JSON.stringify(v)); return; } catch (e) { if (i >= 20) throw e; const t = Date.now() + 100 * (i + 1); while (Date.now() < t) { /* wait */ } } }
+  },
 };
 const IDS = shared.read("_ids.json", {});          // route pattern -> concrete id resolved from a parent list
 const SEEN = shared.read("_actions_seen.json", {}); // "screen|hint|viewport" -> true when an ALLOW persona saw the control
@@ -542,6 +545,13 @@ async function revealControl(page, scan, url) {
     async () => { const row = page.locator("main tbody tr, main [role=row]:not(:first-child), main [role=listitem], main li").first(); if (!(await row.count())) return false; const a = row.locator("a, button").first(); await ((await a.count()) ? a : row).click({ timeout: 3000 }); return true; },
     async () => { const b = page.locator("main button[aria-expanded=false]").first(); if (!(await b.count())) return false; await b.click({ timeout: 3000 }); return true; },
     async () => { const tabs = page.locator("main [role=tab][aria-selected=false]"); const n = Math.min(await tabs.count(), 4); for (let i = 0; i < n; i++) { await tabs.nth(i).click({ timeout: 3000 }).catch(() => {}); await sleep(500); const s = await scan(); if (s.enabled) return true; } return false; },
+    // a page that shows the control only after something is picked: the first option of each empty select, then the first clickable card
+    async () => { const sels = page.locator("main select"); const n = Math.min(await sels.count(), 3); let any = false;
+      for (let i = 0; i < n; i++) { const el = sels.nth(i); if (!(await el.isVisible().catch(() => false)) || (await el.inputValue().catch(() => "x"))) continue;
+        const v = await el.evaluate((e) => [...e.options].find((o) => o.value && !o.disabled)?.value || "").catch(() => ""); if (!v) continue;
+        await el.selectOption(v).catch(() => {}); any = true; await sleep(800); const s = await scan(); if (s.enabled) return true; }
+      return any; },
+    async () => { const card = page.locator("main div.cursor-pointer, main [role=button]:not(button)").first(); if (!(await card.count())) return false; await card.click({ timeout: 3000 }); return true; },
     // in-page tab bars built from plain buttons (no role=tab): a row of 2+ sibling buttons under one bar, e.g. the BOM page's Overview/Formula/Yield
     async () => { const tabs = page.locator("main div:has(> button + button) > button:not([aria-expanded])"); const n = Math.min(await tabs.count(), 8); const here = page.url(); for (let i = 0; i < n; i++) { await tabs.nth(i).click({ timeout: 3000 }).catch(() => {}); await sleep(500); if (page.url() !== here) { await page.goto(here, { waitUntil: "domcontentloaded" }).catch(() => {}); await settle(page); continue; } const s = await scan(); if (s.enabled) return true; await page.keyboard.press("Escape").catch(() => {}); } return false; },
   ];
@@ -571,6 +581,8 @@ const ROW_FLOW = {
   "page:/dashboard/marketing/trade-spend/[id]::trade_spend.approve": "VO-TS", "page:/dashboard/marketing/brand-spend/[id]::brand_spend.approve": "VO-BS",
   "page:/dashboard/marketing/influencers/[id]::influencers.create": "VO-IL",
   "page:/dashboard/payroll/runs/[id]::payroll_ke.create": "VO-PRC", "page:/dashboard/payroll/runs/[id]::payroll_ke.approve": "VO-PRA",
+  "nav:marketing#studio::campaigns.create": "VO-SC", "nav:marketing#studio::campaigns.approve": "VO-SA",
+  "nav:bom#substitutes::bom.approve": "VO-SUBP", "nav:bom#substitutes::quality.approve": "VO-SUBQ",
 };
 let FLOW_CELLS = null;
 function flowProof(pid, rowId, cellKey) {
@@ -583,7 +595,28 @@ function flowProof(pid, rowId, cellKey) {
   const c = FLOW_CELLS[`${flow}|${cellKey}`] || { status: "NOT_RUN" }; return { ...c, flow, title: c.flow || "" };
 }
 
+// controls that appear only after a known click on their screen (reviewed in gate/rerun_blocked/README.md): url override and labels to click first
+const ROW_OPEN = {
+  "nav:quality::quality.view|quality.view_all|quality.gate_configure": { url: "/dashboard/quality?tab=gates" },
+  "nav:quality::quality.view_all|quality.gate_configure": { url: "/dashboard/quality?tab=gates" },
+  "nav:quality::quality.gate_configure": { url: "/dashboard/quality?tab=gates" },
+  "nav:sales#quotes::esign.view": { rowClick: ["M52-Q-0001", "Share"] }, "nav:sales#quotes::esign.request": { rowClick: ["M52-Q-0001", "Share"] },
+  "nav:sales#quotes::esign.cancel": { rowClick: ["M52-Q-0001", "Share"] },
+  "nav:documents#esign::esign.request": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.cancel": { clicks: ["DocuSign / Adobe Sign"] },
+  "nav:documents#esign::esign.view": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.admin": { clicks: ["DocuSign / Adobe Sign"] },
+};
+async function openRow(page, rowId, locale) {   // reads only: writes are aborted while the opening clicks run
+  const o = ROW_OPEN[rowId.replace(/^[^|]+\|/, "")]; if (!o || (!o.clicks && !o.rowClick)) return;
+  const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
+  await page.route(`${API}/**`, guard);
+  try {
+    if (o.rowClick) { const row = page.locator("main tr, main li, main [role=row]").filter({ hasText: o.rowClick[0] }).first(); await row.locator("button, a").filter({ hasText: tr(locale, o.rowClick[1]) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
+    for (const l of o.clicks || []) { await page.locator("main button, main [role=tab], main a").filter({ hasText: tr(locale, l) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
+  } finally { await page.unroute(`${API}/**`, guard).catch(() => {}); }
+}
+
 async function actionRow(page, pid, r, url, locale, vpName) {
+  { const o = ROW_OPEN[r.id.replace(/^[^|]+\|/, "")]; if (o?.url) url = o.url; }
   const t0 = Date.now(); const hint = r.controls?.find((c) => c.hint)?.hint; const probe = r.controls?.find((c) => c.probe)?.probe;
   const base = (st, why, extra = {}) => ({ status: st, why: why ? [why] : [], ms: Date.now() - t0, ...extra });
   if (r.expect === "CHECK") return base("BLOCKED", "permission is a runtime expression");
@@ -591,12 +624,13 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   if (!hint) return base("BLOCKED", "no label, data-testid or API probe next to the guard in source (listed in MATRIX.md: action guards without label)");
   const screenKey = `${r.screen}|${hint}`;   // a label seen on desktop counts for mobile too
   if (page.url().replace(BASE, "") !== url || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { /* the exact screen, tab included: a row run on its own must not inherit another tab of the same page */ try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page, 15000); } catch { /* checked below */ } }
+  await openRow(page, r.id, locale);
   const isTid = hint.startsWith("testid:");
   const label = isTid ? hint.slice(7) : tr(locale, hint);
-  const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("main").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
+  const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("main, [role=dialog], [aria-modal=true]").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
   const scan = async () => {
     // a control whose whole text is the label wins over one that only contains it (sw "Usimamizi" is also the start of 50 "Usimamizi wa ..." labels)
-    const exact = isTid ? null : page.locator("main").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`) });
+    const exact = isTid ? null : page.locator("main, [role=dialog], [aria-modal=true]").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`) });
     const loc = exact && (await exact.count()) ? exact : mkLoc(); const n = await loc.count(); let visible = 0, enabled = 0, firstEnabled = null;
     for (let i = 0; i < Math.min(n, 8); i++) {
       const el = loc.nth(i);
@@ -610,6 +644,17 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   let s = await scan();
   if (r.expect === "ALLOW") {
     if (!s.enabled) { const rv = await revealControl(page, scan, url); if (rv) s = rv; }
+    if (!s.enabled && s.visible) {   // a control disabled until its form is filled: fill the empty inputs with synthetic values (nothing is sent: writes are aborted)
+      const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
+      await page.route(`${API}/**`, guard);
+      try {
+        const ins = page.locator("main input:visible, main textarea:visible"); const n = Math.min(await ins.count(), 12);
+        for (let i = 0; i < n; i++) { const el = ins.nth(i); const t = (await el.getAttribute("type")) || "text"; if (await el.inputValue().catch(() => "x")) continue;
+          if (["checkbox", "radio", "file", "hidden", "submit", "button", "search"].includes(t)) continue;
+          await el.fill(t === "date" ? new Date().toISOString().slice(0, 10) : t === "number" ? "1" : t === "datetime-local" ? new Date().toISOString().slice(0, 16) : "M52 synthetic reason").catch(() => {}); }
+        await sleep(400); s = await scan();
+      } finally { await page.unroute(`${API}/**`, guard).catch(() => {}); }
+    }
     if (!s.enabled) return base("BLOCKED", s.visible ? "label found but disabled even after opening a row, a panel and the tabs (the page needs data the seed lacks)" : `label "${label}" not found on the screen after opening the first row, a panel and each tab (the seed lacks the record that shows it, or the hint is a heading)`);
     SEEN[screenKey] = true;
     // a control whose effect a scripted flow proved for THIS persona in this locale and viewport (m52-actions.mjs, gate/actions): its cell is that flow's result

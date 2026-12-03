@@ -1,0 +1,11 @@
+{"flow":"VO-SC@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SA@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@owner|desktop.en","status":"FAIL","reason":"POST /api/v1/materials answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detail\":{\"error\":\"forbidden\",\"detail\":\"Permission 'materials.c"}
+{"flow":"VO-SUBQ@owner|desktop.en","status":"FAIL","reason":"POST /api/v1/materials answered 403: {\"error\":\"forbidden\",\"code\":\"forbidden\",\"detail\":{\"error\":\"forbidden\",\"detail\":\"Permission 'materials.c"}
+{"flow":"VO-SC@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SA@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@admin|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitute-groups answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/v1/b"}
+{"flow":"VO-SUBP@coo|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitute-groups answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/v1/b"}
+{"flow":"VO-SUBQ@coo|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitute-groups answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/v1/b"}
+{"flow":"VO-SUBQ@ceo|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitute-groups answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/v1/b"}
+TOTAL {"PASS":682,"FAIL":6,"BLOCKED":6}

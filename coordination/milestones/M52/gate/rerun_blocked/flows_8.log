@@ -1,0 +1,109 @@
+{"flow":"VO-SC@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SA@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SC@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SA@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SA@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SA@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SC@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SA@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SA@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SA@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SC@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SA@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SA@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SA@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SC@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SA@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SA@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@brand_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SC@brand_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@brand_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@brand_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SC@brand_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@brand_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@digital_marketing_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SC@digital_marketing_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@digital_marketing_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@digital_marketing_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SC@digital_marketing_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@digital_marketing_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@marketing_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SC@marketing_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@marketing_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@marketing_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SC@marketing_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@marketing_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@trade_marketing_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SC@trade_marketing_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@trade_marketing_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SC@trade_marketing_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SC@trade_marketing_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SC@trade_marketing_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@admin|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@admin|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@admin|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@admin|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@admin|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@production_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@production_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@production_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@production_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBP@production_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBP@production_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBP@quality_manager|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@quality_manager|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/f9b88ee6-3cb0-41d1-9b03-b327b9486e6b/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBP@quality_manager|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@quality_manager|desktop.sw","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/0dfef3a7-115e-4397-ab47-041a30d7e01e/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBP@quality_manager|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@quality_manager|desktop.tr","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/5e45c471-871d-4f0c-b28a-d266566ff34f/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBP@quality_manager|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@quality_manager|mobile.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/194fa00c-47c0-4154-8d1e-9129f07dce89/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBP@quality_manager|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@quality_manager|mobile.sw","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/54dee6dd-7ca5-49d0-b434-5dc4e681ec6b/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBP@quality_manager|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@quality_manager|mobile.tr","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/6d60a702-2af0-413a-8902-2a950ea2ce5b/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBQ@ceo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@factory_manager|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/293a3ae0-cc79-4560-9561-735b683a4adf/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBQ@factory_manager|desktop.sw","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/f6952837-587f-46c7-be09-ca9445e7f97d/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBQ@factory_manager|desktop.tr","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/19c4df5c-5096-4540-875a-bc4b2d52d513/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBQ@factory_manager|mobile.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/5cb1ecbb-f83e-48c9-a231-b8792c8f1754/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBQ@factory_manager|mobile.sw","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/fc9d3d11-9851-47a4-943d-ecda1e3bd4a3/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+{"flow":"VO-SUBQ@factory_manager|mobile.tr","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests/d5fc85bc-b77e-4053-98fe-e8fffbda6266/quality-decision answered 403: {\"error\":\"forbidden\",\"code\":\"forb"}
+TOTAL {"PASS":774,"FAIL":12,"BLOCKED":6}

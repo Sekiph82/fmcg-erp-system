@@ -38,7 +38,7 @@
    "username": "m52_owner",
    "email": "owner@povu-demo.example.com",
    "description": "Full system access — owner/executive",
-   "permission_count": 483,
+   "permission_count": 484,
    "feature_flags_unlinked": {
     "field_app": true,
     "my_hr": false,

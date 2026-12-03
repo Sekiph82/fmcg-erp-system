@@ -1,0 +1,19 @@
+{"flow":"VO-SUBQ@ceo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":774,"BLOCKED":6}

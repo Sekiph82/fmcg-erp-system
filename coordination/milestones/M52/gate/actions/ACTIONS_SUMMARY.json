@@ -1,17 +1,23 @@
 {
  "mode": "actions",
- "at": "2026-12-01T00:55:40.283Z",
+ "at": "2026-12-03T08:40:42.501Z",
  "viewports": {
+  "desktop": {
+   "width": 1440,
+   "height": 900
+  },
   "mobile": {
    "width": 390,
    "height": 844
   }
  },
  "locales": [
+  "en",
+  "sw",
   "tr"
  ],
  "cell_status": {
-  "PASS": 678,
+  "PASS": 774,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -107,6 +113,22 @@
   "VO-BAI@owner",
   "VO-BAI@coo",
   "VO-BAI@admin",
+  "VO-SC@owner",
+  "VO-SC@cmo",
+  "VO-SC@brand_manager",
+  "VO-SC@digital_marketing_manager",
+  "VO-SC@marketing_manager",
+  "VO-SC@trade_marketing_manager",
+  "VO-SA@owner",
+  "VO-SA@cmo",
+  "VO-SUBP@admin",
+  "VO-SUBP@coo",
+  "VO-SUBP@production_manager",
+  "VO-SUBP@quality_manager",
+  "VO-SUBP@owner",
+  "VO-SUBQ@ceo",
+  "VO-SUBQ@coo",
+  "VO-SUBQ@owner",
   "VO-MP@owner",
   "VO-MP@coo",
   "VO-MP@factory_manager",

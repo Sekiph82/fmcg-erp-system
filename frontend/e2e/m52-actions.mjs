@@ -394,6 +394,13 @@ class Run {
         const hit = arr.find((it) => JSON.stringify(it).toLowerCase().includes(this.x(c).toLowerCase()));
         if (!hit?.id) throw new Error(`apiFind ${a}: nothing in GET ${this.x(b)} contains "${this.x(c)}"`); this.kept[a] = hit.id; this.L(`found ${a} "${this.x(c)}" in GET ${this.x(b)}`); return;
       }
+      case "rowFill": {   // fill field b (label or placeholder) inside the row/card that holds marker a with value c
+        const rx = new RegExp(esc(this.x(a)), "i");
+        const row = p.locator("tr, li, [role=row], article, div").filter({ hasText: rx }).filter({ has: p.locator("input, textarea") }).last();
+        await row.waitFor({ state: "visible", timeout: 12000 }).catch(() => {});
+        const el = await this.field(b, row); if (!el) throw new Error(`field "${b}" not found in the row "${this.x(a)}"`);
+        await this.setValue(el, c); this.L(`fill "${b}" in the row "${this.x(a)}" = ${this.x(c)}`); return;
+      }
       case "rowLacks": {   // the row that holds marker a is listed and has NO control b (a right the backend withholds for this record)
         const rx = new RegExp(esc(this.x(a)), "i");
         const row = p.locator("tr, li, [role=row], article").filter({ hasText: rx }).last();
@@ -790,6 +797,30 @@ flow("VO-BAI", "mfg", "BOM AI review run from the BOM page; its recommendations 
   ["api", "GET", "/api/v1/bom/{k:bom}/ai-recommendations", { status: 200 }],
 ], { personas: ["owner", "coo", "admin"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM for AI" }],
   ["api", "POST", "/api/v1/bom/{k:bom}/lines", { status: 201, body: { line_no: 1, item_name: "M52 {u} SLES", required_qty: 120 } }]] });
+flow("VO-SC", "mkt", "Campaign created in the campaign studio", [
+  ["goto", "/dashboard/marketing?tab=studio"], ["fill", "Campaign code", "M52-STU-{u}"], ["fill", "Campaign name", "M52 {u} POVU studio campaign"],
+  ["fill", "Start date", "{yr}-{mo}-01"], ["fill", "End date", "{yr}-{mo}-28"], ["submit", "Create campaign", { expect: "POST /api/v1/marketing/campaigns" }],
+  ["readback", { contains: "M52-STU-{u}" }],
+], { personas: ["owner", "cmo", "brand_manager", "digital_marketing_manager", "marketing_manager", "trade_marketing_manager"] });
+flow("VO-SA", "mkt", "Campaign approved in the campaign studio", [
+  ["goto", "/dashboard/marketing?tab=studio"], ["select", "Campaign", "{k:cmp}"], ["act", "Approve campaign", { expect: "POST /api/v1/marketing/campaigns/[^/]+/approve" }],
+  ["api", "GET", "/api/v1/marketing/campaigns/{k:cmp}", { contains: "APPROVED" }],
+], { personas: ["owner", "cmo"], setup: [["apiKeep", "cmp", "POST /api/v1/marketing/campaigns", { campaign_code: "M52-STA-{u}", campaign_name: "M52 {u} POVU campaign to approve", campaign_type: "DIGITAL", start_date: "{yr}-{mo}-01", end_date: "{yr}-{mo}-28" }]] });
+const SUB_SETUP = [["apiKeep", "m1", "POST /api/v1/materials", { code: "M52-SA-{u}", name: "M52 {u} POVU SLES 70%", material_type: "RAW" }],
+  ["apiKeep", "m2", "POST /api/v1/materials", { code: "M52-SB-{u}", name: "M52 {u} POVU LABSA 96%", material_type: "RAW" }],
+  ["apiKeep", "grp", "POST /api/v1/bom/substitute-groups", { group_name: "M52 {u} POVU surfactants", policy: "BOTH_REQUIRED" }],
+  ["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU dish soap BOM" }],
+  ["apiKeep", "line", "POST /api/v1/bom/{k:bom}/lines", { line_no: 1, item_type: "MATERIAL", item_id: "{k:m1}", item_name: "M52 {u} POVU SLES 70%", required_qty: 100, required_uom: "KG", substitute_group_id: "{k:grp}", substitution_policy: "BOTH_REQUIRED" }],
+  ["apiKeep", "sub", "POST /api/v1/bom/substitutes", { group_id: "{k:grp}", item_type: "MATERIAL", item_id: "{k:m2}", item_name: "M52 {u} POVU LABSA 96%" }],
+  ["apiKeep", "req", "POST /api/v1/bom/substitution-requests", { bom_id: "{k:bom}", bom_line_id: "{k:line}", substitute_id: "{k:sub}", target_qty: 100, context_reference: "M52-SUB-{u}", reason: "M52 synthetic SLES shortage" }]];
+const SUB_STEPS = (role) => [["goto", "/dashboard/bom?tab=substitutes"], ["rowFill", "M52-SUB-{u}", "Decision reason (required)", "M52 {u} checked, quality equivalent"],
+  ["clickRow", "M52-SUB-{u}", role === "planner" ? "Planner approve" : "Quality approve", { expect: `POST /api/v1/bom/substitution-requests/[^/]+/${role}-decision` }],
+  ["api", "GET", "/api/v1/bom/substitution-requests", { contains: "M52 {u} checked, quality equivalent" }]];
+// the requester may not decide their own request: the owner's variant is set up by the COO (holds materials and BOM create)
+flow("VO-SUBP", "mfg", "Substitution request approved by the planner (four eyes: not by its requester)", SUB_STEPS("planner"), { personas: ["admin", "coo", "production_manager", "quality_manager"], setup: SUB_SETUP });
+flow("VO-SUBP", "mfg", "Substitution request approved by the planner (four eyes: not by its requester)", SUB_STEPS("planner"), { personas: ["owner"], setup: SUB_SETUP, setupAs: "coo" });
+flow("VO-SUBQ", "mfg", "Substitution request approved by quality (four eyes: not by its requester)", SUB_STEPS("quality"), { personas: ["ceo", "coo"], setup: SUB_SETUP });   // quality/factory managers hold quality.approve_own_scope only: the API needs the plain right, so the button is hidden for them
+flow("VO-SUBQ", "mfg", "Substitution request approved by quality (four eyes: not by its requester)", SUB_STEPS("quality"), { personas: ["owner"], setup: SUB_SETUP, setupAs: "coo" });
 flow("VO-MP", "mfg", "Maintenance predictions generated; the list answers", [
   ["goto", "/dashboard/maintenance?tab=predictive"], ["act", "Generate Predictions", { expect: "POST /api/v1/maintenance/predictions/generate" }],
   ["api", "GET", "/api/v1/maintenance/predictions", { status: 200 }],
@@ -900,7 +931,7 @@ async function runFlow(page, env, flow, vpName, locale, setupPage = null) {
     if (flow.setup) {   // same marker {u}, kept ids handed to the acting persona
       const sr = new Run(setupPage || page, env, flow, vpName, locale); sr.u = run.u;
       for (const st of flow.setup) await sr.step(st);
-      Object.assign(run.kept, sr.kept); run.log.push(...sr.log.map((l) => `setup (m52_owner): ${l}`));
+      Object.assign(run.kept, sr.kept); run.log.push(...sr.log.map((l) => `setup (m52_${flow.setupAs || "owner"}): ${l}`));
     }
     for (let i = 0; i < flow.steps.length; i++) {
       const st = flow.steps[i];
@@ -926,23 +957,24 @@ async function actionsJob(browser, env, persona, vpName, locale, flows, out) {
   await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
   if (flows.some((f) => f.geo)) { await ctx.grantPermissions(["geolocation"]).catch(() => {}); await ctx.setGeolocation({ latitude: -1.286389, longitude: 36.817223 }).catch(() => {}); }
   let page = await ctx.newPage(); page.setDefaultTimeout(20000);
-  let ownerCtx = null, ownerPage = null;
+  const setupCtx = {}, setupPage = {};   // one session per setup persona per job (owner unless the flow names setupAs)
   let lg = await env.login(page, spec); if (!lg.ok) { await sleep(3000); lg = await env.login(page, spec); }
   for (const f of flows) {
     const key = `${f.id}|${vpName}.${locale}`;
     if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note, persona, flow: f.title }; continue; }
     const p2 = await ctx.newPage(); p2.setDefaultTimeout(20000);
     let r;
-    if (f.setup && persona !== "owner" && !ownerPage) {   // one owner session per job for the setup steps
-      ownerCtx = await browser.newContext(); ownerPage = await ownerCtx.newPage(); const lo = await env.login(ownerPage, personaSpec("owner"));
-      if (!lo.ok) { out[key] = { status: "BLOCKED", reason: "setup login (m52_owner) failed: " + lo.note, persona, flow: f.title }; ownerPage = null; continue; }
+    const sp = f.setupAs || "owner";
+    if (f.setup && persona !== sp && !setupPage[sp]) {
+      setupCtx[sp] = await browser.newContext(); setupPage[sp] = await setupCtx[sp].newPage(); const lo = await env.login(setupPage[sp], personaSpec(sp));
+      if (!lo.ok) { out[key] = { status: "BLOCKED", reason: `setup login (m52_${sp}) failed: ` + lo.note, persona, flow: f.title }; setupPage[sp] = null; continue; }
     }
-    try { r = await runFlow(p2, env, f, vpName, locale, f.setup && persona !== "owner" ? ownerPage : null); } catch (e) { r = { status: "FAIL", reason: "driver exception: " + String(e.message).slice(0, 200), run: { log: [], mut: [], shots: {} }, col: { whitelisted: [], tolerated: [] }, ms: 0 }; }
+    try { r = await runFlow(p2, env, f, vpName, locale, f.setup && persona !== sp ? setupPage[sp] : null); } catch (e) { r = { status: "FAIL", reason: "driver exception: " + String(e.message).slice(0, 200), run: { log: [], mut: [], shots: {} }, col: { whitelisted: [], tolerated: [] }, ms: 0 }; }
     out[key] = { status: r.status, reason: r.reason, persona, flow: f.title, ms: r.ms, click_log: r.run.log, xhr: r.run.mut, whitelisted_4xx: r.col.whitelisted, tolerated: r.col.tolerated, readback: r.run.readbackInfo || null, shots: r.run.shots, notes: r.run.notes };
     console.log(JSON.stringify({ flow: key, status: r.status, reason: r.reason.slice(0, 140) }));
     await p2.close().catch(() => {});
   }
-  await ctx.close().catch(() => {}); if (ownerCtx) await ownerCtx.close().catch(() => {});
+  await ctx.close().catch(() => {}); for (const c of Object.values(setupCtx)) await c.close().catch(() => {});
 }
 
 const CAT_NAMES = { crm: "4.1 Core CRM", comm: "4.2 Sales / communication", auto: "4.3 Sales automation", ads: "4.4 Advertising", audience: "4.5 Audience", social: "4.6 Social", mkt: "4.7 Marketing", svc: "4.8 Service", data: "4.9 Data / integration", ai: "4.10 AI", fin: "4.11 CPQ / finance", cms: "4.12 CMS", mfg: "4.13 Manufacturing", stock: "4.14 Stock / warehouse", quality: "4.15 Quality", proc: "4.16 Procurement", log: "4.17 Logistics / field", hr: "4.18 HR / payroll", loc: "4.19 Localization / mobile", sec: "4.20 Security" };

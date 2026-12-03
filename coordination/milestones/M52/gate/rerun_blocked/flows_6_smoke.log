@@ -1,0 +1,7 @@
+{"flow":"VO-SUBP@admin|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/"}
+{"flow":"VO-SUBP@coo|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/"}
+{"flow":"VO-SUBQ@coo|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/"}
+{"flow":"VO-SUBP@owner|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/"}
+{"flow":"VO-SUBQ@owner|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/"}
+{"flow":"VO-SUBQ@ceo|desktop.en","status":"FAIL","reason":"POST /api/v1/bom/substitution-requests answered 500: {\"error\":\"internal_server_error\",\"detail\":\"An unexpected error occurred.\",\"path\":\"/api/"}
+TOTAL {"PASS":682,"FAIL":6,"BLOCKED":6}

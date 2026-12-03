@@ -141,7 +141,7 @@ async def create_request(db: AsyncSession, body, actor: User) -> BOMSubstitution
     )
     db.add(request)
     await db.flush()
-    await db.refresh(request)
+    await db.refresh(request, ["decisions", "substitute"])   # the response lists both: load them here (a lazy load while serialising answered 500)
     await audit_crud.log_event(
         db,
         event_type="BOM_SUBSTITUTION_REQUESTED",

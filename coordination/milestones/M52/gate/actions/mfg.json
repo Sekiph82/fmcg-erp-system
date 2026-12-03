@@ -1,6 +1,6 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-12-01T00:55:40.272Z",
+ "updated": "2026-12-03T08:40:42.456Z",
  "cells": {
   "VO-RD@admin|desktop.en": {
    "status": "PASS",
@@ -173,6 +173,37 @@
    "shots": {
     "before": "shots/VO-MP_admin/desktop-en-before.jpg",
     "after": "shots/VO-MP_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4618,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 9f477fd8-a073-4fe5-aae1-85b7daef31c0",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 4a75a22f-2829-4258-9284-7c85029b32cf",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 93e6786d-7a9a-4ed4-8d60-48e8c6d61ad1",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id b82c60fb-534b-468a-8b49-2366f1391827",
+    "setup (m52_owner): 5. API POST /api/v1/bom/b82c60fb-534b-468a-8b49-2366f1391827/lines -> id 08da06e4-23dc-4167-a523-2cd798c2374b",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 9647b33d-e49d-4dc8-a9fc-ccc650118828",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 903df044-fb76-4de5-b9d9-11ecd1ecf0a9",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9rf00ed\" = M52 9rf00ed checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9rf00ed\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9rf00ed checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/903df044-fb76-4de5-b9d9-11ecd1ecf0a9/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_admin/desktop-en-before.jpg",
+    "after": "shots/VO-SUBP_admin/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -350,6 +381,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 5104,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 1988e612-cddb-4a30-9ff3-1ce527df6bd1",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 211efed4-d5be-4ee0-81fe-43362b73aa55",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id cf391d18-d9c9-4bcd-a628-b2ad7e9b2195",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 75c296bc-362d-4f47-ba6a-17baf76b7494",
+    "setup (m52_owner): 5. API POST /api/v1/bom/75c296bc-362d-4f47-ba6a-17baf76b7494/lines -> id bd0b2b6e-e4c9-48a1-8a08-25d56b7acc20",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id a540073a-03a2-4a84-ac0f-20bf3165838c",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 4a17ba36-2581-4e4d-a67e-eb9ecfb84be4",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9rmsyqt\" = M52 9rmsyqt checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9rmsyqt\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9rmsyqt checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/4a17ba36-2581-4e4d-a67e-eb9ecfb84be4/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBP_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RD@admin|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -521,6 +583,37 @@
    "shots": {
     "before": "shots/VO-MP_admin/desktop-tr-before.jpg",
     "after": "shots/VO-MP_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3722,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id d2b257a2-2197-490d-a5b3-3809b5483fde",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 9e36d381-fb94-4101-9954-d35ac025c27c",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 961d9788-c0ba-4fc8-ae3c-86971a0605bb",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id cdd1e609-f320-4655-863b-eee77b738a02",
+    "setup (m52_owner): 5. API POST /api/v1/bom/cdd1e609-f320-4655-863b-eee77b738a02/lines -> id f4e402cf-63a8-462f-ad83-0d2f71490f6b",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 6d679ae0-4f94-4ff8-b72c-6cb47b19f880",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id d91e1cec-6906-4856-917b-53c4e96a3a1c",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9ruyk24\" = M52 9ruyk24 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9ruyk24\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9ruyk24 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/d91e1cec-6906-4856-917b-53c4e96a3a1c/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBP_admin/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -698,6 +791,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3898,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 6ac0a72e-8937-46bd-bec9-1f9523e25e61",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 02a04d09-bfd6-4f90-a9ef-bba2ed8d8f3c",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 6da9f1aa-9f8d-4115-b527-5aea61db0d1a",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 949aa274-e407-42e8-a2dc-452c09fb5642",
+    "setup (m52_owner): 5. API POST /api/v1/bom/949aa274-e407-42e8-a2dc-452c09fb5642/lines -> id 61e1c8a4-bfee-4a39-b370-a6f820f60737",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 92e50075-327e-49ac-ae03-4378803be941",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 025bf102-0695-4e08-bce0-ac2a642dc5f9",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9s1rjsj\" = M52 9s1rjsj checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9s1rjsj\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9s1rjsj checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/025bf102-0695-4e08-bce0-ac2a642dc5f9/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_admin/mobile-en-before.jpg",
+    "after": "shots/VO-SUBP_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RD@admin|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -869,6 +993,37 @@
    "shots": {
     "before": "shots/VO-MP_admin/mobile-sw-before.jpg",
     "after": "shots/VO-MP_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3919,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id ecd478c4-2b92-4ae5-be3d-3a6e1bb904f2",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 53697f69-a155-4dcf-bd2f-eca1bd6118d2",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 28561fc7-f047-4a7d-9993-c8109a0543af",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 90044aa0-a77c-4e98-b1e8-2e6c4a4206ce",
+    "setup (m52_owner): 5. API POST /api/v1/bom/90044aa0-a77c-4e98-b1e8-2e6c4a4206ce/lines -> id d013d5e8-629f-4dae-8da0-84cc7a16ae25",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 74b4713c-86be-4f89-894e-24e8617da21e",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 1c4b8cab-291e-49ad-93a9-57aeaf717f6b",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9s8xbni\" = M52 9s8xbni checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9s8xbni\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9s8xbni checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/1c4b8cab-291e-49ad-93a9-57aeaf717f6b/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBP_admin/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -1046,6 +1201,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3717,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 380692b2-47a7-459e-ad9f-6c248071ef74",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 565b824e-b140-449e-863a-6ac21d094df5",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 223318e3-397a-4c7a-830e-ef21af0c0f0e",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 17419034-0abc-4759-b368-a620a23014f3",
+    "setup (m52_owner): 5. API POST /api/v1/bom/17419034-0abc-4759-b368-a620a23014f3/lines -> id be7e606a-b202-4a59-9574-252ea769931a",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id bfadadce-518e-45ce-9523-e5bc7c7838d5",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 076e2900-0ef1-4713-a45c-e1b70e6593b5",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9sg3p7a\" = M52 9sg3p7a checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9sg3p7a\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9sg3p7a checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/076e2900-0ef1-4713-a45c-e1b70e6593b5/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBP_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@ceo|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -1092,6 +1278,37 @@
    "shots": {
     "before": "shots/VO-WL_ceo/desktop-en-before.jpg",
     "after": "shots/VO-WL_ceo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@ceo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 6919,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id a219c078-da5b-4951-85bc-147ca0da31ca",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 5213fb2b-d001-4c70-8358-d4cc94c672bc",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id c9337fd9-1a1e-4dce-8199-0a49bf833ab3",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id fbdf2b85-fad5-4815-af02-b9ce1689583e",
+    "setup (m52_owner): 5. API POST /api/v1/bom/fbdf2b85-fad5-4815-af02-b9ce1689583e/lines -> id ae27e0ed-47d0-461d-9576-8d5a4137d4dc",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id ac3edb8b-4262-40d3-88b0-32df102d7830",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 996e8fc6-f23e-48bc-9b49-71bc1d09a660",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-ax0ron4\" = M52 ax0ron4 checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-ax0ron4\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 ax0ron4 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/996e8fc6-f23e-48bc-9b49-71bc1d09a660/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_ceo/desktop-en-before.jpg",
+    "after": "shots/VO-SUBQ_ceo/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -1144,6 +1361,37 @@
    },
    "notes": []
   },
+  "VO-SUBQ@ceo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 11816,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id c0f75a8e-74b9-4822-bd3c-d00326bc2631",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id ea94f0d5-48ad-45e2-bc62-1f7652b2f874",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id eebfd612-bba0-4b73-aa58-d56394b68e2c",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 1bfb97f0-c7d3-4620-b645-fe04ca394365",
+    "setup (m52_owner): 5. API POST /api/v1/bom/1bfb97f0-c7d3-4620-b645-fe04ca394365/lines -> id 5ebeb29a-24fa-4ecf-a291-0729243e1f4a",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id b0f15f4c-f516-4b1d-b36e-c059e0f4ec8d",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 9c545615-5faf-4e9e-b24d-8a242afd11ff",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-axb87dk\" = M52 axb87dk checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-axb87dk\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 axb87dk checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/9c545615-5faf-4e9e-b24d-8a242afd11ff/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_ceo/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBQ_ceo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@ceo|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -1190,6 +1438,37 @@
    "shots": {
     "before": "shots/VO-WL_ceo/desktop-tr-before.jpg",
     "after": "shots/VO-WL_ceo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@ceo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5657,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 608bc991-1feb-4cf6-9fa2-69367d15cf21",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 6af484b3-d967-4a40-811a-86a92ab303b8",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 8974365d-1d05-4fa6-827f-aebc1cadbd15",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 57b5d602-1cd2-4e4f-927a-0706ff17f94d",
+    "setup (m52_owner): 5. API POST /api/v1/bom/57b5d602-1cd2-4e4f-927a-0706ff17f94d/lines -> id 9b0938c4-424b-4ab3-b0a9-d82f9afa3429",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id a809cc29-a48a-463b-8b2f-83556fb33b0c",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 2ac4acaa-ae84-4d1a-8eba-e1634cbe41e0",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-axpbnwi\" = M52 axpbnwi checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-axpbnwi\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 axpbnwi checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/2ac4acaa-ae84-4d1a-8eba-e1634cbe41e0/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_ceo/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBQ_ceo/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -1242,6 +1521,37 @@
    },
    "notes": []
   },
+  "VO-SUBQ@ceo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5001,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 03896974-048e-48f2-a9cd-3cdea4fa1beb",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 4bd6c4c1-0490-49de-a695-e9b25918c5ea",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 5eace6f4-4a33-4349-9d5f-c6103a91cfc6",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 9fd2fcce-48af-43ba-8903-5bb927dbbdff",
+    "setup (m52_owner): 5. API POST /api/v1/bom/9fd2fcce-48af-43ba-8903-5bb927dbbdff/lines -> id 2ae79263-01f7-48d7-98c6-6ea59e6a3682",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 0e1476ab-5c05-4466-9222-92dc3608ae32",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 5e7fc66f-fd35-4fdc-a99f-c5da1559e8f2",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-axyrb0n\" = M52 axyrb0n checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-axyrb0n\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 axyrb0n checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/5e7fc66f-fd35-4fdc-a99f-c5da1559e8f2/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_ceo/mobile-en-before.jpg",
+    "after": "shots/VO-SUBQ_ceo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@ceo|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -1291,6 +1601,37 @@
    },
    "notes": []
   },
+  "VO-SUBQ@ceo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5661,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id b729431a-96f9-4a70-9784-84b7ddf813e2",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 39b44877-9b6b-4fa2-b304-ac8cb4b0ead7",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id b0da21f0-b388-41eb-a331-1e17184baeca",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id f450e5f1-92f1-4f22-a3f2-bc1f384c540e",
+    "setup (m52_owner): 5. API POST /api/v1/bom/f450e5f1-92f1-4f22-a3f2-bc1f384c540e/lines -> id 192a7afb-8cea-4fde-95b8-c6baf951e0b6",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 6c4809a0-5acb-4ce7-803e-1fa3fdb9e52f",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 6f8fac6e-720d-4e42-a432-de9ae31cd6d4",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-ay7nhlt\" = M52 ay7nhlt checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-ay7nhlt\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 ay7nhlt checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/6f8fac6e-720d-4e42-a432-de9ae31cd6d4/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_ceo/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBQ_ceo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@ceo|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1337,6 +1678,37 @@
    "shots": {
     "before": "shots/VO-WL_ceo/mobile-tr-before.jpg",
     "after": "shots/VO-WL_ceo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@ceo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5120,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 0b87945b-e2ce-40f5-91a5-0c1226699175",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 9d266422-6fdf-4c55-bace-63b4192113f1",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id ef76f4f4-d1fa-4932-a16e-adb3a61be178",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id e1f6570b-3ca6-4690-bba3-d1a7b9d8f3ac",
+    "setup (m52_owner): 5. API POST /api/v1/bom/e1f6570b-3ca6-4690-bba3-d1a7b9d8f3ac/lines -> id 352b8ded-a7f3-48b5-9dfb-9d7e11d7eaee",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id ccd84f11-2eab-415d-b029-7ac3a570102c",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 95e048aa-6a88-417e-a47a-5b36c48ec241",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-ayh3ffk\" = M52 ayh3ffk checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-ayh3ffk\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 ayh3ffk checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/95e048aa-6a88-417e-a47a-5b36c48ec241/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_ceo/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBQ_ceo/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1541,6 +1913,68 @@
    },
    "notes": []
   },
+  "VO-SUBP@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3602,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 3d233e32-49f9-426d-a88c-21146aeea2c9",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id f8da7f9f-89f3-41ee-ad8f-a8ea581ef731",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id a4258ae5-a0c1-4738-95ef-d8514936a156",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 47c53b6c-bea9-4674-baba-4f8cd26fb419",
+    "setup (m52_owner): 5. API POST /api/v1/bom/47c53b6c-bea9-4674-baba-4f8cd26fb419/lines -> id d5031016-8e82-406a-89b4-5a6c767d7324",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 06b972cc-40a2-4fa6-acee-8d21911808ff",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 51f91d73-fd0e-43c6-83b6-86deefdc5483",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9smwmcn\" = M52 9smwmcn checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9smwmcn\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9smwmcn checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/51f91d73-fd0e-43c6-83b6-86deefdc5483/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_coo/desktop-en-before.jpg",
+    "after": "shots/VO-SUBP_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5126,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 91eb461c-a57e-45fc-9992-05ca2d9d0e45",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 113ad811-0b6e-4428-a902-8aecb6057b16",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 54b94c1f-1238-4178-abc7-3e8ffd9b962c",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 5c128200-91e2-4681-bedb-4725f2c27d8a",
+    "setup (m52_owner): 5. API POST /api/v1/bom/5c128200-91e2-4681-bedb-4725f2c27d8a/lines -> id b8d2a212-4932-44b7-9aa8-268d951df8f4",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id ec8478e3-089c-42af-8222-a32daf604e52",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 6beec5e7-f5b7-4462-9223-982231ea87b6",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-ayq4jnk\" = M52 ayq4jnk checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-ayq4jnk\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 ayq4jnk checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/6beec5e7-f5b7-4462-9223-982231ea87b6/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_coo/desktop-en-before.jpg",
+    "after": "shots/VO-SUBQ_coo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1739,6 +2173,68 @@
    "shots": {
     "before": "shots/VO-MP_coo/desktop-sw-before.jpg",
     "after": "shots/VO-MP_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3788,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id f80d70ba-9c75-47ab-9b76-049ec4ff3f37",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id da696487-7097-4934-a16d-f67ac9c36583",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id a3221c92-d7a2-4671-bd06-dd351b96a623",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 69f83404-a5c7-41b5-90f0-e5a165a7bd9b",
+    "setup (m52_owner): 5. API POST /api/v1/bom/69f83404-a5c7-41b5-90f0-e5a165a7bd9b/lines -> id 98b3bdaa-5883-4292-b107-3d6c461d7cce",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id a9e44ba6-02c6-40e5-a0fc-31fc475370a8",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 96243ced-96bc-43ae-acd6-bda230a5fd70",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9sw9ptt\" = M52 9sw9ptt checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9sw9ptt\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9sw9ptt checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/96243ced-96bc-43ae-acd6-bda230a5fd70/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBP_coo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 7350,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 369db519-e2c7-4d70-9d95-1d7c77a69ead",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id fdcd9681-e076-4200-abf6-d48a332edb27",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 5e57f4ce-67a2-4508-b43b-8b82bfca3fb4",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 1d803a12-2fd3-4ad4-924d-ec7ca19519d0",
+    "setup (m52_owner): 5. API POST /api/v1/bom/1d803a12-2fd3-4ad4-924d-ec7ca19519d0/lines -> id a910cfd8-aa75-42b6-bcbe-98888b3fda3c",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 15fcb1ef-528c-4272-a4fa-f166015ec08d",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 4b3e5d55-1497-4d25-a8cb-c49d60ed981b",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-ayzhwps\" = M52 ayzhwps checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-ayzhwps\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 ayzhwps checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/4b3e5d55-1497-4d25-a8cb-c49d60ed981b/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_coo/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBQ_coo/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -1943,6 +2439,68 @@
    },
    "notes": []
   },
+  "VO-SUBP@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3882,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 7cf204a4-2f17-4358-b8b9-7f9430f11480",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id a6c9bb1c-a323-44d4-9662-3fcad4b2ca30",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 0619d6b4-ea61-4474-9f04-66a421e4fd3e",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id bfe84a08-e313-49eb-976a-6e7b3890e2e1",
+    "setup (m52_owner): 5. API POST /api/v1/bom/bfe84a08-e313-49eb-976a-6e7b3890e2e1/lines -> id 12a7d055-7595-43f5-a1f8-2934d2708749",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id bdb07b83-00c1-4c67-a08a-2e981fa420a9",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id bcf90193-8c39-4f00-8585-602b6f0c6a21",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9t6j2pj\" = M52 9t6j2pj checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9t6j2pj\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9t6j2pj checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/bcf90193-8c39-4f00-8585-602b6f0c6a21/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBP_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5129,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 7b82e127-2d77-470a-9142-5f442034f5f7",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id f78afe04-7f5c-4a7c-bb65-c35a30be4f9d",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 14caed4c-61d5-4e40-8660-ad7d07c8919d",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id b41915f7-5f70-4ae1-8e80-e7b561b8fe69",
+    "setup (m52_owner): 5. API POST /api/v1/bom/b41915f7-5f70-4ae1-8e80-e7b561b8fe69/lines -> id 0946cf93-c348-4272-8a2b-d02802a686de",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id f04c080e-2702-440e-9f24-6e6ac66e8332",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 8fe1bd25-b477-4505-96d4-c5a3ef1f4200",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-aza7ael\" = M52 aza7ael checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-aza7ael\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 aza7ael checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/8fe1bd25-b477-4505-96d4-c5a3ef1f4200/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_coo/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBQ_coo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -2141,6 +2699,68 @@
    "shots": {
     "before": "shots/VO-MP_coo/mobile-en-before.jpg",
     "after": "shots/VO-MP_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3882,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 30628688-7d66-459f-b95e-b311dffa7e8a",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 9ec2c2db-3814-49ef-8da9-8c120ef85f88",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id db489a9e-c533-4c27-9c3f-3f626d56118a",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 301f0308-406f-4d4e-a2a2-6e07c0a81a09",
+    "setup (m52_owner): 5. API POST /api/v1/bom/301f0308-406f-4d4e-a2a2-6e07c0a81a09/lines -> id fa223851-62d3-4c80-a1cd-def6e783be8d",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 6e261610-936b-48fe-a325-e432ab56411f",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id dc2e6271-d77d-4aae-93e9-f2fe0e6aee8f",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9tgc6pu\" = M52 9tgc6pu checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9tgc6pu\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9tgc6pu checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/dc2e6271-d77d-4aae-93e9-f2fe0e6aee8f/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_coo/mobile-en-before.jpg",
+    "after": "shots/VO-SUBP_coo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5616,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 6f92d267-340b-425f-b538-13f48d915c96",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 56f10ca6-9973-499f-98d7-7f7cd050043f",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 4625f77a-4289-4df1-ac6c-7a4d6caf5fcd",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 617f0bca-eb9d-4c99-b39f-8e0d70fbdcb6",
+    "setup (m52_owner): 5. API POST /api/v1/bom/617f0bca-eb9d-4c99-b39f-8e0d70fbdcb6/lines -> id 25dde0c0-4cd0-48ab-8f12-74e42db0469f",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 59f57ecd-9e47-4bba-82ad-db120792c01e",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 200ff702-7665-43f4-9747-cc4b732f3693",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-azj304f\" = M52 azj304f checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-azj304f\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 azj304f checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/200ff702-7665-43f4-9747-cc4b732f3693/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_coo/mobile-en-before.jpg",
+    "after": "shots/VO-SUBQ_coo/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -2345,6 +2965,68 @@
    },
    "notes": []
   },
+  "VO-SUBP@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3937,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 3c39b15d-e1c8-483d-ad22-7c8e734b9e7e",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id e96a6a67-9406-4475-ad01-84fb678fe660",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id f344ad79-02fd-4b9b-b569-634d25b938cf",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 594ff943-1f57-41fb-a16f-4b2eec5b638a",
+    "setup (m52_owner): 5. API POST /api/v1/bom/594ff943-1f57-41fb-a16f-4b2eec5b638a/lines -> id c5b2200e-1e05-4166-9704-d4fa68b400cc",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id cdbf4741-556f-4cc2-aee1-42d65c157245",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 4b9c3d0f-0fbd-4e52-b299-33d529103193",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9tq2443\" = M52 9tq2443 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9tq2443\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9tq2443 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/4b9c3d0f-0fbd-4e52-b299-33d529103193/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBP_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 4540,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 4af315f9-9107-4555-9407-4893aba803a1",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 18ecebb3-5850-430b-b1b0-5ec9b29944a3",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id f3d20f43-d4ae-4223-904f-420d40d8b8cb",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id d236b59f-3732-49b4-97af-c0b8d199a508",
+    "setup (m52_owner): 5. API POST /api/v1/bom/d236b59f-3732-49b4-97af-c0b8d199a508/lines -> id dd467873-8be0-4209-abad-51a3cc51047d",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 51a6ed22-eecd-41ed-bda3-7d62d3b96371",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 1f87fce0-da93-4889-8541-996c0955fbf3",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-azs1yu8\" = M52 azs1yu8 checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-azs1yu8\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 azs1yu8 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/1f87fce0-da93-4889-8541-996c0955fbf3/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_coo/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBQ_coo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@coo|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -2543,6 +3225,68 @@
    "shots": {
     "before": "shots/VO-MP_coo/mobile-tr-before.jpg",
     "after": "shots/VO-MP_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3768,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id ac81319b-43e2-4df6-baeb-0f647225722f",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 2b09da28-c807-436b-bc15-720b8ab226fa",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 2cccaa2e-7ff1-46de-99e9-6ca6811fb607",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 70be06a3-7726-46a5-8325-910d27a928aa",
+    "setup (m52_owner): 5. API POST /api/v1/bom/70be06a3-7726-46a5-8325-910d27a928aa/lines -> id 083e72f3-9dec-451f-a52d-434c7e430d79",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id dccfa90a-4645-4547-8c56-3e9662d1cacf",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 6e1e7b19-c273-465e-8858-1e28b1014b5a",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9tzow68\" = M52 9tzow68 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9tzow68\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9tzow68 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/6e1e7b19-c273-465e-8858-1e28b1014b5a/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBP_coo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 4667,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 9fe1b010-641a-49e4-ae07-07f83c868fed",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 8d482731-4f60-45db-92dc-c01301f26003",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 4f633a2e-f322-4d4f-b2cf-7aca96cb8f2f",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id cfb8c713-2bb6-485d-8fc0-f708174dffb3",
+    "setup (m52_owner): 5. API POST /api/v1/bom/cfb8c713-2bb6-485d-8fc0-f708174dffb3/lines -> id f9a06aed-b67b-45a6-bc49-bc1958254c06",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 35ba19d9-f718-4cdd-8e5a-b3386095e75a",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id cf906abb-6de0-4e9a-9c2e-a7af5e4a58d4",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-b00dlkw\" = M52 b00dlkw checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-b00dlkw\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 b00dlkw checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/cf906abb-6de0-4e9a-9c2e-a7af5e4a58d4/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_coo/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBQ_coo/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -3023,6 +3767,68 @@
    },
    "notes": []
   },
+  "VO-SUBP@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3367,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id a1855ed7-c041-4998-b150-865b26f4c510",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id 6182a1af-cc1c-47c5-bc03-6f94e02fde25",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id f2e89aa9-dd1d-49dc-b893-fd1da3606760",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 667ac2dd-c97a-4b5d-8f35-7ed24fc99230",
+    "setup (m52_coo): 5. API POST /api/v1/bom/667ac2dd-c97a-4b5d-8f35-7ed24fc99230/lines -> id f1b7c1db-fbb3-4a4a-9f80-19fa67be8265",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id a6c10c10-4b11-4cf1-8993-8e9bffe7be75",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id e09f4624-d998-4e0f-84c7-0139bb8bb66e",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9ksu1xm\" = M52 9ksu1xm checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9ksu1xm\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9ksu1xm checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/e09f4624-d998-4e0f-84c7-0139bb8bb66e/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_owner/desktop-en-before.jpg",
+    "after": "shots/VO-SUBP_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 6803,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 5e3da49a-e46d-4c79-89f3-a5fb71da6ce9",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id 92776ec1-ef6b-49eb-b93a-4db7290fed14",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 1235dc57-544e-4801-9a2a-4dfdb43f2f74",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 6eff2ba6-3d51-4bc4-a3e4-3a5e07b9eda4",
+    "setup (m52_coo): 5. API POST /api/v1/bom/6eff2ba6-3d51-4bc4-a3e4-3a5e07b9eda4/lines -> id 8a3a79bf-2709-4104-9772-9cf4a8ae71cc",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id f412ccd2-bf34-42d1-b094-0fe86fe98523",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id 41c1cbf9-14c4-4ba0-adb8-32864996c7f7",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-b08zc6t\" = M52 b08zc6t checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-b08zc6t\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 b08zc6t checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/41c1cbf9-14c4-4ba0-adb8-32864996c7f7/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_owner/desktop-en-before.jpg",
+    "after": "shots/VO-SUBQ_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "MF-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -3359,6 +4165,68 @@
    "shots": {
     "before": "shots/VO-MP_owner/desktop-sw-before.jpg",
     "after": "shots/VO-MP_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3217,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 5f386a9a-6ae8-4d35-93bd-276bf72b5654",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id 5228fe31-ccb2-479c-8b67-0b466321dfed",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 459d2962-48ce-464e-ad04-de9a20591667",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 18d5d3e4-5012-4e44-93b7-c6f1e203d217",
+    "setup (m52_coo): 5. API POST /api/v1/bom/18d5d3e4-5012-4e44-93b7-c6f1e203d217/lines -> id 5eadaa06-fabb-4959-95f0-3d90e54fd46f",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id e064f506-83bc-4019-a920-06a8413dd8fa",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id 11443e00-a318-4652-9f54-7a7ebdfaec94",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9l6k0u0\" = M52 9l6k0u0 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9l6k0u0\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9l6k0u0 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/11443e00-a318-4652-9f54-7a7ebdfaec94/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBP_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5355,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 1a9f546e-64c7-4a1c-9a6f-ba2267f83976",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id 38105692-10d8-4861-8971-74dffdb691bb",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 75e2f46d-3291-4644-ac88-a36e28009df5",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 619021d4-96fa-447f-b28f-7e7483b149ec",
+    "setup (m52_coo): 5. API POST /api/v1/bom/619021d4-96fa-447f-b28f-7e7483b149ec/lines -> id b6a79d17-d396-4409-a116-6e8cc19d9e7b",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id 05a06776-318d-4474-b460-0fe3fe5d8915",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id e1bcf5aa-8e70-4586-91fe-2dd3eaa41fd7",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-b0j50ur\" = M52 b0j50ur checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-b0j50ur\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 b0j50ur checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/e1bcf5aa-8e70-4586-91fe-2dd3eaa41fd7/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBQ_owner/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -3701,6 +4569,68 @@
    },
    "notes": []
   },
+  "VO-SUBP@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3851,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 9e266a21-a62c-4410-93e8-33fd5d67175c",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id 68c95b76-ef34-49ee-af02-7cd6d5840633",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 0c36236b-97af-443f-8df2-1a6feff869e2",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 16bed484-8476-48e8-95a7-b902085ba32e",
+    "setup (m52_coo): 5. API POST /api/v1/bom/16bed484-8476-48e8-95a7-b902085ba32e/lines -> id 30101fec-d776-4226-9e13-2e663353f527",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id 7cb790be-c53e-4d6a-a023-8649c7267dbd",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id e8d078d8-3886-4893-a5d6-c9f148dca451",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9lj8uc4\" = M52 9lj8uc4 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9lj8uc4\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9lj8uc4 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/e8d078d8-3886-4893-a5d6-c9f148dca451/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBP_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 4739,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 0554f7fa-2d98-4ec9-a5ed-abe7ab1d5801",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id d3e51204-16ea-4ab8-8789-cdb2d54dd828",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 3dab275e-8dfc-4e1d-84e4-6466d2f9abcf",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 836f626e-4ed1-49c0-9646-88cf8be3cd1f",
+    "setup (m52_coo): 5. API POST /api/v1/bom/836f626e-4ed1-49c0-9646-88cf8be3cd1f/lines -> id 0f804b48-eb72-4015-906b-be4c073b7f68",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id 56c6f56b-fe72-4072-a13f-2c3803700253",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id 01e0a05c-2af6-4c92-9a2f-50e72d85183d",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-b0s1tq2\" = M52 b0s1tq2 checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-b0s1tq2\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 b0s1tq2 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/01e0a05c-2af6-4c92-9a2f-50e72d85183d/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBQ_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "MF-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -4037,6 +4967,68 @@
    "shots": {
     "before": "shots/VO-MP_owner/mobile-en-before.jpg",
     "after": "shots/VO-MP_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3289,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 982d0714-ec34-4b63-9c9c-4310c54ab52a",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id 4c09b4a2-dde2-475d-b166-3ee6c5c51a5a",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 4047d44d-05a1-4af9-9ac4-1e8c528b684e",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id f777277f-46c6-4b6c-b210-a218622b73e8",
+    "setup (m52_coo): 5. API POST /api/v1/bom/f777277f-46c6-4b6c-b210-a218622b73e8/lines -> id 06c82761-2095-4742-945d-483a3c2b70d5",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id fe0dc4d2-c08a-4d74-aa22-be889917e818",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id cbf358e0-c1bb-44c6-a3a7-93d34615b028",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9lwhh1a\" = M52 9lwhh1a checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9lwhh1a\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9lwhh1a checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/cbf358e0-c1bb-44c6-a3a7-93d34615b028/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_owner/mobile-en-before.jpg",
+    "after": "shots/VO-SUBP_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5414,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 9b6b7a4b-7f2b-40e6-b68f-99eaf3ffb1a8",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id 9a88cffa-e0a5-41e5-8c7a-f25a3e34079a",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id a6429f1f-a26f-41ff-b195-ad5c7d924266",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id ec1fbbc4-d9ad-46ad-8cf6-6c96b3a30640",
+    "setup (m52_coo): 5. API POST /api/v1/bom/ec1fbbc4-d9ad-46ad-8cf6-6c96b3a30640/lines -> id 37ce9770-9b34-424e-8402-9cbfb182ec0f",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id 878aa2ed-e7ca-4dc7-b852-6d1c3b4dd79c",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id f8de4cdd-6ac9-42b2-804a-7c5efc04cfcd",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-b10oqle\" = M52 b10oqle checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-b10oqle\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 b10oqle checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/f8de4cdd-6ac9-42b2-804a-7c5efc04cfcd/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_owner/mobile-en-before.jpg",
+    "after": "shots/VO-SUBQ_owner/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -4379,6 +5371,68 @@
    },
    "notes": []
   },
+  "VO-SUBP@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3518,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 155741c4-1f2a-43f2-bad5-3ae0bc96fd2e",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id a47ab539-7f43-4e00-91b9-b94c19430777",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 554e5018-214f-4c61-98c3-df9ba465c0b2",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id ebd3806f-b8bb-40f8-831f-2691aeefea5c",
+    "setup (m52_coo): 5. API POST /api/v1/bom/ebd3806f-b8bb-40f8-831f-2691aeefea5c/lines -> id cef0d9ff-81f5-40fd-821b-ee801a52a9e9",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id 6bcc413b-e49f-4bdc-81f5-56e0938e1d20",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id 178122ec-f5b0-4c0e-9cd5-dc1e9e39acca",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9manmav\" = M52 9manmav checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9manmav\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9manmav checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/178122ec-f5b0-4c0e-9cd5-dc1e9e39acca/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBP_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 5355,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 009d3ce3-0d5f-4079-adba-7c26bf68d4bc",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id ded8abcd-a9e6-4b2b-9414-1950d4aca887",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 3d4bca5d-eee3-4a6e-b588-caa4788c39a8",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id bfbdc177-b9c3-44e2-b62c-1f9a2b9a0af8",
+    "setup (m52_coo): 5. API POST /api/v1/bom/bfbdc177-b9c3-44e2-b62c-1f9a2b9a0af8/lines -> id 0d4f0d74-464b-4bb2-8c62-38144e7b82d3",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id 1ef12e5c-0e00-4a4d-a16d-57c7f69f3318",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id 9b3bc07e-fcee-4213-9d45-eeb045c99512",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-b19xs19\" = M52 b19xs19 checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-b19xs19\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 b19xs19 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/9b3bc07e-fcee-4213-9d45-eeb045c99512/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBQ_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "MF-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -4718,6 +5772,68 @@
    },
    "notes": []
   },
+  "VO-SUBP@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3303,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 3183dbf7-3e05-4f4c-83da-c7b6332014c6",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id b11af45f-1c2a-4b77-8d88-3b0001d65db1",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id a7164b7a-d2f7-4c31-92bf-d6609d132c53",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 1c5e4d42-8716-4e98-9a68-2e9012fea5b1",
+    "setup (m52_coo): 5. API POST /api/v1/bom/1c5e4d42-8716-4e98-9a68-2e9012fea5b1/lines -> id 4f15275d-9496-41ca-8c68-b79d888fbeb6",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id a56808b7-3c00-422f-a900-10393363fefd",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id 72586cb4-cfee-4696-89b4-63066f5c886a",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9mod3u8\" = M52 9mod3u8 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9mod3u8\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9mod3u8 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/72586cb4-cfee-4696-89b4-63066f5c886a/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBP_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBQ@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Substitution request approved by quality (four eyes: not by its requester)",
+   "ms": 4502,
+   "click_log": [
+    "setup (m52_coo): 1. API POST /api/v1/materials -> id 578455e0-439e-4bc6-9547-4eb1401c331c",
+    "setup (m52_coo): 2. API POST /api/v1/materials -> id af46304b-82bc-4d3f-9386-ee368d237f37",
+    "setup (m52_coo): 3. API POST /api/v1/bom/substitute-groups -> id 8a15dbc8-79cf-4b2d-a8b5-067f23f76d48",
+    "setup (m52_coo): 4. API POST /api/v1/bom -> id 0a725538-423d-4686-9480-5225bae0b217",
+    "setup (m52_coo): 5. API POST /api/v1/bom/0a725538-423d-4686-9480-5225bae0b217/lines -> id 5b05bab0-0ab3-42ad-af12-1ca1858ac627",
+    "setup (m52_coo): 6. API POST /api/v1/bom/substitutes -> id 8857dfe4-00b6-45c7-889b-19370d814a24",
+    "setup (m52_coo): 7. API POST /api/v1/bom/substitution-requests -> id 73019a21-baa4-475b-8089-4abe71a867e6",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-b1j7ngw\" = M52 b1j7ngw checked, quality equivalent",
+    "10. click \"Quality approve @ M52-SUB-b1j7ngw\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 b1j7ngw checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/73019a21-baa4-475b-8089-4abe71a867e6/quality-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBQ_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBQ_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -4816,6 +5932,37 @@
    "shots": {
     "before": "shots/VO-RO_production_manager/desktop-en-before.jpg",
     "after": "shots/VO-RO_production_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@production_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 5031,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 2c665809-1b9e-49ab-a921-d572c751ffde",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id cc91bd82-0a1d-44d3-b7f1-a2cc4659086f",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id ce9fb81a-9f5f-463a-9fa2-65e37b60f2bb",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 35db7649-7b0f-4604-a8a4-6ce24b7c06b7",
+    "setup (m52_owner): 5. API POST /api/v1/bom/35db7649-7b0f-4604-a8a4-6ce24b7c06b7/lines -> id 7522fb88-4156-4c86-984a-659ef1a35a34",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id b936edba-62af-4838-8029-6304bb6be698",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 613279d8-2a58-4cee-afde-025c05ec00cc",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9u98iqd\" = M52 9u98iqd checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9u98iqd\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9u98iqd checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/613279d8-2a58-4cee-afde-025c05ec00cc/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_production_manager/desktop-en-before.jpg",
+    "after": "shots/VO-SUBP_production_manager/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -4920,6 +6067,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@production_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 3949,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 4d6b41f3-8879-47ca-beb0-28f7979c200c",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id c4f591d0-056f-4709-80a6-15b2003793aa",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 09bbb504-a0bb-44d9-8ea6-9326fd24ce2f",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 1550efbc-7975-423f-a209-ee6cc79899bb",
+    "setup (m52_owner): 5. API POST /api/v1/bom/1550efbc-7975-423f-a209-ee6cc79899bb/lines -> id a814d818-8e8b-4484-9fba-f6c38deae17a",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 612498b3-1d71-4571-ba93-d0ca788ef71b",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id e9e9600e-a66f-4b6f-a405-ec129e853100",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9ugo3ew\" = M52 9ugo3ew checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9ugo3ew\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9ugo3ew checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/e9e9600e-a66f-4b6f-a405-ec129e853100/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_production_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBP_production_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -5018,6 +6196,37 @@
    "shots": {
     "before": "shots/VO-RO_production_manager/desktop-tr-before.jpg",
     "after": "shots/VO-RO_production_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@production_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4108,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id f26f2665-cb54-41da-9aa0-9bf1d86e45f7",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id c0833641-3f59-47be-8246-9af1186949ed",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 0b92f448-3db9-429d-af04-b6081cd0bd44",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 059af7eb-3623-4f4f-a1e0-3ff8f056f63f",
+    "setup (m52_owner): 5. API POST /api/v1/bom/059af7eb-3623-4f4f-a1e0-3ff8f056f63f/lines -> id a9c1a101-38ab-447c-b8f4-bf02389d2289",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 1c14202d-6164-4bbe-8639-46c622e9c5e7",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 204bd62f-3107-487d-bb5c-32d984981485",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9uneqdd\" = M52 9uneqdd checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9uneqdd\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9uneqdd checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/204bd62f-3107-487d-bb5c-32d984981485/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_production_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBP_production_manager/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -5122,6 +6331,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@production_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4066,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 25375984-ef04-4e34-8ea9-2c87575cbbc2",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 4925b7c1-f3f8-4fad-a037-6bb612903238",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 41995c64-a1d4-42a5-99f3-0cf31a584c3d",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 6a831e33-11f7-4e49-8029-98d9e05b7f2c",
+    "setup (m52_owner): 5. API POST /api/v1/bom/6a831e33-11f7-4e49-8029-98d9e05b7f2c/lines -> id 70e27960-292c-44d4-9dc5-84421bece5a5",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id c8df32e1-5221-48e0-b027-f3c08f17472d",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id cf785406-fe94-4501-bd84-a5656ec2892a",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9uu5oao\" = M52 9uu5oao checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9uu5oao\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9uu5oao checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/cf785406-fe94-4501-bd84-a5656ec2892a/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_production_manager/mobile-en-before.jpg",
+    "after": "shots/VO-SUBP_production_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -5223,6 +6463,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@production_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4075,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id b678ca1f-ebb9-4ea8-8937-3ce523d5a718",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 5be8c9cf-275d-44cd-a6c1-90cfcc6d70bf",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 26a2850f-8501-45b5-8595-4c16fcf511c4",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 51146d7c-842c-4968-9e79-5c698d6b86c2",
+    "setup (m52_owner): 5. API POST /api/v1/bom/51146d7c-842c-4968-9e79-5c698d6b86c2/lines -> id efc05e5a-26a3-467c-beee-3646714dbc4b",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id a73f5227-dd96-4866-92d0-1e4a41d453aa",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 14899a68-3895-4fad-9743-6ec7d6e32547",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9v0wiro\" = M52 9v0wiro checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9v0wiro\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9v0wiro checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/14899a68-3895-4fad-9743-6ec7d6e32547/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_production_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBP_production_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-BX@production_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -5321,6 +6592,37 @@
    "shots": {
     "before": "shots/VO-RO_production_manager/mobile-tr-before.jpg",
     "after": "shots/VO-RO_production_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@production_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "production_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4202,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id bd6f1b40-174e-41c8-b243-b86377aab577",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id abb0e9a9-1240-4789-a677-371dc423c4f4",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 7a3fcb4e-0298-4113-ac77-59e92abe3e0e",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 888b5eda-ca35-468c-b749-18cb3a109dba",
+    "setup (m52_owner): 5. API POST /api/v1/bom/888b5eda-ca35-468c-b749-18cb3a109dba/lines -> id 61dd67e0-6f37-46e0-af65-14e980f219a3",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 37d955ec-9f55-4d22-8dbf-87bbc2f10c90",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id 44c10949-5070-4328-a184-a146f8784535",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9v7qywf\" = M52 9v7qywf checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9v7qywf\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9v7qywf checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/44c10949-5070-4328-a184-a146f8784535/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_production_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBP_production_manager/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -5565,6 +6867,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@quality_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4197,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 3605d589-e0c4-4af9-916d-fac1c0a022e8",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id aaf488dc-4705-4d43-b992-98f7a92c0d18",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 8f5c3260-a3f2-4042-ab22-20caf55f6588",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 5439b788-3ef9-4e6a-aeeb-fdadcef93fb8",
+    "setup (m52_owner): 5. API POST /api/v1/bom/5439b788-3ef9-4e6a-aeeb-fdadcef93fb8/lines -> id 22f6c244-4d8f-472a-bdfa-328e5ee9ada0",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id c117d38e-0efa-43a5-ad4f-dcc745b98f0d",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id e6c42bed-66b6-497c-a761-a0fd3f29f721",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9vej3bz\" = M52 9vej3bz checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9vej3bz\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9vej3bz checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/e6c42bed-66b6-497c-a761-a0fd3f29f721/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_quality_manager/desktop-en-before.jpg",
+    "after": "shots/VO-SUBP_quality_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@quality_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -5635,6 +6968,37 @@
    "shots": {
     "before": "shots/VO-BX_quality_manager/desktop-sw-before.jpg",
     "after": "shots/VO-BX_quality_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@quality_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4382,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id d81693ea-76cf-445b-afb6-f2d2437b5297",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 22315519-1db3-41c6-b863-a3cfc1e3740d",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 841a205f-c6e3-4953-90b3-1f8c3dc606b4",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 34a77b84-0f6f-4d7c-82c7-0869603287e1",
+    "setup (m52_owner): 5. API POST /api/v1/bom/34a77b84-0f6f-4d7c-82c7-0869603287e1/lines -> id fd73e6c8-9e6c-4f02-ab51-6c28c12d3cfd",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 3765e9e8-2d77-4a72-877d-d7b9bb85f96c",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id c1544e88-1ce4-4a8b-94fa-d92947e59ea1",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9vp3039\" = M52 9vp3039 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9vp3039\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9vp3039 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/c1544e88-1ce4-4a8b-94fa-d92947e59ea1/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_quality_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-SUBP_quality_manager/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -5711,6 +7075,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@quality_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4346,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 6afbe0d3-2ed0-4608-b2b1-da13023b7ff1",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id c129eacc-e924-4446-bcb5-5508fa8d0b41",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id adb71bd2-4c0c-4e36-82ff-0bbe84e61813",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 19e36f98-4b03-48ac-8589-552a723530d3",
+    "setup (m52_owner): 5. API POST /api/v1/bom/19e36f98-4b03-48ac-8589-552a723530d3/lines -> id ab244479-a596-4930-9569-7da7eb2cad1a",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 8da0b5d8-6d6c-40d3-98fb-16d437b7ab21",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id a0c8632b-f5c9-49da-9c5c-14ff280fff31",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9vyf9rx\" = M52 9vyf9rx checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9vyf9rx\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9vyf9rx checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/a0c8632b-f5c9-49da-9c5c-14ff280fff31/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_quality_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-SUBP_quality_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@quality_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -5781,6 +7176,37 @@
    "shots": {
     "before": "shots/VO-BX_quality_manager/mobile-en-before.jpg",
     "after": "shots/VO-BX_quality_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@quality_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4329,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id adf05f87-3315-4341-9fab-77e4b6bc8078",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 2932219d-995d-40a6-bf78-25eb6a959144",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id baa402ca-1a88-489d-b171-83ad3cce8b76",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 24f9afbb-2571-4dc6-9702-1b4cc8cf1ecd",
+    "setup (m52_owner): 5. API POST /api/v1/bom/24f9afbb-2571-4dc6-9702-1b4cc8cf1ecd/lines -> id 82ff83d3-5859-422d-9005-c05c18654161",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 2593f11c-dd40-42e8-a6f6-b1ae23416515",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id edc5e406-d53b-4eff-8391-c5e205b403c0",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9w7ytiy\" = M52 9w7ytiy checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9w7ytiy\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9w7ytiy checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/edc5e406-d53b-4eff-8391-c5e205b403c0/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_quality_manager/mobile-en-before.jpg",
+    "after": "shots/VO-SUBP_quality_manager/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -5857,6 +7283,37 @@
    },
    "notes": []
   },
+  "VO-SUBP@quality_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 4987,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id d9a8187b-c0a0-4015-b0a6-b718f41b2599",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 7bb68b73-87ec-45c3-b460-42ba57a8b3c5",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id 65cf3d51-3a3e-4785-9174-24b216d9ea01",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 28f7773a-cf68-4c42-b61d-f32760ee2db6",
+    "setup (m52_owner): 5. API POST /api/v1/bom/28f7773a-cf68-4c42-b61d-f32760ee2db6/lines -> id 468cb2c5-ec25-47c0-a87a-5f95078380a2",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id 2179fe28-9a13-4818-b21e-455b9f38bad5",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id c210b051-7a04-4995-9b68-eee60b133dc9",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9whud7o\" = M52 9whud7o checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9whud7o\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9whud7o checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/c210b051-7a04-4995-9b68-eee60b133dc9/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_quality_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-SUBP_quality_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-RA@quality_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -5927,6 +7384,37 @@
    "shots": {
     "before": "shots/VO-BX_quality_manager/mobile-tr-before.jpg",
     "after": "shots/VO-BX_quality_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SUBP@quality_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "quality_manager",
+   "flow": "Substitution request approved by the planner (four eyes: not by its requester)",
+   "ms": 5595,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 2b02718d-5e4a-4afa-bf9d-a347269a00b3",
+    "setup (m52_owner): 2. API POST /api/v1/materials -> id 8053ea78-a228-4568-90a8-23439f7dcfa6",
+    "setup (m52_owner): 3. API POST /api/v1/bom/substitute-groups -> id a2c15f9c-aaac-4404-84f3-8b1ca51deb4a",
+    "setup (m52_owner): 4. API POST /api/v1/bom -> id 8e1144f7-03a1-464d-a824-dc3c549ad188",
+    "setup (m52_owner): 5. API POST /api/v1/bom/8e1144f7-03a1-464d-a824-dc3c549ad188/lines -> id 16f97561-33f6-48d4-93da-71d2728c1f05",
+    "setup (m52_owner): 6. API POST /api/v1/bom/substitutes -> id c171a593-d841-42c6-b2d2-dc759bc55fce",
+    "setup (m52_owner): 7. API POST /api/v1/bom/substitution-requests -> id c5b07388-6701-46ec-bdbc-44981ff7d5ba",
+    "8. open /dashboard/bom?tab=substitutes",
+    "9. fill \"Decision reason (required)\" in the row \"M52-SUB-9wszww0\" = M52 9wszww0 checked, quality equivalent",
+    "10. click \"Planner approve @ M52-SUB-9wszww0\"",
+    "11. API GET /api/v1/bom/substitution-requests -> 200 contains \"M52 9wszww0 checked, quality equivalent\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/substitution-requests/c5b07388-6701-46ec-bdbc-44981ff7d5ba/planner-decision"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SUBP_quality_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-SUBP_quality_manager/mobile-tr-after.jpg"
    },
    "notes": []
   },

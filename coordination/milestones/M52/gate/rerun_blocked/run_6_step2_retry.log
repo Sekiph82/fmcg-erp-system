@@ -1,0 +1,70 @@
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":41,"BLOCKED":32,"PASS":5,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":41,"BLOCKED":32,"PASS":5,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":39,"BLOCKED":31,"PASS":4,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":40,"BLOCKED":31,"PASS":5,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":40,"BLOCKED":32,"PASS":4,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.owner","locale":"tr","vpName":"mobile","ran":40,"BLOCKED":32,"PASS":4,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.admin","locale":"en","vpName":"desktop","ran":18,"PASS":2,"ACTION_VISIBLE_ONLY":1,"BLOCKED":15}
+{"pid":"S.admin","locale":"en","vpName":"mobile","ran":18,"PASS":2,"ACTION_VISIBLE_ONLY":1,"BLOCKED":15}
+{"pid":"S.admin","locale":"sw","vpName":"mobile","ran":17,"PASS":2,"ACTION_VISIBLE_ONLY":1,"BLOCKED":14}
+{"pid":"S.admin","locale":"sw","vpName":"desktop","ran":17,"PASS":2,"ACTION_VISIBLE_ONLY":1,"BLOCKED":14}
+{"pid":"S.admin","locale":"tr","vpName":"desktop","ran":18,"PASS":2,"ACTION_VISIBLE_ONLY":1,"BLOCKED":15}
+{"pid":"S.admin","locale":"tr","vpName":"mobile","ran":18,"PASS":2,"ACTION_VISIBLE_ONLY":1,"BLOCKED":15}
+{"pid":"S.ceo","locale":"en","vpName":"mobile","ran":15,"BLOCKED":11,"PASS":3,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.ceo","locale":"sw","vpName":"desktop","ran":16,"BLOCKED":12,"PASS":3,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.ceo","locale":"en","vpName":"desktop","ran":15,"BLOCKED":11,"PASS":3,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.ceo","locale":"sw","vpName":"mobile","ran":16,"BLOCKED":12,"PASS":3,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.ceo","locale":"tr","vpName":"desktop","ran":15,"BLOCKED":11,"PASS":3,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.ceo","locale":"tr","vpName":"mobile","ran":15,"BLOCKED":11,"PASS":3,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.coo","locale":"en","vpName":"desktop","ran":23,"BLOCKED":18,"PASS":3,"ACTION_VISIBLE_ONLY":2}
+{"pid":"S.coo","locale":"en","vpName":"mobile","ran":23,"BLOCKED":18,"PASS":3,"ACTION_VISIBLE_ONLY":2}
+{"pid":"S.coo","locale":"sw","vpName":"desktop","ran":24,"BLOCKED":19,"PASS":3,"ACTION_VISIBLE_ONLY":2}
+{"pid":"S.coo","locale":"sw","vpName":"mobile","ran":24,"BLOCKED":19,"PASS":3,"ACTION_VISIBLE_ONLY":2}
+{"pid":"S.coo","locale":"tr","vpName":"desktop","ran":23,"BLOCKED":18,"PASS":3,"ACTION_VISIBLE_ONLY":2}
+{"pid":"S.coo","locale":"tr","vpName":"mobile","ran":23,"BLOCKED":18,"PASS":3,"ACTION_VISIBLE_ONLY":2}
+{"pid":"S.cfo","locale":"en","vpName":"desktop","ran":5,"BLOCKED":5}
+{"pid":"S.cfo","locale":"en","vpName":"mobile","ran":5,"BLOCKED":5}
+{"pid":"S.cfo","locale":"sw","vpName":"desktop","ran":5,"BLOCKED":5}
+{"pid":"S.cfo","locale":"sw","vpName":"mobile","ran":5,"BLOCKED":5}
+{"pid":"S.cfo","locale":"tr","vpName":"desktop","ran":5,"BLOCKED":5}
+{"pid":"S.cfo","locale":"tr","vpName":"mobile","ran":5,"BLOCKED":5}
+{"pid":"S.cto","locale":"en","vpName":"desktop","ran":12,"BLOCKED":11,"PASS":1}
+{"pid":"S.cto","locale":"en","vpName":"mobile","ran":12,"BLOCKED":11,"PASS":1}
+{"pid":"S.cto","locale":"sw","vpName":"desktop","ran":12,"BLOCKED":11,"PASS":1}
+{"pid":"S.cto","locale":"sw","vpName":"mobile","ran":12,"BLOCKED":11,"PASS":1}
+{"pid":"S.cto","locale":"tr","vpName":"desktop","ran":12,"BLOCKED":11,"PASS":1}
+{"pid":"S.cmo","locale":"en","vpName":"desktop","ran":6,"BLOCKED":3,"ACTION_VISIBLE_ONLY":2,"PASS":1}
+{"pid":"S.cto","locale":"tr","vpName":"mobile","ran":12,"BLOCKED":11,"PASS":1}
+{"pid":"S.cmo","locale":"en","vpName":"mobile","ran":6,"BLOCKED":3,"ACTION_VISIBLE_ONLY":2,"PASS":1}
+{"pid":"S.cmo","locale":"sw","vpName":"desktop","ran":6,"BLOCKED":3,"ACTION_VISIBLE_ONLY":2,"PASS":1}
+{"pid":"S.cmo","locale":"sw","vpName":"mobile","ran":6,"BLOCKED":3,"ACTION_VISIBLE_ONLY":2,"PASS":1}
+{"pid":"S.cmo","locale":"tr","vpName":"desktop","ran":6,"BLOCKED":3,"ACTION_VISIBLE_ONLY":2,"PASS":1}
+{"pid":"S.cmo","locale":"tr","vpName":"mobile","ran":6,"BLOCKED":3,"ACTION_VISIBLE_ONLY":2,"PASS":1}
+{"pid":"S.data_manager","locale":"en","vpName":"desktop","ran":6,"BLOCKED":5,"PASS":1}
+{"pid":"S.data_manager","locale":"en","vpName":"mobile","ran":6,"BLOCKED":5,"PASS":1}
+{"pid":"S.data_manager","locale":"sw","vpName":"desktop","ran":6,"BLOCKED":5,"PASS":1}
+{"pid":"S.data_manager","locale":"sw","vpName":"mobile","ran":6,"BLOCKED":5,"PASS":1}
+{"pid":"S.data_manager","locale":"tr","vpName":"desktop","ran":6,"BLOCKED":5,"PASS":1}
+{"pid":"S.data_manager","locale":"tr","vpName":"mobile","ran":6,"BLOCKED":5,"PASS":1}
+{"pid":"S.finance_manager","locale":"en","vpName":"desktop","ran":3,"BLOCKED":3}
+{"pid":"S.finance_manager","locale":"en","vpName":"mobile","ran":3,"BLOCKED":3}
+{"pid":"S.finance_manager","locale":"sw","vpName":"desktop","ran":3,"BLOCKED":3}
+{"pid":"S.finance_manager","locale":"sw","vpName":"mobile","ran":3,"BLOCKED":3}
+{"pid":"S.finance_manager","locale":"tr","vpName":"desktop","ran":3,"BLOCKED":3}
+{"pid":"S.sales_manager","locale":"en","vpName":"desktop","ran":3,"BLOCKED":3}
+{"pid":"S.sales_manager","locale":"en","vpName":"mobile","ran":3,"BLOCKED":3}
+{"pid":"S.finance_manager","locale":"tr","vpName":"mobile","ran":3,"BLOCKED":3}
+{"pid":"S.sales_manager","locale":"sw","vpName":"desktop","ran":3,"BLOCKED":3}
+Error: UNKNOWN: unknown error, open 'C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M52\personas\results\_actions_seen.json'
+    at Object.writeFileSync (node:fs:2483:20)
+    at Object.write (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:489:64)
+    at flushShared (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:494:68)
+    at runJob (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1100:28)
+    at async worker (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1371:17)
+    at async Promise.all (index 1)
+    at async main (file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/e2e/persona-matrix.mjs:1375:3) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'open',
+  path: 'C:\\Users\\sekip\\Desktop\\fmcg-erp-system\\coordination\\milestones\\M52\\personas\\results\\_actions_seen.json'
+}

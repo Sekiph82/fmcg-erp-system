@@ -370,7 +370,7 @@ async def create_substitute_group(
     from app.models.bom import SubstitutionPolicy
     sg = await svc.create_substitute_group(db, body.group_name, body.policy, body.notes)
     await db.commit()
-    await db.refresh(sg)
+    await db.refresh(sg, ["substitutes"])   # the response lists the substitutes: load them here (a lazy load in the serializer answered 500)
     return sg
 
 

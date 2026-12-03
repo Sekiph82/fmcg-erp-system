@@ -222,6 +222,14 @@ SKIP_FOLLOW = ("components/ui/", "components/workspace/", "components/Permission
                "hooks/")
 
 
+# (screen, component file) pairs where the screen imports the file but never renders the guarded part (import scanning follows whole files):
+# crm/workspace imports only ContractImport and QuoteDraftFromDeal from CPQPanel, whose ProviderSignature panel it never shows; the documents
+# e-sign tab shows provider envelopes, not the quote panel. Reviewed 2026-12-01 (G31, gate/rerun_blocked/README.md).
+NOT_RENDERED = {
+    ("nav:crm#workspace", "components/esign/ProviderSignature.tsx"),
+}
+
+
 def guards_in(text: str):
     """(kind, permission-or-expr, line, label hint)"""
     res = []
@@ -243,7 +251,7 @@ def guards_in(text: str):
         hint = None   # the first label that names a control: not a pending text ("Running AI…"), not a heading, label, paragraph or placeholder
         for hm in re.finditer(r'tx\(\s*"((?:[^"\\]|\\.)*)"', window):
             tag = re.search(r"<(\w+)[^<>]*$", window[:hm.start()])
-            if hm.group(1).rstrip().endswith(("…", "...")) or (tag and tag.group(1) in ("h1", "h2", "h3", "h4", "label", "p")) or re.search(r"placeholder=\{\s*$", window[:hm.start()]):
+            if hm.group(1).strip() in ("Cancel", "Close", "Back") or hm.group(1).rstrip().endswith(("…", "...")) or (tag and tag.group(1) in ("h1", "h2", "h3", "h4", "label", "p")) or re.search(r"placeholder=\{\s*$", window[:hm.start()]):
                 continue
             hint = hm
             break
@@ -760,7 +768,8 @@ EXACT_ACTIONS = {("nav:shop-floor#terminal", "production.view")}
 
 
 def add_action_row(p, sid, perm, acts, hp):
-    ok = (has_exact(p.perms, perm) if (sid, perm) in EXACT_ACTIONS else hp(perm)) if "expr:" not in perm else None
+    exact = (sid, perm) in EXACT_ACTIONS or any((a.get("via") or a.get("kind")) == "fn:hasExactPermission" for a in acts or [])   # the page itself asks for the exact right
+    ok = (has_exact(p.perms, perm) if exact else hp(perm)) if "expr:" not in perm else None
     ex = "ALLOW" if ok else ("DENY" if ok is False else "CHECK")
     why = ("holds " if ok else "lacks ") + perm
     if ex == "DENY" and or_group_member(perm, p.perms, p.flags):
@@ -1068,7 +1077,7 @@ def main():
     nav, screens, unguarded, redirected_pages, redirects, ws_routes = build_catalog()
     orphan = attach_subpages(screens, nav, unguarded)
     for s in screens.values():
-        s["actions"] = s.pop("_actions_raw", [])
+        s["actions"] = [a for a in s.pop("_actions_raw", []) if (s["id"], a["file"]) not in NOT_RENDERED]
     guards = route_guards(screens)
     write_route_guards(guards)
     # features

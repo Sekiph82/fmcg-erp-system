@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { bomApi, SubstGroupOut, SubstituteOut, SubstitutionPolicy, SubstitutionRequestOut } from "@/lib/bom";
 import { PermissionGuard, RequirePermission } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
+import { useAuth } from "@/context/AuthContext";
 
 const POLICIES: SubstitutionPolicy[] = ["NO_SUB", "PLANNER_APPROVAL", "QA_APPROVAL", "BOTH_REQUIRED", "SHORTAGE_ONLY", "EMERGENCY_ONLY"];
 
@@ -19,6 +20,7 @@ const POLICY_COLOR: Record<SubstitutionPolicy, string> = {
 
 export default function SubstituteManagerPage() {
   const qc = useQueryClient();
+  const { hasExactPermission } = useAuth();   // the quality decision API takes the plain quality.approve right only (no _own_* scope)
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
   const [showCreateGroup, setShowCreateGroup] = useState(false);
   const [showAddSub, setShowAddSub] = useState(false);
@@ -236,11 +238,11 @@ export default function SubstituteManagerPage() {
                     <button onClick={() => decide.mutate({ id: request.id, role: "planner", decision: "REJECTED", reason: decisionReasons[request.id] ?? "" })} disabled={(decisionReasons[request.id] ?? "").trim().length < 5 || decide.isPending} className="rounded border border-red-200 px-3 py-1.5 text-xs text-red-700 disabled:opacity-40">{tx("Planner reject")}</button>
                   </PermissionGuard>
                 )}
-                {!request.decisions.some((decision) => decision.approver_role === "QUALITY") && ["QA_APPROVAL", "BOTH_REQUIRED", "EMERGENCY_ONLY"].includes(request.policy) && (
-                  <PermissionGuard permission="quality.approve">
+                {!request.decisions.some((decision) => decision.approver_role === "QUALITY") && ["QA_APPROVAL", "BOTH_REQUIRED", "EMERGENCY_ONLY"].includes(request.policy) && hasExactPermission("quality.approve") && (
+                  <>
                     <button onClick={() => decide.mutate({ id: request.id, role: "quality", decision: "APPROVED", reason: decisionReasons[request.id] ?? "" })} disabled={(decisionReasons[request.id] ?? "").trim().length < 5 || decide.isPending} className="rounded bg-purple-600 px-3 py-1.5 text-xs text-white disabled:opacity-40">{tx("Quality approve")}</button>
                     <button onClick={() => decide.mutate({ id: request.id, role: "quality", decision: "REJECTED", reason: decisionReasons[request.id] ?? "" })} disabled={(decisionReasons[request.id] ?? "").trim().length < 5 || decide.isPending} className="rounded border border-red-200 px-3 py-1.5 text-xs text-red-700 disabled:opacity-40">{tx("Quality reject")}</button>
-                  </PermissionGuard>
+                  </>
                 )}
               </div>
             )}
