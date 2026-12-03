@@ -1,0 +1,104 @@
+"""TEST ONLY (M57 three-app rehearsal, not the S04 gate): wire a disposable ERP database to the stand-in IdP
+(tests/provider_sim/gate_idp_app.py) and give FormuLab what its rehearsal needs. Synthetic POVU data only.
+
+Writes the IdP config (client secrets) to GATE_IDP_CONFIG, which must be OUTSIDE every repository; secrets are made once and never printed.
+Creates in DATABASE_URL (after seed_personas.py): the active OIDC SSO config (issuer = the stand-in IdP), service account formulab-server
+(feed.read, commands.write, artifacts.write, formula_release.import) and its PackLab twin, IdP links + one registered FormuLab device for
+m52_production_manager (approver) and m52_procurement_manager (buyer), and active crosswalks for the POVU dish soap and its two surfactants.
+Prints only non-secret ids. Re-running keeps existing rows and secrets.
+
+    GATE_IDP_CONFIG=C:/Users/<you>/povu-gate/gate_idp.json GATE_IDP_ISSUER=http://127.0.0.1:9450 \
+      DATABASE_URL=postgresql://...:25432/m57_gate python backend/scripts/m57_gate_seed.py
+"""
+import asyncio
+import json
+import os
+import secrets
+import sys
+import uuid
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+ISSUER = os.environ.get("GATE_IDP_ISSUER", "http://127.0.0.1:9450").rstrip("/")
+USERS = {"m52_production_manager": "approver", "m52_procurement_manager": "buyer"}
+CROSSWALKS = [("product", "M52-DS-750", "FL-POVU-DS-750"), ("material", "M52-MAT-SLES", "FL-POVU-SLES-70"),
+              ("material", "M52-MAT-LABSA", "FL-POVU-LABSA-96")]
+FL_SCOPES = ["feed.read", "commands.write", "artifacts.write", "formula_release.import"]
+PL_SCOPES = ["feed.read", "commands.write", "artifacts.write", "packaging_release.import", "load_plan.solve"]
+
+
+def idp_config(path: Path) -> dict:
+    root = Path(__file__).resolve().parents[2]
+    if root in path.resolve().parents:
+        raise SystemExit("GATE_IDP_CONFIG must be outside the repository (it holds client secrets)")
+    cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    cfg["issuer"] = ISSUER
+    cl = cfg.setdefault("clients", {})
+    for cid, scopes in (("formulab-server", FL_SCOPES), ("packlab-server", PL_SCOPES)):
+        cl.setdefault(cid, {"secret": secrets.token_urlsafe(32)})
+        cl[cid].update({"audience": "povu-erp-api", "audiences": ["povu-erp-api", cid], "scopes": scopes})
+    for cid in ("formulab-desktop", "packlab-desktop"):
+        cl.setdefault(cid, {"secret": None, "redirect_uris": ["http://127.0.0.1:53682/callback", "http://localhost:53682/callback"]})
+        cl[cid].update({"audience": "povu-erp-api", "audiences": ["povu-erp-api", cid.replace("desktop", "server")], "scopes": ["openid"]})
+    us = cfg.setdefault("users", {})
+    for username, hint in USERS.items():
+        us.setdefault(hint, {"sub": str(uuid.uuid4()), "email": f"{username}@povu-demo.example.com", "name": f"POVU {hint}"})
+        us[hint]["erp_username"] = username
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(cfg, indent=1), encoding="utf-8")
+    return cfg
+
+
+async def main() -> None:
+    from sqlalchemy import select, text
+
+    from app.db.session import AsyncSessionLocal
+    from app.models.company import UserCompanyAccess
+    from app.models.ecosystem_identity import IdentityDevice, IdentityLink, ServiceAccount
+    from app.models.ecosystem_sync import EcosystemCrosswalk
+    from app.models.identity import SSOConfig
+    from app.models.master import Material, Product
+    from app.models.user import User
+
+    cfg = idp_config(Path(os.environ["GATE_IDP_CONFIG"]))
+    out = {"issuer": ISSUER, "audience": "povu-erp-api"}
+    async with AsyncSessionLocal() as db:
+        owner = (await db.execute(select(User).where(User.username == "m52_owner"))).scalars().one()
+        company = (await db.execute(select(UserCompanyAccess.company_id).where(UserCompanyAccess.user_id == owner.id))).scalars().first()
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(company)})
+        out["company_id"] = str(company)
+        sso = (await db.execute(select(SSOConfig))).scalars().first() or SSOConfig(company_id=company, name="POVU stand-in IdP (rehearsal)")
+        sso.protocol, sso.issuer, sso.client_id, sso.active = "OIDC", ISSUER, "erp-web", True
+        db.add(sso)
+        for cid, app_, scopes in (("formulab-server", "formulab", FL_SCOPES), ("packlab-server", "packlab", PL_SCOPES)):
+            sa = (await db.execute(select(ServiceAccount).where(ServiceAccount.client_id == cid))).scalar_one_or_none()
+            if sa is None:
+                db.add(ServiceAccount(name=f"{app_} server (rehearsal)", client_id=cid, app=app_, company_id=company, scopes=scopes,
+                                      created_by=owner.id))
+        out["users"] = {}
+        for hint, u in cfg["users"].items():
+            user = (await db.execute(select(User).where(User.username == u["erp_username"]))).scalars().one()
+            if (await db.execute(select(IdentityLink).where(IdentityLink.issuer == ISSUER, IdentityLink.subject == u["sub"]))).scalar_one_or_none() is None:
+                db.add(IdentityLink(user_id=user.id, issuer=ISSUER, subject=u["sub"]))
+            dev = (await db.execute(select(IdentityDevice).where(IdentityDevice.user_id == user.id, IdentityDevice.app == "formulab"))).scalars().first()
+            if dev is None:
+                dev = IdentityDevice(user_id=user.id, app="formulab", name=f"FormuLab rehearsal PC ({hint})")
+                db.add(dev)
+                await db.flush()
+            out["users"][hint] = {"erp_username": u["erp_username"], "login_hint": hint, "subject": u["sub"], "formulab_device_id": str(dev.id)}
+        out["crosswalks"] = []
+        for entity, code, ext in CROSSWALKS:
+            model, col = (Product, Product.sku) if entity == "product" else (Material, Material.code)
+            row = (await db.execute(select(model).where(col == code))).scalars().one()
+            if (await db.execute(select(EcosystemCrosswalk).where(EcosystemCrosswalk.system == "formulab",
+                                                                  EcosystemCrosswalk.external_id == ext))).scalar_one_or_none() is None:
+                db.add(EcosystemCrosswalk(id=uuid.uuid4(), entity=entity, erp_id=row.id, erp_code=code, system="formulab",
+                                          external_id=ext, status="active", linked_by=owner.id))
+            out["crosswalks"].append({"entity": entity, "erp_id": str(row.id), "erp_code": code, "formulab_external_id": ext})
+        await db.commit()
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
