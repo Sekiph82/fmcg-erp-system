@@ -47,6 +47,26 @@ Stop the stack with `docker compose ... down`. To remove all local data, also de
 - Secrets live only in `connect/.local/` (gitignored), created by `scripts/init.sh`: registration secret, macaroon key, form secret, DB password and signing key.
 - The proxy publishes on 127.0.0.1 only. `http://localhost` is a secure context in browsers, so Element's crypto works without a local CA.
 
+## Identity provider (connect/idp, local gate)
+
+One Keycloak realm `povu` (Keycloak 26.8.2, pinned by digest) signs people in to POVU ERP, POVU CONNECT, FormuLab and PackLab. The ERP stays an OIDC client.
+
+```
+bash connect/idp/init.sh                       # connect/.local/idp/.env: secrets and test seeds, never printed
+docker compose -f connect/idp/docker-compose.idp.yml --env-file connect/.local/idp/.env up -d
+python -I connect/idp/configure_flows.py connect/.local/idp/.env   # browser flow tags pwd/otp so tokens carry amr
+python -I connect/idp/verify_idp.py connect/.local/idp/.env        # end-to-end checks, prints no secret
+```
+
+- Issuer `http://localhost:8180/realms/povu`; token endpoint `<issuer>/protocol/openid-connect/token`. Loopback only.
+- `formulab-server`, `packlab-server`: client credentials, access token `aud` contains `povu-erp-api`, `azp` = client id. Secrets: `FORMULAB_SERVER_SECRET`, `PACKLAB_SERVER_SECRET` in `connect/.local/idp/.env`.
+- `formulab-desktop`, `packlab-desktop`: public clients, PKCE S256, loopback redirect `http://127.0.0.1:<any port>/...`; person tokens carry `amr` (`pwd`, `otp`) and `auth_time` for ERP step-up. Non-loopback redirects are refused.
+- `erp-web`, `povu-connect`: confidential clients for the ERP web and Synapse OIDC (M53.S01.T003).
+- No self-registration, no password reset by email, brute-force protection, passwords of 12+ characters.
+- `owner`: the only real person. One-time password in `connect/.local/idp/.env`; at first sign-in Keycloak makes the owner choose their own password and set up an authenticator app. No agent uses this account.
+- `povu-test-buyer`, `povu-test-logistics`: synthetic users with password and TOTP seed in the env file, for automated checks only; they propose, never approve.
+- start-dev (file database, HTTP) is for this local gate. Production needs a database, TLS hostname, `start` mode and the owner's approval.
+
 ## Production (not done here; owner approval needed)
 
 - **server_name is permanent:** Matrix IDs are `@user:<server_name>`. The local test name is `connect.povu-demo.test`. Choose the production name (for example the company's own domain) before any production account exists; changing it later means new accounts and rooms.

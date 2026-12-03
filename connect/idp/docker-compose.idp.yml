@@ -1,0 +1,30 @@
+# POVU identity provider (local gate): Keycloak, realm "povu", loopback only.
+# One realm signs people in to POVU ERP, POVU CONNECT, FormuLab and PackLab; the ERP stays an OIDC client (contract 7a).
+# Run: bash connect/idp/init.sh && docker compose -f connect/idp/docker-compose.idp.yml --env-file connect/.local/idp/.env up -d
+#      then python -I connect/idp/configure_flows.py connect/.local/idp/.env (amr tags) and verify_idp.py (checks)
+# start-dev (built-in file database, plain HTTP on loopback) is for this local gate only; production notes are in connect/README.md.
+name: povu-idp
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+    command: ["start-dev", "--import-realm", "--http-port=8180", "--hostname=http://localhost:8180", "--health-enabled=true"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      # placeholders in realm-povu.json (Keycloak replaces ${...} from the environment at import)
+      FORMULAB_SERVER_SECRET: ${FORMULAB_SERVER_SECRET}
+      PACKLAB_SERVER_SECRET: ${PACKLAB_SERVER_SECRET}
+      ERP_WEB_SECRET: ${ERP_WEB_SECRET}
+      CONNECT_SECRET: ${CONNECT_SECRET}
+      OWNER_TEMP_PASSWORD: ${OWNER_TEMP_PASSWORD}
+      TEST_BUYER_PASSWORD: ${TEST_BUYER_PASSWORD}
+      TEST_BUYER_TOTP: ${TEST_BUYER_TOTP}
+      TEST_LOGISTICS_PASSWORD: ${TEST_LOGISTICS_PASSWORD}
+      TEST_LOGISTICS_TOTP: ${TEST_LOGISTICS_TOTP}
+    ports: ["127.0.0.1:8180:8180"]
+    volumes:
+      - ./realm-povu.json:/opt/keycloak/data/import/realm-povu.json:ro
+      - kc-data:/opt/keycloak/data
+    restart: unless-stopped
+volumes:
+  kc-data:

@@ -1,0 +1,156 @@
+{
+  "realm": "povu",
+  "displayName": "POVU",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "offlineSessionIdleTimeout": 2592000,
+  "passwordPolicy": "length(12) and notUsername and notEmail",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["en", "sw", "tr"],
+  "defaultLocale": "en",
+  "clients": [
+    {
+      "clientId": "formulab-desktop",
+      "name": "FormuLab desktop",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1/callback", "http://127.0.0.1:*"],
+      "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://127.0.0.1/*" },
+      "defaultClientScopes": ["basic", "profile", "email", "acr", "roles"],
+      "optionalClientScopes": ["offline_access"],
+      "protocolMappers": [
+        { "name": "aud formulab-server", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "formulab-server", "access.token.claim": "true", "id.token.claim": "false" } },
+        { "name": "amr", "protocol": "openid-connect", "protocolMapper": "oidc-amr-mapper",
+          "config": { "access.token.claim": "true", "id.token.claim": "true" } }
+      ]
+    },
+    {
+      "clientId": "formulab-server",
+      "name": "FormuLab server",
+      "publicClient": false,
+      "secret": "${FORMULAB_SERVER_SECRET}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        { "name": "aud povu-erp-api", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "povu-erp-api", "access.token.claim": "true", "id.token.claim": "false" } }
+      ]
+    },
+    {
+      "clientId": "packlab-desktop",
+      "name": "PackLab desktop",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://127.0.0.1/callback", "http://127.0.0.1:*"],
+      "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://127.0.0.1/*" },
+      "defaultClientScopes": ["basic", "profile", "email", "acr", "roles"],
+      "optionalClientScopes": ["offline_access"],
+      "protocolMappers": [
+        { "name": "aud povu-erp-api", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "povu-erp-api", "access.token.claim": "true", "id.token.claim": "false" } },
+        { "name": "aud packlab-server", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "packlab-server", "access.token.claim": "true", "id.token.claim": "false" } },
+        { "name": "amr", "protocol": "openid-connect", "protocolMapper": "oidc-amr-mapper",
+          "config": { "access.token.claim": "true", "id.token.claim": "true" } }
+      ]
+    },
+    {
+      "clientId": "packlab-server",
+      "name": "PackLab server",
+      "publicClient": false,
+      "secret": "${PACKLAB_SERVER_SECRET}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        { "name": "aud povu-erp-api", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+          "config": { "included.custom.audience": "povu-erp-api", "access.token.claim": "true", "id.token.claim": "false" } }
+      ]
+    },
+    {
+      "clientId": "erp-web",
+      "name": "POVU ERP",
+      "publicClient": false,
+      "secret": "${ERP_WEB_SECRET}",
+      "defaultClientScopes": ["basic", "profile", "email", "acr", "roles", "web-origins"],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/*", "http://127.0.0.1:8270/*"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocolMappers": [
+        { "name": "amr", "protocol": "openid-connect", "protocolMapper": "oidc-amr-mapper",
+          "config": { "access.token.claim": "true", "id.token.claim": "true" } }
+      ]
+    },
+    {
+      "clientId": "povu-connect",
+      "name": "POVU CONNECT",
+      "publicClient": false,
+      "secret": "${CONNECT_SECRET}",
+      "defaultClientScopes": ["basic", "profile", "email", "acr", "roles", "web-origins"],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:8448/_synapse/client/oidc/callback"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": [
+    {
+      "username": "owner",
+      "enabled": true,
+      "attributes": { "povu_role_note": ["Owner and administrator; the only real person in this realm"] },
+      "credentials": [{ "type": "password", "value": "${OWNER_TEMP_PASSWORD}", "temporary": true }],
+      "requiredActions": ["UPDATE_PASSWORD", "CONFIGURE_TOTP"]
+    },
+    {
+      "username": "povu-test-buyer",
+      "firstName": "Test Buyer",
+      "lastName": "Synthetic",
+      "email": "povu-test-buyer@povu-demo.example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": { "synthetic": ["true"], "povu_role_note": ["Synthetic test account: proposes only, never approves or verifies"] },
+      "credentials": [
+        { "type": "password", "value": "${TEST_BUYER_PASSWORD}", "temporary": false },
+        { "type": "otp", "userLabel": "test authenticator",
+          "secretData": "{\"value\":\"${TEST_BUYER_TOTP}\"}",
+          "credentialData": "{\"subType\":\"totp\",\"digits\":6,\"period\":30,\"algorithm\":\"HmacSHA1\",\"counter\":0}" }
+      ]
+    },
+    {
+      "username": "povu-test-logistics",
+      "firstName": "Test Logistics",
+      "lastName": "Synthetic",
+      "email": "povu-test-logistics@povu-demo.example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "attributes": { "synthetic": ["true"], "povu_role_note": ["Synthetic test account for PackLab: proposes only, never approves or verifies"] },
+      "credentials": [
+        { "type": "password", "value": "${TEST_LOGISTICS_PASSWORD}", "temporary": false },
+        { "type": "otp", "userLabel": "test authenticator",
+          "secretData": "{\"value\":\"${TEST_LOGISTICS_TOTP}\"}",
+          "credentialData": "{\"subType\":\"totp\",\"digits\":6,\"period\":30,\"algorithm\":\"HmacSHA1\",\"counter\":0}" }
+      ]
+    }
+  ]
+}
