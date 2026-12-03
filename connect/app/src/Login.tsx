@@ -22,8 +22,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
 
   return (
     <main className="login">
-      <img className="login-logo" src="/povu-brand/logo/povu-logo.png" alt="POVU" />
-      <h1>{t("app.name")}</h1>
+      <img className="login-logo" src="/povu-brand/connect/logo/povu-connect-logo.webp" alt="POVU CONNECT" />
       <form onSubmit={submit} className="login-form">
         <label>{t("login.username")}
           <input autoComplete="username" value={user} onChange={(e) => setUser(e.target.value)} required />

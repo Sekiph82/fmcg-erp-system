@@ -30,14 +30,15 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   useLang(); useClientTick();
   const [tab, setTab] = useState<Tab>("chats");
   const [roomId, setRoomId] = useState<string>();
-  const c = getClient()!;
+  const c = getClient();
+  if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
   if (roomId) return <><Offline show={offline} /><Conversation roomId={roomId} onBack={() => setRoomId(undefined)} /></>;
   return (
     <div className="home">
-      <header className="top"><img src="/povu-brand/logo/povu-logo.png" alt="" /><h1>{t(TABS.find((x) => x.id === tab)!.label)}</h1></header>
+      <header className="top"><img src="/povu-brand/connect/icons/app/connect-icon-192.png" alt="" /><h1>{t(TABS.find((x) => x.id === tab)!.label)}</h1></header>
       <Offline show={offline} />
       <main className="tab-body">
         {tab === "chats" && <ChatList onOpen={setRoomId} />}

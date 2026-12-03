@@ -7,7 +7,7 @@
     },
     "brand": "POVU CONNECT",
     "branding": {
-        "auth_header_logo_url": "/povu-brand/logo/povu-logo.png",
+        "auth_header_logo_url": "/povu-brand/connect/logo/povu-connect-logo.webp",
         "welcome_background_url": "/povu-brand/connect/connect-bg.svg",
         "auth_footer_links": []
     },
@@ -72,13 +72,13 @@
         "/povu-modules/banner/index.js"
     ],
     "io.element.element-web-modules.banner": {
-        "logo_url": "http://localhost:8448/povu-brand/icons/povu-icon-192.png",
+        "logo_url": "http://localhost:8448/povu-brand/connect/icons/app/connect-icon-192.png",
         "logo_height": 36,
         "heading_href": "http://localhost:8448/",
         "title": "POVU CONNECT",
         "menu": {
             "type": "static",
-            "logo_url": "http://localhost:8448/povu-brand/logo/povu-logo.png",
+            "logo_url": "http://localhost:8448/povu-brand/connect/logo/povu-connect-logo.webp",
             "logo_height": 48,
             "categories": [
                 {

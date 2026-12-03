@@ -44,7 +44,7 @@ http://localhost:8448 {
 		file_server
 	}
 	handle /favicon.ico {
-		rewrite * /povu-brand/favicon.ico
+		rewrite * /povu-brand/connect/icons/app/favicon.ico
 		root * /srv
 		file_server
 	}
@@ -62,25 +62,25 @@ http://localhost:8448 {
 	# Element's own app icons (index.html links them by hashed name) are replaced by the POVU icon of the nearest size
 	@icon32 path_regexp ^/element/vector-icons/24[.]
 	handle @icon32 {
-		rewrite * /povu-brand/icons/povu-icon-32.png
+		rewrite * /povu-brand/connect/icons/app/connect-icon-32.png
 		root * /srv
 		file_server
 	}
 	@icon180 path_regexp ^/element/vector-icons/180[.]
 	handle @icon180 {
-		rewrite * /povu-brand/icons/povu-icon-180.png
+		rewrite * /povu-brand/connect/icons/app/connect-icon-180.png
 		root * /srv
 		file_server
 	}
 	@icon512 path_regexp ^/element/vector-icons/(512|1024)[.]
 	handle @icon512 {
-		rewrite * /povu-brand/icons/povu-icon-512.png
+		rewrite * /povu-brand/connect/icons/app/connect-icon-512.png
 		root * /srv
 		file_server
 	}
 	@icon192 path_regexp ^/element/vector-icons/(120|144|152)[.]
 	handle @icon192 {
-		rewrite * /povu-brand/icons/povu-icon-192.png
+		rewrite * /povu-brand/connect/icons/app/connect-icon-192.png
 		root * /srv
 		file_server
 	}
