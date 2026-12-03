@@ -124,10 +124,9 @@ async def test_crosswalk_and_price_proposals_need_an_independent_erp_decision():
         p_clash = await propose(cmd("crosswalk.link", link(ids["cab"], f"RM-CAPB-{s}", f"SLES70-{s}")))     # same external id
         p_wrong = await propose(cmd("crosswalk.link", link(ids["cab"], "RM-NOT-THIS", f"CAPB-{s}")))       # name/code mismatch
         prop = {"price": {"amount": "190.00", "currency": "KES"}, "per": {"value": "1", "unit": "kg"}, "effective_from": "2027-01-01"}
-        p_price = await propose(cmd("supplier_price.propose", prop, target={"entity": "supplier_price", "id": str(ids["price"])},
-                                    expected_version=1))
-        p_no = await propose(cmd("supplier_price.propose", prop, target={"entity": "supplier_price", "id": str(ids["price"])},
-                                 expected_version=1))
+        d_price = cmd("supplier_price.propose", prop, target={"entity": "supplier_price", "id": str(ids["price"])}, expected_version=1)
+        d_no = cmd("supplier_price.propose", prop, target={"entity": "supplier_price", "id": str(ids["price"])}, expected_version=1)
+        p_price, p_no = await propose(d_price), await propose(d_no)
         try:
             async def decide(pid, approve=True):
                 return await c.post(f"/api/v1/ecosystem-proposals/{pid}/decide", json={"approve": approve, "note": "checked"})
@@ -150,6 +149,12 @@ async def test_crosswalk_and_price_proposals_need_an_independent_erp_decision():
             assert (await decide(p_no, approve=False)).json()["decision"] == "rejected"
             decided = {x["command_id"] for x in (await c.get("/api/v1/ecosystem-proposals", params={"status": "decided"})).json()}
             assert {p_ok, p_price, p_no} <= decided and p_clash not in decided
+            # the client learns the decision by replaying the same idempotency key (stored result is the decision now)
+            ok = (await c.post("/api/v1/sync/commands", json=d_price, headers=hdr)).json()
+            assert ok["status"] == "applied" and ok["record_id"] == str(ids["price"]), ok
+            no = (await c.post("/api/v1/sync/commands", json=d_no, headers=hdr)).json()
+            assert no["status"] == "rejected" and no["error"]["retryable"] is False and "checked" in no["error"]["detail"], no
+            validate("command_result", ok), validate("command_result", no)
         finally:
             app.dependency_overrides.pop(get_current_user, None)
 

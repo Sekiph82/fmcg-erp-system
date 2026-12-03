@@ -118,6 +118,16 @@ async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Dep
         elif cmd.type == "supplier_price.propose":
             await _price(db, cmd, user.id)
     cmd.decision, cmd.decided_by, cmd.decided_at = ("approved" if body.approve else "rejected"), user.id, datetime.now(timezone.utc)
+    # the decision becomes the stored command_result, so the client's replay of the same idempotency key learns the outcome
+    if body.approve:
+        res = {"command_id": str(cmd.id), "status": "applied"}
+        if cmd.type == "supplier_price.propose" and cmd.target_id:   # the new version arrives in the feed (sequenced after commit)
+            res.update(entity="supplier_price", record_id=str(cmd.target_id))
+    else:
+        res = {"command_id": str(cmd.id), "status": "rejected",
+               "error": {"error": "rejected", "code": "forbidden", "retryable": False, "correlation_id": str(cmd.id),
+                         "detail": ("Rejected by an ERP reviewer. " + (body.note or "")).strip()[:500]}}
+    cmd.result = res
     from app.crud import audit as audit_crud
     await audit_crud.log_event(db, event_type="ECOSYSTEM_PROPOSAL_DECIDED", actor_id=user.id, actor_email=getattr(user, "email", None),
                                target_type="sync_command", target_id=str(cmd.id), target_name=f"{cmd.type} {cmd.decision} {body.note}"[:255])
