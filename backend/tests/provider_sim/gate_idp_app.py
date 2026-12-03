@@ -21,7 +21,7 @@ import json
 import os
 import secrets
 import time
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -60,6 +60,11 @@ def create_app(cfg: dict) -> FastAPI:
             raise HTTPException(401, detail={"error": "invalid_client"})
         return cid, c
 
+    def redirect_ok(c: dict, uri: str | None) -> bool:   # RFC 8252 7.3: any port on a registered loopback redirect
+        u = urlsplit(uri or "")
+        return any(u.scheme == r.scheme and u.hostname == r.hostname and u.path == r.path and (u.port == r.port or r.hostname in ("127.0.0.1", "::1"))
+                   for r in map(urlsplit, c.get("redirect_uris", [])))
+
     def scopes_for(c: dict, scope: str | None) -> list[str]:
         held = c.get("scopes", [])
         asked = (scope or "").split()
@@ -79,7 +84,7 @@ def create_app(cfg: dict) -> FastAPI:
     async def authorize(request: Request):
         q = request.query_params
         c = clients.get(q.get("client_id", ""))
-        if c is None or q.get("redirect_uri") not in c.get("redirect_uris", []):
+        if c is None or not redirect_ok(c, q.get("redirect_uri")):
             raise HTTPException(400, detail="unknown client or redirect_uri")
         if q.get("code_challenge_method") != "S256" or not q.get("code_challenge") or q.get("login_hint") not in users:
             raise HTTPException(400, detail="PKCE S256 and a configured login_hint are required")

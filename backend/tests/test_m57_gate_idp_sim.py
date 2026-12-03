@@ -48,3 +48,11 @@ def test_pkce_code_flow_checks_the_verifier():
     assert ok.status_code == 200
     cl = _claims(c, ok.json()["access_token"])
     assert cl["sub"] == "sub-approver" and cl["acr"] == "urn:povu:acr:mfa"
+
+
+def test_loopback_redirect_accepts_any_port_only_on_the_loopback_ip():
+    c = TestClient(create_app(CFG))
+    q = {"client_id": "formulab-desktop", "code_challenge": "x" * 43, "code_challenge_method": "S256", "login_hint": "approver"}
+    assert c.get("/authorize", params={**q, "redirect_uri": "http://127.0.0.1:61234/callback"}, follow_redirects=False).status_code == 302
+    assert c.get("/authorize", params={**q, "redirect_uri": "http://127.0.0.1:61234/other"}, follow_redirects=False).status_code == 400
+    assert c.get("/authorize", params={**q, "redirect_uri": "http://evil.test:53682/callback"}, follow_redirects=False).status_code == 400

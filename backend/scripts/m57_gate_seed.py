@@ -23,7 +23,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 ISSUER = os.environ.get("GATE_IDP_ISSUER", "http://127.0.0.1:9450").rstrip("/")
 USERS = {"m52_production_manager": "approver", "m52_procurement_manager": "buyer"}
 CROSSWALKS = [("product", "M52-DS-750", "FL-POVU-DS-750"), ("material", "M52-MAT-SLES", "FL-POVU-SLES-70"),
-              ("material", "M52-MAT-LABSA", "FL-POVU-LABSA-96")]
+              ("material", "M52-MAT-LABSA", "FL-POVU-LABSA-96"), ("material", "M52-MAT-WATER", "FL-POVU-WATER"),
+              ("material", "M52-MAT-NAOH50", "FL-POVU-NAOH-50"), ("material", "M52-MAT-NACL", "FL-POVU-NACL"),
+              ("material", "M52-MAT-FRAG-LEMON", "FL-POVU-FRAG-LEMON"), ("material", "M52-MAT-PRES-MIT", "FL-POVU-PRES-MIT")]
+NEW_MATERIALS = {"M52-MAT-WATER": "POVU demineralised water", "M52-MAT-NAOH50": "POVU sodium hydroxide 50%",
+                 "M52-MAT-NACL": "POVU sodium chloride", "M52-MAT-FRAG-LEMON": "POVU lemon fragrance",
+                 "M52-MAT-PRES-MIT": "POVU preservative (MIT-based)"}   # lines of the POVU dish soap release (rehearsal)
 FL_SCOPES = ["feed.read", "commands.write", "artifacts.write", "formula_release.import"]
 PL_SCOPES = ["feed.read", "commands.write", "artifacts.write", "packaging_release.import", "load_plan.solve"]
 
@@ -58,7 +63,7 @@ async def main() -> None:
     from app.models.ecosystem_identity import IdentityDevice, IdentityLink, ServiceAccount
     from app.models.ecosystem_sync import EcosystemCrosswalk
     from app.models.identity import SSOConfig
-    from app.models.master import Material, Product
+    from app.models.master import Material, MaterialType, Product
     from app.models.user import User
 
     cfg = idp_config(Path(os.environ["GATE_IDP_CONFIG"]))
@@ -90,7 +95,11 @@ async def main() -> None:
         out["crosswalks"] = []
         for entity, code, ext in CROSSWALKS:
             model, col = (Product, Product.sku) if entity == "product" else (Material, Material.code)
-            row = (await db.execute(select(model).where(col == code))).scalars().one()
+            row = (await db.execute(select(model).where(col == code))).scalars().one_or_none()
+            if row is None and code in NEW_MATERIALS:
+                row = Material(code=code, name=NEW_MATERIALS[code], material_type=MaterialType.RAW)
+                db.add(row)
+                await db.flush()
             if (await db.execute(select(EcosystemCrosswalk).where(EcosystemCrosswalk.system == "formulab",
                                                                   EcosystemCrosswalk.external_id == ext))).scalar_one_or_none() is None:
                 db.add(EcosystemCrosswalk(id=uuid.uuid4(), entity=entity, erp_id=row.id, erp_code=code, system="formulab",
