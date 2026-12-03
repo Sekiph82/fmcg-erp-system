@@ -71,7 +71,7 @@ function Gate() {
               <td>-{d.tolerance_minus?.value ?? "0"} / +{d.tolerance_plus?.value ?? "0"}</td><td>{d.evidence.provenance} · {d.evidence.scale_state}</td></tr>)}</tbody></table>
           {open.artifacts.length > 0 && <div className="text-xs space-x-2">{tx("Files")}: {open.artifacts.map((a) => <button key={a.id} className="underline text-indigo-700" onClick={() => download(a.id)}>{a.file_name}</button>)}</div>}
           {open.status === "DRAFT" && designed.length > 0 && <PermissionGuard permission="quality.create">
-            <fieldset className="border rounded p-2 space-y-1"><legend className="text-xs font-semibold px-1">{tx("First-article measurements (calibrated instrument)")}</legend>
+            <fieldset data-testid="m52-quality-create" className="border rounded p-2 space-y-1"><legend className="text-xs font-semibold px-1">{tx("First-article measurements (calibrated instrument)")}</legend>
               {open.first_article && <p className="text-xs text-emerald-700">{tx("Recorded: {ref}", { ref: open.first_article.reference })}</p>}
               <input aria-label={tx("First-article report number")} className="border rounded px-2 py-1 text-xs w-full" placeholder={tx("First-article report number")} value={ref} onChange={(e) => setRef(e.target.value)} />
               {designed.map((d) => <div key={d.name} className="flex gap-1 items-center text-xs"><span className="w-32 truncate">{d.name} ({d.nominal.unit})</span>
@@ -80,7 +80,7 @@ function Gate() {
               <button className="border rounded px-3 py-1 text-xs" disabled={!ref.trim()} onClick={recordFA}>{tx("Record first article")}</button>
             </fieldset></PermissionGuard>}
           {open.status === "DRAFT" && <PermissionGuard permission="quality.approve">
-            <div className="flex gap-2 items-center"><input aria-label={tx("2FA code")} className="border rounded px-2 py-1 w-28" placeholder={tx("2FA code")} value={code} onChange={(e) => setCode(e.target.value)} />
+            <div data-testid="m52-quality-approve" className="flex gap-2 items-center"><input aria-label={tx("2FA code")} className="border rounded px-2 py-1 w-28" placeholder={tx("2FA code")} value={code} onChange={(e) => setCode(e.target.value)} />
               <button className="bg-emerald-700 text-white rounded px-3 py-1 disabled:opacity-40" disabled={code.length < 6} onClick={approve}>{tx("Approve for production")}</button></div>
           </PermissionGuard>}
         </div>}

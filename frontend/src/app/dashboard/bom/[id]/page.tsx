@@ -167,13 +167,13 @@ export default function BOMDetailPage() {
           {nextAction && (
             <PermissionGuard permission={lifecyclePermission}>
               <button onClick={() => advance.mutate()} disabled={advance.isPending} className="px-3 py-1.5 text-xs bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-40">
-                {advance.isPending ? "…" : nextAction}
+                {advance.isPending ? "…" : tx(nextAction)}
               </button>
             </PermissionGuard>
           )}
           {!["ARCHIVED"].includes(bom.lifecycle) && (
             <PermissionGuard permission="bom.archive">
-              <button onClick={() => { if (confirm(tx("Archive this BOM?"))) archive.mutate(); }} disabled={archive.isPending} className="px-3 py-1.5 text-xs border border-red-200 text-red-500 rounded-lg hover:bg-red-50">{tx("Archive")}</button>
+              <button data-testid="m52-bom-archive" onClick={() => { if (confirm(tx("Archive this BOM?"))) archive.mutate(); }} disabled={archive.isPending} className="px-3 py-1.5 text-xs border border-red-200 text-red-500 rounded-lg hover:bg-red-50">{tx("Archive")}</button>
             </PermissionGuard>
           )}
         </div>
@@ -354,7 +354,7 @@ export default function BOMDetailPage() {
                             <button onClick={() => { setLineForm(line); setEditLineId(line.id); }} className="text-xs text-blue-600 hover:underline">{tx("Edit")}</button>
                           </PermissionGuard>
                           <PermissionGuard permission="bom.delete">
-                            <button onClick={() => { if (confirm(tx("Delete this line?"))) deleteLine.mutate(line.id); }} className="text-xs text-red-400 hover:text-red-600 hover:underline">{tx("Del")}</button>
+                            <button data-testid="m52-bom-delete" onClick={() => { if (confirm(tx("Delete this line?"))) deleteLine.mutate(line.id); }} className="text-xs text-red-400 hover:text-red-600 hover:underline">{tx("Del")}</button>
                           </PermissionGuard>
                         </div>}
                       </td>

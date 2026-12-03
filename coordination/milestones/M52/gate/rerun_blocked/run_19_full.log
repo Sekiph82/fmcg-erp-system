@@ -1,0 +1,8 @@
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":12,"BLOCKED":10,"PASS":2}
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":38,"PASS":23,"BLOCKED":11,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":34,"PASS":19,"BLOCKED":11,"ACTION_VISIBLE_ONLY":4}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":36,"BLOCKED":10,"ACTION_VISIBLE_ONLY":4,"PASS":22}
+{"pid":"S.admin","locale":"en","vpName":"desktop","ran":3,"BLOCKED":2,"PASS":1}
+{"pid":"S.admin","locale":"en","vpName":"mobile","ran":17,"PASS":12,"BLOCKED":2,"ACTION_VISIBLE_ONLY":3}
+finished
+stopped

@@ -196,6 +196,7 @@ export default function RecipeDetailPage() {
               {recipe.status !== "OBSOLETE" && (
                 <PermissionGuard permission="recipe.obsolete">
                 <Button
+                  data-testid="m52-recipe-obsolete"
                   variant="secondary"
                   onClick={() => { if (confirm(tx("Mark this recipe obsolete? It can no longer be used for new orders."))) obsolete.mutate(); }}
                   loading={obsolete.isPending}
@@ -269,6 +270,7 @@ export default function RecipeDetailPage() {
                 isDraft ? (
                   <PermissionGuard permission="recipe.delete">
                   <Button
+                    data-testid="m52-recipe-delete"
                     variant="secondary"
                     onClick={() => { if (confirm(tx("Remove this item?"))) deleteItem.mutate(r.id); }}
                   >

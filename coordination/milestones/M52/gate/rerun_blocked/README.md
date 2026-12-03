@@ -89,3 +89,24 @@ Product defect fixed: both ESS pages (`/dashboard/ess/leave`, `/dashboard/ess/re
 "You already have a leave request for these dates.") showed nothing. They now show the backend message in a red alert.
 Result (`audit_step3a.log`, `run_14_special.log`, `run_14_ess.log`): all 30 cells PASS en/sw/tr x desktop/mobile; audit PASS 64963, BLOCKED 1445, ACTION_VISIBLE_ONLY 66, FAIL 0, without result 0.
 Checks: frontend `tsc --noEmit` and eslint on both pages clean; no-DB backend suite 2413 passed, 996 skipped, 0 failed (no backend change in this step).
+
+## Step 3b (2026-12-04): reducing BLOCKED cells caused by driver or seed
+
+Driver (`frontend/e2e/persona-matrix.mjs`): `--screen` takes a comma list; every reveal attempt reloads the page first; the tab-bar loop covers 16 buttons and reloads if a
+dialog was left open; a last attempt clicks a row's own View/Details/Open button; `ROW_OPEN` gained `select` (pick a status filter), IoT ingest/threshold, predictive
+maintenance REVIEWED and packaging-spec card clicks; new `CHECK` for `expr:lifecyclePermission` (derives the next-step button from the persona's `bom.edit` row).
+Product defect fixed: the BOM next-step button label was not translated (`tx(nextAction)`).
+Generator hints: `data-testid="m52-..."` added to the guarded containers (e-sign view/admin, ecosystem-access create form, ecosystem-sync proposals, conversion audit,
+BOM archive/delete, NPD edit/pilot/advance, recipe obsolete/delete/approve, packaging-spec create/approve, IoT ingest/configure, quality gate configure, inventory transfer). Matrix regenerated: 66516 applicable cells (+42 for ecosystem-sync `products.view`).
+Seed (`backend/scripts/seed_personas.py`, idempotent, run twice): predictive-maintenance rows without a Machine row (OPEN and REVIEWED), the proposed posting rule is a real catalog
+event, and `g31_imports` (FormuLab release with DRAFT recipe, PackLab packaging spec DRAFT with one designed dimension, two service accounts).
+Runs: `run_16..18_allow` (en/desktop on the touched screens), `run_20_new` (en/desktop) and `run_21_new_all` (all locales, desktop and mobile) for the packaging-spec, formula-release and
+ecosystem-sync screens: 178 PASS, 0 BLOCKED. `run_19_full` (all screens, all locales) was stopped on purpose: about 3 jobs per 10 minutes, 270 jobs; its 6 finished jobs are logged.
+Audit (`audit_step3b.log`): applicable 66516, with result 66516, without result 0, PASS 65391, BLOCKED 1027, ACTION_VISIBLE_ONLY 98, FAIL 0.
+
+Remaining BLOCKED 1027 (38 distinct rows) and why:
+- Fixed on en/desktop but not re-run in sw/tr/mobile (the full pass was cut for time): `bom.edit`, `lifecyclePermission`, `npd.advance/pilot/edit`, `bom.archive/delete`, `recipe.obsolete/delete`,
+  `maintenance.create/review_prediction`, `iot.ingest/configure`, `users.edit`, `audit.view`, `finance.approve`. A `--retry` over those screens finishes them (about 15 min per persona job).
+- By design or seed that needs more than a fixture: `inventory.delete` (owner/COO hold no warehouse delete scope, flow VO-MV proves the refusal), `inventory.transfer_all`, e-sign request/cancel/admin/view on quotes and
+  documents (need provider envelopes), logistics arrivals view/create (need a shipment with local costs), `van_stock` (van load/sell flow not scripted, 42 cells), `/portal` and `/kb/members` (portal session, 12 cells),
+  `my-hr hr.view`, `quality.view_all|gate_configure` (hint is text, not a testid), `procurement#suppliers quality.view`, `substitutes quality.approve` (disabled until a reason is typed).

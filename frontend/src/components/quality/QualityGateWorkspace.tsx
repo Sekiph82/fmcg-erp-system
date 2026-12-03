@@ -224,8 +224,8 @@ export function QualityGateWorkspace() {
       </div>
 
       {canViewDefinitions ? (
-        <>
-          {definitionsQuery.isLoading ? <p data-testid="m52-quality-view-all-quality-gate-configure" role="status" className="py-8 text-center text-sm text-gray-500">{tx("Loading gate definitions…")}</p> : null}
+        <div data-testid="m52-quality-view-all-quality-gate-configure" className="space-y-6">
+          {definitionsQuery.isLoading ? <p role="status" className="py-8 text-center text-sm text-gray-500">{tx("Loading gate definitions…")}</p> : null}
           {definitionsQuery.isError ? <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{tx("Could not load gate definitions:")} {errorMessage(definitionsQuery.error)}</p> : null}
           {!definitionsQuery.isLoading && !definitionsQuery.isError && definitions.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-600">
@@ -246,7 +246,7 @@ export function QualityGateWorkspace() {
               ]}
             />
           )}
-        </>
+        </div>
       ) : (
         <p className="rounded-lg border border-gray-200 bg-white p-4 text-sm text-gray-600" role="status">
           {tx("Gate definition details require quality.view_all or quality.gate_configure. You can still review evaluation history below.")}

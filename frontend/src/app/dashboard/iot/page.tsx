@@ -221,7 +221,7 @@ export default function IoTDashboardPage() {
       {/* Manual ingest */}
       {tab === "ingest" && (
         <PermissionGuard permission="iot.ingest">
-        <div className="bg-white border rounded-lg p-5 shadow-sm space-y-3 max-w-lg">
+        <div data-testid="m52-iot-ingest" className="bg-white border rounded-lg p-5 shadow-sm space-y-3 max-w-lg">
           <h2 className="text-sm font-semibold text-gray-700">{tx("Manual Sensor Data Ingest")}</h2>
           <p className="text-xs text-gray-400">{tx("For testing. In production, devices POST to")} <code className="bg-gray-100 px-1 rounded">/api/v1/iot/ingest</code> {tx("directly.")}</p>
           {ingestResult && <div className="bg-green-50 border border-green-200 rounded p-2 text-xs text-green-700">{ingestResult}</div>}
@@ -244,7 +244,7 @@ export default function IoTDashboardPage() {
       {/* Add threshold */}
       {tab === "thresholds" && (
         <PermissionGuard permission="iot.configure">
-        <div className="bg-white border rounded-lg p-5 shadow-sm space-y-3 max-w-lg">
+        <div data-testid="m52-iot-configure" className="bg-white border rounded-lg p-5 shadow-sm space-y-3 max-w-lg">
           <h2 className="text-sm font-semibold text-gray-700">{tx("Add Alert Threshold")}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {([["Machine ID *","machine_id","e.g. LINE-A-001"],[tx("Metric Name *"),"metric_name","e.g. temperature"],[tx("Min Threshold"),"min_threshold","e.g. 20"],[tx("Max Threshold"),"max_threshold","e.g. 95"],["Description","description","Optional"]] as const).map(([label,key,ph]) => (

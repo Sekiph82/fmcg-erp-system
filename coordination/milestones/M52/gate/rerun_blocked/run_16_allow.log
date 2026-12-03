@@ -1,0 +1,11 @@
+{"pid":"S.ceo","locale":"en","vpName":"desktop","ran":14,"BLOCKED":9,"PASS":5}
+{"pid":"S.admin","locale":"en","vpName":"desktop","ran":18,"BLOCKED":12,"PASS":6}
+{"pid":"S.cfo","locale":"en","vpName":"desktop","ran":5,"BLOCKED":3,"PASS":2}
+{"pid":"S.coo","locale":"en","vpName":"desktop","ran":21,"BLOCKED":15,"PASS":6}
+{"pid":"S.company_admin","locale":"en","vpName":"desktop","ran":9,"BLOCKED":4,"PASS":5}
+{"pid":"S.factory_manager","locale":"en","vpName":"desktop","ran":12,"BLOCKED":5,"PASS":7}
+{"pid":"S.quality_manager","locale":"en","vpName":"desktop","ran":10,"PASS":5,"BLOCKED":5}
+{"pid":"S.cto","locale":"en","vpName":"desktop","ran":15,"BLOCKED":13,"PASS":2}
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":37,"BLOCKED":28,"PASS":9}
+TOTAL {"BLOCKED":94,"PASS":47}
+finished

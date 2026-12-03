@@ -553,15 +553,22 @@ async function revealControl(page, scan, url) {
       return any; },
     async () => { const card = page.locator("main div.cursor-pointer, main [role=button]:not(button)").first(); if (!(await card.count())) return false; await card.click({ timeout: 3000 }); return true; },
     // in-page tab bars built from plain buttons (no role=tab): a row of 2+ sibling buttons under one bar, e.g. the BOM page's Overview/Formula/Yield
-    async () => { const tabs = page.locator("main div:has(> button + button) > button:not([aria-expanded])"); const n = Math.min(await tabs.count(), 8); const here = page.url(); for (let i = 0; i < n; i++) { await tabs.nth(i).click({ timeout: 3000 }).catch(() => {}); await sleep(500); if (page.url() !== here) { await page.goto(here, { waitUntil: "domcontentloaded" }).catch(() => {}); await settle(page); continue; } const s = await scan(); if (s.enabled) return true; await page.keyboard.press("Escape").catch(() => {}); } return false; },
+    async () => { const tabs = page.locator("main div:has(> button + button) > button:not([aria-expanded])"); const n = Math.min(await tabs.count(), 16); const here = page.url(); for (let i = 0; i < n; i++) { if (process.env.M52_DEBUG) console.error("tab click", i, await tabs.nth(i).innerText().catch(() => "?")); await tabs.nth(i).click({ timeout: 3000 }).catch((e) => { if (process.env.M52_DEBUG) console.error("click failed", String(e.message).slice(0, 120)); }); await sleep(500); if (page.url() !== here) { await page.goto(here, { waitUntil: "domcontentloaded" }).catch(() => {}); await settle(page); continue; } const s = await scan(); if (s.enabled) return true; await page.keyboard.press("Escape").catch(() => {});
+      if (await page.locator("[role=dialog], [aria-modal=true], .fixed.inset-0").first().isVisible().catch(() => false)) { await page.goto(here, { waitUntil: "domcontentloaded" }).catch(() => {}); await settle(page); await decided(page).catch(() => {}); } } return false; },
+    // a row's own "View ..." / "Details" / "Manage" button opens the record panel (shipments: "View POs & containers")
+    async () => { const btns = page.locator("main tbody button, main li button, main [role=row] button"); await btns.first().waitFor({ timeout: 10000 }).catch(() => {});
+      const texts = await btns.allInnerTexts(); const i = texts.findIndex((t) => /^\s*(View|Details|Open|Manage|Review|Select)/i.test(t)); if (i < 0) return false; await btns.nth(i).click({ timeout: 3000 }); return true; },
   ];
   // revealing only reads: any write a reveal click would send (a row's first button can be Send or Accept) is aborted
   const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
   await page.route(`${API}/**`, guard);
   try {
+    if (process.env.M52_DEBUG) console.error("reveal start", page.url(), (await page.locator("main").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 150));
     for (const open of attempts) {
-      try { if (!(await open())) continue; } catch { continue; }
+      if (open !== attempts[0]) { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {}); await settle(page); await decided(page).catch(() => {}); await sleep(2500); }   // every attempt starts from the untouched page (a click can open an edit form or a dialog that replaces the list)
+      try { if (!(await open())) { if (process.env.M52_DEBUG) console.error("attempt false", attempts.indexOf(open)); continue; } } catch (e) { if (process.env.M52_DEBUG) console.error("attempt threw", attempts.indexOf(open), String(e.message).slice(0, 100)); continue; }
       await sleep(700); const s = await scan(); if (s.enabled) return s;
+      if (process.env.M52_DEBUG) console.error("reveal attempt", attempts.indexOf(open), JSON.stringify({ v: s.visible, e: s.enabled }), (await page.locator("main").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 150));
       await page.keyboard.press("Escape").catch(() => {});
     }
   } finally { await page.unroute(`${API}/**`, guard).catch(() => {}); }
@@ -604,12 +611,16 @@ const ROW_OPEN = {
   "nav:sales#quotes::esign.cancel": { rowClick: ["M52-Q-0001", "Share"] },
   "nav:documents#esign::esign.request": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.cancel": { clicks: ["DocuSign / Adobe Sign"] },
   "nav:documents#esign::esign.view": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.admin": { clicks: ["DocuSign / Adobe Sign"] },
+  "nav:utility-management#iot::iot.ingest": { clicks: ["Ingest Data"] }, "nav:utility-management#iot::iot.configure": { clicks: ["+ Threshold"] },
+  "page:/dashboard/quality/packaging-specs::quality.create": { clicks: ["M52-MAT-SLES"] }, "page:/dashboard/quality/packaging-specs::quality.approve": { clicks: ["M52-MAT-SLES"] },
+  "nav:maintenance#predictive::maintenance.create": { select: ["REVIEWED"] }, "nav:maintenance#predictive::maintenance.review_prediction": { select: ["REVIEWED"] },
 };
 async function openRow(page, rowId, locale) {   // reads only: writes are aborted while the opening clicks run
-  const o = ROW_OPEN[rowId.replace(/^[^|]+\|/, "")]; if (!o || (!o.clicks && !o.rowClick)) return;
+  const o = ROW_OPEN[rowId.replace(/^[^|]+\|/, "")]; if (!o || (!o.clicks && !o.rowClick && !o.select)) return;
   const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
   await page.route(`${API}/**`, guard);
   try {
+    for (const v of o.select || []) { await page.locator("main select").evaluateAll((els, val) => { const el = els.find((e) => [...e.options].some((x) => x.value === val)); if (el) el.dataset.m52pick = "1"; }, v); await page.locator("main select[data-m52pick]").first().selectOption(v).catch(() => {}); await sleep(900); }
     if (o.rowClick) { const row = page.locator("main tr, main li, main [role=row]").filter({ hasText: o.rowClick[0] }).first(); await row.locator("button, a").filter({ hasText: tr(locale, o.rowClick[1]) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
     for (const l of o.clicks || []) { await page.locator("main button, main [role=tab], main a").filter({ hasText: tr(locale, l) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
   } finally { await page.unroute(`${API}/**`, guard).catch(() => {}); }
@@ -619,11 +630,23 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   { const o = ROW_OPEN[r.id.replace(/^[^|]+\|/, "")]; if (o?.url) url = o.url; }
   const t0 = Date.now(); const hint = r.controls?.find((c) => c.hint)?.hint; const probe = r.controls?.find((c) => c.probe)?.probe;
   const base = (st, why, extra = {}) => ({ status: st, why: why ? [why] : [], ms: Date.now() - t0, ...extra });
+  if (r.expect === "CHECK" && /::expr:lifecyclePermission$/.test(r.id)) {   // bom/[id]: the next-step button of a DRAFT version is guarded by bom.edit (UNDER_REVIEW: bom.approve, APPROVED: bom.release); the seeded record is a DRAFT
+    const sib = matrix.personas[pid]?.rows.find((x) => x.id === `${pid}|page:/dashboard/bom/[id]::bom.edit`);
+    if (!sib || !["ALLOW", "DENY"].includes(sib.expect)) return base("BLOCKED", "permission is a runtime expression and the persona has no bom.edit row to derive it from");
+    await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page);
+    const t = await mainText(page); if (await page.getByTestId("access-denied").count() || isBlank(t)) return base("BLOCKED", "the BOM page did not render for this persona");
+    const names = ["Submit for Review", "Approve", "Release"].map((k) => tr(locale, k));
+    const all = await page.locator("main button").allInnerTexts(); const n = all.filter((x) => names.includes(x.trim())).length;
+    const first = page.locator("main button").filter({ hasText: names[0] }).first();
+    const draft = !!(await page.getByText(/^\s*DRAFT\s*$/).count());
+    if (sib.expect === "ALLOW") return n && await first.isEnabled() ? base("PASS", "the next-step button of the DRAFT BOM is shown and enabled (guard resolves to bom.edit)") : base("BLOCKED", draft ? "no next-step button although the persona may edit" : "the record is not a DRAFT, so the guard resolves to another permission");
+    return n ? base("FAIL", "next-step button shown without bom.edit") : base(draft ? "PASS" : "BLOCKED", draft ? "no next-step button on the DRAFT BOM (guard resolves to bom.edit)" : "the record is not a DRAFT");
+  }
   if (r.expect === "CHECK") return base("BLOCKED", "permission is a runtime expression");
   if (!hint && probe) return await probeRow(page, r, probe, t0);
   if (!hint) return base("BLOCKED", "no label, data-testid or API probe next to the guard in source (listed in MATRIX.md: action guards without label)");
   const screenKey = `${r.screen}|${hint}`;   // a label seen on desktop counts for mobile too
-  if (page.url().replace(BASE, "") !== url || !(await page.getByTestId("sidebar").count().catch(() => 1)) ) { /* the exact screen, tab included: a row run on its own must not inherit another tab of the same page */ try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page, 15000); } catch { /* checked below */ } }
+  if (true) { /* always a fresh load: a previous row on the same URL may have left a tab, a dialog or an error banner open */ /* the exact screen, tab included: a row run on its own must not inherit another tab of the same page */ try { await page.goto(BASE + url, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(page); await decided(page, 15000); } catch { /* checked below */ } }
   await openRow(page, r.id, locale);
   const isTid = hint.startsWith("testid:");
   const label = isTid ? hint.slice(7) : tr(locale, hint);
@@ -1081,7 +1104,7 @@ async function runJob(browser, pid, locale, vpName, results) {
   const cellKey = `${vpName}.${locale}`;
   const store = results;
   const GLOBAL_OK = ["global:login", "global:home", "global:menu", "global:two_factor", "global:locale_switch", "global:logout_session", "global:offline", "global:notifications", "global:global_search", "global:change_password"];
-  let wantRows = persona.rows.filter((r) => r.expect !== "NOT_APPLICABLE").filter((r) => !SCREEN || r.id.includes(SCREEN))
+  let wantRows = persona.rows.filter((r) => r.expect !== "NOT_APPLICABLE").filter((r) => !SCREEN || SCREEN.split(",").some((x) => r.id.includes(x)))
     .filter((r) => !r.id.includes("|global:") || GLOBAL_OK.some((g) => r.id.endsWith(g)));
   const order = (r) => (r.id.endsWith("global:logout_session") || r.id.endsWith("act:sign_out") ? 3 : r.id.endsWith("global:change_password") ? 2.5 : r.id.endsWith("global:locale_switch") ? 2 : r.id.endsWith("global:offline") ? 1 : 0);
   wantRows = wantRows.map((r, i) => [r, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map((x) => x[0]);

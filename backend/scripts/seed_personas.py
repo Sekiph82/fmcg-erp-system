@@ -707,21 +707,39 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     async def g31_maintenance():
         asset = await ensure(db, M["Asset"], {"asset_no": "M52-AST-MIX1"}, {"name": "POVU mixing tank 1"})
         await ensure(db, M["PMPlan"], {"asset_id": asset.id, "name": "M52 monthly mixer service"}, {})
-        mach = (await db.execute(select(M["Machine"]).limit(1))).scalars().first() if "Machine" in M else None
-        if mach is not None:
-            for st, mode in (("OPEN", "M52 bearing wear"), ("REVIEWED", "M52 seal leak")):
-                pr = await ensure(db, M["MaintenancePrediction"], {"machine_id": mach.id, "failure_mode": mode}, {"predicted_failure_date": next_year, "recommended_action": "Inspect and replace (synthetic)"})
-                pr.status = st
-                if hasattr(pr, "work_order_id"):
-                    pr.work_order_id = None
+        for st, mode in (("OPEN", "M52 bearing wear"), ("REVIEWED", "M52 seal leak")):   # machine_id is a free string, no machine row is needed
+            pr = await ensure(db, M["MaintenancePrediction"], {"machine_id": "M52-MIX1", "failure_mode": mode}, {"machine_name": "POVU mixing tank 1", "asset_id": asset.id, "predicted_failure_date": next_year, "recommended_action": "Inspect and replace (synthetic)"})
+            pr.status = st
+            if hasattr(pr, "work_order_id"):
+                pr.work_order_id = None
 
     async def g31_finance():
         from app.services.posting_rules_catalog import PROPOSED_NOTE
-        r = await ensure(db, M["AccountingPostingRule"], {"source_module": "m52", "source_event": "m52_proposed"}, {"rule_name": "M52 proposed rule (synthetic)", "is_active": False})
+        r = await ensure(db, M["AccountingPostingRule"], {"source_module": "production", "source_event": "SEMI_FINISHED_ISSUE"}, {"rule_name": "Semi-finished issue (proposed, synthetic)", "is_active": False})
         r.is_active, r.notes = False, PROPOSED_NOTE
         cfg = await ensure(db, M["SystemConfig"], {"key": "m52.demo.editable"}, {"value": "1"} if "value" in M["SystemConfig"].__table__.columns else {})
         if hasattr(cfg, "is_editable"):
             cfg.is_editable = True
+
+    async def g31_imports():   # a FormuLab formula release (DRAFT recipe) and a PackLab packaging spec (DRAFT): the approve/create controls show on them
+        from app.models.ecosystem_identity import ServiceAccount
+        from app.models.ecosystem_imports import FormulaReleaseImport
+        from app.models.ecosystem_packaging import PackagingSpec
+        from app.models.recipe import RecipeStatus
+        co, now = fx["company"].id, datetime.now(timezone.utc)
+        who = (await db.execute(select(User).limit(1))).scalars().first()
+        dish = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
+        mat = await ensure(db, M["Material"], {"code": "M52-MAT-SLES"}, {"name": "POVU SLES 70% surfactant", "material_type": M["Material"].material_type.type.enum_class.RAW})
+        sa_f = await ensure(db, ServiceAccount, {"client_id": "m52-formulab"}, {"name": "M52 FormuLab (synthetic)", "app": "formulab", "company_id": co, "scopes": []})
+        sa_p = await ensure(db, ServiceAccount, {"client_id": "m52-packlab"}, {"name": "M52 PackLab (synthetic)", "app": "packlab", "company_id": co, "scopes": []})
+        rec = await ensure(db, M["Recipe"], {"product_id": dish.id, "version": "M52-FR-1"}, {"name": "POVU lemon dish soap formula release", "status": RecipeStatus.DRAFT})
+        rec.status = RecipeStatus.DRAFT
+        rid = uuid.UUID("00000000-0000-4000-8000-0000000052f1")
+        await ensure(db, FormulaReleaseImport, {"release_id": rid}, {"recipe_id": rec.id, "product_id": dish.id, "formula_id": "m52-f1", "formula_code": "M52-FORM-1", "version_id": "m52-v1", "version_number": 1,
+                     "content_sha256": "0" * 64, "approver_subject": "m52-formulab-approver", "approver_user_id": who.id, "approved_at": now, "released_at": now, "service_account_id": sa_f.id})
+        spec = await ensure(db, PackagingSpec, {"release_id": uuid.UUID("00000000-0000-4000-8000-0000000052f2")}, {"material_id": mat.id, "source_asset_id": "m52-asset", "source_revision_id": "m52-rev-1", "family": "BOTTLE",
+                     "dimensions": [{"name": "height", "nominal": {"value": "200", "unit": "mm"}, "evidence": {"provenance": "designed", "scale_state": "nominal"}}], "release_body": {}, "content_sha256": "1" * 64, "approver_subject": "m52-packlab-approver", "source_approver_user_id": who.id, "released_at": now, "service_account_id": sa_p.id})
+        spec.status, spec.needs_first_article, spec.dimensions = "DRAFT", 1, [{"name": "height", "nominal": {"value": "200", "unit": "mm"}, "evidence": {"provenance": "designed", "scale_state": "nominal"}}]
 
     async def g31_logistics_crm():
         shp = await ensure(db, M["InternationalShipment"], {"shipment_no": "M52-ISHP-0001"}, {})
@@ -742,7 +760,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
                      ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media),
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
-                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock)):
+                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports)):
         await step(name, fn)
     return ids, tokens, report
 

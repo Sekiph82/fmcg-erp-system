@@ -50,7 +50,7 @@ function Review() {
             <div className="text-xs text-gray-500 break-all">{tx("Release digest")} {r.content_sha256}</div>
             {(r.shelf_life_days || r.approved_claims?.length) ? <div className="text-xs">{r.shelf_life_days ? tx("Shelf life {d} days", { d: String(r.shelf_life_days) }) : ""}{r.approved_claims?.length ? ` · ${tx("Claims")}: ${r.approved_claims.join(", ")}` : ""}</div> : null}
             {r.recipe_status === "DRAFT" && <PermissionGuard permission="recipe.approve">
-              <div className="flex gap-2 items-center pt-1"><input aria-label={tx("2FA code")} className="border rounded px-2 py-1 w-28" placeholder={tx("2FA code")} value={code[r.id] ?? ""} onChange={(e) => setCode({ ...code, [r.id]: e.target.value })} />
+              <div data-testid="m52-recipe-approve" className="flex gap-2 items-center pt-1"><input aria-label={tx("2FA code")} className="border rounded px-2 py-1 w-28" placeholder={tx("2FA code")} value={code[r.id] ?? ""} onChange={(e) => setCode({ ...code, [r.id]: e.target.value })} />
                 <button className="bg-emerald-700 text-white rounded px-3 py-1 disabled:opacity-40" disabled={(code[r.id] ?? "").length < 6} onClick={() => approve(r)}>{tx("Approve for production")}</button></div>
             </PermissionGuard>}
           </div>

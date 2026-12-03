@@ -58,7 +58,7 @@ function Access() {
               <input type="checkbox" aria-label={tx("{scope} for {name}", { scope: s, name: a.name })} checked={a.scopes.includes(s)} onChange={() => toggleScope(a, s)} /> {s}</PermissionGuard></label>)}</td>
             <td>{a.is_active ? tx("Active") : tx("Disabled")} <PermissionGuard permission="users.edit"><button className="underline ml-1" onClick={() => patch(a, { is_active: !a.is_active })}>{a.is_active ? tx("Disable") : tx("Enable")}</button></PermissionGuard></td></tr>)}</tbody></table></div>
         <PermissionGuard permission="users.edit">
-          <div className="flex flex-wrap gap-2 items-end border-t pt-2">
+          <div data-testid="m52-users-edit" className="flex flex-wrap gap-2 items-end border-t pt-2">
             <input aria-label={tx("Name")} className="border rounded px-2 py-1" placeholder={tx("Name, e.g. FormuLab server")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
             <input aria-label={tx("Client ID")} className="border rounded px-2 py-1 font-mono" placeholder={tx("IdP client ID")} value={form.client_id} onChange={(e) => setForm({ ...form, client_id: e.target.value })} />
             <select aria-label={tx("App")} className="border rounded px-2 py-1" value={form.app} onChange={(e) => setForm({ ...form, app: e.target.value })}>

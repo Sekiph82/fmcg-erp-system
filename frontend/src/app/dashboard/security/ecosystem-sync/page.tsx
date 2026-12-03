@@ -104,7 +104,7 @@ function SyncHealth() {
       </section>
 
       {canSeeProposals && <section className="bg-white rounded-xl border p-3 space-y-2" data-testid="pending-proposals">
-        <h2 className="font-semibold">{tx("Pending specialist proposals")}</h2>
+        <h2 data-testid="m52-products-view" className="font-semibold">{tx("Pending specialist proposals")}</h2>
         <p className="text-xs text-gray-500">{tx("A proposal changes nothing until a person with the right decides it; the person who proposed it cannot decide it.")}</p>
         {props.length === 0 && <p className="text-gray-500 text-xs">{tx("No proposal is waiting.")}</p>}
         <ul className="divide-y">{props.map((p) => <li key={p.command_id} className="py-2 space-y-1">

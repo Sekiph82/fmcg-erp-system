@@ -433,7 +433,7 @@ function InventoryContent() {
               onChange={(e) => setT("reference", e.target.value)} required />
             <Input label={tx("Notes")} onChange={(e) => setT("notes", e.target.value || undefined)} />
             <div className="flex gap-3 pt-2">
-              <Button
+              <Button data-testid="m52-inventory-transfer-all"
                 type="submit"
                 loading={transferMut.isPending}
                 disabled={!canTransferTarget}

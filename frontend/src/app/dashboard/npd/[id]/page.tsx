@@ -110,11 +110,11 @@ export default function NPDProjectDetailPage() {
           </div>
           <div className="flex items-center gap-3">
             <span className={`text-sm font-semibold rounded-full px-3 py-1 ${STAGE_COLOR[proj.stage] ?? "bg-gray-100 text-gray-600"}`}>{proj.stage}</span>
-            <PermissionGuard permission="npd.advance">
+            <PermissionGuard permission="npd.advance"><span data-testid="m52-npd-advance">
               <button onClick={advance} disabled={advancing || !allGatesApproved}
                 className="bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded disabled:opacity-40">
                 {advancing ? tx("Advancing…") : tx("Advance Stage →")}
-              </button>
+              </button></span>
             </PermissionGuard>
           </div>
         </div>
@@ -174,12 +174,12 @@ export default function NPDProjectDetailPage() {
                   permission="npd.edit"
                   fallback={
                     <label className="flex items-center gap-2 cursor-not-allowed opacity-70">
-                      <input data-testid="m52-npd-edit" type="checkbox" checked={val} disabled className="h-4 w-4" />
+                      <input type="checkbox" checked={val} disabled className="h-4 w-4" />
                       <span className="text-sm text-gray-700 capitalize">{key.replace(/_/g, " ")}</span>
                     </label>
                   }
                 >
-                  <label className="flex items-center gap-2 cursor-pointer">
+                  <label data-testid="m52-npd-edit" className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={val} onChange={(e) => toggleChecklist(type, key, e.target.checked)} className="h-4 w-4" />
                     <span className="text-sm text-gray-700 capitalize">{key.replace(/_/g, " ")}</span>
                   </label>
@@ -210,7 +210,7 @@ export default function NPDProjectDetailPage() {
         </div>
         {/* Add batch */}
         <PermissionGuard permission="npd.pilot">
-        <div className="px-4 py-3 border-t bg-gray-50 flex items-end gap-3 flex-wrap">
+        <div data-testid="m52-npd-pilot" className="px-4 py-3 border-t bg-gray-50 flex items-end gap-3 flex-wrap">
           <div>
             <label className="text-xs text-gray-500 block mb-1">{tx("Batch Ref")}</label>
             <input type="text" value={batchForm.batch_ref} onChange={(e) => setBatchForm((p) => ({ ...p, batch_ref: e.target.value }))} placeholder={tx("e.g. PILOT-001")}

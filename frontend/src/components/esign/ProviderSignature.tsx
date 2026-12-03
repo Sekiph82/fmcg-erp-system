@@ -95,7 +95,7 @@ export function ProviderSignaturePanel({ sourceType, sourceId, sourceStatus }: {
       .catch((e) => setMsg(errText(e))).finally(() => setBusy(false));
   };
   return (
-    <div className="border rounded p-3 bg-white space-y-2 text-xs" aria-label={tx("Provider e-signature")}>
+    <div data-testid="m52-esign-view" className="border rounded p-3 bg-white space-y-2 text-xs" aria-label={tx("Provider e-signature")}>
       <h3 className="font-semibold text-sm">{tx("Signature via provider")}</h3>
       <p className="text-gray-500">{tx("The approved document is frozen as a PDF snapshot. Any change afterwards voids the request. Simulated provider signatures are evidence for testing only and never shown as certified.")}</p>
       <fieldset className="flex flex-wrap gap-3">
@@ -136,7 +136,7 @@ function ProviderConfig({ r, onSaved }: { r: ProviderReadiness; onSaved: () => v
   const save = (live?: boolean) => providerSignApi.configure(r.provider, { settings: s, secrets: sec, ...(live === undefined ? {} : { live_enabled: live }) })
     .then(() => { setSec({}); setMsg(tx("Saved. Secrets are stored encrypted and never shown again.")); onSaved(); }).catch((e) => setMsg(errText(e)));
   return (
-    <div className="border rounded p-2 space-y-1">
+    <div data-testid="m52-esign-admin" className="border rounded p-2 space-y-1">
       <div className="flex items-center gap-2"><b>{r.label}</b><span>{r.ready ? tx("ready · {mode}", { mode: r.mode }) : tx("not ready")}</span></div>
       {r.reasons.map((x) => <p key={x} className="text-amber-700">{x}</p>)}
       <div className="grid sm:grid-cols-2 gap-1">
@@ -168,7 +168,7 @@ export function ProviderSignaturesTab() {
   }, []);
   useEffect(() => { load(); }, [load]);
   return (
-    <div className="space-y-3 text-xs">
+    <div data-testid="m52-esign-view" className="space-y-3 text-xs">
       {err && <p className="text-red-600" role="alert">{err}</p>}
       <div className="bg-white rounded-xl border p-3 space-y-2">
         <h2 className="text-sm font-semibold">{tx("Providers")}</h2>

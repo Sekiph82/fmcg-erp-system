@@ -276,7 +276,7 @@ export default function ConversionProfilePage() {
 
           {selectedId && (
             <PermissionGuard permission="audit.view">
-              <ConversionProfileHistory profileId={selectedId} />
+              <div data-testid="m52-audit-view"><ConversionProfileHistory profileId={selectedId} /></div>
             </PermissionGuard>
           )}
 

@@ -1,0 +1,15 @@
+{"pid":"S.ceo","locale":"en","vpName":"desktop","ran":14,"PASS":8,"BLOCKED":5,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.admin","locale":"en","vpName":"desktop","ran":18,"PASS":8,"BLOCKED":7,"ACTION_VISIBLE_ONLY":3}
+{"pid":"S.cfo","locale":"en","vpName":"desktop","ran":3,"PASS":1,"ACTION_VISIBLE_ONLY":1,"BLOCKED":1}
+{"pid":"S.coo","locale":"en","vpName":"desktop","ran":20,"BLOCKED":9,"PASS":11}
+{"pid":"S.finance_manager","locale":"en","vpName":"desktop","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.warehouse_operator","locale":"en","vpName":"desktop","ran":2,"BLOCKED":1,"PASS":1}
+{"pid":"S.logistics_officer","locale":"en","vpName":"desktop","ran":4,"PASS":2,"BLOCKED":2}
+{"pid":"S.cto","locale":"en","vpName":"desktop","ran":13,"PASS":4,"BLOCKED":9}
+{"pid":"S.company_admin","locale":"en","vpName":"desktop","ran":4,"PASS":3,"BLOCKED":1}
+{"pid":"S.maintenance_technician","locale":"en","vpName":"desktop","ran":2,"PASS":1,"BLOCKED":1}
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":25,"BLOCKED":18,"ACTION_VISIBLE_ONLY":2,"PASS":5}
+{"pid":"S.factory_manager","locale":"en","vpName":"desktop","ran":5,"PASS":3,"BLOCKED":2}
+{"pid":"S.quality_manager","locale":"en","vpName":"desktop","ran":5,"PASS":2,"BLOCKED":3}
+TOTAL {"PASS":51,"BLOCKED":59,"ACTION_VISIBLE_ONLY":8}
+finished
