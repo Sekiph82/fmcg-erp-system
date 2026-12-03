@@ -12,7 +12,7 @@ import CloseIcon from "@vector-im/compound-design-tokens/assets/web/icons/close"
 import { getClient, mediaFor, sdk, uploadFor } from "./matrix";
 import { t, useLang } from "./i18n";
 import RoomAvatar from "./RoomAvatar";
-import { ARCHIVE, PIN, dmPartner, hasTag, isDM, isMuted, roomTitle, setMuted, timeLabel, useClientTick } from "./rooms";
+import { ARCHIVE, PIN, dmPartnerId, hasTag, isDM, isMuted, nameOf, roomTitle, setMuted, timeLabel, useClientTick } from "./rooms";
 
 const SHOWN = new Set(["m.room.message", "m.room.encrypted", "m.sticker"]);
 const QUICK = ["👍", "❤️", "😂", "🙏", "✅"];
@@ -68,8 +68,8 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   }
   const typing = room.getMembers().filter((m) => m.typing && m.userId !== me);
   const encrypted = room.hasEncryptionStateEvent();
-  const partner = isDM(room) ? dmPartner(room) : undefined;
-  const name = (uid: string) => room.getMember(uid)?.name || "…";
+  const partner = isDM(room) ? dmPartnerId(room) : undefined;
+  const name = (uid: string) => nameOf(uid, room.getMember(uid));
   const fail = (x: unknown) => { console.warn(x); setErr(t("error.generic")); };
 
   const toggleReaction = (target: string, key: string) => {
@@ -124,7 +124,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   const toggleTag = (tag: string) => (hasTag(room, tag) ? c.deleteRoomTag(roomId, tag) : c.setRoomTag(roomId, tag, {})).catch(fail);
   const block = async () => {
     if (!partner) return;
-    await c.setIgnoredUsers([...new Set([...c.getIgnoredUsers(), partner.userId])]).catch(fail);
+    await c.setIgnoredUsers([...new Set([...c.getIgnoredUsers(), partner])]).catch(fail);
     setMenu(false); onBack();
   };
 
@@ -175,7 +175,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
         <RoomAvatar room={room} size="36px" />
         <span className="convo-title">
           <span className="chat-name">{roomTitle(room)}</span>
-          <span className="convo-sub">{typing.length ? `${typing.map((m) => m.name).join(", ")} ${t("chat.typing")}` : ""}</span>
+          <span className="convo-sub">{typing.length ? `${typing.map((m) => nameOf(m.userId, m)).join(", ")} ${t("chat.typing")}` : ""}</span>
         </span>
         <IconButton onClick={() => setMenu(!menu)} tooltip={t("chat.more")} aria-label={t("chat.more")}><MoreIcon /></IconButton>
       </header>
@@ -185,6 +185,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
           <li><button role="menuitem" onClick={() => toggleTag(PIN)}>{hasTag(room, PIN) ? t("chat.unpin") : t("chat.pin")}</button></li>
           <li><button role="menuitem" onClick={() => toggleTag(ARCHIVE)}>{hasTag(room, ARCHIVE) ? t("chat.unarchive") : t("chat.archive")}</button></li>
           {partner && <li><button role="menuitem" className="danger" onClick={block}>{t("chat.block")}</button></li>}
+          <li><button role="menuitem" className="danger" onClick={() => { if (window.confirm(t("chat.leaveConfirm"))) c.leave(roomId).then(onBack, fail); }}>{t("chat.leave")}</button></li>
         </ul>
       )}
       <p className="convo-banner">{encrypted ? "🔒 " + t("chat.encrypted") : t("chat.business")}</p>

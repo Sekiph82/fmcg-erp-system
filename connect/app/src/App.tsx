@@ -11,6 +11,7 @@ import Login from "./Login";
 import ChatList from "./ChatList";
 import Conversation from "./Conversation";
 import Profile from "./Profile";
+import NewChat from "./NewChat";
 import { unread, useClientTick } from "./rooms";
 
 // ERP pages open in POVU ERP itself; the ERP decides what this account may see.
@@ -30,18 +31,20 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   useLang(); useClientTick();
   const [tab, setTab] = useState<Tab>("chats");
   const [roomId, setRoomId] = useState<string>();
+  const [newChat, setNewChat] = useState(false);
   const c = getClient();
   if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
+  if (newChat) return <NewChat onOpen={(id) => { setNewChat(false); setRoomId(id); }} onClose={() => setNewChat(false)} />;
   if (roomId) return <><Offline show={offline} /><Conversation roomId={roomId} onBack={() => setRoomId(undefined)} /></>;
   return (
     <div className="home">
       <header className="top"><img src="/povu-brand/connect/icons/app/connect-icon-192.png" alt="" /><h1>{t(TABS.find((x) => x.id === tab)!.label)}</h1></header>
       <Offline show={offline} />
       <main className="tab-body">
-        {tab === "chats" && <ChatList onOpen={setRoomId} />}
+        {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <section className="panel"><p>{t("calls.soon")}</p></section>}
         {tab === "orders" && <ErpPanel text="orders.text" path="/dashboard/sales/orders" />}
         {tab === "alerts" && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:db16bfe5-14f0-4166-b67e-f4bc04ac7968",
+  "serialNumber": "urn:uuid:a6d31278-64c9-46de-b240-a46002fa3020",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-03T20:34:15.077Z",
+    "timestamp": "2026-12-03T21:04:43.231Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -2299,6 +2299,44 @@
       ]
     },
     {
+      "bom-ref": "qrcode-generator@2.0.4",
+      "type": "library",
+      "name": "qrcode-generator",
+      "version": "2.0.4",
+      "scope": "required",
+      "author": "Kazuhiko Arase",
+      "description": "QR Code Generator implementation in JavaScript.",
+      "purl": "pkg:npm/qrcode-generator@2.0.4",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/kazuhikoarase/qrcode-generator.git"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/kazuhikoarase/qrcode-generator/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "9994a23fa4676c7978c4bd80a791df9232e79b17ca70f5a959efdcfb95f10ae7ad11e9ea98d15fd451ff7ed5cf0ad146e7f4c3a1b8ec8f3eac48d2f44abf19f6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "re2js@2.10.0",
       "type": "library",
       "name": "re2js",
@@ -2832,6 +2870,7 @@
         "@vector-im/compound-design-tokens@11.3.1",
         "@vector-im/compound-web@10.8.0",
         "matrix-js-sdk@45.2.0",
+        "qrcode-generator@2.0.4",
         "react@19.3.1",
         "react-dom@19.3.1"
       ]
@@ -3305,6 +3344,10 @@
       "dependsOn": [
         "is-network-error@1.3.2"
       ]
+    },
+    {
+      "ref": "qrcode-generator@2.0.4",
+      "dependsOn": []
     },
     {
       "ref": "re2js@2.10.0",

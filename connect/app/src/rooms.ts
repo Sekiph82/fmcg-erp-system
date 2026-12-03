@@ -13,7 +13,7 @@ export function useClientTick(): void {
     if (!c) return;
     const evs = [sdk.ClientEvent.Room, sdk.ClientEvent.DeleteRoom, sdk.RoomEvent.Timeline, sdk.RoomEvent.Receipt, sdk.RoomEvent.Name,
       sdk.RoomEvent.Tags, sdk.RoomEvent.MyMembership, sdk.RoomEvent.LocalEchoUpdated, sdk.RoomEvent.Redaction, sdk.RoomEvent.UnreadNotifications,
-      sdk.RoomMemberEvent.Typing, sdk.ClientEvent.AccountData, sdk.MatrixEventEvent.Decrypted, sdk.ClientEvent.Sync] as string[];
+      sdk.RoomMemberEvent.Typing, sdk.ClientEvent.AccountData, sdk.MatrixEventEvent.Decrypted, sdk.ClientEvent.Sync, PROFILE] as string[];
     let raf = 0;
     const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(bump); };
     evs.forEach((e) => c.on(e as never, on as never));
@@ -28,14 +28,34 @@ export const hasTag = (r: sdk.Room, tag: string) => !!r.tags?.[tag];
 export const isDM = (r: sdk.Room) => {
   const c = getClient();
   const dms = (c?.getAccountData(sdk.EventType.Direct)?.getContent() ?? {}) as Record<string, string[]>;
-  return Object.values(dms).some((ids) => ids.includes(r.roomId)) || (r.getJoinedMemberCount() + r.getInvitedMemberCount() <= 2 && !r.name);
+  // m.direct, or invited as a DM (is_direct), or an unnamed room of two (r.name is always computed, so check the state event)
+  return Object.values(dms).some((ids) => ids.includes(r.roomId)) || !!r.getDMInviter()
+    || (r.getJoinedMemberCount() + r.getInvitedMemberCount() <= 2 && !r.currentState.getStateEvents("m.room.name", ""));
 };
-/** The other person in a DM (for avatar, block, and the chat title). */
-export const dmPartner = (r: sdk.Room) => {
+/** The other person in a DM (avatar, block, title). Uses the room summary (heroes), so it works with lazy-loaded members. */
+export const dmPartnerId = (r: sdk.Room): string | undefined => {
   const me = getClient()?.getUserId();
-  return r.getMembers().find((m) => m.userId !== me && (m.membership === "join" || m.membership === "invite"));
+  const id = r.getDMInviter() ?? r.guessDMUserId();
+  return id && id !== me ? id : undefined;
 };
-export const roomTitle = (r: sdk.Room) => (isDM(r) ? dmPartner(r)?.name : undefined) || r.name || "…";
+
+// People are shown by display name only, never by Matrix ID; missing names are fetched once from the profile API.
+const PROFILE = "povu.profile";
+const names = new Map<string, string>();
+export function nameOf(userId: string, member?: sdk.RoomMember | null): string {
+  const raw = member?.rawDisplayName;
+  if (raw && raw !== userId && !raw.startsWith("@")) return raw;
+  if (names.has(userId)) return names.get(userId) || "…";
+  names.set(userId, "");
+  const c = getClient();
+  c?.getProfileInfo(userId).then((p) => { names.set(userId, p.displayname || ""); (c.emit as (e: string) => boolean).call(c, PROFILE); }).catch(() => {});
+  return "…";
+}
+export const roomTitle = (r: sdk.Room): string => {
+  const pid = isDM(r) ? dmPartnerId(r) : undefined;
+  if (pid) return nameOf(pid, r.getMember(pid));
+  return r.name && !r.name.startsWith("@") ? r.name : "…";
+};
 export const unread = (r: sdk.Room) => r.getUnreadNotificationCount(sdk.NotificationCountType.Total) || 0;
 export const highlight = (r: sdk.Room) => r.getUnreadNotificationCount(sdk.NotificationCountType.Highlight) || 0;
 
@@ -69,4 +89,27 @@ export async function setMuted(roomId: string, mute: boolean) {
   if (mute) await c.addPushRule("global", sdk.PushRuleKind.RoomSpecific, roomId, { actions: [] });
   else await c.deletePushRule("global", sdk.PushRuleKind.RoomSpecific, roomId);
   c.pushRules = await c.getPushRules();
+}
+
+/** Open the direct chat with a person: reuse the existing one (m.direct), else create a private (encrypted) one. */
+export async function openDM(userId: string): Promise<string> {
+  const c = getClient()!;
+  const dms = (c.getAccountData(sdk.EventType.Direct)?.getContent() ?? {}) as Record<string, string[]>;
+  const live = (id: string) => ["join", "invite"].includes(c.getRoom(id)?.getMyMembership() ?? "");
+  // m.direct first; a DM someone else started may not be in my m.direct yet, so also match a joined 1:1 room with that person
+  const existing = (dms[userId] ?? []).find(live)
+    ?? c.getRooms().find((r) => live(r.roomId) && isDM(r) && dmPartnerId(r) === userId)?.roomId;
+  if (existing) return existing;
+  const { room_id } = await c.createRoom({ is_direct: true, invite: [userId], preset: sdk.Preset.TrustedPrivateChat,
+    initial_state: [{ type: "m.room.encryption", state_key: "", content: { algorithm: "m.megolm.v1.aes-sha2" } }] });
+  await c.setAccountData(sdk.EventType.Direct, { ...dms, [userId]: [...(dms[userId] ?? []), room_id] } as never);
+  return room_id;
+}
+
+/** POVU CONNECT contact code: a matrix.to link to the person (the ID is inside the code, never shown on screen). */
+export const contactLink = (userId: string) => `https://matrix.to/#/${userId}`;
+export function userFromLink(text: string): string | null {
+  const m = /^https:\/\/matrix\.to\/#\/(@[^/?]+)/.exec(text.trim());
+  const id = m ? decodeURIComponent(m[1]) : "";
+  return /^@[a-z0-9._=\-/+]+:[a-z0-9.\-]+(:\d+)?$/i.test(id) ? id : null;
 }

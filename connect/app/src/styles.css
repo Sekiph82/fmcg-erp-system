@@ -100,3 +100,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @media (min-width: 768px) { #root { max-width: 560px; margin: 0 auto; border-inline: 1px solid var(--cpd-color-border-disabled, #e1e6ec); } }
 /* Compound primary actions in POVU indigo */
 .cpd-theme-light { --cpd-color-bg-action-primary-rest: #4338ca; --cpd-color-bg-action-primary-hovered: #3730a3; --cpd-color-bg-action-primary-pressed: #312e81; }
+
+/* New chat */
+.chats { position: relative; min-height: 100%; }
+.fab { position: fixed; right: 18px; bottom: calc(var(--bar) + 18px + env(safe-area-inset-bottom)); width: 56px; height: 56px; border-radius: 18px; border: 0; background: var(--povu); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.25); display: grid; place-items: center; }
+@media (min-width: 768px) { .fab { right: calc(50% - 262px); } }
+.segments { display: flex; gap: 6px; padding: 8px 10px; overflow-x: auto; border-bottom: 1px solid var(--cpd-color-border-disabled, #e1e6ec); }
+.seg { flex: none; border: 1px solid var(--cpd-color-border-disabled, #e1e6ec); background: #fff; border-radius: 18px; padding: 8px 14px; min-height: 36px; }
+.seg.on { background: var(--povu); border-color: var(--povu); color: #fff; }
+.chat-row.on { background: var(--povu-soft); }
+label.check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; }
+label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
+.center { align-items: center; text-align: center; }
+.qr { width: 240px; height: 240px; image-rendering: pixelated; }
+.scan { padding: 16px; }
+.scan-video { width: 100%; border-radius: 12px; background: #000; }

@@ -2,12 +2,13 @@ import { useMemo, useState } from "react";
 import { Button, UnreadCounter } from "@vector-im/compound-web";
 import PinIcon from "@vector-im/compound-design-tokens/assets/web/icons/pin-solid";
 import MuteIcon from "@vector-im/compound-design-tokens/assets/web/icons/notifications-off";
+import NewIcon from "@vector-im/compound-design-tokens/assets/web/icons/chat-new";
 import { getClient, sdk } from "./matrix";
 import { t, useLang } from "./i18n";
 import RoomAvatar from "./RoomAvatar";
 import { ARCHIVE, PIN, hasTag, highlight, isMuted, lastActive, lastMessage, preview, roomTitle, timeLabel, unread, useClientTick } from "./rooms";
 
-export default function ChatList({ onOpen }: { onOpen: (roomId: string) => void }) {
+export default function ChatList({ onOpen, onNew }: { onOpen: (roomId: string) => void; onNew: () => void }) {
   useLang(); useClientTick();
   const [q, setQ] = useState("");
   const [showArchived, setShowArchived] = useState(false);
@@ -69,6 +70,7 @@ export default function ChatList({ onOpen }: { onOpen: (roomId: string) => void 
         </button>
         {showArchived && <ul className="chat-list archived">{archived.map(row)}</ul>}
       </>}
+      <button className="fab" onClick={onNew} aria-label={t("new.title")}><NewIcon width={26} height={26} /></button>
     </section>
   );
 }

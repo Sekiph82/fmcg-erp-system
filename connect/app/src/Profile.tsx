@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@vector-im/compound-web";
 import { getClient, logout } from "./matrix";
 import { LANG_NAMES, type Lang, getLang, setLang, t, useLang } from "./i18n";
-import { useClientTick } from "./rooms";
+import { nameOf, useClientTick } from "./rooms";
 
 export default function Profile({ onSignedOut }: { onSignedOut: () => void }) {
   useLang(); useClientTick();
@@ -35,7 +35,7 @@ export default function Profile({ onSignedOut }: { onSignedOut: () => void }) {
         <h2>{t("profile.blocked")}</h2>
         {blocked.length === 0 ? <p className="muted">{t("profile.noneBlocked")}</p> : (
           <ul className="plain">{blocked.map((u) => (
-            <li key={u}><span>{c.getUser(u)?.displayName || "…"}</span>
+            <li key={u}><span>{nameOf(u)}</span>
               <Button size="md" kind="secondary" onClick={() => c.setIgnoredUsers(blocked.filter((x) => x !== u))}>{t("chat.unblock")}</Button></li>))}</ul>
         )}
       </div>
