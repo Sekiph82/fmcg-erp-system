@@ -430,14 +430,14 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         if row is None:
             prod = (await db.execute(select(M["Product"]).limit(1))).scalars().first()
             if prod is None:
-                v = {"sku": "M52-DS-750", "name": "POVU lemon dish soap 750 ml"}
+                v = {"sku": "M52-DS-750", "name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"}
                 prod = M["Product"](**v, **_fill(M["Product"], v)); db.add(prod); await db.flush()
             row = M["Recipe"](product_id=prod.id, version="1.0", name="POVU lemon dish soap base")
             db.add(row); await db.flush()
         ids["/dashboard/recipes/[id]"] = str(row.id)
         # MF-1 (work order creation) needs a product with an APPROVED recipe: the order form lists only approved recipes
         from app.models.recipe import RecipeStatus
-        dish = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml"})
+        dish = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
         if not dish.selling_price:   # LG-2: the shop portal lists only products that have a price
             dish.selling_price = Decimal("250.00"); await db.flush()
         await ensure(db, M["Recipe"], {"product_id": dish.id, "version": "M52-A"}, {"name": "POVU lemon dish soap production recipe", "status": RecipeStatus.APPROVED})
@@ -594,7 +594,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     # ---- M52 gate (closure items 5-6): data the action sweep, the --actions flows and the field/POD, portal and supplier rows need ----
     async def povu_products():
         for sku, nm, price in (("M52-DS-750", "POVU lemon dish soap 750 ml", "280"), ("M52-LD-1KG", "POVU laundry detergent 1 kg", "420"), ("M52-FC-2L", "POVU lavender floor cleaner 2 L", "560")):
-            await ensure(db, M["Product"], {"sku": sku}, {"name": nm, **({"unit_price": Decimal(price)} if "unit_price" in M["Product"].__table__.columns else {})})
+            await ensure(db, M["Product"], {"sku": sku}, {"name": nm, "category": "HOUSEHOLD", **({"unit_price": Decimal(price)} if "unit_price" in M["Product"].__table__.columns else {})})
 
     async def trip_stops():
         """one trip stop (shipment on the driver's trip) per driver login, so the field app has a stop to deliver and prove (POD)"""
@@ -667,7 +667,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      "target_qty": Decimal("120"), "substitute_qty": Decimal("118"), "reason": "M52 SLES shortage (synthetic)", "requester_email": "planner@povu-demo.example.com", "requester_name": "M52 Planner"})
 
     async def g31_recipe_draft():   # a fixed DRAFT recipe with an item and a step: approve, edit, add/remove item and step, obsolete, delete all show on it
-        dish = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml"})
+        dish = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
         mat = await ensure(db, M["Material"], {"code": "M52-MAT-SLES"}, {"name": "POVU SLES 70% surfactant", "material_type": M["Material"].material_type.type.enum_class.RAW})
         from app.models.recipe import RecipeStatus
         r = await ensure(db, M["Recipe"], {"product_id": dish.id, "version": "M52-DRAFT"}, {"name": "POVU lemon dish soap draft recipe", "status": RecipeStatus.DRAFT})
@@ -730,7 +730,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         conv.status = "OPEN"
 
     async def g31_stock():   # a stock row in the main warehouse, and scope rows that allow adjust and transfer there (delete stays off: flow VO-MV@warehouse_operator proves that refusal)
-        prod = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml"})
+        prod = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
         await ensure(db, M["Stock"], {"warehouse_id": fx["warehouse"].id, "product_id": prod.id} if "product_id" in M["Stock"].__table__.columns else {"warehouse_id": fx["warehouse"].id}, {})
         await db.execute(text("UPDATE access_scopes SET can_adjust = true, can_transfer = true WHERE scope_type = 'warehouse' AND scope_id = :w"), {"w": str(fx["warehouse"].id)})
 

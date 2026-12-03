@@ -92,6 +92,27 @@ async def main() -> None:
                 db.add(dev)
                 await db.flush()
             out["users"][hint] = {"erp_username": u["erp_username"], "login_hint": hint, "subject": u["sub"], "formulab_device_id": str(dev.id)}
+        # synthetic supplier with a current LABSA price, for supplier_price.propose (+ expected_version) from FormuLab
+        from datetime import date
+        from decimal import Decimal
+        from app.models.master import Supplier
+        from app.models.procurement_suggestion import SupplierItemPrice
+        await db.execute(text("UPDATE products SET category = 'HOUSEHOLD' WHERE sku LIKE 'M52-%'"))   # detergents, not food
+        sup = (await db.execute(select(Supplier).where(Supplier.code == "M52-SUP-01"))).scalars().first()
+        if sup is None:
+            sup = Supplier(code="M52-SUP-01", name="POVU Demo Chemicals Supplier", city="Nairobi", country="Kenya",
+                           email="supply@povu-demo.example.com")
+            db.add(sup)
+            await db.flush()
+        labsa = (await db.execute(select(Material).where(Material.code == "M52-MAT-LABSA"))).scalars().one()
+        sp = (await db.execute(select(SupplierItemPrice).where(SupplierItemPrice.supplier_id == sup.id,
+                                                               SupplierItemPrice.material_id == labsa.id))).scalars().first()
+        if sp is None:
+            sp = SupplierItemPrice(supplier_id=sup.id, material_id=labsa.id, unit_price=Decimal("185.5"), currency="KES",
+                                   moq=Decimal("200"), uom="KG", lead_time_days=14, valid_from=date.today())
+            db.add(sp)
+            await db.flush()
+        out["supplier"] = {"erp_id": str(sup.id), "code": sup.code, "labsa_price_id": str(sp.id)}
         out["crosswalks"] = []
         for entity, code, ext in CROSSWALKS:
             model, col = (Product, Product.sku) if entity == "product" else (Material, Material.code)
