@@ -5,6 +5,7 @@
 2. ERP service scopes: one client scope per ERP service scope (backend/app/services/ecosystem_identity.py SERVICE_SCOPES),
    optional on the server client that may ask for it. The ERP grants only scopes the token asks for AND the ERP service
    account holds, so a server client requests e.g. scope="feed.read commands.write".
+3. Every user gets the realm default role (offline_access for desktop refresh tokens).
 Prints no secret. Usage: python -I connect/idp/configure_realm.py connect/.local/idp/.env
 """
 import json, sys, urllib.parse, urllib.request
@@ -19,7 +20,9 @@ form = urllib.parse.urlencode({"grant_type": "password", "client_id": "admin-cli
                                "username": env["KC_ADMIN_USER"], "password": env["KC_ADMIN_PASSWORD"]}).encode()
 
 
-def api(method, path, body=None):   # a fresh admin token per call: master admin tokens live 60 s
+def api(method, path=None, body=None):
+    if path is None:
+        method, path = "GET", method   # a fresh admin token per call: master admin tokens live 60 s
     token = json.load(urllib.request.urlopen(KC + "/realms/master/protocol/openid-connect/token", form))["access_token"]
     req = urllib.request.Request(KC + "/admin/realms/povu" + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
@@ -39,6 +42,14 @@ for ex in api("GET", "/authentication/flows/" + urllib.parse.quote(FLOW) + "/exe
             {"alias": "amr-" + ref, "config": {"default.reference.value": ref, "default.reference.maxAge": "36000"}})
 api("PUT", "", {"browserFlow": FLOW})
 print("browser flow:", api("GET", "")["browserFlow"])
+
+# 3. Imported users get no realm roles; give each the realm's default role (offline_access, account) so desktops may ask for
+#    offline_access (a refresh token kept by the desktop's OS key store).
+default = api("/roles/default-roles-povu")
+for u in api("/users"):
+    if not any(r["name"] == default["name"] for r in api(f"/users/{u['id']}/role-mappings/realm")):
+        api("POST", f"/users/{u['id']}/role-mappings/realm", [default])
+print("users with the default role:", sorted(u["username"] for u in api("/users")))
 
 for name in sorted({s for v in SCOPES.values() for s in v}):
     if not any(cs["name"] == name for cs in api("GET", "/client-scopes")):

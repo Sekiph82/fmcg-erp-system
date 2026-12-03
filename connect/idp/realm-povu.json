@@ -118,6 +118,7 @@
     {
       "username": "owner",
       "enabled": true,
+      "realmRoles": ["default-roles-povu"],
       "attributes": { "povu_role_note": ["Owner and administrator; the only real person in this realm"] },
       "credentials": [{ "type": "password", "value": "${OWNER_TEMP_PASSWORD}", "temporary": true }],
       "requiredActions": ["UPDATE_PASSWORD", "CONFIGURE_TOTP"]
@@ -129,6 +130,7 @@
       "email": "povu-test-buyer@povu-demo.example.com",
       "emailVerified": true,
       "enabled": true,
+      "realmRoles": ["default-roles-povu"],
       "attributes": { "synthetic": ["true"], "povu_role_note": ["Synthetic test account: proposes only, never approves or verifies"] },
       "credentials": [
         { "type": "password", "value": "${TEST_BUYER_PASSWORD}", "temporary": false },
@@ -144,6 +146,7 @@
       "email": "povu-test-logistics@povu-demo.example.com",
       "emailVerified": true,
       "enabled": true,
+      "realmRoles": ["default-roles-povu"],
       "attributes": { "synthetic": ["true"], "povu_role_note": ["Synthetic test account for PackLab: proposes only, never approves or verifies"] },
       "credentials": [
         { "type": "password", "value": "${TEST_LOGISTICS_PASSWORD}", "temporary": false },

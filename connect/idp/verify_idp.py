@@ -74,12 +74,12 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def browser_login(client_id, redirect, user="povu-test-buyer", key="TEST_BUYER"):
+def browser_login(client_id, redirect, user="povu-test-buyer", key="TEST_BUYER", scope="openid"):
     jar = CookieJar()
     op = urllib.request.build_opener(LoopbackCookies(jar), NoRedirect())
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
-    q = {"client_id": client_id, "response_type": "code", "scope": "openid", "redirect_uri": redirect, "state": "s",
+    q = {"client_id": client_id, "response_type": "code", "scope": scope, "redirect_uri": redirect, "state": "s",
          "code_challenge": challenge, "code_challenge_method": "S256"}
     try:
         page = op.open(meta["authorization_endpoint"] + "?" + urllib.parse.urlencode(q)).read().decode()
@@ -100,7 +100,9 @@ def browser_login(client_id, redirect, user="povu-test-buyer", key="TEST_BUYER")
         return 0, None
     s, body, _ = post(meta["token_endpoint"], {"grant_type": "authorization_code", "client_id": client_id, "code": code,
                                                "redirect_uri": redirect, "code_verifier": verifier})
-    return s, json.loads(body).get("access_token") if s == 200 else None
+    global last_tokens
+    last_tokens = json.loads(body) if s == 200 else {}
+    return s, last_tokens.get("access_token")
 
 
 port = secrets.randbelow(20000) + 40000
@@ -112,8 +114,11 @@ check("person token aud povu-erp-api", "povu-erp-api" in aud)
 check("person token amr has otp", "otp" in (c.get("amr") or []))
 check("person token auth_time fresh", isinstance(c.get("auth_time"), int) and time.time() - c["auth_time"] < 120)
 print("claims seen:", {k: c.get(k) for k in ("iss", "azp", "aud", "acr", "amr", "preferred_username")})
-s, tok = browser_login("packlab-desktop", f"http://127.0.0.1:{port}/callback", "povu-test-logistics", "TEST_LOGISTICS")
+s, tok = browser_login("packlab-desktop", f"http://127.0.0.1:{port}/callback", "povu-test-logistics", "TEST_LOGISTICS",
+                       "openid offline_access")
 check("PackLab test logistics user PKCE sign-in with password + TOTP", s == 200 and tok and "otp" in claims(tok).get("amr", []))
+check("packlab-desktop may keep an offline refresh token (scope offline_access)",
+      bool(last_tokens.get("refresh_token")) and claims(last_tokens["refresh_token"]).get("typ") == "Offline")
 s, _ = browser_login("packlab-desktop", "http://evil.example.com/callback")
 check("non-loopback redirect refused", s == 400)
 sys.exit(0 if ok else 1)
