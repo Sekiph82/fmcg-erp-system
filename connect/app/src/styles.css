@@ -122,3 +122,4 @@ label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
 .convo-search .muted { font-size: 12px; }
 .note.inline { margin: 4px 12px; font-size: 13px; color: var(--cpd-color-text-success-primary, #007a61); }
 .sheet.mentions { border-top: 1px solid var(--cpd-color-border-disabled, #e1e6ec); }
+.recovery-key { display: block; padding: 10px; background: var(--povu-soft); border-radius: 8px; font-size: 15px; word-spacing: 4px; user-select: all; overflow-wrap: anywhere; }

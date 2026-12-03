@@ -1,8 +1,48 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@vector-im/compound-web";
-import { getClient, logout } from "./matrix";
+import { type BackupState, backupState, getClient, logout, restoreBackup, setupBackup } from "./matrix";
 import { LANG_NAMES, type Lang, getLang, setLang, t, useLang } from "./i18n";
 import { nameOf, useClientTick } from "./rooms";
+
+function Backup() {
+  const [state, setState] = useState<BackupState>();
+  const [input, setInput] = useState("");
+  const [shownKey, setShownKey] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const refresh = () => backupState().then(setState, () => setState("unavailable"));
+  useEffect(() => { refresh(); }, []);
+  const run = async (work: () => Promise<void>, failMsg: string) => {
+    setBusy(true); setMsg("");
+    try { await work(); } catch (x) { console.warn(x); setMsg(failMsg); }
+    setBusy(false); setInput(""); refresh();
+  };
+  if (!state) return null;
+  return (
+    <div className="card">
+      <h2>{t("backup.title")}</h2>
+      {shownKey ? (<>
+        <p>{t("backup.saveKey")}</p>
+        <code className="recovery-key">{shownKey}</code>
+        <Button size="md" kind="secondary" onClick={() => navigator.clipboard.writeText(shownKey).then(() => setMsg(t("backup.copied")))}>{t("backup.copy")}</Button>
+        <Button size="md" kind="primary" onClick={() => { setShownKey(""); setMsg(""); }}>{t("backup.done")}</Button>
+      </>) : (<>
+        <p className="muted">{t(`backup.${state}`)}</p>
+        {state === "off" && (
+          <form onSubmit={(e) => { e.preventDefault(); run(async () => setShownKey(await setupBackup(input)), t("backup.failed")); }}>
+            <label>{t("backup.password")}<input type="password" autoComplete="current-password" value={input} onChange={(e) => setInput(e.target.value)} required /></label>
+            <Button size="md" kind="primary" type="submit" disabled={busy}>{busy ? t("backup.busy") : t("backup.setup")}</Button>
+          </form>)}
+        {state === "locked" && (
+          <form onSubmit={(e) => { e.preventDefault(); run(async () => { await restoreBackup(input); setMsg(t("backup.restored")); }, t("backup.wrongKey")); }}>
+            <label>{t("backup.key")}<input autoComplete="off" spellCheck={false} value={input} onChange={(e) => setInput(e.target.value)} required /></label>
+            <Button size="md" kind="primary" type="submit" disabled={busy}>{busy ? t("backup.busy") : t("backup.restore")}</Button>
+          </form>)}
+      </>)}
+      {msg && <span role="status" className="muted">{msg}</span>}
+    </div>
+  );
+}
 
 export default function Profile({ onSignedOut }: { onSignedOut: () => void }) {
   useLang(); useClientTick();
@@ -39,6 +79,7 @@ export default function Profile({ onSignedOut }: { onSignedOut: () => void }) {
               <Button size="md" kind="secondary" onClick={() => c.setIgnoredUsers(blocked.filter((x) => x !== u))}>{t("chat.unblock")}</Button></li>))}</ul>
         )}
       </div>
+      <Backup />
       <div className="card"><a href="/element/">{t("profile.security")}</a></div>
       <Button kind="secondary" destructive onClick={async () => { await logout(); onSignedOut(); }}>{t("profile.signOut")}</Button>
     </section>

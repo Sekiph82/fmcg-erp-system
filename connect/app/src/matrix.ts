@@ -1,6 +1,7 @@
 // Matrix session for POVU CONNECT: one MatrixClient (pinned matrix-js-sdk), Rust crypto for private chats, authenticated media.
 import * as sdk from "matrix-js-sdk";
 import { logger } from "matrix-js-sdk/lib/logger.js";
+import { decodeRecoveryKey } from "matrix-js-sdk/lib/crypto-api/recovery-key.js";
 
 (logger as unknown as { setLevel(l: string): void }).setLevel("warn");
 const KEY = "povu.connect.session";
@@ -8,6 +9,7 @@ export const BASE_URL = window.location.origin;   // the CONNECT proxy serves th
 
 type Session = { userId: string; deviceId: string; accessToken: string };
 let client: sdk.MatrixClient | null = null;
+let recoveryKey: Uint8Array<ArrayBuffer> | null = null;   // held in memory only while a backup action runs, never stored
 
 export const getClient = () => client;
 
@@ -28,7 +30,9 @@ export async function resume(): Promise<boolean> {
 }
 
 async function start(s: Session): Promise<void> {
-  client = sdk.createClient({ baseUrl: BASE_URL, ...s, timelineSupport: true });
+  client = sdk.createClient({ baseUrl: BASE_URL, ...s, timelineSupport: true, cryptoCallbacks: {
+    getSecretStorageKey: async ({ keys }) => { const id = Object.keys(keys)[0]; return recoveryKey && id ? [id, recoveryKey] : null; },
+  } });
   try {   // private (encrypted) chats; the store lives in this browser's IndexedDB
     await client.initRustCrypto({ cryptoDatabasePrefix: `povu-connect-${s.deviceId}` });
   } catch (e) {
@@ -106,6 +110,45 @@ export function mediaFor(content: { url?: string; file?: EncFile; info?: { mimet
     })());
   }
   return mediaCache.get(f.url)!;
+}
+
+// Message backup: private-chat keys are backed up on the server encrypted with a recovery key that only the person holds
+// (Matrix secret storage + key backup, done by the SDK's crypto). POVU cannot read the backup or recover a lost key.
+export type BackupState = "unavailable" | "off" | "on" | "locked";
+export async function backupState(): Promise<BackupState> {
+  const cr = client?.getCrypto();
+  if (!cr) return "unavailable";
+  if (!(await cr.getKeyBackupInfo())) return "off";
+  return (await cr.getSessionBackupPrivateKey()) ? "on" : "locked";   // locked: a backup exists, this device cannot read it yet
+}
+
+/** Turns backup on; returns the recovery key to show once. The password confirms the person for the key upload. */
+export async function setupBackup(password: string): Promise<string> {
+  const c = client!, cr = c.getCrypto()!;
+  const key = await cr.createRecoveryKeyFromPassphrase();
+  recoveryKey = key.privateKey;
+  try {
+    await cr.bootstrapCrossSigning({ authUploadDeviceSigningKeys: async (make) => {
+      try { await make(null); } catch (e) {
+        const session = (e as { data?: { session?: string } }).data?.session;
+        await make({ type: "m.login.password", identifier: { type: "m.id.user", user: c.getUserId()! }, password, session });
+      }
+    } });
+    await cr.bootstrapSecretStorage({ createSecretStorageKey: async () => key, setupNewSecretStorage: true, setupNewKeyBackup: true });
+  } finally { recoveryKey = null; }
+  return key.encodedPrivateKey!;
+}
+
+/** Unlocks the backup on this device with the recovery key and restores older private messages. */
+export async function restoreBackup(encoded: string): Promise<void> {
+  const cr = client!.getCrypto()!;
+  recoveryKey = decodeRecoveryKey(encoded.trim());   // throws on a mistyped key (checksum)
+  try {
+    await cr.bootstrapCrossSigning({});   // takes this person's signing keys from secret storage: this device becomes trusted
+    await cr.loadSessionBackupPrivateKeyFromSecretStorage();
+    await cr.checkKeyBackupAndEnable();
+    await cr.restoreKeyBackup();
+  } finally { recoveryKey = null; }
 }
 
 export { sdk };
