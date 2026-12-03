@@ -13,16 +13,26 @@ let recoveryKey: Uint8Array<ArrayBuffer> | null = null;   // held in memory only
 
 export const getClient = () => client;
 
-export async function login(username: string, password: string): Promise<void> {
+export const login = (username: string, password: string) =>
+  loginWith({ type: "m.login.password", identifier: { type: "m.id.user", user: username }, password });
+
+/** Single sign-on through the POVU identity provider; Synapse sends the browser back here with ?loginToken=. */
+export const ssoUrl = () => `${BASE_URL}/_matrix/client/v3/login/sso/redirect/oidc-povu?redirectUrl=${encodeURIComponent(BASE_URL + "/")}`;
+
+async function loginWith(params: Record<string, unknown>): Promise<void> {
   const tmp = sdk.createClient({ baseUrl: BASE_URL });
-  const r = await tmp.loginRequest({ type: "m.login.password", identifier: { type: "m.id.user", user: username }, password,
-    initial_device_display_name: "POVU CONNECT" });
+  const r = await tmp.loginRequest({ ...params, initial_device_display_name: "POVU CONNECT" } as never);
   const s: Session = { userId: r.user_id, deviceId: r.device_id, accessToken: r.access_token };
   localStorage.setItem(KEY, JSON.stringify(s));
   await start(s);
 }
 
 export async function resume(): Promise<boolean> {
+  const token = new URLSearchParams(window.location.search).get("loginToken");
+  if (token) {
+    window.history.replaceState(null, "", window.location.pathname);   // single-use token: keep it out of history
+    try { await loginWith({ type: "m.login.token", token }); return true; } catch { /* expired or already used: sign in again */ }
+  }
   const raw = localStorage.getItem(KEY);
   if (!raw) return false;
   try { await start(JSON.parse(raw) as Session); return true; }

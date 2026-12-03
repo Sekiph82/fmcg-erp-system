@@ -59,3 +59,8 @@ database:
     cp_min: 2
     cp_max: 10
     # password: in /data/secrets.yaml
+
+# Single sign-on through the POVU identity provider (connect/idp; provider details in /data/oidc.yaml, written by
+# connect/idp/connect_oidc.sh). Only the POVU CONNECT app may receive the login token without an extra confirmation page.
+sso:
+  client_whitelist: ["http://localhost:8448/"]

@@ -65,6 +65,7 @@ python -I connect/idp/verify_idp.py connect/.local/idp/.env        # end-to-end 
 - No self-registration, no password reset by email, brute-force protection, passwords of 12+ characters.
 - `owner`: the only real person. One-time password in `connect/.local/idp/.env`; at first sign-in Keycloak makes the owner choose their own password and set up an authenticator app. No agent uses this account.
 - `povu-test-buyer`, `povu-test-logistics`: synthetic users with password and TOTP seed in the env file, for automated checks only; they propose, never approve.
+- POVU CONNECT single sign-on: `bash connect/idp/connect_oidc.sh` writes `connect/.local/synapse/oidc.yaml` (client `povu-connect`, PKCE, secret from the env file) and restarts Synapse. The app shows "Sign in with your POVU account"; Synapse creates the Matrix account from the IdP `sub` with the IdP username as localpart (existing password accounts are never taken over: `allow_existing_users: false`). Password sign-in stays on for the synthetic test users during coexistence. Check: `node connect/app/e2e/sso.mjs connect/.local/idp/.env`.
 - start-dev (file database, HTTP) is for this local gate. Production needs a database, TLS hostname, `start` mode and the owner's approval.
 
 ## Production (not done here; owner approval needed)

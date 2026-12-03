@@ -135,3 +135,4 @@ label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
 .poll-form { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid var(--cpd-color-border-disabled, #e1e6ec); }
 .poll-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .poll-form input { min-height: 40px; padding: 0 10px; border: 1px solid var(--cpd-color-border-interactive-primary, #9199a4); border-radius: 8px; font: inherit; }
+.login-or { text-align: center; margin: 4px 0 0; font-size: 13px; opacity: .8; }

@@ -48,7 +48,10 @@ export default function Profile({ onSignedOut }: { onSignedOut: () => void }) {
   useLang(); useClientTick();
   const c = getClient()!;
   const me = c.getUser(c.getUserId()!);
-  const [name, setName] = useState(me?.displayName ?? "");
+  const [name, setName] = useState(me?.displayName && me.displayName !== me.userId ? me.displayName : "");   // the SDK falls back to the ID
+  useEffect(() => {   // a new account's profile may not be in the sync yet: read it from the server
+    c.getProfileInfo(c.getUserId()!).then((p) => setName((n) => n || p.displayname || "")).catch(() => {});
+  }, []);
   const [note, setNote] = useState("");
   const blocked = c.getIgnoredUsers();
 

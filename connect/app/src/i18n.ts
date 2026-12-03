@@ -7,6 +7,8 @@ const STRINGS = {
   "login.title": { en: "Sign in", sw: "Ingia", tr: "Giriş yap" },
   "login.username": { en: "Username", sw: "Jina la mtumiaji", tr: "Kullanıcı adı" },
   "login.password": { en: "Password", sw: "Nenosiri", tr: "Parola" },
+  "login.sso": { en: "Sign in with your POVU account", sw: "Ingia kwa akaunti yako ya POVU", tr: "POVU hesabınızla giriş yapın" },
+  "login.or": { en: "or with a CONNECT password", sw: "au kwa nenosiri la CONNECT", tr: "veya CONNECT parolasıyla" },
   "login.submit": { en: "Sign in", sw: "Ingia", tr: "Giriş yap" },
   "login.busy": { en: "Signing in…", sw: "Inaingia…", tr: "Giriş yapılıyor…" },
   "login.failed": { en: "Wrong username or password.", sw: "Jina la mtumiaji au nenosiri si sahihi.", tr: "Kullanıcı adı veya parola yanlış." },

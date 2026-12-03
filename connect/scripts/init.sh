@@ -19,6 +19,8 @@ database:
   args: {user: synapse, password: "$DBPW", database: synapse, host: connect-db, cp_min: 2, cp_max: 10}
 EOF
 fi
+# single sign-on providers (filled by connect/idp/connect_oidc.sh from the POVU identity provider); none until then
+[ -f .local/synapse/oidc.yaml ] || echo "oidc_providers: []" > .local/synapse/oidc.yaml
 if [ ! -f .local/synapse/signing.key ]; then
   MSYS_NO_PATHCONV=1 docker run --rm --entrypoint python "$SYNAPSE_IMAGE" -m synapse._scripts.generate_signing_key > .local/synapse/signing.key
 fi
