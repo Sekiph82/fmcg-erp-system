@@ -38,6 +38,15 @@
       "role": "Reverse proxy: loopback HTTP locally, TLS in production; Synapse admin API not exposed",
       "image": "caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17",
       "licence": "Apache-2.0"
+    },
+    "element-web-module-banner": {
+      "role": "Upstream Element module: top bar with POVU logo and a menu of ERP links (config key io.element.element-web-modules.banner)",
+      "repo": "https://github.com/element-hq/element-web",
+      "tag": "module/banner/v2.2.0",
+      "commit": "41bf6ef2d512eb5395ebda0126c41a65519726cf",
+      "release_asset": "banner-v2.2.0.zip",
+      "release_asset_sha256": "f46c5ac232385a13a99bd8d016e9f9b65544692294ec4e7b6e135b34e200426e",
+      "licence": "AGPL-3.0-only (or Element commercial); used unmodified, fetched by scripts/fetch_sources.sh into .upstream/banner"
     }
   },
   "selected_for_later": {

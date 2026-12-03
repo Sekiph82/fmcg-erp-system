@@ -33,6 +33,10 @@ http://localhost:8448 {
 		root * /srv
 		file_server
 	}
+	handle /povu-modules/* {
+		root * /srv
+		file_server
+	}
 	handle /manifest.json {
 		rewrite * /povu-brand/connect/manifest.json
 		root * /srv

@@ -38,6 +38,7 @@ services:
               "./brand:/srv/povu-brand/connect:ro",                          # CONNECT manifest + login background
               "../frontend/public/icons:/srv/povu-brand/icons:ro",           # Brand Vault app icons (byte-identical, see
               "../frontend/public/brand:/srv/povu-brand/logo:ro",            # coordination/brand-vault/VAULT_ROLLOUT_2026-11-26.md)
-              "../frontend/public/favicon.ico:/srv/povu-brand/favicon.ico:ro"]
+              "../frontend/public/favicon.ico:/srv/povu-brand/favicon.ico:ro",
+              "./.upstream/banner:/srv/povu-modules/banner:ro"]                  # Element banner module (scripts/fetch_sources.sh)
     depends_on: [synapse, element]
     restart: unless-stopped

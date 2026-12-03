@@ -11,14 +11,18 @@
         "welcome_background_url": "/povu-brand/connect/connect-bg.svg",
         "auth_footer_links": []
     },
-    "embedded_pages": { "login_for_welcome": true },
+    "embedded_pages": {
+        "login_for_welcome": true
+    },
     "disable_custom_urls": true,
     "disable_guests": true,
     "disable_3pid_login": true,
     "disable_login_language_selector": false,
     "force_verification": true,
     "default_federate": false,
-    "room_directory": { "servers": [] },
+    "room_directory": {
+        "servers": []
+    },
     "mobile_guide_toast": false,
     "show_labs_settings": false,
     "default_country_code": "KE",
@@ -50,7 +54,86 @@
                     "timeline-highlights-color": "#eef2ff"
                 }
             }
-        ]
+        ],
+        "UIFeature.advancedSettings": false,
+        "UIFeature.widgets": false,
+        "UIFeature.urlPreviews": false,
+        "UIFeature.allowCreatingPublicRooms": false,
+        "UIFeature.allowCreatingPublicSpaces": false,
+        "UIFeature.passwordReset": false,
+        "UIFeature.deactivate": false,
+        "UIFeature.locationSharing": false,
+        "UIFeature.voip": false
     },
-    "element_call": { "disable": true }
+    "element_call": {
+        "disable": true
+    },
+    "modules": [
+        "/povu-modules/banner/index.js"
+    ],
+    "io.element.element-web-modules.banner": {
+        "logo_url": "http://localhost:8448/povu-brand/icons/povu-icon-192.png",
+        "logo_height": 36,
+        "heading_href": "http://localhost:8448/",
+        "title": "POVU CONNECT",
+        "menu": {
+            "type": "static",
+            "logo_url": "http://localhost:8448/povu-brand/logo/povu-logo.png",
+            "logo_height": 48,
+            "categories": [
+                {
+                    "name": "POVU ERP",
+                    "links": [
+                        {
+                            "icon_uri": "http://localhost:8448/povu-brand/connect/icons/orders.svg",
+                            "name": "Orders",
+                            "link_url": "http://localhost:3000/dashboard/sales/orders",
+                            "target": "_blank"
+                        },
+                        {
+                            "icon_uri": "http://localhost:8448/povu-brand/connect/icons/approvals.svg",
+                            "name": "Approvals",
+                            "link_url": "http://localhost:3000/dashboard/my-approvals",
+                            "target": "_blank"
+                        },
+                        {
+                            "icon_uri": "http://localhost:8448/povu-brand/connect/icons/alerts.svg",
+                            "name": "Alerts",
+                            "link_url": "http://localhost:3000/dashboard/notification-center",
+                            "target": "_blank"
+                        },
+                        {
+                            "icon_uri": "http://localhost:8448/povu-brand/connect/icons/field.svg",
+                            "name": "Field app",
+                            "link_url": "http://localhost:3000/dashboard/field",
+                            "target": "_blank"
+                        },
+                        {
+                            "icon_uri": "http://localhost:8448/povu-brand/connect/icons/profile.svg",
+                            "name": "My profile",
+                            "link_url": "http://localhost:3000/dashboard/ess/profile",
+                            "target": "_blank"
+                        }
+                    ]
+                },
+                {
+                    "name": "Customers and partners",
+                    "links": [
+                        {
+                            "icon_uri": "http://localhost:8448/povu-brand/connect/icons/portal.svg",
+                            "name": "Customer portal",
+                            "link_url": "http://localhost:3000/portal",
+                            "target": "_blank"
+                        }
+                    ]
+                }
+            ]
+        },
+        "theme": {
+            "bannerBackgroundColor": "#1e1b4b",
+            "textColor": "#ffffff",
+            "triggerBackgroundColor": "#312e81",
+            "triggerColor": "#ffffff"
+        }
+    }
 }
