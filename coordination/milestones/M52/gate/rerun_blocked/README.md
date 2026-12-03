@@ -79,3 +79,13 @@ build exit 0. Stack DB migrated to head before the runs.
 
 Remaining BLOCKED 1445: 618 DENY rows with no ALLOW sighting yet, labels not found after opening rows (maintenance create, quality gate
 configure, logistics, e-sign request/cancel, NPD edit), 48 runtime-expression guards, 42 disabled until a form is filled, van flow.
+
+## Step 3a (2026-12-03): the 30 cells without a result
+
+Driver handlers added (`frontend/e2e/persona-matrix.mjs`): P17 add-in `route:authorize` (consent page, Allow, one-time code shown), P09 ESS `act:apply_leave` and
+`act:submit_request` (form, submit, success message and the new row in the list), P08 POS `act:open_session` and `act:sell_and_close` (open a register, sell
+one product for cash, close it again: the till is left closed so reruns work; run P08 with `--workers 1`, one user has one till).
+Product defect fixed: both ESS pages (`/dashboard/ess/leave`, `/dashboard/ess/requests`) had no error handling in `handleCreate`, so a refused request (for example
+"You already have a leave request for these dates.") showed nothing. They now show the backend message in a red alert.
+Result (`audit_step3a.log`, `run_14_special.log`, `run_14_ess.log`): all 30 cells PASS en/sw/tr x desktop/mobile; audit PASS 64963, BLOCKED 1445, ACTION_VISIBLE_ONLY 66, FAIL 0, without result 0.
+Checks: frontend `tsc --noEmit` and eslint on both pages clean; no-DB backend suite 2413 passed, 996 skipped, 0 failed (no backend change in this step).

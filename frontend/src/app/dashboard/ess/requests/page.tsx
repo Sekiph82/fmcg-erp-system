@@ -13,12 +13,14 @@ export default function RequestTrackerPage() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ request_type: "other" as ESSRequestType, subject: "", description: "", attachment_ref: "" });
   const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
 
   const load = () => essSelf.requests().then(setRequests).catch(console.error);
   useEffect(() => { load(); }, []);
 
   const handleCreate = async () => {
-    await essSelf.createRequest(form);
+    setErr("");
+    try { await essSelf.createRequest(form); } catch (e) { setErr(e instanceof Error ? e.message : tx("Request failed")); return; }
     await load(); setShowForm(false); setMsg(tx("Request submitted")); setTimeout(() => setMsg(""), 2500);
   };
 
@@ -35,6 +37,7 @@ export default function RequestTrackerPage() {
         </button>
       </div>
 
+      {err && <div role="alert" className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{err}</div>}
       {msg && <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">{msg}</div>}
 
       {showForm && (

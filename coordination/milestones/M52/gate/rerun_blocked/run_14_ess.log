@@ -1,0 +1,7 @@
+{"pid":"M52.S02.T045.P09","locale":"en","vpName":"desktop","ran":1,"BLOCKED":1}
+{"pid":"M52.S02.T045.P09","locale":"en","vpName":"mobile","ran":2,"BLOCKED":1,"PASS":1}
+{"pid":"M52.S02.T045.P09","locale":"sw","vpName":"desktop","ran":2,"BLOCKED":1,"PASS":1}
+{"pid":"M52.S02.T045.P09","locale":"sw","vpName":"mobile","ran":2,"BLOCKED":1,"PASS":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"desktop","ran":2,"BLOCKED":1,"PASS":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"mobile","ran":2,"BLOCKED":1,"PASS":1}
+TOTAL {"BLOCKED":6,"PASS":5}

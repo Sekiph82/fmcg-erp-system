@@ -1,123 +1,64 @@
 {
- "at": "2026-12-03T13:32:08.356Z",
+ "at": "2026-12-03T20:08:46.899Z",
  "args": [
   "--persona",
-  "M52.S02.T045.P08,M52.S02.T045.P09,M52.S02.T045.P17",
+  "M52.S02.T045.P09",
   "--locale",
   "en,sw,tr",
   "--viewport",
   "desktop,mobile",
   "--workers",
-  "1"
+  "1",
+  "--retry",
+  "--no-shots"
  ],
  "summary": [
   {
-   "pid": "M52.S02.T045.P08",
-   "locale": "en",
-   "vpName": "desktop",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P08",
-   "locale": "en",
-   "vpName": "mobile",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P08",
-   "locale": "sw",
-   "vpName": "desktop",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P08",
-   "locale": "sw",
-   "vpName": "mobile",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P08",
-   "locale": "tr",
-   "vpName": "desktop",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P08",
-   "locale": "tr",
-   "vpName": "mobile",
-   "ran": 0
-  },
-  {
    "pid": "M52.S02.T045.P09",
    "locale": "en",
    "vpName": "desktop",
-   "ran": 0
+   "ran": 1,
+   "BLOCKED": 1
   },
   {
    "pid": "M52.S02.T045.P09",
    "locale": "en",
    "vpName": "mobile",
-   "ran": 0
+   "ran": 2,
+   "BLOCKED": 1,
+   "PASS": 1
   },
   {
    "pid": "M52.S02.T045.P09",
    "locale": "sw",
    "vpName": "desktop",
-   "ran": 0
+   "ran": 2,
+   "BLOCKED": 1,
+   "PASS": 1
   },
   {
    "pid": "M52.S02.T045.P09",
    "locale": "sw",
    "vpName": "mobile",
-   "ran": 0
+   "ran": 2,
+   "BLOCKED": 1,
+   "PASS": 1
   },
   {
    "pid": "M52.S02.T045.P09",
    "locale": "tr",
    "vpName": "desktop",
-   "ran": 0
+   "ran": 2,
+   "BLOCKED": 1,
+   "PASS": 1
   },
   {
    "pid": "M52.S02.T045.P09",
    "locale": "tr",
    "vpName": "mobile",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P17",
-   "locale": "en",
-   "vpName": "desktop",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P17",
-   "locale": "en",
-   "vpName": "mobile",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P17",
-   "locale": "sw",
-   "vpName": "desktop",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P17",
-   "locale": "sw",
-   "vpName": "mobile",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P17",
-   "locale": "tr",
-   "vpName": "desktop",
-   "ran": 0
-  },
-  {
-   "pid": "M52.S02.T045.P17",
-   "locale": "tr",
-   "vpName": "mobile",
-   "ran": 0
+   "ran": 2,
+   "BLOCKED": 1,
+   "PASS": 1
   }
  ]
 }

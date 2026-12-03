@@ -1,0 +1,13 @@
+{"pid":"M52.S02.T045.P08","locale":"en","vpName":"desktop","ran":2,"BLOCKED":2}
+{"pid":"M52.S02.T045.P08","locale":"en","vpName":"mobile","ran":4,"BLOCKED":2,"PASS":2}
+{"pid":"M52.S02.T045.P08","locale":"sw","vpName":"desktop","ran":2,"BLOCKED":2}
+{"pid":"M52.S02.T045.P08","locale":"sw","vpName":"mobile","ran":2,"BLOCKED":2}
+{"pid":"M52.S02.T045.P08","locale":"tr","vpName":"desktop","ran":2,"BLOCKED":2}
+{"pid":"M52.S02.T045.P08","locale":"tr","vpName":"mobile","ran":2,"BLOCKED":2}
+{"pid":"M52.S02.T045.P09","locale":"en","vpName":"desktop","ran":2,"BLOCKED":1,"FAIL":1}
+{"pid":"M52.S02.T045.P09","locale":"en","vpName":"mobile","ran":2,"BLOCKED":1,"FAIL":1}
+{"pid":"M52.S02.T045.P09","locale":"sw","vpName":"desktop","ran":2,"BLOCKED":1,"FAIL":1}
+{"pid":"M52.S02.T045.P09","locale":"sw","vpName":"mobile","ran":2,"BLOCKED":1,"FAIL":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"desktop","ran":2,"BLOCKED":1,"FAIL":1}
+{"pid":"M52.S02.T045.P09","locale":"tr","vpName":"mobile","ran":2,"BLOCKED":1,"FAIL":1}
+TOTAL {"BLOCKED":18,"PASS":2,"FAIL":6}

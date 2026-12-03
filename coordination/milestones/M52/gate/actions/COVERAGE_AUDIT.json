@@ -1,28 +1,16 @@
 {
- "at": "2026-12-03T14:51:58.116Z",
+ "at": "2026-12-03T20:09:27.120Z",
  "applicable_cells": 66474,
- "with_result": 66444,
- "without_result": 30,
+ "with_result": 66474,
+ "without_result": 0,
  "orphan_result_keys": 0,
  "orphans_pruned": false,
  "status_of_covered": {
-  "PASS": 64933,
+  "PASS": 64963,
   "BLOCKED": 1445,
   "ACTION_VISIBLE_ONLY": 66
  },
- "personas_with_missing": 3,
- "missing_by_persona_and_screen": {
-  "M52.S02.T045.P08": {
-   "special:act:open_session": 6,
-   "special:act:sell_and_close": 6
-  },
-  "M52.S02.T045.P09": {
-   "ext:ess:act:apply_leave": 6,
-   "ext:ess:act:submit_request": 6
-  },
-  "M52.S02.T045.P17": {
-   "special:route:authorize": 6
-  }
- },
+ "personas_with_missing": 0,
+ "missing_by_persona_and_screen": {},
  "orphan_keys": {}
 }

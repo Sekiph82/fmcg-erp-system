@@ -860,6 +860,34 @@ async function fieldRow(page, spec, r, ctx) {
   const [, realm, sid] = m; const caps = new Set(extDefs[ctx.pid]?.caps || []); const t0 = Date.now();
   if (r.expect === "DENY" && r.route && sid.startsWith("deny:")) return await checkDeny(page, ctx.pid, r, r.route, null);
   if (realm === "ess" && r.expect === "ALLOW" && r.type === "route") return await checkAllow(page, ctx.pid, r, r.route, ctx, { sweep: true });
+  if (realm === "ess" && r.expect === "ALLOW" && (sid === "act:apply_leave" || sid === "act:submit_request")) {
+    const loc = ctx.locale; const name = (k) => new RegExp("^" + tr(loc, k).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i"); const tag = "M52 walk " + Date.now().toString(36);
+    const fail = (w) => ({ status: "FAIL", why: [w], ms: Date.now() - t0 });
+    try {
+      if (sid === "act:apply_leave") {
+        await page.goto(BASE + "/dashboard/ess/leave", { waitUntil: "domcontentloaded" }); await settle(page);
+        await page.getByRole("button", { name: name("+ Apply Leave") }).click();
+        const form = page.locator("main .glow-card").filter({ has: page.getByText(tr(loc, "Apply for Leave")) });
+        const sel = form.locator("select"); for (let i = 0; i < 20 && (await sel.locator("option").count()) < 2; i++) await sleep(500); if ((await sel.locator("option").count()) < 2) return { status: "BLOCKED", why: ["no leave type visible (seed)"], ms: Date.now() - t0 };
+        await sel.selectOption({ index: 1 });
+        const d = new Date(Date.now() + (30 + Math.floor(Math.random() * 3000)) * 864e5); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); const iso = d.toISOString().slice(0, 10);
+        await form.locator("input[type=date]").nth(0).fill(iso); await form.locator("input[type=date]").nth(1).fill(iso); await form.locator("textarea").fill(tag);
+        await form.getByRole("button", { name: name("Submit Request") }).click();
+        const ok = page.getByText(tr(loc, "Leave request submitted")); const bad = page.locator("[role=alert]");
+        await Promise.race([ok.waitFor({ timeout: 20000 }), bad.waitFor({ timeout: 20000 })]).catch(() => null);
+        if (!(await ok.count())) return fail("not submitted: " + ((await bad.allInnerTexts().catch(() => [])).join(" | ") || "no message").slice(0, 400));
+        return await page.locator("tbody tr").filter({ hasText: iso }).count() ? { status: "PASS", why: [], ms: Date.now() - t0 } : fail("submitted but the row is not in the history");
+      }
+      await page.goto(BASE + "/dashboard/ess/requests", { waitUntil: "domcontentloaded" }); await settle(page);
+      await page.getByRole("button", { name: name("+ New Request") }).click();
+      const form = page.locator("main .glow-card").first();
+      await form.locator("input").first().fill(tag); await form.locator("textarea").fill("Synthetic POVU request from the persona walk");
+      await form.getByRole("button", { name: name("Submit Request") }).click();
+      const ok = page.getByText(tr(loc, "Request submitted")); await ok.first().waitFor({ timeout: 15000 }).catch(() => null);
+      if (!(await ok.count())) return fail("not submitted: " + ((await page.locator("[role=alert]").allInnerTexts().catch(() => [])).join(" | ") || "no message").slice(0, 160));
+      return (await page.getByText(tag).count()) ? { status: "PASS", why: [], ms: Date.now() - t0 } : fail("submitted but the row is not listed");
+    } catch (e) { return fail("exception: " + String(e.message).slice(0, 160)); }
+  }
   if (realm === "field") {
     if (sid === "home") return await checkAllow(page, ctx.pid, r, "/dashboard/field", ctx, { sweep: false });
     const order = [["rep", "tab:route"], ["collector", "tab:collect"], ["driver", "tab:trips"]].filter(([c]) => caps.has(c)).map(([, t]) => t);
@@ -940,6 +968,14 @@ async function tokenRow(page, spec, r, ctx) {
   const out = (ok, why) => ({ status: ok ? "PASS" : "FAIL", why: ok ? [] : [why], ms: Date.now() - t0 });
   if (key === "api_client_pat" || key === "mcp_client" || key === "addin_user") {
     if (key === "mcp_client" && sid === "deny:mcp_without_token") { const x = await page.request.post(API + "/api/v1/public/mcp", { data: { jsonrpc: "2.0", id: 1, method: "tools/list" }, headers: { "Content-Type": "application/json" } }); const y = await (await page.context().browser().newContext()).request.post(API + "/api/v1/public/mcp", { data: { jsonrpc: "2.0", id: 1, method: "tools/list" }, headers: { "Content-Type": "application/json" } }); return out([401, 403].includes(y.status()), `no token answered ${y.status()}`); }
+    if (key === "addin_user" && sid === "route:authorize") {   // consent page: Allow -> the one-time code is shown (Gmail flow), never put in a URL
+      const rnd = (n) => Array.from({ length: n }, () => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"[Math.floor(Math.random() * 64)]).join("");
+      await page.goto(`${BASE}/addin/authorize?host=gmail&challenge=${rnd(43)}&state=${rnd(12)}`, { waitUntil: "domcontentloaded" }); await settle(page);
+      const allow = page.getByRole("button", { name: /^(Allow|Ruhusu|İzin ver)$/i });
+      await allow.waitFor({ timeout: 15000 }).catch(() => null); if (!(await allow.count())) return out(false, "no Allow button (not signed in?)");
+      await allow.click(); const code = page.locator("[data-testid=addin-code]"); await code.waitFor({ timeout: 15000 }).catch(() => null);
+      return out(((await code.textContent().catch(() => "")) || "").trim().length > 10, "no add-in code shown after Allow");
+    }
     const scope = key === "addin_user" ? "crm.addin" : "mcp.read";
     const mk = await call("POST", "/api/v1/access-tokens", { Origin: BASE }, { name: "m52 walk " + Date.now(), scopes: [scope], days: 1 });
     if (mk.status() !== 201) return out(false, `token create answered ${mk.status()}`);
@@ -994,6 +1030,37 @@ async function tokenRow(page, spec, r, ctx) {
 
   if (key === "pos_cashier") {
     if (sid === "route:pos") return await checkAllow(page, ctx.pid, r, "/dashboard/pos", ctx, { sweep: true });
+    if (sid === "act:open_session" || sid === "act:sell_and_close") {   // leaves the till closed so reruns work
+      const loc = ctx.locale, name = (k) => new RegExp("^" + tr(loc, k).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i");
+      const btn = (k) => page.getByRole("button", { name: name(k) });
+      const open = async () => {
+        await page.goto(BASE + "/dashboard/pos", { waitUntil: "domcontentloaded" }); await settle(page);
+        for (let i = 0; i < 20 && !(await page.locator("main").getByText(/OPEN|NO OPEN SESSION|WAZI|AÇIK/i).count()); i++) await sleep(500);
+        if (await btn("Close Register").count()) throw new Error("a register is already open (rerun after closing it)");
+        await btn("Open Register").first().click(); await sleep(400);
+        const dlg = page.locator("div.fixed").filter({ has: page.getByText(tr(loc, "Register ID")) });
+        await dlg.locator("input").nth(0).fill("M52-" + Date.now().toString(36).toUpperCase()); await dlg.locator("input").nth(1).fill("500");
+        await dlg.getByRole("button", { name: name("Open") }).click();
+        await page.getByText(tr(loc, "— OPEN").trim()).first().waitFor({ timeout: 15000 });
+      };
+      const close = async () => {
+        await btn("Close Register").first().click(); await sleep(400);
+        const dlg = page.locator("div.fixed").filter({ has: page.getByText(tr(loc, "Actual Cash in Drawer (KES)")) });
+        await dlg.locator("input").first().fill("500"); await dlg.getByRole("button", { name: name("Close Register") }).click();
+        await page.getByText(tr(loc, "NO OPEN SESSION")).first().waitFor({ timeout: 15000 });
+      };
+      try {
+        await open();
+        if (sid === "act:open_session") { await close(); return out(true, ""); }
+        await page.locator("main button:not([disabled])").filter({ has: page.locator(".font-mono") }).first().click();   // a product tile (sku in mono)
+        await btn("Pay Now").click(); await sleep(400);
+        const dlg = page.locator("div.fixed").filter({ has: page.getByText(tr(loc, "Amount Due")) });
+        await dlg.getByRole("button", { name: /cash|pesa taslimu|nakit/i }).first().click().catch(() => {});
+        await dlg.getByRole("button", { name: name("Complete Sale") }).click();
+        await page.getByText(tr(loc, "complete")).first().waitFor({ timeout: 15000 });
+        await close(); return out(true, "");
+      } catch (e) { await close().catch(() => {}); return out(false, String(e.message).slice(0, 200)); }
+    }
     if (sid === "deny:finance") return await checkDeny(page, ctx.pid, r, "/dashboard/finance", null);
   }
   return null;

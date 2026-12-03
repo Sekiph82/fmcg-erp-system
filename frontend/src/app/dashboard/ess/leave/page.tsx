@@ -14,6 +14,7 @@ export default function LeaveManagementPage() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ leave_type_id: "", start_date: "", end_date: "", reason: "", attachment_ref: "" });
   const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
 
   const load = async () => {
     const [reqs, bals, lts] = await Promise.all([essSelf.leave().then((l) => l.requests), essSelf.leave().then((l) => l.balances), essSelf.leave().then((l) => l.types)]);
@@ -22,7 +23,8 @@ export default function LeaveManagementPage() {
   useEffect(() => { load(); }, []);
 
   const handleCreate = async () => {
-    await essSelf.requestLeave(form);
+    setErr("");
+    try { await essSelf.requestLeave(form); } catch (e) { setErr(e instanceof Error ? e.message : tx("Request failed")); return; }
     await load(); setShowForm(false); setMsg(tx("Leave request submitted")); setTimeout(() => setMsg(""), 2500);
   };
   const handleCancel = async (id: string) => { await essSelf.cancelLeave(id); await load(); };
@@ -41,6 +43,7 @@ export default function LeaveManagementPage() {
         </button>
       </div>
 
+      {err && <div role="alert" className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{err}</div>}
       {msg && <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-300">{msg}</div>}
 
       {/* Balances */}
