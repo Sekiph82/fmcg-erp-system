@@ -56,3 +56,11 @@ def test_loopback_redirect_accepts_any_port_only_on_the_loopback_ip():
     assert c.get("/authorize", params={**q, "redirect_uri": "http://127.0.0.1:61234/callback"}, follow_redirects=False).status_code == 302
     assert c.get("/authorize", params={**q, "redirect_uri": "http://127.0.0.1:61234/other"}, follow_redirects=False).status_code == 400
     assert c.get("/authorize", params={**q, "redirect_uri": "http://evil.test:53682/callback"}, follow_redirects=False).status_code == 400
+
+
+def test_authorize_without_login_hint_shows_a_user_chooser():
+    c = TestClient(create_app(CFG))
+    q = {"client_id": "formulab-desktop", "redirect_uri": "http://127.0.0.1:53682/callback", "code_challenge": "x" * 43,
+         "code_challenge_method": "S256", "state": "s"}
+    r = c.get("/authorize", params=q, follow_redirects=False)
+    assert r.status_code == 200 and "login_hint=approver" in r.text and "state=s" in r.text

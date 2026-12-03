@@ -26,7 +26,9 @@ from urllib.parse import urlencode, urlsplit
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import RedirectResponse
+import html
+
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 TTL = 900
 
@@ -86,8 +88,12 @@ def create_app(cfg: dict) -> FastAPI:
         c = clients.get(q.get("client_id", ""))
         if c is None or not redirect_ok(c, q.get("redirect_uri")):
             raise HTTPException(400, detail="unknown client or redirect_uri")
-        if q.get("code_challenge_method") != "S256" or not q.get("code_challenge") or q.get("login_hint") not in users:
-            raise HTTPException(400, detail="PKCE S256 and a configured login_hint are required")
+        if q.get("code_challenge_method") != "S256" or not q.get("code_challenge"):
+            raise HTTPException(400, detail="PKCE S256 is required")
+        if q.get("login_hint") not in users:   # stand-in sign-in page: pick one of the configured synthetic users
+            links = "".join(f'<li><a href="/authorize?{html.escape(urlencode({**q, "login_hint": h}))}">{html.escape(u.get("name") or h)} ({html.escape(h)})</a></li>'
+                            for h, u in users.items())
+            return HTMLResponse(f"<!doctype html><title>POVU stand-in IdP</title><h1>Sign in (rehearsal IdP)</h1><ul>{links}</ul>")
         code = secrets.token_urlsafe(24)
         codes[code] = {"client": q["client_id"], "challenge": q["code_challenge"], "redirect_uri": q["redirect_uri"],
                        "user": q["login_hint"], "nonce": q.get("nonce"), "scope": q.get("scope"), "at": int(time.time())}

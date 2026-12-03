@@ -712,6 +712,7 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/auth/2fa/login-verify", "POST"),
     ("/auth/2fa/use-recovery-code", "POST"),
     ("/auth/2fa/resend-otp", "POST"),
+    ("/ecosystem/artifacts/upload/{artifact_id}", "PUT"),     # M57.S03.T007: HMAC-signed single-use upload link (contract artifact_upload_grant)
     ("/ecosystem/artifacts/download/{artifact_id}", "GET"),   # M57.S03.T007: HMAC-signed, 5-minute link issued to signed-in staff
     ("/supplier-self/auth/login", "POST"),             # supplier sign-in (rate-limited, realm cookie)
     ("/supplier-self/auth/activate", "POST"),          # one-time set-password token (stored as a digest)

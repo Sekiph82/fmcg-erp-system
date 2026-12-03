@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ISSUER = os.environ.get("GATE_IDP_ISSUER", "http://127.0.0.1:9450").rstrip("/")
-USERS = {"m52_production_manager": "approver", "m52_procurement_manager": "buyer"}
+USERS = {"m52_production_manager": "approver", "m52_procurement_officer": "buyer"}   # buyer holds procurement.create (price proposals)
 CROSSWALKS = [("product", "M52-DS-750", "FL-POVU-DS-750"), ("material", "M52-MAT-SLES", "FL-POVU-SLES-70"),
               ("material", "M52-MAT-LABSA", "FL-POVU-LABSA-96"), ("material", "M52-MAT-WATER", "FL-POVU-WATER"),
               ("material", "M52-MAT-NAOH50", "FL-POVU-NAOH-50"), ("material", "M52-MAT-NACL", "FL-POVU-NACL"),
@@ -48,8 +48,8 @@ def idp_config(path: Path) -> dict:
         cl[cid].update({"audience": "povu-erp-api", "audiences": ["povu-erp-api", cid.replace("desktop", "server")], "scopes": ["openid"]})
     us = cfg.setdefault("users", {})
     for username, hint in USERS.items():
-        us.setdefault(hint, {"sub": str(uuid.uuid4()), "email": f"{username}@povu-demo.example.com", "name": f"POVU {hint}"})
-        us[hint]["erp_username"] = username
+        us.setdefault(hint, {"sub": str(uuid.uuid4()), "name": f"POVU {hint}"})
+        us[hint].update(erp_username=username, email=f"{username}@povu-demo.example.com")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(cfg, indent=1), encoding="utf-8")
     return cfg
@@ -84,8 +84,11 @@ async def main() -> None:
         out["users"] = {}
         for hint, u in cfg["users"].items():
             user = (await db.execute(select(User).where(User.username == u["erp_username"]))).scalars().one()
-            if (await db.execute(select(IdentityLink).where(IdentityLink.issuer == ISSUER, IdentityLink.subject == u["sub"]))).scalar_one_or_none() is None:
+            link = (await db.execute(select(IdentityLink).where(IdentityLink.issuer == ISSUER, IdentityLink.subject == u["sub"]))).scalar_one_or_none()
+            if link is None:
                 db.add(IdentityLink(user_id=user.id, issuer=ISSUER, subject=u["sub"]))
+            elif link.user_id != user.id:   # the hint moved to another ERP user: the subject follows it
+                link.user_id = user.id
             dev = (await db.execute(select(IdentityDevice).where(IdentityDevice.user_id == user.id, IdentityDevice.app == "formulab"))).scalars().first()
             if dev is None:
                 dev = IdentityDevice(user_id=user.id, app="formulab", name=f"FormuLab rehearsal PC ({hint})")

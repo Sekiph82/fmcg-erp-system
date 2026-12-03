@@ -101,10 +101,10 @@ async def test_upload_grant_store_and_signed_download():
         grant = r.json()
         up = local(grant["upload_url"])
         bad_sig = up.replace("sig=", "sig=0")
-        assert (await c.put(bad_sig, content=stl, headers=svc)).status_code == 403          # signature checked
-        assert (await c.put(up, content=stl[:-50], headers=svc)).status_code == 422          # size/digest checked
-        assert (await c.put(up, content=stl, headers=svc)).status_code == 200
-        assert (await c.put(up, content=stl, headers=svc)).status_code == 409                # single use
+        assert (await c.put(bad_sig, content=stl)).status_code == 403          # signature checked (no bearer: the link is the credential)
+        assert (await c.put(up, content=stl[:-50])).status_code == 422          # size/digest checked
+        assert (await c.put(up, content=stl)).status_code == 200
+        assert (await c.put(up, content=stl)).status_code == 409                # single use
         again = await c.post(f"{base}/upload-requests", json=_req(stl, "jc-copy.stl", "model/stl"), headers=svc)
         assert again.json()["already_stored"] is True and again.json()["artifact_id"] == grant["artifact_id"]   # content-addressed
 
@@ -112,7 +112,7 @@ async def test_upload_grant_store_and_signed_download():
         svg = b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'
         g = (await c.post(f"{base}/upload-requests", json={**_req(svg, "label.svg", "image/svg+xml"), "kind": "label_artwork"},
                           headers=svc)).json()
-        assert (await c.put(local(g["upload_url"]), content=svg, headers=svc)).status_code == 415
+        assert (await c.put(local(g["upload_url"]), content=svg)).status_code == 415
 
         app.dependency_overrides[get_current_user] = lambda: viewer
         try:

@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.session import get_db
 from app.services.ecosystem_identity import require_service_scope
 
-public = APIRouter()   # only the signed artifact download (the HMAC link is the credential)
+public = APIRouter()   # only the signed artifact upload/download links (the HMAC link is the credential)
 router = APIRouter()
 
 
@@ -51,10 +51,11 @@ async def artifact_upload_request(doc: dict = Body(...), db: AsyncSession = Depe
     return grant
 
 
-@router.put("/artifacts/upload/{artifact_id}")
-async def artifact_upload(artifact_id: uuid.UUID, request: Request, exp: str = "", sig: str = "",
-                          db: AsyncSession = Depends(get_db), p=Depends(require_service_scope("artifacts.write"))):
-    """M57.S03.T007: the bytes for a granted artifact; exact size, SHA-256 and type are checked before it is stored."""
+@public.put("/artifacts/upload/{artifact_id}")
+async def artifact_upload(artifact_id: uuid.UUID, request: Request, exp: str = "", sig: str = "", db: AsyncSession = Depends(get_db)):
+    """M57.S03.T007: the bytes for a granted artifact; exact size, SHA-256 and type are checked before it is stored.
+    Contract 1.2.x artifact_upload_grant: a short-lived signed single-use link. The HMAC link is the credential (the grant itself
+    needs a service token with artifacts.write), so the client sends no bearer here, as with any presigned storage URL."""
     from app.services import ecosystem_artifacts as art
     art.check_signature("upload", artifact_id, exp, sig)
     out = await art.receive_upload(db, artifact_id, request.stream())
