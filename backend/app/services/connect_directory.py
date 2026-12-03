@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+
+import httpx
 from datetime import datetime, timezone
 from typing import Optional
 from urllib.parse import quote
@@ -78,4 +80,122 @@ async def run_connect_deprovision(interval: float = 60) -> None:
                 raise
             except Exception:
                 log.exception("CONNECT offboarding pass failed; retrying next pass")
+        await asyncio.sleep(interval)
+
+
+# ── Team rooms: one CONNECT business room per ERP access scope per company ──────────────────────────────────────────────────────────────────
+# The ERP is the authority. A person is in the room of a department / sales region / sales team / branch / warehouse while they are an
+# active ERP user who holds that scope (user-level AccessScope, active, can_view) and has access to that company; scopes with can_approve
+# make them a moderator (power 50). The connector account (whose token is CONNECT_ADMIN_TOKEN) creates and owns the room (top power) and alone
+# invites/removes, so company A's people never land in company B's room and a person who leaves the scope is removed on the next pass.
+# Rooms are business rooms (not end-to-end encrypted; the company can read and keep them), invite-only, history visible to members only.
+TEAM_SCOPES = ("department", "sales_region", "sales_team", "branch", "warehouse")
+BUSINESS_TOPIC = "POVU business room: the company can read and keep these messages."
+
+
+async def _client(method: str, path: str, body: Optional[dict] = None) -> dict:
+    r = await _admin(method, "/_matrix/client/v3" + path, body)
+    if r.is_error:
+        log.warning("CONNECT %s %s -> %s %s", method, path.split("/")[1], r.status_code, r.text[:300])
+    r.raise_for_status()
+    return r.json()
+
+
+async def _desired_team_rooms(db) -> dict:
+    """{(company_id, scope_type, scope_id): {"name": str, "members": {subject: is_moderator}}} from the ERP."""
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    from app.models.role import AccessScope
+    from app.models.user import User
+    rows = (await db.execute(
+        select(Company.id, Company.short_code, AccessScope.scope_type, AccessScope.scope_id, AccessScope.scope_name,
+               IdentityLink.subject, AccessScope.can_approve)
+        .join(User, User.id == AccessScope.user_id)
+        .join(IdentityLink, IdentityLink.user_id == User.id)
+        .join(UserCompanyAccess, UserCompanyAccess.user_id == User.id)
+        .join(Company, Company.id == UserCompanyAccess.company_id)
+        .where(AccessScope.is_active.is_(True), AccessScope.can_view.is_(True), AccessScope.scope_type.in_(TEAM_SCOPES),
+               User.is_active.is_(True), Company.is_active.is_(True)))).all()
+    want: dict = {}
+    for cid, code, stype, sid, sname, sub, mod in rows:
+        room = want.setdefault((cid, stype, sid), {"name": f"{code} · {sname or sid}", "members": {}})
+        room["members"][sub] = room["members"].get(sub, False) or bool(mod)
+    for r in (await db.execute(select(ConnectRoom))).scalars():   # rooms nobody holds any more: emptied, not deleted (history kept)
+        want.setdefault((r.company_id, r.scope_type, r.scope_id), {"name": None, "members": {}})
+    return want
+
+
+async def sync_team_rooms(db) -> dict:
+    """One reconcile pass; returns counts. Serialised across workers by a transaction advisory lock."""
+    from sqlalchemy import text
+    from app.models.ecosystem_identity import ConnectRoom
+    if not (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext('connect-team-rooms'))"))).scalar():
+        return {"skipped": 1}
+    me = (await _client("GET", "/account/whoami"))["user_id"]
+    rooms = {(r.company_id, r.scope_type, r.scope_id): r for r in (await db.execute(select(ConnectRoom))).scalars()}
+    mxids: dict = {}
+    n = {"created": 0, "invited": 0, "removed": 0, "power": 0}
+    for key, spec in (await _desired_team_rooms(db)).items():
+        try:
+            await _sync_room(db, key, spec, rooms.get(key), me, mxids, n)
+        except httpx.HTTPError:   # one room's failure must not roll back rooms already created this pass (they would be created twice)
+            log.exception("CONNECT team room %s failed; retrying next pass", key[1:])
+            n["failed"] = n.get("failed", 0) + 1
+    return n
+
+
+async def _sync_room(db, key, spec, room, me, mxids, n) -> None:
+    from app.models.ecosystem_identity import ConnectRoom
+    want = {}
+    for sub, mod in spec["members"].items():
+        if sub not in mxids:
+            mxids[sub] = await matrix_id(sub)
+        if mxids[sub]:
+            want[mxids[sub]] = mod
+    if room is None:
+        if not want:
+            return
+        rid = (await _client("POST", "/createRoom", {
+            "preset": "private_chat", "visibility": "private", "name": spec["name"], "topic": BUSINESS_TOPIC,
+            "initial_state": [{"type": "m.room.history_visibility", "state_key": "", "content": {"history_visibility": "shared"}},
+                              {"type": "m.room.guest_access", "state_key": "", "content": {"guest_access": "forbidden"}}],
+            # no "users": Synapse ranks the creator (the connector) itself; room version 12 makes the creator all-powerful and refuses it here
+            "power_level_content_override": {"invite": 100, "kick": 100, "ban": 100, "redact": 50,
+                                             "state_default": 100, "events_default": 0},
+        }))["room_id"]
+        room = ConnectRoom(company_id=key[0], scope_type=key[1], scope_id=key[2], room_id=rid)
+        db.add(room)
+        await db.flush()
+        n["created"] += 1
+    rq = quote(room.room_id, safe="")
+    have = {e["state_key"] for e in (await _client("GET", f"/rooms/{rq}/members"))["chunk"]
+            if e["content"].get("membership") in ("join", "invite") and e["state_key"] != me}
+    for mx in sorted(set(want) - have):
+        await _client("POST", f"/rooms/{rq}/invite", {"user_id": mx})
+        n["invited"] += 1
+    for mx in sorted(have - set(want)):
+        await _client("POST", f"/rooms/{rq}/kick", {"user_id": mx, "reason": "No longer in this ERP team"})
+        n["removed"] += 1
+    pl = await _client("GET", f"/rooms/{rq}/state/m.room.power_levels")
+    users = {**{u: p for u, p in pl.get("users", {}).items() if u == me}, **{mx: 50 for mx, mod in want.items() if mod}}
+    if pl.get("users", {}) != users:
+        await _client("PUT", f"/rooms/{rq}/state/m.room.power_levels", {**pl, "users": users})
+        n["power"] += 1
+
+
+async def run_connect_team_rooms(interval: float = 300) -> None:
+    """Background loop (app.worker): team room membership and moderators follow ERP scopes. Idle until CONNECT is configured."""
+    from app.db.session import AsyncSessionLocal
+    while True:
+        if configured():
+            try:
+                async with AsyncSessionLocal() as db:
+                    n = await sync_team_rooms(db)
+                    await db.commit()
+                if any(n.values()) and "skipped" not in n:
+                    log.info("CONNECT team rooms reconciled: %s", n)
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                log.exception("CONNECT team room pass failed; retrying next pass")
         await asyncio.sleep(interval)

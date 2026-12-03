@@ -60,3 +60,16 @@ class ServiceAccount(Base):
     last_feed_at = Column(DateTime(timezone=True), nullable=True)
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+
+
+class ConnectRoom(Base):
+    """M53.S01.T003: the POVU CONNECT business room of one ERP access scope inside one company (team rooms)."""
+    __tablename__ = "connect_rooms"
+    __table_args__ = (UniqueConstraint("company_id", "scope_type", "scope_id", name="uq_connect_rooms_scope"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False, index=True)
+    scope_type = Column(String(80), nullable=False)
+    scope_id = Column(String(120), nullable=False)
+    room_id = Column(String(255), nullable=False, unique=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))

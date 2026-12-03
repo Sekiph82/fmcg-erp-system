@@ -80,7 +80,7 @@ async def test_deactivated_erp_users_lose_connect_once_and_active_users_keep_it(
         assert all(c[2] == "Bearer test-admin-token" for c in calls)
         async with AsyncSessionLocal() as db:
             from sqlalchemy import select
-            marks = {l.subject: l.connect_deprovisioned_at for l in (await db.execute(
+            marks = {k.subject: k.connect_deprovisioned_at for k in (await db.execute(
                 select(IdentityLink).where(IdentityLink.subject.in_(list(subs.values()))))).scalars()}
         assert marks[subs["active"]] is None and marks[subs["left"]] and marks[subs["never"]]
 
@@ -98,3 +98,124 @@ def test_not_configured_means_the_loop_stays_idle(monkeypatch):
     from app.services import connect_directory
     monkeypatch.setattr(settings, "CONNECT_ADMIN_URL", "")
     assert connect_directory.configured() is False
+
+
+class _FakeRooms:
+    """Stateful fake of the Synapse client API calls the team-room reconciler makes, as the connector account."""
+    ME = "@povu-erp-connector:connect.povu-demo.test"
+
+    def __init__(self, accounts: dict):
+        self.accounts, self.rooms, self.calls = accounts, {}, []
+
+    def __call__(self, req: httpx.Request) -> httpx.Response:
+        import json
+        path, body = unquote(req.url.path), json.loads(req.content or b"{}")
+        self.calls.append((req.method, path))
+        if "/auth_providers/oidc-povu/users/" in path:
+            sub = path.rsplit("/", 1)[-1]
+            return httpx.Response(200, json={"user_id": self.accounts[sub]}) if sub in self.accounts else httpx.Response(404, json={})
+        if path.endswith("/account/whoami"):
+            return httpx.Response(200, json={"user_id": self.ME})
+        if path.endswith("/createRoom"):
+            if "users" in body["power_level_content_override"]:   # room version 12: the creator must not be listed
+                return httpx.Response(400, json={"errcode": "M_UNKNOWN"})
+            rid = f"!r{len(self.rooms)}:connect.povu-demo.test"
+            self.rooms[rid] = {"spec": body, "members": {self.ME: "join"},
+                               "pl": {"users_default": 0, **body["power_level_content_override"]}}
+            return httpx.Response(200, json={"room_id": rid})
+        rid = path.split("/rooms/")[1].split("/")[0]
+        room = self.rooms[rid]
+        if path.endswith("/members"):
+            return httpx.Response(200, json={"chunk": [{"state_key": m, "content": {"membership": s}} for m, s in room["members"].items()]})
+        if path.endswith("/invite"):
+            room["members"][body["user_id"]] = "invite"
+        elif path.endswith("/kick"):
+            room["members"][body["user_id"]] = "leave"
+        elif path.endswith("/state/m.room.power_levels"):
+            if req.method == "GET":
+                return httpx.Response(200, json=room["pl"])
+            if self.ME in body.get("users", {}):
+                return httpx.Response(400, json={"errcode": "M_UNKNOWN"})
+            room["pl"] = body
+        return httpx.Response(200, json={})
+
+    def active(self, rid):
+        return {m for m, s in self.rooms[rid]["members"].items() if s in ("join", "invite") and m != self.ME}
+
+
+@DB
+@pytest.mark.asyncio
+async def test_team_rooms_follow_erp_scopes_per_company(connect):
+    from sqlalchemy import select
+    from app.db.session import AsyncSessionLocal, engine
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    from app.models.role import AccessScope
+    from app.models.user import User
+    from app.services.connect_directory import BUSINESS_TOPIC, sync_team_rooms
+
+    s = uuid4().hex[:8]
+    dept = f"DEPOT-{s}"
+    people = {"amina": ("A", True, True), "baraka": ("A", True, False), "neema": ("B", True, False),
+              "juma": ("A", False, False), "zuri": ("A", True, False)}        # juma: deactivated; zuri: never opened CONNECT
+    accounts, ids = {}, {}
+    try:
+        async with AsyncSessionLocal() as db:
+            co = {}
+            for k in ("A", "B"):
+                c = Company(name=f"POVU Demo {k} {s}", short_code=f"P{k}{s[:6]}")
+                db.add(c)
+                await db.flush()
+                co[k] = c.id
+            for name, (k, active, approver) in people.items():
+                u = User(email=f"{name}-{s}@povu-demo.example.com", username=f"{name}{s}", full_name=f"POVU {name}", hashed_password="x", is_active=active)
+                db.add(u)
+                await db.flush()
+                sub = f"{name}-{uuid4()}"
+                db.add(IdentityLink(user_id=u.id, issuer=ISS, subject=sub))
+                db.add(UserCompanyAccess(user_id=u.id, company_id=co[k]))
+                db.add(AccessScope(user_id=u.id, scope_type="department", scope_id=dept, scope_name="Depot team", can_view=True, can_approve=approver))
+                ids[name] = u.id
+                if name != "zuri":
+                    accounts[sub] = f"@{name}-{s}:connect.povu-demo.test"
+            await db.commit()
+        mx = {n: f"@{n}-{s}:connect.povu-demo.test" for n in people}
+
+        fake = _FakeRooms(accounts)
+        connect(httpx.MockTransport(fake))
+        async with AsyncSessionLocal() as db:
+            await sync_team_rooms(db)
+            await db.commit()
+        async with AsyncSessionLocal() as db:
+            mine = {r.company_id: r.room_id for r in (await db.execute(select(ConnectRoom).where(ConnectRoom.scope_id == dept))).scalars()}
+        assert set(mine) == {co["A"], co["B"]}                                  # same department code, one room per company
+        ra, rb = mine[co["A"]], mine[co["B"]]
+        assert fake.active(ra) == {mx["amina"], mx["baraka"]}                     # not the deactivated user, not company B
+        assert fake.active(rb) == {mx["neema"]}
+        spec = fake.rooms[ra]["spec"]
+        assert spec["name"].endswith("Depot team") and spec["topic"] == BUSINESS_TOPIC and "m.room.encryption" not in str(spec)
+        assert spec["visibility"] == "private" and spec["power_level_content_override"]["invite"] == 100
+        assert fake.rooms[ra]["pl"]["users"] == {mx["amina"]: 50}
+
+        async with AsyncSessionLocal() as db:                                   # Baraka leaves the team; Amina is no longer an approver
+            for sc in (await db.execute(select(AccessScope).where(AccessScope.scope_id == dept))).scalars():
+                if sc.user_id == ids["baraka"]:
+                    sc.is_active = False
+                if sc.user_id == ids["amina"]:
+                    sc.can_approve = False
+            await db.commit()
+        async with AsyncSessionLocal() as db:
+            await sync_team_rooms(db)
+            await db.commit()
+        assert fake.active(ra) == {mx["amina"]} and fake.rooms[ra]["members"][mx["baraka"]] == "leave"
+        assert fake.rooms[ra]["pl"]["users"] == {}
+
+        fake.calls.clear()                                                       # nothing changed: no writes, no new rooms
+        async with AsyncSessionLocal() as db:
+            await sync_team_rooms(db)
+            await db.commit()
+        assert not [c for c in fake.calls if c[0] in ("POST", "PUT") and ("createRoom" in c[1] or ra in c[1] or rb in c[1])]
+        async with AsyncSessionLocal() as db:
+            assert len((await db.execute(select(ConnectRoom).where(ConnectRoom.scope_id == dept))).scalars().all()) == 2
+    finally:
+        await engine.dispose()

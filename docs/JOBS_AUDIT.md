@@ -29,6 +29,7 @@ left half-done by a crash.
 | `chat-purge` | none needed | idempotent deletes | rerun | daily | SAFE |
 | `approval-notifier` | **Fixed**: `pg_advisory_xact_lock('approval:'||entry)` around check+insert | `reference_id = id@updated_at` | commit per entry | 200 rows / entry | Was UNSAFE-minor (duplicate bell items) -> SAFE |
 | `connect-deprovision` (`connect_directory.deprovision_pending`, M53.S01.T003) | `FOR UPDATE SKIP LOCKED` on the pending `identity_links` rows | `identity_links.connect_deprovisioned_at`; Synapse deactivation is idempotent | a failed Synapse call rolls the pass back, so the link stays pending and the next 60 s pass retries | all pending links / 60 s; idle until `CONNECT_ADMIN_URL`/`TOKEN` are set | SAFE |
+| `connect-team-rooms` (`connect_directory.sync_team_rooms`, M53.S01.T003) | `pg_try_advisory_xact_lock(hashtext('connect-team-rooms'))` per pass; a second worker skips | `connect_rooms` unique (company, scope_type, scope_id) and unique room_id; invite/kick/power-level writes are set-to-desired | a failed room is logged and retried next pass; rooms created earlier in the pass are kept (no duplicate room) | all team scopes / 5 min; idle until `CONNECT_ADMIN_URL`/`TOKEN` are set | SAFE |
 
 ## Chained from `crm-automation` (every 15 s, each stage now isolated)
 
