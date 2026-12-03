@@ -1,0 +1,64 @@
+# M57.S01.T021 (E7 layered asset stores, E8 legacy marketing read-only, E13 canonical GS1 pack hierarchy, E14 authoritative unit cost) - raw test output
+Own disposable PostgreSQL 16 container m57e-pg (127.0.0.1:37642); template m57e_tmpl at head 20261221_0112; one database per file. Migration 0112 upgrade/downgrade/upgrade on the template: clean.
+## touched-module DB files (M48 runner copy pointed at the own container)
+ test_m17_s02_t004_label_dispatch_db.py | PASS | 1 passed in 19.57s 
+ test_m40_s02_t001_approval_inbox_db.py | PASS | 6 passed, 93 warnings in 47.39s 
+ test_m40_s02_t001_route_guard_db.py | PASS | 2 passed, 75 warnings in 46.54s 
+ test_m44_s01_t006_t008_social.py | PASS | 6 passed in 11.44s 
+ test_m45_s01_t013_sales_docs.py | PASS | 1 passed, 75 warnings in 33.55s 
+ test_m47_s01_t009_sales_depth.py | PASS | 8 passed, 81 warnings in 39.32s 
+ test_m48_s01_t005_social_publish_state.py | PASS | 11 passed in 11.70s 
+ test_m48_s01_t006_brand_context.py | PASS | 6 passed, 4 warnings in 11.49s 
+ test_m52_fk_indexes_after_tenancy.py | PASS | 2 passed in 1.72s 
+ test_m52_rf_se4_populated_downgrade.py | PASS | 1 passed in 138.82s (0:02:18) 
+ test_m52_s01_t006_authz_db.py | PASS | 8 passed, 83 warnings in 31.15s 
+ test_m52_s01_t017_tenancy_db.py | PASS | 45 passed, 83 warnings in 215.96s (0:03:35) 
+TOTAL files=12 PASS=12
+
+## own/M57 DB files (ECO_DB=1, one DB per file)
+== tests/test_m57_layered_stores.py (eco_f9dabc48d547480096629f50)
+1 passed in 32.47s
+== tests/test_m57_artwork_stage_rbac.py (eco_ab725220276f463c90949dc0)
+2 passed in 23.40s
+== tests/test_m57_g30_carryover.py (eco_a1bf082aec1644cbbea9888a)
+2 passed in 20.86s
+== tests/test_m57_canonical_links.py (eco_f00f425b9bd6414587eb0d01)
+1 passed in 32.10s
+== tests/test_m57_change_feed.py (eco_fba5554a4701411a9d6ce349)
+2 passed in 21.78s
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+=========================== short test summary info ===========================
+FAILED tests/test_gs1_auth.py::test_gs1_route_count_is_41 - AssertionError: E...
+1 failed, 2403 passed, 991 skipped in 213.75s (0:03:33)
+
+The one failure: tests/test_gs1_auth.py route-count audit (41) - the new GET /gs1/pack-hierarchy is the 42nd route; audit count updated. Rerun:
+## tests/test_gs1_auth.py after the update
+10 passed in 5.47s
+
+Message catalogue and SQL guard after adding the 2 new refusal texts: 5 passed.
+## frontend tsc --noEmit
+tsc exit 0
+
+## frontend eslint on the changed pages/component
+eslint (changed files) exit 0
+
+## frontend i18n unit tests (node --test tests/unit/i18n.test.mjs)
+✔ number, money and date formats follow the locale (17.6842ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (1229.9943ms)
+✔ the option scanner flags the unsafe patterns (1.3392ms)
+✔ the codemod is idempotent and leaves option text alone (1543.6263ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4811.8861
+
+## frontend next build
+ƒ  (Dynamic)  server-rendered on demand
+
+next build exit 0
+

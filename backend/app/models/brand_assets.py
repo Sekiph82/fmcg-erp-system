@@ -70,6 +70,8 @@ class BrandAsset(Base):
     thumbnail_url = Column(Text, nullable=True)
     file_format = Column(String(50), nullable=True)              # PDF | AI | PSD | PNG
     file_size_kb = Column(Integer, nullable=True)
+    # M57.S01.T021 (audit E7): the canonical document (binary store: storage key, checksum, scan, versions) this asset's file is
+    document_id = Column(UUID(as_uuid=True), ForeignKey("documents.id", ondelete="SET NULL"), nullable=True, index=True)
 
     # Compliance checklist
     compliance_checklist = Column(JSONB, nullable=True)          # {allergen_declared: bool, nutrition_label: bool, ...}

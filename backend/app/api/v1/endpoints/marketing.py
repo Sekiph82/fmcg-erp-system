@@ -54,6 +54,18 @@ from app.schemas.marketing import (
 router = APIRouter()
 
 
+def _legacy_read_only(successor: str):
+    """M57.S01.T021 (audit E8): the legacy trade-spend, social-media and manual ad-performance registers are read-only history;
+    new entries go to TPM, Social and the ads module. Reads (and approving an already pending trade spend) stay."""
+    async def _refuse():
+        raise HTTPException(410, detail={"code": "legacy_marketing_read_only", "use": successor,
+                                         "message": "This legacy marketing register is read-only; use the successor module."})
+    return _refuse
+
+
+_TPM, _SOCIAL, _ADS = "/dashboard/tpm", "/dashboard/crm/social", "/dashboard/marketing/ads/campaigns"
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # CAMPAIGNS
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -446,7 +458,7 @@ async def list_trade_spend(
 
 
 @router.post("/trade-spend", response_model=TradeSpendRead, status_code=201,
-             dependencies=[Depends(require_permission("trade_spend", "create"))])
+             dependencies=[Depends(_legacy_read_only(_TPM)), Depends(require_permission("trade_spend", "create"))])
 async def create_trade_spend(data: TradeSpendCreate, db: AsyncSession = Depends(get_db)):
     obj = TradeSpend(**data.model_dump())
     db.add(obj)
@@ -466,7 +478,7 @@ async def get_trade_spend(sid: str, db: AsyncSession = Depends(get_db)):
 
 
 @router.patch("/trade-spend/{sid}", response_model=TradeSpendRead,
-              dependencies=[Depends(require_permission("trade_spend", "edit"))])
+              dependencies=[Depends(_legacy_read_only(_TPM)), Depends(require_permission("trade_spend", "edit"))])
 async def update_trade_spend(sid: str, data: TradeSpendUpdate, db: AsyncSession = Depends(get_db)):
     r = await db.execute(select(TradeSpend).where(TradeSpend.id == sid))
     obj = r.scalar_one_or_none()
@@ -480,7 +492,7 @@ async def update_trade_spend(sid: str, data: TradeSpendUpdate, db: AsyncSession 
 
 
 @router.delete("/trade-spend/{sid}", status_code=204,
-               dependencies=[Depends(require_permission("trade_spend", "edit"))])
+               dependencies=[Depends(_legacy_read_only(_TPM)), Depends(require_permission("trade_spend", "edit"))])
 async def delete_trade_spend(sid: str, db: AsyncSession = Depends(get_db)):
     r = await db.execute(select(TradeSpend).where(TradeSpend.id == sid))
     obj = r.scalar_one_or_none()
@@ -799,7 +811,7 @@ async def list_social(
 
 
 @router.post("/social-media", response_model=SocialActivityRead, status_code=201,
-             dependencies=[Depends(require_permission("social_media", "edit"))])
+             dependencies=[Depends(_legacy_read_only(_SOCIAL)), Depends(require_permission("social_media", "edit"))])
 async def create_social(data: SocialActivityCreate, db: AsyncSession = Depends(get_db)):
     obj = SocialMediaActivity(**data.model_dump())
     db.add(obj)
@@ -819,7 +831,7 @@ async def get_social(sid: str, db: AsyncSession = Depends(get_db)):
 
 
 @router.patch("/social-media/{sid}", response_model=SocialActivityRead,
-              dependencies=[Depends(require_permission("social_media", "edit"))])
+              dependencies=[Depends(_legacy_read_only(_SOCIAL)), Depends(require_permission("social_media", "edit"))])
 async def update_social(sid: str, data: SocialActivityUpdate, db: AsyncSession = Depends(get_db)):
     r = await db.execute(select(SocialMediaActivity).where(SocialMediaActivity.id == sid))
     obj = r.scalar_one_or_none()
@@ -833,7 +845,7 @@ async def update_social(sid: str, data: SocialActivityUpdate, db: AsyncSession =
 
 
 @router.delete("/social-media/{sid}", status_code=204,
-               dependencies=[Depends(require_permission("social_media", "edit"))])
+               dependencies=[Depends(_legacy_read_only(_SOCIAL)), Depends(require_permission("social_media", "edit"))])
 async def delete_social(sid: str, db: AsyncSession = Depends(get_db)):
     r = await db.execute(select(SocialMediaActivity).where(SocialMediaActivity.id == sid))
     obj = r.scalar_one_or_none()
@@ -1203,7 +1215,7 @@ async def list_ads(
 
 
 @router.post("/ads", response_model=AdPerformanceRead, status_code=201,
-             dependencies=[Depends(require_permission("ad_performance", "edit"))])
+             dependencies=[Depends(_legacy_read_only(_ADS)), Depends(require_permission("ad_performance", "edit"))])
 async def create_ad(data: AdPerformanceCreate, db: AsyncSession = Depends(get_db)):
     obj = AdPerformance(**data.model_dump())
     db.add(obj)
@@ -1223,7 +1235,7 @@ async def get_ad(aid: str, db: AsyncSession = Depends(get_db)):
 
 
 @router.patch("/ads/{aid}", response_model=AdPerformanceRead,
-              dependencies=[Depends(require_permission("ad_performance", "edit"))])
+              dependencies=[Depends(_legacy_read_only(_ADS)), Depends(require_permission("ad_performance", "edit"))])
 async def update_ad(aid: str, data: AdPerformanceUpdate, db: AsyncSession = Depends(get_db)):
     r = await db.execute(select(AdPerformance).where(AdPerformance.id == aid))
     obj = r.scalar_one_or_none()
@@ -1237,7 +1249,7 @@ async def update_ad(aid: str, data: AdPerformanceUpdate, db: AsyncSession = Depe
 
 
 @router.delete("/ads/{aid}", status_code=204,
-               dependencies=[Depends(require_permission("ad_performance", "edit"))])
+               dependencies=[Depends(_legacy_read_only(_ADS)), Depends(require_permission("ad_performance", "edit"))])
 async def delete_ad(aid: str, db: AsyncSession = Depends(get_db)):
     r = await db.execute(select(AdPerformance).where(AdPerformance.id == aid))
     obj = r.scalar_one_or_none()

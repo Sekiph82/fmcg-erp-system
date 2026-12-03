@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { marketingApi, AdPerformance, AdPlatform } from "@/lib/marketingApi";
-import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
+import { RequirePermission } from "@/components/PermissionGuard";
+import LegacyReadOnlyNotice from "@/components/LegacyReadOnlyNotice";
 import { tx } from "@/lib/i18n/core";
 
 const AD_PLATFORMS: AdPlatform[] = ["META", "GOOGLE", "TIKTOK", "TWITTER", "LINKEDIN", "YOUTUBE", "OTHER"];
@@ -45,13 +46,8 @@ export default function AdsPage() {
             className="px-4 py-2 rounded-lg border border-slate-600 text-sm font-medium text-white">
             {tx("Campaign builder")}
           </Link>
-          <PermissionGuard permission="ad_performance.edit">
-            <Link href="/dashboard/marketing/ads/new"
-              className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white">
-              {tx("+ Log Ad")}
-            </Link>
-          </PermissionGuard>
         </div>
+        <LegacyReadOnlyNotice href="/dashboard/marketing/ads/campaigns" label={tx("Platform ad data: open the campaign builder")} />
 
         {/* KPIs */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">

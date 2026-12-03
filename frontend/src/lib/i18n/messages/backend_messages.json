@@ -3609,7 +3609,9 @@
   "exec_order_link_immutable: this execution order stays linked to its production order": "exec_order_link_immutable: this execution order stays linked to its production order",
   "exec_order_product_mismatch: the production order is for another product": "exec_order_product_mismatch: the production order is for another product",
   "production_order_not_found": "production_order_not_found",
-  "A spare part stays linked to its stock item.": "A spare part stays linked to its stock item."
+  "A spare part stays linked to its stock item.": "A spare part stays linked to its stock item.",
+  "This legacy marketing register is read-only; use the successor module.": "This legacy marketing register is read-only; use the successor module.",
+  "Unknown document: the file of a brand asset must be a stored document.": "Unknown document: the file of a brand asset must be a stored document."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7221,7 +7223,9 @@
   "exec_order_link_immutable: this execution order stays linked to its production order": "exec_order_link_immutable: agizo hili la utekelezaji linabaki limeunganishwa na agizo lake la uzalishaji",
   "exec_order_product_mismatch: the production order is for another product": "exec_order_product_mismatch: agizo la uzalishaji ni la bidhaa nyingine",
   "production_order_not_found": "production_order_not_found",
-  "A spare part stays linked to its stock item.": "Kipuri kinabaki kimeunganishwa na bidhaa yake ya hisa."
+  "A spare part stays linked to its stock item.": "Kipuri kinabaki kimeunganishwa na bidhaa yake ya hisa.",
+  "This legacy marketing register is read-only; use the successor module.": "Rejista hii ya zamani ya masoko ni ya kusoma tu; tumia moduli inayoifuata.",
+  "Unknown document: the file of a brand asset must be a stored document.": "Hati haijulikani: faili ya mali ya chapa lazima iwe hati iliyohifadhiwa."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10833,6 +10837,8 @@
   "exec_order_link_immutable: this execution order stays linked to its production order": "exec_order_link_immutable: bu yürütme emri kendi üretim emrine bağlı kalır",
   "exec_order_product_mismatch: the production order is for another product": "exec_order_product_mismatch: üretim emri başka bir ürün için",
   "production_order_not_found": "production_order_not_found",
-  "A spare part stays linked to its stock item.": "Yedek parça kendi stok kalemine bağlı kalır."
+  "A spare part stays linked to its stock item.": "Yedek parça kendi stok kalemine bağlı kalır.",
+  "This legacy marketing register is read-only; use the successor module.": "Bu eski pazarlama kaydı salt okunurdur; yerine geçen modülü kullanın.",
+  "Unknown document: the file of a brand asset must be a stored document.": "Bilinmeyen belge: bir marka varlığının dosyası kayıtlı bir belge olmalıdır."
  }
 }

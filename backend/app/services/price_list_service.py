@@ -18,7 +18,6 @@ from app.models.price_list import (
 )
 from app.models.sales import Customer
 from app.models.master import Product
-from app.models.finance import ProductCost
 from app.schemas.price_list import (
     PLHeaderCreate, PLHeaderUpdate,
     PLLineCreate, PLLineUpdate,
@@ -479,13 +478,13 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
     # Margin check
     margin_pct = None
     margin_warning = False
-    cost = (await db.execute(
-        select(ProductCost).where(ProductCost.product_id == req.product_id)
-        .order_by(ProductCost.period_ym.desc()).limit(1)
-    )).scalar_one_or_none()
-    if cost and found_price and float(found_price) > 0:
-        cost_price = Decimal(str(cost.unit_cost))
+    # M57.S01.T021 (audit E14): the one authoritative unit cost (product_costs had no `unit_cost`: the check raised AttributeError
+    # as soon as a cost roll-up existed for the product)
+    from app.services.costing_authority import product_unit_cost
+    cost_price, cost_source = await product_unit_cost(db, req.product_id)
+    if cost_price is not None and found_price and float(found_price) > 0:
         if cost_price > 0:
+            resolution_path.append(f"Unit cost {cost_price} from {cost_source}")
             margin_pct = (found_price - cost_price) / found_price * 100
             min_margin = Decimal(str(found_pl.minimum_margin_pct or 0)) if found_pl and found_pl.minimum_margin_pct else Decimal("20")
             if margin_pct < min_margin:
@@ -515,12 +514,10 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
 # ── Margin Check ──────────────────────────────────────────────────────────────
 
 async def check_margin(db: AsyncSession, req: MarginCheckRequest) -> dict:
-    cost = (await db.execute(
-        select(ProductCost).where(ProductCost.product_id == req.product_id)
-        .order_by(ProductCost.period_ym.desc()).limit(1)
-    )).scalar_one_or_none()
+    from app.services.costing_authority import product_unit_cost
+    cost_price, _source = await product_unit_cost(db, req.product_id)   # M57.S01.T021 (E14): one authoritative unit cost
 
-    if not cost:
+    if cost_price is None:
         return {
             "product_id": str(req.product_id),
             "proposed_price": req.proposed_price,
@@ -532,7 +529,6 @@ async def check_margin(db: AsyncSession, req: MarginCheckRequest) -> dict:
             "message": "No cost data available. Price accepted without margin check.",
         }
 
-    cost_price = Decimal(str(cost.unit_cost))
     if req.proposed_price <= 0:
         return {
             "product_id": str(req.product_id),
@@ -707,14 +703,11 @@ async def report_below_margin(db: AsyncSession) -> List[dict]:
     lines = list((await db.execute(
         select(PLLine).where(PLLine.active_flag == True)
     )).scalars())
+    from app.services.costing_authority import product_unit_cost
     results = []
     for line in lines:
-        cost = (await db.execute(
-            select(ProductCost).where(ProductCost.product_id == line.product_id)
-            .order_by(ProductCost.period_ym.desc()).limit(1)
-        )).scalar_one_or_none()
-        if cost and line.base_price:
-            cost_price = Decimal(str(cost.unit_cost))
+        cost_price, _source = await product_unit_cost(db, line.product_id)   # M57.S01.T021 (E14)
+        if cost_price is not None and line.base_price:
             if cost_price > 0 and line.base_price > 0:
                 margin_pct = (line.base_price - cost_price) / line.base_price * 100
                 if margin_pct < 10:

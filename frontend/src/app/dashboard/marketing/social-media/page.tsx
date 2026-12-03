@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { marketingApi, SocialMediaActivity, InfluencerPlatform } from "@/lib/marketingApi";
-import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
+import { RequirePermission } from "@/components/PermissionGuard";
+import LegacyReadOnlyNotice from "@/components/LegacyReadOnlyNotice";
 import { tx } from "@/lib/i18n/core";
 
 const PLATFORMS: InfluencerPlatform[] = ["INSTAGRAM", "TIKTOK", "YOUTUBE", "FACEBOOK", "X", "OTHER"];
@@ -49,13 +50,8 @@ export default function SocialMediaPage() {
             <h1 className="text-2xl font-bold">{tx("Social Media Activity")}</h1>
             <p className="text-slate-400 text-sm mt-1">{activities.length} {tx("posts tracked")}</p>
           </div>
-          <PermissionGuard permission="social_media.edit">
-            <Link href="/dashboard/marketing/social-media/new"
-              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white">
-              {tx("+ Log Activity")}
-            </Link>
-          </PermissionGuard>
         </div>
+        <LegacyReadOnlyNotice href="/dashboard/crm/social" label={tx("Social posts and metrics: open Social")} />
 
         {/* Summary KPIs */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">

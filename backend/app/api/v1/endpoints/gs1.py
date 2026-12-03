@@ -573,6 +573,22 @@ async def sscc_tracking(
     return await svc.get_sscc_tracking_report(db, limit)
 
 
+@router.get("/pack-hierarchy")
+async def pack_hierarchy(
+    mismatch_only: bool = False,
+    limit: int = Query(500, ge=1, le=2000),
+    db: AsyncSession = Depends(get_db),
+    _=Depends(require_permission("gs1", "view")),
+):
+    """M57.S01.T021 (audit E13): the canonical pack hierarchy per product (GS1 configuration first, product fallback); with
+    mismatch_only, products whose own carton quantity disagrees with their GS1 configuration (saving the config applies it)."""
+    from sqlalchemy import text
+    rows = (await db.execute(text(
+        "SELECT * FROM v_product_pack_hierarchy WHERE (NOT :m OR mismatch) ORDER BY sku LIMIT :n"),
+        {"m": mismatch_only, "n": limit})).mappings().all()
+    return [dict(r) for r in rows]
+
+
 @router.get("/reports/packaging-hierarchy")
 async def packaging_hierarchy(
     db: AsyncSession = Depends(get_db),

@@ -56,6 +56,7 @@ def _asset_out(a: BrandAsset) -> dict:
         "bom_id": a.bom_id,
         "bom_change_flag": a.bom_change_flag,
         "file_url": a.file_url,
+        "document_id": str(a.document_id) if a.document_id else None,
         "thumbnail_url": a.thumbnail_url,
         "file_format": a.file_format,
         "status": a.status,
@@ -80,8 +81,26 @@ class AssetIn(BaseModel):
     thumbnail_url: Optional[str] = None
     file_format: Optional[str] = None
     file_size_kb: Optional[int] = None
+    document_id: Optional[uuid.UUID] = None   # M57.S01.T021: the canonical document holding the file
     change_notes: Optional[str] = None
     notes: Optional[str] = None
+
+
+async def _apply_document(db: AsyncSession, asset: BrandAsset, document_id: Optional[uuid.UUID]) -> None:
+    """M57.S01.T021 (audit E7): the file of a brand asset lives in the canonical document store; the asset keeps its own
+    stage approvals and points at the document (file served by the documents API, with its checksum, scan and versions)."""
+    if document_id is None:
+        return
+    from app.models.documents import Document
+    doc = await db.get(Document, document_id)
+    if doc is None:
+        raise HTTPException(422, "Unknown document: the file of a brand asset must be a stored document.")
+    asset.document_id = doc.id
+    asset.file_url = f"/api/v1/documents/{doc.id}/file"
+    if doc.file_name and "." in doc.file_name:
+        asset.file_format = doc.file_name.rsplit(".", 1)[1].upper()[:50]
+    if doc.file_size_bytes:
+        asset.file_size_kb = max(1, doc.file_size_bytes // 1024)
 
 
 class StageApproveIn(BaseModel):
@@ -111,6 +130,7 @@ async def create_asset(payload: AssetIn, db: AsyncSession = Depends(get_db), cur
         created_by=getattr(current_user, "username", None) or str(current_user.id),
         compliance_checklist=_DEFAULT_COMPLIANCE.copy(),
     )
+    await _apply_document(db, asset, payload.document_id)
     db.add(asset)
     await db.flush()  # the stages need the asset id (create returned 500 before)
 
@@ -355,6 +375,7 @@ async def new_version(
         created_by=getattr(current_user, "username", None) or str(current_user.id),
         compliance_checklist=dict(prev.compliance_checklist or _DEFAULT_COMPLIANCE),
     )
+    await _apply_document(db, asset, payload.document_id)
     db.add(asset)
     await db.flush()  # the stages need the new version's id
     for order, stage in enumerate(APPROVAL_STAGES, 1):
