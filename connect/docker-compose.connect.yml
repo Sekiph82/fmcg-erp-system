@@ -34,6 +34,10 @@ services:
   proxy:
     image: caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17
     ports: ["127.0.0.1:${CONNECT_PORT:-8448}:8448"]
-    volumes: ["./proxy/Caddyfile:/etc/caddy/Caddyfile:ro", "./.local/caddy:/data"]
+    volumes: ["./proxy/Caddyfile:/etc/caddy/Caddyfile:ro", "./.local/caddy:/data",
+              "./brand:/srv/povu-brand/connect:ro",                          # CONNECT manifest + login background
+              "../frontend/public/icons:/srv/povu-brand/icons:ro",           # Brand Vault app icons (byte-identical, see
+              "../frontend/public/brand:/srv/povu-brand/logo:ro",            # coordination/brand-vault/VAULT_ROLLOUT_2026-11-26.md)
+              "../frontend/public/favicon.ico:/srv/povu-brand/favicon.ico:ro"]
     depends_on: [synapse, element]
     restart: unless-stopped

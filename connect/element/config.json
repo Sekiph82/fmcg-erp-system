@@ -6,6 +6,12 @@
         }
     },
     "brand": "POVU CONNECT",
+    "branding": {
+        "auth_header_logo_url": "/povu-brand/logo/povu-logo.png",
+        "welcome_background_url": "/povu-brand/connect/connect-bg.svg",
+        "auth_footer_links": []
+    },
+    "embedded_pages": { "login_for_welcome": true },
     "disable_custom_urls": true,
     "disable_guests": true,
     "disable_3pid_login": true,
@@ -16,7 +22,35 @@
     "mobile_guide_toast": false,
     "show_labs_settings": false,
     "default_country_code": "KE",
-    "default_theme": "light",
-    "setting_defaults": { "breadcrumbs": true, "UIFeature.registration": false, "UIFeature.identityServer": false, "UIFeature.thirdPartyId": false, "UIFeature.feedback": false, "UIFeature.shareSocial": false },
+    "default_theme": "custom-POVU",
+    "setting_defaults": {
+        "breadcrumbs": true,
+        "UIFeature.registration": false,
+        "UIFeature.identityServer": false,
+        "UIFeature.thirdPartyId": false,
+        "UIFeature.feedback": false,
+        "UIFeature.shareSocial": false,
+        "custom_themes": [
+            {
+                "name": "POVU",
+                "is_dark": false,
+                "colors": {
+                    "accent-color": "#4338ca",
+                    "primary-color": "#4338ca",
+                    "warning-color": "#dc2626",
+                    "sidebar-color": "#1e1b4b",
+                    "roomlist-background-color": "#f5f5ff",
+                    "roomlist-text-color": "#1f2937",
+                    "roomlist-text-secondary-color": "#6b7280",
+                    "roomlist-highlights-color": "#e0e7ff",
+                    "roomlist-separator-color": "#e5e7eb",
+                    "timeline-background-color": "#ffffff",
+                    "timeline-text-color": "#111827",
+                    "timeline-text-secondary-color": "#6b7280",
+                    "timeline-highlights-color": "#eef2ff"
+                }
+            }
+        ]
+    },
     "element_call": { "disable": true }
 }

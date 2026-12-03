@@ -6,20 +6,70 @@
 # Local test origin: loopback only (compose binds 127.0.0.1), and http://localhost is a secure context in browsers, so Element's
 # crypto and service worker work without a local CA. Production puts TLS in front (connect/README.md "Production").
 http://localhost:8448 {
-	# Synapse admin API stays internal (docker compose exec synapse curl http://localhost:8008/_synapse/admin/...)
-	respond /_synapse/admin* 404
-
-	@matrix path /_matrix/* /_synapse/client/*
-	reverse_proxy @matrix synapse:8008
-
-	header /.well-known/matrix/client Content-Type application/json
-	header /.well-known/matrix/client Access-Control-Allow-Origin *
-	respond /.well-known/matrix/client `{"m.homeserver":{"base_url":"http://localhost:8448"}}`
-
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
 		X-Frame-Options SAMEORIGIN
 	}
-	reverse_proxy element:8080
+
+	# Synapse admin API stays internal (docker compose exec synapse curl http://localhost:8008/_synapse/admin/...)
+	handle /_synapse/admin* {
+		respond 404
+	}
+	handle /_matrix/* {
+		reverse_proxy synapse:8008
+	}
+	handle /_synapse/client/* {
+		reverse_proxy synapse:8008
+	}
+	handle /.well-known/matrix/client {
+		header Content-Type application/json
+		header Access-Control-Allow-Origin *
+		respond `{"m.homeserver":{"base_url":"http://localhost:8448"}}`
+	}
+
+	# POVU CONNECT branding (M53.S01.T002): approved Brand Vault files straight from the ERP's public folder, no copies.
+	handle /povu-brand/* {
+		root * /srv
+		file_server
+	}
+	handle /manifest.json {
+		rewrite * /povu-brand/connect/manifest.json
+		root * /srv
+		file_server
+	}
+	handle /favicon.ico {
+		rewrite * /povu-brand/favicon.ico
+		root * /srv
+		file_server
+	}
+	# Element's own app icons (index.html links them by hashed name) are replaced by the POVU icon of the nearest size
+	@icon32 path_regexp ^/vector-icons/24[.]
+	handle @icon32 {
+		rewrite * /povu-brand/icons/povu-icon-32.png
+		root * /srv
+		file_server
+	}
+	@icon180 path_regexp ^/vector-icons/180[.]
+	handle @icon180 {
+		rewrite * /povu-brand/icons/povu-icon-180.png
+		root * /srv
+		file_server
+	}
+	@icon512 path_regexp ^/vector-icons/(512|1024)[.]
+	handle @icon512 {
+		rewrite * /povu-brand/icons/povu-icon-512.png
+		root * /srv
+		file_server
+	}
+	@icon192 path_regexp ^/vector-icons/(120|144|152)[.]
+	handle @icon192 {
+		rewrite * /povu-brand/icons/povu-icon-192.png
+		root * /srv
+		file_server
+	}
+
+	handle {
+		reverse_proxy element:8080
+	}
 }
