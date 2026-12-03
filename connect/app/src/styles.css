@@ -123,3 +123,15 @@ label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
 .note.inline { margin: 4px 12px; font-size: 13px; color: var(--cpd-color-text-success-primary, #007a61); }
 .sheet.mentions { border-top: 1px solid var(--cpd-color-border-disabled, #e1e6ec); }
 .recovery-key { display: block; padding: 10px; background: var(--povu-soft); border-radius: 8px; font-size: 15px; word-spacing: 4px; user-select: all; overflow-wrap: anywhere; }
+.poll { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
+.poll-opt { position: relative; display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; min-height: 40px; border: 1px solid var(--cpd-color-border-interactive-secondary, #c0c7cf); border-radius: 10px; background: #fff; color: inherit; text-align: left; overflow: hidden; }
+.poll-opt.mine { border-color: var(--povu); font-weight: 600; }
+.poll-opt > span { position: relative; z-index: 1; }
+.poll-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--povu-soft); z-index: 0; }
+.mine .poll-opt { color: #1b1d22; }
+.link { border: 0; background: none; color: var(--povu); padding: 6px 0; text-align: left; font: inherit; min-height: 36px; }
+.mine .link { color: #fff; text-decoration: underline; }
+.thread-link { border: 0; background: none; color: var(--povu); font-size: 12px; padding: 4px 6px; min-height: 32px; }
+.poll-form { display: flex; flex-direction: column; gap: 8px; padding: 8px 12px 12px; border-bottom: 1px solid var(--cpd-color-border-disabled, #e1e6ec); }
+.poll-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.poll-form input { min-height: 40px; padding: 0 10px; border: 1px solid var(--cpd-color-border-interactive-primary, #9199a4); border-radius: 8px; font: inherit; }

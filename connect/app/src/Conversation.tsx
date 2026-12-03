@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { IconButton } from "@vector-im/compound-web";
+import { Button, IconButton } from "@vector-im/compound-web";
 import BackIcon from "@vector-im/compound-design-tokens/assets/web/icons/chevron-left";
 import MoreIcon from "@vector-im/compound-design-tokens/assets/web/icons/overflow-horizontal";
 import SendIcon from "@vector-im/compound-design-tokens/assets/web/icons/send-solid";
@@ -15,7 +15,16 @@ import { t, useLang } from "./i18n";
 import RoomAvatar from "./RoomAvatar";
 import { ARCHIVE, PIN, dmPartnerId, hasTag, isDM, isMuted, nameOf, roomTitle, setMuted, timeLabel, useClientTick } from "./rooms";
 
-const SHOWN = new Set(["m.room.message", "m.room.encrypted", "m.sticker"]);
+// Polls (MSC3381): Element sends the unstable names; the stable ones are read too.
+const P_START = ["org.matrix.msc3381.poll.start", "m.poll.start"], P_RESP = ["org.matrix.msc3381.poll.response", "m.poll.response"], P_END = ["org.matrix.msc3381.poll.end", "m.poll.end"];
+const SHOWN = new Set(["m.room.message", "m.room.encrypted", "m.sticker", ...P_START]);
+type Poll = { question: string; answers: { id: string; text: string }[] };
+const txt = (x: Record<string, unknown> | undefined): string =>
+  String(x?.["org.matrix.msc1767.text"] ?? (x?.["m.text"] as { body?: string }[] | undefined)?.[0]?.body ?? x?.body ?? "");
+const pollOf = (content: sdk.IContent): Poll | undefined => {
+  const p = (content["org.matrix.msc3381.poll.start"] ?? content["m.poll"]) as { question?: Record<string, unknown>; answers?: Record<string, unknown>[] } | undefined;
+  return p?.answers ? { question: txt(p.question), answers: p.answers.map((a) => ({ id: String(a.id ?? a["m.id"]), text: txt(a) })) } : undefined;
+};
 const QUICK = ["👍", "❤️", "😂", "🙏", "✅"];
 const esc = (x: string) => x.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
 
@@ -47,6 +56,8 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   const [forwarding, setForwarding] = useState<sdk.MatrixEvent>();
   const [query, setQuery] = useState<string>();
   const [mentions, setMentions] = useState<Record<string, string>>({});   // "@Display Name" -> user id
+  const [thread, setThread] = useState<string>();   // root event id of the open thread
+  const [pollForm, setPollForm] = useState<string[]>();   // [question, ...options] while composing a poll
   const endRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const camRef = useRef<HTMLInputElement>(null);
@@ -54,7 +65,9 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   useEffect(() => { if (replyTo || editing) boxRef.current?.focus(); }, [replyTo, editing]);
 
   const all = room?.getLiveTimeline().getEvents() ?? [];
-  const msgs = all.filter((e) => SHOWN.has(e.getType()) && !e.isRelation("m.replace"));
+  const threadOf = (e: sdk.MatrixEvent) => { const r = e.getContent()["m.relates_to"]; return r?.rel_type === "m.thread" ? String(r.event_id) : undefined; };
+  const visible = all.filter((e) => SHOWN.has(e.getType()) && !e.isRelation("m.replace"));
+  const msgs = thread ? visible.filter((e) => e.getId() === thread || threadOf(e) === thread) : visible.filter((e) => !threadOf(e));
   const last = msgs[msgs.length - 1];
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [last?.getId()]);
   useEffect(() => { if (last && last.getSender() !== me && last.getId()?.startsWith("$")) c.sendReadReceipt(last).catch(() => {}); }, [last?.getId()]);
@@ -72,6 +85,58 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
     byKey.set(rel.key, [...(byKey.get(rel.key) ?? []), e]);
     reactions.set(rel.event_id, byKey);
   }
+  // Poll votes: each person's latest answer counts; nothing after the creator ends the poll.
+  const votes = new Map<string, Map<string, string>>(), ended = new Set<string>();
+  for (const e of all) {
+    const target = e.getContent()["m.relates_to"]?.event_id as string | undefined;
+    if (!target || e.isRedacted() || ended.has(target)) continue;
+    if (P_END.includes(e.getType()) && room.findEventById(target)?.getSender() === e.getSender()) ended.add(target);
+    if (P_RESP.includes(e.getType())) {
+      const c2 = e.getContent();
+      const pick = ((c2["org.matrix.msc3381.poll.response"] as { answers?: string[] } | undefined)?.answers ?? (c2["m.selections"] as string[] | undefined))?.[0];
+      if (pick) votes.set(target, (votes.get(target) ?? new Map()).set(e.getSender()!, pick));
+    }
+  }
+  const replies = new Map<string, number>();
+  for (const e of visible) { const r = threadOf(e); if (r) replies.set(r, (replies.get(r) ?? 0) + 1); }
+  const relation = () => {
+    if (thread) {
+      const inThread = msgs.filter((e) => e.getId() !== thread);
+      return { "m.relates_to": { rel_type: "m.thread", event_id: thread, is_falling_back: !replyTo,
+        "m.in_reply_to": { event_id: replyTo?.getId() ?? inThread[inThread.length - 1]?.getId() ?? thread } } };
+    }
+    return replyTo ? { "m.relates_to": { "m.in_reply_to": { event_id: replyTo.getId()! } } } : {};
+  };
+  const sendPoll = async () => {
+    const [question, ...opts] = pollForm!.map((x) => x.trim());
+    const answers = opts.filter(Boolean).map((o, i) => ({ id: `a${i}`, "org.matrix.msc1767.text": o }));
+    setPollForm(undefined);
+    await c.sendEvent(roomId, P_START[0] as never, {
+      "org.matrix.msc3381.poll.start": { question: { "org.matrix.msc1767.text": question }, kind: "org.matrix.msc3381.poll.disclosed", max_selections: 1, answers },
+      "org.matrix.msc1767.text": [question, ...answers.map((a, i) => `${i + 1}. ${a["org.matrix.msc1767.text"]}`)].join("\n"),
+    } as never).catch(fail);
+  };
+  const vote = (target: string, id: string) => c.sendEvent(roomId, P_RESP[0] as never, {
+    "m.relates_to": { rel_type: "m.reference", event_id: target }, "org.matrix.msc3381.poll.response": { answers: [id] } } as never).catch(fail);
+  const endPoll = (target: string) => window.confirm(t("poll.endConfirm")) && c.sendEvent(roomId, P_END[0] as never, {
+    "m.relates_to": { rel_type: "m.reference", event_id: target }, "org.matrix.msc1767.text": t("poll.ended") } as never).catch(fail);
+  const pollView = (e: sdk.MatrixEvent, poll: Poll) => {
+    const id = e.getId()!, v = votes.get(id) ?? new Map<string, string>(), done = ended.has(id), mineVote = v.get(me);
+    const count = (a: string) => [...v.values()].filter((x) => x === a).length;
+    return (
+      <span className="poll">
+        <strong>📊 {poll.question}</strong>
+        {poll.answers.map((a) => (
+          <button key={a.id} className={mineVote === a.id ? "poll-opt mine" : "poll-opt"} disabled={done} aria-pressed={mineVote === a.id}
+            onClick={(ev) => { ev.stopPropagation(); vote(id, a.id); }}>
+            <span>{a.text}</span><span className="muted">{count(a.id)}</span>
+            <span className="poll-bar" style={{ width: v.size ? `${(100 * count(a.id)) / v.size}%` : 0 }} />
+          </button>))}
+        <span className="muted">{done ? t("poll.ended") + " · " : ""}{v.size} {t("poll.votes")}</span>
+        {!done && e.getSender() === me && <button className="link" onClick={(ev) => { ev.stopPropagation(); endPoll(id); }}>{t("poll.end")}</button>}
+      </span>
+    );
+  };
   const typing = room.getMembers().filter((m) => m.typing && m.userId !== me);
   const encrypted = room.hasEncryptionStateEvent();
   const partner = isDM(room) ? dmPartnerId(room) : undefined;
@@ -115,7 +180,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
       if (editing) {
         await c.sendMessage(roomId, { msgtype: "m.text", body: "* " + body, "m.new_content": { msgtype: "m.text", body }, "m.relates_to": { rel_type: "m.replace", event_id: editing.getId()! } } as never);
       } else {
-        await c.sendMessage(roomId, { msgtype: "m.text", body, ...tagged, ...(replyTo ? { "m.relates_to": { "m.in_reply_to": { event_id: replyTo.getId()! } } } : {}) } as never);
+        await c.sendMessage(roomId, { msgtype: "m.text", body, ...tagged, ...relation() } as never);
       }
     } catch (x) { fail(x); }
     setEditing(undefined); setReplyTo(undefined);
@@ -125,7 +190,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
     setErr("");
     try {
       const where = await uploadFor(room, file, name);
-      await c.sendMessage(roomId, { msgtype, body: name, info: { mimetype: file.type, size: file.size }, ...where, ...extra } as never);
+      await c.sendMessage(roomId, { msgtype, body: name, info: { mimetype: file.type, size: file.size }, ...where, ...extra, ...(thread ? relation() : {}) } as never);
     } catch (x) { console.warn(x); setErr(t("chat.uploadFailed")); }
   };
   const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -166,11 +231,13 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
 
   const bubble = (e: sdk.MatrixEvent) => {
     const id = e.getId()!, mine = e.getSender() === me, content = e.getContent();
-    const replyId = content["m.relates_to"]?.["m.in_reply_to"]?.event_id as string | undefined;
+    const rel = content["m.relates_to"];
+    const replyId = (rel?.is_falling_back ? undefined : rel?.["m.in_reply_to"]?.event_id) as string | undefined;
     const quoted = replyId ? room.findEventById(replyId) : undefined;
     let body: React.ReactNode;
     if (e.isRedacted()) body = <em className="muted">{t("chat.deleted")}</em>;
     else if (e.isDecryptionFailure() || e.getType() === "m.room.encrypted") body = <em className="muted"><LockIcon width={14} height={14} /> {t("chat.undecryptable")}</em>;
+    else if (P_START.includes(e.getType()) && pollOf(content)) body = pollView(e, pollOf(content)!);
     else if (["m.image", "m.audio", "m.video", "m.file"].includes(String(content.msgtype))) body = <Media content={content} />;
     else body = bodyOf(e);
     const forMe = !mine && (content["m.mentions"]?.user_ids ?? []).includes(me);
@@ -184,12 +251,14 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
           <span className="msg-body">{body}</span>
           <span className="msg-meta">{e.replacingEventId() && !e.isRedacted() ? t("chat.edited") + " · " : ""}{timeLabel(e.getTs())} {status(e)}</span>
         </div>
+        {!thread && replies.get(id) && <button className="thread-link" onClick={() => setThread(id)}>💬 {replies.get(id)} {t("thread.replies")}</button>}
         {rs && <span className="reactions">{[...rs].map(([k, list]) => (
           <button key={k} className={list.some((x) => x.getSender() === me) ? "reaction mine" : "reaction"} onClick={() => toggleReaction(id, k)}>{k} {list.length}</button>))}</span>}
         {picked === id && (
           <span className="msg-actions" role="toolbar">
             {QUICK.map((k) => <button key={k} aria-label={t("chat.react") + " " + k} onClick={() => toggleReaction(id, k)}>{k}</button>)}
             <button onClick={() => { setReplyTo(e); setEditing(undefined); setPicked(undefined); }}>{t("chat.reply")}</button>
+            {!thread && !threadOf(e) && <button onClick={() => { setThread(id); setReplyTo(undefined); setEditing(undefined); setPicked(undefined); }}>{t("thread.reply")}</button>}
             {!e.isDecryptionFailure() && e.getType() !== "m.room.encrypted" && <button onClick={() => { setForwarding(e); setPicked(undefined); }}>{t("chat.forward")}</button>}
             {mine && content.msgtype === "m.text" && <button onClick={() => { setEditing(e); setReplyTo(undefined); setText(String(content.body ?? "")); setPicked(undefined); }}>{t("chat.edit")}</button>}
             {mine && <button className="danger" onClick={() => { if (window.confirm(t("chat.deleteConfirm"))) c.redactEvent(roomId, id).catch(fail); setPicked(undefined); }}>{t("chat.delete")}</button>}
@@ -202,10 +271,10 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   return (
     <section className="convo">
       <header className="convo-head">
-        <IconButton onClick={onBack} tooltip={t("chat.back")} aria-label={t("chat.back")}><BackIcon /></IconButton>
+        <IconButton onClick={thread ? () => { setThread(undefined); setReplyTo(undefined); } : onBack} tooltip={t("chat.back")} aria-label={t("chat.back")}><BackIcon /></IconButton>
         <RoomAvatar room={room} size="36px" />
         <span className="convo-title">
-          <span className="chat-name">{roomTitle(room)}</span>
+          <span className="chat-name">{thread ? `${t("thread.title")} · ${roomTitle(room)}` : roomTitle(room)}</span>
           <span className="convo-sub">{typing.length ? `${typing.map((m) => nameOf(m.userId, m)).join(", ")} ${t("chat.typing")}` : ""}</span>
         </span>
         <IconButton onClick={() => setQuery(query === undefined ? "" : undefined)} tooltip={t("chat.search")} aria-label={t("chat.search")}><SearchIcon /></IconButton>
@@ -214,6 +283,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
       {menu && (
         <ul className="sheet" role="menu">
           <li><button role="menuitem" onClick={() => setMuted(roomId, !isMuted(roomId)).catch(fail)}>{isMuted(roomId) ? t("chat.unmute") : t("chat.mute")}</button></li>
+          <li><button role="menuitem" onClick={() => { setPollForm(["", "", ""]); setMenu(false); }}>{t("poll.create")}</button></li>
           <li><button role="menuitem" onClick={() => toggleTag(PIN)}>{hasTag(room, PIN) ? t("chat.unpin") : t("chat.pin")}</button></li>
           <li><button role="menuitem" onClick={() => toggleTag(ARCHIVE)}>{hasTag(room, ARCHIVE) ? t("chat.unarchive") : t("chat.archive")}</button></li>
           {partner && <li><button role="menuitem" className="danger" onClick={block}>{t("chat.block")}</button></li>}
@@ -226,6 +296,16 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
           <ul className="sheet">{c.getRooms().filter((r) => r.getMyMembership() === "join" && r.roomId !== roomId).map((r) => (
             <li key={r.roomId}><button onClick={() => forwardTo(r)}>{r.hasEncryptionStateEvent() ? "🔒 " : ""}{roomTitle(r)}</button></li>))}</ul>
         </div>
+      )}
+      {pollForm && (
+        <form className="poll-form" onSubmit={(e) => { e.preventDefault(); sendPoll(); }} aria-label={t("poll.create")}>
+          <div className="composer-context"><span>{t("poll.create")}</span><IconButton type="button" onClick={() => setPollForm(undefined)} tooltip={t("chat.cancel")} aria-label={t("chat.cancel")}><CloseIcon /></IconButton></div>
+          {pollForm.map((v, i) => (
+            <label key={i}>{i ? `${t("poll.option")} ${i}` : t("poll.question")}
+              <input value={v} maxLength={i ? 100 : 300} required={i < 3} onChange={(e) => setPollForm(pollForm.map((x, j) => (j === i ? e.target.value : x)))} /></label>))}
+          {pollForm.length < 7 && <button type="button" className="link" onClick={() => setPollForm([...pollForm, ""])}>{t("poll.addOption")}</button>}
+          <Button size="md" kind="primary" type="submit">{t("poll.send")}</Button>
+        </form>
       )}
       {query !== undefined && (
         <div className="convo-search">
