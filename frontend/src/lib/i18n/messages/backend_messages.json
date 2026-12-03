@@ -3611,7 +3611,10 @@
   "production_order_not_found": "production_order_not_found",
   "A spare part stays linked to its stock item.": "A spare part stays linked to its stock item.",
   "This legacy marketing register is read-only; use the successor module.": "This legacy marketing register is read-only; use the successor module.",
-  "Unknown document: the file of a brand asset must be a stored document.": "Unknown document: the file of a brand asset must be a stored document."
+  "Unknown document: the file of a brand asset must be a stored document.": "Unknown document: the file of a brand asset must be a stored document.",
+  "The load optimizer answered {status_code}.": "The load optimizer answered {status_code}.",
+  "The load optimizer did not answer.": "The load optimizer did not answer.",
+  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty)."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7225,7 +7228,10 @@
   "production_order_not_found": "production_order_not_found",
   "A spare part stays linked to its stock item.": "Kipuri kinabaki kimeunganishwa na bidhaa yake ya hisa.",
   "This legacy marketing register is read-only; use the successor module.": "Rejista hii ya zamani ya masoko ni ya kusoma tu; tumia moduli inayoifuata.",
-  "Unknown document: the file of a brand asset must be a stored document.": "Hati haijulikani: faili ya mali ya chapa lazima iwe hati iliyohifadhiwa."
+  "Unknown document: the file of a brand asset must be a stored document.": "Hati haijulikani: faili ya mali ya chapa lazima iwe hati iliyohifadhiwa.",
+  "The load optimizer answered {status_code}.": "Kiboreshaji cha mizigo kimejibu {status_code}.",
+  "The load optimizer did not answer.": "Kiboreshaji cha mizigo hakikujibu.",
+  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "Kiboreshaji cha mizigo hakijawekwa (LOAD_OPTIMIZER_URL ni tupu)."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10839,6 +10845,9 @@
   "production_order_not_found": "production_order_not_found",
   "A spare part stays linked to its stock item.": "Yedek parça kendi stok kalemine bağlı kalır.",
   "This legacy marketing register is read-only; use the successor module.": "Bu eski pazarlama kaydı salt okunurdur; yerine geçen modülü kullanın.",
-  "Unknown document: the file of a brand asset must be a stored document.": "Bilinmeyen belge: bir marka varlığının dosyası kayıtlı bir belge olmalıdır."
+  "Unknown document: the file of a brand asset must be a stored document.": "Bilinmeyen belge: bir marka varlığının dosyası kayıtlı bir belge olmalıdır.",
+  "The load optimizer answered {status_code}.": "Yük optimize edici {status_code} yanıtı verdi.",
+  "The load optimizer did not answer.": "Yük optimize edici yanıt vermedi.",
+  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "Yük optimize edici kurulu değil (LOAD_OPTIMIZER_URL boş)."
  }
 }

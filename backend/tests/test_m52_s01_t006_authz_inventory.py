@@ -24,6 +24,7 @@ VIEW_ONLY_MUTATING_REVIEWED = {
     "/cms-layout/components/{cid}/submit", "/cms-layout/components/{cid}/approve", "/cms-layout/components/{cid}/publish",
     "/cms-layout/components/{cid}/rollback", "/cms-layout/preview",
     "/bom/{bom_id}/scale", "/bom/conversion-profiles/{profile_id}/calculate",
+    "/logistics/load-plans/solve",   # M57.S03.T008: computes a load proposal, stores nothing
     "/gs1/scan/decode", "/gs1/scan/dispatch-validate",
     "/companies/{company_id}/set-default",          # own default only, and the user must have access to that company
 }

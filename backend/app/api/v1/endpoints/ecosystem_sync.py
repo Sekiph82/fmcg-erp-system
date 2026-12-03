@@ -70,6 +70,14 @@ async def change_feed(cursor: str = "", limit: int = 500, db: AsyncSession = Dep
     return out
 
 
+@router.post("/load-plans/solve")
+async def solve_load_plan(doc: dict = Body(...), p=Depends(require_service_scope("load_plan.solve"))):
+    """M57.S03.T008: PackLab asks the shared load optimizer for a pallet/container/vehicle load proposal (the ERP keeps the
+    decision). Same request/answer as the staff endpoint POST /api/v1/logistics/load-plans/solve."""
+    from app.services import load_optimizer
+    return await load_optimizer.solve(doc)
+
+
 @router.post("/snapshots", status_code=201)
 async def create_snapshot(db: AsyncSession = Depends(get_db), p=Depends(require_service_scope("feed.read"))):
     """M57.S03.T001 contract snapshot_manifest: a consistent snapshot at one sequence; follow the feed from resume_cursor."""

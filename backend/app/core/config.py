@@ -115,6 +115,9 @@ class Settings(BaseSettings):
     ECOSYSTEM_ARTIFACT_PATH: str = "data/ecosystem_artifacts"
     ECOSYSTEM_PUBLIC_BASE_URL: str = "https://erp.povu.example"
     ECOSYSTEM_ARTIFACT_MAX_BYTES: int = 200 * 1024 * 1024
+    # M57.S03.T008 shared load optimizer (services/load-optimizer); blank = not deployed (the solve endpoints answer 503)
+    LOAD_OPTIMIZER_URL: str = ""
+    LOAD_OPTIMIZER_TOKEN: str = ""
     DOCUMENT_MAX_UPLOAD_BYTES: int = 26_214_400  # 25 MiB
     MEDIA_STORAGE_PATH: str = "data/media"           # M46 CMS video/audio (local)
     SLACK_SIGNING_SECRET: str = ""                    # M47 Slack interactive approvals (NOT_CONFIGURED when empty)

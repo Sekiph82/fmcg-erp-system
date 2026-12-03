@@ -35,6 +35,7 @@ SERVICE_SCOPES = {
     "formula_release.import": "submit approved FormuLab formula releases (imported as DRAFT)",
     "packaging_release.import": "submit validated PackLab packaging releases (imported as DRAFT)",
     "artifacts.write": "request upload grants for engineering artifacts",
+    "load_plan.solve": "ask the shared load optimizer for a pallet/container/vehicle load proposal (ERP keeps the decision)",
 }
 SECOND_FACTORS = {"mfa", "otp", "hwk", "swk", "sms", "fido", "webauthn"}
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}

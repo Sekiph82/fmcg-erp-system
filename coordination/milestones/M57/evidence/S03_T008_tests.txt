@@ -1,0 +1,51 @@
+# M57.S03.T008 shared load optimizer - raw test output (licence review: S03_T008_licence_review.md)
+## licence check: first line of each pinned dependency's LICENSE (public GitHub, read-only)
+fontanf/packingsolver 4a32807 4a32807d5c2fbca3386d0f36afadf59be28ca7cd :: LICENSE: MIT License
+fontanf/optimizationtools f42032f f42032fe571b9291c0858efed43d205961643366 :: LICENSE: MIT License
+fontanf/optimizationtools e086ec4 e086ec4cfcc9a885cd63f579a99ea5e8f4737005 :: LICENSE: MIT License
+fontanf/optimizationtools 7ec13db 7ec13db980ffdcb84dc43d5552c880661eda129b :: LICENSE: MIT License
+fontanf/treesearchsolver 8cf4a17 8cf4a179d103efb9d4e0a94bc2f6f669105cd45a :: LICENSE: MIT License
+fontanf/treesearchsolver b725442 b7254420989dd804144d16b898f323f1d606dda4 :: LICENSE: MIT License
+fontanf/mathoptsolverscmake 70f9392 70f93928c176a87f715744965c9d61843d3e9fcc :: LICENSE: MIT License
+fontanf/columngenerationsolver f24f255 f24f2556e6d757e472303675bb1c70ccf0991afc :: LICENSE: MIT License
+fontanf/knapsacksolver af3ed68 af3ed6894fe7235735ce98b69fc34dcebfbf6f23 :: LICENSE: MIT License
+fontanf/shape 8418361 841836162e377c46c7d65d216ec8e6e4bbe58e5a :: LICENSE: MIT License
+fontanf/localsearchsolver 237395a 237395a1fb7b5e1e586a1d3bcb22a38ec958616f :: LICENSE: MIT License
+fontanf/subsetsumsolver 7c9576a 7c9576ac3f9ba7a34103f95943cef12b2d2945cb :: LICENSE: MIT License
+fontanf/multiplechoicesubsetsumsolver 68a23a3 68a23a3c66aeb935d31d0b67d2947f95b67628a8 :: LICENSE: MIT License
+ERGO-Code/HiGHS v1.13.1 1d267d97c16928bb5f86fcb2cba2d20f94c8720c :: LICENSE.txt: MIT License
+ERGO-Code/HiGHS v1.16.0 f3f113d230429a8c0014b12ab0dd1a3847e58c55 :: LICENSE.txt: MIT License
+ERGO-Code/HiGHS v1.7.2 5ce7a27531a7f4166ee5a8343169a1014febb41a :: LICENSE.txt: MIT License
+nlohmann/json v3.11.3 9cca280a4d0ccf0c08f47a99aa71d1b0e52f8d03 :: LICENSE.MIT: MIT License
+
+Built image: services/load-optimizer/Dockerfile (wheel from packingsolver 4a32807d, python:3.12-slim, non-root). Binary check in the built wheel: ldd -> only libc/libstdc++/libm/libgcc; ClpSimplex symbol absent; HighsLp present; no CLP/COIN package installed.
+## service self-test inside the built image (python /app/test_app.py)
+﻿ok test_pallet_plan_is_valid_and_complete
+ok test_weight_limit_splits_the_load
+ok test_input_limits
+
+## ERP test against the running container (ECO_DB=1, LOAD_OPTIMIZER_TEST_URL=http://127.0.0.1:48090; PackLab/IdP MOCK)
+== tests/test_m57_load_optimizer.py (eco_0d1a27f61f8449a6b11833b6)
+1 passed in 25.05s
+
+## covering DB files
+[1/2] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 75 warnings in 32.81s
+[2/2] PASS             test_m52_s01_t006_authz_db.py: 8 passed, 83 warnings in 33.87s
+TOTAL files=2 PASS=2
+report: C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\m57\db_results\db_results_20261203_115339.md
+== tests/test_m57_identity_bearer.py (eco_96893d9ddff940b9aa5e7127)
+3 passed in 27.94s
+== tests/test_m57_sync_health.py (eco_e2a8fbac637e4d4880898c39)
+1 passed in 24.59s
+== tests/test_m57_change_feed.py (eco_824295d820494058bbbdd845)
+2 passed in 25.80s
+
+## backend no-DB suite (first run)
+FAILED tests/test_m52_s01_t004_errors_retry.py::test_no_plain_httpx_client_is_left_outside_provider_http
+FAILED tests/test_m52_s01_t006_authz_inventory.py::test_no_unreviewed_mutating_route_on_a_view_only_right
+2 failed, 2402 passed, 993 skipped in 195.53s (0:03:15)
+
+The two failures: the outbound-HTTP guard (the client used plain httpx; now provider_client with the one configured internal origin) and the view-only mutating-route review (POST solve computes and stores nothing; added to the reviewed set). Rerun of those guard files + message catalogue + SQL guard:
+## rerun
+24 passed in 55.50s
+

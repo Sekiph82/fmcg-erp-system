@@ -967,3 +967,10 @@ async def logistics_dashboard(
     _: User = Depends(get_current_user),
 ):
     return await svc.get_dashboard_rows(db)
+
+
+# M57.S03.T008 shared load optimizer: a proposal only; the ERP keeps picking, dispatch and the load decision
+@router.post("/load-plans/solve")
+async def solve_load_plan(body: dict, _=Depends(require_permission("logistics", "view"))):
+    from app.services import load_optimizer
+    return await load_optimizer.solve(body)
