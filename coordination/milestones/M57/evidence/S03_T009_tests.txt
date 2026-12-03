@@ -1,0 +1,83 @@
+# M57.S03.T009 sync health view + pending specialist proposals - raw test output
+Own disposable PostgreSQL 16 container m57e-pg (127.0.0.1:37642); template m57e_tmpl at head 20261222_0113 (upgrade/downgrade/upgrade clean). Specialist clients and the IdP are MOCKS.
+## touched-module DB files (M48 runner copy pointed at the own container)
+ test_m40_s02_t001_route_guard_db.py | PASS | 2 passed, 75 warnings in 88.26s (0:01:28) 
+ test_m52_fk_indexes_after_tenancy.py | PASS | 2 passed in 3.73s 
+ test_m52_rf_se4_populated_downgrade.py | PASS | 1 passed in 168.60s (0:02:48) 
+ test_m52_s01_t006_authz_db.py | PASS | 8 passed, 83 warnings in 65.71s (0:01:05) 
+ test_m52_s01_t017_tenancy_db.py | PASS | 45 passed, 83 warnings in 476.79s (0:07:56) 
+TOTAL files=5 PASS=5
+
+## own/M57 DB files (ECO_DB=1, one DB per file)
+3 passed in 36.57s
+== tests/test_m57_commands.py (eco_224adf5241f74c9d8d54f5e6)
+1 passed in 54.07s
+== tests/test_m57_change_feed.py (eco_15b4071911c74f139eca3c3d)
+E   AssertionError: {"error":"internal_server_error","detail":"An unexpected error occurred.","path":"/api/v1/sync/feed"}
+E   assert 500 == 410
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
+    await self.app(scope, receive_or_disconnect, send_no_error)
+FAILED tests/test_m57_change_feed.py::test_change_feed_commit_order_tombstones_versions_snapshot_and_expiry
+1 failed, 1 passed in 65.51s (0:01:05)
+== tests/test_m57_crosswalks.py (eco_6aa233b248604114af17c7fa)
+1 passed in 54.99s
+== tests/test_m57_review_fixes.py (eco_1ecc9487618047b688369e40)
+2 passed in 61.95s (0:01:01)
+== tests/test_m57_formula_release_import.py (eco_dc366faadca343389e97c1ef)
+1 passed in 47.13s
+== tests/test_m57_packaging_release_import.py (eco_53697d6eb08a448c82d881b2)
+1 passed in 36.39s
+== tests/test_m57_artifact_storage.py (eco_cee16548cd2c4ba882354c7f)
+1 passed in 38.01s
+
+test_m57_change_feed.py failed above: an expired/invalid cursor (contract error envelope) reached the new feed-position update (500). Fixed (position unchanged on an error envelope). Rerun:
+## rerun
+== tests/test_m57_change_feed.py (eco_504c5c2d597a40f7b0ac314d)
+2 passed in 50.71s
+== tests/test_m57_sync_health.py (eco_1398389e48c44593ab26e4ae)
+1 passed in 54.69s
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2404 passed, 992 skipped in 322.69s (0:05:22)
+
+Message catalogue + SQL guard: 5 passed.
+## frontend tsc --noEmit
+tsc exit 0
+
+## frontend eslint (security pages + middleware)
+eslint exit 0
+
+## frontend i18n unit tests
+✔ number, money and date formats follow the locale (53.3007ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (4824.174ms)
+✔ the option scanner flags the unsafe patterns (3.5248ms)
+✔ the codemod is idempotent and leaves option text alone (4290.82ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12591.3276
+
+## frontend next build (NEXT_DIST_DIR=.next-m57e, NEXT_PUBLIC_API_URL=http://localhost:8372)
+
+next build exit 0
+
+## real-app verification (own stack: DB m57e_ui from the head template, own Redis :46590, backend uvicorn :8372 PROVIDER_EGRESS=local, built frontend next start :3372; Playwright chromium from frontend/node_modules; local superuser with TOTP 2FA, credentials generated locally and never printed; FormuLab/PackLab service accounts, desktop, proposals and dead letter SEEDED = MOCK)
+First run found: POST /ecosystem-proposals/{id}/decide answered 401 no_company_identity_provider_is_configured_for_bearer_tokens (proposer resolved through the active IdP config) - fixed, regression in test_m57_sync_health.py. Second run found the seeded crosswalk had a non-uuid linked_by (seed data error, corrected; the UI showed the contract refusal).
+## final run output
+signed in
+kpis: Feed head (sequence) 5 Changes not yet numbered 2 Dead letters 1 Pending proposals 2
+accounts: Service accounts: feed position Name App Client version Last seen Last read sequence Lag FormuLab server (MOCK) FormuLab formulab-server/1.2.1 12/3/2026, 10:17:09 AM 2 12/3/2026, 10:17:09 AM 3 PackLab server (MOCK) PackLab packlab-server/0.5.8 12/3/2026, 10:55:09 AM 5 12/3/2026, 10:55:09 AM 0
+dead letters: Dead letters (commands that failed unexpectedly) Commands in the last 7 days: pending_approval 2 · rejected 1 stock.movement · 12/3/2026, 10:42:09 AM · cdd477a2-2a60-4ad1-96d3-bc96f644e831 The command could not be applied.
+shot S03_T009_1_sync_health_and_proposals
+pending before: 2
+status: Proposal approved.
+status: Proposal rejected.
+pending after: 0
+shot S03_T009_2_proposals_decided
+phone 390 scrollWidth: 390
+shot S03_T009_3_phone_390
+

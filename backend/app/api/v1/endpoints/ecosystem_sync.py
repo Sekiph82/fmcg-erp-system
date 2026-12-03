@@ -55,8 +55,17 @@ async def submit_command(response: Response, doc: dict = Body(...), db: AsyncSes
 async def change_feed(cursor: str = "", limit: int = 500, db: AsyncSession = Depends(get_db),
                       p=Depends(require_service_scope("feed.read"))):
     """M57.S03.T001 contract change_feed_page: committed changes after the cursor, in commit order (410 cursor_expired: snapshot)."""
-    from app.services.ecosystem_feed import feed_page
+    from sqlalchemy import func, update
+
+    from app.models.ecosystem_identity import ServiceAccount
+    from app.services.ecosystem_feed import decode_cursor, feed_page
     out = await _feed_call(feed_page, db, p.service.company_id, cursor, limit)
+    if not isinstance(out, dict):   # contract error envelope (cursor_expired, validation_failed): position unchanged
+        await db.commit()
+        return out
+    # M57.S03.T009 sync health: how far this service account has read its company's feed
+    await db.execute(update(ServiceAccount).where(ServiceAccount.id == p.service.id).values(
+        last_feed_sequence=decode_cursor(p.service.company_id, out["next_cursor"]), last_feed_at=func.now()))
     await db.commit()
     return out
 

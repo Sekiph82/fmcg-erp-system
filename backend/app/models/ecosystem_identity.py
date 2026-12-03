@@ -7,7 +7,7 @@
 """
 import uuid
 
-from sqlalchemy import JSON, Boolean, Column, DateTime, ForeignKey, String, UniqueConstraint, text
+from sqlalchemy import JSON, BigInteger, Boolean, Column, DateTime, ForeignKey, String, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import UUID
 
 from app.db.base import Base
@@ -35,6 +35,7 @@ class IdentityDevice(Base):
     name = Column(String(120), nullable=False)               # e.g. "QC lab PC 2"
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
     last_seen_at = Column(DateTime(timezone=True), nullable=True)
+    client_version = Column(String(100), nullable=True)      # M57.S03.T009: X-Client-Version of the last call
     revoked_at = Column(DateTime(timezone=True), nullable=True)
     revoked_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
@@ -51,5 +52,10 @@ class ServiceAccount(Base):
     company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id", ondelete="RESTRICT"), nullable=False, index=True)
     scopes = Column(JSON, nullable=False, default=list)
     is_active = Column(Boolean, nullable=False, default=True)
+    # M57.S03.T009 sync health: last call, client version (X-Client-Version) and how far the feed was read
+    last_seen_at = Column(DateTime(timezone=True), nullable=True)
+    client_version = Column(String(100), nullable=True)
+    last_feed_sequence = Column(BigInteger, nullable=True)
+    last_feed_at = Column(DateTime(timezone=True), nullable=True)
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))

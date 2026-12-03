@@ -61,6 +61,7 @@ Server-side RBAC and company isolation apply to every endpoint; desktop apps hol
 7. A disconnected client keeps its local queue and cache (bounded, protected) and cannot change ERP data until it reconnects.
 
 **ERP implementation (M57.S03.T001).** Service account with scope `feed.read`, own company only:
+- Sync health (M57.S03.T009, HTTP header only, no schema change): servers and desktops SHOULD send `X-Client-Version: <app>/<version>` (e.g. `packlab-server/0.5.8`) on every call; ERP staff see per service account the last call, client version, last read feed sequence and lag, desktop versions, dead letters and pending proposals at `/dashboard/security/ecosystem-sync` (`GET /api/v1/identity/sync-health`, users.view).
 - `GET /api/v1/sync/feed?cursor=<opaque>&limit=<1..1000, default 500>` -> `change_feed_page`. No cursor = from the beginning (only valid while nothing has been pruned; first load should use a snapshot). Apply events in `sequence` order, store `next_cursor` after applying; `has_more` = read again.
 - `POST /api/v1/sync/snapshots` -> `snapshot_manifest` (201): consistent as of `as_of_sequence`, open for 60 minutes (`expires_at`).
 - `GET /api/v1/sync/snapshots/{snapshot_id}/{entity}?page=1..pages` -> `{snapshot_id, as_of_sequence, entity, page, events: [change_event upserts]}`, 500 records per page, ordered by record id. After the last page follow the feed from `resume_cursor`.

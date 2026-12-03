@@ -1,6 +1,7 @@
 "use client";
 // M57.S03.T003 staff UI: FormuLab/PackLab service accounts, registered desktops and company-IdP links (users.view / users.edit).
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { apiClient } from "@/lib/api";
 import { usersApi } from "@/lib/users";
 import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
@@ -44,7 +45,8 @@ function Access() {
     <div className="max-w-6xl mx-auto py-6 px-4 space-y-5 text-sm">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">{tx("FormuLab and PackLab access")}</h1>
-        <p className="text-gray-500 mt-1">{tx("Servers sign in as service accounts with explicit scopes and one company; people sign in at the company identity provider from a registered desktop. Every change is audited.")}</p>
+        <p className="text-gray-500 mt-1">{tx("Servers sign in as service accounts with explicit scopes and one company; people sign in at the company identity provider from a registered desktop. Every change is audited.")}{" "}
+          <Link className="underline" href="/dashboard/security/ecosystem-sync">{tx("Sync health and pending proposals")}</Link></p>
       </div>
       {msg && <p role="status" className="text-indigo-700">{msg}</p>}
 

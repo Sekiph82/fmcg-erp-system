@@ -127,6 +127,7 @@ const BYPASS_PREFIX_REDIRECT = new Set([
   "/dashboard/security/warehouse-exports",
   "/dashboard/security/reliability",
   "/dashboard/security/ecosystem-access",   // M57 FormuLab/PackLab service accounts, desktops, IdP links
+  "/dashboard/security/ecosystem-sync",     // M57.S03.T009 sync health + pending specialist proposals
   // Calibration instrument register is now a real standalone QMS page.
   "/dashboard/qms/calibration",
   // MPS real standalone pages (restored Round 13)

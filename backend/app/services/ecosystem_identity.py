@@ -64,6 +64,12 @@ class Principal:
     read_only: bool = False
 
 
+def _client_version(request: Request) -> Optional[str]:
+    """M57.S03.T009: the desktop/server build a FormuLab/PackLab client reports (X-Client-Version), for the sync health view."""
+    v = (request.headers.get("x-client-version") or "").strip()
+    return "".join(ch for ch in v if ch.isprintable())[:100] or None
+
+
 def bearer_token(request: Request) -> Optional[str]:
     raw = request.headers.get("authorization") or ""
     scheme, _, value = raw.partition(" ")
@@ -173,6 +179,12 @@ async def resolve(db: AsyncSession, request: Request) -> Optional[Principal]:
         if sa is not None and link is None:
             if not sa.is_active:
                 raise _unauthorized("This service account is disabled.")
+            version = _client_version(request)
+            if sa.last_seen_at is None or (_now() - sa.last_seen_at).total_seconds() > 60 or (version and version != sa.client_version):
+                await db.execute(update(ServiceAccount).where(ServiceAccount.id == sa.id).values(
+                    last_seen_at=_now(), client_version=version or sa.client_version))   # M57.S03.T009 sync health
+                await db.commit()
+                await db.refresh(sa)
             principal = Principal("service", service=sa, claims=claims,
                                   scopes=frozenset(requested_scopes(claims) & set(sa.scopes or [])))
         elif link is None:
@@ -186,7 +198,8 @@ async def resolve(db: AsyncSession, request: Request) -> Optional[Principal]:
             device = await db.get(IdentityDevice, device_id)
             if device is None or device.user_id != link.user_id or device.revoked_at is not None:
                 raise _unauthorized("This device is not registered for the user or has been revoked.")
-            await db.execute(update(IdentityDevice).where(IdentityDevice.id == device.id).values(last_seen_at=_now()))
+            await db.execute(update(IdentityDevice).where(IdentityDevice.id == device.id).values(
+                last_seen_at=_now(), client_version=_client_version(request) or device.client_version))
             await db.commit()
             principal = Principal("user", user_id=str(link.user_id), claims=claims)
     if principal.kind == "user" and principal.read_only and request.method.upper() not in SAFE_METHODS:

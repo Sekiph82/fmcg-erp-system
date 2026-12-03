@@ -99,6 +99,43 @@ async def all_devices(db: AsyncSession = Depends(get_db)):
     return [{**_device_out(d), "username": u} for d, u in rows]
 
 
+@router.get("/sync-health", dependencies=[Depends(require_permission("users", "view"))])
+async def sync_health(db: AsyncSession = Depends(get_db)):
+    """M57.S03.T009 FormuLab/PackLab sync health for the active company: feed head and changes not yet numbered, per service
+    account its last call, client version, last read sequence and lag, desktop client versions, command outcomes of the last 7
+    days, dead letters (commands that failed unexpectedly) and the number of proposals waiting for an ERP decision."""
+    from sqlalchemy import text
+
+    from app.models.user import User
+    company = (await db.execute(text("SELECT nullif(current_setting('app.company_id', true), '')::uuid"))).scalar()
+    p = {"c": company}
+    head = (await db.execute(text("SELECT COALESCE(max(sequence), 0) FROM sync_change_events WHERE (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid))"), p)).scalar()
+    pending = (await db.execute(text("SELECT count(*) FROM sync_change_events WHERE sequence IS NULL AND (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid))"), p)).scalar()
+    q = select(ServiceAccount).order_by(ServiceAccount.name)
+    if company is not None:
+        q = q.where(ServiceAccount.company_id == company)
+    accounts = [{**_sa_out(s), "last_seen_at": s.last_seen_at.isoformat() if s.last_seen_at else None,
+                 "client_version": s.client_version, "last_feed_sequence": s.last_feed_sequence,
+                 "last_feed_at": s.last_feed_at.isoformat() if s.last_feed_at else None,
+                 "lag": max(int(head) - int(s.last_feed_sequence or 0), 0)} for s in (await db.execute(q)).scalars().all()]
+    devices = [{**_device_out(d), "username": u, "client_version": d.client_version} for d, u in (await db.execute(
+        select(IdentityDevice, User.username).join(User, User.id == IdentityDevice.user_id)
+        .where(IdentityDevice.revoked_at.is_(None)).order_by(IdentityDevice.last_seen_at.desc().nulls_last()).limit(200))).all()]
+    outcomes = dict((await db.execute(text(
+        "SELECT status, count(*) FROM sync_commands WHERE received_at > now() - interval '7 days' AND (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid)) GROUP BY status"),
+        p)).all())
+    dead = (await db.execute(text(
+        "SELECT id AS command_id, type, received_at, result->'error'->>'message' AS error FROM sync_commands "
+        "WHERE status = 'rejected' AND result->'error'->>'code' = 'internal_error' AND (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid)) ORDER BY received_at DESC LIMIT 50"),
+        p)).mappings().all()
+    waiting = (await db.execute(text(
+        "SELECT count(*) FROM sync_commands WHERE status = 'pending_approval' AND decision IS NULL AND (CAST(:c AS uuid) IS NULL OR company_id = CAST(:c AS uuid))"), p)).scalar()
+    return {"head_sequence": int(head), "unnumbered_events": int(pending), "accounts": accounts, "devices": devices,
+            "commands_7d": outcomes, "dead_letters": [{**dict(r), "command_id": str(r["command_id"]),
+                                                       "received_at": r["received_at"].isoformat()} for r in dead],
+            "pending_proposals": int(waiting)}
+
+
 @router.get("/links", dependencies=[Depends(require_permission("users", "view"))])
 async def list_links(db: AsyncSession = Depends(get_db)):
     from app.models.user import User

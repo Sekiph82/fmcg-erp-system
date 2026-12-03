@@ -96,8 +96,9 @@ async def _price(db: AsyncSession, cmd, user_id) -> None:
 
 @router.post("/{command_id}/decide")
 async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    from app.models.ecosystem_identity import IdentityLink
     from app.models.ecosystem_sync import SyncCommand
-    from app.services.ecosystem_commands import RIGHTS, _actor_user
+    from app.services.ecosystem_commands import RIGHTS
     cmd = await db.get(SyncCommand, command_id)
     if cmd is None or cmd.status != "pending_approval":
         raise HTTPException(404, detail="Proposal not found")
@@ -105,8 +106,11 @@ async def decide(command_id: uuid.UUID, body: DecisionIn, db: AsyncSession = Dep
         raise _err(409, "already_decided", "This proposal has already been decided.")
     if not has_permission(user, RIGHTS[cmd.type]):
         raise _err(403, "forbidden", "You lack the ERP right for this proposal.")
-    issuer = await _actor_user(db, cmd.issued_by_subject)
-    if issuer is not None and issuer.id == user.id:
+    # M57.S03.T009 (found in the real-app run): resolving the proposer through the active IdP config answered 401 when no company
+    # IdP was configured (or it had been changed), so no proposal could be decided. Independence only needs "is the decider linked
+    # to this subject", under any issuer, which is also the stricter check.
+    proposers = (await db.execute(select(IdentityLink.user_id).where(IdentityLink.subject == cmd.issued_by_subject))).scalars().all()
+    if user.id in proposers:
         raise _err(403, "independent_approval_required", "The person who proposed it cannot also approve it.")
     if body.approve:
         if cmd.type == "crosswalk.link":
