@@ -1,7 +1,7 @@
 # POVU identity provider (local gate): Keycloak, realm "povu", loopback only.
 # One realm signs people in to POVU ERP, POVU CONNECT, FormuLab and PackLab; the ERP stays an OIDC client (contract 7a).
 # Run: bash connect/idp/init.sh && docker compose -f connect/idp/docker-compose.idp.yml --env-file connect/.local/idp/.env up -d
-#      then python -I connect/idp/configure_flows.py connect/.local/idp/.env (amr tags) and verify_idp.py (checks)
+#      then python -I connect/idp/configure_realm.py connect/.local/idp/.env (amr tags, ERP service scopes) and verify_idp.py (checks)
 # start-dev (built-in file database, plain HTTP on loopback) is for this local gate only; production notes are in connect/README.md.
 name: povu-idp
 services:

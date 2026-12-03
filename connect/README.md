@@ -54,7 +54,7 @@ One Keycloak realm `povu` (Keycloak 26.8.2, pinned by digest) signs people in to
 ```
 bash connect/idp/init.sh                       # connect/.local/idp/.env: secrets and test seeds, never printed
 docker compose -f connect/idp/docker-compose.idp.yml --env-file connect/.local/idp/.env up -d
-python -I connect/idp/configure_flows.py connect/.local/idp/.env   # browser flow tags pwd/otp so tokens carry amr
+python -I connect/idp/configure_realm.py connect/.local/idp/.env   # amr tags (pwd/otp) and ERP service scopes
 python -I connect/idp/verify_idp.py connect/.local/idp/.env        # end-to-end checks, prints no secret
 ```
 

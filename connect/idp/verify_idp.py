@@ -48,6 +48,13 @@ for cid, key in (("formulab-server", "FORMULAB_SERVER_SECRET"), ("packlab-server
     c = claims(json.loads(body)["access_token"]) if s == 200 else {}
     aud = c.get("aud") if isinstance(c.get("aud"), list) else [c.get("aud")]
     check(f"{cid} client credentials -> aud povu-erp-api, azp {cid}", s == 200 and "povu-erp-api" in aud and c.get("azp") == cid)
+s, body, _ = post(meta["token_endpoint"], {"grant_type": "client_credentials", "client_id": "packlab-server",
+                                           "client_secret": env["PACKLAB_SERVER_SECRET"], "scope": "feed.read packaging_release.import"})
+got = set(claims(json.loads(body)["access_token"]).get("scope", "").split()) if s == 200 else set()
+check("packlab-server asks for ERP scopes -> scope has feed.read packaging_release.import", {"feed.read", "packaging_release.import"} <= got)
+s, _, _ = post(meta["token_endpoint"], {"grant_type": "client_credentials", "client_id": "formulab-server",
+                                        "client_secret": env["FORMULAB_SERVER_SECRET"], "scope": "packaging_release.import"})
+check("formulab-server cannot ask for a PackLab scope", s == 400)
 s, _, _ = post(meta["token_endpoint"], {"grant_type": "client_credentials", "client_id": "formulab-server", "client_secret": "wrong"})
 check("wrong client secret refused", s == 401)
 
