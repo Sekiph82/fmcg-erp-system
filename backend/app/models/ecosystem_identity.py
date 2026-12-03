@@ -24,6 +24,7 @@ class IdentityLink(Base):
     issuer = Column(String(500), nullable=False)
     subject = Column(String(255), nullable=False)
     created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
+    connect_deprovisioned_at = Column(DateTime(timezone=True), nullable=True)   # M53.S01.T003: CONNECT account deactivated
 
 
 class IdentityDevice(Base):

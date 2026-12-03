@@ -28,6 +28,7 @@ left half-done by a crash.
 | `call-transcription` | **Fixed**: `FOR UPDATE SKIP LOCKED limit 1` per row, committed per row; any exception counts an attempt (FAILED at 3) | status + attempts | stays PENDING | 5 per tick | Was UNSAFE (a commit released the locks of the other 4 rows so two workers paid for the same recordings; unexpected errors retried forever) -> SAFE. Residual: request-driven `transcripts.py` job that crashes after its PENDING commit needs a sweeper (open, see below) |
 | `chat-purge` | none needed | idempotent deletes | rerun | daily | SAFE |
 | `approval-notifier` | **Fixed**: `pg_advisory_xact_lock('approval:'||entry)` around check+insert | `reference_id = id@updated_at` | commit per entry | 200 rows / entry | Was UNSAFE-minor (duplicate bell items) -> SAFE |
+| `connect-deprovision` (`connect_directory.deprovision_pending`, M53.S01.T003) | `FOR UPDATE SKIP LOCKED` on the pending `identity_links` rows | `identity_links.connect_deprovisioned_at`; Synapse deactivation is idempotent | a failed Synapse call rolls the pass back, so the link stays pending and the next 60 s pass retries | all pending links / 60 s; idle until `CONNECT_ADMIN_URL`/`TOKEN` are set | SAFE |
 
 ## Chained from `crm-automation` (every 15 s, each stage now isolated)
 

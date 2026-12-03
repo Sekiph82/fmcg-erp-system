@@ -118,6 +118,10 @@ class Settings(BaseSettings):
     # M57.S03.T008 shared load optimizer (services/load-optimizer); blank = not deployed (the solve endpoints answer 503)
     LOAD_OPTIMIZER_URL: str = ""
     LOAD_OPTIMIZER_TOKEN: str = ""
+    # M53.S01.T003 POVU CONNECT (Synapse) admin API, internal only; blank = not wired (deactivated ERP users keep CONNECT until set)
+    CONNECT_ADMIN_URL: str = ""
+    CONNECT_ADMIN_TOKEN: str = ""
+    CONNECT_IDP_ID: str = "oidc-povu"          # Synapse auth provider id of the POVU identity provider
     DOCUMENT_MAX_UPLOAD_BYTES: int = 26_214_400  # 25 MiB
     MEDIA_STORAGE_PATH: str = "data/media"           # M46 CMS video/audio (local)
     SLACK_SIGNING_SECRET: str = ""                    # M47 Slack interactive approvals (NOT_CONFIGURED when empty)
