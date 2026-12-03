@@ -37,6 +37,7 @@ def register_handlers(app: FastAPI) -> None:
                 "path": request.url.path,
                 "correlation_id": correlation.get_id(),
             },
+            headers=getattr(exc, "headers", None),   # WWW-Authenticate (step-up), Retry-After, ... reach the client
         )
 
     @app.exception_handler(RequestValidationError)

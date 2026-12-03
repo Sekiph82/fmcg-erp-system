@@ -252,6 +252,7 @@ async def test_desktop_registers_its_first_device_with_fresh_mfa(_mock_idp):
         stale = _token(sub, acr="urn:povu:acr:mfa", auth_time=int(time.time()) - 3600)
         r = await c.post("/api/v1/identity/devices", headers=h(stale), json=body)
         assert r.status_code == 401 and "step_up_required" in r.text, r.text
+        assert 'error="insufficient_user_authentication"' in r.headers.get("www-authenticate", "")   # RFC 9470 header kept
         assert (await c.post("/api/v1/identity/devices", headers=h(_token(sub)), json=body)).status_code == 401   # no MFA claim
         fresh = _token(sub, acr="urn:povu:acr:mfa")
         assert (await c.get("/api/v1/identity/devices", headers=h(fresh))).status_code == 401      # other routes still need a device
