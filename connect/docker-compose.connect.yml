@@ -39,6 +39,8 @@ services:
               "../frontend/public/icons:/srv/povu-brand/icons:ro",           # Brand Vault app icons (byte-identical, see
               "../frontend/public/brand:/srv/povu-brand/logo:ro",            # coordination/brand-vault/VAULT_ROLLOUT_2026-11-26.md)
               "../frontend/public/favicon.ico:/srv/povu-brand/favicon.ico:ro",
-              "./.upstream/banner:/srv/povu-modules/banner:ro"]                  # Element banner module (scripts/fetch_sources.sh)
+              "./.upstream/banner:/srv/povu-modules/banner:ro",                  # Element banner module (scripts/fetch_sources.sh)
+              "./i18n:/srv/povu-i18n:ro",                                      # Element Swahili + language list
+              "./app/dist:/srv/povu-app:ro"]                                   # POVU CONNECT app (cd app && npm ci && npm run build)
     depends_on: [synapse, element]
     restart: unless-stopped

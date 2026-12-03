@@ -37,7 +37,8 @@ http://localhost:8448 {
 		root * /srv
 		file_server
 	}
-	handle /manifest.json {
+	@manifest path /manifest.json /element/manifest.json
+	handle @manifest {
 		rewrite * /povu-brand/connect/manifest.json
 		root * /srv
 		file_server
@@ -47,33 +48,57 @@ http://localhost:8448 {
 		root * /srv
 		file_server
 	}
+	# Element's language list plus POVU's Swahili file (connect/i18n, M53.S01.T002); the list pins the image's own hashed files
+	handle /element/i18n/languages.json {
+		rewrite * /povu-i18n/languages.json
+		root * /srv
+		file_server
+	}
+	handle /element/i18n/sw.json {
+		rewrite * /povu-i18n/sw.json
+		root * /srv
+		file_server
+	}
 	# Element's own app icons (index.html links them by hashed name) are replaced by the POVU icon of the nearest size
-	@icon32 path_regexp ^/vector-icons/24[.]
+	@icon32 path_regexp ^/element/vector-icons/24[.]
 	handle @icon32 {
 		rewrite * /povu-brand/icons/povu-icon-32.png
 		root * /srv
 		file_server
 	}
-	@icon180 path_regexp ^/vector-icons/180[.]
+	@icon180 path_regexp ^/element/vector-icons/180[.]
 	handle @icon180 {
 		rewrite * /povu-brand/icons/povu-icon-180.png
 		root * /srv
 		file_server
 	}
-	@icon512 path_regexp ^/vector-icons/(512|1024)[.]
+	@icon512 path_regexp ^/element/vector-icons/(512|1024)[.]
 	handle @icon512 {
 		rewrite * /povu-brand/icons/povu-icon-512.png
 		root * /srv
 		file_server
 	}
-	@icon192 path_regexp ^/vector-icons/(120|144|152)[.]
+	@icon192 path_regexp ^/element/vector-icons/(120|144|152)[.]
 	handle @icon192 {
 		rewrite * /povu-brand/icons/povu-icon-192.png
 		root * /srv
 		file_server
 	}
 
-	handle {
+	# Element Web: desktop and advanced settings (devices, keys) under /element/
+	redir /element /element/ 308
+	# Element sends phones to its own download page (other brand's app stores); phones use the CONNECT app instead
+	redir /element/mobile_guide* / 302
+	handle_path /element/* {
 		reverse_proxy element:8080
+	}
+
+	# POVU CONNECT app (connect/app, mobile first) at the root; unknown paths fall back to its index.html
+	handle {
+		root * /srv/povu-app
+		@html path / /index.html
+		header @html Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
 	}
 }

@@ -85,3 +85,5 @@ coordination/milestones/M52/gate/**/shots/
 connect/.local/
 connect/.upstream/
 connect/sdk-smoke/node_modules/
+connect/app/node_modules/
+connect/app/dist/

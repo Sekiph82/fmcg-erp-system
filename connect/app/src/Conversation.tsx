@@ -1,0 +1,218 @@
+import { useEffect, useRef, useState } from "react";
+import { IconButton } from "@vector-im/compound-web";
+import BackIcon from "@vector-im/compound-design-tokens/assets/web/icons/chevron-left";
+import MoreIcon from "@vector-im/compound-design-tokens/assets/web/icons/overflow-horizontal";
+import SendIcon from "@vector-im/compound-design-tokens/assets/web/icons/send-solid";
+import AttachIcon from "@vector-im/compound-design-tokens/assets/web/icons/attachment";
+import CameraIcon from "@vector-im/compound-design-tokens/assets/web/icons/take-photo";
+import MicIcon from "@vector-im/compound-design-tokens/assets/web/icons/mic-on";
+import StopIcon from "@vector-im/compound-design-tokens/assets/web/icons/stop-solid";
+import LockIcon from "@vector-im/compound-design-tokens/assets/web/icons/lock-solid";
+import CloseIcon from "@vector-im/compound-design-tokens/assets/web/icons/close";
+import { getClient, mediaFor, sdk, uploadFor } from "./matrix";
+import { t, useLang } from "./i18n";
+import RoomAvatar from "./RoomAvatar";
+import { ARCHIVE, PIN, dmPartner, hasTag, isDM, isMuted, roomTitle, setMuted, timeLabel, useClientTick } from "./rooms";
+
+const SHOWN = new Set(["m.room.message", "m.room.encrypted", "m.sticker"]);
+const QUICK = ["👍", "❤️", "😂", "🙏", "✅"];
+
+function Media({ content }: { content: sdk.IContent }) {
+  const [src, setSrc] = useState<string>();
+  const [bad, setBad] = useState(false);
+  useEffect(() => { let live = true; mediaFor(content as Parameters<typeof mediaFor>[0])?.then((u) => live && setSrc(u)).catch(() => live && setBad(true)); return () => { live = false; }; }, [content]);
+  if (bad) return <span className="muted">{t("chat.uploadFailed")}</span>;
+  if (!src) return <span className="muted">…</span>;
+  if (content.msgtype === "m.image") return <img className="msg-img" src={src} alt={content.body || t("chat.photo")} />;
+  if (content.msgtype === "m.audio") return <audio controls src={src} aria-label={t("chat.voiceNote")} />;
+  if (content.msgtype === "m.video") return <video controls src={src} className="msg-img" />;
+  return <a href={src} download={content.body || "file"}>📎 {content.body || t("chat.file")}</a>;
+}
+
+export default function Conversation({ roomId, onBack }: { roomId: string; onBack: () => void }) {
+  useLang(); useClientTick();
+  const c = getClient()!;
+  const me = c.getUserId()!;
+  const room = c.getRoom(roomId);
+  const [text, setText] = useState("");
+  const [replyTo, setReplyTo] = useState<sdk.MatrixEvent>();
+  const [editing, setEditing] = useState<sdk.MatrixEvent>();
+  const [picked, setPicked] = useState<string>();
+  const [menu, setMenu] = useState(false);
+  const [err, setErr] = useState("");
+  const [rec, setRec] = useState<MediaRecorder>();
+  const endRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const camRef = useRef<HTMLInputElement>(null);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => { if (replyTo || editing) boxRef.current?.focus(); }, [replyTo, editing]);
+
+  const all = room?.getLiveTimeline().getEvents() ?? [];
+  const msgs = all.filter((e) => SHOWN.has(e.getType()) && !e.isRelation("m.replace"));
+  const last = msgs[msgs.length - 1];
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [last?.getId()]);
+  useEffect(() => { if (last && last.getSender() !== me && last.getId()?.startsWith("$")) c.sendReadReceipt(last).catch(() => {}); }, [last?.getId()]);
+
+  if (!room || room.getMyMembership() !== "join") {
+    return <section className="convo"><header className="convo-head"><IconButton onClick={onBack} tooltip={t("chat.back")} aria-label={t("chat.back")}><BackIcon /></IconButton></header><p className="empty">{t("error.noAccess")}</p></section>;
+  }
+
+  // Reactions: m.annotation events in the timeline, grouped by target and key.
+  const reactions = new Map<string, Map<string, sdk.MatrixEvent[]>>();
+  for (const e of all) {
+    const rel = e.getType() === "m.reaction" && !e.isRedacted() ? e.getContent()["m.relates_to"] : undefined;
+    if (!rel?.event_id || !rel.key) continue;
+    const byKey = reactions.get(rel.event_id) ?? new Map();
+    byKey.set(rel.key, [...(byKey.get(rel.key) ?? []), e]);
+    reactions.set(rel.event_id, byKey);
+  }
+  const typing = room.getMembers().filter((m) => m.typing && m.userId !== me);
+  const encrypted = room.hasEncryptionStateEvent();
+  const partner = isDM(room) ? dmPartner(room) : undefined;
+  const name = (uid: string) => room.getMember(uid)?.name || "…";
+  const fail = (x: unknown) => { console.warn(x); setErr(t("error.generic")); };
+
+  const toggleReaction = (target: string, key: string) => {
+    const mine = reactions.get(target)?.get(key)?.find((e) => e.getSender() === me);
+    (mine ? c.redactEvent(roomId, mine.getId()!) : c.sendEvent(roomId, "m.reaction" as never, { "m.relates_to": { rel_type: "m.annotation", event_id: target, key } } as never)).catch(fail);
+    setPicked(undefined);
+  };
+
+  const send = async () => {
+    const body = text.trim();
+    if (!body) return;
+    setText(""); setErr("");
+    c.sendTyping(roomId, false, 0).catch(() => {});
+    try {
+      if (editing) {
+        await c.sendMessage(roomId, { msgtype: "m.text", body: "* " + body, "m.new_content": { msgtype: "m.text", body }, "m.relates_to": { rel_type: "m.replace", event_id: editing.getId()! } } as never);
+      } else {
+        await c.sendMessage(roomId, { msgtype: "m.text", body, ...(replyTo ? { "m.relates_to": { "m.in_reply_to": { event_id: replyTo.getId()! } } } : {}) } as never);
+      }
+    } catch (x) { fail(x); }
+    setEditing(undefined); setReplyTo(undefined);
+  };
+
+  const sendFile = async (file: File | Blob, name: string, msgtype: string, extra: object = {}) => {
+    setErr("");
+    try {
+      const where = await uploadFor(room, file, name);
+      await c.sendMessage(roomId, { msgtype, body: name, info: { mimetype: file.type, size: file.size }, ...where, ...extra } as never);
+    } catch (x) { console.warn(x); setErr(t("chat.uploadFailed")); }
+  };
+  const onFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0]; e.target.value = "";
+    if (f) sendFile(f, f.name, f.type.startsWith("image/") ? "m.image" : f.type.startsWith("video/") ? "m.video" : f.type.startsWith("audio/") ? "m.audio" : "m.file");
+  };
+
+  const voice = async () => {
+    if (rec) { rec.stop(); setRec(undefined); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const r = new MediaRecorder(stream);
+      const chunks: Blob[] = []; const started = Date.now();
+      r.ondataavailable = (ev) => chunks.push(ev.data);
+      r.onstop = () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        const blob = new Blob(chunks, { type: r.mimeType || "audio/webm" });
+        sendFile(blob, t("chat.voiceNote"), "m.audio", { "org.matrix.msc3245.voice": {}, "org.matrix.msc1767.audio": { duration: Date.now() - started } });
+      };
+      r.start(); setRec(r);
+    } catch { setErr(t("chat.micDenied")); }
+  };
+
+  const toggleTag = (tag: string) => (hasTag(room, tag) ? c.deleteRoomTag(roomId, tag) : c.setRoomTag(roomId, tag, {})).catch(fail);
+  const block = async () => {
+    if (!partner) return;
+    await c.setIgnoredUsers([...new Set([...c.getIgnoredUsers(), partner.userId])]).catch(fail);
+    setMenu(false); onBack();
+  };
+
+  const status = (e: sdk.MatrixEvent) => {
+    if (e.getSender() !== me) return null;
+    if (e.status === sdk.EventStatus.NOT_SENT) return <button className="msg-status failed" onClick={() => c.resendEvent(e, room).catch(fail)}>{t("chat.failed")}</button>;
+    if (e.status) return <span className="msg-status">{t("chat.sending")}</span>;
+    const read = room.getJoinedMembers().some((m) => m.userId !== me && room.hasUserReadEvent(m.userId, e.getId()!));
+    return <span className="msg-status">{read ? "✓✓ " + t("chat.read") : "✓ " + t("chat.sent")}</span>;
+  };
+
+  const bubble = (e: sdk.MatrixEvent) => {
+    const id = e.getId()!, mine = e.getSender() === me, content = e.getContent();
+    const replyId = content["m.relates_to"]?.["m.in_reply_to"]?.event_id as string | undefined;
+    const quoted = replyId ? room.findEventById(replyId) : undefined;
+    let body: React.ReactNode;
+    if (e.isRedacted()) body = <em className="muted">{t("chat.deleted")}</em>;
+    else if (e.isDecryptionFailure() || e.getType() === "m.room.encrypted") body = <em className="muted"><LockIcon width={14} height={14} /> {t("chat.undecryptable")}</em>;
+    else if (["m.image", "m.audio", "m.video", "m.file"].includes(String(content.msgtype))) body = <Media content={content} />;
+    else body = String(content.body ?? "").replace(/^> .*\n\n/s, "");
+    const rs = reactions.get(id);
+    return (
+      <li key={id} className={`msg ${mine ? "mine" : "theirs"} ${picked === id ? "picked" : ""}`}>
+        <div className="bubble" role="button" tabIndex={0} onClick={() => !e.isRedacted() && setPicked(picked === id ? undefined : id)}>
+          {!mine && !partner && <span className="msg-sender">{name(e.getSender()!)}</span>}
+          {quoted && <span className="msg-quote">{name(quoted.getSender()!)}: {String(quoted.getContent().body ?? "").slice(0, 80)}</span>}
+          <span className="msg-body">{body}</span>
+          <span className="msg-meta">{e.replacingEventId() && !e.isRedacted() ? t("chat.edited") + " · " : ""}{timeLabel(e.getTs())} {status(e)}</span>
+        </div>
+        {rs && <span className="reactions">{[...rs].map(([k, list]) => (
+          <button key={k} className={list.some((x) => x.getSender() === me) ? "reaction mine" : "reaction"} onClick={() => toggleReaction(id, k)}>{k} {list.length}</button>))}</span>}
+        {picked === id && (
+          <span className="msg-actions" role="toolbar">
+            {QUICK.map((k) => <button key={k} aria-label={t("chat.react") + " " + k} onClick={() => toggleReaction(id, k)}>{k}</button>)}
+            <button onClick={() => { setReplyTo(e); setEditing(undefined); setPicked(undefined); }}>{t("chat.reply")}</button>
+            {mine && content.msgtype === "m.text" && <button onClick={() => { setEditing(e); setReplyTo(undefined); setText(String(content.body ?? "")); setPicked(undefined); }}>{t("chat.edit")}</button>}
+            {mine && <button className="danger" onClick={() => { if (window.confirm(t("chat.deleteConfirm"))) c.redactEvent(roomId, id).catch(fail); setPicked(undefined); }}>{t("chat.delete")}</button>}
+          </span>
+        )}
+      </li>
+    );
+  };
+
+  return (
+    <section className="convo">
+      <header className="convo-head">
+        <IconButton onClick={onBack} tooltip={t("chat.back")} aria-label={t("chat.back")}><BackIcon /></IconButton>
+        <RoomAvatar room={room} size="36px" />
+        <span className="convo-title">
+          <span className="chat-name">{roomTitle(room)}</span>
+          <span className="convo-sub">{typing.length ? `${typing.map((m) => m.name).join(", ")} ${t("chat.typing")}` : ""}</span>
+        </span>
+        <IconButton onClick={() => setMenu(!menu)} tooltip={t("chat.more")} aria-label={t("chat.more")}><MoreIcon /></IconButton>
+      </header>
+      {menu && (
+        <ul className="sheet" role="menu">
+          <li><button role="menuitem" onClick={() => setMuted(roomId, !isMuted(roomId)).catch(fail)}>{isMuted(roomId) ? t("chat.unmute") : t("chat.mute")}</button></li>
+          <li><button role="menuitem" onClick={() => toggleTag(PIN)}>{hasTag(room, PIN) ? t("chat.unpin") : t("chat.pin")}</button></li>
+          <li><button role="menuitem" onClick={() => toggleTag(ARCHIVE)}>{hasTag(room, ARCHIVE) ? t("chat.unarchive") : t("chat.archive")}</button></li>
+          {partner && <li><button role="menuitem" className="danger" onClick={block}>{t("chat.block")}</button></li>}
+        </ul>
+      )}
+      <p className="convo-banner">{encrypted ? "🔒 " + t("chat.encrypted") : t("chat.business")}</p>
+      <ol className="timeline">
+        {all[0]?.getType() !== "m.room.create" && room.getLiveTimeline().getPaginationToken(sdk.EventTimeline.BACKWARDS) && (
+          <li className="older"><button onClick={() => c.scrollback(room, 30).catch(fail)}>{t("chat.loadOlder")}</button></li>)}
+        {msgs.map(bubble)}
+        <div ref={endRef} />
+      </ol>
+      {err && <p role="alert" className="error inline">{err}</p>}
+      {(replyTo || editing) && (
+        <div className="composer-context">
+          <span>{editing ? t("chat.editing") : `${t("chat.replyingTo")} ${name(replyTo!.getSender()!)}`}</span>
+          <IconButton onClick={() => { setReplyTo(undefined); setEditing(undefined); if (editing) setText(""); }} tooltip={t("chat.cancel")} aria-label={t("chat.cancel")}><CloseIcon /></IconButton>
+        </div>
+      )}
+      <form className="composer" onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <input ref={fileRef} type="file" hidden onChange={onFile} />
+        <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
+        <IconButton type="button" onClick={() => fileRef.current?.click()} tooltip={t("chat.attach")} aria-label={t("chat.attach")}><AttachIcon /></IconButton>
+        <IconButton type="button" onClick={() => camRef.current?.click()} tooltip={t("chat.camera")} aria-label={t("chat.camera")}><CameraIcon /></IconButton>
+        <textarea ref={boxRef} rows={1} value={text} placeholder={t("chat.message")} aria-label={t("chat.message")}
+          onChange={(e) => { setText(e.target.value); c.sendTyping(roomId, !!e.target.value, 4000).catch(() => {}); }}
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer: fine)").matches) { e.preventDefault(); send(); } }} />
+        {text.trim()
+          ? <IconButton type="submit" tooltip={t("chat.send")} aria-label={t("chat.send")}><SendIcon /></IconButton>
+          : <IconButton type="button" onClick={voice} tooltip={rec ? t("chat.stopVoice") : t("chat.voice")} aria-label={rec ? t("chat.stopVoice") : t("chat.voice")} kind={rec ? "primary" : undefined}>{rec ? <StopIcon /> : <MicIcon />}</IconButton>}
+      </form>
+    </section>
+  );
+}

@@ -2,8 +2,9 @@
 
 POVU CONNECT is the upstream Matrix stack, used unmodified and configured for POVU:
 - **Synapse** homeserver: chat events, media, push rules.
-- **Element Web**: client and installable PWA.
-- **matrix-js-sdk**: for the ERP bridge/bot.
+- **POVU CONNECT app** (`connect/app`, our code, AGPL-3.0-or-later): the mobile-first installable PWA at `/`, built on the pinned matrix-js-sdk and Element's Compound design system. Element Web does not support phones, so people use this app.
+- **Element Web** at `/element/`: the desktop client and advanced settings (devices, encryption keys). Phones that open it are sent back to `/`.
+- **matrix-js-sdk**: the app's client library, and the ERP bridge/bot later.
 
 The ERP stays the authority for accounts, roles and business data. Synapse holds the chat events in its own PostgreSQL (separate container, role, volume and credentials from the ERP database).
 
@@ -13,8 +14,10 @@ Exact versions, image digests, commits and source hashes are in [UPSTREAM.lock.j
 
 ```
 bash connect/scripts/init.sh                       # once: connect/.local/ with DB password, Synapse secrets, signing key
+bash connect/scripts/fetch_sources.sh              # once: verified upstream sources and the Element banner module
+cd connect/app && npm ci && npm run build && cd ../..   # the app; the proxy serves connect/app/dist
 docker compose -f connect/docker-compose.connect.yml --env-file connect/.local/.env up -d
-# http://localhost:8448                            # POVU CONNECT (Element Web); loopback only
+# http://localhost:8448                            # POVU CONNECT app; /element/ = Element Web; loopback only
 cd connect/sdk-smoke && npm ci && cd .. && node sdk-smoke/smoke.mjs   # 12 server checks with the pinned SDK
 ```
 
@@ -23,6 +26,10 @@ To create a test user, use the shared secret inside the container (open registra
 ```
 docker compose -f connect/docker-compose.connect.yml --env-file connect/.local/.env exec synapse register_new_matrix_user -u <name> --no-admin -c /data/secrets.yaml http://localhost:8008
 ```
+
+The app: chat list (search, unread counts, invitations, pinned and archived chats), conversations (send, reply, edit, delete with confirmation, reactions, sent and read state, typing, photos and files, camera, voice notes, older messages), chat menu (mute, pin, archive, block in direct chats), profile (display name, language, blocked people, sign out) and ERP links (Orders, Alerts) that open POVU ERP, where ERP permissions apply. Calls arrive with M55. Strings in English, Swahili and Turkish (`app/src/i18n.ts`). In private (encrypted) chats, photos, files and voice notes are encrypted on the device before upload (AES-CTR-256, SHA-256 checked before decrypting), as the Matrix spec requires. Business chats say on screen that the company can read and keep them.
+
+Element Web in Swahili: `connect/i18n/sw.json` (a complete first translation of Element's strings, awaiting a native review) and `connect/i18n/languages.json` (Element's language list plus `sw`). The proxy serves both under `/element/i18n/`. When the Element image is updated, take the new list from `/element/i18n/languages.json` of the plain image, save it as `i18n/.upstream-languages.json`, add `"sw": "sw.json"`, and translate any new English keys.
 
 Accounts for real people are provisioned from the ERP (M53.S01.T003), not by hand.
 

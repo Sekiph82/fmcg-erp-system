@@ -1,0 +1,29 @@
+{
+  "name": "povu-connect-app",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "POVU CONNECT mobile-first chat app on matrix-js-sdk and Element's compound design system (see connect/TECH_DECISION.md).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inconsolata": "^5",
+    "@fontsource/inter": "^5",
+    "@vector-im/compound-design-tokens": "11.3.1",
+    "@vector-im/compound-web": "10.8.0",
+    "matrix-js-sdk": "45.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^7.0.0"
+  }
+}
