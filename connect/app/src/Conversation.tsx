@@ -9,6 +9,7 @@ import MicIcon from "@vector-im/compound-design-tokens/assets/web/icons/mic-on";
 import StopIcon from "@vector-im/compound-design-tokens/assets/web/icons/stop-solid";
 import LockIcon from "@vector-im/compound-design-tokens/assets/web/icons/lock-solid";
 import CloseIcon from "@vector-im/compound-design-tokens/assets/web/icons/close";
+import SearchIcon from "@vector-im/compound-design-tokens/assets/web/icons/search";
 import { getClient, mediaFor, sdk, uploadFor } from "./matrix";
 import { t, useLang } from "./i18n";
 import RoomAvatar from "./RoomAvatar";
@@ -16,6 +17,7 @@ import { ARCHIVE, PIN, dmPartnerId, hasTag, isDM, isMuted, nameOf, roomTitle, se
 
 const SHOWN = new Set(["m.room.message", "m.room.encrypted", "m.sticker"]);
 const QUICK = ["👍", "❤️", "😂", "🙏", "✅"];
+const esc = (x: string) => x.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]!);
 
 function Media({ content }: { content: sdk.IContent }) {
   const [src, setSrc] = useState<string>();
@@ -41,6 +43,10 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   const [menu, setMenu] = useState(false);
   const [err, setErr] = useState("");
   const [rec, setRec] = useState<MediaRecorder>();
+  const [note, setNote] = useState("");
+  const [forwarding, setForwarding] = useState<sdk.MatrixEvent>();
+  const [query, setQuery] = useState<string>();
+  const [mentions, setMentions] = useState<Record<string, string>>({});   // "@Display Name" -> user id
   const endRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const camRef = useRef<HTMLInputElement>(null);
@@ -71,6 +77,22 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   const partner = isDM(room) ? dmPartnerId(room) : undefined;
   const name = (uid: string) => nameOf(uid, room.getMember(uid));
   const fail = (x: unknown) => { console.warn(x); setErr(t("error.generic")); };
+  const bodyOf = (e: sdk.MatrixEvent) => String(e.getContent().body ?? "").replace(/^> .*\n\n/s, "");
+  const shown = query ? msgs.filter((e) => !e.isRedacted() && bodyOf(e).toLowerCase().includes(query.toLowerCase())) : msgs;
+  const at = /(?:^|\s)@([^\s@]*)$/.exec(text);
+  const suggest = at ? room.getJoinedMembers().filter((m) => m.userId !== me && name(m.userId).toLowerCase().includes(at[1].toLowerCase())).slice(0, 5) : [];
+  const mention = (m: sdk.RoomMember) => {
+    const label = "@" + name(m.userId);
+    setText(text.slice(0, text.length - at![1].length - 1) + label + " ");
+    setMentions({ ...mentions, [label]: m.userId });
+    boxRef.current?.focus();
+  };
+  const forwardTo = async (target: sdk.Room) => {
+    const { "m.relates_to": _r, "m.new_content": _n, "m.mentions": _m, ...content } = forwarding!.getContent();
+    if (content.file && !target.hasEncryptionStateEvent()) { setErr(t("chat.forwardPrivate")); return; }   // never hand a private file's key to a server-readable chat
+    setForwarding(undefined);
+    try { await c.sendMessage(target.roomId, content as never); setErr(""); setNote(t("chat.forwarded")); } catch (x) { fail(x); }
+  };
 
   const toggleReaction = (target: string, key: string) => {
     const mine = reactions.get(target)?.get(key)?.find((e) => e.getSender() === me);
@@ -81,13 +103,19 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
   const send = async () => {
     const body = text.trim();
     if (!body) return;
-    setText(""); setErr("");
+    setText(""); setErr(""); setNote("");
+    const used = Object.entries(mentions).filter(([label]) => body.includes(label));
+    const tagged = used.length ? {
+      "m.mentions": { user_ids: [...new Set(used.map(([, id]) => id))] }, format: "org.matrix.custom.html",
+      formatted_body: used.reduce((h, [label, id]) => h.split(esc(label)).join(`<a href="https://matrix.to/#/${esc(id)}">${esc(label)}</a>`), esc(body)).replace(/\n/g, "<br>"),
+    } : {};
+    setMentions({});
     c.sendTyping(roomId, false, 0).catch(() => {});
     try {
       if (editing) {
         await c.sendMessage(roomId, { msgtype: "m.text", body: "* " + body, "m.new_content": { msgtype: "m.text", body }, "m.relates_to": { rel_type: "m.replace", event_id: editing.getId()! } } as never);
       } else {
-        await c.sendMessage(roomId, { msgtype: "m.text", body, ...(replyTo ? { "m.relates_to": { "m.in_reply_to": { event_id: replyTo.getId()! } } } : {}) } as never);
+        await c.sendMessage(roomId, { msgtype: "m.text", body, ...tagged, ...(replyTo ? { "m.relates_to": { "m.in_reply_to": { event_id: replyTo.getId()! } } } : {}) } as never);
       }
     } catch (x) { fail(x); }
     setEditing(undefined); setReplyTo(undefined);
@@ -144,12 +172,14 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
     if (e.isRedacted()) body = <em className="muted">{t("chat.deleted")}</em>;
     else if (e.isDecryptionFailure() || e.getType() === "m.room.encrypted") body = <em className="muted"><LockIcon width={14} height={14} /> {t("chat.undecryptable")}</em>;
     else if (["m.image", "m.audio", "m.video", "m.file"].includes(String(content.msgtype))) body = <Media content={content} />;
-    else body = String(content.body ?? "").replace(/^> .*\n\n/s, "");
+    else body = bodyOf(e);
+    const forMe = !mine && (content["m.mentions"]?.user_ids ?? []).includes(me);
     const rs = reactions.get(id);
     return (
       <li key={id} className={`msg ${mine ? "mine" : "theirs"} ${picked === id ? "picked" : ""}`}>
-        <div className="bubble" role="button" tabIndex={0} onClick={() => !e.isRedacted() && setPicked(picked === id ? undefined : id)}>
+        <div className={forMe ? "bubble mention-me" : "bubble"} role="button" tabIndex={0} onClick={() => !e.isRedacted() && setPicked(picked === id ? undefined : id)}>
           {!mine && !partner && <span className="msg-sender">{name(e.getSender()!)}</span>}
+          {forMe && <span className="msg-mention">@ {t("chat.mentionsYou")}</span>}
           {quoted && <span className="msg-quote">{name(quoted.getSender()!)}: {String(quoted.getContent().body ?? "").slice(0, 80)}</span>}
           <span className="msg-body">{body}</span>
           <span className="msg-meta">{e.replacingEventId() && !e.isRedacted() ? t("chat.edited") + " · " : ""}{timeLabel(e.getTs())} {status(e)}</span>
@@ -160,6 +190,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
           <span className="msg-actions" role="toolbar">
             {QUICK.map((k) => <button key={k} aria-label={t("chat.react") + " " + k} onClick={() => toggleReaction(id, k)}>{k}</button>)}
             <button onClick={() => { setReplyTo(e); setEditing(undefined); setPicked(undefined); }}>{t("chat.reply")}</button>
+            {!e.isDecryptionFailure() && e.getType() !== "m.room.encrypted" && <button onClick={() => { setForwarding(e); setPicked(undefined); }}>{t("chat.forward")}</button>}
             {mine && content.msgtype === "m.text" && <button onClick={() => { setEditing(e); setReplyTo(undefined); setText(String(content.body ?? "")); setPicked(undefined); }}>{t("chat.edit")}</button>}
             {mine && <button className="danger" onClick={() => { if (window.confirm(t("chat.deleteConfirm"))) c.redactEvent(roomId, id).catch(fail); setPicked(undefined); }}>{t("chat.delete")}</button>}
           </span>
@@ -177,6 +208,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
           <span className="chat-name">{roomTitle(room)}</span>
           <span className="convo-sub">{typing.length ? `${typing.map((m) => nameOf(m.userId, m)).join(", ")} ${t("chat.typing")}` : ""}</span>
         </span>
+        <IconButton onClick={() => setQuery(query === undefined ? "" : undefined)} tooltip={t("chat.search")} aria-label={t("chat.search")}><SearchIcon /></IconButton>
         <IconButton onClick={() => setMenu(!menu)} tooltip={t("chat.more")} aria-label={t("chat.more")}><MoreIcon /></IconButton>
       </header>
       {menu && (
@@ -188,14 +220,32 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
           <li><button role="menuitem" className="danger" onClick={() => { if (window.confirm(t("chat.leaveConfirm"))) c.leave(roomId).then(onBack, fail); }}>{t("chat.leave")}</button></li>
         </ul>
       )}
+      {forwarding && (
+        <div className="forward" role="dialog" aria-label={t("chat.forwardTo")}>
+          <div className="composer-context"><span>{t("chat.forwardTo")}</span><IconButton onClick={() => setForwarding(undefined)} tooltip={t("chat.cancel")} aria-label={t("chat.cancel")}><CloseIcon /></IconButton></div>
+          <ul className="sheet">{c.getRooms().filter((r) => r.getMyMembership() === "join" && r.roomId !== roomId).map((r) => (
+            <li key={r.roomId}><button onClick={() => forwardTo(r)}>{r.hasEncryptionStateEvent() ? "🔒 " : ""}{roomTitle(r)}</button></li>))}</ul>
+        </div>
+      )}
+      {query !== undefined && (
+        <div className="convo-search">
+          <input type="search" autoFocus value={query} placeholder={t("chat.search")} aria-label={t("chat.search")} onChange={(e) => setQuery(e.target.value)} />
+          <span className="muted">{query && !shown.length ? t("chat.noResults") : t("chat.searchHint")}</span>
+        </div>
+      )}
       <p className="convo-banner">{encrypted ? "🔒 " + t("chat.encrypted") : t("chat.business")}</p>
       <ol className="timeline">
         {all[0]?.getType() !== "m.room.create" && room.getLiveTimeline().getPaginationToken(sdk.EventTimeline.BACKWARDS) && (
           <li className="older"><button onClick={() => c.scrollback(room, 30).catch(fail)}>{t("chat.loadOlder")}</button></li>)}
-        {msgs.map(bubble)}
+        {shown.map(bubble)}
         <div ref={endRef} />
       </ol>
       {err && <p role="alert" className="error inline">{err}</p>}
+      {note && <p role="status" className="note inline">{note}</p>}
+      {suggest.length > 0 && (
+        <ul className="sheet mentions" aria-label={t("chat.message")}>{suggest.map((m) => (
+          <li key={m.userId}><button type="button" onClick={() => mention(m)}>@{name(m.userId)}</button></li>))}</ul>
+      )}
       {(replyTo || editing) && (
         <div className="composer-context">
           <span>{editing ? t("chat.editing") : `${t("chat.replyingTo")} ${name(replyTo!.getSender()!)}`}</span>

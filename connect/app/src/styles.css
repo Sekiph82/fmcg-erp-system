@@ -115,3 +115,10 @@ label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
 .qr { width: 240px; height: 240px; image-rendering: pixelated; }
 .scan { padding: 16px; }
 .scan-video { width: 100%; border-radius: 12px; background: #000; }
+.bubble.mention-me { box-shadow: inset 3px 0 0 var(--povu); }
+.msg-mention { font-size: 11px; font-weight: 600; color: var(--povu); }
+.convo-search { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border-bottom: 1px solid var(--cpd-color-border-disabled, #e1e6ec); }
+.convo-search input { min-height: 40px; padding: 0 12px; border: 1px solid var(--cpd-color-border-interactive-primary, #9199a4); border-radius: 20px; font: inherit; }
+.convo-search .muted { font-size: 12px; }
+.note.inline { margin: 4px 12px; font-size: 13px; color: var(--cpd-color-text-success-primary, #007a61); }
+.sheet.mentions { border-top: 1px solid var(--cpd-color-border-disabled, #e1e6ec); }
