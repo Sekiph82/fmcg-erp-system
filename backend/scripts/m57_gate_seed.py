@@ -77,6 +77,10 @@ async def main() -> None:
         out["company_id"] = str(company)
         sso = (await db.execute(select(SSOConfig))).scalars().first() or SSOConfig(company_id=company, name="POVU stand-in IdP (rehearsal)")
         sso.protocol, sso.issuer, sso.client_id, sso.active = "OIDC", ISSUER, "erp-web", True
+        sso.scopes = "openid email profile"
+        if os.environ.get("GATE_ERP_WEB_SECRET"):   # a real IdP (Keycloak): ERP web sign-in uses the confidential client erp-web
+            from app.services.sso_service import encrypt
+            sso.client_secret = encrypt(os.environ["GATE_ERP_WEB_SECRET"])
         db.add(sso)
         for cid, app_, scopes in (("formulab-server", "formulab", FL_SCOPES), ("packlab-server", "packlab", PL_SCOPES)):
             sa = (await db.execute(select(ServiceAccount).where(ServiceAccount.client_id == cid))).scalar_one_or_none()
@@ -86,6 +90,8 @@ async def main() -> None:
         out["users"] = {}
         for hint, u in cfg["users"].items():
             user = (await db.execute(select(User).where(User.username == u["erp_username"]))).scalars().one()
+            if os.environ.get("GATE_USER_EMAIL_DOMAIN"):   # ERP web SSO matches the IdP's verified e-mail <hint>@<domain>
+                user.email = f"{hint}@{os.environ['GATE_USER_EMAIL_DOMAIN']}"
             link = (await db.execute(select(IdentityLink).where(IdentityLink.issuer == ISSUER, IdentityLink.subject == u["sub"]))).scalar_one_or_none()
             if link is None:
                 db.add(IdentityLink(user_id=user.id, issuer=ISSUER, subject=u["sub"]))
