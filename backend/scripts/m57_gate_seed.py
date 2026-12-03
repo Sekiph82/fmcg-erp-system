@@ -131,6 +131,13 @@ async def main() -> None:
                 db.add(EcosystemCrosswalk(id=uuid.uuid4(), entity=entity, erp_id=row.id, erp_code=code, system="formulab",
                                           external_id=ext, status="active", linked_by=owner.id))
             out["crosswalks"].append({"entity": entity, "erp_id": str(row.id), "erp_code": code, "formulab_external_id": ext})
+        # PackLab end-to-end packaging item (a packaging release references a PACKAGING material by id and code)
+        case = (await db.execute(select(Material).where(Material.code == "PL-E2E-CASE-24"))).scalars().one_or_none()
+        if case is None:
+            case = Material(code="PL-E2E-CASE-24", name="POVU shipper case, 24 units", material_type=MaterialType.PACKAGING)
+            db.add(case)
+            await db.flush()
+        out["packaging_item"] = {"erp_id": str(case.id), "code": case.code}
         await db.commit()
     print(json.dumps(out, indent=1))
 

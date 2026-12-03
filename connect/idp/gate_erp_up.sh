@@ -5,7 +5,8 @@
 #     bash connect/idp/gate_erp_up.sh
 # Links: povu-test-buyer -> m52_procurement_officer, povu-test-logistics -> m52_logistics_officer (neither can approve).
 # Service accounts formulab-server / packlab-server with the scopes of connect/idp/configure_realm.py. Prints no secret.
-# Stop: kill the uvicorn listening on GATE_PORT (Windows: taskkill /F /T /PID <pid from netstat -ano>).
+# Stop: kill the uvicorn listening on GATE_PORT (Windows: taskkill /F /T /PID <pid from netstat -ano>);
+#       docker rm -f idp-gate-load-optimizer.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && (pwd -W 2>/dev/null || pwd))   # Windows path for a Windows python
 PORT=${GATE_PORT:-8270}
@@ -32,8 +33,16 @@ os.makedirs(os.path.dirname(sys.argv[2]), exist_ok=True)
 json.dump({"users": users}, open(sys.argv[2], "w"))
 EOF
 cd "$ROOT/backend"
-"$PY" scripts/m57_gate_seed.py | "$PY" -c "import json,sys; d=json.load(sys.stdin); print('seeded', d['issuer'], {k: v['erp_username'] for k, v in d['users'].items()})"
+"$PY" scripts/m57_gate_seed.py | "$PY" -c "import json,sys; d=json.load(sys.stdin); print('seeded', d['issuer'], {k: v['erp_username'] for k, v in d['users'].items()}, 'packaging item', d['packaging_item']['code'])"
 rm -f "$GATE_IDP_CONFIG"   # the seed adds stand-in client secrets to it; Keycloak's are the real ones
+
+# Shared load optimizer (services/load-optimizer, PackingSolver), loopback only, fresh bearer token per start
+LO_PORT=${GATE_LOAD_OPTIMIZER_PORT:-18090}
+docker image inspect povu-load-optimizer:gate >/dev/null 2>&1 || docker build -q -t povu-load-optimizer:gate "$ROOT/services/load-optimizer" >/dev/null
+export LOAD_OPTIMIZER_URL=http://127.0.0.1:$LO_PORT LOAD_OPTIMIZER_TOKEN=$("$PY" -c "import secrets; print(secrets.token_urlsafe(32))")
+docker rm -f idp-gate-load-optimizer >/dev/null 2>&1 || true
+docker run -d --name idp-gate-load-optimizer --read-only -e LOAD_OPTIMIZER_TOKEN -p "127.0.0.1:$LO_PORT:8090" povu-load-optimizer:gate >/dev/null
+for i in $(seq 1 30); do [ "$(curl -s -o /dev/null -w "%{http_code}" "$LOAD_OPTIMIZER_URL/health" 2>/dev/null)" = 200 ] && { echo "load optimizer up on $LOAD_OPTIMIZER_URL"; break; }; sleep 1; done
 
 for pid in $(netstat -ano 2>/dev/null | grep ":$PORT .*LISTEN" | awk '{print $5}' | sort -u); do taskkill -F -T -PID "$pid" >/dev/null 2>&1 || kill "$pid" 2>/dev/null || true; done
 TRUSTED_PROXIES=127.0.0.1/32 nohup "$PY" -m uvicorn app.main:app --port "$PORT" --host 127.0.0.1 >> "${GATE_LOG:-/tmp/idp_gate_erp.log}" 2>&1 &

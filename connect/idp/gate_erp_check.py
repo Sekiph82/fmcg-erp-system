@@ -1,6 +1,7 @@
 """Gate ERP accepts tokens of the local Keycloak realm povu, end to end. Prints no secret.
 
-Service accounts: packlab-server with scope feed.read -> change feed 200; the same token on a scope it does not hold -> 403;
+Service accounts: packlab-server with scope feed.read -> change feed 200 and the PackLab packaging item PL-E2E-CASE-24 in it;
+load_plan.solve -> a load proposal from the shared optimizer (403 without the scope); the same token on a scope it does not hold -> 403;
 formulab-server asking for no scope -> 403 (least privilege). Person: povu-test-logistics signs in on packlab-desktop
 (PKCE + password + TOTP); without a registered device -> 401; registers its first device (ERP step-up from amr/auth_time)
 -> 201; with X-Device-Id -> 200; unknown device -> 401; after revoking the device -> 401.
@@ -81,6 +82,22 @@ bearer = lambda t, dev=None: {"Authorization": "Bearer " + t, **({"X-Device-Id":
 pl = service_token("packlab-server", "feed.read")
 s, _, _ = call("GET", ERP + "/sync/feed?limit=1", headers=bearer(pl))
 check("packlab-server (scope feed.read) reads the change feed -> 200", s == 200, s)
+cursor, found = "", False
+for _ in range(200):   # page the company feed as packlab-server sees it, looking for the PackLab packaging item
+    s, body, _ = call("GET", ERP + "/sync/feed?limit=500&cursor=" + urllib.parse.quote(cursor), headers=bearer(pl))
+    page = json.loads(body) if s == 200 else {}
+    found = any("PL-E2E-CASE-24" in json.dumps(e) for e in page.get("events", []))
+    if found or not page.get("has_more"):
+        break
+    cursor = page["next_cursor"]
+check("packaging item PL-E2E-CASE-24 is in packlab-server's change feed", found)
+plan = {"objective": "bin_packing", "time_limit_s": 2,
+        "bins": [{"id": "pallet-1200x1000", "length_mm": 1200, "width_mm": 1000, "height_mm": 1500, "max_weight_kg": 1000}],
+        "items": [{"id": "PL-E2E-CASE-24", "length_mm": 400, "width_mm": 300, "height_mm": 250, "weight_kg": 9.5, "copies": 20}]}
+s, _, _ = call("POST", ERP + "/sync/load-plans/solve", plan, bearer(pl))
+check("packlab-server without load_plan.solve -> solve 403", s == 403, s)
+s, body, _ = call("POST", ERP + "/sync/load-plans/solve", plan, bearer(service_token("packlab-server", "load_plan.solve")))
+check("packlab-server (scope load_plan.solve) gets a load proposal from the optimizer -> 200", s == 200, f"{s} {body[:200]}")
 s, _, _ = call("POST", ERP + "/ecosystem/formula-releases", {}, bearer(pl))
 check("packlab-server without formula_release.import -> 403", s == 403, s)
 s, _, _ = call("GET", ERP + "/sync/feed?limit=1", headers=bearer(service_token("formulab-server", "")))
