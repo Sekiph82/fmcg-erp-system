@@ -226,3 +226,41 @@ async def test_staff_identity_admin_lists(_mock_idp):
     async with AsyncSessionLocal() as db:
         sa = (await db.execute(select(ServiceAccount).where(ServiceAccount.client_id == f"packlab-ui-{s}"))).scalar_one()
         assert sa.company_id == cid and sa.scopes == ["feed.read"]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_desktop_registers_its_first_device_with_fresh_mfa(_mock_idp):
+    """Contract item 7a: a desktop that has just signed in (no device yet) may call POST /identity/devices, and only that route,
+    and only with a fresh IdP second factor."""
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.ecosystem_identity import IdentityLink
+    from app.models.user import User
+
+    s, sub = uuid4().hex[:8], str(uuid4())
+    async with AsyncSessionLocal() as db:
+        u = User(email=f"pk-{s}@povu.example", username=f"pk{s}", full_name="POVU packaging engineer", hashed_password="x")
+        db.add(u)
+        await db.flush()
+        db.add(IdentityLink(user_id=u.id, issuer=ISS, subject=sub))
+        await db.commit()
+    body = {"app": "packlab", "name": "PackLab PC 1"}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        def h(tok):
+            return {"Authorization": f"Bearer {tok}"}
+        stale = _token(sub, acr="urn:povu:acr:mfa", auth_time=int(time.time()) - 3600)
+        r = await c.post("/api/v1/identity/devices", headers=h(stale), json=body)
+        assert r.status_code == 401 and "step_up_required" in r.text, r.text
+        assert (await c.post("/api/v1/identity/devices", headers=h(_token(sub)), json=body)).status_code == 401   # no MFA claim
+        fresh = _token(sub, acr="urn:povu:acr:mfa")
+        assert (await c.get("/api/v1/identity/devices", headers=h(fresh))).status_code == 401      # other routes still need a device
+        assert (await c.post("/api/v1/ecosystem-proposals/" + str(uuid4()) + "/decide", headers=h(fresh),
+                             json={"approve": True})).status_code == 401
+        r = await c.post("/api/v1/identity/devices", headers=h(fresh), json=body)
+        assert r.status_code == 201, r.text
+        dev = r.json()["id"]
+        r = await c.get("/api/v1/identity/devices", headers={**h(fresh), "X-Device-Id": dev})
+        assert r.status_code == 200 and [d["id"] for d in r.json()] == [dev]
+        assert (await c.post("/api/v1/identity/devices", headers=h(_token(str(uuid4()), acr="urn:povu:acr:mfa")),
+                             json=body)).status_code == 401   # unlinked subject still refused

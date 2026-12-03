@@ -63,6 +63,7 @@ class Principal:
     claims: dict = field(default_factory=dict)
     scopes: frozenset = frozenset()
     read_only: bool = False
+    device_bootstrap: bool = False  # person token without X-Device-Id, admitted only to POST /identity/devices
 
 
 def _client_version(request: Request) -> Optional[str]:
@@ -190,6 +191,11 @@ async def resolve(db: AsyncSession, request: Request) -> Optional[Principal]:
                                   scopes=frozenset(requested_scopes(claims) & set(sa.scopes or [])))
         elif link is None:
             raise _unauthorized("This identity is not linked to an ERP user.", "invalid_token")
+        elif not request.headers.get("x-device-id") and request.method.upper() == "POST" \
+                and request.url.path.rstrip("/") == "/api/v1/identity/devices":
+            # M57 item 7a: a desktop that has just signed in registers its first device; only this route, and the route
+            # demands a fresh IdP second factor (require_step_up), so a bare token cannot enrol a new installation.
+            principal = Principal("user", user_id=str(link.user_id), claims=claims, device_bootstrap=True)
         else:
             raw_device = request.headers.get("x-device-id") or ""
             try:

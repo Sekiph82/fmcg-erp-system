@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -18,7 +18,7 @@ from app.core.access_control import has_permission
 from app.core.deps import get_current_user, require_permission
 from app.db.session import get_db
 from app.models.ecosystem_identity import DEVICE_APPS, IdentityDevice, IdentityLink, ServiceAccount
-from app.services.ecosystem_identity import SERVICE_SCOPES
+from app.services.ecosystem_identity import SERVICE_SCOPES, require_step_up
 
 router = APIRouter()
 _APP = "^(formulab|packlab)$"
@@ -66,8 +66,10 @@ async def _audit(db, user, event: str, target_type: str, target_id, detail: str)
 
 
 @router.post("/devices", status_code=201)
-async def register_device(body: DeviceIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+async def register_device(body: DeviceIn, request: Request, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     assert body.app in DEVICE_APPS
+    if getattr(getattr(request.state, "bearer", None), "device_bootstrap", False):
+        require_step_up(request, user, "identity.device.register")   # first device of a desktop: fresh IdP MFA only
     d = IdentityDevice(user_id=user.id, app=body.app, name=body.name)
     db.add(d)
     await db.flush()
