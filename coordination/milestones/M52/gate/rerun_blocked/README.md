@@ -54,3 +54,28 @@ label, 36 field van DENY rows and 6 van ALLOW rows (van load/sell flow not scrip
 
 Tests: backend no-DB suite 2359 passed / 0 failed (nodb_suite.log, on the code merged with M57 up to 54d6bd7); frontend next build exit 0,
 eslint 0 errors on the changed files, i18n 5/5; stack DB migrated to 20261208_0099 before the runs.
+
+## Step 2 (2026-12-03, after rebase onto M57 47b2f3dd)
+
+Audit (`audit_step2g.log`, after `--prune`): PASS 64933, BLOCKED 1445, ACTION_VISIBLE_ONLY 66 (unchanged, by design), FAIL 0, login
+failures 0; 66474 applicable cells, 30 without result (pre-existing: POS till session/sell, ESS leave/request and add-in authorize rows of
+the special personas P08/P09/P17 have no driver handler yet; the same 30 were open at 47b2f3dd). Runs: `run_11_after_rebase.log` (73 staff
+personas, retry), `run_12_fixes.log`, `run_13_special.log` (actions, all flows), `flows_10..15*.log`.
+
+Product defects found by the rebased matrix and fixed here (both from M57 screens):
+- `/dashboard/security/ecosystem-sync`: every `users.view` holder without `products.view` got a 403 from the pending-proposals list. The
+  list and its section now load only for `products.view` (the right the API asks for).
+- `/dashboard/quality/packaging-specs`: the page guard admits own-scope quality readers (read_only_auditor) but the three read endpoints
+  asked for plain `quality.view` and answered 403. Reads now use the quality module guard (view, view_all, view_own_scope); writes unchanged.
+  Test `backend/tests/test_m52_packaging_specs_read_scope.py` (fails without the fix, passes with it).
+
+Test-harness fixes: flow setups also run the extra steps (VO-TS trade-spend fixture: the legacy register takes no new entries since M57 E8,
+`backend/scripts/m52_fixture_trade_spend.py` inserts one pending entry per cell); the driver-trip reset dates the trip today (the driver app
+lists recent trips only); HR-1 waits for the run page before Calculate; payroll periods drawn from a wider year range (409 period clashes);
+testid clicks wait 15 s. Trade-spend detail page: legacy Edit/Delete removed with a read-only notice pointing to TPM.
+
+Tests: backend no-DB suite 2408 passed / 995 skipped / 0 failed; frontend `tsc --noEmit` exit 0, eslint 0 errors on changed files, next
+build exit 0. Stack DB migrated to head before the runs.
+
+Remaining BLOCKED 1445: 618 DENY rows with no ALLOW sighting yet, labels not found after opening rows (maintenance create, quality gate
+configure, logistics, e-sign request/cancel, NPD edit), 48 runtime-expression guards, 42 disabled until a form is filled, van flow.

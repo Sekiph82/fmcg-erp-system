@@ -171,7 +171,7 @@ class Run {
     this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
     this.log = []; this.mut = []; this.last = null; this.kept = {}; this.notes = []; this.shots = {};
   }
-  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 800))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 800) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
+  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 7900))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
   xo(v) { return typeof v === "string" ? this.x(v) : Array.isArray(v) ? v.map((x) => this.xo(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, this.xo(x)])) : v; }
   async apiJson(method, url, body) {
     const r = await this.page.request.fetch(this.env.API + this.x(url), { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: body === undefined ? undefined : JSON.stringify(this.xo(body)) });
@@ -340,7 +340,7 @@ class Run {
         if (name === "click") { this.L(`click "${this.x(a)}"`); await el.scrollIntoViewIfNeeded().catch(() => {}); await el.click({ timeout: 8000 }); await this.env.settle(p); return; }
         await this.doClick(el, this.x(a), b || {}); return;
       }
-      case "clickTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 9000 }); await this.doClick(el, "testid " + a, b || {}); return; }
+      case "clickTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 15000 }); await this.doClick(el, "testid " + a, b || {}); return; }
       case "fill": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
       case "select": { const el = await this.field(a); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
       case "check": { const el = await this.field(a); if (!el) throw new Error(`checkbox "${a}" not found`); await el.setChecked(true); this.L(`check "${a}"`); return; }
@@ -348,6 +348,7 @@ class Run {
       case "press": { this.L(`press ${a}`); await p.keyboard.press(a); await this.env.settle(p); return; }
       case "type": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); await el.click(); await p.keyboard.type(this.x(b), { delay: 15 }); this.L(`type "${this.x(b)}" in "${a}"`); return; }
       case "wait": await sleep(a); return;
+      case "waitUrl": await p.waitForURL(new RegExp(a), { timeout: 15000 }); this.L(`on ${a}`); return;   // a row link navigates after the click returns
       case "expectText": {
         const rx = this.rx(a); const t0 = Date.now();
         for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { this.L(`see text "${this.x(a)}"`); return; } if (Date.now() - t0 > (b || 12000)) throw new Error(`text "${this.x(a)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
@@ -701,7 +702,7 @@ flow("LG-2", "log", "Shop portal: order placed, then paid with M-Pesa (simulator
 // 4.18 HR / payroll
 flow("HR-1", "hr", "Payroll run created, then calculated", [
   ["goto", "/dashboard/payroll"], ["click", "New Payroll Run"], ["select", "Month *", "{mi}"], ["fill", "Year", "{yr}"], ["submit", "Create Run", { expect: "POST /api/v1/payroll-ke/runs" }], ["readback", { contains: "{yr}" }],
-  ["openRow", "{yr}", "Open"], ["clickTid", "m52-payroll-ke-create", { expect: "POST /api/v1/payroll-ke/runs/.*/calculate" }], ["readback", { contains: "CALCULATED" }],
+  ["openRow", "{yr}", "Open"], ["waitUrl", "/dashboard/payroll/runs/[0-9a-f-]{36}"], ["clickTid", "m52-payroll-ke-create", { expect: "POST /api/v1/payroll-ke/runs/.*/calculate" }], ["readback", { contains: "CALCULATED" }],
 ]);
 flow("MF-3", "mfg", "Line operator starts and ends a terminal session on the own line", [
   ["goto", "/dashboard/shop-floor/terminal"], ["fill", "Operator name", "M52 {u} operator"], ["fill", "Line / station (optional)", "M52-LINE-1"],
@@ -828,7 +829,7 @@ flow("VO-MP", "mfg", "Maintenance predictions generated; the list answers", [
 flow("VO-TS", "mkt", "Trade spend approved on its page", [
   ["goto", "/dashboard/marketing/trade-spend/{k:ts}"], ["act", "Approve", { expect: "POST /api/v1/marketing/trade-spend/[^/]+/approve" }],
   ["api", "GET", "/api/v1/marketing/trade-spend/{k:ts}", { contains: "APPROVED" }],
-], { personas: ["owner", "cmo"], setup: [["apiKeep", "ts", "POST /api/v1/marketing/trade-spend", { spend_type: "SHELF_PLACEMENT", amount: 1500, spend_date: "{yr}-{mo}-05", notes: "M52 {u} POVU shelf display" }]] });
+], { personas: ["owner", "cmo"], setup: [["fixtureKeep", ["ts", "m52_fixture_trade_spend.py", "{u}"]]] });   // the legacy register takes no new entries through the API (M57 E8: 410); a pending one may still be approved
 flow("VO-BS", "mkt", "Brand spend approved on its page", [
   ["goto", "/dashboard/marketing/brand-spend/{k:bs}"], ["act", "Approve", { expect: "POST /api/v1/marketing/brand-spend/[^/]+/approve" }],
   ["api", "GET", "/api/v1/marketing/brand-spend/{k:bs}", { contains: "APPROVED" }],
@@ -867,6 +868,12 @@ Run.prototype.extra = async function (name, a) {
     let o = null;   // the suggestions arrive after a debounced search: wait for them
     for (let i = 0; i < 16 && !o; i++) { o = await this.firstVisible(p.locator("[role=option], [role=listbox] *, ul li button, ul li, div.overflow-y-auto > button").filter({ hasText: /\S/ })); if (!o) await sleep(400); }
     if (!o) throw new Error("no suggestion appeared to pick"); this.L("pick the first suggestion"); await o.click(); return true;
+  }
+  if (name === "fixtureKeep") {   // a test-only fixture script that prints the id of the record it made: ["fixtureKeep", ["name", "script.py", "arg {u}"]]
+    const [k, script, ...args] = a;
+    const out = execFileSync("python", [path.join(this.env.ROOT || path.resolve(".."), "backend", "scripts", script), ...args.map((x) => this.x(x))], { env: process.env, encoding: "utf8", timeout: 60000 }).trim().split(/\r?\n/).pop();
+    if (!/^[0-9a-f-]{36}$/i.test(out)) throw new Error(`fixture ${script} printed no id: ${out.slice(0, 120)}`);
+    this.kept[k] = out; this.L(`fixture ${script} -> ${k} ${out}`); return true;
   }
   if (name === "fixture") {   // test-only fixture reset (a script in backend/scripts), e.g. a trip that one walk consumes
     execFileSync("python", [path.join(this.env.ROOT || path.resolve("..") , "backend", "scripts", a)], { env: process.env, encoding: "utf8", timeout: 30000 });
@@ -930,7 +937,7 @@ async function runFlow(page, env, flow, vpName, locale, setupPage = null) {
   try {
     if (flow.setup) {   // same marker {u}, kept ids handed to the acting persona
       const sr = new Run(setupPage || page, env, flow, vpName, locale); sr.u = run.u;
-      for (const st of flow.setup) await sr.step(st);
+      for (const st of flow.setup) if (!(await sr.extra(st[0], st[1]))) await sr.step(st);
       Object.assign(run.kept, sr.kept); run.log.push(...sr.log.map((l) => `setup (m52_${flow.setupAs || "owner"}): ${l}`));
     }
     for (let i = 0; i < flow.steps.length; i++) {

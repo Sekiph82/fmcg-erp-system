@@ -1,0 +1,31 @@
+{"flow":"VO-SUBQ@ceo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@ceo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@coo|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-SUBQ@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.en","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-SUBQ@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.sw","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-SUBQ@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.tr","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-SUBQ@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.en","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-SUBQ@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.sw","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-SUBQ@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.tr","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-TS@cmo|desktop.en","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-TS@cmo|desktop.sw","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-TS@cmo|desktop.tr","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-TS@cmo|mobile.en","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-TS@cmo|mobile.sw","status":"FAIL","reason":"unknown step fixtureKeep"}
+{"flow":"VO-TS@cmo|mobile.tr","status":"FAIL","reason":"unknown step fixtureKeep"}
+TOTAL {"PASS":762,"FAIL":12,"BLOCKED":6}

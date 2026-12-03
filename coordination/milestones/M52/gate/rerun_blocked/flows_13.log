@@ -1,0 +1,7 @@
+{"flow":"HR-1|desktop.en","status":"PASS","reason":""}
+{"flow":"HR-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"HR-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.en","status":"FAIL","reason":"locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('m52-payroll-ke-create').first()\u001b[22m\n"}
+{"flow":"HR-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":773,"FAIL":1,"BLOCKED":6}

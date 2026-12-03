@@ -1,0 +1,13 @@
+{"flow":"VO-TS@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@owner|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-TS@cmo|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":774,"BLOCKED":6}

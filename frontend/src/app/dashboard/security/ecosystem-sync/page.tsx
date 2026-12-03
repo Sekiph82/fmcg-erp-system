@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { apiClient } from "@/lib/api";
 import { RequirePermission } from "@/components/PermissionGuard";
+import { useAuth } from "@/context/AuthContext";
 import { tx, lx, txApi } from "@/lib/i18n/core";
 
 type Account = { id: string; name: string; app: string; client_id: string; is_active: boolean; last_seen_at: string | null;
@@ -42,14 +43,16 @@ function summary(p: Proposal): string {
 }
 
 function SyncHealth() {
+  const { hasPermission } = useAuth();
+  const canSeeProposals = hasPermission("products.view");   // GET /ecosystem-proposals needs products.view
   const [h, setH] = useState<Health | null>(null);
   const [props, setProps] = useState<Proposal[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const load = useCallback(() => {
     apiClient.get("/api/v1/identity/sync-health").then((r) => setH(r.data)).catch((e) => setMsg(err(e)));
-    apiClient.get("/api/v1/ecosystem-proposals", { params: { status: "pending" } }).then((r) => setProps(r.data)).catch(() => setProps([]));
-  }, []);
+    if (canSeeProposals) apiClient.get("/api/v1/ecosystem-proposals", { params: { status: "pending" } }).then((r) => setProps(r.data)).catch(() => setProps([]));
+  }, [canSeeProposals]);
   useEffect(() => { load(); }, [load]);
   const decide = (p: Proposal, approve: boolean) =>
     apiClient.post(`/api/v1/ecosystem-proposals/${p.command_id}/decide`, { approve, note: notes[p.command_id] ?? "" })
@@ -100,7 +103,7 @@ function SyncHealth() {
           <ul className="divide-y text-xs">{h!.dead_letters.map((d) => <li key={d.command_id} className="py-1"><b>{d.type}</b> · {when(d.received_at)} · <span className="font-mono">{d.command_id}</span> {d.error && <span className="text-red-700">{d.error}</span>}</li>)}</ul>}
       </section>
 
-      <section className="bg-white rounded-xl border p-3 space-y-2" data-testid="pending-proposals">
+      {canSeeProposals && <section className="bg-white rounded-xl border p-3 space-y-2" data-testid="pending-proposals">
         <h2 className="font-semibold">{tx("Pending specialist proposals")}</h2>
         <p className="text-xs text-gray-500">{tx("A proposal changes nothing until a person with the right decides it; the person who proposed it cannot decide it.")}</p>
         {props.length === 0 && <p className="text-gray-500 text-xs">{tx("No proposal is waiting.")}</p>}
@@ -113,7 +116,7 @@ function SyncHealth() {
             <button className="bg-emerald-700 text-white rounded px-3 py-1 text-xs" onClick={() => decide(p, true)}>{tx("Approve")}</button>
             <button className="border border-red-700 text-red-700 rounded px-3 py-1 text-xs" onClick={() => decide(p, false)}>{tx("Reject")}</button>
           </div></li>)}</ul>
-      </section>
+      </section>}
     </div>
   );
 }

@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.deps import require_permission
+from app.core.deps import require_module_access, require_permission
 from app.db.session import get_db
 from app.models.ecosystem_packaging import PackagingSpec
 from app.services import packaging_import as svc
@@ -38,7 +38,7 @@ async def _spec(db: AsyncSession, spec_id: uuid.UUID) -> PackagingSpec:
     return spec
 
 
-@router.get("", dependencies=[Depends(require_permission("quality", "view"))])
+@router.get("", dependencies=[Depends(require_module_access("quality"))])   # own-scope readers (auditor) too, as the page guard allows
 async def list_specs(db: AsyncSession = Depends(get_db)):
     from app.models.master import Material
     rows = (await db.execute(select(PackagingSpec, Material.code, Material.name).join(Material, Material.id == PackagingSpec.material_id)
@@ -46,7 +46,7 @@ async def list_specs(db: AsyncSession = Depends(get_db)):
     return [{**svc.out(s), "material": {"code": code, "name": name}} for s, code, name in rows]
 
 
-@router.get("/artifacts/{artifact_id}/download-url", dependencies=[Depends(require_permission("quality", "view"))])
+@router.get("/artifacts/{artifact_id}/download-url", dependencies=[Depends(require_module_access("quality"))])
 async def artifact_download_url(artifact_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     """M57.S03.T007: a 5-minute signed download link for a stored engineering artifact (drawing, dieline, 3D model)."""
     from app.models.ecosystem_artifacts import EcosystemArtifact
@@ -58,7 +58,7 @@ async def artifact_download_url(artifact_id: uuid.UUID, db: AsyncSession = Depen
     return {**art.out(a), "url": url, "expires_at": exp.isoformat()}
 
 
-@router.get("/{spec_id}", dependencies=[Depends(require_permission("quality", "view"))])
+@router.get("/{spec_id}", dependencies=[Depends(require_module_access("quality"))])
 async def get_spec(spec_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     from app.models.ecosystem_artifacts import EcosystemArtifact
     from app.models.master import Material

@@ -10,6 +10,7 @@ import {
 } from "@/lib/marketingApi";
 import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
+import LegacyReadOnlyNotice from "@/components/LegacyReadOnlyNotice";
 
 const SPEND_TYPES: TradeSpendType[] = [
   "DISCOUNT_SUPPORT", "DISPLAY_FEE", "SHELF_PLACEMENT",
@@ -86,6 +87,8 @@ export default function TradeSpendDetailPage() {
   return (
     <RequirePermission permission="trade_spend.view">
       <div className="min-h-screen bg-[#0b1120] p-6 text-white max-w-3xl mx-auto">
+        {/* M57.S01.T021 (E8): the legacy register is read-only history (edit/delete answer 410); approving a pending entry stays */}
+        <LegacyReadOnlyNotice href="/dashboard/tpm" label={tx("Trade promotions, budgets and claims: open Trade Promotion Management")} />
         <div className="mb-6">
           <button onClick={() => router.back()} className="text-slate-400 hover:text-white text-sm mb-2">
             {tx("← Trade Spend")}
@@ -136,20 +139,7 @@ export default function TradeSpendDetailPage() {
             )}
             <div className="border-t border-slate-700/50 pt-4 mt-4 flex justify-between items-center">
               <p className="text-xs text-slate-600">{tx("Created:")} {ts.created_at ? new Date(ts.created_at).toLocaleString() : "—"}</p>
-              <div className="flex gap-2">
-                <PermissionGuard permission="trade_spend.edit">
-                  <button onClick={startEdit}
-                    className="px-3 py-1.5 rounded-lg border border-slate-600 text-slate-300 hover:bg-slate-700 text-sm">
-                    {tx("Edit")}
-                  </button>
-                  <button
-                    onClick={() => { if (confirm(tx("Delete this trade spend record?"))) deleteMut.mutate(); }}
-                    disabled={deleteMut.isPending}
-                    className="px-3 py-1.5 rounded-lg bg-red-900/30 hover:bg-red-900/50 text-red-400 text-sm">
-                    {tx("Delete")}
-                  </button>
-                </PermissionGuard>
-              </div>
+
             </div>
           </div>
         ) : (

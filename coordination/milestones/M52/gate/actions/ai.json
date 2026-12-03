@@ -1,39 +1,39 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-03T08:40:42.470Z",
+ "updated": "2026-12-03T14:51:50.057Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Content studio: generate a draft from a brief with a brand profile and submit it for approval",
-   "ms": 5921,
+   "ms": 4940,
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = New profile…",
-    "3. fill \"Profile name\" = M52 52f79qk POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 mmzb9ey POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners.",
     "5. click \"Save profile\"",
-    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"52f79qk\"",
+    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"mmzb9ey\"",
     "7. see text \"Brand profile saved.\"",
-    "8. select \"Brand profile\" = M52 52f79qk POVU AllClean voice",
+    "8. select \"Brand profile\" = M52 mmzb9ey POVU AllClean voice",
     "9. fill \"Brief\" = Launch POVU AllClean 1 L for Nairobi shops",
     "10. click \"Write draft\"",
-    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"3351eeb7-dd51-462f-8a44-39b07c2966b8\"",
+    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"5bd7fedc-4b1f-4442-8aec-f2c03d7e7540\"",
     "12. click \"Submit for approval\"",
-    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"3351eeb7-dd51-462f-8a44-39b07c2966b8\""
+    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"5bd7fedc-4b1f-4442-8aec-f2c03d7e7540\""
    ],
    "xhr": [
     "201 POST /api/v1/content-studio/profiles",
     "201 POST /api/v1/content-studio/drafts",
-    "200 POST /api/v1/content-studio/drafts/3351eeb7-dd51-462f-8a44-39b07c2966b8/submit"
+    "200 POST /api/v1/content-studio/drafts/5bd7fedc-4b1f-4442-8aec-f2c03d7e7540/submit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/content-studio/drafts?status=IN_REVIEW",
-    "contains": "3351eeb7-dd51-462f-8a44-39b07c2966b8",
-    "bytes": 36784
+    "contains": "5bd7fedc-4b1f-4442-8aec-f2c03d7e7540",
+    "bytes": 40402
    },
    "shots": {
     "before": "shots/AI-4/desktop-en-before.jpg",
@@ -46,33 +46,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Content studio: generate a draft from a brief with a brand profile and submit it for approval",
-   "ms": 5821,
+   "ms": 5124,
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Wasifu mpya…",
-    "3. fill \"Profile name\" = M52 52sh3b5 POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 mnuiugq POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners.",
     "5. click \"Save profile\"",
-    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"52sh3b5\"",
+    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"mnuiugq\"",
     "7. see text \"Brand profile saved.\"",
-    "8. select \"Brand profile\" = M52 52sh3b5 POVU AllClean voice",
+    "8. select \"Brand profile\" = M52 mnuiugq POVU AllClean voice",
     "9. fill \"Brief\" = Launch POVU AllClean 1 L for Nairobi shops",
     "10. click \"Write draft\"",
-    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"23f98149-df94-43a9-957f-02aaacd15784\"",
+    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"5d3057fa-6a18-4318-8050-e9948154b2ab\"",
     "12. click \"Submit for approval\"",
-    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"23f98149-df94-43a9-957f-02aaacd15784\""
+    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"5d3057fa-6a18-4318-8050-e9948154b2ab\""
    ],
    "xhr": [
     "201 POST /api/v1/content-studio/profiles",
     "201 POST /api/v1/content-studio/drafts",
-    "200 POST /api/v1/content-studio/drafts/23f98149-df94-43a9-957f-02aaacd15784/submit"
+    "200 POST /api/v1/content-studio/drafts/5d3057fa-6a18-4318-8050-e9948154b2ab/submit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/content-studio/drafts?status=IN_REVIEW",
-    "contains": "23f98149-df94-43a9-957f-02aaacd15784",
-    "bytes": 37387
+    "contains": "5d3057fa-6a18-4318-8050-e9948154b2ab",
+    "bytes": 41005
    },
    "shots": {
     "before": "shots/AI-4/desktop-sw-before.jpg",
@@ -85,33 +85,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Content studio: generate a draft from a brief with a brand profile and submit it for approval",
-   "ms": 6525,
+   "ms": 5528,
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Yeni profil…",
-    "3. fill \"Profile name\" = M52 535n7ex POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 mopzl88 POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners.",
     "5. click \"Save profile\"",
-    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"535n7ex\"",
+    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"mopzl88\"",
     "7. see text \"Brand profile saved.\"",
-    "8. select \"Brand profile\" = M52 535n7ex POVU AllClean voice",
+    "8. select \"Brand profile\" = M52 mopzl88 POVU AllClean voice",
     "9. fill \"Brief\" = Launch POVU AllClean 1 L for Nairobi shops",
     "10. click \"Write draft\"",
-    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"bd2224b2-dff6-4444-b246-ba41dec1d710\"",
+    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"b041d6f9-e026-4569-b26e-8353ea00265d\"",
     "12. click \"Submit for approval\"",
-    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"bd2224b2-dff6-4444-b246-ba41dec1d710\""
+    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"b041d6f9-e026-4569-b26e-8353ea00265d\""
    ],
    "xhr": [
     "201 POST /api/v1/content-studio/profiles",
     "201 POST /api/v1/content-studio/drafts",
-    "200 POST /api/v1/content-studio/drafts/bd2224b2-dff6-4444-b246-ba41dec1d710/submit"
+    "200 POST /api/v1/content-studio/drafts/b041d6f9-e026-4569-b26e-8353ea00265d/submit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/content-studio/drafts?status=IN_REVIEW",
-    "contains": "bd2224b2-dff6-4444-b246-ba41dec1d710",
-    "bytes": 37990
+    "contains": "b041d6f9-e026-4569-b26e-8353ea00265d",
+    "bytes": 41608
    },
    "shots": {
     "before": "shots/AI-4/desktop-tr-before.jpg",
@@ -124,33 +124,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Content studio: generate a draft from a brief with a brand profile and submit it for approval",
-   "ms": 5520,
+   "ms": 4831,
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = New profile…",
-    "3. fill \"Profile name\" = M52 53jt0u1 POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 mpll4p4 POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners.",
     "5. click \"Save profile\"",
-    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"53jt0u1\"",
+    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"mpll4p4\"",
     "7. see text \"Brand profile saved.\"",
-    "8. select \"Brand profile\" = M52 53jt0u1 POVU AllClean voice",
+    "8. select \"Brand profile\" = M52 mpll4p4 POVU AllClean voice",
     "9. fill \"Brief\" = Launch POVU AllClean 1 L for Nairobi shops",
     "10. click \"Write draft\"",
-    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"0481411b-2062-46bb-9b64-3dcde1b69b5f\"",
+    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"df9d5939-2f04-41ca-a8da-01e2d0bb0c80\"",
     "12. click \"Submit for approval\"",
-    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"0481411b-2062-46bb-9b64-3dcde1b69b5f\""
+    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"df9d5939-2f04-41ca-a8da-01e2d0bb0c80\""
    ],
    "xhr": [
     "201 POST /api/v1/content-studio/profiles",
     "201 POST /api/v1/content-studio/drafts",
-    "200 POST /api/v1/content-studio/drafts/0481411b-2062-46bb-9b64-3dcde1b69b5f/submit"
+    "200 POST /api/v1/content-studio/drafts/df9d5939-2f04-41ca-a8da-01e2d0bb0c80/submit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/content-studio/drafts?status=IN_REVIEW",
-    "contains": "0481411b-2062-46bb-9b64-3dcde1b69b5f",
-    "bytes": 38593
+    "contains": "df9d5939-2f04-41ca-a8da-01e2d0bb0c80",
+    "bytes": 42211
    },
    "shots": {
     "before": "shots/AI-4/mobile-en-before.jpg",
@@ -163,33 +163,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Content studio: generate a draft from a brief with a brand profile and submit it for approval",
-   "ms": 5519,
+   "ms": 4930,
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Wasifu mpya…",
-    "3. fill \"Profile name\" = M52 53vob6b POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 mqe07kb POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners.",
     "5. click \"Save profile\"",
-    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"53vob6b\"",
+    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"mqe07kb\"",
     "7. see text \"Brand profile saved.\"",
-    "8. select \"Brand profile\" = M52 53vob6b POVU AllClean voice",
+    "8. select \"Brand profile\" = M52 mqe07kb POVU AllClean voice",
     "9. fill \"Brief\" = Launch POVU AllClean 1 L for Nairobi shops",
     "10. click \"Write draft\"",
-    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"72bc23f5-adb9-425d-9c95-d4e3f960187a\"",
+    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"cb062420-f27c-40e3-ae11-38e306278def\"",
     "12. click \"Submit for approval\"",
-    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"72bc23f5-adb9-425d-9c95-d4e3f960187a\""
+    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"cb062420-f27c-40e3-ae11-38e306278def\""
    ],
    "xhr": [
     "201 POST /api/v1/content-studio/profiles",
     "201 POST /api/v1/content-studio/drafts",
-    "200 POST /api/v1/content-studio/drafts/72bc23f5-adb9-425d-9c95-d4e3f960187a/submit"
+    "200 POST /api/v1/content-studio/drafts/cb062420-f27c-40e3-ae11-38e306278def/submit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/content-studio/drafts?status=IN_REVIEW",
-    "contains": "72bc23f5-adb9-425d-9c95-d4e3f960187a",
-    "bytes": 39196
+    "contains": "cb062420-f27c-40e3-ae11-38e306278def",
+    "bytes": 42814
    },
    "shots": {
     "before": "shots/AI-4/mobile-sw-before.jpg",
@@ -202,33 +202,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Content studio: generate a draft from a brief with a brand profile and submit it for approval",
-   "ms": 5616,
+   "ms": 5805,
    "click_log": [
     "1. open /dashboard/marketing/content-studio",
     "2. select \"Brand profile\" = Yeni profil…",
-    "3. fill \"Profile name\" = M52 547q18i POVU AllClean voice",
+    "3. fill \"Profile name\" = M52 mr8ap6k POVU AllClean voice",
     "4. fill \"Voice and style\" = Plain, friendly, short sentences for shop owners.",
     "5. click \"Save profile\"",
-    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"547q18i\"",
+    "6. backend readback GET /api/v1/content-studio/profiles?limit=200 contains \"mr8ap6k\"",
     "7. see text \"Brand profile saved.\"",
-    "8. select \"Brand profile\" = M52 547q18i POVU AllClean voice",
+    "8. select \"Brand profile\" = M52 mr8ap6k POVU AllClean voice",
     "9. fill \"Brief\" = Launch POVU AllClean 1 L for Nairobi shops",
     "10. click \"Write draft\"",
-    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"39be806e-65fc-4d58-a4fe-b2c167b3e3fe\"",
+    "11. backend readback GET /api/v1/content-studio/drafts?limit=200 contains \"a688133a-d497-45a5-b30c-ba3eaf909320\"",
     "12. click \"Submit for approval\"",
-    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"39be806e-65fc-4d58-a4fe-b2c167b3e3fe\""
+    "13. backend readback GET /api/v1/content-studio/drafts?status=IN_REVIEW contains \"a688133a-d497-45a5-b30c-ba3eaf909320\""
    ],
    "xhr": [
     "201 POST /api/v1/content-studio/profiles",
     "201 POST /api/v1/content-studio/drafts",
-    "200 POST /api/v1/content-studio/drafts/39be806e-65fc-4d58-a4fe-b2c167b3e3fe/submit"
+    "200 POST /api/v1/content-studio/drafts/a688133a-d497-45a5-b30c-ba3eaf909320/submit"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/content-studio/drafts?status=IN_REVIEW",
-    "contains": "39be806e-65fc-4d58-a4fe-b2c167b3e3fe",
-    "bytes": 39799
+    "contains": "a688133a-d497-45a5-b30c-ba3eaf909320",
+    "bytes": 43417
    },
    "shots": {
     "before": "shots/AI-4/mobile-tr-before.jpg",
@@ -241,27 +241,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 3412,
+   "ms": 2875,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/473462bd-4783-4fd3-b025-a73c69e00a13 contains \"473462bd-4783-4fd3-b025-a73c69e00a13\"",
+    "3. backend readback GET /api/v1/ai-agents/2c7322ce-22ff-4b07-8d88-506d9a2088aa contains \"2c7322ce-22ff-4b07-8d88-506d9a2088aa\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 50x6a10",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 mlpzfi7",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/473462bd-4783-4fd3-b025-a73c69e00a13 contains \"50x6a10\"",
+    "8. backend readback GET /api/v1/ai-agents/2c7322ce-22ff-4b07-8d88-506d9a2088aa contains \"mlpzfi7\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/473462bd-4783-4fd3-b025-a73c69e00a13/versions"
+    "201 POST /api/v1/ai-agents/2c7322ce-22ff-4b07-8d88-506d9a2088aa/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/473462bd-4783-4fd3-b025-a73c69e00a13",
-    "contains": "50x6a10",
+    "url": "/api/v1/ai-agents/2c7322ce-22ff-4b07-8d88-506d9a2088aa",
+    "contains": "mlpzfi7",
     "bytes": 1452
    },
    "shots": {
@@ -275,7 +275,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 4466,
+   "ms": 4355,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -299,7 +299,7 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 19496
+    "bytes": 21392
    },
    "shots": {
     "before": "shots/AI-5/desktop-en-before.jpg",
@@ -312,27 +312,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 3565,
+   "ms": 3698,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/ade510bc-c4cd-4257-bfbb-7e16e3bccf3d contains \"ade510bc-c4cd-4257-bfbb-7e16e3bccf3d\"",
+    "3. backend readback GET /api/v1/ai-agents/914f56c6-2ba3-40fe-ab9c-f3effade7ad8 contains \"914f56c6-2ba3-40fe-ab9c-f3effade7ad8\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 515gth8",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 mlxqq7h",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/ade510bc-c4cd-4257-bfbb-7e16e3bccf3d contains \"515gth8\"",
+    "8. backend readback GET /api/v1/ai-agents/914f56c6-2ba3-40fe-ab9c-f3effade7ad8 contains \"mlxqq7h\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/ade510bc-c4cd-4257-bfbb-7e16e3bccf3d/versions"
+    "201 POST /api/v1/ai-agents/914f56c6-2ba3-40fe-ab9c-f3effade7ad8/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/ade510bc-c4cd-4257-bfbb-7e16e3bccf3d",
-    "contains": "515gth8",
+    "url": "/api/v1/ai-agents/914f56c6-2ba3-40fe-ab9c-f3effade7ad8",
+    "contains": "mlxqq7h",
     "bytes": 1452
    },
    "shots": {
@@ -346,7 +346,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 6736,
+   "ms": 4100,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -370,7 +370,7 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 19812
+    "bytes": 21708
    },
    "shots": {
     "before": "shots/AI-5/desktop-sw-before.jpg",
@@ -383,27 +383,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 3680,
+   "ms": 3047,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/349b45eb-01c9-49fc-acb7-0f1018a8eb1c contains \"349b45eb-01c9-49fc-acb7-0f1018a8eb1c\"",
+    "3. backend readback GET /api/v1/ai-agents/b6c6fa90-2058-4701-af3d-a07bd4243ff2 contains \"b6c6fa90-2058-4701-af3d-a07bd4243ff2\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 51fof2e",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 mm5qh8b",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/349b45eb-01c9-49fc-acb7-0f1018a8eb1c contains \"51fof2e\"",
+    "8. backend readback GET /api/v1/ai-agents/b6c6fa90-2058-4701-af3d-a07bd4243ff2 contains \"mm5qh8b\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/349b45eb-01c9-49fc-acb7-0f1018a8eb1c/versions"
+    "201 POST /api/v1/ai-agents/b6c6fa90-2058-4701-af3d-a07bd4243ff2/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/349b45eb-01c9-49fc-acb7-0f1018a8eb1c",
-    "contains": "51fof2e",
+    "url": "/api/v1/ai-agents/b6c6fa90-2058-4701-af3d-a07bd4243ff2",
+    "contains": "mm5qh8b",
     "bytes": 1452
    },
    "shots": {
@@ -417,7 +417,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 5399,
+   "ms": 4379,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -441,7 +441,7 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 20128
+    "bytes": 22024
    },
    "shots": {
     "before": "shots/AI-5/desktop-tr-before.jpg",
@@ -454,27 +454,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 3690,
+   "ms": 3139,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/9d26eadf-0579-4e56-b7a0-a4d719142ab4 contains \"9d26eadf-0579-4e56-b7a0-a4d719142ab4\"",
+    "3. backend readback GET /api/v1/ai-agents/b0c01c98-f62d-477e-9d33-297b0d432b03 contains \"b0c01c98-f62d-477e-9d33-297b0d432b03\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 51ozeuq",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 mmdof0b",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/9d26eadf-0579-4e56-b7a0-a4d719142ab4 contains \"51ozeuq\"",
+    "8. backend readback GET /api/v1/ai-agents/b0c01c98-f62d-477e-9d33-297b0d432b03 contains \"mmdof0b\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/9d26eadf-0579-4e56-b7a0-a4d719142ab4/versions"
+    "201 POST /api/v1/ai-agents/b0c01c98-f62d-477e-9d33-297b0d432b03/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/9d26eadf-0579-4e56-b7a0-a4d719142ab4",
-    "contains": "51ozeuq",
+    "url": "/api/v1/ai-agents/b0c01c98-f62d-477e-9d33-297b0d432b03",
+    "contains": "mmdof0b",
     "bytes": 1452
    },
    "shots": {
@@ -488,7 +488,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 4331,
+   "ms": 3870,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -512,7 +512,7 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 20444
+    "bytes": 22340
    },
    "shots": {
     "before": "shots/AI-5/mobile-en-before.jpg",
@@ -525,27 +525,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 3640,
+   "ms": 2564,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/65e81801-8e26-4dac-985a-7c2128bd2645 contains \"65e81801-8e26-4dac-985a-7c2128bd2645\"",
+    "3. backend readback GET /api/v1/ai-agents/09ac7998-9ee4-4796-b281-30168bef3e16 contains \"09ac7998-9ee4-4796-b281-30168bef3e16\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 51xeka3",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 mml62u7",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/65e81801-8e26-4dac-985a-7c2128bd2645 contains \"51xeka3\"",
+    "8. backend readback GET /api/v1/ai-agents/09ac7998-9ee4-4796-b281-30168bef3e16 contains \"mml62u7\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/65e81801-8e26-4dac-985a-7c2128bd2645/versions"
+    "201 POST /api/v1/ai-agents/09ac7998-9ee4-4796-b281-30168bef3e16/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/65e81801-8e26-4dac-985a-7c2128bd2645",
-    "contains": "51xeka3",
+    "url": "/api/v1/ai-agents/09ac7998-9ee4-4796-b281-30168bef3e16",
+    "contains": "mml62u7",
     "bytes": 1452
    },
    "shots": {
@@ -559,7 +559,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 5199,
+   "ms": 4044,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -583,7 +583,7 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 20760
+    "bytes": 22656
    },
    "shots": {
     "before": "shots/AI-5/mobile-sw-before.jpg",
@@ -596,27 +596,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: create an agent from a template, edit, validate, save a new version",
-   "ms": 3579,
+   "ms": 2558,
    "click_log": [
     "1. open /dashboard/ai/agents",
     "2. click \"Quote Q&A (closing)\"",
-    "3. backend readback GET /api/v1/ai-agents/48472c2c-9e1d-4d08-9b88-a9ab7f9b8159 contains \"48472c2c-9e1d-4d08-9b88-a9ab7f9b8159\"",
+    "3. backend readback GET /api/v1/ai-agents/c1747053-7e47-42db-907e-c56570adade3 contains \"c1747053-7e47-42db-907e-c56570adade3\"",
     "4. see text \"Agent created as draft v1.\"",
-    "5. fill \"Prompt\" = Answer only from the quote. M52 526jnlq",
+    "5. fill \"Prompt\" = Answer only from the quote. M52 mmsdev2",
     "6. see text \"Definition is valid (loops capped at\"",
     "7. click \"Save as new version\"",
-    "8. backend readback GET /api/v1/ai-agents/48472c2c-9e1d-4d08-9b88-a9ab7f9b8159 contains \"526jnlq\"",
+    "8. backend readback GET /api/v1/ai-agents/c1747053-7e47-42db-907e-c56570adade3 contains \"mmsdev2\"",
     "9. see text \"Saved as a new draft version.\""
    ],
    "xhr": [
     "201 POST /api/v1/ai-agents",
-    "201 POST /api/v1/ai-agents/48472c2c-9e1d-4d08-9b88-a9ab7f9b8159/versions"
+    "201 POST /api/v1/ai-agents/c1747053-7e47-42db-907e-c56570adade3/versions"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/ai-agents/48472c2c-9e1d-4d08-9b88-a9ab7f9b8159",
-    "contains": "526jnlq",
+    "url": "/api/v1/ai-agents/c1747053-7e47-42db-907e-c56570adade3",
+    "contains": "mmsdev2",
     "bytes": 1452
    },
    "shots": {
@@ -630,7 +630,7 @@
    "reason": "",
    "persona": "cto",
    "flow": "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved",
-   "ms": 4780,
+   "ms": 3885,
    "click_log": [
     "1. open /dashboard/ai/governance",
     "2. see text \"AI Agent Governance\"",
@@ -654,7 +654,7 @@
    "readback": {
     "url": "/api/v1/ai-agents",
     "contains": "\"company_cost_per_day\":5,",
-    "bytes": 21076
+    "bytes": 22972
    },
    "shots": {
     "before": "shots/AI-5/mobile-tr-before.jpg",
@@ -667,7 +667,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AI chat answers (mock provider fallback) with a visible notice",
-   "ms": 4223,
+   "ms": 3950,
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
@@ -692,7 +692,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns",
-   "ms": 3061,
+   "ms": 3442,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
     "2. fill \"Customer search\" = Mama Njeri",
@@ -718,7 +718,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AI chat answers (mock provider fallback) with a visible notice",
-   "ms": 4874,
+   "ms": 4049,
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
@@ -743,7 +743,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns",
-   "ms": 4874,
+   "ms": 2923,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
     "2. fill \"Customer search\" = Mama Njeri",
@@ -769,7 +769,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AI chat answers (mock provider fallback) with a visible notice",
-   "ms": 4986,
+   "ms": 3938,
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
@@ -794,7 +794,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns",
-   "ms": 2938,
+   "ms": 2912,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
     "2. fill \"Customer search\" = Mama Njeri",
@@ -820,7 +820,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AI chat answers (mock provider fallback) with a visible notice",
-   "ms": 5291,
+   "ms": 3632,
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
@@ -845,7 +845,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns",
-   "ms": 3381,
+   "ms": 2516,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
     "2. fill \"Customer search\" = Mama Njeri",
@@ -871,7 +871,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AI chat answers (mock provider fallback) with a visible notice",
-   "ms": 3833,
+   "ms": 3476,
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
@@ -896,7 +896,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns",
-   "ms": 3306,
+   "ms": 3000,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
     "2. fill \"Customer search\" = Mama Njeri",
@@ -922,7 +922,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "AI chat answers (mock provider fallback) with a visible notice",
-   "ms": 3837,
+   "ms": 3540,
    "click_log": [
     "1. open /dashboard/ai?tab=chat",
     "2. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
@@ -947,7 +947,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns",
-   "ms": 2961,
+   "ms": 2342,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
     "2. fill \"Customer search\" = Mama Njeri",

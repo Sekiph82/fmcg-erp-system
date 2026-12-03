@@ -1,13 +1,13 @@
 {
  "category": "4.19 Localization / mobile",
- "updated": "2026-12-03T08:40:42.492Z",
+ "updated": "2026-12-03T14:51:50.062Z",
  "cells": {
   "LM-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 36690,
+   "ms": 35415,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -26,7 +26,7 @@
    "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
    "persona": "owner",
    "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 98,
+   "ms": 105,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
    ],
@@ -44,7 +44,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 41057,
+   "ms": 38557,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -63,7 +63,7 @@
    "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
    "persona": "owner",
    "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 49,
+   "ms": 90,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
    ],
@@ -81,7 +81,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 37535,
+   "ms": 37612,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -100,7 +100,7 @@
    "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
    "persona": "owner",
    "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 68,
+   "ms": 78,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
    ],
@@ -118,7 +118,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 36834,
+   "ms": 34922,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -137,7 +137,7 @@
    "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
    "persona": "owner",
    "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 68,
+   "ms": 56,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
    ],
@@ -155,7 +155,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 36973,
+   "ms": 33987,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -174,7 +174,7 @@
    "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
    "persona": "owner",
    "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 50,
+   "ms": 52,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
    ],
@@ -192,7 +192,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "No raw translation keys on key pages in this locale",
-   "ms": 36884,
+   "ms": 32483,
    "click_log": [
     "1. scanned 12 pages for raw translation keys"
    ],
@@ -211,7 +211,7 @@
    "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
    "persona": "owner",
    "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 53,
+   "ms": 45,
    "click_log": [
     "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
    ],

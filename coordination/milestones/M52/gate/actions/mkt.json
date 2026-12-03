@@ -1,53 +1,21 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-12-03T08:40:42.467Z",
+ "updated": "2026-12-03T14:51:50.056Z",
  "cells": {
-  "VO-IL@brand_manager|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "brand_manager",
-   "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3262,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 1c12479e-b715-402d-a00b-fe9729380a5a",
-    "2. open /dashboard/marketing/influencers/1c12479e-b715-402d-a00b-fe9729380a5a",
-    "3. click \"Campaigns\"",
-    "4. click \"+ Link Campaign\"",
-    "5. type \"M52\" in \"Campaign\"",
-    "6. pick the first suggestion",
-    "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/1c12479e-b715-402d-a00b-fe9729380a5a/links contains \"b82faeb4-562c-4300-b93a-a3f4685d6321\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/influencer-links"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/influencers/1c12479e-b715-402d-a00b-fe9729380a5a/links",
-    "contains": "b82faeb4-562c-4300-b93a-a3f4685d6321",
-    "bytes": 407
-   },
-   "shots": {
-    "before": "shots/VO-IL_brand_manager/desktop-en-before.jpg",
-    "after": "shots/VO-IL_brand_manager/desktop-en-after.jpg"
-   },
-   "notes": []
-  },
   "VO-SC@brand_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "brand_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 3556,
+   "ms": 2318,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9oou830",
-    "3. fill \"Campaign name\" = M52 9oou830 POVU studio campaign",
-    "4. fill \"Start date\" = 2688-10-01",
-    "5. fill \"End date\" = 2688-10-28",
+    "2. fill \"Campaign code\" = M52-STU-njq4twk",
+    "3. fill \"Campaign name\" = M52 njq4twk POVU studio campaign",
+    "4. fill \"Start date\" = 2168-10-01",
+    "5. fill \"End date\" = 2168-10-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/419d341b-7beb-42e0-8624-01540bebc877 contains \"M52-STU-9oou830\""
+    "7. backend readback GET /api/v1/marketing/campaigns/12438f5b-fdf4-4817-acaf-b8e27ad34b07 contains \"M52-STU-njq4twk\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -55,8 +23,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/419d341b-7beb-42e0-8624-01540bebc877",
-    "contains": "M52-STU-9oou830",
+    "url": "/api/v1/marketing/campaigns/12438f5b-fdf4-4817-acaf-b8e27ad34b07",
+    "contains": "M52-STU-njq4twk",
     "bytes": 533
    },
    "shots": {
@@ -65,21 +33,21 @@
    },
    "notes": []
   },
-  "VO-IL@brand_manager|desktop.sw": {
+  "VO-IL@brand_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3328,
+   "ms": 3070,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 6efc9ed2-1007-4f3a-af75-0d02108f0d8c",
-    "2. open /dashboard/marketing/influencers/6efc9ed2-1007-4f3a-af75-0d02108f0d8c",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id a13eec89-c168-4a34-942e-ea241e8f3067",
+    "2. open /dashboard/marketing/influencers/a13eec89-c168-4a34-942e-ea241e8f3067",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/6efc9ed2-1007-4f3a-af75-0d02108f0d8c/links contains \"c43d5a34-1ed4-45ac-bd3b-7c8cb16d203d\""
+    "8. backend readback GET /api/v1/marketing/influencers/a13eec89-c168-4a34-942e-ea241e8f3067/links contains \"ca5af855-f23b-41a0-bc9b-6040afdb09f0\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -87,13 +55,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/6efc9ed2-1007-4f3a-af75-0d02108f0d8c/links",
-    "contains": "c43d5a34-1ed4-45ac-bd3b-7c8cb16d203d",
+    "url": "/api/v1/marketing/influencers/a13eec89-c168-4a34-942e-ea241e8f3067/links",
+    "contains": "ca5af855-f23b-41a0-bc9b-6040afdb09f0",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_brand_manager/desktop-sw-before.jpg",
-    "after": "shots/VO-IL_brand_manager/desktop-sw-after.jpg"
+    "before": "shots/VO-IL_brand_manager/desktop-en-before.jpg",
+    "after": "shots/VO-IL_brand_manager/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -102,15 +70,15 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 3886,
+   "ms": 2507,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9oth2ta",
-    "3. fill \"Campaign name\" = M52 9oth2ta POVU studio campaign",
-    "4. fill \"Start date\" = 2610-09-01",
-    "5. fill \"End date\" = 2610-09-28",
+    "2. fill \"Campaign code\" = M52-STU-njxkxah",
+    "3. fill \"Campaign name\" = M52 njxkxah POVU studio campaign",
+    "4. fill \"Start date\" = 2365-09-01",
+    "5. fill \"End date\" = 2365-09-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/0a2a16bc-0e9f-4a1e-9729-7cc2e6221398 contains \"M52-STU-9oth2ta\""
+    "7. backend readback GET /api/v1/marketing/campaigns/4f9c9105-bc4a-4489-b5fb-5ee444db82c2 contains \"M52-STU-njxkxah\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -118,8 +86,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/0a2a16bc-0e9f-4a1e-9729-7cc2e6221398",
-    "contains": "M52-STU-9oth2ta",
+    "url": "/api/v1/marketing/campaigns/4f9c9105-bc4a-4489-b5fb-5ee444db82c2",
+    "contains": "M52-STU-njxkxah",
     "bytes": 533
    },
    "shots": {
@@ -128,21 +96,21 @@
    },
    "notes": []
   },
-  "VO-IL@brand_manager|desktop.tr": {
+  "VO-IL@brand_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3406,
+   "ms": 3812,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 91c651d7-34c9-478b-b602-a17a046cf7f2",
-    "2. open /dashboard/marketing/influencers/91c651d7-34c9-478b-b602-a17a046cf7f2",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 4cc5324f-706d-4b08-b16e-0a03c70a1773",
+    "2. open /dashboard/marketing/influencers/4cc5324f-706d-4b08-b16e-0a03c70a1773",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/91c651d7-34c9-478b-b602-a17a046cf7f2/links contains \"6839575a-1366-4a32-b725-bc480efea05f\""
+    "8. backend readback GET /api/v1/marketing/influencers/4cc5324f-706d-4b08-b16e-0a03c70a1773/links contains \"3ca0a5ff-37c9-4b13-a092-ff3eb4ffc48b\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -150,13 +118,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/91c651d7-34c9-478b-b602-a17a046cf7f2/links",
-    "contains": "6839575a-1366-4a32-b725-bc480efea05f",
+    "url": "/api/v1/marketing/influencers/4cc5324f-706d-4b08-b16e-0a03c70a1773/links",
+    "contains": "3ca0a5ff-37c9-4b13-a092-ff3eb4ffc48b",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_brand_manager/desktop-tr-before.jpg",
-    "after": "shots/VO-IL_brand_manager/desktop-tr-after.jpg"
+    "before": "shots/VO-IL_brand_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-IL_brand_manager/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -165,15 +133,15 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 3537,
+   "ms": 2341,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9oy99lw",
-    "3. fill \"Campaign name\" = M52 9oy99lw POVU studio campaign",
-    "4. fill \"Start date\" = 2648-07-01",
-    "5. fill \"End date\" = 2648-07-28",
+    "2. fill \"Campaign code\" = M52-STU-nk5oaks",
+    "3. fill \"Campaign name\" = M52 nk5oaks POVU studio campaign",
+    "4. fill \"Start date\" = 2880-09-01",
+    "5. fill \"End date\" = 2880-09-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/a5d85062-b8b2-432e-ab0a-c4643764db75 contains \"M52-STU-9oy99lw\""
+    "7. backend readback GET /api/v1/marketing/campaigns/f68ee8f3-2537-41dd-bba3-3f9581a84788 contains \"M52-STU-nk5oaks\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -181,8 +149,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/a5d85062-b8b2-432e-ab0a-c4643764db75",
-    "contains": "M52-STU-9oy99lw",
+    "url": "/api/v1/marketing/campaigns/f68ee8f3-2537-41dd-bba3-3f9581a84788",
+    "contains": "M52-STU-nk5oaks",
     "bytes": 533
    },
    "shots": {
@@ -191,21 +159,21 @@
    },
    "notes": []
   },
-  "VO-IL@brand_manager|mobile.en": {
+  "VO-IL@brand_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3615,
+   "ms": 3195,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id dba95187-fbe4-4094-87f1-bff4ed31a7aa",
-    "2. open /dashboard/marketing/influencers/dba95187-fbe4-4094-87f1-bff4ed31a7aa",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 455ec0a9-560d-43a0-b823-ff6be391fe46",
+    "2. open /dashboard/marketing/influencers/455ec0a9-560d-43a0-b823-ff6be391fe46",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/dba95187-fbe4-4094-87f1-bff4ed31a7aa/links contains \"760624e5-7ac4-4de4-902e-bcdfba58e39c\""
+    "8. backend readback GET /api/v1/marketing/influencers/455ec0a9-560d-43a0-b823-ff6be391fe46/links contains \"5f6bc798-ac0c-405f-83c9-d45f6d725a25\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -213,13 +181,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/dba95187-fbe4-4094-87f1-bff4ed31a7aa/links",
-    "contains": "760624e5-7ac4-4de4-902e-bcdfba58e39c",
+    "url": "/api/v1/marketing/influencers/455ec0a9-560d-43a0-b823-ff6be391fe46/links",
+    "contains": "5f6bc798-ac0c-405f-83c9-d45f6d725a25",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_brand_manager/mobile-en-before.jpg",
-    "after": "shots/VO-IL_brand_manager/mobile-en-after.jpg"
+    "before": "shots/VO-IL_brand_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-IL_brand_manager/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -228,15 +196,15 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2765,
+   "ms": 2280,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9p2oy3w",
-    "3. fill \"Campaign name\" = M52 9p2oy3w POVU studio campaign",
-    "4. fill \"Start date\" = 2304-08-01",
-    "5. fill \"End date\" = 2304-08-28",
+    "2. fill \"Campaign code\" = M52-STU-nkd7m6r",
+    "3. fill \"Campaign name\" = M52 nkd7m6r POVU studio campaign",
+    "4. fill \"Start date\" = 2503-05-01",
+    "5. fill \"End date\" = 2503-05-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/0e373985-bf2f-48bd-8da6-27d817d207e0 contains \"M52-STU-9p2oy3w\""
+    "7. backend readback GET /api/v1/marketing/campaigns/e70a8925-2435-4b16-ad96-8da1d80155b9 contains \"M52-STU-nkd7m6r\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -244,8 +212,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/0e373985-bf2f-48bd-8da6-27d817d207e0",
-    "contains": "M52-STU-9p2oy3w",
+    "url": "/api/v1/marketing/campaigns/e70a8925-2435-4b16-ad96-8da1d80155b9",
+    "contains": "M52-STU-nkd7m6r",
     "bytes": 533
    },
    "shots": {
@@ -254,21 +222,21 @@
    },
    "notes": []
   },
-  "VO-IL@brand_manager|mobile.sw": {
+  "VO-IL@brand_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3409,
+   "ms": 2990,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ab7bd6cc-e47c-492a-8ca1-427ff6b528ee",
-    "2. open /dashboard/marketing/influencers/ab7bd6cc-e47c-492a-8ca1-427ff6b528ee",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 3503c0c8-b714-45d3-8c06-fd256d8612c5",
+    "2. open /dashboard/marketing/influencers/3503c0c8-b714-45d3-8c06-fd256d8612c5",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/ab7bd6cc-e47c-492a-8ca1-427ff6b528ee/links contains \"4f2aebbb-01cf-46e7-a14b-035b0428d1f3\""
+    "8. backend readback GET /api/v1/marketing/influencers/3503c0c8-b714-45d3-8c06-fd256d8612c5/links contains \"7616be10-cf3b-4e14-9294-c22fb791ec4c\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -276,13 +244,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/ab7bd6cc-e47c-492a-8ca1-427ff6b528ee/links",
-    "contains": "4f2aebbb-01cf-46e7-a14b-035b0428d1f3",
+    "url": "/api/v1/marketing/influencers/3503c0c8-b714-45d3-8c06-fd256d8612c5/links",
+    "contains": "7616be10-cf3b-4e14-9294-c22fb791ec4c",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_brand_manager/mobile-sw-before.jpg",
-    "after": "shots/VO-IL_brand_manager/mobile-sw-after.jpg"
+    "before": "shots/VO-IL_brand_manager/mobile-en-before.jpg",
+    "after": "shots/VO-IL_brand_manager/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -291,15 +259,15 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 3429,
+   "ms": 2312,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9p6gcdb",
-    "3. fill \"Campaign name\" = M52 9p6gcdb POVU studio campaign",
-    "4. fill \"Start date\" = 2547-08-01",
-    "5. fill \"End date\" = 2547-08-28",
+    "2. fill \"Campaign code\" = M52-STU-nkkic6q",
+    "3. fill \"Campaign name\" = M52 nkkic6q POVU studio campaign",
+    "4. fill \"Start date\" = 2470-03-01",
+    "5. fill \"End date\" = 2470-03-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/a431f2fd-2052-48e1-a86c-3ec5d883953e contains \"M52-STU-9p6gcdb\""
+    "7. backend readback GET /api/v1/marketing/campaigns/e982ef14-9287-442b-b08e-976863f0386e contains \"M52-STU-nkkic6q\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -307,8 +275,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/a431f2fd-2052-48e1-a86c-3ec5d883953e",
-    "contains": "M52-STU-9p6gcdb",
+    "url": "/api/v1/marketing/campaigns/e982ef14-9287-442b-b08e-976863f0386e",
+    "contains": "M52-STU-nkkic6q",
     "bytes": 533
    },
    "shots": {
@@ -317,21 +285,21 @@
    },
    "notes": []
   },
-  "VO-IL@brand_manager|mobile.tr": {
+  "VO-IL@brand_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "brand_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3636,
+   "ms": 3131,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id f45f991d-b27e-4455-9e07-dd6a95d3053a",
-    "2. open /dashboard/marketing/influencers/f45f991d-b27e-4455-9e07-dd6a95d3053a",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 2ade5a11-cfd0-46a4-ae34-8b1ca9181a4d",
+    "2. open /dashboard/marketing/influencers/2ade5a11-cfd0-46a4-ae34-8b1ca9181a4d",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/f45f991d-b27e-4455-9e07-dd6a95d3053a/links contains \"8c1d6a4c-c077-49f2-9e9b-ed948232716d\""
+    "8. backend readback GET /api/v1/marketing/influencers/2ade5a11-cfd0-46a4-ae34-8b1ca9181a4d/links contains \"bc9122a1-e57d-417a-877c-7333f9e8371d\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -339,13 +307,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/f45f991d-b27e-4455-9e07-dd6a95d3053a/links",
-    "contains": "8c1d6a4c-c077-49f2-9e9b-ed948232716d",
+    "url": "/api/v1/marketing/influencers/2ade5a11-cfd0-46a4-ae34-8b1ca9181a4d/links",
+    "contains": "bc9122a1-e57d-417a-877c-7333f9e8371d",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_brand_manager/mobile-tr-before.jpg",
-    "after": "shots/VO-IL_brand_manager/mobile-tr-after.jpg"
+    "before": "shots/VO-IL_brand_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-IL_brand_manager/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -354,15 +322,15 @@
    "reason": "",
    "persona": "brand_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2762,
+   "ms": 2322,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9patf7j",
-    "3. fill \"Campaign name\" = M52 9patf7j POVU studio campaign",
-    "4. fill \"Start date\" = 2419-01-01",
-    "5. fill \"End date\" = 2419-01-28",
+    "2. fill \"Campaign code\" = M52-STU-nkrxwll",
+    "3. fill \"Campaign name\" = M52 nkrxwll POVU studio campaign",
+    "4. fill \"Start date\" = 2877-07-01",
+    "5. fill \"End date\" = 2877-07-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/10015368-aa3c-4ae2-ae57-45e5aae6fa50 contains \"M52-STU-9patf7j\""
+    "7. backend readback GET /api/v1/marketing/campaigns/7975970d-5b8b-483c-b921-8c785c77f4d5 contains \"M52-STU-nkrxwll\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -370,8 +338,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/10015368-aa3c-4ae2-ae57-45e5aae6fa50",
-    "contains": "M52-STU-9patf7j",
+    "url": "/api/v1/marketing/campaigns/7975970d-5b8b-483c-b921-8c785c77f4d5",
+    "contains": "M52-STU-nkrxwll",
     "bytes": 533
    },
    "shots": {
@@ -380,20 +348,108 @@
    },
    "notes": []
   },
+  "VO-IL@brand_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "brand_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3164,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 03ad689e-b794-42b5-9b50-1e6ccc85162e",
+    "2. open /dashboard/marketing/influencers/03ad689e-b794-42b5-9b50-1e6ccc85162e",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/03ad689e-b794-42b5-9b50-1e6ccc85162e/links contains \"202f9940-637e-4e26-85e6-7e00f929ab91\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/03ad689e-b794-42b5-9b50-1e6ccc85162e/links",
+    "contains": "202f9940-637e-4e26-85e6-7e00f929ab91",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_brand_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-IL_brand_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SC@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Campaign created in the campaign studio",
+   "ms": 1993,
+   "click_log": [
+    "1. open /dashboard/marketing?tab=studio",
+    "2. fill \"Campaign code\" = M52-STU-mnbsgyb",
+    "3. fill \"Campaign name\" = M52 mnbsgyb POVU studio campaign",
+    "4. fill \"Start date\" = 2855-04-01",
+    "5. fill \"End date\" = 2855-04-28",
+    "6. click \"Create campaign\"",
+    "7. backend readback GET /api/v1/marketing/campaigns/676ed793-3954-4e28-bc28-479b8f8e64b4 contains \"M52-STU-mnbsgyb\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/campaigns"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/campaigns/676ed793-3954-4e28-bc28-479b8f8e64b4",
+    "contains": "M52-STU-mnbsgyb",
+    "bytes": 533
+   },
+   "shots": {
+    "before": "shots/VO-SC_cmo/desktop-en-before.jpg",
+    "after": "shots/VO-SC_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SA@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Campaign approved in the campaign studio",
+   "ms": 2499,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id b8837251-547a-452e-81fc-00db80fd28df",
+    "2. open /dashboard/marketing?tab=studio",
+    "3. select \"Campaign\" = M52-STA-mnfa7jo · M52 mnfa7jo POVU campaign to approve",
+    "4. click \"Approve campaign\"",
+    "5. API GET /api/v1/marketing/campaigns/b8837251-547a-452e-81fc-00db80fd28df -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/campaigns/b8837251-547a-452e-81fc-00db80fd28df/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SA_cmo/desktop-en-before.jpg",
+    "after": "shots/VO-SA_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-TS@cmo|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "ms": 2237,
+   "ms": 9877,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id a517a2d0-a994-4304-bc59-f6be6d8797e5",
-    "2. open /dashboard/marketing/trade-spend/a517a2d0-a994-4304-bc59-f6be6d8797e5",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 8140f9d6-838b-4303-9e1c-c2c2d3c3693d",
+    "2. open /dashboard/marketing/trade-spend/8140f9d6-838b-4303-9e1c-c2c2d3c3693d",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/a517a2d0-a994-4304-bc59-f6be6d8797e5 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/8140f9d6-838b-4303-9e1c-c2c2d3c3693d -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/a517a2d0-a994-4304-bc59-f6be6d8797e5/approve"
+    "200 POST /api/v1/marketing/trade-spend/8140f9d6-838b-4303-9e1c-c2c2d3c3693d/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -409,15 +465,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "ms": 1733,
+   "ms": 1745,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id c6f15d01-5ac4-48b5-8e6a-5e54c04f6376",
-    "2. open /dashboard/marketing/brand-spend/c6f15d01-5ac4-48b5-8e6a-5e54c04f6376",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id e048377c-de25-40f4-8764-6dc86a4e2612",
+    "2. open /dashboard/marketing/brand-spend/e048377c-de25-40f4-8764-6dc86a4e2612",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/c6f15d01-5ac4-48b5-8e6a-5e54c04f6376 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/e048377c-de25-40f4-8764-6dc86a4e2612 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/c6f15d01-5ac4-48b5-8e6a-5e54c04f6376/approve"
+    "200 POST /api/v1/marketing/brand-spend/e048377c-de25-40f4-8764-6dc86a4e2612/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -433,16 +489,16 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3248,
+   "ms": 3016,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id abde66d3-b70a-4f21-8a35-3ee8502bdf8d",
-    "2. open /dashboard/marketing/influencers/abde66d3-b70a-4f21-8a35-3ee8502bdf8d",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 722d453a-b451-4e3c-a3f8-ac0fe1f2cd2b",
+    "2. open /dashboard/marketing/influencers/722d453a-b451-4e3c-a3f8-ac0fe1f2cd2b",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/abde66d3-b70a-4f21-8a35-3ee8502bdf8d/links contains \"a4899fdc-c5ff-499b-9d11-56c53eaa787a\""
+    "8. backend readback GET /api/v1/marketing/influencers/722d453a-b451-4e3c-a3f8-ac0fe1f2cd2b/links contains \"344fc8ce-0a7d-4fa6-beba-24bfec55abaf\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -450,8 +506,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/abde66d3-b70a-4f21-8a35-3ee8502bdf8d/links",
-    "contains": "a4899fdc-c5ff-499b-9d11-56c53eaa787a",
+    "url": "/api/v1/marketing/influencers/722d453a-b451-4e3c-a3f8-ac0fe1f2cd2b/links",
+    "contains": "344fc8ce-0a7d-4fa6-beba-24bfec55abaf",
     "bytes": 407
    },
    "shots": {
@@ -460,20 +516,20 @@
    },
    "notes": []
   },
-  "VO-SC@cmo|desktop.en": {
+  "VO-SC@cmo|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2694,
+   "ms": 1960,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9mvjoua",
-    "3. fill \"Campaign name\" = M52 9mvjoua POVU studio campaign",
-    "4. fill \"Start date\" = 2550-03-01",
-    "5. fill \"End date\" = 2550-03-28",
+    "2. fill \"Campaign code\" = M52-STU-mo7jxjp",
+    "3. fill \"Campaign name\" = M52 mo7jxjp POVU studio campaign",
+    "4. fill \"Start date\" = 2569-07-01",
+    "5. fill \"End date\" = 2569-07-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/973435d7-8148-4988-9680-cbe206671fd0 contains \"M52-STU-9mvjoua\""
+    "7. backend readback GET /api/v1/marketing/campaigns/03c7aaf6-8ff6-41c5-8cd8-de7e4de846ce contains \"M52-STU-mo7jxjp\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -481,38 +537,38 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/973435d7-8148-4988-9680-cbe206671fd0",
-    "contains": "M52-STU-9mvjoua",
+    "url": "/api/v1/marketing/campaigns/03c7aaf6-8ff6-41c5-8cd8-de7e4de846ce",
+    "contains": "M52-STU-mo7jxjp",
     "bytes": 533
    },
    "shots": {
-    "before": "shots/VO-SC_cmo/desktop-en-before.jpg",
-    "after": "shots/VO-SC_cmo/desktop-en-after.jpg"
+    "before": "shots/VO-SC_cmo/desktop-sw-before.jpg",
+    "after": "shots/VO-SC_cmo/desktop-sw-after.jpg"
    },
    "notes": []
   },
-  "VO-SA@cmo|desktop.en": {
+  "VO-SA@cmo|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign approved in the campaign studio",
-   "ms": 3732,
+   "ms": 2725,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id c54f80be-a922-4ab4-9d8a-36a1eb69a35b",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id a30963ba-c3bc-4da3-a429-5a5a3148c4ec",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9mzog0g · M52 9mzog0g POVU campaign to approve",
+    "3. select \"Campaign\" = M52-STA-mob2c73 · M52 mob2c73 POVU campaign to approve",
     "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/c54f80be-a922-4ab4-9d8a-36a1eb69a35b -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/marketing/campaigns/a30963ba-c3bc-4da3-a429-5a5a3148c4ec -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/campaigns/c54f80be-a922-4ab4-9d8a-36a1eb69a35b/approve"
+    "200 POST /api/v1/marketing/campaigns/a30963ba-c3bc-4da3-a429-5a5a3148c4ec/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
-    "before": "shots/VO-SA_cmo/desktop-en-before.jpg",
-    "after": "shots/VO-SA_cmo/desktop-en-after.jpg"
+    "before": "shots/VO-SA_cmo/desktop-sw-before.jpg",
+    "after": "shots/VO-SA_cmo/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -521,15 +577,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "ms": 3027,
+   "ms": 8904,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 7cab7535-ba53-462b-b2c9-47f5bd2a7c76",
-    "2. open /dashboard/marketing/trade-spend/7cab7535-ba53-462b-b2c9-47f5bd2a7c76",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts a59a6afb-3115-4b16-a527-1f96baecf729",
+    "2. open /dashboard/marketing/trade-spend/a59a6afb-3115-4b16-a527-1f96baecf729",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/7cab7535-ba53-462b-b2c9-47f5bd2a7c76 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/a59a6afb-3115-4b16-a527-1f96baecf729 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/7cab7535-ba53-462b-b2c9-47f5bd2a7c76/approve"
+    "200 POST /api/v1/marketing/trade-spend/a59a6afb-3115-4b16-a527-1f96baecf729/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -545,15 +601,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "ms": 1816,
+   "ms": 1896,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 39805272-4859-4ef0-8a02-778149d38aee",
-    "2. open /dashboard/marketing/brand-spend/39805272-4859-4ef0-8a02-778149d38aee",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 616f9b52-e2a3-4e1f-b5ac-514dcf900781",
+    "2. open /dashboard/marketing/brand-spend/616f9b52-e2a3-4e1f-b5ac-514dcf900781",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/39805272-4859-4ef0-8a02-778149d38aee -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/616f9b52-e2a3-4e1f-b5ac-514dcf900781 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/39805272-4859-4ef0-8a02-778149d38aee/approve"
+    "200 POST /api/v1/marketing/brand-spend/616f9b52-e2a3-4e1f-b5ac-514dcf900781/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -569,16 +625,16 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3202,
+   "ms": 3025,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3",
-    "2. open /dashboard/marketing/influencers/c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id c7cdfaaf-e93b-4c0b-a1cd-bde3a4dde4a6",
+    "2. open /dashboard/marketing/influencers/c7cdfaaf-e93b-4c0b-a1cd-bde3a4dde4a6",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3/links contains \"4920200c-1baf-455b-8ad5-44dfe572a81f\""
+    "8. backend readback GET /api/v1/marketing/influencers/c7cdfaaf-e93b-4c0b-a1cd-bde3a4dde4a6/links contains \"f6de0a39-e742-4fc9-89a1-b6192311c4c8\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -586,8 +642,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/c22a9c31-1ac6-4cb0-8e7d-4e983958b8b3/links",
-    "contains": "4920200c-1baf-455b-8ad5-44dfe572a81f",
+    "url": "/api/v1/marketing/influencers/c7cdfaaf-e93b-4c0b-a1cd-bde3a4dde4a6/links",
+    "contains": "f6de0a39-e742-4fc9-89a1-b6192311c4c8",
     "bytes": 407
    },
    "shots": {
@@ -596,20 +652,20 @@
    },
    "notes": []
   },
-  "VO-SC@cmo|desktop.sw": {
+  "VO-SC@cmo|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2742,
+   "ms": 2709,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9n4pqsn",
-    "3. fill \"Campaign name\" = M52 9n4pqsn POVU studio campaign",
-    "4. fill \"Start date\" = 2363-04-01",
-    "5. fill \"End date\" = 2363-04-28",
+    "2. fill \"Campaign code\" = M52-STU-mp33u1i",
+    "3. fill \"Campaign name\" = M52 mp33u1i POVU studio campaign",
+    "4. fill \"Start date\" = 2442-01-01",
+    "5. fill \"End date\" = 2442-01-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/829f76e1-2147-4589-9f86-8a9e45092ad2 contains \"M52-STU-9n4pqsn\""
+    "7. backend readback GET /api/v1/marketing/campaigns/c7b33b34-b50f-4d02-a15c-a292c48b8d17 contains \"M52-STU-mp33u1i\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -617,38 +673,38 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/829f76e1-2147-4589-9f86-8a9e45092ad2",
-    "contains": "M52-STU-9n4pqsn",
+    "url": "/api/v1/marketing/campaigns/c7b33b34-b50f-4d02-a15c-a292c48b8d17",
+    "contains": "M52-STU-mp33u1i",
     "bytes": 533
    },
    "shots": {
-    "before": "shots/VO-SC_cmo/desktop-sw-before.jpg",
-    "after": "shots/VO-SC_cmo/desktop-sw-after.jpg"
+    "before": "shots/VO-SC_cmo/desktop-tr-before.jpg",
+    "after": "shots/VO-SC_cmo/desktop-tr-after.jpg"
    },
    "notes": []
   },
-  "VO-SA@cmo|desktop.sw": {
+  "VO-SA@cmo|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign approved in the campaign studio",
-   "ms": 3582,
+   "ms": 2580,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id fd0fcf8d-659b-417e-b45e-54dfabe8ee02",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id aecd7203-e167-4ccb-97ca-7ad1bdeac81e",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9n8ytpj · M52 9n8ytpj POVU campaign to approve",
+    "3. select \"Campaign\" = M52-STA-mp76mo7 · M52 mp76mo7 POVU campaign to approve",
     "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/fd0fcf8d-659b-417e-b45e-54dfabe8ee02 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/marketing/campaigns/aecd7203-e167-4ccb-97ca-7ad1bdeac81e -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/campaigns/fd0fcf8d-659b-417e-b45e-54dfabe8ee02/approve"
+    "200 POST /api/v1/marketing/campaigns/aecd7203-e167-4ccb-97ca-7ad1bdeac81e/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
-    "before": "shots/VO-SA_cmo/desktop-sw-before.jpg",
-    "after": "shots/VO-SA_cmo/desktop-sw-after.jpg"
+    "before": "shots/VO-SA_cmo/desktop-tr-before.jpg",
+    "after": "shots/VO-SA_cmo/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -657,15 +713,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "ms": 2160,
+   "ms": 8629,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 6b31942c-f7a4-4681-90ff-5cc6dc06bb5e",
-    "2. open /dashboard/marketing/trade-spend/6b31942c-f7a4-4681-90ff-5cc6dc06bb5e",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 8e232331-e4f0-4126-894c-6c617674ea90",
+    "2. open /dashboard/marketing/trade-spend/8e232331-e4f0-4126-894c-6c617674ea90",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/6b31942c-f7a4-4681-90ff-5cc6dc06bb5e -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/8e232331-e4f0-4126-894c-6c617674ea90 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/6b31942c-f7a4-4681-90ff-5cc6dc06bb5e/approve"
+    "200 POST /api/v1/marketing/trade-spend/8e232331-e4f0-4126-894c-6c617674ea90/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -681,15 +737,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "ms": 1844,
+   "ms": 1736,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1",
-    "2. open /dashboard/marketing/brand-spend/6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 82007f8e-55f9-4c88-82b2-27402798b91b",
+    "2. open /dashboard/marketing/brand-spend/82007f8e-55f9-4c88-82b2-27402798b91b",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/82007f8e-55f9-4c88-82b2-27402798b91b -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/6c6c9c0c-b7d9-40b0-b9e2-6806cf16ddb1/approve"
+    "200 POST /api/v1/marketing/brand-spend/82007f8e-55f9-4c88-82b2-27402798b91b/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -705,16 +761,16 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 2961,
+   "ms": 3008,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ad7185f5-d2a0-40fd-a20c-138d9002603f",
-    "2. open /dashboard/marketing/influencers/ad7185f5-d2a0-40fd-a20c-138d9002603f",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 42a1b574-cd54-474c-9d2d-7f83e4dd54ff",
+    "2. open /dashboard/marketing/influencers/42a1b574-cd54-474c-9d2d-7f83e4dd54ff",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/ad7185f5-d2a0-40fd-a20c-138d9002603f/links contains \"63463eb2-51f4-4d8e-8cf9-b33277b4778a\""
+    "8. backend readback GET /api/v1/marketing/influencers/42a1b574-cd54-474c-9d2d-7f83e4dd54ff/links contains \"45dead6d-01eb-4f54-bad8-121ad34040c7\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -722,8 +778,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/ad7185f5-d2a0-40fd-a20c-138d9002603f/links",
-    "contains": "63463eb2-51f4-4d8e-8cf9-b33277b4778a",
+    "url": "/api/v1/marketing/influencers/42a1b574-cd54-474c-9d2d-7f83e4dd54ff/links",
+    "contains": "45dead6d-01eb-4f54-bad8-121ad34040c7",
     "bytes": 407
    },
    "shots": {
@@ -732,20 +788,20 @@
    },
    "notes": []
   },
-  "VO-SC@cmo|desktop.tr": {
+  "VO-SC@cmo|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2947,
+   "ms": 1895,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9ndww8s",
-    "3. fill \"Campaign name\" = M52 9ndww8s POVU studio campaign",
-    "4. fill \"Start date\" = 2160-09-01",
-    "5. fill \"End date\" = 2160-09-28",
+    "2. fill \"Campaign code\" = M52-STU-mpx003a",
+    "3. fill \"Campaign name\" = M52 mpx003a POVU studio campaign",
+    "4. fill \"Start date\" = 2538-03-01",
+    "5. fill \"End date\" = 2538-03-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/af7931e7-afe2-4263-a5ba-678c63268aa7 contains \"M52-STU-9ndww8s\""
+    "7. backend readback GET /api/v1/marketing/campaigns/9ab6f8c8-8a11-4235-ad87-f82b88b8150f contains \"M52-STU-mpx003a\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -753,38 +809,38 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/af7931e7-afe2-4263-a5ba-678c63268aa7",
-    "contains": "M52-STU-9ndww8s",
+    "url": "/api/v1/marketing/campaigns/9ab6f8c8-8a11-4235-ad87-f82b88b8150f",
+    "contains": "M52-STU-mpx003a",
     "bytes": 533
    },
    "shots": {
-    "before": "shots/VO-SC_cmo/desktop-tr-before.jpg",
-    "after": "shots/VO-SC_cmo/desktop-tr-after.jpg"
+    "before": "shots/VO-SC_cmo/mobile-en-before.jpg",
+    "after": "shots/VO-SC_cmo/mobile-en-after.jpg"
    },
    "notes": []
   },
-  "VO-SA@cmo|desktop.tr": {
+  "VO-SA@cmo|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign approved in the campaign studio",
-   "ms": 3703,
+   "ms": 2368,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 1551cd9d-eafc-4ff5-8738-bdaa6984e03f",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 0cf22383-b730-4e4d-b2fc-d8dfb911df01",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9nihhmq · M52 9nihhmq POVU campaign to approve",
+    "3. select \"Campaign\" = M52-STA-mq0d1ry · M52 mq0d1ry POVU campaign to approve",
     "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/1551cd9d-eafc-4ff5-8738-bdaa6984e03f -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/marketing/campaigns/0cf22383-b730-4e4d-b2fc-d8dfb911df01 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/campaigns/1551cd9d-eafc-4ff5-8738-bdaa6984e03f/approve"
+    "200 POST /api/v1/marketing/campaigns/0cf22383-b730-4e4d-b2fc-d8dfb911df01/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
-    "before": "shots/VO-SA_cmo/desktop-tr-before.jpg",
-    "after": "shots/VO-SA_cmo/desktop-tr-after.jpg"
+    "before": "shots/VO-SA_cmo/mobile-en-before.jpg",
+    "after": "shots/VO-SA_cmo/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -793,15 +849,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "ms": 2112,
+   "ms": 8154,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id abcca70a-049b-4e96-b498-ca30c0fa9c7d",
-    "2. open /dashboard/marketing/trade-spend/abcca70a-049b-4e96-b498-ca30c0fa9c7d",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts e1440fc1-5729-4bb7-bdd3-712431e7570c",
+    "2. open /dashboard/marketing/trade-spend/e1440fc1-5729-4bb7-bdd3-712431e7570c",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/abcca70a-049b-4e96-b498-ca30c0fa9c7d -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/e1440fc1-5729-4bb7-bdd3-712431e7570c -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/abcca70a-049b-4e96-b498-ca30c0fa9c7d/approve"
+    "200 POST /api/v1/marketing/trade-spend/e1440fc1-5729-4bb7-bdd3-712431e7570c/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -817,15 +873,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "ms": 1783,
+   "ms": 1698,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 8ba31f8e-530f-4760-b811-ee81a136278a",
-    "2. open /dashboard/marketing/brand-spend/8ba31f8e-530f-4760-b811-ee81a136278a",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 44747e84-3d80-4893-a08f-919c1adcb58c",
+    "2. open /dashboard/marketing/brand-spend/44747e84-3d80-4893-a08f-919c1adcb58c",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/8ba31f8e-530f-4760-b811-ee81a136278a -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/44747e84-3d80-4893-a08f-919c1adcb58c -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/8ba31f8e-530f-4760-b811-ee81a136278a/approve"
+    "200 POST /api/v1/marketing/brand-spend/44747e84-3d80-4893-a08f-919c1adcb58c/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -841,16 +897,16 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 2934,
+   "ms": 2886,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24",
-    "2. open /dashboard/marketing/influencers/08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 121ff616-b2eb-4e8d-9312-992373626c11",
+    "2. open /dashboard/marketing/influencers/121ff616-b2eb-4e8d-9312-992373626c11",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24/links contains \"0f316051-d7e7-4a7c-9f14-a7eb9bc0cced\""
+    "8. backend readback GET /api/v1/marketing/influencers/121ff616-b2eb-4e8d-9312-992373626c11/links contains \"da8439c6-76ef-41bf-9e3c-78d4c87e1bde\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -858,8 +914,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/08e5d0eb-9dae-4f65-9d54-6f1dcf48bf24/links",
-    "contains": "0f316051-d7e7-4a7c-9f14-a7eb9bc0cced",
+    "url": "/api/v1/marketing/influencers/121ff616-b2eb-4e8d-9312-992373626c11/links",
+    "contains": "da8439c6-76ef-41bf-9e3c-78d4c87e1bde",
     "bytes": 407
    },
    "shots": {
@@ -868,20 +924,20 @@
    },
    "notes": []
   },
-  "VO-SC@cmo|mobile.en": {
+  "VO-SC@cmo|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign created in the campaign studio",
-   "ms": 3155,
+   "ms": 1898,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9nnm36f",
-    "3. fill \"Campaign name\" = M52 9nnm36f POVU studio campaign",
-    "4. fill \"Start date\" = 2891-09-01",
-    "5. fill \"End date\" = 2891-09-28",
+    "2. fill \"Campaign code\" = M52-STU-mqqeb4t",
+    "3. fill \"Campaign name\" = M52 mqqeb4t POVU studio campaign",
+    "4. fill \"Start date\" = 2897-07-01",
+    "5. fill \"End date\" = 2897-07-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/1189e84e-350c-4723-94b0-c06704bb8b3b contains \"M52-STU-9nnm36f\""
+    "7. backend readback GET /api/v1/marketing/campaigns/a000f41c-b3dc-435d-8dde-1abf4fbc8e30 contains \"M52-STU-mqqeb4t\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -889,38 +945,38 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/1189e84e-350c-4723-94b0-c06704bb8b3b",
-    "contains": "M52-STU-9nnm36f",
+    "url": "/api/v1/marketing/campaigns/a000f41c-b3dc-435d-8dde-1abf4fbc8e30",
+    "contains": "M52-STU-mqqeb4t",
     "bytes": 533
    },
    "shots": {
-    "before": "shots/VO-SC_cmo/mobile-en-before.jpg",
-    "after": "shots/VO-SC_cmo/mobile-en-after.jpg"
+    "before": "shots/VO-SC_cmo/mobile-sw-before.jpg",
+    "after": "shots/VO-SC_cmo/mobile-sw-after.jpg"
    },
    "notes": []
   },
-  "VO-SA@cmo|mobile.en": {
+  "VO-SA@cmo|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign approved in the campaign studio",
-   "ms": 3963,
+   "ms": 2665,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 148aca6c-5e7d-447c-b289-a52bbd0742f3",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 347abde2-b59f-4147-bcde-f3b4f0ef9c04",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9nsh63n · M52 9nsh63n POVU campaign to approve",
+    "3. select \"Campaign\" = M52-STA-mqttewc · M52 mqttewc POVU campaign to approve",
     "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/148aca6c-5e7d-447c-b289-a52bbd0742f3 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/marketing/campaigns/347abde2-b59f-4147-bcde-f3b4f0ef9c04 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/campaigns/148aca6c-5e7d-447c-b289-a52bbd0742f3/approve"
+    "200 POST /api/v1/marketing/campaigns/347abde2-b59f-4147-bcde-f3b4f0ef9c04/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
-    "before": "shots/VO-SA_cmo/mobile-en-before.jpg",
-    "after": "shots/VO-SA_cmo/mobile-en-after.jpg"
+    "before": "shots/VO-SA_cmo/mobile-sw-before.jpg",
+    "after": "shots/VO-SA_cmo/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -929,15 +985,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "ms": 2182,
+   "ms": 8563,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 147ebf60-69a8-452e-b1ea-428fd1c76438",
-    "2. open /dashboard/marketing/trade-spend/147ebf60-69a8-452e-b1ea-428fd1c76438",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 5de8902c-d411-4bf8-ac9c-d951e2e6cf5f",
+    "2. open /dashboard/marketing/trade-spend/5de8902c-d411-4bf8-ac9c-d951e2e6cf5f",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/147ebf60-69a8-452e-b1ea-428fd1c76438 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/5de8902c-d411-4bf8-ac9c-d951e2e6cf5f -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/147ebf60-69a8-452e-b1ea-428fd1c76438/approve"
+    "200 POST /api/v1/marketing/trade-spend/5de8902c-d411-4bf8-ac9c-d951e2e6cf5f/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -953,15 +1009,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "ms": 1841,
+   "ms": 1801,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 32de3a25-e638-49ac-a326-79574366787f",
-    "2. open /dashboard/marketing/brand-spend/32de3a25-e638-49ac-a326-79574366787f",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 07605879-2eda-4e84-b16c-d580bfffe429",
+    "2. open /dashboard/marketing/brand-spend/07605879-2eda-4e84-b16c-d580bfffe429",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/32de3a25-e638-49ac-a326-79574366787f -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/07605879-2eda-4e84-b16c-d580bfffe429 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/32de3a25-e638-49ac-a326-79574366787f/approve"
+    "200 POST /api/v1/marketing/brand-spend/07605879-2eda-4e84-b16c-d580bfffe429/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -977,16 +1033,16 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3072,
+   "ms": 3067,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id d4a52e83-db94-4087-874c-abc600794528",
-    "2. open /dashboard/marketing/influencers/d4a52e83-db94-4087-874c-abc600794528",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 944f32cf-7347-4a0d-b618-228d41af8953",
+    "2. open /dashboard/marketing/influencers/944f32cf-7347-4a0d-b618-228d41af8953",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/d4a52e83-db94-4087-874c-abc600794528/links contains \"cc4b2116-d0ed-4e5e-86bc-089d2828d1c5\""
+    "8. backend readback GET /api/v1/marketing/influencers/944f32cf-7347-4a0d-b618-228d41af8953/links contains \"05cef60b-4a7c-4640-9a47-a77792ca9edc\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -994,8 +1050,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/d4a52e83-db94-4087-874c-abc600794528/links",
-    "contains": "cc4b2116-d0ed-4e5e-86bc-089d2828d1c5",
+    "url": "/api/v1/marketing/influencers/944f32cf-7347-4a0d-b618-228d41af8953/links",
+    "contains": "05cef60b-4a7c-4640-9a47-a77792ca9edc",
     "bytes": 407
    },
    "shots": {
@@ -1004,20 +1060,20 @@
    },
    "notes": []
   },
-  "VO-SC@cmo|mobile.sw": {
+  "VO-SC@cmo|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign created in the campaign studio",
-   "ms": 3338,
+   "ms": 1895,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9ny0vz9",
-    "3. fill \"Campaign name\" = M52 9ny0vz9 POVU studio campaign",
-    "4. fill \"Start date\" = 2361-04-01",
-    "5. fill \"End date\" = 2361-04-28",
+    "2. fill \"Campaign code\" = M52-STU-mrl9ccs",
+    "3. fill \"Campaign name\" = M52 mrl9ccs POVU studio campaign",
+    "4. fill \"Start date\" = 2496-03-01",
+    "5. fill \"End date\" = 2496-03-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/b95c157a-d354-4de6-8ed7-a54735192478 contains \"M52-STU-9ny0vz9\""
+    "7. backend readback GET /api/v1/marketing/campaigns/4197cd0b-9a1e-4245-adc0-87eab7a86af6 contains \"M52-STU-mrl9ccs\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1025,38 +1081,38 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/b95c157a-d354-4de6-8ed7-a54735192478",
-    "contains": "M52-STU-9ny0vz9",
+    "url": "/api/v1/marketing/campaigns/4197cd0b-9a1e-4245-adc0-87eab7a86af6",
+    "contains": "M52-STU-mrl9ccs",
     "bytes": 533
    },
    "shots": {
-    "before": "shots/VO-SC_cmo/mobile-sw-before.jpg",
-    "after": "shots/VO-SC_cmo/mobile-sw-after.jpg"
+    "before": "shots/VO-SC_cmo/mobile-tr-before.jpg",
+    "after": "shots/VO-SC_cmo/mobile-tr-after.jpg"
    },
    "notes": []
   },
-  "VO-SA@cmo|mobile.sw": {
+  "VO-SA@cmo|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Campaign approved in the campaign studio",
-   "ms": 3717,
+   "ms": 2466,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 5227a423-1fba-46bc-8b26-f6d87ffee416",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 9241b6d8-b225-4adf-8bf4-f16c2c4a0b9d",
     "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9o2wn3v · M52 9o2wn3v POVU campaign to approve",
+    "3. select \"Campaign\" = M52-STA-mromfxr · M52 mromfxr POVU campaign to approve",
     "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/5227a423-1fba-46bc-8b26-f6d87ffee416 -> 200 contains \"APPROVED\""
+    "5. API GET /api/v1/marketing/campaigns/9241b6d8-b225-4adf-8bf4-f16c2c4a0b9d -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/campaigns/5227a423-1fba-46bc-8b26-f6d87ffee416/approve"
+    "200 POST /api/v1/marketing/campaigns/9241b6d8-b225-4adf-8bf4-f16c2c4a0b9d/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
-    "before": "shots/VO-SA_cmo/mobile-sw-before.jpg",
-    "after": "shots/VO-SA_cmo/mobile-sw-after.jpg"
+    "before": "shots/VO-SA_cmo/mobile-tr-before.jpg",
+    "after": "shots/VO-SA_cmo/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1065,15 +1121,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Trade spend approved on its page",
-   "ms": 1957,
+   "ms": 8853,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id d507c48a-e4a2-49a4-90be-d881fec11f15",
-    "2. open /dashboard/marketing/trade-spend/d507c48a-e4a2-49a4-90be-d881fec11f15",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 571d38e4-abfa-4730-9ba7-0953b6b37e2e",
+    "2. open /dashboard/marketing/trade-spend/571d38e4-abfa-4730-9ba7-0953b6b37e2e",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/d507c48a-e4a2-49a4-90be-d881fec11f15 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/571d38e4-abfa-4730-9ba7-0953b6b37e2e -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/d507c48a-e4a2-49a4-90be-d881fec11f15/approve"
+    "200 POST /api/v1/marketing/trade-spend/571d38e4-abfa-4730-9ba7-0953b6b37e2e/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1089,15 +1145,15 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Brand spend approved on its page",
-   "ms": 1889,
+   "ms": 1790,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 91fba6bb-5f7f-401f-ab5f-48713f53e6a0",
-    "2. open /dashboard/marketing/brand-spend/91fba6bb-5f7f-401f-ab5f-48713f53e6a0",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 6880542c-c1e7-4446-9323-d8db0bac5463",
+    "2. open /dashboard/marketing/brand-spend/6880542c-c1e7-4446-9323-d8db0bac5463",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/91fba6bb-5f7f-401f-ab5f-48713f53e6a0 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/6880542c-c1e7-4446-9323-d8db0bac5463 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/91fba6bb-5f7f-401f-ab5f-48713f53e6a0/approve"
+    "200 POST /api/v1/marketing/brand-spend/6880542c-c1e7-4446-9323-d8db0bac5463/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1113,16 +1169,16 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3227,
+   "ms": 3018,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 132a6b91-3b34-4572-bbf8-4696c2b7f04a",
-    "2. open /dashboard/marketing/influencers/132a6b91-3b34-4572-bbf8-4696c2b7f04a",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id b53cf2b3-f544-4cb6-ab5e-e83a6e7d870d",
+    "2. open /dashboard/marketing/influencers/b53cf2b3-f544-4cb6-ab5e-e83a6e7d870d",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/132a6b91-3b34-4572-bbf8-4696c2b7f04a/links contains \"b09d7674-c09f-4d53-b448-c984c7df08cc\""
+    "8. backend readback GET /api/v1/marketing/influencers/b53cf2b3-f544-4cb6-ab5e-e83a6e7d870d/links contains \"d7e13b46-a0b1-4bac-a434-592ad58688a5\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1130,8 +1186,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/132a6b91-3b34-4572-bbf8-4696c2b7f04a/links",
-    "contains": "b09d7674-c09f-4d53-b448-c984c7df08cc",
+    "url": "/api/v1/marketing/influencers/b53cf2b3-f544-4cb6-ab5e-e83a6e7d870d/links",
+    "contains": "d7e13b46-a0b1-4bac-a434-592ad58688a5",
     "bytes": 407
    },
    "shots": {
@@ -1140,108 +1196,20 @@
    },
    "notes": []
   },
-  "VO-SC@cmo|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cmo",
-   "flow": "Campaign created in the campaign studio",
-   "ms": 3044,
-   "click_log": [
-    "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9o86a2t",
-    "3. fill \"Campaign name\" = M52 9o86a2t POVU studio campaign",
-    "4. fill \"Start date\" = 2873-01-01",
-    "5. fill \"End date\" = 2873-01-28",
-    "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/32138e7f-cf46-434c-985e-bb3607c51ecf contains \"M52-STU-9o86a2t\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/campaigns"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/campaigns/32138e7f-cf46-434c-985e-bb3607c51ecf",
-    "contains": "M52-STU-9o86a2t",
-    "bytes": 533
-   },
-   "shots": {
-    "before": "shots/VO-SC_cmo/mobile-tr-before.jpg",
-    "after": "shots/VO-SC_cmo/mobile-tr-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-SA@cmo|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "cmo",
-   "flow": "Campaign approved in the campaign studio",
-   "ms": 11385,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 39177a8b-1bb3-499f-ac4a-5c85ab168583",
-    "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9oe582l · M52 9oe582l POVU campaign to approve",
-    "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/39177a8b-1bb3-499f-ac4a-5c85ab168583 -> 200 contains \"APPROVED\""
-   ],
-   "xhr": [
-    "200 POST /api/v1/marketing/campaigns/39177a8b-1bb3-499f-ac4a-5c85ab168583/approve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/VO-SA_cmo/mobile-tr-before.jpg",
-    "after": "shots/VO-SA_cmo/mobile-tr-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-IL@digital_marketing_manager|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "digital_marketing_manager",
-   "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3626,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 1a8c82b4-653b-489b-9b59-30d4c9ff6deb",
-    "2. open /dashboard/marketing/influencers/1a8c82b4-653b-489b-9b59-30d4c9ff6deb",
-    "3. click \"Campaigns\"",
-    "4. click \"+ Link Campaign\"",
-    "5. type \"M52\" in \"Campaign\"",
-    "6. pick the first suggestion",
-    "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/1a8c82b4-653b-489b-9b59-30d4c9ff6deb/links contains \"0617e6e1-d55a-4a14-aabd-2441d8a7cdc6\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/influencer-links"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/influencers/1a8c82b4-653b-489b-9b59-30d4c9ff6deb/links",
-    "contains": "0617e6e1-d55a-4a14-aabd-2441d8a7cdc6",
-    "bytes": 407
-   },
-   "shots": {
-    "before": "shots/VO-IL_digital_marketing_manager/desktop-en-before.jpg",
-    "after": "shots/VO-IL_digital_marketing_manager/desktop-en-after.jpg"
-   },
-   "notes": []
-  },
   "VO-SC@digital_marketing_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2808,
+   "ms": 2387,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9pekidm",
-    "3. fill \"Campaign name\" = M52 9pekidm POVU studio campaign",
-    "4. fill \"Start date\" = 2686-07-01",
-    "5. fill \"End date\" = 2686-07-28",
+    "2. fill \"Campaign code\" = M52-STU-nkzkr4z",
+    "3. fill \"Campaign name\" = M52 nkzkr4z POVU studio campaign",
+    "4. fill \"Start date\" = 2199-05-01",
+    "5. fill \"End date\" = 2199-05-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/6ae9e1f7-f33d-4d2f-bcea-a35948c7da98 contains \"M52-STU-9pekidm\""
+    "7. backend readback GET /api/v1/marketing/campaigns/18039b07-edb9-4b00-a9f1-6fef26b21152 contains \"M52-STU-nkzkr4z\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1249,8 +1217,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/6ae9e1f7-f33d-4d2f-bcea-a35948c7da98",
-    "contains": "M52-STU-9pekidm",
+    "url": "/api/v1/marketing/campaigns/18039b07-edb9-4b00-a9f1-6fef26b21152",
+    "contains": "M52-STU-nkzkr4z",
     "bytes": 533
    },
    "shots": {
@@ -1259,21 +1227,21 @@
    },
    "notes": []
   },
-  "VO-IL@digital_marketing_manager|desktop.sw": {
+  "VO-IL@digital_marketing_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 4040,
+   "ms": 3148,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 41f6a6e1-cfc5-405b-b8c5-4337eb19253f",
-    "2. open /dashboard/marketing/influencers/41f6a6e1-cfc5-405b-b8c5-4337eb19253f",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id e52f8af2-f9dd-40a8-a9de-6c0a88362f70",
+    "2. open /dashboard/marketing/influencers/e52f8af2-f9dd-40a8-a9de-6c0a88362f70",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/41f6a6e1-cfc5-405b-b8c5-4337eb19253f/links contains \"68aed9c6-d6fd-4533-bba9-a6cb23c3e941\""
+    "8. backend readback GET /api/v1/marketing/influencers/e52f8af2-f9dd-40a8-a9de-6c0a88362f70/links contains \"dd93ae24-25b9-4e1a-82a9-4e91f7a20b20\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1281,13 +1249,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/41f6a6e1-cfc5-405b-b8c5-4337eb19253f/links",
-    "contains": "68aed9c6-d6fd-4533-bba9-a6cb23c3e941",
+    "url": "/api/v1/marketing/influencers/e52f8af2-f9dd-40a8-a9de-6c0a88362f70/links",
+    "contains": "dd93ae24-25b9-4e1a-82a9-4e91f7a20b20",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_digital_marketing_manager/desktop-sw-before.jpg",
-    "after": "shots/VO-IL_digital_marketing_manager/desktop-sw-after.jpg"
+    "before": "shots/VO-IL_digital_marketing_manager/desktop-en-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -1296,15 +1264,15 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2772,
+   "ms": 2322,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9pich5r",
-    "3. fill \"Campaign name\" = M52 9pich5r POVU studio campaign",
-    "4. fill \"Start date\" = 2323-05-01",
-    "5. fill \"End date\" = 2323-05-28",
+    "2. fill \"Campaign code\" = M52-STU-nl72vcx",
+    "3. fill \"Campaign name\" = M52 nl72vcx POVU studio campaign",
+    "4. fill \"Start date\" = 2389-02-01",
+    "5. fill \"End date\" = 2389-02-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/f180e4cd-b2b8-4ad3-a90f-352f8dfb4b35 contains \"M52-STU-9pich5r\""
+    "7. backend readback GET /api/v1/marketing/campaigns/2dee5060-b890-436d-b1c9-6d1affc1c8b4 contains \"M52-STU-nl72vcx\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1312,8 +1280,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/f180e4cd-b2b8-4ad3-a90f-352f8dfb4b35",
-    "contains": "M52-STU-9pich5r",
+    "url": "/api/v1/marketing/campaigns/2dee5060-b890-436d-b1c9-6d1affc1c8b4",
+    "contains": "M52-STU-nl72vcx",
     "bytes": 533
    },
    "shots": {
@@ -1322,21 +1290,21 @@
    },
    "notes": []
   },
-  "VO-IL@digital_marketing_manager|desktop.tr": {
+  "VO-IL@digital_marketing_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3621,
+   "ms": 3074,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id cd2308b9-332a-4b8b-8158-9d6b76edd731",
-    "2. open /dashboard/marketing/influencers/cd2308b9-332a-4b8b-8158-9d6b76edd731",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 7c2b1185-fd15-42b4-8412-e63644ed1bad",
+    "2. open /dashboard/marketing/influencers/7c2b1185-fd15-42b4-8412-e63644ed1bad",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/cd2308b9-332a-4b8b-8158-9d6b76edd731/links contains \"077661fd-25de-488e-ad12-a34f5a280084\""
+    "8. backend readback GET /api/v1/marketing/influencers/7c2b1185-fd15-42b4-8412-e63644ed1bad/links contains \"6b84e2bc-3f9c-43c2-8288-bf717d13beb4\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1344,13 +1312,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/cd2308b9-332a-4b8b-8158-9d6b76edd731/links",
-    "contains": "077661fd-25de-488e-ad12-a34f5a280084",
+    "url": "/api/v1/marketing/influencers/7c2b1185-fd15-42b4-8412-e63644ed1bad/links",
+    "contains": "6b84e2bc-3f9c-43c2-8288-bf717d13beb4",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_digital_marketing_manager/desktop-tr-before.jpg",
-    "after": "shots/VO-IL_digital_marketing_manager/desktop-tr-after.jpg"
+    "before": "shots/VO-IL_digital_marketing_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -1359,15 +1327,15 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2872,
+   "ms": 2313,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9plz3dr",
-    "3. fill \"Campaign name\" = M52 9plz3dr POVU studio campaign",
-    "4. fill \"Start date\" = 2803-02-01",
-    "5. fill \"End date\" = 2803-02-28",
+    "2. fill \"Campaign code\" = M52-STU-nlejm6v",
+    "3. fill \"Campaign name\" = M52 nlejm6v POVU studio campaign",
+    "4. fill \"Start date\" = 2571-03-01",
+    "5. fill \"End date\" = 2571-03-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/6149b6fc-39d5-4d90-bbb4-e110ac9f9f95 contains \"M52-STU-9plz3dr\""
+    "7. backend readback GET /api/v1/marketing/campaigns/7e0a92fb-7e51-4d0c-8035-a8e254d8765b contains \"M52-STU-nlejm6v\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1375,8 +1343,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/6149b6fc-39d5-4d90-bbb4-e110ac9f9f95",
-    "contains": "M52-STU-9plz3dr",
+    "url": "/api/v1/marketing/campaigns/7e0a92fb-7e51-4d0c-8035-a8e254d8765b",
+    "contains": "M52-STU-nlejm6v",
     "bytes": 533
    },
    "shots": {
@@ -1385,21 +1353,21 @@
    },
    "notes": []
   },
-  "VO-IL@digital_marketing_manager|mobile.en": {
+  "VO-IL@digital_marketing_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3929,
+   "ms": 3136,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 4f5d4bb2-534f-4980-812d-2207d07b980b",
-    "2. open /dashboard/marketing/influencers/4f5d4bb2-534f-4980-812d-2207d07b980b",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id f97017c4-c16e-401b-a838-10690519b1b3",
+    "2. open /dashboard/marketing/influencers/f97017c4-c16e-401b-a838-10690519b1b3",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/4f5d4bb2-534f-4980-812d-2207d07b980b/links contains \"1cdee03e-b46a-40a2-b6e9-fa26c76d8970\""
+    "8. backend readback GET /api/v1/marketing/influencers/f97017c4-c16e-401b-a838-10690519b1b3/links contains \"6676ba3e-7ff4-4850-a983-698dcef510aa\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1407,13 +1375,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/4f5d4bb2-534f-4980-812d-2207d07b980b/links",
-    "contains": "1cdee03e-b46a-40a2-b6e9-fa26c76d8970",
+    "url": "/api/v1/marketing/influencers/f97017c4-c16e-401b-a838-10690519b1b3/links",
+    "contains": "6676ba3e-7ff4-4850-a983-698dcef510aa",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_digital_marketing_manager/mobile-en-before.jpg",
-    "after": "shots/VO-IL_digital_marketing_manager/mobile-en-after.jpg"
+    "before": "shots/VO-IL_digital_marketing_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -1422,15 +1390,15 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2482,
+   "ms": 2252,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9ppqgcy",
-    "3. fill \"Campaign name\" = M52 9ppqgcy POVU studio campaign",
-    "4. fill \"Start date\" = 2182-01-01",
-    "5. fill \"End date\" = 2182-01-28",
+    "2. fill \"Campaign code\" = M52-STU-nllz034",
+    "3. fill \"Campaign name\" = M52 nllz034 POVU studio campaign",
+    "4. fill \"Start date\" = 2532-09-01",
+    "5. fill \"End date\" = 2532-09-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/295c5762-0fc4-469c-a8ba-eca083ddb12a contains \"M52-STU-9ppqgcy\""
+    "7. backend readback GET /api/v1/marketing/campaigns/d7150677-c33f-48fc-aa53-4e7d0eb6303c contains \"M52-STU-nllz034\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1438,8 +1406,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/295c5762-0fc4-469c-a8ba-eca083ddb12a",
-    "contains": "M52-STU-9ppqgcy",
+    "url": "/api/v1/marketing/campaigns/d7150677-c33f-48fc-aa53-4e7d0eb6303c",
+    "contains": "M52-STU-nllz034",
     "bytes": 533
    },
    "shots": {
@@ -1448,21 +1416,21 @@
    },
    "notes": []
   },
-  "VO-IL@digital_marketing_manager|mobile.sw": {
+  "VO-IL@digital_marketing_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3681,
+   "ms": 3027,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 9e4300bf-2675-47ce-9be9-d6553e86dc3d",
-    "2. open /dashboard/marketing/influencers/9e4300bf-2675-47ce-9be9-d6553e86dc3d",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id a5a76a04-18b2-4a56-bf73-b6506deddc32",
+    "2. open /dashboard/marketing/influencers/a5a76a04-18b2-4a56-bf73-b6506deddc32",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/9e4300bf-2675-47ce-9be9-d6553e86dc3d/links contains \"1eab7aa8-13f5-47c3-bbeb-5edbeeaa75a1\""
+    "8. backend readback GET /api/v1/marketing/influencers/a5a76a04-18b2-4a56-bf73-b6506deddc32/links contains \"bb3806f3-a679-4e7f-9074-abacdf20280e\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1470,13 +1438,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/9e4300bf-2675-47ce-9be9-d6553e86dc3d/links",
-    "contains": "1eab7aa8-13f5-47c3-bbeb-5edbeeaa75a1",
+    "url": "/api/v1/marketing/influencers/a5a76a04-18b2-4a56-bf73-b6506deddc32/links",
+    "contains": "bb3806f3-a679-4e7f-9074-abacdf20280e",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_digital_marketing_manager/mobile-sw-before.jpg",
-    "after": "shots/VO-IL_digital_marketing_manager/mobile-sw-after.jpg"
+    "before": "shots/VO-IL_digital_marketing_manager/mobile-en-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -1485,15 +1453,15 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2485,
+   "ms": 2284,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9pt4mt6",
-    "3. fill \"Campaign name\" = M52 9pt4mt6 POVU studio campaign",
-    "4. fill \"Start date\" = 2574-10-01",
-    "5. fill \"End date\" = 2574-10-28",
+    "2. fill \"Campaign code\" = M52-STU-nlta2yq",
+    "3. fill \"Campaign name\" = M52 nlta2yq POVU studio campaign",
+    "4. fill \"Start date\" = 2390-04-01",
+    "5. fill \"End date\" = 2390-04-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/5844361a-7181-4c64-b4aa-f2b9542efce7 contains \"M52-STU-9pt4mt6\""
+    "7. backend readback GET /api/v1/marketing/campaigns/8ca55965-fd1a-4f78-9f65-96c7b570b6f0 contains \"M52-STU-nlta2yq\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1501,8 +1469,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/5844361a-7181-4c64-b4aa-f2b9542efce7",
-    "contains": "M52-STU-9pt4mt6",
+    "url": "/api/v1/marketing/campaigns/8ca55965-fd1a-4f78-9f65-96c7b570b6f0",
+    "contains": "M52-STU-nlta2yq",
     "bytes": 533
    },
    "shots": {
@@ -1511,21 +1479,21 @@
    },
    "notes": []
   },
-  "VO-IL@digital_marketing_manager|mobile.tr": {
+  "VO-IL@digital_marketing_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 4462,
+   "ms": 3066,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 353711a4-73bb-4b6f-9efc-74092bba6503",
-    "2. open /dashboard/marketing/influencers/353711a4-73bb-4b6f-9efc-74092bba6503",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 84a5fe0c-94a1-4668-aab6-73ab333bee23",
+    "2. open /dashboard/marketing/influencers/84a5fe0c-94a1-4668-aab6-73ab333bee23",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/353711a4-73bb-4b6f-9efc-74092bba6503/links contains \"a33f7036-8f78-47a3-bf56-5c5ea8921407\""
+    "8. backend readback GET /api/v1/marketing/influencers/84a5fe0c-94a1-4668-aab6-73ab333bee23/links contains \"fe11faa3-440d-4642-90a9-389cdc1e2a51\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1533,13 +1501,13 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/353711a4-73bb-4b6f-9efc-74092bba6503/links",
-    "contains": "a33f7036-8f78-47a3-bf56-5c5ea8921407",
+    "url": "/api/v1/marketing/influencers/84a5fe0c-94a1-4668-aab6-73ab333bee23/links",
+    "contains": "fe11faa3-440d-4642-90a9-389cdc1e2a51",
     "bytes": 407
    },
    "shots": {
-    "before": "shots/VO-IL_digital_marketing_manager/mobile-tr-before.jpg",
-    "after": "shots/VO-IL_digital_marketing_manager/mobile-tr-after.jpg"
+    "before": "shots/VO-IL_digital_marketing_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -1548,15 +1516,15 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2584,
+   "ms": 2237,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9pwp5nc",
-    "3. fill \"Campaign name\" = M52 9pwp5nc POVU studio campaign",
-    "4. fill \"Start date\" = 2156-06-01",
-    "5. fill \"End date\" = 2156-06-28",
+    "2. fill \"Campaign code\" = M52-STU-nm0n4a8",
+    "3. fill \"Campaign name\" = M52 nm0n4a8 POVU studio campaign",
+    "4. fill \"Start date\" = 2340-05-01",
+    "5. fill \"End date\" = 2340-05-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/6278e727-5900-4714-b587-76150e0d91f6 contains \"M52-STU-9pwp5nc\""
+    "7. backend readback GET /api/v1/marketing/campaigns/fc9f3777-d55e-45d4-9fba-559f38ed053f contains \"M52-STU-nm0n4a8\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1564,8 +1532,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/6278e727-5900-4714-b587-76150e0d91f6",
-    "contains": "M52-STU-9pwp5nc",
+    "url": "/api/v1/marketing/campaigns/fc9f3777-d55e-45d4-9fba-559f38ed053f",
+    "contains": "M52-STU-nm0n4a8",
     "bytes": 533
    },
    "shots": {
@@ -1574,20 +1542,52 @@
    },
    "notes": []
   },
+  "VO-IL@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Influencer linked to a campaign from the influencer page",
+   "ms": 3029,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 2d087f33-1056-4f72-979f-54a5cabf4e56",
+    "2. open /dashboard/marketing/influencers/2d087f33-1056-4f72-979f-54a5cabf4e56",
+    "3. click \"Campaigns\"",
+    "4. click \"+ Link Campaign\"",
+    "5. type \"M52\" in \"Campaign\"",
+    "6. pick the first suggestion",
+    "7. click \"Add Link\"",
+    "8. backend readback GET /api/v1/marketing/influencers/2d087f33-1056-4f72-979f-54a5cabf4e56/links contains \"1c2ab4fb-a09e-4d02-bbdd-cc01e8c49264\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/influencer-links"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/influencers/2d087f33-1056-4f72-979f-54a5cabf4e56/links",
+    "contains": "1c2ab4fb-a09e-4d02-bbdd-cc01e8c49264",
+    "bytes": 407
+   },
+   "shots": {
+    "before": "shots/VO-IL_digital_marketing_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-IL_digital_marketing_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-SC@marketing_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2922,
+   "ms": 2964,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9q0socg",
-    "3. fill \"Campaign name\" = M52 9q0socg POVU studio campaign",
-    "4. fill \"Start date\" = 2420-05-01",
-    "5. fill \"End date\" = 2420-05-28",
+    "2. fill \"Campaign code\" = M52-STU-nm8h12p",
+    "3. fill \"Campaign name\" = M52 nm8h12p POVU studio campaign",
+    "4. fill \"Start date\" = 2373-06-01",
+    "5. fill \"End date\" = 2373-06-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/8436ddcc-a084-41ef-8e1e-790d746f73a7 contains \"M52-STU-9q0socg\""
+    "7. backend readback GET /api/v1/marketing/campaigns/7d26ce44-5b9f-498f-86ec-6556beca37e6 contains \"M52-STU-nm8h12p\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1595,8 +1595,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/8436ddcc-a084-41ef-8e1e-790d746f73a7",
-    "contains": "M52-STU-9q0socg",
+    "url": "/api/v1/marketing/campaigns/7d26ce44-5b9f-498f-86ec-6556beca37e6",
+    "contains": "M52-STU-nm8h12p",
     "bytes": 533
    },
    "shots": {
@@ -1610,15 +1610,15 @@
    "reason": "",
    "persona": "marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2902,
+   "ms": 2048,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9q59a2g",
-    "3. fill \"Campaign name\" = M52 9q59a2g POVU studio campaign",
-    "4. fill \"Start date\" = 2732-11-01",
-    "5. fill \"End date\" = 2732-11-28",
+    "2. fill \"Campaign code\" = M52-STU-nmcn7wy",
+    "3. fill \"Campaign name\" = M52 nmcn7wy POVU studio campaign",
+    "4. fill \"Start date\" = 2438-05-01",
+    "5. fill \"End date\" = 2438-05-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/d566bf72-35a9-462f-9db5-31cf87a48064 contains \"M52-STU-9q59a2g\""
+    "7. backend readback GET /api/v1/marketing/campaigns/c8327a94-e5d8-478e-b9fd-4f93754d5df5 contains \"M52-STU-nmcn7wy\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1626,8 +1626,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/d566bf72-35a9-462f-9db5-31cf87a48064",
-    "contains": "M52-STU-9q59a2g",
+    "url": "/api/v1/marketing/campaigns/c8327a94-e5d8-478e-b9fd-4f93754d5df5",
+    "contains": "M52-STU-nmcn7wy",
     "bytes": 533
    },
    "shots": {
@@ -1641,15 +1641,15 @@
    "reason": "",
    "persona": "marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2994,
+   "ms": 2081,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9q9khvo",
-    "3. fill \"Campaign name\" = M52 9q9khvo POVU studio campaign",
-    "4. fill \"Start date\" = 2136-04-01",
-    "5. fill \"End date\" = 2136-04-28",
+    "2. fill \"Campaign code\" = M52-STU-nmg6iqf",
+    "3. fill \"Campaign name\" = M52 nmg6iqf POVU studio campaign",
+    "4. fill \"Start date\" = 2571-01-01",
+    "5. fill \"End date\" = 2571-01-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/f460b71b-3a6a-48df-a687-407133ce07bf contains \"M52-STU-9q9khvo\""
+    "7. backend readback GET /api/v1/marketing/campaigns/9fd2844e-e692-4b94-86a5-ce15af8fad9a contains \"M52-STU-nmg6iqf\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1657,8 +1657,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/f460b71b-3a6a-48df-a687-407133ce07bf",
-    "contains": "M52-STU-9q9khvo",
+    "url": "/api/v1/marketing/campaigns/9fd2844e-e692-4b94-86a5-ce15af8fad9a",
+    "contains": "M52-STU-nmg6iqf",
     "bytes": 533
    },
    "shots": {
@@ -1672,15 +1672,15 @@
    "reason": "",
    "persona": "marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2594,
+   "ms": 2070,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9qe3137",
-    "3. fill \"Campaign name\" = M52 9qe3137 POVU studio campaign",
-    "4. fill \"Start date\" = 2103-03-01",
-    "5. fill \"End date\" = 2103-03-28",
+    "2. fill \"Campaign code\" = M52-STU-nmjs3ue",
+    "3. fill \"Campaign name\" = M52 nmjs3ue POVU studio campaign",
+    "4. fill \"Start date\" = 2154-11-01",
+    "5. fill \"End date\" = 2154-11-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/3c2bdf19-cfa1-4757-b871-b0935849fc20 contains \"M52-STU-9qe3137\""
+    "7. backend readback GET /api/v1/marketing/campaigns/ccbfb81a-7e10-4106-ab8d-fa65480acb6e contains \"M52-STU-nmjs3ue\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1688,8 +1688,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/3c2bdf19-cfa1-4757-b871-b0935849fc20",
-    "contains": "M52-STU-9qe3137",
+    "url": "/api/v1/marketing/campaigns/ccbfb81a-7e10-4106-ab8d-fa65480acb6e",
+    "contains": "M52-STU-nmjs3ue",
     "bytes": 533
    },
    "shots": {
@@ -1703,15 +1703,15 @@
    "reason": "",
    "persona": "marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2837,
+   "ms": 2005,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9qi98u0",
-    "3. fill \"Campaign name\" = M52 9qi98u0 POVU studio campaign",
-    "4. fill \"Start date\" = 2540-03-01",
-    "5. fill \"End date\" = 2540-03-28",
+    "2. fill \"Campaign code\" = M52-STU-nmnbpj8",
+    "3. fill \"Campaign name\" = M52 nmnbpj8 POVU studio campaign",
+    "4. fill \"Start date\" = 2776-12-01",
+    "5. fill \"End date\" = 2776-12-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/29bd414b-ab80-459a-b41a-d49b475f8938 contains \"M52-STU-9qi98u0\""
+    "7. backend readback GET /api/v1/marketing/campaigns/41d78941-ff41-4969-8f07-2d3a6010f039 contains \"M52-STU-nmnbpj8\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1719,8 +1719,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/29bd414b-ab80-459a-b41a-d49b475f8938",
-    "contains": "M52-STU-9qi98u0",
+    "url": "/api/v1/marketing/campaigns/41d78941-ff41-4969-8f07-2d3a6010f039",
+    "contains": "M52-STU-nmnbpj8",
     "bytes": 533
    },
    "shots": {
@@ -1734,15 +1734,15 @@
    "reason": "",
    "persona": "marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2959,
+   "ms": 1937,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9qmjyzm",
-    "3. fill \"Campaign name\" = M52 9qmjyzm POVU studio campaign",
-    "4. fill \"Start date\" = 2262-03-01",
-    "5. fill \"End date\" = 2262-03-28",
+    "2. fill \"Campaign code\" = M52-STU-nmqrjpw",
+    "3. fill \"Campaign name\" = M52 nmqrjpw POVU studio campaign",
+    "4. fill \"Start date\" = 2184-11-01",
+    "5. fill \"End date\" = 2184-11-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/7d1fb3b7-0fd3-4a42-b6a1-79643e2033ff contains \"M52-STU-9qmjyzm\""
+    "7. backend readback GET /api/v1/marketing/campaigns/9dda121c-89a8-4c25-8657-686dac7516d9 contains \"M52-STU-nmqrjpw\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1750,8 +1750,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/7d1fb3b7-0fd3-4a42-b6a1-79643e2033ff",
-    "contains": "M52-STU-9qmjyzm",
+    "url": "/api/v1/marketing/campaigns/9dda121c-89a8-4c25-8657-686dac7516d9",
+    "contains": "M52-STU-nmqrjpw",
     "bytes": 533
    },
    "shots": {
@@ -1765,30 +1765,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 4758,
+   "ms": 4529,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 465236s spring",
-    "3. fill \"Campaign subject\" = POVU spring clean 465236s",
+    "2. fill \"Campaign name\" = M52 lintrqv spring",
+    "3. fill \"Campaign subject\" = POVU spring clean lintrqv",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"465236s\"",
-    "9. click \"Request approval @ 465236s\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"lintrqv\"",
+    "9. click \"Request approval @ lintrqv\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/7b527e36-76ac-474a-859c-aea5c1b30be2/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/4f28fa56-d0ce-48e6-b90d-0129ed970d5a/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 37638
+    "bytes": 41340
    },
    "shots": {
     "before": "shots/MK-1/desktop-en-before.jpg",
@@ -1801,7 +1801,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1747,
+   "ms": 1617,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
@@ -1823,13 +1823,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 15481,
+   "ms": 12714,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/cda546dd-a007-4170-8925-eab6c9d52add contains \"46a78mf\""
+    "5. backend readback GET /api/v1/marketing/campaigns/466cab2a-f104-4922-a056-355ea69d6276 contains \"lisom97\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1837,8 +1837,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/cda546dd-a007-4170-8925-eab6c9d52add",
-    "contains": "46a78mf",
+    "url": "/api/v1/marketing/campaigns/466cab2a-f104-4922-a056-355ea69d6276",
+    "contains": "lisom97",
     "bytes": 662
    },
    "shots": {
@@ -1847,20 +1847,76 @@
    },
    "notes": []
   },
+  "VO-SC@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign created in the campaign studio",
+   "ms": 2502,
+   "click_log": [
+    "1. open /dashboard/marketing?tab=studio",
+    "2. fill \"Campaign code\" = M52-STU-lm6zm17",
+    "3. fill \"Campaign name\" = M52 lm6zm17 POVU studio campaign",
+    "4. fill \"Start date\" = 2239-07-01",
+    "5. fill \"End date\" = 2239-07-28",
+    "6. click \"Create campaign\"",
+    "7. backend readback GET /api/v1/marketing/campaigns/1c84494f-9db9-4022-8322-57e6f8cf32e1 contains \"M52-STU-lm6zm17\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/campaigns"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/campaigns/1c84494f-9db9-4022-8322-57e6f8cf32e1",
+    "contains": "M52-STU-lm6zm17",
+    "bytes": 533
+   },
+   "shots": {
+    "before": "shots/VO-SC_owner/desktop-en-before.jpg",
+    "after": "shots/VO-SC_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign approved in the campaign studio",
+   "ms": 3979,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 2b64377d-b56b-45b1-a3b0-60f421acd71e",
+    "2. open /dashboard/marketing?tab=studio",
+    "3. select \"Campaign\" = M52-STA-lm8z1dg · M52 lm8z1dg POVU campaign to approve",
+    "4. click \"Approve campaign\"",
+    "5. API GET /api/v1/marketing/campaigns/2b64377d-b56b-45b1-a3b0-60f421acd71e -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/campaigns/2b64377d-b56b-45b1-a3b0-60f421acd71e/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SA_owner/desktop-en-before.jpg",
+    "after": "shots/VO-SA_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-TS@owner|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "ms": 1997,
+   "ms": 12999,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 8b577c1e-6d9e-4ace-8297-04871216d612",
-    "2. open /dashboard/marketing/trade-spend/8b577c1e-6d9e-4ace-8297-04871216d612",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 061edd13-fa33-449b-9fb5-a57872ff5189",
+    "2. open /dashboard/marketing/trade-spend/061edd13-fa33-449b-9fb5-a57872ff5189",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/8b577c1e-6d9e-4ace-8297-04871216d612 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/061edd13-fa33-449b-9fb5-a57872ff5189 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/8b577c1e-6d9e-4ace-8297-04871216d612/approve"
+    "200 POST /api/v1/marketing/trade-spend/061edd13-fa33-449b-9fb5-a57872ff5189/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1876,15 +1932,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "ms": 1803,
+   "ms": 2209,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id c210861c-6e45-4739-b609-2608821ab9b6",
-    "2. open /dashboard/marketing/brand-spend/c210861c-6e45-4739-b609-2608821ab9b6",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 3e67303e-0d10-48f3-bc21-3a61eac9fb6d",
+    "2. open /dashboard/marketing/brand-spend/3e67303e-0d10-48f3-bc21-3a61eac9fb6d",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/c210861c-6e45-4739-b609-2608821ab9b6 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/3e67303e-0d10-48f3-bc21-3a61eac9fb6d -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/c210861c-6e45-4739-b609-2608821ab9b6/approve"
+    "200 POST /api/v1/marketing/brand-spend/3e67303e-0d10-48f3-bc21-3a61eac9fb6d/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1900,16 +1956,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 4575,
+   "ms": 4923,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 68f0f4d4-cf22-4875-bfa8-ce9cfb505c08",
-    "2. open /dashboard/marketing/influencers/68f0f4d4-cf22-4875-bfa8-ce9cfb505c08",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 879aab7d-afad-4ff2-b97f-0a8a13221d66",
+    "2. open /dashboard/marketing/influencers/879aab7d-afad-4ff2-b97f-0a8a13221d66",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/68f0f4d4-cf22-4875-bfa8-ce9cfb505c08/links contains \"4bdca4c3-4b66-4435-a420-a71f726d9831\""
+    "8. backend readback GET /api/v1/marketing/influencers/879aab7d-afad-4ff2-b97f-0a8a13221d66/links contains \"6734f49f-0ad2-483a-9cd7-7f3f83dea13d\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1917,8 +1973,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/68f0f4d4-cf22-4875-bfa8-ce9cfb505c08/links",
-    "contains": "4bdca4c3-4b66-4435-a420-a71f726d9831",
+    "url": "/api/v1/marketing/influencers/879aab7d-afad-4ff2-b97f-0a8a13221d66/links",
+    "contains": "6734f49f-0ad2-483a-9cd7-7f3f83dea13d",
     "bytes": 407
    },
    "shots": {
@@ -1927,91 +1983,35 @@
    },
    "notes": []
   },
-  "VO-SC@owner|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign created in the campaign studio",
-   "ms": 3208,
-   "click_log": [
-    "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9km4f6m",
-    "3. fill \"Campaign name\" = M52 9km4f6m POVU studio campaign",
-    "4. fill \"Start date\" = 2898-03-01",
-    "5. fill \"End date\" = 2898-03-28",
-    "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/af7764ff-00ee-4381-9c39-24421d0f5d90 contains \"M52-STU-9km4f6m\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/campaigns"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/campaigns/af7764ff-00ee-4381-9c39-24421d0f5d90",
-    "contains": "M52-STU-9km4f6m",
-    "bytes": 533
-   },
-   "shots": {
-    "before": "shots/VO-SC_owner/desktop-en-before.jpg",
-    "after": "shots/VO-SC_owner/desktop-en-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-SA@owner|desktop.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign approved in the campaign studio",
-   "ms": 2923,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 18aac597-623f-4a08-85aa-6613cec2759a",
-    "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9konafz · M52 9konafz POVU campaign to approve",
-    "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/18aac597-623f-4a08-85aa-6613cec2759a -> 200 contains \"APPROVED\""
-   ],
-   "xhr": [
-    "200 POST /api/v1/marketing/campaigns/18aac597-623f-4a08-85aa-6613cec2759a/approve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/VO-SA_owner/desktop-en-before.jpg",
-    "after": "shots/VO-SA_owner/desktop-en-after.jpg"
-   },
-   "notes": []
-  },
   "MK-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 7987,
+   "ms": 5838,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 4br8dlk spring",
-    "3. fill \"Campaign subject\" = POVU spring clean 4br8dlk",
+    "2. fill \"Campaign name\" = M52 lpy0bo5 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean lpy0bo5",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4br8dlk\"",
-    "9. click \"Request approval @ 4br8dlk\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"lpy0bo5\"",
+    "9. click \"Request approval @ lpy0bo5\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/8f2cc36f-80f0-4203-8d60-9d266c8cf13e/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/3a63335e-d0cf-4347-8041-18669fa0b08e/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 38255
+    "bytes": 41957
    },
    "shots": {
     "before": "shots/MK-1/desktop-sw-before.jpg",
@@ -2024,7 +2024,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 2223,
+   "ms": 1903,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Mstari (mgawanyo sawa)",
@@ -2046,13 +2046,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 13769,
+   "ms": 12942,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/0ccd9a6f-b054-4c54-afc3-a450cd66e477 contains \"4bz9cze\""
+    "5. backend readback GET /api/v1/marketing/campaigns/c2a2919f-c795-445e-bdbe-4382ba3e186b contains \"lq43gdj\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -2060,8 +2060,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/0ccd9a6f-b054-4c54-afc3-a450cd66e477",
-    "contains": "4bz9cze",
+    "url": "/api/v1/marketing/campaigns/c2a2919f-c795-445e-bdbe-4382ba3e186b",
+    "contains": "lq43gdj",
     "bytes": 664
    },
    "shots": {
@@ -2070,20 +2070,76 @@
    },
    "notes": []
   },
+  "VO-SC@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign created in the campaign studio",
+   "ms": 2558,
+   "click_log": [
+    "1. open /dashboard/marketing?tab=studio",
+    "2. fill \"Campaign code\" = M52-STU-ltija0z",
+    "3. fill \"Campaign name\" = M52 ltija0z POVU studio campaign",
+    "4. fill \"Start date\" = 2807-07-01",
+    "5. fill \"End date\" = 2807-07-28",
+    "6. click \"Create campaign\"",
+    "7. backend readback GET /api/v1/marketing/campaigns/1c5c2e74-9707-4036-b9fe-2dd881dfd126 contains \"M52-STU-ltija0z\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/campaigns"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/campaigns/1c5c2e74-9707-4036-b9fe-2dd881dfd126",
+    "contains": "M52-STU-ltija0z",
+    "bytes": 533
+   },
+   "shots": {
+    "before": "shots/VO-SC_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-SC_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign approved in the campaign studio",
+   "ms": 4157,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 14888d53-5136-4fb2-82a4-ebe1fe0b7d78",
+    "2. open /dashboard/marketing?tab=studio",
+    "3. select \"Campaign\" = M52-STA-ltkk69v · M52 ltkk69v POVU campaign to approve",
+    "4. click \"Approve campaign\"",
+    "5. API GET /api/v1/marketing/campaigns/14888d53-5136-4fb2-82a4-ebe1fe0b7d78 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/campaigns/14888d53-5136-4fb2-82a4-ebe1fe0b7d78/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SA_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-SA_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-TS@owner|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "ms": 1926,
+   "ms": 13591,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id e949d1ed-d7ad-4f8f-8de5-b2e423897e88",
-    "2. open /dashboard/marketing/trade-spend/e949d1ed-d7ad-4f8f-8de5-b2e423897e88",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 52980bb7-23cf-492e-a5bf-dd4c6f3c16d9",
+    "2. open /dashboard/marketing/trade-spend/52980bb7-23cf-492e-a5bf-dd4c6f3c16d9",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/e949d1ed-d7ad-4f8f-8de5-b2e423897e88 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/52980bb7-23cf-492e-a5bf-dd4c6f3c16d9 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/e949d1ed-d7ad-4f8f-8de5-b2e423897e88/approve"
+    "200 POST /api/v1/marketing/trade-spend/52980bb7-23cf-492e-a5bf-dd4c6f3c16d9/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2099,15 +2155,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "ms": 1911,
+   "ms": 2474,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id d2f302ad-dea6-41e3-a2f6-ab4539f720c5",
-    "2. open /dashboard/marketing/brand-spend/d2f302ad-dea6-41e3-a2f6-ab4539f720c5",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id de84eeee-39e7-4cd3-9e91-9874d89664cd",
+    "2. open /dashboard/marketing/brand-spend/de84eeee-39e7-4cd3-9e91-9874d89664cd",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/d2f302ad-dea6-41e3-a2f6-ab4539f720c5 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/de84eeee-39e7-4cd3-9e91-9874d89664cd -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/d2f302ad-dea6-41e3-a2f6-ab4539f720c5/approve"
+    "200 POST /api/v1/marketing/brand-spend/de84eeee-39e7-4cd3-9e91-9874d89664cd/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2123,16 +2179,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3997,
+   "ms": 3705,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 66e954da-b372-4ded-831a-b2129c9beb92",
-    "2. open /dashboard/marketing/influencers/66e954da-b372-4ded-831a-b2129c9beb92",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 8d210819-b437-4123-9e42-07f67db30f02",
+    "2. open /dashboard/marketing/influencers/8d210819-b437-4123-9e42-07f67db30f02",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/66e954da-b372-4ded-831a-b2129c9beb92/links contains \"b4298770-c2c1-4220-8fc7-e316f935357a\""
+    "8. backend readback GET /api/v1/marketing/influencers/8d210819-b437-4123-9e42-07f67db30f02/links contains \"b4387517-9509-4269-9730-9fe8ea2e93a7\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -2140,8 +2196,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/66e954da-b372-4ded-831a-b2129c9beb92/links",
-    "contains": "b4298770-c2c1-4220-8fc7-e316f935357a",
+    "url": "/api/v1/marketing/influencers/8d210819-b437-4123-9e42-07f67db30f02/links",
+    "contains": "b4387517-9509-4269-9730-9fe8ea2e93a7",
     "bytes": 407
    },
    "shots": {
@@ -2150,91 +2206,35 @@
    },
    "notes": []
   },
-  "VO-SC@owner|desktop.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign created in the campaign studio",
-   "ms": 3597,
-   "click_log": [
-    "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9kzvqmx",
-    "3. fill \"Campaign name\" = M52 9kzvqmx POVU studio campaign",
-    "4. fill \"Start date\" = 2861-06-01",
-    "5. fill \"End date\" = 2861-06-28",
-    "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/657dd0b9-9956-4999-b9e1-e7973c0660c1 contains \"M52-STU-9kzvqmx\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/campaigns"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/campaigns/657dd0b9-9956-4999-b9e1-e7973c0660c1",
-    "contains": "M52-STU-9kzvqmx",
-    "bytes": 533
-   },
-   "shots": {
-    "before": "shots/VO-SC_owner/desktop-sw-before.jpg",
-    "after": "shots/VO-SC_owner/desktop-sw-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-SA@owner|desktop.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign approved in the campaign studio",
-   "ms": 2489,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id e6277d49-ef70-4d4c-a8b9-d633ba73de6c",
-    "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9l2p9f4 · M52 9l2p9f4 POVU campaign to approve",
-    "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/e6277d49-ef70-4d4c-a8b9-d633ba73de6c -> 200 contains \"APPROVED\""
-   ],
-   "xhr": [
-    "200 POST /api/v1/marketing/campaigns/e6277d49-ef70-4d4c-a8b9-d633ba73de6c/approve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/VO-SA_owner/desktop-sw-before.jpg",
-    "after": "shots/VO-SA_owner/desktop-sw-after.jpg"
-   },
-   "notes": []
-  },
   "MK-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 7708,
+   "ms": 6007,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 4hx86k6 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean 4hx86k6",
+    "2. fill \"Campaign name\" = M52 lxcc97r spring",
+    "3. fill \"Campaign subject\" = POVU spring clean lxcc97r",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4hx86k6\"",
-    "9. click \"Request approval @ 4hx86k6\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"lxcc97r\"",
+    "9. click \"Request approval @ lxcc97r\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/bf17f67b-06ac-490d-9722-22f48a83d62a/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/e9cc2d18-d874-4976-8803-99875cf6d089/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 38872
+    "bytes": 42574
    },
    "shots": {
     "before": "shots/MK-1/desktop-tr-before.jpg",
@@ -2247,7 +2247,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1928,
+   "ms": 2983,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
@@ -2269,13 +2269,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 13751,
+   "ms": 12847,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/0a92ca05-3ef7-4f12-bd66-071d5ff28890 contains \"4i4s4fa\""
+    "5. backend readback GET /api/v1/marketing/campaigns/ed605a40-6747-4609-b6ea-70e60904d984 contains \"lxjdtjo\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -2283,8 +2283,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/0a92ca05-3ef7-4f12-bd66-071d5ff28890",
-    "contains": "4i4s4fa",
+    "url": "/api/v1/marketing/campaigns/ed605a40-6747-4609-b6ea-70e60904d984",
+    "contains": "lxjdtjo",
     "bytes": 660
    },
    "shots": {
@@ -2293,20 +2293,76 @@
    },
    "notes": []
   },
+  "VO-SC@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign created in the campaign studio",
+   "ms": 2369,
+   "click_log": [
+    "1. open /dashboard/marketing?tab=studio",
+    "2. fill \"Campaign code\" = M52-STU-m1dhuzb",
+    "3. fill \"Campaign name\" = M52 m1dhuzb POVU studio campaign",
+    "4. fill \"Start date\" = 2379-05-01",
+    "5. fill \"End date\" = 2379-05-28",
+    "6. click \"Create campaign\"",
+    "7. backend readback GET /api/v1/marketing/campaigns/d7219897-9663-4cc9-8f7e-91c9c3b8a162 contains \"M52-STU-m1dhuzb\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/campaigns"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/campaigns/d7219897-9663-4cc9-8f7e-91c9c3b8a162",
+    "contains": "M52-STU-m1dhuzb",
+    "bytes": 533
+   },
+   "shots": {
+    "before": "shots/VO-SC_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-SC_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign approved in the campaign studio",
+   "ms": 3184,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 43c41ca5-153b-4044-928d-7c6c42f03abe",
+    "2. open /dashboard/marketing?tab=studio",
+    "3. select \"Campaign\" = M52-STA-m1fdf51 · M52 m1fdf51 POVU campaign to approve",
+    "4. click \"Approve campaign\"",
+    "5. API GET /api/v1/marketing/campaigns/43c41ca5-153b-4044-928d-7c6c42f03abe -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/campaigns/43c41ca5-153b-4044-928d-7c6c42f03abe/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SA_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-SA_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-TS@owner|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "ms": 1918,
+   "ms": 11096,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 59f6b47d-5b71-41a8-b67d-8a9f9e816ab0",
-    "2. open /dashboard/marketing/trade-spend/59f6b47d-5b71-41a8-b67d-8a9f9e816ab0",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 664acded-d57b-41dd-8285-28bc75b53e97",
+    "2. open /dashboard/marketing/trade-spend/664acded-d57b-41dd-8285-28bc75b53e97",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/59f6b47d-5b71-41a8-b67d-8a9f9e816ab0 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/664acded-d57b-41dd-8285-28bc75b53e97 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/59f6b47d-5b71-41a8-b67d-8a9f9e816ab0/approve"
+    "200 POST /api/v1/marketing/trade-spend/664acded-d57b-41dd-8285-28bc75b53e97/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2322,15 +2378,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "ms": 1954,
+   "ms": 2138,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 824d9621-b27e-44e1-a3dd-ed29a0b6309c",
-    "2. open /dashboard/marketing/brand-spend/824d9621-b27e-44e1-a3dd-ed29a0b6309c",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 808c6486-bcd0-4084-8113-d12eebe9256b",
+    "2. open /dashboard/marketing/brand-spend/808c6486-bcd0-4084-8113-d12eebe9256b",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/824d9621-b27e-44e1-a3dd-ed29a0b6309c -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/808c6486-bcd0-4084-8113-d12eebe9256b -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/824d9621-b27e-44e1-a3dd-ed29a0b6309c/approve"
+    "200 POST /api/v1/marketing/brand-spend/808c6486-bcd0-4084-8113-d12eebe9256b/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2346,16 +2402,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3204,
+   "ms": 3342,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id d42c101e-aba9-4606-9c8e-a3c9f457ba1c",
-    "2. open /dashboard/marketing/influencers/d42c101e-aba9-4606-9c8e-a3c9f457ba1c",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 3c70ecde-9780-492e-9022-6ff2be33700e",
+    "2. open /dashboard/marketing/influencers/3c70ecde-9780-492e-9022-6ff2be33700e",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/d42c101e-aba9-4606-9c8e-a3c9f457ba1c/links contains \"62a2d951-44e9-4f09-84f7-62f4a17a61de\""
+    "8. backend readback GET /api/v1/marketing/influencers/3c70ecde-9780-492e-9022-6ff2be33700e/links contains \"763f76bd-6975-4af9-ad88-1099e36dafdb\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -2363,8 +2419,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/d42c101e-aba9-4606-9c8e-a3c9f457ba1c/links",
-    "contains": "62a2d951-44e9-4f09-84f7-62f4a17a61de",
+    "url": "/api/v1/marketing/influencers/3c70ecde-9780-492e-9022-6ff2be33700e/links",
+    "contains": "763f76bd-6975-4af9-ad88-1099e36dafdb",
     "bytes": 407
    },
    "shots": {
@@ -2373,91 +2429,35 @@
    },
    "notes": []
   },
-  "VO-SC@owner|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign created in the campaign studio",
-   "ms": 2443,
-   "click_log": [
-    "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9ldgzai",
-    "3. fill \"Campaign name\" = M52 9ldgzai POVU studio campaign",
-    "4. fill \"Start date\" = 2462-03-01",
-    "5. fill \"End date\" = 2462-03-28",
-    "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/9a12f8a8-27c7-4eb6-855c-511a918ebbcf contains \"M52-STU-9ldgzai\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/campaigns"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/campaigns/9a12f8a8-27c7-4eb6-855c-511a918ebbcf",
-    "contains": "M52-STU-9ldgzai",
-    "bytes": 533
-   },
-   "shots": {
-    "before": "shots/VO-SC_owner/desktop-tr-before.jpg",
-    "after": "shots/VO-SC_owner/desktop-tr-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-SA@owner|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign approved in the campaign studio",
-   "ms": 2446,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 411a7070-694f-4dfd-a375-8f533d4ec710",
-    "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9lfee2o · M52 9lfee2o POVU campaign to approve",
-    "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/411a7070-694f-4dfd-a375-8f533d4ec710 -> 200 contains \"APPROVED\""
-   ],
-   "xhr": [
-    "200 POST /api/v1/marketing/campaigns/411a7070-694f-4dfd-a375-8f533d4ec710/approve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/VO-SA_owner/desktop-tr-before.jpg",
-    "after": "shots/VO-SA_owner/desktop-tr-after.jpg"
-   },
-   "notes": []
-  },
   "MK-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 4828,
+   "ms": 5691,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 4mzloat spring",
-    "3. fill \"Campaign subject\" = POVU spring clean 4mzloat",
+    "2. fill \"Campaign name\" = M52 m4zodc3 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean m4zodc3",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4mzloat\"",
-    "9. click \"Request approval @ 4mzloat\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"m4zodc3\"",
+    "9. click \"Request approval @ m4zodc3\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/e0854793-aae1-483d-a509-6560928607c9/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/53de464e-f1b3-47df-89c1-c1149103f543/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 39489
+    "bytes": 43191
    },
    "shots": {
     "before": "shots/MK-1/mobile-en-before.jpg",
@@ -2470,7 +2470,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1554,
+   "ms": 1537,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
@@ -2492,13 +2492,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 13390,
+   "ms": 12694,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/2b7018db-3b6d-4a4d-978d-3b6fba880e28 contains \"4n4mwfa\""
+    "5. backend readback GET /api/v1/marketing/campaigns/eacef129-844a-4a51-899b-de43b789312e contains \"m55d8pu\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -2506,8 +2506,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/2b7018db-3b6d-4a4d-978d-3b6fba880e28",
-    "contains": "4n4mwfa",
+    "url": "/api/v1/marketing/campaigns/eacef129-844a-4a51-899b-de43b789312e",
+    "contains": "m55d8pu",
     "bytes": 662
    },
    "shots": {
@@ -2516,20 +2516,76 @@
    },
    "notes": []
   },
+  "VO-SC@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign created in the campaign studio",
+   "ms": 2312,
+   "click_log": [
+    "1. open /dashboard/marketing?tab=studio",
+    "2. fill \"Campaign code\" = M52-STU-m88330l",
+    "3. fill \"Campaign name\" = M52 m88330l POVU studio campaign",
+    "4. fill \"Start date\" = 2105-09-01",
+    "5. fill \"End date\" = 2105-09-28",
+    "6. click \"Create campaign\"",
+    "7. backend readback GET /api/v1/marketing/campaigns/79e8377c-5f28-4d56-a84e-013fd1e11cfc contains \"M52-STU-m88330l\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/campaigns"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/campaigns/79e8377c-5f28-4d56-a84e-013fd1e11cfc",
+    "contains": "M52-STU-m88330l",
+    "bytes": 533
+   },
+   "shots": {
+    "before": "shots/VO-SC_owner/mobile-en-before.jpg",
+    "after": "shots/VO-SC_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign approved in the campaign studio",
+   "ms": 2907,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 14ee25bd-8a2a-4661-afaa-b91b847af98c",
+    "2. open /dashboard/marketing?tab=studio",
+    "3. select \"Campaign\" = M52-STA-m89x94q · M52 m89x94q POVU campaign to approve",
+    "4. click \"Approve campaign\"",
+    "5. API GET /api/v1/marketing/campaigns/14ee25bd-8a2a-4661-afaa-b91b847af98c -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/campaigns/14ee25bd-8a2a-4661-afaa-b91b847af98c/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SA_owner/mobile-en-before.jpg",
+    "after": "shots/VO-SA_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-TS@owner|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "ms": 1805,
+   "ms": 11562,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 003e98e1-b463-4d5a-b841-d4e5ba5a38a7",
-    "2. open /dashboard/marketing/trade-spend/003e98e1-b463-4d5a-b841-d4e5ba5a38a7",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 2e47994c-d161-4709-9cb8-fc4791de72f0",
+    "2. open /dashboard/marketing/trade-spend/2e47994c-d161-4709-9cb8-fc4791de72f0",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/003e98e1-b463-4d5a-b841-d4e5ba5a38a7 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/2e47994c-d161-4709-9cb8-fc4791de72f0 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/003e98e1-b463-4d5a-b841-d4e5ba5a38a7/approve"
+    "200 POST /api/v1/marketing/trade-spend/2e47994c-d161-4709-9cb8-fc4791de72f0/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2545,15 +2601,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "ms": 2427,
+   "ms": 2086,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 1f42352a-b482-48b1-bc1e-870b866e2db1",
-    "2. open /dashboard/marketing/brand-spend/1f42352a-b482-48b1-bc1e-870b866e2db1",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 93ce8a79-40ee-406b-bfc3-463e1252588a",
+    "2. open /dashboard/marketing/brand-spend/93ce8a79-40ee-406b-bfc3-463e1252588a",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/1f42352a-b482-48b1-bc1e-870b866e2db1 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/93ce8a79-40ee-406b-bfc3-463e1252588a -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/1f42352a-b482-48b1-bc1e-870b866e2db1/approve"
+    "200 POST /api/v1/marketing/brand-spend/93ce8a79-40ee-406b-bfc3-463e1252588a/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2569,16 +2625,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3319,
+   "ms": 3801,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id f7ca432c-bffc-49c9-a4bd-f187b554274b",
-    "2. open /dashboard/marketing/influencers/f7ca432c-bffc-49c9-a4bd-f187b554274b",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 091a39e8-b26d-436c-abed-bf9c0d58443f",
+    "2. open /dashboard/marketing/influencers/091a39e8-b26d-436c-abed-bf9c0d58443f",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/f7ca432c-bffc-49c9-a4bd-f187b554274b/links contains \"acaa217a-befc-4930-a86a-06f1df54f41b\""
+    "8. backend readback GET /api/v1/marketing/influencers/091a39e8-b26d-436c-abed-bf9c0d58443f/links contains \"39eac7b8-7519-428b-9af0-5afa89972f13\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -2586,8 +2642,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/f7ca432c-bffc-49c9-a4bd-f187b554274b/links",
-    "contains": "acaa217a-befc-4930-a86a-06f1df54f41b",
+    "url": "/api/v1/marketing/influencers/091a39e8-b26d-436c-abed-bf9c0d58443f/links",
+    "contains": "39eac7b8-7519-428b-9af0-5afa89972f13",
     "bytes": 407
    },
    "shots": {
@@ -2596,91 +2652,35 @@
    },
    "notes": []
   },
-  "VO-SC@owner|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign created in the campaign studio",
-   "ms": 2255,
-   "click_log": [
-    "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9lqpd1r",
-    "3. fill \"Campaign name\" = M52 9lqpd1r POVU studio campaign",
-    "4. fill \"Start date\" = 2147-06-01",
-    "5. fill \"End date\" = 2147-06-28",
-    "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/c6dd3e28-c644-4cf3-b5bd-7bbe662ef515 contains \"M52-STU-9lqpd1r\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/campaigns"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/campaigns/c6dd3e28-c644-4cf3-b5bd-7bbe662ef515",
-    "contains": "M52-STU-9lqpd1r",
-    "bytes": 533
-   },
-   "shots": {
-    "before": "shots/VO-SC_owner/mobile-en-before.jpg",
-    "after": "shots/VO-SC_owner/mobile-en-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-SA@owner|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign approved in the campaign studio",
-   "ms": 2543,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 82074df2-cd4a-46b8-bf2f-24354b6e654c",
-    "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9lshlmy · M52 9lshlmy POVU campaign to approve",
-    "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/82074df2-cd4a-46b8-bf2f-24354b6e654c -> 200 contains \"APPROVED\""
-   ],
-   "xhr": [
-    "200 POST /api/v1/marketing/campaigns/82074df2-cd4a-46b8-bf2f-24354b6e654c/approve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/VO-SA_owner/mobile-en-before.jpg",
-    "after": "shots/VO-SA_owner/mobile-en-after.jpg"
-   },
-   "notes": []
-  },
   "MK-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 4806,
+   "ms": 3634,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 4slb3yw spring",
-    "3. fill \"Campaign subject\" = POVU spring clean 4slb3yw",
+    "2. fill \"Campaign name\" = M52 mbjub8v spring",
+    "3. fill \"Campaign subject\" = POVU spring clean mbjub8v",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4slb3yw\"",
-    "9. click \"Request approval @ 4slb3yw\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"mbjub8v\"",
+    "9. click \"Request approval @ mbjub8v\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/9ee2e608-530f-4216-9d78-64285803b8ea/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/f7ea88ad-9dad-4f8b-b3df-57d45173d313/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 40106
+    "bytes": 43808
    },
    "shots": {
     "before": "shots/MK-1/mobile-sw-before.jpg",
@@ -2693,7 +2693,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1791,
+   "ms": 1515,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Mstari (mgawanyo sawa)",
@@ -2715,13 +2715,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12303,
+   "ms": 12399,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/d4babdd8-bd87-4151-ace1-09c6ce5cdc48 contains \"4sqianz\""
+    "5. backend readback GET /api/v1/marketing/campaigns/40dee68a-27f8-411c-bfb2-40123288ce34 contains \"mbnwltg\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -2729,8 +2729,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/d4babdd8-bd87-4151-ace1-09c6ce5cdc48",
-    "contains": "4sqianz",
+    "url": "/api/v1/marketing/campaigns/40dee68a-27f8-411c-bfb2-40123288ce34",
+    "contains": "mbnwltg",
     "bytes": 664
    },
    "shots": {
@@ -2739,20 +2739,76 @@
    },
    "notes": []
   },
+  "VO-SC@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign created in the campaign studio",
+   "ms": 1976,
+   "click_log": [
+    "1. open /dashboard/marketing?tab=studio",
+    "2. fill \"Campaign code\" = M52-STU-meatzai",
+    "3. fill \"Campaign name\" = M52 meatzai POVU studio campaign",
+    "4. fill \"Start date\" = 2878-08-01",
+    "5. fill \"End date\" = 2878-08-28",
+    "6. click \"Create campaign\"",
+    "7. backend readback GET /api/v1/marketing/campaigns/89e7d517-1f22-4179-b82a-bcb02c1b8b1a contains \"M52-STU-meatzai\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/campaigns"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/campaigns/89e7d517-1f22-4179-b82a-bcb02c1b8b1a",
+    "contains": "M52-STU-meatzai",
+    "bytes": 533
+   },
+   "shots": {
+    "before": "shots/VO-SC_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-SC_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign approved in the campaign studio",
+   "ms": 2964,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 77ea72a4-0256-43d7-b98f-82ddb5f58c13",
+    "2. open /dashboard/marketing?tab=studio",
+    "3. select \"Campaign\" = M52-STA-mecebj1 · M52 mecebj1 POVU campaign to approve",
+    "4. click \"Approve campaign\"",
+    "5. API GET /api/v1/marketing/campaigns/77ea72a4-0256-43d7-b98f-82ddb5f58c13 -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/campaigns/77ea72a4-0256-43d7-b98f-82ddb5f58c13/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SA_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-SA_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-TS@owner|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "ms": 1944,
+   "ms": 8486,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58",
-    "2. open /dashboard/marketing/trade-spend/f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 7f6985b4-6812-4c0d-a823-4d530cf110df",
+    "2. open /dashboard/marketing/trade-spend/7f6985b4-6812-4c0d-a823-4d530cf110df",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/7f6985b4-6812-4c0d-a823-4d530cf110df -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/f0d5baee-cc6e-42da-9bd0-c8d5e1a08a58/approve"
+    "200 POST /api/v1/marketing/trade-spend/7f6985b4-6812-4c0d-a823-4d530cf110df/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2768,15 +2824,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "ms": 1916,
+   "ms": 1814,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 26af643c-33dc-40ae-9619-85de621222a7",
-    "2. open /dashboard/marketing/brand-spend/26af643c-33dc-40ae-9619-85de621222a7",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 4b866508-40d2-4d32-97a5-160e461eacb4",
+    "2. open /dashboard/marketing/brand-spend/4b866508-40d2-4d32-97a5-160e461eacb4",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/26af643c-33dc-40ae-9619-85de621222a7 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/4b866508-40d2-4d32-97a5-160e461eacb4 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/26af643c-33dc-40ae-9619-85de621222a7/approve"
+    "200 POST /api/v1/marketing/brand-spend/4b866508-40d2-4d32-97a5-160e461eacb4/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2792,16 +2848,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3212,
+   "ms": 3263,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50",
-    "2. open /dashboard/marketing/influencers/fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 9845da7b-04e9-4417-ab40-da40d48475e9",
+    "2. open /dashboard/marketing/influencers/9845da7b-04e9-4417-ab40-da40d48475e9",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50/links contains \"4882d760-9033-4293-9303-585c10f48de5\""
+    "8. backend readback GET /api/v1/marketing/influencers/9845da7b-04e9-4417-ab40-da40d48475e9/links contains \"2133197f-dd74-47ed-8f84-6aad930e7108\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -2809,8 +2865,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/fa7ebbbb-6b61-4364-b7a6-f954ba1ddf50/links",
-    "contains": "4882d760-9033-4293-9303-585c10f48de5",
+    "url": "/api/v1/marketing/influencers/9845da7b-04e9-4417-ab40-da40d48475e9/links",
+    "contains": "2133197f-dd74-47ed-8f84-6aad930e7108",
     "bytes": 407
    },
    "shots": {
@@ -2819,91 +2875,35 @@
    },
    "notes": []
   },
-  "VO-SC@owner|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign created in the campaign studio",
-   "ms": 2915,
-   "click_log": [
-    "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9m3yo2s",
-    "3. fill \"Campaign name\" = M52 9m3yo2s POVU studio campaign",
-    "4. fill \"Start date\" = 2552-02-01",
-    "5. fill \"End date\" = 2552-02-28",
-    "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/60128291-627a-474e-81b0-8e12ba716ff2 contains \"M52-STU-9m3yo2s\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/campaigns"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/campaigns/60128291-627a-474e-81b0-8e12ba716ff2",
-    "contains": "M52-STU-9m3yo2s",
-    "bytes": 533
-   },
-   "shots": {
-    "before": "shots/VO-SC_owner/mobile-sw-before.jpg",
-    "after": "shots/VO-SC_owner/mobile-sw-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-SA@owner|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign approved in the campaign studio",
-   "ms": 3122,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 7eb850b9-62f1-4c0c-bb54-2d0e54895dc2",
-    "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9m68wlb · M52 9m68wlb POVU campaign to approve",
-    "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/7eb850b9-62f1-4c0c-bb54-2d0e54895dc2 -> 200 contains \"APPROVED\""
-   ],
-   "xhr": [
-    "200 POST /api/v1/marketing/campaigns/7eb850b9-62f1-4c0c-bb54-2d0e54895dc2/approve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/VO-SA_owner/mobile-sw-before.jpg",
-    "after": "shots/VO-SA_owner/mobile-sw-after.jpg"
-   },
-   "notes": []
-  },
   "MK-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 4975,
+   "ms": 4180,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 4xo7xln spring",
-    "3. fill \"Campaign subject\" = POVU spring clean 4xo7xln",
+    "2. fill \"Campaign name\" = M52 mhfvgfl spring",
+    "3. fill \"Campaign subject\" = POVU spring clean mhfvgfl",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"4xo7xln\"",
-    "9. click \"Request approval @ 4xo7xln\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"mhfvgfl\"",
+    "9. click \"Request approval @ mhfvgfl\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/4aa9a408-8c61-4e81-b052-094e355bd68f/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/72aa70d7-d609-4123-ac54-526f17dd4603/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 40723
+    "bytes": 44425
    },
    "shots": {
     "before": "shots/MK-1/mobile-tr-before.jpg",
@@ -2916,7 +2916,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1702,
+   "ms": 1428,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
@@ -2938,13 +2938,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12277,
+   "ms": 12044,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/be05833c-ebe8-442a-8cc2-7c2a8a42a4bc contains \"4xtgeh6\""
+    "5. backend readback GET /api/v1/marketing/campaigns/60bbc933-d1f4-4cd7-8545-1846260da141 contains \"mhkarr7\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -2952,8 +2952,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/be05833c-ebe8-442a-8cc2-7c2a8a42a4bc",
-    "contains": "4xtgeh6",
+    "url": "/api/v1/marketing/campaigns/60bbc933-d1f4-4cd7-8545-1846260da141",
+    "contains": "mhkarr7",
     "bytes": 660
    },
    "shots": {
@@ -2962,20 +2962,76 @@
    },
    "notes": []
   },
+  "VO-SC@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign created in the campaign studio",
+   "ms": 1974,
+   "click_log": [
+    "1. open /dashboard/marketing?tab=studio",
+    "2. fill \"Campaign code\" = M52-STU-mk7m21g",
+    "3. fill \"Campaign name\" = M52 mk7m21g POVU studio campaign",
+    "4. fill \"Start date\" = 2600-08-01",
+    "5. fill \"End date\" = 2600-08-28",
+    "6. click \"Create campaign\"",
+    "7. backend readback GET /api/v1/marketing/campaigns/be636776-3ef2-4e84-b437-f10d15dd8397 contains \"M52-STU-mk7m21g\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/marketing/campaigns"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/marketing/campaigns/be636776-3ef2-4e84-b437-f10d15dd8397",
+    "contains": "M52-STU-mk7m21g",
+    "bytes": 533
+   },
+   "shots": {
+    "before": "shots/VO-SC_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-SC_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-SA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Campaign approved in the campaign studio",
+   "ms": 2281,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 747b54fc-4230-4e8e-9b86-b18600da42ba",
+    "2. open /dashboard/marketing?tab=studio",
+    "3. select \"Campaign\" = M52-STA-mk96a22 · M52 mk96a22 POVU campaign to approve",
+    "4. click \"Approve campaign\"",
+    "5. API GET /api/v1/marketing/campaigns/747b54fc-4230-4e8e-9b86-b18600da42ba -> 200 contains \"APPROVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/marketing/campaigns/747b54fc-4230-4e8e-9b86-b18600da42ba/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-SA_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-SA_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-TS@owner|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Trade spend approved on its page",
-   "ms": 1990,
+   "ms": 9239,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/trade-spend -> id 2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3",
-    "2. open /dashboard/marketing/trade-spend/2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3",
+    "setup (m52_owner): 1. fixture m52_fixture_trade_spend.py -> ts 2310cc44-f1a1-4a81-a4eb-03c4c55fe843",
+    "2. open /dashboard/marketing/trade-spend/2310cc44-f1a1-4a81-a4eb-03c4c55fe843",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/trade-spend/2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/trade-spend/2310cc44-f1a1-4a81-a4eb-03c4c55fe843 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/trade-spend/2c2cbb84-7f4a-4a30-84b5-d0f6a00a9db3/approve"
+    "200 POST /api/v1/marketing/trade-spend/2310cc44-f1a1-4a81-a4eb-03c4c55fe843/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2991,15 +3047,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "Brand spend approved on its page",
-   "ms": 2295,
+   "ms": 1925,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id c517a92e-88dc-48b5-9eaa-33a523978654",
-    "2. open /dashboard/marketing/brand-spend/c517a92e-88dc-48b5-9eaa-33a523978654",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/brand-spend -> id 7d4b04da-e98c-42cf-b811-05d2f838fd95",
+    "2. open /dashboard/marketing/brand-spend/7d4b04da-e98c-42cf-b811-05d2f838fd95",
     "3. click \"Approve\"",
-    "4. API GET /api/v1/marketing/brand-spend/c517a92e-88dc-48b5-9eaa-33a523978654 -> 200 contains \"APPROVED\""
+    "4. API GET /api/v1/marketing/brand-spend/7d4b04da-e98c-42cf-b811-05d2f838fd95 -> 200 contains \"APPROVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/marketing/brand-spend/c517a92e-88dc-48b5-9eaa-33a523978654/approve"
+    "200 POST /api/v1/marketing/brand-spend/7d4b04da-e98c-42cf-b811-05d2f838fd95/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3015,16 +3071,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3911,
+   "ms": 3335,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id c1ac2c97-c32a-478b-86ef-f219ddc88a4e",
-    "2. open /dashboard/marketing/influencers/c1ac2c97-c32a-478b-86ef-f219ddc88a4e",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id b5f1fb7e-429c-45fd-9208-548bafc5b85a",
+    "2. open /dashboard/marketing/influencers/b5f1fb7e-429c-45fd-9208-548bafc5b85a",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/c1ac2c97-c32a-478b-86ef-f219ddc88a4e/links contains \"cf2127aa-a031-414a-bf72-dbaabcd64e0b\""
+    "8. backend readback GET /api/v1/marketing/influencers/b5f1fb7e-429c-45fd-9208-548bafc5b85a/links contains \"a869e5c4-da17-48f3-a35c-03c54981eed7\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -3032,8 +3088,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/c1ac2c97-c32a-478b-86ef-f219ddc88a4e/links",
-    "contains": "cf2127aa-a031-414a-bf72-dbaabcd64e0b",
+    "url": "/api/v1/marketing/influencers/b5f1fb7e-429c-45fd-9208-548bafc5b85a/links",
+    "contains": "a869e5c4-da17-48f3-a35c-03c54981eed7",
     "bytes": 407
    },
    "shots": {
@@ -3042,76 +3098,20 @@
    },
    "notes": []
   },
-  "VO-SC@owner|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign created in the campaign studio",
-   "ms": 2860,
-   "click_log": [
-    "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9mi360e",
-    "3. fill \"Campaign name\" = M52 9mi360e POVU studio campaign",
-    "4. fill \"Start date\" = 2242-06-01",
-    "5. fill \"End date\" = 2242-06-28",
-    "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/0cd14d27-9551-45b9-a212-0e0ec41f7680 contains \"M52-STU-9mi360e\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/marketing/campaigns"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/marketing/campaigns/0cd14d27-9551-45b9-a212-0e0ec41f7680",
-    "contains": "M52-STU-9mi360e",
-    "bytes": 533
-   },
-   "shots": {
-    "before": "shots/VO-SC_owner/mobile-tr-before.jpg",
-    "after": "shots/VO-SC_owner/mobile-tr-after.jpg"
-   },
-   "notes": []
-  },
-  "VO-SA@owner|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Campaign approved in the campaign studio",
-   "ms": 2533,
-   "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/campaigns -> id 4c2af01b-bbde-48ff-8fe8-b7da020ed092",
-    "2. open /dashboard/marketing?tab=studio",
-    "3. select \"Campaign\" = M52-STA-9mkc0tx · M52 9mkc0tx POVU campaign to approve",
-    "4. click \"Approve campaign\"",
-    "5. API GET /api/v1/marketing/campaigns/4c2af01b-bbde-48ff-8fe8-b7da020ed092 -> 200 contains \"APPROVED\""
-   ],
-   "xhr": [
-    "200 POST /api/v1/marketing/campaigns/4c2af01b-bbde-48ff-8fe8-b7da020ed092/approve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/VO-SA_owner/mobile-tr-before.jpg",
-    "after": "shots/VO-SA_owner/mobile-tr-after.jpg"
-   },
-   "notes": []
-  },
   "VO-SC@trade_marketing_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "trade_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2540,
+   "ms": 2313,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9qqc7t2",
-    "3. fill \"Campaign name\" = M52 9qqc7t2 POVU studio campaign",
-    "4. fill \"Start date\" = 2106-05-01",
-    "5. fill \"End date\" = 2106-05-28",
+    "2. fill \"Campaign code\" = M52-STU-nmtmpnj",
+    "3. fill \"Campaign name\" = M52 nmtmpnj POVU studio campaign",
+    "4. fill \"Start date\" = 2643-03-01",
+    "5. fill \"End date\" = 2643-03-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/2d5fa9b8-a867-4f86-b51d-5ab0c6d63afa contains \"M52-STU-9qqc7t2\""
+    "7. backend readback GET /api/v1/marketing/campaigns/0c6700b7-ae5c-4e13-9f87-2dcbc13c2a8d contains \"M52-STU-nmtmpnj\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3119,8 +3119,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/2d5fa9b8-a867-4f86-b51d-5ab0c6d63afa",
-    "contains": "M52-STU-9qqc7t2",
+    "url": "/api/v1/marketing/campaigns/0c6700b7-ae5c-4e13-9f87-2dcbc13c2a8d",
+    "contains": "M52-STU-nmtmpnj",
     "bytes": 533
    },
    "shots": {
@@ -3134,15 +3134,15 @@
    "reason": "",
    "persona": "trade_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2757,
+   "ms": 2320,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9qtu0jd",
-    "3. fill \"Campaign name\" = M52 9qtu0jd POVU studio campaign",
-    "4. fill \"Start date\" = 2541-09-01",
-    "5. fill \"End date\" = 2541-09-28",
+    "2. fill \"Campaign code\" = M52-STU-nmwsd57",
+    "3. fill \"Campaign name\" = M52 nmwsd57 POVU studio campaign",
+    "4. fill \"Start date\" = 2815-07-01",
+    "5. fill \"End date\" = 2815-07-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/6a251ae4-a840-4797-b5f5-6a85b831f053 contains \"M52-STU-9qtu0jd\""
+    "7. backend readback GET /api/v1/marketing/campaigns/5e6ed088-d123-43dc-bb74-2488ecb283f9 contains \"M52-STU-nmwsd57\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3150,8 +3150,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/6a251ae4-a840-4797-b5f5-6a85b831f053",
-    "contains": "M52-STU-9qtu0jd",
+    "url": "/api/v1/marketing/campaigns/5e6ed088-d123-43dc-bb74-2488ecb283f9",
+    "contains": "M52-STU-nmwsd57",
     "bytes": 533
    },
    "shots": {
@@ -3165,15 +3165,15 @@
    "reason": "",
    "persona": "trade_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2777,
+   "ms": 2356,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9qxkv8f",
-    "3. fill \"Campaign name\" = M52 9qxkv8f POVU studio campaign",
-    "4. fill \"Start date\" = 2227-02-01",
-    "5. fill \"End date\" = 2227-02-28",
+    "2. fill \"Campaign code\" = M52-STU-nmzwv0d",
+    "3. fill \"Campaign name\" = M52 nmzwv0d POVU studio campaign",
+    "4. fill \"Start date\" = 2641-04-01",
+    "5. fill \"End date\" = 2641-04-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/bc2cb957-f57a-4d7b-b08c-4e2e3bc425e0 contains \"M52-STU-9qxkv8f\""
+    "7. backend readback GET /api/v1/marketing/campaigns/36527c97-24a9-4e37-a84b-4e7ed9857283 contains \"M52-STU-nmzwv0d\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3181,8 +3181,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/bc2cb957-f57a-4d7b-b08c-4e2e3bc425e0",
-    "contains": "M52-STU-9qxkv8f",
+    "url": "/api/v1/marketing/campaigns/36527c97-24a9-4e37-a84b-4e7ed9857283",
+    "contains": "M52-STU-nmzwv0d",
     "bytes": 533
    },
    "shots": {
@@ -3196,15 +3196,15 @@
    "reason": "",
    "persona": "trade_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2626,
+   "ms": 2215,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9r1c78i",
-    "3. fill \"Campaign name\" = M52 9r1c78i POVU studio campaign",
-    "4. fill \"Start date\" = 2742-10-01",
-    "5. fill \"End date\" = 2742-10-28",
+    "2. fill \"Campaign code\" = M52-STU-nn34exq",
+    "3. fill \"Campaign name\" = M52 nn34exq POVU studio campaign",
+    "4. fill \"Start date\" = 2706-11-01",
+    "5. fill \"End date\" = 2706-11-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/8682c11a-11b8-479b-890a-e76edbb135ae contains \"M52-STU-9r1c78i\""
+    "7. backend readback GET /api/v1/marketing/campaigns/d216659d-d514-4601-83c6-2ab328810916 contains \"M52-STU-nn34exq\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3212,8 +3212,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/8682c11a-11b8-479b-890a-e76edbb135ae",
-    "contains": "M52-STU-9r1c78i",
+    "url": "/api/v1/marketing/campaigns/d216659d-d514-4601-83c6-2ab328810916",
+    "contains": "M52-STU-nn34exq",
     "bytes": 533
    },
    "shots": {
@@ -3227,15 +3227,15 @@
    "reason": "",
    "persona": "trade_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2647,
+   "ms": 2284,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9r4yxjj",
-    "3. fill \"Campaign name\" = M52 9r4yxjj POVU studio campaign",
-    "4. fill \"Start date\" = 2115-03-01",
-    "5. fill \"End date\" = 2115-03-28",
+    "2. fill \"Campaign code\" = M52-STU-nn66g2r",
+    "3. fill \"Campaign name\" = M52 nn66g2r POVU studio campaign",
+    "4. fill \"Start date\" = 2743-08-01",
+    "5. fill \"End date\" = 2743-08-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/cee3568d-dbcb-4ae4-8e88-9922cc1e30c8 contains \"M52-STU-9r4yxjj\""
+    "7. backend readback GET /api/v1/marketing/campaigns/8abc7054-befd-49a5-ac56-b66fe0efb404 contains \"M52-STU-nn66g2r\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3243,8 +3243,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/cee3568d-dbcb-4ae4-8e88-9922cc1e30c8",
-    "contains": "M52-STU-9r4yxjj",
+    "url": "/api/v1/marketing/campaigns/8abc7054-befd-49a5-ac56-b66fe0efb404",
+    "contains": "M52-STU-nn66g2r",
     "bytes": 533
    },
    "shots": {
@@ -3258,15 +3258,15 @@
    "reason": "",
    "persona": "trade_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2747,
+   "ms": 2261,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-9r8kxbi",
-    "3. fill \"Campaign name\" = M52 9r8kxbi POVU studio campaign",
-    "4. fill \"Start date\" = 2306-12-01",
-    "5. fill \"End date\" = 2306-12-28",
+    "2. fill \"Campaign code\" = M52-STU-nn9axc9",
+    "3. fill \"Campaign name\" = M52 nn9axc9 POVU studio campaign",
+    "4. fill \"Start date\" = 2589-04-01",
+    "5. fill \"End date\" = 2589-04-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/f384da5c-0c94-40ef-b634-983e8c027746 contains \"M52-STU-9r8kxbi\""
+    "7. backend readback GET /api/v1/marketing/campaigns/ebc6a2a5-ea79-4eb6-98c6-f28cd21d195a contains \"M52-STU-nn9axc9\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3274,8 +3274,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/f384da5c-0c94-40ef-b634-983e8c027746",
-    "contains": "M52-STU-9r8kxbi",
+    "url": "/api/v1/marketing/campaigns/ebc6a2a5-ea79-4eb6-98c6-f28cd21d195a",
+    "contains": "M52-STU-nn9axc9",
     "bytes": 533
    },
    "shots": {

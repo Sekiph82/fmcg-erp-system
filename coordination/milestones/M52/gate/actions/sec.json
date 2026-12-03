@@ -1,13 +1,13 @@
 {
  "category": "4.20 Security",
- "updated": "2026-12-03T08:40:42.493Z",
+ "updated": "2026-12-03T14:51:50.062Z",
  "cells": {
   "SE-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 113,
+   "ms": 103,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -26,7 +26,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 78,
+   "ms": 115,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -45,7 +45,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 84,
+   "ms": 125,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -64,7 +64,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 68,
+   "ms": 79,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -83,7 +83,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 69,
+   "ms": 68,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -102,7 +102,7 @@
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 61,
+   "ms": 63,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],

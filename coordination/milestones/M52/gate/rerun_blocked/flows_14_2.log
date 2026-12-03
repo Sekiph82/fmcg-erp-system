@@ -1,0 +1,7 @@
+{"flow":"HR-1|desktop.en","status":"PASS","reason":""}
+{"flow":"HR-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"HR-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.en","status":"PASS","reason":""}
+{"flow":"HR-1|mobile.sw","status":"FAIL","reason":"POST /api/v1/payroll-ke/runs answered 409: {\"error\":\"conflict\",\"code\":\"payroll_run_for_already_exists\",\"detail\":\"Payroll run for 1/2595 alre"}
+{"flow":"HR-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":773,"FAIL":1,"BLOCKED":6}

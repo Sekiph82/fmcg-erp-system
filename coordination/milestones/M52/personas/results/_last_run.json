@@ -1,258 +1,123 @@
 {
- "at": "2026-12-03T09:05:03.439Z",
+ "at": "2026-12-03T13:32:08.356Z",
  "args": [
   "--persona",
-  "S.quality_manager,S.factory_manager,S.ceo,S.coo,S.owner",
+  "M52.S02.T045.P08,M52.S02.T045.P09,M52.S02.T045.P17",
   "--locale",
   "en,sw,tr",
   "--viewport",
   "desktop,mobile",
   "--workers",
-  "1",
-  "--force",
-  "--screen",
-  "nav:bom#substitutes"
+  "1"
  ],
  "summary": [
   {
-   "pid": "S.owner",
+   "pid": "M52.S02.T045.P08",
    "locale": "en",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.owner",
+   "pid": "M52.S02.T045.P08",
    "locale": "en",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.owner",
+   "pid": "M52.S02.T045.P08",
    "locale": "sw",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.owner",
+   "pid": "M52.S02.T045.P08",
    "locale": "sw",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.owner",
+   "pid": "M52.S02.T045.P08",
    "locale": "tr",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.owner",
+   "pid": "M52.S02.T045.P08",
    "locale": "tr",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.ceo",
+   "pid": "M52.S02.T045.P09",
    "locale": "en",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.ceo",
+   "pid": "M52.S02.T045.P09",
    "locale": "en",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.ceo",
+   "pid": "M52.S02.T045.P09",
    "locale": "sw",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.ceo",
+   "pid": "M52.S02.T045.P09",
    "locale": "sw",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.ceo",
+   "pid": "M52.S02.T045.P09",
    "locale": "tr",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.ceo",
+   "pid": "M52.S02.T045.P09",
    "locale": "tr",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.coo",
+   "pid": "M52.S02.T045.P17",
    "locale": "en",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.coo",
+   "pid": "M52.S02.T045.P17",
    "locale": "en",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.coo",
+   "pid": "M52.S02.T045.P17",
    "locale": "sw",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.coo",
+   "pid": "M52.S02.T045.P17",
    "locale": "sw",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.coo",
+   "pid": "M52.S02.T045.P17",
    "locale": "tr",
    "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   },
   {
-   "pid": "S.coo",
+   "pid": "M52.S02.T045.P17",
    "locale": "tr",
    "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.factory_manager",
-   "locale": "en",
-   "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.factory_manager",
-   "locale": "en",
-   "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.factory_manager",
-   "locale": "sw",
-   "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.factory_manager",
-   "locale": "sw",
-   "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.factory_manager",
-   "locale": "tr",
-   "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.factory_manager",
-   "locale": "tr",
-   "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.quality_manager",
-   "locale": "en",
-   "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.quality_manager",
-   "locale": "en",
-   "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.quality_manager",
-   "locale": "sw",
-   "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.quality_manager",
-   "locale": "sw",
-   "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.quality_manager",
-   "locale": "tr",
-   "vpName": "desktop",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
-  },
-  {
-   "pid": "S.quality_manager",
-   "locale": "tr",
-   "vpName": "mobile",
-   "ran": 5,
-   "PASS": 4,
-   "BLOCKED": 1
+   "ran": 0
   }
  ]
 }
