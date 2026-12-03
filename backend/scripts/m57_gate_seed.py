@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ISSUER = os.environ.get("GATE_IDP_ISSUER", "http://127.0.0.1:9450").rstrip("/")
 USERS = {"m52_production_manager": "approver", "m52_procurement_officer": "buyer"}   # buyer holds procurement.create (price proposals)
+# GATE_USERS='{"<erp username>": "<login hint>"}' replaces USERS; with a real IdP, pre-fill users.<hint>.sub in GATE_IDP_CONFIG
+USERS = json.loads(os.environ["GATE_USERS"]) if os.environ.get("GATE_USERS") else USERS
 CROSSWALKS = [("product", "M52-DS-750", "FL-POVU-DS-750"), ("material", "M52-MAT-SLES", "FL-POVU-SLES-70"),
               ("material", "M52-MAT-LABSA", "FL-POVU-LABSA-96"), ("material", "M52-MAT-WATER", "FL-POVU-WATER"),
               ("material", "M52-MAT-NAOH50", "FL-POVU-NAOH-50"), ("material", "M52-MAT-NACL", "FL-POVU-NACL"),
