@@ -88,6 +88,8 @@ class Asset(Base, TimestampMixin):
         index=True,
     )
     notes = Column(Text, nullable=True)
+    # M57.S01.T020 (E6): the fleet vehicle this CMMS asset is (kept in step by a DB trigger, migration 20261220_0111)
+    fleet_vehicle_id = Column(UUID(as_uuid=True), ForeignKey("fleet_vehicles.id", ondelete="SET NULL"), nullable=True)
 
     pm_plans = relationship("PMPlan", back_populates="asset", cascade="all, delete-orphan")
     breakdowns = relationship("BreakdownRecord", back_populates="asset", cascade="all, delete-orphan")

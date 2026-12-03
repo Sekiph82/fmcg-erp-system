@@ -1,0 +1,46 @@
+# M57.S01.T020 (E4 targets, E5 trips, E6 vehicles as CMMS assets, E10 spare parts in the stock ledger) - raw test output
+Own disposable PostgreSQL 16 container m57e-pg (127.0.0.1:37642); template m57e_tmpl at head 20261220_0111 + minimal synthetic POVU rows; one database per file.
+Migration 0111: upgrade, downgrade 20261219_0110, upgrade on the template: clean; the new test also does downgrade/upgrade on its populated database.
+## touched-module DB files (M48 runner copy pointed at the own container)
+ test_m05_s03_t003_stock_concurrency_db.py | PASS | 5 passed, 12 warnings in 11.68s 
+ test_m08_s03_t002_production_inventory_atomicity_db.py | PASS | 5 passed, 11 warnings in 13.06s 
+ test_m25_s03_t001_inventory_valuation.py | PASS | 16 passed in 17.23s 
+ test_m40_review_fixes_db.py | PASS | 1 passed, 79 warnings in 36.78s 
+ test_m40_s01_t001_feedback_loyalty_db.py | PASS | 1 passed, 5 warnings in 8.61s 
+ test_m40_s01_t002_technician_jobs_db.py | PASS | 1 passed in 10.25s 
+ test_m40_s01_t004_shelf_check_db.py | PASS | 1 passed in 9.57s 
+ test_m40_s02_t001_approval_inbox_db.py | PASS | 6 passed, 93 warnings in 36.38s 
+ test_m40_s02_t001_lookup_db.py | PASS | 1 passed in 9.18s 
+ test_m40_s02_t001_route_guard_db.py | PASS | 2 passed, 75 warnings in 36.50s 
+ test_m43_s01_t007_quotas_db.py | PASS | 1 passed in 7.75s 
+ test_m43_s01_t016_teams_views_db.py | PASS | 2 passed in 7.06s 
+ test_m45_s01_t024_carryovers.py | PASS | 5 passed in 9.07s 
+ test_m52_fk_indexes_after_tenancy.py | PASS | 2 passed in 1.82s 
+ test_m52_rf_se4_populated_downgrade.py | PASS | 1 passed in 153.22s (0:02:33) 
+ test_m52_s01_t003_closeout_db.py | PASS | 7 passed in 24.53s 
+ test_m52_s01_t006_authz_db.py | PASS | 8 passed, 83 warnings in 58.41s 
+ test_m52_s01_t017_tenancy_db.py | PASS | 45 passed, 83 warnings in 337.04s (0:05:37) 
+TOTAL files=18 PASS=18
+
+## test_m40_s01_t002_technician_jobs_db.py rerun after the last spare-part change (legacy part enters the ledger on first use)
+[1/1] PASS             test_m40_s01_t002_technician_jobs_db.py: 1 passed in 8.87s
+TOTAL files=1 PASS=1
+
+## own/M57 DB files (ECO_DB=1, one DB per file)
+== tests/test_m57_canonical_links.py (eco_2e50623b1fed414c9a0b42e1)
+1 passed in 67.43s (0:01:07)
+== tests/test_m57_canonical_downtime.py (eco_9b012e186f7b4daab583b5af)
+1 passed in 64.53s (0:01:04)
+== tests/test_m57_change_feed.py (eco_9afc8fd066164f09a8669db2)
+2 passed in 31.21s
+== tests/test_m57_commands.py (eco_0c5317ba59274124810843f3)
+1 passed in 32.93s
+== tests/test_m57_stock_movement_reversal.py (eco_06dc0362f1764a67ac7ad8e1)
+2 passed in 44.99s
+== tests/test_m57_stock_semantics.py (eco_6efb47f4b7b24eccb80747f5)
+2 passed in 33.18s
+
+## backend no-DB suite (cd backend && python -m pytest tests -q -p no:cacheprovider)
+2404 passed, 990 skipped in 238.81s (0:03:58)
+
+Found while testing: spare usage posted the ISSUE before the stock row was flushed (mirror read 0); unit_cost float x Decimal; a stock movement needs an existing user (test uses a real user id).

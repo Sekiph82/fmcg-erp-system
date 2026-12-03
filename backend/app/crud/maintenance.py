@@ -462,15 +462,82 @@ async def get_spare_part(db: AsyncSession, part_id: uuid.UUID) -> Optional[Spare
     return result.scalar_one_or_none()
 
 
-async def create_spare_part(db: AsyncSession, data: dict) -> SparePart:
-    sp = SparePart(**data)
+MAINT_STORE = "MAINT-STORE"
+
+
+async def _maintenance_store(db: AsyncSession):
+    """M57.S01.T020 (E10): the company's maintenance store, where spare parts are stock items."""
+    from app.models.master import Warehouse, WarehouseType
+    wh = (await db.execute(select(Warehouse).where(Warehouse.code == MAINT_STORE))).scalar_one_or_none()
+    if wh is None:
+        wh = Warehouse(code=MAINT_STORE, name="Maintenance store (spare parts)", warehouse_type=WarehouseType.RAW_MATERIAL,
+                       is_active=True)
+        db.add(wh)
+        await db.flush()
+    return wh
+
+
+async def _ensure_stock_item(db: AsyncSession, sp: SparePart) -> None:
+    """A spare part without a stock item gets a CONSUMABLE material SP-<part_no> (same rule as migration 20261220_0111)."""
+    if sp.material_id is not None:
+        return
+    from app.models.master import Material, MaterialType, UnitOfMeasure
+    code = f"SP-{sp.part_no}"[:50]
+    mat = (await db.execute(select(Material).where(Material.code == code))).scalar_one_or_none()
+    if mat is None:
+        unit = (sp.unit or "").upper()
+        mat = Material(code=code, name=sp.name, material_type=MaterialType.CONSUMABLE,
+                       uom=UnitOfMeasure(unit) if unit in UnitOfMeasure.__members__ else UnitOfMeasure.PCS,
+                       reorder_point=sp.reorder_level or 0, lead_time_days=sp.lead_time_days or 0, is_active=sp.is_active)
+        db.add(mat)
+        await db.flush()
+    opening = Decimal(str(sp.current_stock or 0))
+    sp.material_id = mat.id
+    if opening > 0:   # written outside this service (import, script): its balance enters the ledger once, as in the migration
+        sp.current_stock = Decimal("0")   # same flush as the link (the guard allows it); the opening movement sets it back
+    await db.flush()
+    if opening > 0:
+        from app.models.inventory import MovementType
+        await _post_spare_movement(db, sp, MovementType.ADJUSTMENT, opening, f"SP-OPEN-{sp.part_no}",
+                                   f"Opening stock of spare part {sp.part_no} moved into the stock ledger")
+
+
+async def _post_spare_movement(db: AsyncSession, sp: SparePart, movement_type, quantity: Decimal, reference: str,
+                               notes: str, user_id: Optional[uuid.UUID] = None) -> None:
+    """Spare-part stock changes are validated ledger movements in MAINT-STORE; spare_parts.current_stock is the DB mirror."""
+    from datetime import date as _date
+
+    from app.crud import inventory as inv
+    from app.models.inventory import MovementType, StockType
+    from app.schemas.inventory import StockMovementCreate
+    await _ensure_stock_item(db, sp)
+    wh = await _maintenance_store(db)
+    out = movement_type in (MovementType.ISSUE, MovementType.WRITE_OFF)
+    unit_cost = Decimal(str(sp.unit_cost)) if sp.unit_cost is not None else None
+    await inv.create_movement(db, StockMovementCreate(
+        reference_number=reference[:100], movement_type=movement_type, stock_type=StockType.MATERIAL, movement_date=_date.today(),
+        material_id=sp.material_id, source_warehouse_id=wh.id if out else None,
+        destination_warehouse_id=None if out else wh.id, quantity=quantity, unit_cost=unit_cost,
+        total_cost=(abs(quantity) * unit_cost) if unit_cost is not None else None, notes=notes), user_id)
+    await db.flush()          # the stock row is written now, so the ledger mirror has updated current_stock
+    await db.refresh(sp)
+
+
+async def create_spare_part(db: AsyncSession, data: dict, user_id: Optional[uuid.UUID] = None) -> SparePart:
+    from app.models.inventory import MovementType
+    opening = Decimal(str(data.pop("current_stock", 0) or 0))
+    sp = SparePart(**data, current_stock=0)
     db.add(sp)
     await db.flush()
+    await _ensure_stock_item(db, sp)
+    if opening > 0:
+        await _post_spare_movement(db, sp, MovementType.ADJUSTMENT, opening, f"SP-OPEN-{sp.part_no}",
+                                   f"Opening stock of spare part {sp.part_no}", user_id)
     await db.refresh(sp)
     return sp
 
 
-async def update_spare_part(db: AsyncSession, sp: SparePart, data: dict) -> SparePart:
+async def update_spare_part(db: AsyncSession, sp: SparePart, data: dict, user_id: Optional[uuid.UUID] = None) -> SparePart:
     locked_result = await db.execute(
         select(SparePart).where(SparePart.id == sp.id).with_for_update()
     )
@@ -498,10 +565,21 @@ async def update_spare_part(db: AsyncSession, sp: SparePart, data: dict) -> Spar
             "spare_part_id": str(sp.id),
             "reserved_quantity": float(reserved),
         })
+    counted = data.pop("current_stock", None)
+    if sp.material_id is not None and data.get("material_id") not in (None, sp.material_id):
+        raise SparePartAvailabilityError({"message": "A spare part stays linked to its stock item.", "spare_part_id": str(sp.id)})
     for k, v in data.items():
         if v is not None:
             setattr(sp, k, v)
     await db.flush()
+    if counted is not None:   # a counted quantity is booked as the difference (ledger ADJUSTMENT), never written over the balance
+        from app.models.inventory import MovementType
+        await _ensure_stock_item(db, sp)
+        await db.refresh(sp)
+        delta = Decimal(str(counted)) - Decimal(str(sp.current_stock))
+        if delta != 0:
+            await _post_spare_movement(db, sp, MovementType.ADJUSTMENT, delta, f"SP-COUNT-{sp.part_no}",
+                                       f"Stock count of spare part {sp.part_no}: {counted}", user_id)
     await db.refresh(sp)
     return sp
 
@@ -607,7 +685,9 @@ async def record_spare_usage(
 
     usage = SparePartUsage(**data, used_by_id=user_id)
     db.add(usage)
-    sp.current_stock = Decimal(str(sp.current_stock)) - quantity
     await db.flush()
+    from app.models.inventory import MovementType
+    await _post_spare_movement(db, sp, MovementType.ISSUE, quantity, f"SP-USE-{str(usage.id)[:8]}",
+                               f"Spare part {sp.part_no} used on asset {data['asset_id']}", user_id)
     await db.refresh(usage)
     return usage

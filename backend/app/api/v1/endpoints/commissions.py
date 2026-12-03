@@ -206,3 +206,15 @@ async def ack_rec(rec_id: UUID, payload: CMAIRecAck, db: AsyncSession = Depends(
     if not rec:
         raise _404("Recommendation")
     return rec
+
+
+# M57.S01.T020 reconciliation view (read-only)
+from app.core.access_control import require_any_permission as _require_any  # noqa: E402
+from app.services import canonical_links as _links  # noqa: E402
+
+
+@router.get("/target-reconciliation")
+async def target_reconciliation(user_id: Optional[UUID] = None, db: AsyncSession = Depends(get_db),
+                                _=Depends(_require_any(("sales.view", "finance.view")))):
+    """Audit E4: one person's field, commission and CRM quota targets compared on the canonical sales_targets."""
+    return await _links.target_reconciliation(db, user_id=user_id)

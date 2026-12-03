@@ -866,12 +866,12 @@ async def list_spare_parts(
 async def create_spare_part(
     body: SparePartCreate,
     db: AsyncSession = Depends(get_db),
-    _=Depends(require_permission("maintenance", "create")),
+    current_user: User = Depends(require_permission("maintenance", "create")),
 ):
     data = body.model_dump()
     if data.get("material_id"):
         data["material_id"] = uuid.UUID(data["material_id"])
-    sp = await crud.create_spare_part(db, data)
+    sp = await crud.create_spare_part(db, data, current_user.id)   # M57.S01.T020: opening stock = ledger movement
     await db.commit()
     return _sp_read(sp)
 
@@ -881,13 +881,13 @@ async def update_spare_part(
     part_id: uuid.UUID,
     body: SparePartUpdate,
     db: AsyncSession = Depends(get_db),
-    _=Depends(require_permission("maintenance", "edit")),
+    current_user: User = Depends(require_permission("maintenance", "edit")),
 ):
     sp = await crud.get_spare_part(db, part_id)
     if not sp:
         raise HTTPException(status_code=404, detail="Spare part not found")
     try:
-        sp = await crud.update_spare_part(db, sp, body.model_dump(exclude_none=True))
+        sp = await crud.update_spare_part(db, sp, body.model_dump(exclude_none=True), current_user.id)
     except LookupError as exc:
         await db.rollback()
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -1237,3 +1237,14 @@ async def my_spares(kind: str, job_id: uuid.UUID, body: _SpareIn, db: AsyncSessi
         raise HTTPException(409, exc.detail) from exc
     await db.commit()
     return {"detail": "Recorded"}
+
+
+# M57.S01.T020 reconciliation view (read-only)
+from app.services import canonical_links as _links  # noqa: E402
+
+
+@router.get("/reconciliation")
+async def maintenance_reconciliation(db: AsyncSession = Depends(get_db),
+                                     _=Depends(require_permission("maintenance", "view"))):
+    """Audit E6/E10: vehicles as CMMS assets with their maintenance cost; spare parts as MAINT-STORE stock items."""
+    return await _links.maintenance_reconciliation(db)

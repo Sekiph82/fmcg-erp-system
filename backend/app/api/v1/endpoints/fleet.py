@@ -267,3 +267,15 @@ async def ai_fuel_anomaly(db: AsyncSession = Depends(get_db)):
 @router.get("/ai/maintenance-predictor")
 async def ai_maintenance_predictor(db: AsyncSession = Depends(get_db)):
     return await svc.ai_maintenance_predictor(db)
+
+
+# M57.S01.T020 reconciliation view (read-only)
+from app.core.access_control import require_any_permission as _require_any  # noqa: E402
+from app.services import canonical_links as _links  # noqa: E402
+
+
+@router.get("/reconciliation/trips")
+async def trip_reconciliation(db: AsyncSession = Depends(get_db),
+                              _=Depends(_require_any(("fleet.view", "logistics.view")))):
+    """Audit E5: fleet trips and delivery trips without a (unique same-day, same-plate) partner."""
+    return await _links.trip_reconciliation(db)

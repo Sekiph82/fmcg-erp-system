@@ -180,6 +180,8 @@ class MaintenanceRecord(Base, TimestampMixin):
     downtime_days = Column(Integer, nullable=True)
     completed = Column(Boolean, default=False, nullable=False)
     notes = Column(Text, nullable=True)
+    # M57.S01.T020 (E6): the vehicle's CMMS asset, set by a DB trigger from vehicle_id
+    asset_id = Column(UUID(as_uuid=True), ForeignKey("assets.id", ondelete="SET NULL"), nullable=True, index=True)
 
     vehicle = relationship("Vehicle", back_populates="maintenance_records")
 

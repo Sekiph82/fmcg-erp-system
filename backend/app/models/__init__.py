@@ -279,6 +279,7 @@ from app.models.ecosystem_imports import FormulaReleaseImport  # noqa: F401  M57
 from app.models.ecosystem_packaging import PackagingSpec  # noqa: F401  M57.S03.T006
 from app.models.ecosystem_artifacts import EcosystemArtifact  # noqa: F401  M57.S03.T007
 from app.models.ecosystem_sync import EcosystemCrosswalk, SyncChangeEvent, SyncCommand, SyncSnapshot  # noqa: F401  M57.S03.T001-T004
+from app.models.sales_targets import SalesTarget  # noqa: F401  M57.S01.T020 (E4)
 
 # ── Machine + Operator Intelligence ──────────────────────────────────────────
 from app.models.machine_operator import (
