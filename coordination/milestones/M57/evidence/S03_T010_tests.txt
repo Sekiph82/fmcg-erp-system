@@ -1,0 +1,41 @@
+# M57.S03.T010 private deployment, backup and restore - raw rehearsal output (own disposable stack: m57e-pg 127.0.0.1:37642, docker network m57e-net, postgres:16-alpine; synthetic POVU data; no real domain, cloud or deployment)
+Source: database cloned from the head template (20261222_0113) + 250 synthetic POVU products; storage: documents (incl. a 70 MB file, larger than one 64 MiB seal chunk), media, ecosystem artifacts (content-addressed path). Backup with deploy/backup/backup.sh in postgres:16-alpine, seal/open with deploy/backup/seal.py (fresh random BACKUP_ENCRYPTION_KEY, never printed), restore with deploy/backup/restore.sh into a new empty database and empty directories.
+First rehearsal found: seal.py open on Windows wrote SHA256SUMS with CRLF, sha256sum -c in the Linux container failed every file; fixed (LF on every OS). Final rehearsal:
+## rehearsal
+backup.sh exit 0 /backup/work/t1 
+backup set: ['SHA256SUMS', 'erp.dump', 'storage-documents.tar.gz', 'storage-ecosystem-artifacts.tar.gz', 'storage-media.tar.gz']
+seal exit 0 
+sealed: ['MANIFEST.json.enc', 'erp.dump.enc', 'storage-documents.tar.gz.enc', 'storage-ecosystem-artifacts.tar.gz.enc', 'storage-media.tar.gz.enc'] plaintext left: []
+plaintext marker in sealed archive: False
+open tampered exit 1 erp.dump.enc: chunk 0 failed authentication (wrong key or tampered)
+open with wrong key exit 1 MANIFEST.json.enc: chunk 0 failed authentication (wrong key or tampered)
+open truncated exit 1 storage-documents.tar.gz.enc: chunk 0 failed authentication (wrong key or tampered)
+open exit 0
+restore.sh exit 0 erp.dump: OK
+storage-documents.tar.gz: OK
+storage-ecosystem-artifacts.tar.gz: OK
+storage-media.tar.gz: OK
+restored /restore 
+second restore into the now non-empty database exit 3 target database m57e_bk_dst is not empty; restore only into a new database
+tables 1033 rows 2076 -> restored tables 1033 rows 2076 differences {}
+products POVU-BK: 250
+alembic 20261222_0113 -> 20261222_0113
+tenant policies 986 -> 986
+user triggers 508 -> 508
+storage documents: files 2 -> 2 identical True
+storage media: files 1 -> 1 identical True
+storage ecosystem-artifacts: files 2 -> 2 identical True
+{"rehearsal": "done"}
+
+## compose and script checks
+﻿docker compose config (default profile) exit 0; with profiles backup+optimizer exit 0; services: db migrate redis backend backup-seal clamav load-optimizer worker backup frontend 
+bash -n deploy/backup/backup.sh: ok
+bash -n deploy/backup/restore.sh: ok
+bash -n deploy/offline/make_bundle.sh: ok
+bash -n deploy/offline/install.sh: ok
+
+## SBOM rehearsal (deploy/sbom/make_sbom.py with the host pip list + frontend/package-lock.json; the bundle script runs pip list inside the backend image)
+﻿bomFormat CycloneDX 1.5 components 764 backend 259 frontend 505
+['pkg:pypi/fastapi@0.139.2', 'pkg:npm/next@16.4.6', 'pkg:npm/react@18.3.1']
+
+Not executed here: make_bundle.sh (full production image build), install.sh on a clean host, update/rollback drill, migrate after restore. Owed to M57.S04.T001.

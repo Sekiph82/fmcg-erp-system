@@ -273,6 +273,45 @@ Use `pg_dump --clean --if-exists` when the dump is meant to replace an existing 
 - The rehearsal script from M01 is the tested procedure.
 - Record each rehearsal under M47.S02.T009.
 
+### Private deployment, backup and restore (M57.S03.T010)
+
+**Topology.** The ERP runs on the company LAN (primary). FormuLab and PackLab servers reach it at `ECOSYSTEM_PUBLIC_BASE_URL`
+(a LAN name, set in `.env.production`); the cloud holds only encrypted backup copies (disaster recovery), never a live database.
+Everything is configured through `.env.production` (URLs, secrets, `BACKUP_ENCRYPTION_KEY`); nothing is hard-coded to a host.
+
+**Install and update without GitHub.** On a build machine with network access, `NEXT_PUBLIC_API_URL=<site API URL>
+deploy/offline/make_bundle.sh <version>` builds the images and writes `bundle-<version>/` with `images.tar` (backend, frontend,
+PostgreSQL, Redis, ClamAV), the compose file, the env template, `deploy/` scripts, a CycloneDX SBOM (`sbom.cdx.json`, from
+`pip list` inside the backend image and `frontend/package-lock.json`) and `SHA256SUMS`. On the site, copy the bundle (USB or LAN
+share) and run `deploy/offline/install.sh`: it verifies the checksums, `docker load`s the images and starts the stack with
+`--pull never --no-build` (no registry, no GitHub). The `migrate` service applies schema changes. **Update:** back up, then run
+`install.sh` from the new bundle. **Rollback:** run `install.sh` from the previous bundle and, if the new release migrated the
+database, restore the backup taken before the update (schema downgrades are not a production rollback path).
+**Artifact registry plan:** sites with several servers may load `images.tar` into a private LAN registry (`registry:2`/Harbor)
+and pull from there; release images are tagged with the version (`fmcg-erp-backend:<version>`), the bundle's `SHA256SUMS` and
+SBOM are kept with each release. No public registry or GitHub access is needed at install or update time.
+
+**Backup (tested on a disposable stack, see `coordination/milestones/M57/evidence/S03_T010_tests.txt`).**
+```bash
+docker compose -f docker-compose.prod.yml --profile backup run --rm backup        # step 1: dump + storage archives + SHA256SUMS
+docker compose -f docker-compose.prod.yml --profile backup run --rm backup-seal   # step 2: AES-256-GCM sealed copy in ./backups/sealed, plaintext removed
+```
+Step 1 (`deploy/backup/backup.sh`, postgres:16-alpine) writes a custom-format `pg_dump` of the database as the owner role (row
+level security would hide rows from the application role), one archive per storage volume (documents, media, FormuLab/PackLab
+engineering artifacts) and `SHA256SUMS`. Step 2 (`deploy/backup/seal.py`) refuses a set whose checksums differ, encrypts every file
+in authenticated chunks (reordering, truncation or tampering is detected) and writes a sealed manifest. Copy `./backups/sealed/<stamp>`
+to any off-site/cloud object store with the operator's own tool; the key never travels with it.
+
+**Restore** (into a NEW, empty database and empty storage directories; never over a live installation):
+```bash
+python deploy/backup/seal.py open backups/sealed/<stamp> /restore/<stamp>     # BACKUP_ENCRYPTION_KEY set; verifies every file
+# create the empty database, then in a postgres:16-alpine container with the restore set and storage directories mounted:
+BACKUP_SET=/restore/<stamp> STORAGE_DIRS="/data/documents /data/media /data/ecosystem-artifacts" sh deploy/backup/restore.sh
+docker compose -f docker-compose.prod.yml run --rm migrate   # re-grants the application role; upgrades an older backup
+```
+The secrets of the original installation (`SECRET_KEY`, `WEBHOOK_SECRET_ENCRYPTION_KEY`) are still needed to read encrypted
+columns after a restore; keep them, and `BACKUP_ENCRYPTION_KEY`, outside the backups.
+
 ### Production hardening notes
 
 - **`/metrics`:** answers only loopback callers unless `METRICS_TOKEN` is set; then it needs `Authorization: Bearer <token>`. Request labels are route templates, so link tokens never appear there.

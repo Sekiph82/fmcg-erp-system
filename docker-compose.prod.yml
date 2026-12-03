@@ -96,6 +96,9 @@ services:
       DOCUMENT_STORAGE_PROVIDER: ${DOCUMENT_STORAGE_PROVIDER:-local}
       DOCUMENT_STORAGE_PATH: /var/lib/fmcg-erp/documents
       MEDIA_STORAGE_PATH: /var/lib/fmcg-erp/media   # M47: CMS video/audio survive redeploys
+      # M57.S03.T010: FormuLab/PackLab engineering files (content-addressed) and the public URL their signed links use
+      ECOSYSTEM_ARTIFACT_PATH: /var/lib/fmcg-erp/ecosystem-artifacts
+      ECOSYSTEM_PUBLIC_BASE_URL: ${ECOSYSTEM_PUBLIC_BASE_URL:?set ECOSYSTEM_PUBLIC_BASE_URL (the URL FormuLab/PackLab reach the ERP API at)}
       DOCUMENT_CLAMAV_HOST: ${DOCUMENT_CLAMAV_HOST:-clamav}
       FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
       RUN_BACKGROUND_JOBS_IN_WEB: "false"   # M57.S01.T013: the worker service runs the loops
@@ -104,6 +107,7 @@ services:
     volumes:
       - documents_data:/var/lib/fmcg-erp/documents
       - media_data:/var/lib/fmcg-erp/media
+      - ecosystem_artifacts:/var/lib/fmcg-erp/ecosystem-artifacts
     command: ["sh", "-c", "gunicorn app.main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --forwarded-allow-ips=$${FORWARDED_ALLOW_IPS:-127.0.0.1} --workers $${WEB_CONCURRENCY:-2} --timeout 120"]
     depends_on:
       db:
@@ -138,9 +142,11 @@ services:
       DOCUMENT_STORAGE_PROVIDER: ${DOCUMENT_STORAGE_PROVIDER:-local}
       DOCUMENT_STORAGE_PATH: /var/lib/fmcg-erp/documents
       MEDIA_STORAGE_PATH: /var/lib/fmcg-erp/media
+      ECOSYSTEM_ARTIFACT_PATH: /var/lib/fmcg-erp/ecosystem-artifacts
     volumes:
       - documents_data:/var/lib/fmcg-erp/documents
       - media_data:/var/lib/fmcg-erp/media
+      - ecosystem_artifacts:/var/lib/fmcg-erp/ecosystem-artifacts
     command: ["python", "-m", "app.worker"]
     depends_on:
       backend:
@@ -182,8 +188,65 @@ services:
         reservations:
           memory: 128M
 
+  # M57.S03.T008 shared load optimizer (PackingSolver, MIT; licence review in coordination/milestones/M57/evidence). Internal only:
+  # the ERP calls it (LOAD_OPTIMIZER_URL=http://load-optimizer:8090); PackLab goes through the ERP. Profile "optimizer".
+  load-optimizer:
+    image: fmcg-erp-load-optimizer:prod
+    build:
+      context: ./services/load-optimizer
+    profiles: ["optimizer"]
+    restart: unless-stopped
+    environment:
+      LOAD_OPTIMIZER_TOKEN: ${LOAD_OPTIMIZER_TOKEN:-}
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+
+  # M57.S03.T010 backup (profile "backup": docker compose -f docker-compose.prod.yml --profile backup run --rm backup, then
+  # ... run --rm backup-seal). Step 1 dumps the database (owner role) and archives the three storage volumes into backup_work;
+  # step 2 encrypts the set (AES-256-GCM, BACKUP_ENCRYPTION_KEY) into ./backups/sealed for the off-site copy and deletes the
+  # plaintext. Restore and the encrypted cloud/DR copy: docs/DEPLOYMENT.md "Private deployment, backup and restore".
+  backup:
+    image: postgres:16-alpine
+    profiles: ["backup"]
+    restart: "no"
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_WORK: /backup/work
+      STORAGE_DIRS: /data/documents /data/media /data/ecosystem-artifacts
+    volumes:
+      - ./deploy/backup:/opt/backup:ro
+      - backup_work:/backup/work
+      - documents_data:/data/documents:ro
+      - media_data:/data/media:ro
+      - ecosystem_artifacts:/data/ecosystem-artifacts:ro
+    command: ["sh", "/opt/backup/backup.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backup-seal:
+    image: fmcg-erp-backend:prod
+    profiles: ["backup"]
+    restart: "no"
+    user: "0"
+    environment:
+      BACKUP_ENCRYPTION_KEY: ${BACKUP_ENCRYPTION_KEY:-}   # seal.py refuses to run without a 32-byte key
+    volumes:
+      - ./deploy/backup:/opt/backup:ro
+      - backup_work:/backup/work
+      - ./backups/sealed:/backup/sealed
+    command: ["sh", "-c", "for s in /backup/work/*/; do [ -f \"$$s/SHA256SUMS\" ] && python /opt/backup/seal.py seal \"$$s\" \"/backup/sealed/$$(basename $$s)\" && rmdir \"$$s\"; done"]
+
 volumes:
   postgres_data:
   documents_data:
   media_data:
+  ecosystem_artifacts:
   clamav_db:
+  backup_work:

@@ -5,3 +5,6 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Shell scripts run inside Linux containers (bind-mounted from a Windows checkout too): always LF (M57.S03.T010)
+*.sh text eol=lf
