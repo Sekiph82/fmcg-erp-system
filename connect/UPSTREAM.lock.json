@@ -1,0 +1,70 @@
+{
+  "_comment": "POVU CONNECT upstream pins (M53.S01.T001). Images are pinned by digest; sources by tag + commit for audit and the AGPL/GPL source offer. Update procedure: connect/README.md#update-and-rollback.",
+  "locked_at": "2026-12-03",
+  "components": {
+    "synapse": {
+      "role": "Matrix homeserver (chat events, media, push rules)",
+      "repo": "https://github.com/element-hq/synapse",
+      "tag": "v1.166.0",
+      "commit": "78f7dba4e36204211c9eb47795603c3a10012f2e",
+      "image": "matrixdotorg/synapse:v1.166.0@sha256:2cdc84f1de4687af89e4b7b1fe7b5f93e0ee7913243b63f79b05319cb6a8f525",
+      "licence": "AGPL-3.0-only (or Element commercial); used unmodified",
+      "source_sha256": "26ebf74f5c06224a017cd64cc8bcbbaa0b21414f1d029138ffdd72d4076299a1"
+    },
+    "element-web": {
+      "role": "Web/PWA client, rebranded as POVU CONNECT by config/assets only (M53.S01.T002)",
+      "repo": "https://github.com/element-hq/element-web",
+      "tag": "v1.12.36",
+      "commit": "9eb31af15759ebfee2de5466d77a8af6b0a5da17",
+      "image": "ghcr.io/element-hq/element-web:v1.12.36@sha256:8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561",
+      "licence": "AGPL-3.0-only OR GPL-3.0-only (or Element commercial); used unmodified, configured by config.json",
+      "source_sha256": "1a8fa6ff2a44a1a90fa09e674bac421838790466bb182f104546980c60ff0979"
+    },
+    "matrix-js-sdk": {
+      "role": "SDK for the ERP bridge/bot and the stack smoke test",
+      "repo": "https://github.com/matrix-org/matrix-js-sdk",
+      "tag": "v45.2.0",
+      "commit": "be4be3b1ef80082a9963afbfaa462a2b1e39feff",
+      "npm": "matrix-js-sdk@45.2.0 (connect/sdk-smoke/package-lock.json)",
+      "licence": "Apache-2.0",
+      "source_sha256": "6d8f835407843fe8fd80999ebfeb4d4a447ceec9676cfef405f670aa2db44313"
+    },
+    "postgres": {
+      "role": "Synapse's own database (separate container, role and volume from the ERP database)",
+      "image": "postgres:16-alpine@sha256:16bc17c64a573ef34162af9298258d1aec548232985b33ed7b1eac33ba35c229",
+      "licence": "PostgreSQL"
+    },
+    "caddy": {
+      "role": "Reverse proxy: loopback HTTP locally, TLS in production; Synapse admin API not exposed",
+      "image": "caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17",
+      "licence": "Apache-2.0"
+    }
+  },
+  "selected_for_later": {
+    "_comment": "Selected releases (same release window as the pins above); not started in the M53 profile. Compatibility is tested when they are started: M54 push, M55 calls.",
+    "element-call": {
+      "repo": "https://github.com/element-hq/element-call",
+      "tag": "v0.29.0",
+      "commit": "b9321d1021589815505f6aa0fc0d68c91bba6ad0",
+      "licence": "AGPL-3.0-only"
+    },
+    "lk-jwt-service": {
+      "repo": "https://github.com/element-hq/lk-jwt-service",
+      "tag": "v0.10.0",
+      "commit": "66d66859b81ecd2977d0ce99be6399dd817aa0ad",
+      "licence": "AGPL-3.0-only"
+    },
+    "livekit": {
+      "repo": "https://github.com/livekit/livekit",
+      "tag": "v1.13.11",
+      "commit": "385aa40f9292fe1db8caad87301e4b285b7c198a",
+      "licence": "Apache-2.0"
+    },
+    "sygnal": {
+      "repo": "https://github.com/element-hq/sygnal",
+      "tag": "v0.17.0",
+      "commit": "53c25a82f85739eb58f2c95b9483f61ac8deedc4",
+      "licence": "Apache-2.0"
+    }
+  }
+}

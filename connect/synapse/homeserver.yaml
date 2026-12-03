@@ -1,0 +1,61 @@
+# POVU CONNECT Synapse config (tracked). Secrets live in /data/secrets.yaml (connect/.local/synapse, made by scripts/init.sh).
+# server_name is permanent: Matrix IDs (@user:server_name) depend on it. connect.povu-demo.test is the local test identity only;
+# choose the production name before production provisioning (README "server_name").
+server_name: connect.povu-demo.test
+public_baseurl: http://localhost:8448/
+pid_file: /data/homeserver.pid
+signing_key_path: /data/signing.key
+media_store_path: /data/media_store
+log_config: /config/log.config
+report_stats: false
+
+listeners:
+  - port: 8008
+    bind_addresses: ["0.0.0.0"]
+    type: http
+    tls: false
+    x_forwarded: true
+    resources:
+      - names: [client]          # no federation listener
+        compress: false
+
+# No federation, no public room directory, no open registration, no identity server, no telemetry.
+federation_domain_whitelist: []
+allow_public_rooms_over_federation: false
+allow_public_rooms_without_auth: false
+enable_registration: false
+enable_3pid_lookup: false
+default_identity_server: null
+trusted_key_servers: []
+suppress_key_server_warning: true
+allow_guest_access: false
+require_auth_for_profile_requests: true
+limit_profile_requests_to_users_who_share_rooms: true
+include_profile_data_on_invite: false
+user_directory:
+  enabled: true
+  search_all_users: false         # only people you share a room with
+  prefer_local_users: true
+url_preview_enabled: false        # no server-side fetching of arbitrary URLs
+enable_metrics: false
+presence:
+  enabled: true
+
+max_upload_size: 50M
+media_retention:
+  remote_media_lifetime: 14d
+
+rc_login:
+  address: {per_second: 0.2, burst_count: 5}
+  account: {per_second: 0.2, burst_count: 5}
+  failed_attempts: {per_second: 0.1, burst_count: 3}
+
+database:
+  name: psycopg2
+  args:
+    user: synapse
+    database: synapse
+    host: connect-db
+    cp_min: 2
+    cp_max: 10
+    # password: in /data/secrets.yaml

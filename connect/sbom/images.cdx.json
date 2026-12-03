@@ -1,0 +1,64 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "metadata": {
+  "component": {
+   "type": "application",
+   "name": "povu-connect-stack"
+  }
+ },
+ "components": [
+  {
+   "type": "container",
+   "name": "synapse",
+   "version": "v1.166.0",
+   "purl": "pkg:docker/matrixdotorg/synapse@sha256:2cdc84f1de4687af89e4b7b1fe7b5f93e0ee7913243b63f79b05319cb6a8f525",
+   "licenses": [
+    {
+     "license": {
+      "name": "AGPL-3.0-only (or Element commercial); used unmodified"
+     }
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "element-web",
+   "version": "v1.12.36",
+   "purl": "pkg:docker/ghcr.io/element-hq/element-web@sha256:8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561",
+   "licenses": [
+    {
+     "license": {
+      "name": "AGPL-3.0-only OR GPL-3.0-only (or Element commercial); used unmodified, configured by config.json"
+     }
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "postgres",
+   "version": "16-alpine",
+   "purl": "pkg:docker/postgres@sha256:16bc17c64a573ef34162af9298258d1aec548232985b33ed7b1eac33ba35c229",
+   "licenses": [
+    {
+     "license": {
+      "name": "PostgreSQL"
+     }
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "caddy",
+   "version": "2.8-alpine",
+   "purl": "pkg:docker/caddy@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  }
+ ]
+}

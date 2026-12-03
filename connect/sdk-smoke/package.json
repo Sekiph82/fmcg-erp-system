@@ -1,0 +1,9 @@
+{
+  "name": "povu-connect-sdk-smoke",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "M53 smoke: the pinned matrix-js-sdk against the local POVU CONNECT Synapse (login, private room, invite, message, sync, receipt, negative checks).",
+  "scripts": { "smoke": "node smoke.mjs" },
+  "dependencies": { "matrix-js-sdk": "45.2.0" }
+}

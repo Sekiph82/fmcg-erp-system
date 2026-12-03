@@ -1,0 +1,86 @@
+# POVU CONNECT: local stack (M53)
+
+POVU CONNECT is the upstream Matrix stack, used unmodified and configured for POVU:
+- **Synapse** homeserver: chat events, media, push rules.
+- **Element Web**: client and installable PWA.
+- **matrix-js-sdk**: for the ERP bridge/bot.
+
+The ERP stays the authority for accounts, roles and business data. Synapse holds the chat events in its own PostgreSQL (separate container, role, volume and credentials from the ERP database).
+
+Exact versions, image digests, commits and source hashes are in [UPSTREAM.lock.json](UPSTREAM.lock.json). The technology choice is in [TECH_DECISION.md](TECH_DECISION.md).
+
+## Run (local, synthetic data only)
+
+```
+bash connect/scripts/init.sh                       # once: connect/.local/ with DB password, Synapse secrets, signing key
+docker compose -f connect/docker-compose.connect.yml --env-file connect/.local/.env up -d
+# http://localhost:8448                            # POVU CONNECT (Element Web); loopback only
+cd connect/sdk-smoke && npm ci && cd .. && node sdk-smoke/smoke.mjs   # 12 server checks with the pinned SDK
+```
+
+To create a test user, use the shared secret inside the container (open registration is off):
+
+```
+docker compose -f connect/docker-compose.connect.yml --env-file connect/.local/.env exec synapse register_new_matrix_user -u <name> --no-admin -c /data/secrets.yaml http://localhost:8008
+```
+
+Accounts for real people are provisioned from the ERP (M53.S01.T003), not by hand.
+
+Stop the stack with `docker compose ... down`. To remove all local data, also delete `connect/.local/`.
+
+## Security defaults (connect/synapse/homeserver.yaml, connect/element/config.json, connect/proxy/Caddyfile)
+
+- No federation listener and an empty federation whitelist. No trusted key servers. New rooms are created non-federating.
+- Registration is off; there is no guest access and no identity server, 3PID lookup or 3PID login.
+- No URL previews, no metrics or stats reporting, and no integration manager. No Element Call or Jitsi until M55.
+- The user directory only finds people you share a room with. Profiles need authentication and are limited to shared rooms. Login is rate limited.
+- The Synapse admin API returns 404 at the proxy. Use it from inside the container only.
+- Secrets live only in `connect/.local/` (gitignored), created by `scripts/init.sh`: registration secret, macaroon key, form secret, DB password and signing key.
+- The proxy publishes on 127.0.0.1 only. `http://localhost` is a secure context in browsers, so Element's crypto works without a local CA.
+
+## Production (not done here; owner approval needed)
+
+- **server_name is permanent:** Matrix IDs are `@user:<server_name>`. The local test name is `connect.povu-demo.test`. Choose the production name (for example the company's own domain) before any production account exists; changing it later means new accounts and rooms.
+- Put a TLS-terminating proxy in front (Caddy with a real certificate, or the company's). Keep `/_synapse/admin` internal. Set `public_baseurl` and the Element `base_url` to the HTTPS origin.
+- Federation stays off unless the owner decides otherwise.
+
+## Backup and restore
+
+`bash connect/scripts/backup.sh [dir]` writes two files:
+- a `pg_dump -Fc` of the Synapse database;
+- a tarball of `connect/.local/synapse` (signing key, secrets, media).
+
+The signing key and secrets are credentials, so store backups as privately as the server.
+
+To restore:
+1. Run `init.sh` and start `connect-db` only.
+2. Run `pg_restore -U synapse -d synapse --clean` from the dump.
+3. Untar the data into `connect/.local/`.
+4. `up -d`.
+
+Losing the signing key does not lose messages. It only changes the server's key for federation, which is off here.
+
+## Update and rollback
+
+1. Pick the new stable tags (for example `gh release list -R element-hq/synapse --exclude-pre-releases`). Read the upstream changelogs and upgrade notes. Synapse's `docs/upgrade.md` lists any database migrations that cannot be rolled back.
+2. Update `UPSTREAM.lock.json` with the tag, commit, image digest (`docker pull` + `docker images --digests`) and source hash (`scripts/fetch_sources.sh` prints it). Update the matching image lines in `docker-compose.connect.yml`, and run `npm install matrix-js-sdk@<ver>` in `sdk-smoke/`.
+3. Run a backup, then `up -d`, then the smoke test. Re-check any config key whose meaning changed.
+4. To roll back, restore the old lock and compose lines and `up -d`. If the new Synapse already migrated the database, also restore the database from the backup taken in step 3.
+
+Security fixes follow the same steps, prioritising the Synapse and Element advisories (GitHub Security Advisories of each repository).
+
+## Licences and source offer
+
+| Component | Licence | How we use it |
+| --- | --- | --- |
+| Synapse | AGPL-3.0-only (or Element commercial) | Unmodified upstream image |
+| Element Web | AGPL-3.0-only or GPL-3.0-only (or Element commercial) | Unmodified upstream image, configured by `config.json` and POVU assets (M53.S01.T002) |
+| matrix-js-sdk | Apache-2.0 | npm dependency |
+| PostgreSQL, Caddy | PostgreSQL, Apache-2.0 | Unmodified images |
+
+- **Source offer:** we run the AGPL components unmodified. Their corresponding source is the pinned upstream tag, which `scripts/fetch_sources.sh` downloads and verifies against the recorded SHA-256. If POVU later patches Element or Synapse, the patch set goes in `connect/patches/`, and the source of the modified version must be offered to its users (for example a link in the app's About page).
+- **ERP separation:** the ERP talks to Synapse only through the documented Matrix HTTP APIs and the SDK, as a separate program. No ERP code is linked into the AGPL components. Separate programs are not by themselves a guarantee for every licensing question; keep it that way and review before any patch.
+- **Licence notices:** the upstream images keep their own licence files (Element shows them under its About and legal pages). Do not remove them when rebranding.
+- **Paid services:** no paid service or licence is used.
+
+The dependency inventory is in `sbom/`, generated by `npm sbom` for the SDK package plus the image digests in the lock file.

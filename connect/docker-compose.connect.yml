@@ -1,0 +1,39 @@
+# POVU CONNECT local stack (M53): upstream Synapse + Element Web behind a local reverse proxy (loopback HTTP; TLS in production). No public signup, no federation.
+# First run: bash connect/scripts/init.sh   (creates connect/.local/ with secrets, signing key and data; never committed)
+#   docker compose -f connect/docker-compose.connect.yml --env-file connect/.local/.env up -d
+# Open http://localhost:8448 (loopback only).
+name: povu-connect
+
+services:
+  connect-db:
+    image: postgres:16-alpine@sha256:16bc17c64a573ef34162af9298258d1aec548232985b33ed7b1eac33ba35c229
+    environment:
+      POSTGRES_USER: synapse
+      POSTGRES_PASSWORD: ${CONNECT_DB_PASSWORD:?run connect/scripts/init.sh}
+      POSTGRES_DB: synapse
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"   # Synapse requires C collation
+    volumes: ["./.local/pg:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U synapse"], interval: 5s, retries: 20}
+    restart: unless-stopped
+
+  synapse:
+    image: matrixdotorg/synapse:v1.166.0@sha256:2cdc84f1de4687af89e4b7b1fe7b5f93e0ee7913243b63f79b05319cb6a8f525
+    # tracked config + local secrets file (registration secret, macaroon key, DB password, signing key path)
+    entrypoint: ["python", "-m", "synapse.app.homeserver", "-c", "/config/homeserver.yaml", "-c", "/data/secrets.yaml"]
+    volumes: ["./synapse:/config:ro", "./.local/synapse:/data"]
+    depends_on: {connect-db: {condition: service_healthy}}
+    healthcheck: {test: ["CMD", "curl", "-fs", "http://localhost:8008/health"], interval: 5s, retries: 30}
+    restart: unless-stopped
+
+  element:
+    image: ghcr.io/element-hq/element-web:v1.12.36@sha256:8812792403c7b9f94c0cd433bd2eb8dd9f1eb8a7908261aece71c1d5e2540561
+    environment: {ELEMENT_WEB_PORT: "8080"}
+    volumes: ["./element/config.json:/app/config.json:ro"]
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17
+    ports: ["127.0.0.1:${CONNECT_PORT:-8448}:8448"]
+    volumes: ["./proxy/Caddyfile:/etc/caddy/Caddyfile:ro", "./.local/caddy:/data"]
+    depends_on: [synapse, element]
+    restart: unless-stopped
