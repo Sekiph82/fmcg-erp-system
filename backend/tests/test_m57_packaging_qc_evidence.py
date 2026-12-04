@@ -95,7 +95,7 @@ async def test_qc_result_verdict_and_revision_evidence():
         db.add_all([spec, IdentityLink(user_id=qa.id, issuer=ISS, subject=qa_sub),
                     IdentityLink(user_id=clerk.id, issuer=ISS, subject=clerk_sub)])
         await db.commit()
-        cid, spec_id, qa_id = str(company.id), spec.id, qa.id
+        cid, spec_id, qa_id, btl_ref = str(company.id), spec.id, qa.id, {"id": str(btl.id), "code": btl.code}
 
     base = _fixture("command")
 
@@ -176,6 +176,17 @@ async def test_qc_result_verdict_and_revision_evidence():
         stranger = {**ev, "source_event_id": f"packlab-event:{s}-2", "actor": {**ev["actor"], "user_id": str(uuid4())}}
         assert (await post(cmd("packaging_spec.revision_evidence", stranger))).json()["status"] == "applied"
         r = await post(cmd("packaging_spec.revision_evidence", {**ev, "event": "erp_approved"}))
+        assert r.json()["status"] == "rejected" and r.json()["error"]["code"] == "validation_failed"
+
+        # packaging_spec.import_release through the command API takes the contract form {"release": ...}, not a bare release
+        rel2 = copy.deepcopy(release)
+        rel2.update(release_id=str(uuid4()), company_id=cid, packaging_item=btl_ref, artifacts=[])
+        rel2["approval"]["approver"]["user_id"] = qa_sub
+        _, d2 = release_digest(rel2)
+        rel2["content_sha256"] = rel2["approval"]["content_sha256"] = d2
+        r = await post(cmd("packaging_spec.import_release", {"release": rel2}))
+        assert r.json()["status"] == "applied" and r.json()["entity"] == "packaging_spec_release", r.text
+        r = await post(cmd("packaging_spec.import_release", rel2))
         assert r.json()["status"] == "rejected" and r.json()["error"]["code"] == "validation_failed"
 
         # read-only list on the staff detail

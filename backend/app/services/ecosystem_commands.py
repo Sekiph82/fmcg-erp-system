@@ -198,7 +198,8 @@ async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
         out, _ = await import_release(db, cmd["payload"], service)
         return {"status": "applied", "entity": "recipe", "record_id": out["recipe_id"]}
     from app.services.packaging_import import import_release
-    out, _ = await import_release(db, cmd["payload"], service)
+    validate("packaging_spec_import_release_payload", cmd["payload"])   # contract 1.2.0+: {"release": packaging_spec_release}
+    out, _ = await import_release(db, cmd["payload"]["release"], service)
     return {"status": "applied", "entity": "packaging_spec_release", "record_id": out["id"]}
 
 
