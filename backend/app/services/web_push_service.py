@@ -4,6 +4,8 @@ with the `cryptography` package only.
 - The VAPID key pair is created once and kept encrypted in SystemConfig (``web_push.vapid``).
 - Each signed-in device subscribes with its browser push endpoint; endpoints answering 404/410 are dropped.
 - Every new in-app notification (nc_notifications) is also pushed to the recipient's devices, best effort.
+- M54.S01.T001: one delivery row per device and message (status only on evidence: gateway accepted, device shown/clicked),
+  generic lock-screen text unless the person turns preview on, quiet hours, retries (run_push_retry).
 """
 from __future__ import annotations
 
@@ -15,6 +17,7 @@ import os
 import struct
 import time
 import uuid
+from datetime import datetime, timezone
 from app.core.provider_http import provider_client
 from typing import Iterable, Optional
 from urllib.parse import urlsplit
@@ -109,48 +112,160 @@ def _subject() -> str:
     return url if url.startswith("https://") else "mailto:noreply@povu.invalid"
 
 
-async def send_to_users(db: AsyncSession, user_ids: Iterable[str], message: dict, client=None) -> dict:
-    """Push `message` ({title, body, url}) to every active subscription of the users. Returns counts."""
-    import httpx
-    from app.models.mobile import WebPushSubscription
+GENERIC = {"title": "POVU ERP", "body": "You have a new notification. Open POVU to read it."}
+MAX_ATTEMPTS = 3
 
-    ids = [uuid.UUID(str(u)) for u in user_ids if u]
+
+def in_quiet_hours(setting, now: Optional[datetime] = None) -> bool:
+    """True while the person's quiet window (hours in their time zone, may cross midnight) is on."""
+    if setting is None or setting.quiet_start is None or setting.quiet_end is None or setting.quiet_start == setting.quiet_end:
+        return False
+    from zoneinfo import ZoneInfo
+    try:
+        tz = ZoneInfo(setting.time_zone or "UTC")
+    except Exception:
+        tz = ZoneInfo("UTC")
+    h = (now or datetime.now(timezone.utc)).astimezone(tz).hour
+    a, b = setting.quiet_start, setting.quiet_end
+    return a <= h < b if a < b else (h >= a or h < b)
+
+
+def _receipt_url(delivery_id) -> str:
+    from app.core.config import settings
+    return f"{(settings.PUBLIC_API_URL or '').rstrip('/')}/api/v1/public/push/receipt/{delivery_id}"
+
+
+async def send_to_users(db: AsyncSession, user_ids: Iterable[str], message: dict, client=None) -> dict:
+    """Queue and push `message` ({title, body, url, tag, critical}) to every subscription of the users. One delivery row per
+    device and tag (a tag already pushed to a device is not pushed again). The lock screen shows only a generic text unless
+    the person turned preview on. Returns counts of this pass."""
+    from sqlalchemy.dialects.postgresql import insert
+    from app.models.mobile import WebPushDelivery, WebPushSetting, WebPushSubscription
+
+    ids = []
+    for u in user_ids:
+        try:
+            ids.append(uuid.UUID(str(u)))
+        except ValueError:
+            pass
+    counts = {"sent": 0, "failed": 0, "removed": 0, "held": 0}
     if not ids:
-        return {"sent": 0, "failed": 0, "removed": 0}
+        return counts
     subs = (await db.execute(select(WebPushSubscription).where(WebPushSubscription.user_id.in_(ids)))).scalars().all()
     if not subs:
-        return {"sent": 0, "failed": 0, "removed": 0}
+        return counts
+    preview = {s.user_id for s in (await db.execute(select(WebPushSetting).where(
+        WebPushSetting.user_id.in_(ids), WebPushSetting.show_preview.is_(True)))).scalars()}
+    tag = str(message.get("tag") or uuid.uuid4())[:100]
+    full = {"title": str(message.get("title") or GENERIC["title"])[:120], "body": str(message.get("body") or "")[:1000]}
+    rows = [{"id": uuid.uuid4(), "subscription_id": s.id, "user_id": s.user_id, "tag": tag, "critical": bool(message.get("critical")),
+             "payload": json.dumps({**(full if s.user_id in preview else GENERIC), "url": message.get("url") or "/dashboard", "tag": tag},
+                                   ensure_ascii=False)} for s in subs]
+    new = (await db.execute(insert(WebPushDelivery).values(rows).on_conflict_do_nothing(constraint="uq_web_push_delivery")
+                            .returning(WebPushDelivery.id))).scalars().all()
+    if not new:
+        await db.commit()
+        return counts
+    deliveries = (await db.execute(select(WebPushDelivery).where(WebPushDelivery.id.in_(new)))).scalars().all()
+    return await _push(db, deliveries, client)
+
+
+async def _push(db: AsyncSession, deliveries, client=None) -> dict:
+    """Send the delivery rows (held ones stay held while quiet hours last) and record what the gateway answered."""
+    from app.models.mobile import WebPushSetting, WebPushSubscription
+    counts = {"sent": 0, "failed": 0, "removed": 0, "held": 0}
+    subs = {s.id: s for s in (await db.execute(select(WebPushSubscription).where(
+        WebPushSubscription.id.in_([d.subscription_id for d in deliveries if d.subscription_id])))).scalars()}
+    prefs = {p.user_id: p for p in (await db.execute(select(WebPushSetting).where(
+        WebPushSetting.user_id.in_({d.user_id for d in deliveries})))).scalars()}
     key, _ = await vapid_keys(db)
-    payload = json.dumps({k: message.get(k) for k in ("title", "body", "url", "tag")}, ensure_ascii=False).encode()[:3500]
+    now = datetime.now(timezone.utc)
     own = client is None
     client = client or provider_client(timeout=10)
-    sent = failed = 0
     gone: list = []
     try:
-        for sub in subs:
+        for d in deliveries:
+            d.updated_at = now
+            sub = subs.get(d.subscription_id)
+            if sub is None or sub.id in gone:
+                d.status = "gone"
+                continue
+            if not d.critical and in_quiet_hours(prefs.get(d.user_id), now):
+                d.status = "held"
+                counts["held"] += 1
+                continue
+            d.attempts += 1
+            body = json.dumps({**json.loads(d.payload), "receipt": _receipt_url(d.id)}, ensure_ascii=False).encode()
             try:
-                resp = await client.post(sub.endpoint, content=encrypt(payload, sub.p256dh, sub.auth), headers={
+                resp = await client.post(sub.endpoint, content=encrypt(body, sub.p256dh, sub.auth), headers={
                     "Authorization": vapid_header(sub.endpoint, key, _subject()), "TTL": str(TTL_SECONDS),
-                    "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "Urgency": "normal"})
+                    "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream",
+                    "Urgency": "high" if d.critical else "normal", "Topic": d.tag.replace("-", "")[:32]})
                 if resp.status_code in (404, 410):
                     gone.append(sub.id)
+                    d.status = "gone"
+                    counts["removed"] += 1
                 elif resp.status_code < 300:
-                    sent += 1
+                    d.status, d.error = "accepted", None
+                    sub.last_sent_at = now
+                    counts["sent"] += 1
                 else:
-                    failed += 1
-            except Exception:
-                failed += 1
+                    d.status, d.error = "failed", f"push service answered {resp.status_code}"
+                    counts["failed"] += 1
+            except Exception as exc:
+                d.status, d.error = "failed", type(exc).__name__[:200]
+                counts["failed"] += 1
                 log.warning("web push failed for subscription %s", sub.id, exc_info=True)
     finally:
         if own:
             await client.aclose()
     if gone:
+        await db.flush()
         await db.execute(delete(WebPushSubscription).where(WebPushSubscription.id.in_(gone)))
-    if sent:
-        await db.execute(update(WebPushSubscription).where(WebPushSubscription.id.in_([s.id for s in subs if s.id not in gone]))
-                         .values(last_sent_at=__import__("datetime").datetime.now(__import__("datetime").timezone.utc)))
     await db.commit()
-    return {"sent": sent, "failed": failed, "removed": len(gone)}
+    return counts
+
+
+async def retry_pending(db: AsyncSession, client=None) -> dict:
+    """Reconciler pass: held pushes whose quiet hours ended and failed pushes with attempts left (last 24 h). Rows are claimed
+    with SKIP LOCKED so two workers never push the same row."""
+    from datetime import timedelta
+    from sqlalchemy import and_, or_
+    from app.models.mobile import WebPushDelivery
+    rows = (await db.execute(select(WebPushDelivery).where(
+        WebPushDelivery.created_at > datetime.now(timezone.utc) - timedelta(hours=24),
+        WebPushDelivery.subscription_id.is_not(None),
+        or_(WebPushDelivery.status == "held", and_(WebPushDelivery.status == "failed", WebPushDelivery.attempts < MAX_ATTEMPTS)))
+        .order_by(WebPushDelivery.created_at).limit(200).with_for_update(skip_locked=True))).scalars().all()
+    if not rows:
+        await db.commit()
+        return {"sent": 0, "failed": 0, "removed": 0, "held": 0}
+    return await _push(db, rows, client)
+
+
+async def run_push_retry(interval: float = 60) -> None:
+    """Background loop (app.worker): retry failed pushes and release held ones after quiet hours."""
+    from app.db.session import AsyncSessionLocal
+    while True:
+        try:
+            async with AsyncSessionLocal() as db:
+                c = await retry_pending(db)
+            if c["sent"] or c["failed"] or c["removed"]:
+                log.info("web push retry pass: %s", c)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            log.warning("web push retry pass failed", exc_info=True)
+        await asyncio.sleep(interval)
+
+
+async def record_receipt(db: AsyncSession, delivery_id, event: str) -> None:
+    """Device receipt from the service worker: 'shown' (displayed) or 'clicked' (opened). Status never moves backwards."""
+    from app.models.mobile import WebPushDelivery
+    before = {"shown": ("queued", "accepted", "failed", "held"), "clicked": ("queued", "accepted", "failed", "held", "shown")}[event]
+    await db.execute(update(WebPushDelivery).where(WebPushDelivery.id == delivery_id, WebPushDelivery.status.in_(before))
+                     .values(status=event, updated_at=datetime.now(timezone.utc)))
+    await db.commit()
 
 
 # ── every new in-app notification is also pushed (best effort, after commit) ─────
@@ -174,7 +289,8 @@ def install_notification_hook() -> None:
         if new:
             session.info.setdefault("web_push", []).extend(
                 {"user_id": n.user_id, "title": n.title, "body": (n.message or "")[:240],
-                 "url": "/dashboard/notification-center", "tag": str(n.notification_id)} for n in new)
+                 "url": "/dashboard/notification-center", "tag": str(n.notification_id),
+                 "critical": getattr(n.priority, "value", n.priority) == "critical"} for n in new)
 
     @event.listens_for(Session, "after_commit")
     def _send(session):

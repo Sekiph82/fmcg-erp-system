@@ -112,8 +112,10 @@ async def test_web_push_crypto_delivery_hook_and_locks():
 
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
             out = await wp.send_to_users(db, [str(uid)], {"title": "PO approved", "body": "SYNTH-PO-0001 for POVU AllClean", "url": "/dashboard"}, client=client)
-        assert out == {"sent": 1, "failed": 0, "removed": 1}
-        assert seen == [{"title": "PO approved", "body": "SYNTH-PO-0001 for POVU AllClean", "url": "/dashboard", "tag": None}]
+        assert out == {"sent": 1, "failed": 0, "removed": 1, "held": 0}
+        # M54.S01.T001: preview is off by default, so the lock screen gets a generic text and a receipt link
+        assert [{k: v for k, v in m.items() if k in ("title", "body", "url")} for m in seen] == [{**wp.GENERIC, "url": "/dashboard"}]
+        assert seen[0]["tag"] and "/api/v1/public/push/receipt/" in seen[0]["receipt"]
         assert (await db.execute(select(func.count()).select_from(WebPushSubscription).where(WebPushSubscription.user_id == uid))).scalar_one() == 1
 
         # every new in-app notification is pushed after commit (and not on rollback)

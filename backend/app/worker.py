@@ -26,6 +26,7 @@ def job_factories():
     from app.services.mqtt_bridge import run_mqtt_bridge
     from app.services.quota_service import run_weekly_snapshots
     from app.services.transcription_service import run_pending as run_transcriptions
+    from app.services.web_push_service import run_push_retry
     from app.services.webhook_dispatcher import run_webhook_dispatcher
 
     return [
@@ -34,7 +35,7 @@ def job_factories():
         ("booking-reminders", run_reminders), ("quota-snapshots", run_weekly_snapshots),
         ("call-transcription", run_transcriptions), ("chat-purge", run_purge), ("approval-notifier", run_approval_notifier),
         ("connect-deprovision", run_connect_deprovision),
-        ("connect-team-rooms", run_connect_team_rooms),
+        ("connect-team-rooms", run_connect_team_rooms), ("web-push-retry", run_push_retry),
     ]
 
 

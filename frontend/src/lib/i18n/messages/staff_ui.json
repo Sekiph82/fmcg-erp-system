@@ -16037,7 +16037,11 @@
   "🤝 In person": "🤝 In person",
   "🧪 Generate Formulation": "🧪 Generate Formulation",
   "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.": "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.",
-  "Open POVU CONNECT": "Open POVU CONNECT"
+  "Open POVU CONNECT": "Open POVU CONNECT",
+  "Show the message text on the lock screen": "Show the message text on the lock screen",
+  "Quiet hours (urgent alerts still arrive)": "Quiet hours (urgent alerts still arrive)",
+  "Quiet from": "Quiet from",
+  "Quiet until": "Quiet until"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32077,7 +32081,11 @@
   "🤝 In person": "🤝 Ana kwa ana",
   "🧪 Generate Formulation": "🧪 Zalisha Fomula",
   "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.": "Gumzo la timu limehamia POVU CONNECT. Historia hii inabaki hapa, inasomeka na kutafutika.",
-  "Open POVU CONNECT": "Fungua POVU CONNECT"
+  "Open POVU CONNECT": "Fungua POVU CONNECT",
+  "Show the message text on the lock screen": "Onyesha maandishi ya ujumbe kwenye skrini iliyofungwa",
+  "Quiet hours (urgent alerts still arrive)": "Saa za utulivu (arifa za dharura bado zinafika)",
+  "Quiet from": "Utulivu kuanzia",
+  "Quiet until": "Utulivu hadi"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48117,6 +48125,10 @@
   "🤝 In person": "🤝 Yüz yüze",
   "🧪 Generate Formulation": "🧪 Formülasyon Oluştur",
   "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.": "Ekip sohbeti POVU CONNECT'e taşındı. Bu geçmiş burada okunabilir ve aranabilir kalır.",
-  "Open POVU CONNECT": "POVU CONNECT'i aç"
+  "Open POVU CONNECT": "POVU CONNECT'i aç",
+  "Show the message text on the lock screen": "Mesaj metnini kilit ekranında göster",
+  "Quiet hours (urgent alerts still arrive)": "Sessiz saatler (acil uyarılar yine gelir)",
+  "Quiet from": "Sessiz başlangıç",
+  "Quiet until": "Sessiz bitiş"
  }
 }

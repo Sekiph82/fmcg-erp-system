@@ -242,6 +242,44 @@ function PushToggle() {
           {state === "on" ? tx("Stop notifications on this device") : tx("Notify me on this device")}
         </button>)}
       {err && <p className="text-red-400 mt-1">{err}</p>}
+      {state === "on" && <PushPrefs />}
+    </div>
+  );
+}
+
+// M54.S01.T001: lock-screen preview (off by default: a locked phone shows only "new notification") and quiet hours.
+interface PushPrefsT { show_preview: boolean; quiet_start: number | null; quiet_end: number | null; time_zone: string }
+function PushPrefs() {
+  const [p, setP] = useState<PushPrefsT | null>(null);
+  useEffect(() => { apiClient.get<PushPrefsT>("/api/v1/mobile/push/settings").then((r) => setP(r.data)).catch(() => undefined); }, []);
+  if (!p) return null;
+  const save = async (next: PushPrefsT) => {
+    setP(next);
+    try { setP((await apiClient.put<PushPrefsT>("/api/v1/mobile/push/settings", next)).data); } catch { /* keep the shown value */ }
+  };
+  const hours = Array.from({ length: 24 }, (_, h) => h);
+  const quiet = p.quiet_start !== null;
+  return (
+    <div className="mt-2 space-y-1 text-slate-300">
+      <label className="flex items-center gap-2">
+        <input type="checkbox" checked={p.show_preview} onChange={(e) => save({ ...p, show_preview: e.target.checked })} />
+        {tx("Show the message text on the lock screen")}
+      </label>
+      <label className="flex items-center gap-2">
+        <input type="checkbox" checked={quiet} onChange={(e) => save({ ...p, quiet_start: e.target.checked ? 21 : null, quiet_end: e.target.checked ? 7 : null })} />
+        {tx("Quiet hours (urgent alerts still arrive)")}
+      </label>
+      {quiet && (
+        <div className="flex items-center gap-1 pl-5">
+          <select aria-label={tx("Quiet from")} value={p.quiet_start ?? 21} onChange={(e) => save({ ...p, quiet_start: Number(e.target.value) })} className="bg-transparent">
+            {hours.map((h) => <option key={h} value={h}>{`${h}:00`}</option>)}
+          </select>
+          <span>–</span>
+          <select aria-label={tx("Quiet until")} value={p.quiet_end ?? 7} onChange={(e) => save({ ...p, quiet_end: Number(e.target.value) })} className="bg-transparent">
+            {hours.map((h) => <option key={h} value={h}>{`${h}:00`}</option>)}
+          </select>
+        </div>
+      )}
     </div>
   );
 }

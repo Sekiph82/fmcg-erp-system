@@ -1,0 +1,13 @@
+M54.S01.T001 background push, real Chromium (new headless) + real ERP service worker (frontend/public/sw.js), 2026-12-04
+Push service: LABELLED LOCAL FIXTURE (no Google/Apple/Mozilla push service; PROVIDER_EGRESS=local). The ERP queued and encrypted
+the push (backend/scripts/m54_push_fixture.py prepare, disposable PostgreSQL from m52_tmpl); the fixture gateway answered 201;
+Chrome DevTools ServiceWorker.deliverPushMessage handed the payload to the worker as the browser does after its push service.
+Business event text: "Invoice SYNTH-INV-0042 overdue" / "Duka Bora owes KES 18,400" (synthetic).
+
+ERP delivery status after gateway: accepted
+PASS service worker registered
+PASS worker showed the notification while the app page was closed
+PASS lock-screen text is generic (no invoice number, customer or amount)
+ERP API log: OPTIONS + POST /api/v1/public/push/receipt/<delivery id> -> 204 (from the service worker, no sign-in)
+ERP delivery status after the device receipt: shown
+Screenshot: T001_push_background.png (the notification list read from the worker registration)

@@ -51,16 +51,24 @@ self.addEventListener("push", (event) => {
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = { title: "POVU ERP", body: event.data ? event.data.text() : "" }; }
   event.waitUntil(self.registration.showNotification(data.title || "POVU ERP", {
     body: data.body || "", tag: data.tag || undefined, icon: "/icons/povu-icon-192.png", badge: "/icons/povu-icon-192.png",
-    data: { url: data.url || "/dashboard" },
-  }));
+    data: { url: data.url || "/dashboard", receipt: data.receipt },
+  }).then(() => receipt(data.receipt, "shown")));
 });
+
+// M54.S01.T001 device receipt: the only evidence that the message reached the screen (no sign-in; the URL holds a per-push token).
+function receipt(url, event) {
+  if (!url || !/^https?:\/\/[^/]+\/api\/v1\/public\/push\/receipt\/[0-9a-f-]{36}$/.test(url)) return Promise.resolve();
+  return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event }), credentials: "omit" })
+    .catch(() => undefined);
+}
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
+  const done = receipt(event.notification.data && event.notification.data.receipt, "clicked");
   const url = new URL((event.notification.data && event.notification.data.url) || "/dashboard", self.location.origin);
   if (url.origin !== self.location.origin) return; // never open other sites from a push
   event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((wins) => {
     for (const w of wins) { if ("focus" in w) { w.navigate(url.href); return w.focus(); } }
     return self.clients.openWindow(url.href);
-  }));
+  }).then(() => done));
 });

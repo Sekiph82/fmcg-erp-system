@@ -65,7 +65,9 @@
 "GET /messaging/status",
 "GET /mobile/approvals",
 "GET /mobile/devices",
+"GET /mobile/push/deliveries/{tag}",
 "GET /mobile/push/public-key",
+"GET /mobile/push/settings",
 "GET /modules/manifest",
 "GET /notifications/me",
 "GET /notifications/me/unread-count",
@@ -176,6 +178,7 @@
 "PUT /calls/transcripts/{job_id}/manual",
 "PUT /crm-playbooks/records/{record_id}/plan",
 "PUT /email/accounts/{account_id}/connection",
+"PUT /mobile/push/settings",
 "PUT /service-desk/agent/gaps/{gap_id}",
 "PUT /service-desk/me/presence",
 "PUT /shared-mailboxes/{mailbox_id}/members"

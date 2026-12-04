@@ -9,7 +9,7 @@ from datetime import datetime
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -337,3 +337,66 @@ async def web_push_unsubscribe(body: WebPushSubscribeIn, db: AsyncSession = Depe
                                                        WebPushSubscription.user_id == current_user.id))
     await db.commit()
     return {"subscribed": False}
+
+
+# ── Push settings, delivery status and device receipts (M54.S01.T001) ────────
+
+class PushSettingsIn(BaseModel):
+    show_preview: bool = False
+    quiet_start: Optional[int] = Field(None, ge=0, le=23)
+    quiet_end: Optional[int] = Field(None, ge=0, le=23)
+    time_zone: str = Field("Africa/Nairobi", max_length=64)
+
+
+def _push_settings_out(s) -> dict:
+    return {"show_preview": bool(s and s.show_preview), "quiet_start": s.quiet_start if s else None,
+            "quiet_end": s.quiet_end if s else None, "time_zone": s.time_zone if s else "Africa/Nairobi"}
+
+
+@router.get("/push/settings")
+async def web_push_settings(db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
+    from app.models.mobile import WebPushSetting
+    return _push_settings_out(await db.get(WebPushSetting, current_user.id))
+
+
+@router.put("/push/settings")
+async def web_push_settings_update(body: PushSettingsIn, db: AsyncSession = Depends(get_db),
+                                   current_user: User = Depends(get_current_user)):
+    """Lock-screen preview (off by default) and quiet hours of the signed-in person's devices."""
+    from zoneinfo import ZoneInfo
+    from sqlalchemy.dialects.postgresql import insert
+    from app.models.mobile import WebPushSetting
+    try:
+        ZoneInfo(body.time_zone)
+    except Exception:
+        raise HTTPException(422, "Unknown time zone.")
+    if (body.quiet_start is None) != (body.quiet_end is None):
+        raise HTTPException(422, "Set both the start and the end of quiet hours, or neither.")
+    vals = body.model_dump()
+    await db.execute(insert(WebPushSetting).values(user_id=current_user.id, **vals)
+                     .on_conflict_do_update(index_elements=["user_id"], set_=vals))
+    await db.commit()
+    return _push_settings_out(await db.get(WebPushSetting, current_user.id, populate_existing=True))
+
+
+@router.get("/push/deliveries/{tag}")
+async def web_push_deliveries(tag: str, db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
+    """What happened to one message on each of the signed-in person's devices. 'accepted' means the push service took it;
+    only 'shown' / 'clicked' come from the device itself."""
+    from app.models.mobile import WebPushDelivery, WebPushSubscription
+    from app.models.notifications import Notification
+    rows = (await db.execute(select(WebPushDelivery, WebPushSubscription.user_agent)
+                             .outerjoin(WebPushSubscription, WebPushSubscription.id == WebPushDelivery.subscription_id)
+                             .where(WebPushDelivery.user_id == current_user.id, WebPushDelivery.tag == tag[:100])
+                             .order_by(WebPushDelivery.created_at))).all()
+    read = None
+    try:
+        n = await db.get(Notification, uuid.UUID(tag))
+        if n is not None and n.user_id == str(current_user.id):
+            read = bool(n.read_flag)
+    except ValueError:
+        pass
+    return {"tag": tag, "read": read, "devices": [
+        {"status": d.status, "attempts": d.attempts, "device": (ua or "")[:80], "error": d.error,
+         "updated_at": d.updated_at.isoformat() if d.updated_at else None} for d, ua in rows]}
+
