@@ -325,6 +325,8 @@ async def test_field_app_end_to_end(tmp_path, monkeypatch):
         await db.flush()
         await db.execute(user_role.insert().values(user_id=U["sup"].id, role_id=role.id))
         await db.execute(sa_update(SalesRep).where(SalesRep.id == ids.rep_a).values(region="Nairobi West"))
+        from app.models.field_sales import DailyTarget
+        db.add(DailyTarget(rep_id=ids.rep_a, target_date=date.today(), target_amount=Decimal("2400"), target_orders=2))
         await db.commit()
     async with AsyncSessionLocal() as db:
         assert await send_daily(db, date.today()) >= 2
@@ -334,7 +336,8 @@ async def test_field_app_end_to_end(tmp_path, monkeypatch):
             Notification.reference_type == "field_daily", Notification.reference_id == str(date.today())))).scalars()}
     assert got[str(U["ali"].id)][0] == f"Your day {date.today()}"
     assert got[str(U["ali"].id)][1].startswith("1 visit(s), 1 outlet(s) (50.0% of 2 route outlets); 1 order(s) worth 1,200;"), got
+    assert got[str(U["ali"].id)][1].endswith("; target 2 order(s) worth 2,400 (50%)."), got
     assert got[str(U["sup"].id)][0] == f"Field team day {date.today()}"
-    assert "Nairobi West: 1 active rep(s); 1 visit(s), 1 order(s) worth 1,200" in got[str(U["sup"].id)][1]
+    assert "Nairobi West: 1 active rep(s); 1 visit(s), 1 order(s) worth 1,200 (50% of target 2,400)" in got[str(U["sup"].id)][1]
     assert str(U["bea"].id) not in got                          # no activity today, no summary
 

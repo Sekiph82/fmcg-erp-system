@@ -68,10 +68,14 @@ async def rep_stats(db, since: date) -> list[dict]:
     return out
 
 
-def _line(s: dict) -> str:
+def _line(s: dict, target=None) -> str:
     cov = f" ({s['coverage_pct']}% of {s['route_stops']} route outlets)" if s["coverage_pct"] is not None else ""
-    return (f"{s['visits']} visit(s), {s['outlets_visited']} outlet(s){cov}; {s['orders']} order(s) worth {s['order_value']:,.0f}; "
-            f"{s['collections']} collection(s) of {s['collected']:,.0f}")
+    out = (f"{s['visits']} visit(s), {s['outlets_visited']} outlet(s){cov}; {s['orders']} order(s) worth {s['order_value']:,.0f}; "
+           f"{s['collections']} collection(s) of {s['collected']:,.0f}")
+    if target is not None and (target.target_amount or target.target_orders):
+        pct = f" ({round(100 * s['order_value'] / float(target.target_amount))}%)" if target.target_amount else ""
+        out += f"; target {target.target_orders} order(s) worth {float(target.target_amount):,.0f}{pct}"
+    return out
 
 
 async def send_daily(db, day: date) -> int:
@@ -93,10 +97,12 @@ async def send_daily(db, day: date) -> int:
     if not active:
         await db.rollback()
         return 0
+    from app.models.field_sales import DailyTarget
+    targets = {str(t.rep_id): t for t in (await db.execute(select(DailyTarget).where(DailyTarget.target_date == day))).scalars()}
     n, now = 0, datetime.utcnow()
     for s in active:
         if s["user_id"] and await should_notify(db, s["user_id"], NotificationType.INFO, NotificationChannel.IN_APP):
-            db.add(Notification(user_id=s["user_id"], user_name=s["rep"], title=f"Your day {day}", message=_line(s) + ".",
+            db.add(Notification(user_id=s["user_id"], user_name=s["rep"], title=f"Your day {day}", message=_line(s, targets.get(s["rep_id"])) + ".",
                                 notification_type=NotificationType.INFO, priority=NotificationPriority.NORMAL,
                                 channel=NotificationChannel.IN_APP, reference_type=REF, reference_id=str(day),
                                 module="field_sales", status=NotificationStatus.SENT, sent_at=now))
@@ -104,9 +110,12 @@ async def send_daily(db, day: date) -> int:
     regions = defaultdict(list)
     for s in active:
         regions[s["region"] or "No region"].append(s)
+    def vs_target(rows):
+        goal = sum(float(targets[r["rep_id"]].target_amount) for r in rows if r["rep_id"] in targets)
+        return f" ({round(100 * sum(r['order_value'] for r in rows) / goal)}% of target {goal:,.0f})" if goal else ""
     team = "\n".join(
         f"{region}: {len(rows)} active rep(s); {sum(r['visits'] for r in rows)} visit(s), {sum(r['orders'] for r in rows)} order(s) worth "
-        f"{sum(r['order_value'] for r in rows):,.0f}, {sum(r['collected'] for r in rows):,.0f} collected. "
+        f"{sum(r['order_value'] for r in rows):,.0f}{vs_target(rows)}, {sum(r['collected'] for r in rows):,.0f} collected. "
         + "; ".join(f"{r['rep']}: {r['visits']}v/{r['orders']}o" for r in rows)
         for region, rows in sorted(regions.items()))
     n += await notify_permission_holders(db, "field.supervise", f"Field team day {day}", team, reference_type=REF,
