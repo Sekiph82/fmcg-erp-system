@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { apiClient } from "@/lib/api";
-import { stepUp } from "@/lib/twoFactor";
+import { idpStepUp, stepUp, takeIdpStepUp } from "@/lib/twoFactor";
 import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
@@ -20,13 +20,18 @@ const err = (e: unknown) => {
 function Review() {
   const [rows, setRows] = useState<Rel[] | null>(null);
   const [code, setCode] = useState<Record<string, string>>({});
+  const [idpToken, setIdpToken] = useState<string | null>(null);   // from the POVU sign-in confirmation
   const [msg, setMsg] = useState<string | null>(null);
   const load = useCallback(() => { apiClient.get("/api/v1/recipes/formula-releases").then((r) => setRows(r.data)).catch((e) => setMsg(err(e))); }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const t = takeIdpStepUp("recipe.approve");
+    if (t) { setIdpToken(t); setMsg(tx("Confirmed with your POVU sign-in for this action.")); }
+  }, []);
   const approve = async (r: Rel) => {
     try {
-      const s = await stepUp(code[r.id] ?? "", "recipe.approve");
-      await apiClient.post(`/api/v1/recipes/${r.recipe_id}/approve`, {}, { headers: { "X-Step-Up-Token": s.stepup_token ?? "" } });
+      const token = idpToken ?? (await stepUp(code[r.id] ?? "", "recipe.approve")).stepup_token ?? "";
+      await apiClient.post(`/api/v1/recipes/${r.recipe_id}/approve`, {}, { headers: { "X-Step-Up-Token": token } });
       setMsg(tx("Recipe {code} approved for production.", { code: r.recipe_code })); load();
     } catch (e) { setMsg(err(e)); }
   };
@@ -51,7 +56,9 @@ function Review() {
             {(r.shelf_life_days || r.approved_claims?.length) ? <div className="text-xs">{r.shelf_life_days ? tx("Shelf life {d} days", { d: String(r.shelf_life_days) }) : ""}{r.approved_claims?.length ? ` · ${tx("Claims")}: ${r.approved_claims.join(", ")}` : ""}</div> : null}
             {r.recipe_status === "DRAFT" && <PermissionGuard permission="recipe.approve">
               <div data-testid="m52-recipe-approve" className="flex gap-2 items-center pt-1"><input aria-label={tx("2FA code")} className="border rounded px-2 py-1 w-28" placeholder={tx("2FA code")} value={code[r.id] ?? ""} onChange={(e) => setCode({ ...code, [r.id]: e.target.value })} />
-                <button className="bg-emerald-700 text-white rounded px-3 py-1 disabled:opacity-40" disabled={(code[r.id] ?? "").length < 6} onClick={() => approve(r)}>{tx("Approve for production")}</button></div>
+                <button className="bg-emerald-700 text-white rounded px-3 py-1 disabled:opacity-40" disabled={!idpToken && (code[r.id] ?? "").length < 6} onClick={() => approve(r)}>{tx("Approve for production")}</button>
+                {!idpToken && <button className="border border-indigo-700 text-indigo-700 rounded px-3 py-1"
+                  onClick={() => idpStepUp("recipe.approve", "/dashboard/recipes/formula-releases")}>{tx("Confirm with POVU sign-in")}</button>}</div>
             </PermissionGuard>}
           </div>
         ))}
