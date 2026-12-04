@@ -4,6 +4,7 @@
 // notices arrive in the partner's CONNECT business room; another shop's partner cannot read the order. Temporary ERP (worker inside) on a
 // DISPOSABLE database behind the CONNECT proxy. Prints no secret.
 // CHAIN_DESKTOP=1 runs at desktop size (1366x900) instead of phone size.
+// CHAIN_STAFF_UI=<ERP web app origin> makes the dispatcher confirm, allocate and create the shipment on the real ERP screens.
 // Usage: node connect/app/e2e/chain.mjs <portal user hex> <fixture suffix> <other partner hex> [evidence dir]   (CHAIN_SECRETS = fixture file)
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
 import { spawnSync } from "node:child_process";
@@ -103,19 +104,55 @@ try {
   // b) staff: confirm, allocate, ship, pick, dispatch, plan the trip (real ERP API, real login)
   const staff = await login(secrets.staff), drv = await login(secrets.driver);
   check("staff and driver ERP logins", staff.status === 200 && !!staff.cookie && drv.status === 200 && !!drv.cookie);
-  const conf = await erp(staff, "POST", `/sales/orders/${oid}/confirm`);
-  check("staff confirmed the order", conf.status === 200 && conf.json.status === "CONFIRMED");
+  // CHAIN_STAFF_UI=<ERP web app origin>: the dispatcher confirms, allocates and creates the shipment by clicking the real ERP screens
+  let staffPage, staffCtx;
+  const ui = env.CHAIN_STAFF_UI;
+  if (ui) {
+    staffCtx = await browser.newContext({ locale: "en-US", viewport: { width: 1440, height: 900 } });
+    staffPage = await staffCtx.newPage();
+    await staffPage.goto(`${ui}/login`);
+    await staffPage.getByLabel("Username").fill(secrets.staff[0]);
+    await staffPage.getByLabel("Password").fill(secrets.staff[1]);
+    await staffPage.getByTestId("login-submit").click();
+    await staffPage.waitForURL(/\/dashboard/, { timeout: 120000 });
+    await staffPage.goto(`${ui}/dashboard/sales/orders/${oid}`);
+    await staffPage.getByRole("button", { name: "Confirm", exact: true }).click({ timeout: 120000 });
+    await staffPage.getByRole("button", { name: "Allocate Stock" }).waitFor({ timeout: 30000 });
+    if (shots) await staffPage.screenshot({ path: `${shots}/S02_gate_erp_staff_confirmed.png` });
+  }
+  const conf = ui ? (await erp(staff, "GET", `/sales/orders/${oid}`)) : await erp(staff, "POST", `/sales/orders/${oid}/confirm`);
+  check(`staff confirmed the order${ui ? " (ERP screen)" : ""}`, conf.status === 200 && conf.json.status === "CONFIRMED");
   await show();
   check("progress: Confirmed", (await step()) === "Confirmed");
   await shot("confirmed");
 
-  const alloc = await erp(staff, "POST", `/sales/orders/${oid}/allocate`, { warehouse_id: secrets.warehouse_id });
-  check("allocated from the finished-goods warehouse", alloc.status === 200 && alloc.json.status === "ALLOCATED");
+  let alloc, ship;
+  if (ui) {
+    await staffPage.getByRole("button", { name: "Allocate Stock" }).click();
+    await staffPage.getByRole("dialog").getByLabel("Warehouse").selectOption({ label: "POVU finished goods Nairobi" });
+    await staffPage.getByRole("dialog").getByRole("button", { name: "Allocate", exact: true }).click();
+    await staffPage.getByText("Stock allocated").first().waitFor({ timeout: 30000 });   // the screen's success toast
+    alloc = await erp(staff, "GET", `/sales/orders/${oid}`);
+    await staffPage.getByRole("button", { name: "Create Shipment" }).click();
+    const dlg = staffPage.getByRole("dialog");
+    await dlg.getByLabel("Shipment No").fill(`SH-${sfx.toUpperCase()}`);
+    await dlg.getByLabel("Warehouse").selectOption({ label: "POVU finished goods Nairobi" });
+    await dlg.getByRole("button", { name: "Create Shipment" }).click();
+    await staffPage.waitForURL(/\/dashboard\/sales\/shipments\/[0-9a-f-]{36}/, { timeout: 60000 });
+    await staffPage.getByText(`SH-${sfx.toUpperCase()}`).first().waitFor({ timeout: 120000 });   // the new shipment's page
+    if (shots) await staffPage.screenshot({ path: `${shots}/S02_gate_erp_staff_shipment.png` });
+    ship = await erp(staff, "GET", `/sales/shipments/${staffPage.url().split("/").pop()}`);
+    ship.status = ship.status === 200 ? 201 : ship.status;
+  } else {
+    alloc = await erp(staff, "POST", `/sales/orders/${oid}/allocate`, { warehouse_id: secrets.warehouse_id });
+  }
+  check(`allocated from the finished-goods warehouse${ui ? " (ERP screen)" : ""}`, alloc.status === 200 && alloc.json.status === "ALLOCATED");
   const so = (await erp(staff, "GET", `/sales/orders/${oid}`)).json;
-  const ship = await erp(staff, "POST", "/sales/shipments/", { shipment_no: `SH-${sfx.toUpperCase()}`, so_id: oid, warehouse_id: secrets.warehouse_id, scheduled_date: secrets.today,
+  if (!ui) ship = await erp(staff, "POST", "/sales/shipments/", { shipment_no: `SH-${sfx.toUpperCase()}`, so_id: oid, warehouse_id: secrets.warehouse_id, scheduled_date: secrets.today,
     lines: so.lines.map((l) => ({ so_line_id: l.id, product_id: l.product_id, quantity: l.ordered_quantity })) });
-  check("shipment created with the order's lines", ship.status === 201 && ship.json.lines?.length === so.lines.length);
+  check(`shipment created with the order's lines${ui ? " (ERP screen)" : ""}`, ship.status === 201 && ship.json.lines?.length === so.lines.length);
   const sid = ship.json.id;
+  if (staffCtx) await staffCtx.close();
   const pick = await erp(staff, "POST", `/sales/shipments/${sid}/start-picking`);
   let picked = pick.status === 200;
   for (const l of ship.json.lines ?? []) picked &&= (await erp(staff, "POST", `/sales/shipments/${sid}/lines/${l.id}/pick`)).status === 200;

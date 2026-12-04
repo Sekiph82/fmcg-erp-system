@@ -1,0 +1,48 @@
+PASS two synthetic partner sessions (@p-<portal user>)
+PASS ERP connector made the customer's business room (room sync pass)
+PASS partner invited to the business room and joined
+PASS CUSTOMER server quote: 12 x 150 = KES 1,800.00
+PASS order placed in the app (WEB-261204-25191FA1EF)
+PASS progress: Received
+PASS staff and driver ERP logins
+PASS staff confirmed the order (ERP screen)
+PASS progress: Confirmed
+PASS allocated from the finished-goods warehouse (ERP screen)
+PASS shipment created with the order's lines (ERP screen)
+PASS picking started and every line picked
+PASS progress: Being prepared
+PASS shipment dispatched (stock issued)
+PASS driver listed among the trip's possible drivers (active SalesRep login)
+PASS delivery trip created for the driver
+PASS driver sees the trip with the shop's stop in the field app
+PASS driver started the trip
+PASS progress: On the way
+PASS estimated arrival shown while in transit
+PASS stops before the shop's stop shown
+PASS driver delivered with signature and GPS (proof of delivery)
+PASS shipment is DELIVERED in the ERP
+PASS invoice issued on delivery
+PASS driver finished the trip
+PASS progress: Delivered
+PASS delivery time shown
+PASS invoice line with Pay after delivery
+PASS CONNECT notice from the ERP: order confirmed
+PASS CONNECT notice from the ERP: delivery on the way
+PASS CONNECT notice from the ERP: delivery delivered
+PASS CONNECT notice from the ERP: invoice issued
+PASS notices link to the order in the app (?order=<id>)
+PASS owner reads the order detail through the proxy (200)
+PASS another shop's partner is refused the order (404)
+PASS another shop's list holds none of it
+  DB order INVOICED source DISTRIBUTOR; shipments DELIVERED; invoices [["ISSUED",1800]]; stock moved 12; outbox so:CONFIRMED=sent sh:DISPATCHED=sent so:SHIPPED=sent inv:ISSUED=sent sh:DELIVERED=sent; partner trail SUBMIT_ORDER; staff trail {"confirmed_by":true,"shipment_by":true,"invoice_by":true,"pod_by":true}
+PASS DB: the order is the partner's own submission (portal client ref, POVU CONNECT note)
+PASS DB: distributor link empty for a CUSTOMER account
+PASS DB: one shipment, DELIVERED
+PASS DB: one invoice, issued
+PASS DB: proof of delivery with signature and GPS
+PASS DB: 12 units issued from stock
+PASS DB: CONNECT outbox rows all sent
+PASS DB: the partner's submission is in the portal activity trail
+PASS DB: each staff step names who did it (confirm, shipment, invoice, POD)
+ALL PASS
+chain rc=0
