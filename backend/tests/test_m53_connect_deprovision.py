@@ -119,12 +119,12 @@ class _FakeRooms:
         if path.endswith("/createRoom"):
             if "users" in body["power_level_content_override"]:   # room version 12: the creator must not be listed
                 return httpx.Response(400, json={"errcode": "M_UNKNOWN"})
-            rid = f"!r{len(self.rooms)}:connect.povu-demo.test"
+            rid = f"!r{uuid4().hex[:12]}:connect.povu-demo.test"   # unique across tests sharing one DB
             self.rooms[rid] = {"spec": body, "members": {self.ME: "join"},
                                "pl": {"users_default": 0, **body["power_level_content_override"]}}
             return httpx.Response(200, json={"room_id": rid})
         rid = path.split("/rooms/")[1].split("/")[0]
-        room = self.rooms[rid]
+        room = self.rooms.setdefault(rid, {"spec": {}, "members": {}, "pl": {"users_default": 0}})   # rooms of an earlier test
         if path.endswith("/members"):
             return httpx.Response(200, json={"chunk": [{"state_key": m, "content": {"membership": s}} for m, s in room["members"].items()]})
         if path.endswith("/invite"):
@@ -217,5 +217,64 @@ async def test_team_rooms_follow_erp_scopes_per_company(connect):
         assert not [c for c in fake.calls if c[0] in ("POST", "PUT") and ("createRoom" in c[1] or ra in c[1] or rb in c[1])]
         async with AsyncSessionLocal() as db:
             assert len((await db.execute(select(ConnectRoom).where(ConnectRoom.scope_id == dept))).scalars().all()) == 2
+    finally:
+        await engine.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_team_rooms_take_role_level_scopes_and_own_rows_override_them(connect):
+    from sqlalchemy import insert, select
+    from app.db.session import AsyncSessionLocal, engine
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    from app.models.role import AccessScope, Role
+    from app.models.user import User, user_role
+    from app.services.connect_directory import sync_team_rooms
+
+    s = uuid4().hex[:8]
+    dept, accounts, mx = f"LINE-{s}", {}, {}
+    try:
+        async with AsyncSessionLocal() as db:
+            c = Company(name=f"POVU Demo R {s}", short_code=f"PR{s[:6]}")
+            team, leads = Role(name=f"line_team_{s}", is_active=True), Role(name=f"line_leads_{s}", is_active=True)
+            db.add_all([c, team, leads])
+            await db.flush()
+            db.add(AccessScope(role_id=team.id, scope_type="department", scope_id=dept, scope_name="Line 2", can_view=True))
+            db.add(AccessScope(role_id=leads.id, scope_type="department", scope_id=dept, scope_name="Line 2", can_view=True, can_approve=True))
+            db.add(AccessScope(role_id=team.id, scope_type="department", scope_id="ALL", can_view=True))   # wildcard: never a room
+            for name, roles in {"rose": [team], "kito": [team], "lela": [team, leads]}.items():
+                u = User(email=f"{name}-{s}@povu-demo.example.com", username=f"{name}{s}", full_name=f"POVU {name}", hashed_password="x", is_active=True)
+                db.add(u)
+                await db.flush()
+                sub = f"{name}-{uuid4()}"
+                db.add(IdentityLink(user_id=u.id, issuer=ISS, subject=sub))
+                db.add(UserCompanyAccess(user_id=u.id, company_id=c.id))
+                await db.execute(insert(user_role), [{"user_id": u.id, "role_id": r.id} for r in roles])
+                if name == "kito":   # own row without can_view replaces what the role gives
+                    db.add(AccessScope(user_id=u.id, scope_type="department", scope_id=dept, can_view=False))
+                accounts[sub] = mx[name] = f"@{name}-{s}:connect.povu-demo.test"
+            await db.commit()
+            team_id = team.id
+
+        fake = _FakeRooms(accounts)
+        connect(httpx.MockTransport(fake))
+        async with AsyncSessionLocal() as db:
+            await sync_team_rooms(db)
+            await db.commit()
+        async with AsyncSessionLocal() as db:
+            rooms = {r.scope_id: r.room_id for r in (await db.execute(select(ConnectRoom).where(ConnectRoom.company_id == c.id))).scalars()}
+        assert set(rooms) == {dept}
+        rid = rooms[dept]
+        assert fake.active(rid) == {mx["rose"], mx["lela"]}                    # through roles; kito's own row overrides
+        assert fake.rooms[rid]["pl"]["users"] == {mx["lela"]: 50}               # approver through the leads role
+
+        async with AsyncSessionLocal() as db:                                   # the team role is switched off
+            (await db.get(Role, team_id)).is_active = False
+            await db.commit()
+        async with AsyncSessionLocal() as db:
+            await sync_team_rooms(db)
+            await db.commit()
+        assert fake.active(rid) == {mx["lela"]} and fake.rooms[rid]["members"][mx["rose"]] == "leave"
     finally:
         await engine.dispose()

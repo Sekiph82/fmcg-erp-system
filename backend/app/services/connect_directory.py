@@ -85,7 +85,8 @@ async def run_connect_deprovision(interval: float = 60) -> None:
 
 # ── Team rooms: one CONNECT business room per ERP access scope per company ──────────────────────────────────────────────────────────────────
 # The ERP is the authority. A person is in the room of a department / sales region / sales team / branch / warehouse while they are an
-# active ERP user who holds that scope (user-level AccessScope, active, can_view) and has access to that company; scopes with can_approve
+# active ERP user who holds that scope with can_view (own AccessScope row, or through an active role; an own row overrides the role's)
+# and has access to that company; scopes with can_approve
 # make them a moderator (power 50). The connector account (whose token is CONNECT_ADMIN_TOKEN) creates and owns the room (top power) and alone
 # invites/removes, so company A's people never land in company B's room and a person who leaves the scope is removed on the next pass.
 # Rooms are business rooms (not end-to-end encrypted; the company can read and keep them), invite-only, history visible to members only.
@@ -105,21 +106,33 @@ async def _desired_team_rooms(db) -> dict:
     """{(company_id, scope_type, scope_id): {"name": str, "members": {subject: is_moderator}}} from the ERP."""
     from app.models.company import Company, UserCompanyAccess
     from app.models.ecosystem_identity import ConnectRoom, IdentityLink
-    from app.models.role import AccessScope
-    from app.models.user import User
-    rows = (await db.execute(
-        select(Company.id, Company.short_code, AccessScope.scope_type, AccessScope.scope_id, AccessScope.scope_name,
-               IdentityLink.subject, AccessScope.can_approve)
-        .join(User, User.id == AccessScope.user_id)
-        .join(IdentityLink, IdentityLink.user_id == User.id)
-        .join(UserCompanyAccess, UserCompanyAccess.user_id == User.id)
-        .join(Company, Company.id == UserCompanyAccess.company_id)
-        .where(AccessScope.is_active.is_(True), AccessScope.can_view.is_(True), AccessScope.scope_type.in_(TEAM_SCOPES),
-               User.is_active.is_(True), Company.is_active.is_(True)))).all()
+    from app.models.role import AccessScope, Role
+    from app.models.user import User, user_role
+
+    def held(q):   # scope rows reaching active, IdP-linked users with access to an active company
+        return (q.join(IdentityLink, IdentityLink.user_id == User.id)
+                .join(UserCompanyAccess, UserCompanyAccess.user_id == User.id)
+                .join(Company, Company.id == UserCompanyAccess.company_id)
+                .where(AccessScope.is_active.is_(True), AccessScope.scope_type.in_(TEAM_SCOPES), AccessScope.scope_id != "ALL",
+                       User.is_active.is_(True), Company.is_active.is_(True)))
+    cols = (Company.id, Company.short_code, AccessScope.scope_type, AccessScope.scope_id, AccessScope.scope_name,
+            IdentityLink.subject, AccessScope.can_view, AccessScope.can_approve)
+    role_rows = (await db.execute(held(select(*cols).select_from(AccessScope)
+                                       .join(Role, Role.id == AccessScope.role_id).join(user_role, user_role.c.role_id == Role.id)
+                                       .join(User, User.id == user_role.c.user_id).where(Role.is_active.is_(True))))).all()
+    user_rows = (await db.execute(held(select(*cols).select_from(AccessScope).join(User, User.id == AccessScope.user_id)))).all()
+    # Same rule as core.access_control.get_effective_scopes: role scopes merge, an active user-level row for the same scope replaces them.
+    eff, names = {}, {}
+    for rows, override in ((role_rows, False), (user_rows, True)):
+        for cid, code, stype, sid, sname, sub, view, mod in rows:
+            k = (cid, stype, sid, sub)
+            old = (False, False) if override or k not in eff else eff[k]
+            eff[k] = (old[0] or bool(view), old[1] or bool(mod))
+            names.setdefault((cid, stype, sid), f"{code} · {sname or sid}")
     want: dict = {}
-    for cid, code, stype, sid, sname, sub, mod in rows:
-        room = want.setdefault((cid, stype, sid), {"name": f"{code} · {sname or sid}", "members": {}})
-        room["members"][sub] = room["members"].get(sub, False) or bool(mod)
+    for (cid, stype, sid, sub), (view, mod) in eff.items():
+        if view:
+            want.setdefault((cid, stype, sid), {"name": names[(cid, stype, sid)], "members": {}})["members"][sub] = mod
     for r in (await db.execute(select(ConnectRoom))).scalars():   # rooms nobody holds any more: emptied, not deleted (history kept)
         want.setdefault((r.company_id, r.scope_type, r.scope_id), {"name": None, "members": {}})
     return want
