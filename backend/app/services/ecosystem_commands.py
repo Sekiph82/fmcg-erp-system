@@ -12,6 +12,9 @@ POST /api/v1/sync/commands, service account scope commands.write, own company on
 5. Stock only through movement, count and correction commands (products; ERP ledger rules apply: no negative stock, reversal
    rules). Imports reuse the S03.T005/T006 import paths (DRAFT). Proposals (supplier_price.propose, bom.propose_draft,
    crosswalk.link) are queued as pending_approval for ERP staff: a command never changes master data or releases anything itself.
+   Contract 1.3.0 (quality.create): packaging_spec.qc_result stores PackLab measurements of a released spec with the ERP's own
+   pass/fail verdict against the released tolerances (spec status and first article untouched); packaging_spec.revision_evidence
+   is source evidence written to the audit log (ECOSYSTEM_SOURCE_EVIDENCE), never an ERP approval.
 6. Dead letter: an unexpected failure is stored as rejected internal_error (retryable) and recorded in the reliability console.
 """
 from __future__ import annotations
@@ -27,8 +30,11 @@ from app.services.ecosystem_contract import canonical_sha256, validate
 
 RIGHTS = {"stock.movement": "inventory.create", "stock.count": "inventory.edit", "stock.correction": "inventory.edit",
           "recipe.import_formula_release": "recipe.create", "packaging_spec.import_release": "quality.create",
-          "supplier_price.propose": "procurement.create", "bom.propose_draft": "bom.create", "crosswalk.link": "products.edit"}
+          "supplier_price.propose": "procurement.create", "bom.propose_draft": "bom.create", "crosswalk.link": "products.edit",
+          "packaging_spec.qc_result": "quality.create", "packaging_spec.revision_evidence": "quality.create"}
 PROPOSALS = {"supplier_price.propose", "bom.propose_draft", "crosswalk.link"}
+PACKAGING_EVIDENCE = {"packaging_spec.qc_result": "packaging_qc_result_payload",
+                      "packaging_spec.revision_evidence": "packaging_revision_evidence_payload"}
 
 
 class CommandError(Exception):
@@ -116,12 +122,77 @@ async def _stock(db: AsyncSession, cmd: dict, user_id) -> dict:
     return {"entity": "stock_balance", "record_id": str(mv.id)}
 
 
+async def _qc_result(db: AsyncSession, p: dict, service, user_id) -> str:
+    """packaging_spec.qc_result: the ERP verdict against the released tolerances; the spec itself is not touched."""
+    from datetime import datetime
+
+    from app.models.ecosystem_packaging import PackagingQcResult, PackagingSpec
+    from app.services.formula_import import _err
+    from app.services.packaging_import import _in_tolerance
+    spec = (await db.execute(select(PackagingSpec).where(PackagingSpec.release_id == uuid.UUID(p["release_id"]),
+                                                         text("company_id = :c").bindparams(c=service.company_id)))
+            ).scalar_one_or_none()
+    if spec is None:
+        raise _err(422, "unknown_release", "No ERP packaging specification exists for this release id.")
+    if p["content_sha256"] != spec.content_sha256:
+        raise _err(409, "digest_mismatch", "The QC result names another content digest than the released specification.")
+    dims = {d["name"]: d for d in spec.dimensions}
+    if any(m["name"] not in dims for m in p["measurements"]):
+        raise _err(422, "unknown_dimension", "A QC measurement names a dimension the released specification does not have.")
+    digest = canonical_sha256(p)
+    prior = (await db.execute(select(PackagingQcResult).where(PackagingQcResult.spec_id == spec.id,
+                                                              PackagingQcResult.inspection_id == p["inspection_id"]))
+             ).scalar_one_or_none()
+    if prior is not None:
+        if prior.payload_sha256 != digest:
+            raise _err(409, "inspection_conflict", "This inspection id was already recorded with different content.")
+        return str(prior.id)
+    results = []
+    for m in p["measurements"]:
+        dim = dims[m["name"]]
+        in_tol = m["unit"] == dim["nominal"]["unit"] and _in_tolerance(dim, Decimal(m["value"]))
+        verified = m["scale_state"] == "metric_verified"
+        results.append({"name": m["name"], "value": m["value"], "unit": m["unit"], "nominal": dim["nominal"],
+                        "in_tolerance": in_tol, "metric_verified": verified, "pass": in_tol and verified})
+    row = PackagingQcResult(spec_id=spec.id, inspection_id=p["inspection_id"],
+                            inspected_at=datetime.fromisoformat(p["inspected_at"].replace("Z", "+00:00")),
+                            inspector_user_id=user_id, payload_sha256=digest, measurements=p["measurements"], results=results,
+                            verdict="pass" if all(r["pass"] for r in results) else "fail")
+    db.add(row)
+    await db.flush()
+    return str(row.id)
+
+
+async def _revision_evidence(db: AsyncSession, p: dict, user_id) -> None:
+    """packaging_spec.revision_evidence: PackLab source evidence in the ERP audit log; never an ERP approval."""
+    from app.crud.audit import log_event
+    actor = await _actor_user(db, p["actor"]["user_id"])
+    await log_event(db, event_type="ECOSYSTEM_SOURCE_EVIDENCE", actor_id=user_id, module="quality", target_type="packaging_revision",
+                    target_id=p.get("release_id"), target_name=f"{p['event']} {p['revision_id']}"[:255],
+                    details={"source_event_id": p["source_event_id"], "event": p["event"], "revision_id": p["revision_id"],
+                             "asset_id": p.get("asset_id"),
+                             "release_id": p.get("release_id"), "actor_sub": p["actor"]["user_id"],
+                             "actor_display_name": p["actor"]["display_name"], "occurred_at": p["occurred_at"],
+                             "content_sha256": p.get("content_sha256"), "reason": p.get("reason"),
+                             "actor_linked_erp_user": actor is not None})
+
+
 async def _apply(db: AsyncSession, cmd: dict, service, user_id) -> dict:
     t = cmd["type"]
     if t in PROPOSALS:
         return {"status": "pending_approval", "approval_request_id": cmd["command_id"]}
     if t.startswith("stock."):
         return {"status": "applied", **await _stock(db, cmd, user_id)}
+    if t in PACKAGING_EVIDENCE:
+        p = cmd["payload"]
+        try:
+            validate(PACKAGING_EVIDENCE[t], p)
+        except HTTPException as exc:
+            raise CommandError(422, "validation_failed", "The packaging payload does not match the integration contract.") from exc
+        if t == "packaging_spec.qc_result":
+            return {"status": "applied", "entity": "packaging_qc_result", "record_id": await _qc_result(db, p, service, user_id)}
+        await _revision_evidence(db, p, user_id)
+        return {"status": "applied"}
     if t == "recipe.import_formula_release":
         from app.services.formula_import import import_release
         out, _ = await import_release(db, cmd["payload"], service)

@@ -1,17 +1,21 @@
 {
   "contract": "povu-ecosystem",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "status": "released",
-  "released_at": "2026-12-01",
+  "released_at": "2026-12-04",
   "schema": "v1/povu-contract.schema.json",
   "schema_id": "urn:povu:contract:v1",
-  "content_sha256": "f43902fe5a61a8e2d93251eacbaf2ef2b3fe155091614d4261d1dbab406bc3bc",
+  "content_sha256": "683ff8641514866e5267cd0c96d90e1c7f3657f06f07dafda56eea1987ab48a5",
   "consumers": {
     "formulab": "pin version + content_sha256; dependency ECO-03.001",
     "packlab": "pin version + content_sha256; dependency PL-0507"
   },
   "compatibility": "1.x adds optional fields or new $defs only; a removed/renamed field, a new required field or a narrowed enum is 2.0.0",
   "changelog": [
+    {
+      "version": "1.3.0",
+      "change": "PackLab -> ERP QC and revision evidence (additive): command types packaging_spec.qc_result (payload $defs packaging_qc_result_payload: raw measurements against an ERP packaging_spec_release by release_id + content_sha256; no pass/fail/verdict field, the ERP decides the verdict against the released tolerances and stores it as entity packaging_qc_result; it never approves the spec or records its first article) and packaging_spec.revision_evidence (payload $defs packaging_revision_evidence_payload: source evidence of a PackLab revision event, recorded in the ERP audit log, never an ERP approval); entity packaging_qc_result. Clarifications: GTIN = product feed entity data.barcode; recyclability_class lives in packaging_spec_release.sustainability and is filled by PackLab. Every 1.2.x payload and digest stays valid."
+    },
     {
       "version": "1.2.1",
       "change": "PackLab question (PR #81, pinned 1.2.0): a packaging_spec_release without artifacts is digested with \"artifacts\": [] present in the canonical JSON (an omitted key is canonicalised to []; a digest computed without the key is not equivalent). Rule stated in the schema descriptions; new golden fixture packaging_spec_release__no_artifacts. No field, enum or requirement change; every 1.2.0 payload and digest stays valid."
@@ -30,6 +34,12 @@
     }
   ],
   "previous": [
+    {
+      "version": "1.2.1",
+      "released_at": "2026-12-01",
+      "content_sha256": "f43902fe5a61a8e2d93251eacbaf2ef2b3fe155091614d4261d1dbab406bc3bc",
+      "erp_commit": "7ab5d8b"
+    },
     {
       "version": "1.2.0",
       "released_at": "2026-11-30",

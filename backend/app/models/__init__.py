@@ -276,7 +276,7 @@ from app.models.mps import (
 from app.models.api_portal import ApiClientApplication, ApiKey, ApiKeyUsageLog, ApiOAuthClientSecret
 from app.models.ecosystem_identity import ConnectRoom, IdentityDevice, IdentityLink, ServiceAccount  # noqa: F401  M57.S03.T003
 from app.models.ecosystem_imports import FormulaReleaseImport  # noqa: F401  M57.S03.T005
-from app.models.ecosystem_packaging import PackagingSpec  # noqa: F401  M57.S03.T006
+from app.models.ecosystem_packaging import PackagingQcResult, PackagingSpec  # noqa: F401  M57.S03.T006, contract 1.3.0
 from app.models.ecosystem_artifacts import EcosystemArtifact  # noqa: F401  M57.S03.T007
 from app.models.ecosystem_sync import EcosystemCrosswalk, SyncChangeEvent, SyncCommand, SyncSnapshot  # noqa: F401  M57.S03.T001-T004
 from app.models.sales_targets import SalesTarget  # noqa: F401  M57.S01.T020 (E4)

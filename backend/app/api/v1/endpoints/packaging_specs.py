@@ -67,8 +67,13 @@ async def get_spec(spec_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     digests = list(s.release_body.get("artifacts") or [])
     files = (await db.execute(select(EcosystemArtifact).where(EcosystemArtifact.content_sha256.in_(digests),
                                                               EcosystemArtifact.status == "READY"))).scalars().all() if digests else []
+    from app.models.ecosystem_packaging import PackagingQcResult
+    qc = (await db.execute(select(PackagingQcResult).where(PackagingQcResult.spec_id == s.id)
+                           .order_by(PackagingQcResult.inspected_at.desc()))).scalars().all()
     return {**svc.out(s), "material": {"code": m.code, "name": m.name} if m else None, "dimensions": s.dimensions,
             "first_article": s.first_article,
+            "qc_results": [{"id": str(q.id), "inspection_id": q.inspection_id, "inspected_at": q.inspected_at.isoformat(),
+                            "verdict": q.verdict, "results": q.results} for q in qc],   # contract 1.3.0, read-only
             "artifacts": [{"id": str(a.id), "file_name": a.file_name, "kind": a.kind, "media_type": a.media_type} for a in files]}
 
 

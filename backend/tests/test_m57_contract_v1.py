@@ -55,11 +55,18 @@ def test_release_pin_matches_the_files():
     sys.path.insert(0, str(ROOT))
     import release
     pinned = json.loads((ROOT / "RELEASE.json").read_text(encoding="utf-8"))
-    assert pinned["version"] == "1.2.1" and pinned["content_sha256"] == release.release_hash()
+    assert pinned["version"] == "1.3.0" and pinned["content_sha256"] == release.release_hash()
     previous = {p["version"]: p["content_sha256"] for p in pinned["previous"]}          # earlier pins stay referenced
     assert previous["1.0.0"] == "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6"
     assert previous["1.1.0"] == "ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c"
     assert previous["1.2.0"] == "e031a588e6ec0ffa5c11a3a072502b736c49c2ea55693c1ce6219b9fe478efc3"
+    assert previous["1.2.1"] == "f43902fe5a61a8e2d93251eacbaf2ef2b3fe155091614d4261d1dbab406bc3bc"
+
+
+def test_1_3_0_qc_payload_carries_no_verdict():   # the ERP decides pass/fail against the released tolerances
+    props = SCHEMA["$defs"]["packaging_qc_result_payload"]["properties"]
+    item = props["measurements"]["items"]["properties"]
+    assert not {"verdict", "pass", "fail", "result", "passed"} & (set(props) | set(item))
 
 
 @pytest.mark.parametrize("name", ["packaging_spec_release", "packaging_spec_release__designed_jerrycan",

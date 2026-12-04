@@ -1,0 +1,18 @@
+{
+  "$def": "packaging_revision_evidence_payload",
+  "document": {
+    "source_event_id": "packlab-event:0001",
+    "event": "erp_approved",
+    "revision_id": "packaging-asset:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "actor": {
+      "user_id": "00000000-0000-4000-8000-000000000102",
+      "display_name": "POVU packaging engineer (synthetic)",
+      "role": "packaging_engineer"
+    },
+    "occurred_at": "2026-12-04T08:00:00Z",
+    "asset_id": "pet_bottle_500",
+    "content_sha256": "6ee743e4a18b07272f59606456105d01f110d10d383846b7879dfca0ac7f493e",
+    "reason": "Drawing rev 3 reviewed in PackLab (synthetic)",
+    "release_id": "00000000-0000-4000-8000-000000000202"
+  }
+}

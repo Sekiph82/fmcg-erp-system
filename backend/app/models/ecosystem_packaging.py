@@ -35,3 +35,21 @@ class PackagingSpec(Base):
     service_account_id = Column(UUID(as_uuid=True), ForeignKey("service_accounts.id", ondelete="RESTRICT"), nullable=False)
     imported_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))
 
+
+
+class PackagingQcResult(Base):
+    """Contract 1.3.0 packaging_spec.qc_result: PackLab QC measurements of a released spec with the ERP's own verdict against the
+    released tolerances. Never changes the spec's status or first article (an ERP person records those)."""
+    __tablename__ = "packaging_qc_results"
+    __table_args__ = (UniqueConstraint("spec_id", "inspection_id", name="uq_packaging_qc_results_spec_inspection"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    spec_id = Column(UUID(as_uuid=True), ForeignKey("packaging_specs.id", ondelete="RESTRICT"), nullable=False, index=True)
+    inspection_id = Column(String(200), nullable=False)
+    inspected_at = Column(DateTime(timezone=True), nullable=False)
+    inspector_user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
+    payload_sha256 = Column(String(64), nullable=False)
+    measurements = Column(JSON, nullable=False)
+    results = Column(JSON, nullable=False)              # per dimension: in_tolerance, metric_verified, pass
+    verdict = Column(String(10), nullable=False)        # pass | fail (ERP decision)
+    created_at = Column(DateTime(timezone=True), nullable=False, server_default=text("now()"))

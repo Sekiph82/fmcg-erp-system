@@ -1,0 +1,30 @@
+{
+  "$def": "packaging_qc_result_payload",
+  "document": {
+    "release_id": "00000000-0000-4000-8000-000000000202",
+    "content_sha256": "6ee743e4a18b07272f59606456105d01f110d10d383846b7879dfca0ac7f493e",
+    "inspection_id": "packlab-qc:PK-BTL-500-PET:2026-12-04-01",
+    "inspected_at": "2026-12-04T08:30:00Z",
+    "measurements": [
+      {
+        "name": "overall_height",
+        "value": "210.2",
+        "unit": "mm",
+        "scale_state": "metric_verified",
+        "calibration_ref": "CAL-CALIPER-07",
+        "instrument_ref": "CALIPER-07",
+        "standard_uncertainty": {
+          "value": "0.05",
+          "unit": "mm"
+        },
+        "result": "pass"
+      }
+    ],
+    "sample_size": 5,
+    "lot_ref": "LOT-PK-2612-01",
+    "notes": "Incoming inspection of POVU 500 ml PET bottles (synthetic)",
+    "artifacts": [
+      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ]
+  }
+}
