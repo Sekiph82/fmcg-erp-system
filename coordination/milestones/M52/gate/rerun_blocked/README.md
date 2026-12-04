@@ -110,3 +110,17 @@ Remaining BLOCKED 1027 (38 distinct rows) and why:
 - By design or seed that needs more than a fixture: `inventory.delete` (owner/COO hold no warehouse delete scope, flow VO-MV proves the refusal), `inventory.transfer_all`, e-sign request/cancel/admin/view on quotes and
   documents (need provider envelopes), logistics arrivals view/create (need a shipment with local costs), `van_stock` (van load/sell flow not scripted, 42 cells), `/portal` and `/kb/members` (portal session, 12 cells),
   `my-hr hr.view`, `quality.view_all|gate_configure` (hint is text, not a testid), `procurement#suppliers quality.view`, `substitutes quality.approve` (disabled until a reason is typed).
+
+## Step 3c (2026-12-04): fixed rows re-run in sw/tr and on mobile
+
+Stack: m52_walk upgraded to alembic 20261230_0121, `erp_app` role re-ensured, backend restarted, frontend rebuilt (`.next-m52walk`) from HEAD.
+Command (frontend/): `node e2e/persona-matrix.mjs --persona all --locale en,sw,tr --viewport desktop,mobile --retry --workers 3 --screen "::bom.edit,::expr:lifecyclePermission,::npd.advance,::npd.pilot,::npd.edit,::bom.archive,::bom.delete,::recipe.obsolete,::recipe.delete,::maintenance.create,::maintenance.review_prediction,::iot.ingest,::iot.configure,::users.edit,::audit.view,::finance.approve"`
+Log: `run_22_retry_locales.log` (340 cells: PASS 299, ACTION_VISIBLE_ONLY 28, BLOCKED 13; one S.owner en/mobile 2FA refusal was re-run alone, PASS). Audit: `audit_step3c.log`.
+Audit result: applicable 66516, with result 66516, without result 0, PASS 65691, BLOCKED 699, ACTION_VISIBLE_ONLY 126, FAIL 0 (before: BLOCKED 1027, PASS 65391, ACTION_VISIBLE_ONLY 98).
+
+Newly classified by design (12 cells, not a defect): `maintenance#predictive` `maintenance.create` for S.maintenance_technician and `maintenance.review_prediction` for S.factory_manager.
+The "create work order" button sits inside nested guards that need BOTH `maintenance.review_prediction` and `maintenance.create`; each of these personas holds only one, so the button is never shown to them.
+
+All 699 remaining BLOCKED cells are the by-design list of step 3b: `inventory.delete` (18), `inventory.transfer_all` (128), e-sign request/cancel/view/admin on quotes and documents (need provider envelopes),
+logistics arrivals/shipments create and view, `van_stock` (42), `/portal` and `/kb/members` (12), `my-hr hr.view` (12), `quality.view_all` on quality and gates (text hint, not a testid),
+`procurement#suppliers quality.view` (6), `substitutes quality.approve` (5), `integrations.provider_keys` (2), `campaigns.approve` (1), plus the 12 nested-guard cells above.
