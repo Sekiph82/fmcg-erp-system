@@ -593,7 +593,8 @@ async def cancel_order(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_p
     await _customer(db, user)
     if not await svc.get_portal_order_detail(db, user.account, str(order_id)):
         raise HTTPException(404, "Order not found")
-    so = await db.get(SalesOrder, order_id)
+    so = (await db.execute(select(SalesOrder).where(SalesOrder.id == order_id).with_for_update()
+                           .execution_options(populate_existing=True))).scalar_one()   # staff may be confirming it right now
     if so.status == SOStatus.CANCELLED:
         return {"id": str(so.id), "order_no": so.order_no, "status": so.status.value}   # retry: already done
     if so.status != SOStatus.DRAFT:

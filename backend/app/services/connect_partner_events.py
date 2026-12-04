@@ -17,7 +17,7 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
-from sqlalchemy import String, cast, select
+from sqlalchemy import String, cast, func, or_, select
 
 from app.services import connect_directory as cd
 
@@ -82,23 +82,33 @@ def install_hook() -> None:
     @event.listens_for(Session, "after_flush")
     def _collect(session, _ctx):
         keys = _changes(session)
-        if keys:
-            session.info.setdefault("connect_partner", []).extend(keys)
+        if keys:   # tagged with the innermost transaction, so a rolled-back savepoint drops only its own events
+            t = session.get_nested_transaction() or session.get_transaction()
+            session.info.setdefault("connect_partner", []).extend((t, k) for k in keys)
 
     @event.listens_for(Session, "after_commit")
     def _send(session):
         if session.in_nested_transaction():   # a savepoint released: wait for the real commit
             return
-        keys = session.info.pop("connect_partner", None)
+        keys = [k for _, k in session.info.pop("connect_partner", [])]
         if keys and cd.configured():
             try:
                 asyncio.get_running_loop().create_task(_deliver_after_commit(keys))
             except RuntimeError:
                 pass   # no event loop (sync scripts): the retry pass cannot see unqueued events; acceptable for scripts
 
-    @event.listens_for(Session, "after_rollback")
-    def _drop(session):
-        session.info.pop("connect_partner", None)
+    @event.listens_for(Session, "after_soft_rollback")
+    def _drop(session, previous_transaction):
+        session.info["connect_partner"] = [(t, k) for t, k in session.info.get("connect_partner", [])
+                                           if not _within(t, previous_transaction)]
+
+
+def _within(t, ancestor) -> bool:
+    while t is not None:
+        if t is ancestor:
+            return True
+        t = t.parent
+    return False
 
 
 async def _deliver_after_commit(keys: list[str]) -> None:
@@ -188,8 +198,10 @@ async def retry_pending(db) -> dict:
     from app.models.notifications import ConnectPartnerEvent
     if not cd.configured():
         return {"sent": 0, "failed": 0, "no_room": 0}
+    now = datetime.now(timezone.utc)
     rows = (await db.execute(select(ConnectPartnerEvent).where(
-        ConnectPartnerEvent.status == "failed", ConnectPartnerEvent.attempts < MAX_ATTEMPTS,
-        ConnectPartnerEvent.created_at > datetime.now(timezone.utc) - timedelta(hours=24))
+        or_(ConnectPartnerEvent.status == "failed",   # also rows left queued by a worker that stopped mid-send
+            (ConnectPartnerEvent.status == "queued") & (func.coalesce(ConnectPartnerEvent.updated_at, ConnectPartnerEvent.created_at) < now - timedelta(minutes=5))),
+        ConnectPartnerEvent.attempts < MAX_ATTEMPTS, ConnectPartnerEvent.created_at > now - timedelta(hours=24))
         .order_by(ConnectPartnerEvent.created_at).limit(100).with_for_update(skip_locked=True))).scalars().all()
     return await _send(db, rows)

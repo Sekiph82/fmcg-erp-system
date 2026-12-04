@@ -116,6 +116,21 @@ async def test_connect_assistant(monkeypatch):
         assert await ca.sync_once() is None
         await db.rollback()
 
+    # M54 review: a message that fails inside the ERP is logged and skipped; the worker moves on and answers the next one
+    real = chat.visitor_says
+
+    async def boom(db, sess, text):
+        if text == "boom":
+            raise RuntimeError("synthetic failure")
+        return await real(db, sess, text)
+    monkeypatch.setattr(chat, "visitor_says", boom)
+    before = len(said())
+    batches.append(batch("b1x", (mx, "$bad", "boom"), (mx, "$e3", f"hali ya oda WEB-{s} tena")))
+    assert await ca.sync_once() == 1 and len(said()) == before + 1
+    async with AsyncSessionLocal() as db:
+        assert (await db.get(ConnectSyncState, "assistant")).next_batch == "b1x"   # position moved past the bad message
+    monkeypatch.setattr(chat, "visitor_says", real)
+
     # ticket only after the person confirms
     batches.append(batch("b2", (mx, "$e4", "open a ticket: POVU Safi bottle cap leaking")))
     await ca.sync_once()

@@ -69,12 +69,6 @@ async def ensure_room(db, user) -> str:
 
 async def handle(row, events: list[dict]) -> int:
     """Answer the person's new text messages in one assistant room; returns how many were handled."""
-    from app.core.tenant_context import company_context
-    from app.db.session import AsyncSessionLocal
-    from app.models.crm import CRMChatSession
-    from app.models.notifications import ConnectAssistantRoom
-    from app.models.portal import PortalUser
-    from app.services import crm_chat_service as chat
     n = 0
     for ev in events:
         content = ev.get("content") or {}
@@ -82,27 +76,40 @@ async def handle(row, events: list[dict]) -> int:
         if (ev.get("type") != "m.room.message" or ev.get("sender") != row.matrix_user_id or content.get("msgtype") != "m.text"
                 or not isinstance(body, str) or not body.strip() or (content.get("m.relates_to") or {}).get("rel_type") == "m.replace"):
             continue
-        with company_context(row.company_id):
-            async with AsyncSessionLocal() as db:
-                sess = await db.get(CRMChatSession, row.crm_session_id, with_for_update=True) if row.crm_session_id else None
-                if sess is None or sess.status == "CLOSED":   # closed by staff (or purged): a new conversation
-                    user = await db.get(PortalUser, row.portal_user_id)
-                    if user is None or not user.is_active:
-                        continue
-                    sess, _ = await chat.start(db, ip=None, name=None, email=None, consent=False, page_url="povu-connect", honeypot=None,
-                                               portal_user=user)
-                    live = await db.get(ConnectAssistantRoom, row.room_id)
-                    live.crm_session_id = row.crm_session_id = sess.id
-                try:
-                    out = await chat.visitor_says(db, sess, body.strip()[:2000])
-                    replies = [m.body for m in out if m.sender == "BOT"]
-                except chat.ChatRefused as e:
-                    replies = [str(e)]
-                await db.commit()
-        for i, text in enumerate(replies):   # the Matrix transaction id = the person's event: a replayed event is not answered twice
-            await _send(row.room_id, f"povu-ai-{ev.get('event_id')}-{i}", text)
-        n += 1
+        try:
+            n += await _answer(row, ev, body)
+        except Exception:   # logged and skipped: the sync position still moves on, so one bad message never stalls every
+            log.exception("CONNECT assistant: message %s not answered", ev.get("event_id"))   # chat or repeats its side effects
     return n
+
+
+async def _answer(row, ev: dict, body: str) -> int:
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal
+    from app.models.crm import CRMChatSession
+    from app.models.notifications import ConnectAssistantRoom
+    from app.models.portal import PortalUser
+    from app.services import crm_chat_service as chat
+    with company_context(row.company_id):
+        async with AsyncSessionLocal() as db:
+            sess = await db.get(CRMChatSession, row.crm_session_id, with_for_update=True) if row.crm_session_id else None
+            if sess is None or sess.status == "CLOSED":   # closed by staff (or purged): a new conversation
+                user = await db.get(PortalUser, row.portal_user_id)
+                if user is None or not user.is_active:
+                    return 0
+                sess, _ = await chat.start(db, ip=None, name=None, email=None, consent=False, page_url="povu-connect", honeypot=None,
+                                           portal_user=user)
+                live = await db.get(ConnectAssistantRoom, row.room_id)
+                live.crm_session_id = row.crm_session_id = sess.id
+            try:
+                out = await chat.visitor_says(db, sess, body.strip()[:2000])
+                replies = [m.body for m in out if m.sender == "BOT"]
+            except chat.ChatRefused as e:
+                replies = [str(e)]
+            await db.commit()
+    for i, text in enumerate(replies):   # the Matrix transaction id = the person's event: a replayed event is not answered twice
+        await _send(row.room_id, f"povu-ai-{ev.get('event_id')}-{i}", text)
+    return 1
 
 
 async def forward_agent_reply(db, sess, msg, agent_name: str) -> None:

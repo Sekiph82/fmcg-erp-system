@@ -298,17 +298,18 @@ def install_notification_hook() -> None:
     @event.listens_for(Session, "after_flush")
     def _collect(session, _ctx):
         new = [n for n in session.new if isinstance(n, Notification) and n.scheduled_for is None]
-        if new:
+        if new:   # tagged with the innermost transaction, so a rolled-back savepoint drops only its own
+            t = session.get_nested_transaction() or session.get_transaction()
             session.info.setdefault("web_push", []).extend(
-                {"user_id": n.user_id, "title": n.title, "body": (n.message or "")[:240],
-                 "url": "/dashboard/notification-center", "tag": str(n.notification_id),
-                 "critical": getattr(n.priority, "value", n.priority) == "critical"} for n in new)
+                (t, {"user_id": n.user_id, "title": n.title, "body": (n.message or "")[:240],
+                     "url": "/dashboard/notification-center", "tag": str(n.notification_id),
+                     "critical": getattr(n.priority, "value", n.priority) == "critical"}) for n in new)
 
     @event.listens_for(Session, "after_commit")
     def _send(session):
         if session.in_nested_transaction():   # a savepoint released: wait for the real commit
             return
-        items = session.info.pop("web_push", None)
+        items = [x for _, x in session.info.pop("web_push", [])]
         if not items:
             return
         try:
@@ -316,9 +317,10 @@ def install_notification_hook() -> None:
         except RuntimeError:
             pass  # no event loop (sync scripts): nothing to push
 
-    @event.listens_for(Session, "after_rollback")
-    def _drop(session):
-        session.info.pop("web_push", None)
+    @event.listens_for(Session, "after_soft_rollback")
+    def _drop(session, previous_transaction):
+        from app.services.connect_partner_events import _within
+        session.info["web_push"] = [(t, x) for t, x in session.info.get("web_push", []) if not _within(t, previous_transaction)]
 
 
 async def _deliver(items: list[dict]) -> None:

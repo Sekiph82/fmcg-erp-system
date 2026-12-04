@@ -7,7 +7,7 @@ from __future__ import annotations
 import asyncio
 import os
 import uuid
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 
 import pytest
@@ -156,3 +156,9 @@ async def test_partner_events_reach_the_customer_room_once(monkeypatch):
         last = texts()[-2:]
         assert len(texts()) == n + 3 and all(t.startswith(f"Oda SO3-{s} ") for t in last) and last[0] != last[1]
         assert last[1].startswith(f"Oda SO3-{s} inaandaliwa.")
+        # M54 review: a row left queued by a worker that stopped mid-send is sent by the reconciler after 5 minutes; a fresh one is not touched
+        stuck, fresh = f"so:{so3.id}:CANCELLED", f"so:{so2.id}:PICKING"
+        db.add_all([ConnectPartnerEvent(key=stuck, created_at=datetime.now(timezone.utc) - timedelta(minutes=10)), ConnectPartnerEvent(key=fresh)])
+        await db.commit()
+        assert (await pe.retry_pending(db))["sent"] == 1
+        assert (await db.get(ConnectPartnerEvent, stuck)).status == "sent" and (await db.get(ConnectPartnerEvent, fresh)).status == "queued"
