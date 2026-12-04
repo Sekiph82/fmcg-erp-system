@@ -4,7 +4,7 @@ const BASE = `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"}/api/
 
 // ── Enums / Types ─────────────────────────────────────────────────────────────
 
-export type BarcodeType = "EAN13" | "GS1_128" | "QR_CODE" | "CODE128" | "GS1_DATAMATRIX";
+export type BarcodeType = "EAN13" | "UPC_A" | "ITF14" | "GS1_128" | "QR_CODE" | "CODE128" | "GS1_DATAMATRIX";
 export type PackagingLevel = "UNIT" | "INNER_PACK" | "CARTON" | "PALLET";
 export type PrintJobStatus = "PENDING" | "PRINTING" | "COMPLETED" | "FAILED" | "CANCELLED";
 export type SSCCStatus = "ACTIVE" | "SHIPPED" | "RECEIVED" | "CANCELLED";
@@ -44,6 +44,8 @@ export interface ProductGS1Config {
   cartons_per_pallet: number | null;
   carton_gtin: string | null;
   pallet_gtin: string | null;
+  carton_barcode_type: BarcodeType | null;   // contract 1.5.0; null = not set
+  pallet_barcode_type: BarcodeType | null;
   is_active: boolean;
   notes: string | null;
   product_name: string | null;
