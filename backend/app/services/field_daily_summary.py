@@ -78,6 +78,20 @@ def _line(s: dict, target=None) -> str:
     return out
 
 
+def coach(s: dict) -> str:
+    """Coaching tips from the rep's own numbers (rules only, nothing invented); empty when nothing stands out."""
+    tips = []
+    if s["coverage_pct"] is not None and s["coverage_pct"] < 80:
+        tips.append(f"{s['route_stops'] - s['outlets_visited']} route outlet(s) not visited: plan them first tomorrow")
+    if s["visits_with_gps_pct"] is not None and s["visits_with_gps_pct"] < 100:
+        tips.append("record GPS on every visit")
+    if s["visits"] and not s["orders"]:
+        tips.append("visits without orders: check stock and offers at each outlet")
+    if s["audits"] and s["audit_score"] is not None and s["audit_score"] < 70:
+        tips.append(f"audit score {s['audit_score']}: review the shelf checklist")
+    return ("Tips: " + "; ".join(tips) + ".") if tips else ""
+
+
 async def send_daily(db, day: date) -> int:
     """The summary for `day` (once); returns notices sent (0 when already sent, locked by another worker, or no activity)."""
     from app.core.tenant_context import current_company_id
@@ -102,7 +116,7 @@ async def send_daily(db, day: date) -> int:
     n, now = 0, datetime.utcnow()
     for s in active:
         if s["user_id"] and await should_notify(db, s["user_id"], NotificationType.INFO, NotificationChannel.IN_APP):
-            db.add(Notification(user_id=s["user_id"], user_name=s["rep"], title=f"Your day {day}", message=_line(s, targets.get(s["rep_id"])) + ".",
+            db.add(Notification(user_id=s["user_id"], user_name=s["rep"], title=f"Your day {day}", message=(_line(s, targets.get(s["rep_id"])) + ". " + coach(s)).strip(),
                                 notification_type=NotificationType.INFO, priority=NotificationPriority.NORMAL,
                                 channel=NotificationChannel.IN_APP, reference_type=REF, reference_id=str(day),
                                 module="field_sales", status=NotificationStatus.SENT, sent_at=now))

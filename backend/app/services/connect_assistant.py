@@ -203,6 +203,14 @@ async def sync_once(timeout_ms: int = 30000) -> Optional[int]:
             for rid, room in joined.items():
                 if rid in rows:
                     handled += await handle(rows[rid], (room.get("timeline") or {}).get("events") or [])
+            from app.models.ecosystem_identity import ConnectRoom
+            business = [rid for rid in joined if rid not in rows]
+            business = set((await db.execute(select(ConnectRoom.room_id).where(ConnectRoom.room_id.in_(business)))).scalars()) if business else set()
+            if business:   # staff commands in ERP business rooms (connect_room_ai)
+                from app.services import connect_room_ai
+                me = (await cd._client("GET", "/account/whoami"))["user_id"]
+                for rid in business:
+                    handled += await connect_room_ai.handle(rid, (joined[rid].get("timeline") or {}).get("events") or [], me)
         state.next_batch, state.updated_at = r["next_batch"], datetime.now(timezone.utc)
         await db.commit()
         return handled

@@ -336,7 +336,7 @@ async def test_field_app_end_to_end(tmp_path, monkeypatch):
             Notification.reference_type == "field_daily", Notification.reference_id == str(date.today())))).scalars()}
     assert got[str(U["ali"].id)][0] == f"Your day {date.today()}"
     assert got[str(U["ali"].id)][1].startswith("1 visit(s), 1 outlet(s) (50.0% of 2 route outlets); 1 order(s) worth 1,200;"), got
-    assert got[str(U["ali"].id)][1].endswith("; target 2 order(s) worth 2,400 (50%)."), got
+    assert "; target 2 order(s) worth 2,400 (50%). Tips: 1 route outlet(s) not visited: plan them first tomorrow" in got[str(U["ali"].id)][1], got
     assert got[str(U["sup"].id)][0] == f"Field team day {date.today()}"
     assert "Nairobi West: 1 active rep(s); 1 visit(s), 1 order(s) worth 1,200 (50% of target 2,400)" in got[str(U["sup"].id)][1]
     assert str(U["bea"].id) not in got                          # no activity today, no summary
