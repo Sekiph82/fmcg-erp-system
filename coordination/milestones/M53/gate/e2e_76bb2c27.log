@@ -1,0 +1,55 @@
+== gate.mjs
+PASS message from the phone reaches the desktop user
+PASS read receipt shown to the sender after the other person reads
+PASS thread reply shows as a thread on the other device
+PASS photo sent from the phone is shown on the desktop
+PASS unread count badge for a new message
+PASS second device of the same person sees the conversation
+PASS offline state shown
+PASS message written offline arrives after reconnect
+PASS partner cannot join the staff room (invite only)
+PASS partner cannot read the staff room
+PASS partner's people search does not show staff they share no chat with
+PASS partner cannot use the admin API
+PASS staff without admin rights cannot use the admin API
+PASS public proxy keeps the admin API closed
+ALL PASS
+== roles.mjs
+PASS partner: Orders opens the partner portal
+PASS partner: no staff Alerts tab
+PASS staff: Orders opens ERP sales orders
+PASS staff: Alerts tab shown
+ALL PASS
+== sso.mjs
+PASS the app sends the person to the POVU identity provider
+PASS the identity provider asks for the authenticator code
+PASS back in the app with the one-time login token removed from the address
+PASS signed in: chat list shown
+PASS CONNECT account named from the identity provider (shown: "Test Buyer")
+PASS signed out back to the sign-in screen
+PASS a forged login token does not sign anyone in
+== backup.mjs
+FAIL no unexpected error (locator.click: Error: strict mode violation: getByRole('button', { name: 'Sign in' }) resolved to 3 elements:)
+== backup.mjs (after selector fix)
+PASS device 1 sends a private message
+FAIL backup starts off
+FAIL no unexpected error (locator.fill: Timeout 30000ms exceeded.)
+== backup.mjs (fresh synthetic account)
+PASS device 1 sends a private message
+PASS backup starts off
+PASS recovery key shown once (48 characters in groups)
+PASS backup is on for device 1
+PASS device 2 cannot read the old private message yet
+PASS device 2 asks for the recovery key
+PASS a wrong recovery key is refused
+PASS the right recovery key unlocks the backup
+PASS device 2 reads the old private message after restore
+== phone.mjs (temporary ERP on a disposable DB)
+PASS unknown number: the same answer, no code sent
+PASS a 6-digit code went to the number on record (local SMS sink)
+PASS a wrong code is refused
+PASS signed in with the right code: chat list shown
+PASS CONNECT account named from the ERP partner record (shown: "POVU partner Zawadi")
+PASS the used code cannot be replayed (401)
+PASS a forged JWT is refused by Synapse (403)
+ALL PASS

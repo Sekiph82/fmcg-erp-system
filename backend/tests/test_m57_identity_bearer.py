@@ -61,7 +61,7 @@ async def test_desktop_service_account_and_api_key_bearer_paths(_mock_idp):
     from app.db.session import AsyncSessionLocal
     from app.main import app
     from app.models.api_portal import ApiKey, ApiKeyUsageLog
-    from app.models.company import Company
+    from app.models.company import Company, UserCompanyAccess
     from app.models.ecosystem_identity import IdentityDevice, IdentityLink, ServiceAccount
     from app.models.user import User
     from sqlalchemy import func, select
@@ -72,7 +72,8 @@ async def test_desktop_service_account_and_api_key_bearer_paths(_mock_idp):
         u = User(email=f"qc-{s}@povu.example", username=f"qc{s}", full_name="POVU QC analyst", hashed_password="x")
         db.add(u)
         await db.flush()
-        company = (await db.execute(select(Company).limit(1))).scalar_one()
+        company = (await db.execute(select(Company).order_by(Company.created_at).limit(1))).scalar_one()
+        db.add(UserCompanyAccess(user_id=u.id, company_id=company.id))   # explicit, so the test also holds in a multi-company DB
         dev = IdentityDevice(user_id=u.id, app="formulab", name="QC lab PC 2")
         db.add_all([dev, IdentityLink(user_id=u.id, issuer=ISS, subject=sub),
                     ServiceAccount(name="FormuLab server", client_id=f"formulab-{s}", app="formulab", company_id=company.id,
@@ -233,7 +234,9 @@ async def test_staff_identity_admin_lists(_mock_idp):
 async def test_desktop_registers_its_first_device_with_fresh_mfa(_mock_idp):
     """Contract item 7a: a desktop that has just signed in (no device yet) may call POST /identity/devices, and only that route,
     and only with a fresh IdP second factor."""
+    from sqlalchemy import select
     from app.db.session import AsyncSessionLocal
+    from app.models.company import Company, UserCompanyAccess
     from app.main import app
     from app.models.ecosystem_identity import IdentityLink
     from app.models.user import User
@@ -243,7 +246,8 @@ async def test_desktop_registers_its_first_device_with_fresh_mfa(_mock_idp):
         u = User(email=f"pk-{s}@povu.example", username=f"pk{s}", full_name="POVU packaging engineer", hashed_password="x")
         db.add(u)
         await db.flush()
-        db.add(IdentityLink(user_id=u.id, issuer=ISS, subject=sub))
+        company = (await db.execute(select(Company).order_by(Company.created_at).limit(1))).scalar_one()
+        db.add_all([IdentityLink(user_id=u.id, issuer=ISS, subject=sub), UserCompanyAccess(user_id=u.id, company_id=company.id)])
         await db.commit()
     body = {"app": "packlab", "name": "PackLab PC 1"}
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:

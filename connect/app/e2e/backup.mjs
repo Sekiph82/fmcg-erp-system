@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
 
 const BASE = "http://localhost:8448/";
-const USER = "trial-neema", PEER = "Juma";
+const USER = process.env.BACKUP_USER || "trial-neema", PEER = "Juma";   // a fresh account: backup must start off
 const password = readFileSync(process.argv[2], "utf8").trim();
 const shots = process.argv[3];
 const text = `POVU Surface Cleaner 1 L sample for the depot ${Date.now()}`;
@@ -20,7 +20,7 @@ const signIn = async () => {
   await page.goto(BASE);
   await page.getByLabel("Username").fill(USER);
   await page.getByLabel("Password").fill(password);
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.getByRole("button", { name: "New chat" }).waitFor({ timeout: 30000 });
 };
 const openPeer = async () => {
