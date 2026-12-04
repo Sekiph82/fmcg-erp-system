@@ -20,8 +20,11 @@ export GATE_IDP_ISSUER=http://localhost:8180/realms/povu
 export GATE_IDP_CONFIG=${GATE_IDP_CONFIG:-$(cd ~ && (pwd -W 2>/dev/null || pwd))/povu-gate/kc_gate_users.json}   # outside every repository
 export GATE_ERP_WEB_SECRET=$(grep '^ERP_WEB_SECRET=' "$ROOT/connect/.local/idp/.env" | cut -d= -f2-)   # not printed
 export GATE_USER_EMAIL_DOMAIN=povu-demo.example.com   # Keycloak sends <username>@povu-demo.example.com, verified
-export GATE_USERS='{"m52_procurement_officer": "povu-test-buyer", "m52_logistics_officer": "povu-test-logistics", "povu_owner": "owner"}'
-export GATE_NEW_USERS='{"povu_owner": {"roles": ["quality_officer", "procurement_officer"], "full_name": "POVU owner", "email": "povu.owner@povu-demo.example.com"}}'
+export GATE_USERS='{"m52_procurement_officer": "povu-test-buyer", "m52_logistics_officer": "povu-test-logistics", "povu_owner": "owner", "gate_qc_synthetic": "povu-test-qc"}'
+export GATE_NEW_USERS='{"povu_owner": {"roles": ["quality_officer", "procurement_officer"], "full_name": "POVU owner", "email": "povu.owner@povu-demo.example.com"}, "gate_qc_synthetic": {"roles": ["gate_qc_proposer"], "full_name": "Synthetic QC proposer (test)", "email": "povu-test-qc@povu-demo.example.com"}}'
+# povu-test-qc: synthetic issuer for PackLab qc_result/revision_evidence rehearsals; quality.create only, never quality.approve,
+# and no Keycloak credentials (it cannot sign in; PackLab's server token only names it as the issuer)
+export GATE_NEW_ROLES='{"gate_qc_proposer": ["quality.view", "quality.create"]}'
 export PUBLIC_APP_URL=${GATE_APP_URL:-http://127.0.0.1:3270}
 export BACKEND_CORS_ORIGINS="[\"$PUBLIC_APP_URL\"]"
 
@@ -34,7 +37,13 @@ form = urllib.parse.urlencode({"grant_type": "password", "client_id": "admin-cli
 tok = json.load(urllib.request.urlopen("http://localhost:8180/realms/master/protocol/openid-connect/token", form))["access_token"]
 users = {}
 H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
-for name in ("povu-test-buyer", "povu-test-logistics", "owner"):
+QC = {"username": "povu-test-qc", "firstName": "Test QC", "lastName": "Synthetic", "email": "povu-test-qc@povu-demo.example.com",
+      "emailVerified": True, "enabled": True, "attributes": {"synthetic": ["true"],
+      "povu_role_note": ["Synthetic QC issuer for PackLab rehearsals: no credentials, proposes only, never approves"]}}
+if not json.load(urllib.request.urlopen(urllib.request.Request(
+        "http://localhost:8180/admin/realms/povu/users?exact=true&username=povu-test-qc", headers=H))):
+    urllib.request.urlopen(urllib.request.Request("http://localhost:8180/admin/realms/povu/users", json.dumps(QC).encode(), H, method="POST"))
+for name in ("povu-test-buyer", "povu-test-logistics", "owner", "povu-test-qc"):
     u = json.load(urllib.request.urlopen(urllib.request.Request(
         "http://localhost:8180/admin/realms/povu/users?exact=true&username=" + name, headers=H)))[0]
     users[name] = {"sub": u["id"]}

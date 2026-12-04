@@ -27,6 +27,9 @@ USERS = json.loads(os.environ["GATE_USERS"]) if os.environ.get("GATE_USERS") els
 # GATE_NEW_USERS='{"<erp username>": {"roles": ["<ERP role>"], "full_name": "...", "email": "..."}}': ERP users the seed creates
 # and keeps at least these (least-privilege) roles
 NEW_USERS = json.loads(os.environ.get("GATE_NEW_USERS") or "{}")
+# GATE_NEW_ROLES='{"<role>": ["<module>.<action>", ...]}': gate-only roles the seed creates when missing (e.g. a synthetic QC proposer
+# with quality.create but never quality.approve)
+NEW_ROLES = json.loads(os.environ.get("GATE_NEW_ROLES") or "{}")
 CROSSWALKS = [("product", "M52-DS-750", "FL-POVU-DS-750"), ("material", "M52-MAT-SLES", "FL-POVU-SLES-70"),
               ("material", "M52-MAT-LABSA", "FL-POVU-LABSA-96"), ("material", "M52-MAT-WATER", "FL-POVU-WATER"),
               ("material", "M52-MAT-NAOH50", "FL-POVU-NAOH-50"), ("material", "M52-MAT-NACL", "FL-POVU-NACL"),
@@ -90,6 +93,12 @@ async def main() -> None:
             if sa is None:
                 db.add(ServiceAccount(name=f"{app_} server (rehearsal)", client_id=cid, app=app_, company_id=company, scopes=scopes,
                                       created_by=owner.id))
+        for rn, perms in NEW_ROLES.items():
+            if not (await db.execute(text("SELECT 1 FROM roles WHERE name = :r"), {"r": rn})).scalar():
+                await db.execute(text("INSERT INTO roles (id, name, description, is_system_role, is_active, created_at, updated_at) "
+                                      "VALUES (gen_random_uuid(), :r, 'Gate rehearsal role (synthetic)', false, true, now(), now())"), {"r": rn})
+                await db.execute(text("INSERT INTO role_permission (role_id, permission_id) SELECT r.id, p.id FROM roles r, permissions p "
+                                      "WHERE r.name = :r AND p.module || '.' || p.action = ANY(:p)"), {"r": rn, "p": perms})
         out["users"] = {}
         for hint, u in cfg["users"].items():
             user = (await db.execute(select(User).where(User.username == u["erp_username"]))).scalars().one_or_none()
