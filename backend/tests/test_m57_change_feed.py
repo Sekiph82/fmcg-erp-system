@@ -254,7 +254,8 @@ async def test_1_4_0_product_barcode_symbology_in_feed_and_snapshot():   # PackL
             db.add(prod)
             await db.flush()
             gs1 = ProductGS1Config(product_id=prod.id, gtin=f"0{int(s, 16) % 10 ** 11:011d}", barcode_type=BarcodeType.UPC_A,
-                                   packaging_level=PackagingLevel.UNIT, carton_gtin="1" + "0" * 13)
+                                   packaging_level=PackagingLevel.UNIT, carton_gtin="1" + "0" * 13,
+                                   carton_barcode_type=BarcodeType.ITF14)
             db.add(gs1)
             await db.commit()
             pid, gid, gtin = str(prod.id), str(gs1.id), gs1.gtin
@@ -263,7 +264,20 @@ async def test_1_4_0_product_barcode_symbology_in_feed_and_snapshot():   # PackL
         ev = [e for e in r.json()["events"] if e["entity"] == "product_barcode"]
         assert [e["record_id"] for e in ev] == [gid] and ev[0]["op"] == "upsert"
         assert ev[0]["data"] == {"id": gid, "product_id": pid, "gtin": gtin, "barcode_type": "UPC_A", "packaging_level": "UNIT",
-                                 "carton_gtin": "1" + "0" * 13, "pallet_gtin": None, "is_active": True}
+                                 "carton_gtin": "1" + "0" * 13, "pallet_gtin": None, "is_active": True,
+                                 "carton_barcode_type": "ITF14", "pallet_barcode_type": None}
         snap = (await c.post("/api/v1/sync/snapshots", headers=svc)).json()
         page = (await c.get(f"/api/v1/sync/snapshots/{snap['snapshot_id']}/product_barcode", params={"page": 1}, headers=svc)).json()
         assert gid in {e["record_id"] for e in page["events"]}
+
+        # 1.5.0: the GS1 product API sets the pallet symbology (string, as the PATCH body sends it) and the feed publishes it
+        from app.schemas.gs1 import ProductGS1ConfigOut, ProductGS1ConfigUpdate
+        from app.services import gs1_service
+        async with AsyncSessionLocal() as db:
+            body = ProductGS1ConfigUpdate(pallet_gtin="2" + "0" * 13, pallet_barcode_type="GS1_128").model_dump(exclude_none=True)
+            out = ProductGS1ConfigOut.model_validate(await gs1_service.update_product_config(db, gs1.id, body))
+            await db.commit()
+        assert out.carton_barcode_type == "ITF14" and out.pallet_barcode_type == "GS1_128"
+        r = await c.get("/api/v1/sync/feed", params={"cursor": r.json()["next_cursor"]}, headers=svc)
+        ev = [e for e in r.json()["events"] if e["entity"] == "product_barcode"]
+        assert ev[-1]["version"] == 2 and ev[-1]["data"]["pallet_barcode_type"] == "GS1_128"

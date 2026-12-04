@@ -114,6 +114,8 @@ class ProductGS1Config(Base, TimestampMixin):
     cartons_per_pallet       = Column(Integer, nullable=True)
     carton_gtin              = Column(String(14), nullable=True)
     pallet_gtin              = Column(String(14), nullable=True)
+    carton_barcode_type      = Column(Enum(BarcodeType), nullable=True)   # symbology of carton_gtin (e.g. ITF14 or GS1_128)
+    pallet_barcode_type      = Column(Enum(BarcodeType), nullable=True)   # symbology of pallet_gtin
     product_sku_code         = Column(String(100), nullable=True)
     net_weight_g             = Column(Numeric(12, 4), nullable=True)
     net_volume_ml            = Column(Numeric(12, 4), nullable=True)
