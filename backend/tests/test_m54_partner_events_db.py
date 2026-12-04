@@ -133,3 +133,26 @@ async def test_partner_events_reach_the_customer_room_once(monkeypatch):
         await db.commit()
         await settle()
         assert texts()[-1] == f"Oda SO2-{s} imethibitishwa.\nMaelezo: http://localhost:8448/?order={so2.id}"
+
+        # M54.S02.T001 two workers, one event: the worker holding the event row sends it, the other skips it (never posted twice)
+        so3 = SalesOrder(order_no=f"SO3-{s}", customer_id=duka_id, order_date=date(2026, 12, 4), requested_delivery_date=date(2026, 12, 8),
+                         status=SOStatus.DRAFT, currency="KES")   # untracked state: no event of its own
+        db.add(so3)
+        await db.commit()
+        await settle()
+        key = f"so:{so3.id}:CONFIRMED"
+        db.add(ConnectPartnerEvent(key=key))
+        await db.commit()
+        n = len(texts())
+        async with AsyncSessionLocal() as busy:
+            await busy.execute(select(ConnectPartnerEvent).where(ConnectPartnerEvent.key == key).with_for_update())
+            assert (await pe.deliver(db, [key]))["sent"] == 0
+            await db.commit()
+            await busy.rollback()
+        assert (await pe.deliver(db, [key]))["sent"] == 1 and len(texts()) == n + 1
+        # out of order: a later step's event that arrives first is posted, the earlier one still after it; each notice names its own step
+        assert (await pe.deliver(db, [f"so:{so3.id}:SHIPPED"]))["sent"] == 1
+        assert (await pe.deliver(db, [f"so:{so3.id}:PICKING"]))["sent"] == 1
+        last = texts()[-2:]
+        assert len(texts()) == n + 3 and all(t.startswith(f"Oda SO3-{s} ") for t in last) and last[0] != last[1]
+        assert last[1].startswith(f"Oda SO3-{s} inaandaliwa.")
