@@ -122,6 +122,10 @@ class Settings(BaseSettings):
     CONNECT_ADMIN_URL: str = ""
     CONNECT_ADMIN_TOKEN: str = ""
     CONNECT_IDP_ID: str = "oidc-povu"          # Synapse auth provider id of the POVU identity provider
+    # Phone OTP sign-in of portal partners: the ERP signs a short Synapse JWT login (Synapse jwt_config, HS256, same secret); blank = off
+    CONNECT_JWT_SECRET: str = ""
+    CONNECT_JWT_ISSUER: str = "povu-erp"
+    CONNECT_JWT_AUDIENCE: str = "povu-connect"
     DOCUMENT_MAX_UPLOAD_BYTES: int = 26_214_400  # 25 MiB
     MEDIA_STORAGE_PATH: str = "data/media"           # M46 CMS video/audio (local)
     SLACK_SIGNING_SECRET: str = ""                    # M47 Slack interactive approvals (NOT_CONFIGURED when empty)

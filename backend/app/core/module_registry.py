@@ -721,6 +721,8 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/portal-self/auth/activate", "POST"),            # one-time set-password token (stored as a digest)
     ("/portal-self/auth/signup-request", "POST"),      # shop asks for an account (rate-limited per address; staff approve)
     ("/portal-self/auth/logout", "POST"),
+    ("/portal-self/connect/otp/start", "POST"),       # M53 CONNECT phone sign-in: code to the number on record (rate-limited, no enumeration)
+    ("/portal-self/connect/otp/verify", "POST"),      # single-use 5-minute code -> 2-minute Synapse JWT login
     ("/integrations/mpesa/callback", "POST"),
     ("/integrations/mpesa/reversal-result", "POST"),   # Daraja Reversal result/timeout (shared-secret token + our own CheckoutRequestID)        # Safaricom Daraja callbacks (shared-secret token)
     ("/sales/mpesa/callback", "POST"),

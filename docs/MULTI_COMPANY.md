@@ -46,6 +46,7 @@ of another company. A single-company installation keeps working unchanged.
 |---|---|
 | `^/(health\|metrics\|auth/\|sso/\|public/mcp\|public/crm-addin/)` | global: sign-in, SSO, token APIs (company chosen after authentication) |
 | `^/portal-self/auth/` | portal sign-in: the person's e-mail (unique across companies) |
+| `^/portal-self/connect/otp/` | POVU CONNECT phone sign-in: the partner's phone, normalized to `portal_users.phone_e164` (unique across companies, else closed) |
 | `^/supplier-self/auth/` | supplier sign-in: the person's e-mail (unique across companies) |
 | `^/public/lead-forms/([^/]+)` | lead form slug (globally unique) |
 | `^/public/kb/articles/([^/]+)` | KB article slug (globally unique) |

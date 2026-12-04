@@ -145,6 +145,15 @@ rule(r"^/ecosystem/artifacts/download/([0-9a-fA-F-]{36})$", _path("ecosystem_art
 # portal / supplier realm sign-in: the person's e-mail (ambiguous across companies -> closed)
 rule(r"^/portal-self/auth/", _body("portal_users", "email", ("email", "username", "login"), transform=lambda v: v.strip().lower()),
      "portal sign-in: the person's e-mail (unique across companies)")
+
+
+def _e164(v: str) -> str:
+    from app.models.portal import phone_e164
+    return phone_e164(v)
+
+
+rule(r"^/portal-self/connect/otp/", _body("portal_users", "phone_e164", ("phone",), transform=_e164),
+     "POVU CONNECT phone sign-in: the partner's phone (unique across companies, else closed)")
 rule(r"^/supplier-self/auth/", _body("sp_users", "email", ("email", "username", "login"), transform=lambda v: v.strip().lower()),
      "supplier sign-in: the person's e-mail (unique across companies)")
 

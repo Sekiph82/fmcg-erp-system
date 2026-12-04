@@ -7,9 +7,12 @@ lists for the customer/distributor, else the product's selling price); a placed 
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
+import re
 import secrets
 import uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import List, Optional
 
@@ -21,8 +24,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import rate_limit as rl
 from app.core import external_auth as ext
+from app.core.config import settings
 from app.db.session import get_db
-from app.models.portal import PortalActivityType, PortalUser, PortalUserRole
+from app.models.portal import PortalActivityType, PortalUser, PortalUserRole, phone_e164
 from app.schemas.portal import PortalClaimCreate
 from app.services import portal_service as svc
 
@@ -194,6 +198,90 @@ async def signup_request(body: SignupIn, request: Request, db: AsyncSession = De
 async def logout(request: Request, response: Response):
     await ext.sign_out(request, response, "portal")
     return {"detail": "Signed out"}
+
+
+# ── POVU CONNECT phone sign-in (M53.S01.T003) ─────────────────────────────────
+# A partner (active portal user of an active account) types the phone number staff have on record; a 6-digit code goes to that number
+# only (number change = staff change the portal user). The same answer whether or not the number is known (no enumeration); 5 requests or
+# wrong codes per number and address lock it for a while; 5 wrong codes kill the code; a code works once, for 5 minutes. A right code
+# returns a 2-minute Synapse JWT login (sub = p-<portal user id>), which the CONNECT app exchanges at Synapse (org.matrix.login.jwt).
+OTP_TTL, OTP_TRIES = 300, 5
+SENT = {"detail": "If this number belongs to an active partner account, we sent it a code."}
+
+
+def connect_localpart(user_id) -> str:
+    return f"p-{uuid.UUID(str(user_id)).hex}"
+
+
+def _otp_mac(user_id, code: str) -> str:
+    return hmac.new(settings.SECRET_KEY.encode(), f"connect-otp:{user_id}:{code}".encode(), hashlib.sha256).hexdigest()
+
+
+class PhoneIn(BaseModel):
+    phone: str = Field(min_length=9, max_length=20, pattern=r"^\+?[0-9 ()-]+$")
+
+
+class PhoneCodeIn(PhoneIn):
+    code: str = Field(min_length=6, max_length=6, pattern=r"^[0-9]{6}$")
+
+
+async def _partner_by_phone(db: AsyncSession, e164: str) -> Optional[PortalUser]:
+    from app.models.portal import PortalAccount, PortalAccountStatus
+    rows = (await db.execute(select(PortalUser).join(PortalAccount, PortalAccount.id == PortalUser.portal_account_id)
+                             .where(PortalUser.phone_e164 == e164, PortalUser.is_active.is_(True),
+                                    PortalAccount.portal_status == PortalAccountStatus.ACTIVE))).scalars().all()
+    return rows[0] if len(rows) == 1 else None   # two people on one number: nobody (the code would reach both)
+
+
+@public.post("/connect/otp/start", status_code=202)
+async def connect_otp_start(body: PhoneIn, request: Request, db: AsyncSession = Depends(get_db)):
+    from app.core.login_limiter import record_login_failure
+    from app.services.sms_sender import send_otp_sms
+
+    if not settings.CONNECT_JWT_SECRET:
+        raise HTTPException(503, "Phone sign-in is not set up yet.")
+    e164 = phone_e164(body.phone)
+    key = await ext.login_guard("connect-otp", e164, request)
+    await record_login_failure(key)   # every request counts: a few codes per number and address per window
+    user = await _partner_by_phone(db, e164)
+    if user is not None:
+        code = f"{secrets.randbelow(10 ** 6):06d}"
+        user.connect_otp_hash, user.connect_otp_attempts = _otp_mac(user.id, code), 0
+        user.connect_otp_expires_at = datetime.now(timezone.utc) + timedelta(seconds=OTP_TTL)
+        await db.commit()
+        await send_otp_sms("+" + e164, code)
+    return SENT
+
+
+@public.post("/connect/otp/verify")
+async def connect_otp_verify(body: PhoneCodeIn, request: Request, db: AsyncSession = Depends(get_db)):
+    import jwt
+
+    from app.core.login_limiter import clear_login_failures, record_login_failure
+
+    if not settings.CONNECT_JWT_SECRET:
+        raise HTTPException(503, "Phone sign-in is not set up yet.")
+    e164 = phone_e164(body.phone)
+    key = await ext.login_guard("connect-otp", e164, request)
+    user = await _partner_by_phone(db, e164)
+    now = datetime.now(timezone.utc)
+    live = (user is not None and user.connect_otp_hash and user.connect_otp_expires_at and user.connect_otp_expires_at > now
+            and user.connect_otp_attempts < OTP_TRIES)
+    if not live or not hmac.compare_digest(user.connect_otp_hash, _otp_mac(user.id, body.code)):
+        if live:
+            user.connect_otp_attempts += 1
+            await db.commit()
+        await record_login_failure(key)
+        raise HTTPException(401, "The code is wrong or has expired. Ask for a new code.")
+    user.connect_otp_hash = user.connect_otp_expires_at = None   # used once
+    user.last_login_at = datetime.utcnow()
+    await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.LOGIN, notes="POVU CONNECT phone sign-in")
+    await db.commit()
+    clear_login_failures(key)
+    token = jwt.encode({"sub": connect_localpart(user.id), "iss": settings.CONNECT_JWT_ISSUER, "aud": settings.CONNECT_JWT_AUDIENCE,
+                        "iat": now, "exp": now + timedelta(seconds=120), "jti": str(uuid.uuid4())},
+                       settings.CONNECT_JWT_SECRET, algorithm="HS256")
+    return {"login_token": token, "display_name": user.full_name}
 
 
 # ── signed-in ─────────────────────────────────────────────────────────────────

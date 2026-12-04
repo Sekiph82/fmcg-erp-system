@@ -34,6 +34,8 @@ _g("per-user device registrations (a person's phone/browser receives pushes for 
 _g("M57.S03.T003 Bearer authentication of desktops and service accounts: IdP subject links, registered desktops and service "
    "accounts are resolved before a company is active (a service account carries its own explicit company_id)",
    "identity_links", "identity_devices", "service_accounts")
+_g("M53.S01.T003 POVU CONNECT team rooms: the connector job reconciles every company's rooms in one pass; each row carries its "
+   "explicit company_id and the job keeps company A's people out of company B's room", "connect_rooms")
 _g("system: schema version, process-wide configuration and code-owned registries", "alembic_version",
    "integration_connector_registry", "ai_decision_type_registry", "ai_provider_configs", "webhook_event_definitions",
    "webhook_event_definition_versions", "m52_tenancy_log", "m52_resolver_keys")
@@ -88,7 +90,7 @@ RESOLVER_KEYS = (
     ("social_channels", "external_id"), ("integration_mpesa_transactions", "checkout_request_id"),
     ("van_mpesa_payments", "checkout_request_id"), ("mpesa_transactions", "mpesa_request_id"),
     ("whatsapp_configs", "webhook_verify_token"), ("whatsapp_configs", "business_phone_id"), ("call_logs", "provider_session_id"),
-    ("portal_users", "email"), ("portal_users", "id"), ("sp_users", "email"), ("sp_users", "id"), ("iot_devices", "device_code"),
+    ("portal_users", "email"), ("portal_users", "id"), ("portal_users", "phone_e164"), ("sp_users", "email"), ("sp_users", "id"), ("iot_devices", "device_code"),
     ("ecosystem_artifacts", "id"),   # M57.S03.T007 signed artifact download
 )
 
