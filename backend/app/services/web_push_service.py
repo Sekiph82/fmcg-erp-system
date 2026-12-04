@@ -259,6 +259,11 @@ async def run_push_retry(interval: float = 60) -> None:
                     n = await connect_notify.retry_pending(db)
                 if n["sent"] or n["failed"]:
                     log.info("CONNECT notice retry pass for company %s: %s", cid, n)
+                from app.services import connect_partner_events
+                async with AsyncSessionLocal() as db:
+                    e = await connect_partner_events.retry_pending(db)
+                if e["sent"] or e["failed"]:
+                    log.info("CONNECT partner event retry pass for company %s: %s", cid, e)
         except asyncio.CancelledError:
             raise
         except Exception:

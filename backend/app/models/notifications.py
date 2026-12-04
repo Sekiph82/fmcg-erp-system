@@ -160,3 +160,18 @@ class ConnectNotice(Base):
     error = Column(String(200), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class ConnectPartnerEvent(Base):
+    """M54.S01.T001: one customer/distributor business event posted to the customer's CONNECT room (connect_partner_events).
+    key = <so|sh|inv|pay>:<row id>:<state>; tenant table (migration 20261231_0124)."""
+    __tablename__ = "connect_partner_events"
+
+    key = Column(String(120), primary_key=True)
+    status = Column(String(20), nullable=False, default="queued")
+    room_id = Column(String(255), nullable=True)
+    event_id = Column(String(255), nullable=True)
+    attempts = Column(Integer, nullable=False, default=0)
+    error = Column(String(200), nullable=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    updated_at = Column(DateTime(timezone=True), nullable=True)

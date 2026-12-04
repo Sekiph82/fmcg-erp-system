@@ -97,6 +97,8 @@ async def lifespan(app: FastAPI):
     tasks.append(asyncio.create_task(run_provider_credentials_refresh(), name="provider-credentials"))   # every process
     from app.services.web_push_service import install_notification_hook
     install_notification_hook()  # new in-app notifications are also pushed to installed apps (M37.S03.T001)
+    from app.services.connect_partner_events import install_hook as install_partner_hook
+    install_partner_hook()  # M54.S01.T001: order/shipment/invoice/payment events to the customer's CONNECT room
     try:
         yield
     finally:
