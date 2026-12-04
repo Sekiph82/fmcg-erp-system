@@ -22,6 +22,8 @@ services:
     entrypoint: ["python", "-m", "synapse.app.homeserver", "-c", "/config/homeserver.yaml", "-c", "/data/secrets.yaml", "-c", "/data/oidc.yaml", "-c", "/data/jwt.yaml"]
     volumes: ["./synapse:/config:ro", "./.local/synapse:/data"]
     extra_hosts: ["host.docker.internal:host-gateway"]   # reaches the local POVU identity provider (connect/idp) for token/keys
+    # ERP connector (M53.S01.T003): Synapse client + admin API for the ERP only, loopback on this host (production: internal network)
+    ports: ["127.0.0.1:${CONNECT_ADMIN_PORT:-8449}:8008"]
     depends_on: {connect-db: {condition: service_healthy}}
     healthcheck: {test: ["CMD", "curl", "-fs", "http://localhost:8008/health"], interval: 5s, retries: 30}
     restart: unless-stopped

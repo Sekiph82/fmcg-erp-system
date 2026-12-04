@@ -1,0 +1,13 @@
+M53.S01.T003 live ERP -> POVU CONNECT reconciler check, 2026-12-04
+ERP: disposable PostgreSQL from m52_tmpl on m49-gate-pg (alembic head), dropped afterwards. CONNECT: local Synapse v1.166 via 127.0.0.1:8449, connector account povu-erp-connector.
+Command: PYTHONPATH=backend python connect/scripts/erp_live_check.py
+PASS reconcilers ran without errors (team {'created': 1, 'invited': 1, 'removed': 0, 'power': 1}, customer {'created': 1, 'invited': 2, 'removed': 0, 'power': 1})
+PASS team room and customer room recorded
+PASS team room: staff invited, approver is moderator
+PASS customer room: staff and partner invited
+PASS customer room: partner never moderates
+PASS inactive partner: CONNECT account closed
+PASS inactive partner removed from the customer room
+PASS reactivated partner: CONNECT account reopened
+PASS reactivated partner invited back
+ALL PASS
