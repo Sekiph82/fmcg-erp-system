@@ -24,6 +24,7 @@ def job_factories():
     from app.services.crm_automation_service import run_crm_automation
     from app.services.crm_chat_service import run_purge
     from app.services.email_mailbox_service import run_mailbox_sync
+    from app.services.field_daily_summary import run_field_daily_summary
     from app.services.mqtt_bridge import run_mqtt_bridge
     from app.services.quota_service import run_weekly_snapshots
     from app.services.transcription_service import run_pending as run_transcriptions
@@ -37,7 +38,7 @@ def job_factories():
         ("call-transcription", run_transcriptions), ("chat-purge", run_purge), ("approval-notifier", run_approval_notifier),
         ("connect-deprovision", run_connect_deprovision),
         ("connect-team-rooms", run_connect_team_rooms), ("web-push-retry", run_push_retry),
-        ("connect-assistant", run_connect_assistant),
+        ("connect-assistant", run_connect_assistant), ("field-daily-summary", run_field_daily_summary),
     ]
 
 

@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import httpx
 import pytest
 import pytest_asyncio
-from sqlalchemy import func, select
+from sqlalchemy import update as sa_update, func, select
 
 from app.core.deps import get_current_user
 from app.db.session import AsyncSessionLocal, engine
@@ -310,3 +310,31 @@ async def test_field_app_end_to_end(tmp_path, monkeypatch):
         assert (await db.get(Shipment, ids.ship)).status == ShipmentStatus.DELIVERED
         audit = (await db.execute(select(FieldAudit).where(FieldAudit.client_ref == f"a-{s}"))).scalar_one()
         assert audit.rep_id == ids.rep_a and len(audit.photo_keys) == 1
+
+    # M54.S01.T004: end-of-day summary, once per day: each active rep their numbers, supervisors the team by region
+    from app.models.notifications import Notification
+    from app.models.role import Permission, Role
+    from app.models.user import user_role
+    from app.services.field_daily_summary import send_daily
+    async with AsyncSessionLocal() as db:
+        perm = (await db.execute(select(Permission).where(Permission.code == "field.supervise"))).scalar_one_or_none()
+        if perm is None:
+            perm = Permission(code="field.supervise", name="Supervise field", module="field", action="supervise")
+        role = Role(name=f"Field supervisor {s}", permissions=[perm])
+        db.add(role)
+        await db.flush()
+        await db.execute(user_role.insert().values(user_id=U["sup"].id, role_id=role.id))
+        await db.execute(sa_update(SalesRep).where(SalesRep.id == ids.rep_a).values(region="Nairobi West"))
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        assert await send_daily(db, date.today()) >= 2
+    async with AsyncSessionLocal() as db:
+        assert await send_daily(db, date.today()) == 0          # already sent today
+        got = {n.user_id: (n.title, n.message) for n in (await db.execute(select(Notification).where(
+            Notification.reference_type == "field_daily", Notification.reference_id == str(date.today())))).scalars()}
+    assert got[str(U["ali"].id)][0] == f"Your day {date.today()}"
+    assert got[str(U["ali"].id)][1].startswith("1 visit(s), 1 outlet(s) (50.0% of 2 route outlets); 1 order(s) worth 1,200;"), got
+    assert got[str(U["sup"].id)][0] == f"Field team day {date.today()}"
+    assert "Nairobi West: 1 active rep(s); 1 visit(s), 1 order(s) worth 1,200" in got[str(U["sup"].id)][1]
+    assert str(U["bea"].id) not in got                          # no activity today, no summary
+

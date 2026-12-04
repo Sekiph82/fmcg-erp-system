@@ -809,49 +809,11 @@ async def list_audits(days: int = Query(7, ge=1, le=92), db: AsyncSession = Depe
 @router.get("/compliance")
 async def compliance(days: int = Query(7, ge=1, le=92), db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     """Per active rep over the last N days: route coverage, orders, collections, audit scores."""
-    from app.models.field_ops import CashCollection, FieldAudit
-    from app.models.field_sales import RouteStop, SalesRep, SalesRoute, VisitLog
-    from app.models.sales import OrderSource, SalesOrder, SOLine, SOStatus
+    from app.services.field_daily_summary import rep_stats
 
     _perm(user, "field.supervise")
     since = date.today() - timedelta(days=days - 1)
-    reps = (await db.execute(select(SalesRep).where(SalesRep.is_active.is_(True)).order_by(SalesRep.name))).scalars().all()
-
-    def per_rep(rows):
-        return {r[0]: r[1:] for r in rows}
-
-    stops = per_rep((await db.execute(select(SalesRoute.assigned_rep_id, func.count(func.distinct(RouteStop.customer_id))).join(
-        RouteStop, RouteStop.route_id == SalesRoute.id).where(SalesRoute.is_active.is_(True))
-        .group_by(SalesRoute.assigned_rep_id))).all())
-    visits = per_rep((await db.execute(select(VisitLog.rep_id, func.count(VisitLog.id), func.count(func.distinct(VisitLog.customer_id)),
-                                              func.count(VisitLog.gps_lat), func.max(VisitLog.visited_at))
-                                       .where(VisitLog.visit_date >= since).group_by(VisitLog.rep_id))).all())
-    orders = per_rep((await db.execute(select(SalesOrder.sales_rep_id, func.count(func.distinct(SalesOrder.id)),
-                                              func.coalesce(func.sum(SOLine.ordered_quantity * SOLine.unit_price), 0))
-                                       .join(SOLine, SOLine.so_id == SalesOrder.id)
-                                       .where(SalesOrder.source == OrderSource.FIELD_SALES, SalesOrder.order_date >= since,
-                                              SalesOrder.status != SOStatus.CANCELLED)
-                                       .group_by(SalesOrder.sales_rep_id))).all())
-    cols = per_rep((await db.execute(select(CashCollection.rep_id, func.count(CashCollection.id), func.sum(CashCollection.amount))
-                                     .where(CashCollection.collection_date >= since,
-                                            CashCollection.status.in_(("PENDING", "DEPOSITED", "CONFIRMED", "RECONCILED")))
-                                     .group_by(CashCollection.rep_id))).all())
-    audits = per_rep((await db.execute(select(FieldAudit.rep_id, func.count(FieldAudit.id), func.avg(FieldAudit.score))
-                                       .where(FieldAudit.audit_date >= since).group_by(FieldAudit.rep_id))).all())
-    out = []
-    for r in reps:
-        n_stops = (stops.get(r.id) or (0,))[0]
-        v = visits.get(r.id) or (0, 0, 0, None)
-        o = orders.get(r.id) or (0, 0)
-        c = cols.get(r.id) or (0, 0)
-        a = audits.get(r.id) or (0, None)
-        out.append({"rep_id": str(r.id), "rep": r.name, "code": r.code, "vehicle": r.vehicle_type.value,
-                    "route_stops": n_stops, "visits": v[0], "outlets_visited": v[1],
-                    "coverage_pct": min(100.0, round(100 * v[1] / n_stops, 1)) if n_stops else None,
-                    "visits_with_gps_pct": round(100 * v[2] / v[0], 1) if v[0] else None,
-                    "last_visit_at": v[3].isoformat() if v[3] else None,
-                    "orders": o[0], "order_value": float(o[1] or 0), "collections": c[0], "collected": float(c[1] or 0),
-                    "audits": a[0], "audit_score": round(float(a[1]), 1) if a[1] is not None else None})
+    out = [{k: v for k, v in r.items() if k != "user_id"} for r in await rep_stats(db, since)]
     return {"days": days, "since": since.isoformat(), "reps": out}
 
 
