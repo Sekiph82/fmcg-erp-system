@@ -159,6 +159,7 @@ class PortalUser(Base, TimestampMixin):
     connect_otp_hash       = Column(String(64))
     connect_otp_expires_at = Column(DateTime(timezone=True))
     connect_otp_attempts   = Column(Integer, nullable=False, default=0, server_default="0")
+    connect_deprovisioned_at = Column(DateTime(timezone=True))   # CONNECT account closed (migration 20261230_0121)
 
     account       = relationship("PortalAccount", back_populates="users")
     activity_logs = relationship("PortalActivityLog", back_populates="user", cascade="all, delete-orphan")

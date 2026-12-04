@@ -105,14 +105,23 @@ class _FakeRooms:
     ME = "@povu-erp-connector:connect.povu-demo.test"
 
     def __init__(self, accounts: dict):
-        self.accounts, self.rooms, self.calls, self.partners = accounts, {}, [], set()
+        self.accounts, self.rooms, self.calls, self.partners, self.deactivated = accounts, {}, [], set(), set()
 
     def __call__(self, req: httpx.Request) -> httpx.Response:
         import json
         path, body = unquote(req.url.path), json.loads(req.content or b"{}")
         self.calls.append((req.method, path))
-        if "/_synapse/admin/v2/users/" in path:                     # portal partners who signed in by phone
-            return httpx.Response(200, json={"deactivated": False}) if path.rsplit("/", 1)[-1] in self.partners else httpx.Response(404, json={})
+        if "/_synapse/admin/v1/deactivate/" in path:
+            self.deactivated.add(path.rsplit("/", 1)[-1])
+            return httpx.Response(200, json={})
+        if "/_synapse/admin/v2/users/" in path:                     # portal partners who signed in by phone (and reactivation)
+            mx = path.rsplit("/", 1)[-1]
+            if req.method == "PUT":
+                if body.get("deactivated") is False:
+                    self.deactivated.discard(mx)
+                return httpx.Response(200, json={})
+            known = mx in self.partners or mx in self.accounts.values()
+            return httpx.Response(200, json={"deactivated": mx in self.deactivated}) if known else httpx.Response(404, json={})
         if "/auth_providers/oidc-povu/users/" in path:
             sub = path.rsplit("/", 1)[-1]
             return httpx.Response(200, json={"user_id": self.accounts[sub]}) if sub in self.accounts else httpx.Response(404, json={})
@@ -354,5 +363,85 @@ async def test_customer_rooms_join_the_sales_team_and_the_partners_who_signed_in
                 await db.commit()
         await sync_customer_rooms()
         assert fake.active(rid) == set() and fake.rooms[rid]["members"][ppl["wanjiru"]] == "leave"
+    finally:
+        await engine.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_connect_accounts_close_and_reopen_with_the_erp(connect):
+    from datetime import datetime, timezone
+    from sqlalchemy import select
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal, engine
+    from app.models.company import Company
+    from app.models.ecosystem_identity import IdentityLink
+    from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
+    from app.models.user import User
+    from app.services.connect_directory import reprovision_pending, sync_partner_accounts
+
+    s, dom = uuid4().hex[:8], "connect.povu-demo.test"
+    try:
+        async with AsyncSessionLocal() as db:
+            c = Company(name=f"POVU Demo P {s}", short_code=f"PP{s[:6]}")
+            back = User(email=f"back-{s}@povu-demo.example.com", username=f"back{s}", full_name="POVU back", hashed_password="x", is_active=True)
+            db.add_all([c, back])
+            await db.flush()
+            sub = f"back-{uuid4()}"
+            db.add(IdentityLink(user_id=back.id, issuer=ISS, subject=sub, connect_deprovisioned_at=datetime.now(timezone.utc)))
+            await db.commit()
+            cid, back_mx = c.id, f"@back-{s}:{dom}"
+        with company_context(cid):
+            async with AsyncSessionLocal() as db:
+                acc = PortalAccount(account_code=f"PA-P-{s}", account_type=PortalAccountType.DISTRIBUTOR, portal_status=PortalAccountStatus.ACTIVE)
+                db.add(acc)
+                await db.flush()
+                ids = {}
+                for name in ("wanjiru", "kamau"):   # kamau never signed in to CONNECT
+                    u = PortalUser(portal_account_id=acc.id, full_name=f"POVU partner {name}", email=f"{name}-{s}@povu-demo.example.com",
+                                   role_type=PortalUserRole.BUYER, is_active=True)
+                    db.add(u)
+                    await db.flush()
+                    ids[name] = u.id
+                await db.commit()
+                acc_id = acc.id
+        wan = f"@p-{ids['wanjiru'].hex}:{dom}"
+        fake = _FakeRooms({sub: back_mx})
+        fake.partners, fake.deactivated = {wan}, {back_mx}
+        connect(httpx.MockTransport(fake))
+
+        async with AsyncSessionLocal() as db:                                    # ERP user active again -> CONNECT reopened
+            assert await reprovision_pending(db) == [back_mx]
+            await db.commit()
+            assert (await db.execute(select(IdentityLink).where(IdentityLink.subject == sub))).scalar_one().connect_deprovisioned_at is None
+        assert back_mx not in fake.deactivated
+
+        async def flip(**kw):
+            with company_context(cid):
+                async with AsyncSessionLocal() as db:
+                    for k, v in kw.items():
+                        obj = await db.get(PortalAccount, acc_id) if k == "portal_status" else None
+                        if obj is not None:
+                            obj.portal_status = v
+                        else:
+                            for u in (await db.execute(select(PortalUser).where(PortalUser.portal_account_id == acc_id))).scalars():
+                                u.is_active = v
+                    await db.commit()
+
+        async def state():
+            with company_context(cid):
+                async with AsyncSessionLocal() as db:
+                    return {u.id: u.connect_deprovisioned_at is not None
+                            for u in (await db.execute(select(PortalUser).where(PortalUser.portal_account_id == acc_id))).scalars()}
+
+        assert (await sync_partner_accounts())[cid] == {"closed": 0, "reopened": 0}   # all active: nothing to do
+        await flip(is_active=False)
+        assert (await sync_partner_accounts())[cid] == {"closed": 1, "reopened": 0}   # only wanjiru has a CONNECT account
+        assert wan in fake.deactivated and all((await state()).values())
+        await flip(is_active=True)
+        assert (await sync_partner_accounts())[cid] == {"closed": 0, "reopened": 1}
+        assert wan not in fake.deactivated and not any((await state()).values())
+        await flip(portal_status=PortalAccountStatus.SUSPENDED)                  # a suspended account closes its people too
+        assert (await sync_partner_accounts())[cid]["closed"] == 1 and wan in fake.deactivated
     finally:
         await engine.dispose()

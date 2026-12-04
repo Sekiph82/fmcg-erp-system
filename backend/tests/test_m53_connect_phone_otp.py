@@ -114,3 +114,17 @@ async def test_off_until_configured(world, monkeypatch):
     c, phones, _, sent = world
     monkeypatch.setattr(settings, "CONNECT_JWT_SECRET", "")
     assert (await c.post(f"{API}/start", json={"phone": phones["amina"]})).status_code == 503 and sent == []
+
+
+@DB
+@pytest.mark.asyncio
+async def test_every_resolver_key_is_in_the_compiled_allow_list():   # keys only in m52_resolver_keys never resolved (fixed in 0121)
+    from sqlalchemy import text
+    from app.db.session import AsyncSessionLocal, engine
+    from app.db.tenancy import RESOLVER_KEYS
+    try:
+        async with AsyncSessionLocal() as db:
+            src = (await db.execute(text("SELECT pg_get_functiondef('app_resolve_company(text,text,text)'::regprocedure)"))).scalar()
+        assert [k for k in RESOLVER_KEYS if f"('{k[0]}', '{k[1]}')" not in src] == []
+    finally:
+        await engine.dispose()

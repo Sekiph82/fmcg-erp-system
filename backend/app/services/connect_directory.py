@@ -57,12 +57,72 @@ async def deprovision_pending(db) -> list[str]:
     for link in links:
         mxid = await matrix_id(link.subject)
         if mxid:
-            r = await _admin("POST", f"/_synapse/admin/v1/deactivate/{quote(mxid, safe='')}", {"erase": False})
-            r.raise_for_status()
+            await _set_deactivated(mxid, True)
             done.append(mxid)
         link.connect_deprovisioned_at = datetime.now(timezone.utc)   # also when there was no CONNECT account to close
         await db.flush()
     return done
+
+
+async def _set_deactivated(mx: str, deactivated: bool) -> None:
+    if deactivated:
+        r = await _admin("POST", f"/_synapse/admin/v1/deactivate/{quote(mx, safe='')}", {"erase": False})
+    else:   # Synapse keeps the IdP / JWT link on deactivation, so the person signs in as before; rooms re-invite on the next pass
+        r = await _admin("PUT", f"/_synapse/admin/v2/users/{quote(mx, safe='')}", {"deactivated": False})
+    r.raise_for_status()
+
+
+async def reprovision_pending(db) -> list[str]:
+    """Reactivate the CONNECT accounts of ERP users who are active again; returns the Matrix IDs done in this pass."""
+    from app.models.ecosystem_identity import IdentityLink
+    from app.models.user import User
+    links = (await db.execute(select(IdentityLink).join(User, User.id == IdentityLink.user_id).where(
+        User.is_active.is_(True), IdentityLink.connect_deprovisioned_at.is_not(None))
+        .with_for_update(of=IdentityLink, skip_locked=True))).scalars().all()
+    done = []
+    for link in links:
+        mxid = await matrix_id(link.subject)
+        if mxid:
+            await _set_deactivated(mxid, False)
+            done.append(mxid)
+        link.connect_deprovisioned_at = None
+        await db.flush()
+    return done
+
+
+async def _sync_partner_accounts_here(domain: str) -> dict:
+    """Partners (portal users) of the current company: CONNECT closed while the person or their account is not active, reopened after."""
+    from sqlalchemy import literal_column
+    from app.api.v1.endpoints.portal_self import connect_localpart
+    from app.core.tenant_context import current_company_id
+    from app.db.session import AsyncSessionLocal
+    from app.models.portal import PortalAccount, PortalAccountStatus, PortalUser
+    cid, n = current_company_id.get(), {"closed": 0, "reopened": 0}
+    async with AsyncSessionLocal() as db:
+        rows = (await db.execute(select(PortalUser, PortalAccount.portal_status).join(PortalAccount, PortalAccount.id == PortalUser.portal_account_id)
+                                 .where(literal_column("portal_users.company_id") == cid)
+                                 .with_for_update(of=PortalUser, skip_locked=True))).all()
+        for user, status in rows:
+            live = bool(user.is_active) and status == PortalAccountStatus.ACTIVE
+            if live == (user.connect_deprovisioned_at is None):
+                continue
+            mx = f"@{connect_localpart(user.id)}:{domain}"
+            r = await _admin("GET", f"/_synapse/admin/v2/users/{quote(mx, safe='')}")
+            if r.status_code not in (200, 404):
+                r.raise_for_status()
+            if r.status_code == 200 and bool(r.json().get("deactivated")) == live:
+                await _set_deactivated(mx, not live)
+                n["reopened" if live else "closed"] += 1
+            user.connect_deprovisioned_at = None if live else datetime.now(timezone.utc)
+            await db.flush()
+        await db.commit()
+    return n
+
+
+async def sync_partner_accounts() -> dict:
+    from app.core.tenant_context import for_each_company
+    domain = (await _client("GET", "/account/whoami"))["user_id"].split(":", 1)[1]
+    return await for_each_company(_sync_partner_accounts_here, domain)
 
 
 async def run_connect_deprovision(interval: float = 60) -> None:
@@ -73,9 +133,13 @@ async def run_connect_deprovision(interval: float = 60) -> None:
             try:
                 async with AsyncSessionLocal() as db:
                     done = await deprovision_pending(db)
+                    back = await reprovision_pending(db)
                     await db.commit()
-                if done:
-                    log.info("CONNECT accounts deactivated for deactivated ERP users: %d", len(done))
+                if done or back:
+                    log.info("CONNECT accounts of ERP users: %d deactivated, %d reactivated", len(done), len(back))
+                for cid, c in (await sync_partner_accounts()).items():
+                    if isinstance(c, dict) and any(c.values()):
+                        log.info("CONNECT partner accounts for company %s: %s", cid, c)
             except asyncio.CancelledError:
                 raise
             except Exception:
