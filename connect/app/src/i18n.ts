@@ -167,6 +167,8 @@ const STRINGS = {
   "orders.stage.delivered": { en: "Delivered", sw: "Imefikishwa", tr: "Teslim edildi" },
   "orders.stage.cancelled": { en: "Cancelled", sw: "Imeghairiwa", tr: "İptal edildi" },
   "orders.eta": { en: "Expected", sw: "Inatarajiwa", tr: "Tahmini teslim" },
+  "orders.arrives": { en: "Estimated arrival", sw: "Muda unaotarajiwa kufika", tr: "Tahmini varış" },
+  "orders.stopsBefore": { en: "{n} stop(s) before yours", sw: "Vituo {n} kabla ya chako", tr: "Sizden önce {n} durak" },
   "orders.deliveredAt": { en: "Delivered on", sw: "Ilifikishwa", tr: "Teslim tarihi" },
   "orders.invoice": { en: "Invoice", sw: "Ankara", tr: "Fatura" },
   "orders.pay": { en: "Pay", sw: "Lipa", tr: "Öde" },

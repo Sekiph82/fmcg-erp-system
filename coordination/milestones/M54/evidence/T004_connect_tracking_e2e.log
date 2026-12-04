@@ -1,0 +1,6 @@
+# M54.S01.T004 delivery progress in the CONNECT order detail 2026-12-04T19:48:29Z: connect/app/e2e/tracking.mjs, real Synapse session, ERP order answer stubbed with the order_tracking shape, 390x844
+PASS current step is On the way
+PASS estimated arrival shown (23:35)
+PASS stops before yours shown
+PASS no map or driver position on the page
+ALL PASS
