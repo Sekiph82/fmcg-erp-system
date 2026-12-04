@@ -11,6 +11,9 @@ const API = `${BASE_URL}/erp-api/api/v1/portal-self`;
 type Item = { product_id: string; sku: string; name: string; uom: string; unit_price: number | null };
 type Quote = { currency: string; payment_method: string; total: number | null;
   lines: { product_id: string; name: string; sku: string; quantity: number; uom: string; unit_price: number | null; line_total: number | null }[] };
+type Detail = Order & { tracking: { stage: string; stages: string[]; eta_date: string | null; delivered_at: string | null };
+  lines: { product_id: string; product_name: string; sku: string; ordered_quantity: number; unit: string; unit_price: number | null }[];
+  invoices: { id: string; invoice_no: string; status: string; total_amount: number | null }[] };
 type Order = { id: string; order_no: string; order_date: string; requested_delivery_date: string; status: string; currency: string; total: number | null };
 
 async function call<T>(path: string, body?: unknown): Promise<T> {
@@ -29,7 +32,8 @@ const tomorrow = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10
 
 export default function Orders() {
   useLang();
-  const [view, setView] = useState<"list" | "new" | "review" | "done">("list");
+  const [view, setView] = useState<"list" | "new" | "review" | "done" | "detail">("list");
+  const [detail, setDetail] = useState<Detail>();
   const [orders, setOrders] = useState<Order[]>();
   const [search, setSearch] = useState("");
   const [items, setItems] = useState<Item[]>([]);
@@ -75,9 +79,10 @@ export default function Orders() {
         <Button size="md" kind="primary" onClick={startNew}>{t("orders.new")}</Button>
         {orders === undefined ? <p className="muted">{t("chats.loading")}</p> : orders.length === 0 ? <p className="muted">{t("orders.none")}</p> : (
           <ul className="order-list">{orders.map((o) => (
-            <li key={o.id} className="card"><strong>{o.order_no}</strong>
+            <li key={o.id}><button className="card order-row" onClick={() => run(async () => { setDetail(await call<Detail>(`orders/${o.id}`)); setView("detail"); })}>
+              <strong>{o.order_no}</strong>
               <span>{t("orders.status")}: {status(o.status)} · {t("orders.delivery")}: {o.requested_delivery_date}</span>
-              <span className="muted">{money(o.currency, o.total)}</span></li>))}</ul>)}
+              <span className="muted">{money(o.currency, o.total)}</span></button></li>))}</ul>)}
       </>)}
       {view === "new" && (<>
         <input type="search" aria-label={t("orders.search")} placeholder={t("orders.search")} value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -109,6 +114,34 @@ export default function Orders() {
           <Button size="md" kind="primary" disabled={busy}
             onClick={() => run(async () => { setPlaced(await call("orders", body())); setView("done"); })}>{busy ? t("orders.sending") : t("orders.submit")}</Button>
           <Button size="md" kind="secondary" disabled={busy} onClick={() => setView("new")}>{t("orders.change")}</Button>
+        </div>)}
+      {view === "detail" && detail && (
+        <div className="card">
+          <h2>{detail.order_no}</h2>
+          <ol className="stages" aria-label={t("orders.tracking")}>{detail.tracking.stages.map((st) => (
+            <li key={st} aria-current={st === detail.tracking.stage ? "step" : undefined}
+              className={detail.tracking.stages.indexOf(st) <= detail.tracking.stages.indexOf(detail.tracking.stage) ? "done" : ""}>{t(`orders.stage.${st}` as "orders.stage.received")}</li>))}
+            {detail.tracking.stage === "cancelled" && <li aria-current="step" className="done">{t("orders.stage.cancelled")}</li>}</ol>
+          {detail.tracking.delivered_at ? <span>{t("orders.deliveredAt")}: {detail.tracking.delivered_at.slice(0, 16).replace("T", " ")}</span>
+            : detail.tracking.eta_date && detail.tracking.stage !== "cancelled" && <span>{t("orders.eta")}: {detail.tracking.eta_date}</span>}
+          {detail.lines.map((l) => <span key={l.product_id}>{l.product_name} ({l.sku}) × {l.ordered_quantity} {l.unit}</span>)}
+          <strong>{t("orders.total")}: {detail.total === null ? t("orders.priceHidden") : money(detail.currency, detail.total)}</strong>
+          {detail.invoices.map((i) => (
+            <span key={i.id}>{t("orders.invoice")} {i.invoice_no} · {status(i.status)} {money(detail.currency, i.total_amount)}
+              {!["PAID", "CANCELLED", "DRAFT"].includes(status(i.status)) && <button className="link" disabled={busy}
+                onClick={async () => {
+                  const w = window.open("", "_blank"); if (w) w.opener = null;   // opened on the tap: phones block later pop-ups
+                  setBusy(true); setErr("");
+                  try { const { url } = await call<{ url: string }>(`invoices/${i.id}/pay-link`, {}); if (w) w.location.href = url; else window.location.href = url; }
+                  catch (x) { w?.close(); setErr(x instanceof Error ? x.message : t("orders.failed")); }
+                  setBusy(false); }}>{t("orders.pay")}</button>}</span>))}
+          <Button size="md" kind="primary" onClick={() => {
+            setCart(Object.fromEntries(detail.lines.map((l) => [l.product_id, l.ordered_quantity])));
+            setNames((n) => ({ ...n, ...Object.fromEntries(detail.lines.map((l) => [l.product_id, l.product_name])) }));
+            setRef(crypto.randomUUID()); setQuote(undefined); setPlaced(undefined); setDate(tomorrow()); setView("new");
+          }}>{t("orders.again")}</Button>
+          <span className="muted">{t("orders.againNote")}</span>
+          <Button size="md" kind="secondary" onClick={() => setView("list")}>{t("orders.mine")}</Button>
         </div>)}
       {view === "done" && placed && (
         <div className="card" role="status">

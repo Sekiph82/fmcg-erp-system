@@ -1,4 +1,4 @@
-"""M54.S01.T002 self-service ordering from POVU CONNECT on a disposable PostgreSQL: the partner portal ordering routes accept the
+"""M54.S01.T002 self-service ordering (+ order detail/tracking and invoice pay link) from POVU CONNECT on a disposable PostgreSQL: the partner portal ordering routes accept the
 person's Matrix session (the homeserver says whose token it is) only for @p-<portal user> accounts and only on the ordering routes;
 the catalogue/quote/order are the ERP's own (server prices, quote saves nothing), a retried submit gives the same order, the order
 says it came from POVU CONNECT, and another account's order is not visible."""
@@ -34,7 +34,7 @@ async def test_connect_partner_orders(monkeypatch):
     from app.main import app
     from app.models.master import Product, ProductCategory, UnitOfMeasure
     from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
-    from app.models.sales import Customer, CustomerChannel, SalesOrder
+    from app.models.sales import Customer, CustomerChannel, Invoice, InvoiceStatus, SalesOrder
 
     s = uuid.uuid4().hex[:8]
     async with AsyncSessionLocal() as db:
@@ -95,7 +95,20 @@ async def test_connect_partner_orders(monkeypatch):
         oid = r1.json()["id"]
         mine = (await c.get(f"{API}/orders", headers=h("buyer"))).json()
         assert [o["order_no"] for o in mine] == [r1.json()["order_no"]]
-        assert (await c.get(f"{API}/orders/{oid}", headers=h("buyer"))).json()["order_no"] == r1.json()["order_no"]
+        det = (await c.get(f"{API}/orders/{oid}", headers=h("buyer"))).json()
+        assert det["order_no"] == r1.json()["order_no"] and det["tracking"]["stage"] == "received" and det["tracking"]["eta_date"] == tomorrow
+        assert [(l["sku"], l["ordered_quantity"]) for l in det["lines"]] == [(f"POVU-SAFI-500-{s}", 40.0)]
+        async with AsyncSessionLocal() as db:   # POVU invoices the order: the shop pays from the app with a fresh payment link
+            inv = Invoice(invoice_no=f"INV-{s}", so_id=uuid.UUID(oid), customer_id=duka_id, invoice_date=date.today(),
+                          due_date=date.today() + timedelta(days=30), status=InvoiceStatus.ISSUED, currency="KES",
+                          subtotal=Decimal("6000"), tax_amount=Decimal("960"), total_amount=Decimal("6960"))
+            db.add(inv)
+            await db.commit()
+            inv_id = inv.id
+        assert [i["invoice_no"] for i in (await c.get(f"{API}/orders/{oid}", headers=h("buyer"))).json()["invoices"]] == [f"INV-{s}"]
+        pay = await c.post(f"{API}/invoices/{inv_id}/pay-link", headers=h("buyer"))
+        assert pay.status_code == 200 and "/pay/" in pay.json()["url"], pay.text
+        assert (await c.post(f"{API}/invoices/{inv_id}/pay-link", headers=h("other"))).status_code == 404   # not their invoice
         assert (await c.get(f"{API}/orders/{oid}", headers=h("other"))).status_code == 404   # another shop's order
         assert (await c.get(f"{API}/orders", headers=h("other"))).json() == []
 

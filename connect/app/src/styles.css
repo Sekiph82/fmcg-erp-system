@@ -137,3 +137,9 @@ label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
 .poll-form input { min-height: 40px; padding: 0 10px; border: 1px solid var(--cpd-color-border-interactive-primary, #9199a4); border-radius: 8px; font: inherit; }
 .login-or { text-align: center; margin: 4px 0 0; font-size: 13px; opacity: .8; }
 .order-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.order-row { width: 100%; text-align: left; font: inherit; background: #fff; cursor: pointer; }
+.stages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.stages li { padding-left: 22px; position: relative; color: var(--cpd-color-text-secondary, #656d77); }
+.stages li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+.stages li.done { color: var(--povu); font-weight: 600; }
+.stages li.done::before { background: currentColor; }

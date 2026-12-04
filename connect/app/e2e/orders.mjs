@@ -1,6 +1,6 @@
 // M54.S01.T002 self-service order from the POVU CONNECT app, end to end on the local stack with synthetic data: a partner (@p-<portal
 // user id>, as the phone sign-in creates it) opens Orders, searches the ERP catalogue, fills the cart, gets the ERP's quote, places the
-// order (submit tapped twice: one order), sees it in "My orders"; then checks the ERP refuses the same session outside the ordering
+// order (submit tapped twice: one order), sees it in "My orders", opens it (progress, expected date) and orders again; then checks the ERP refuses the same session outside the ordering
 // routes. Runs against a temporary ERP on a DISPOSABLE database behind the CONNECT proxy. Prints no secret.
 // Usage: node connect/app/e2e/orders.mjs <portal user hex> <fixture suffix> [evidence dir]
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
@@ -52,6 +52,17 @@ try {
   await page.getByText(placed).waitFor();
   check("one order in My orders, even after a double tap", (await page.locator(".order-list li").count()) === 1);
   check(`${posts.length} submit request(s) for one order`, posts.length >= 1);
+
+  await page.getByRole("button", { name: new RegExp(placed) }).click();   // order detail
+  await page.getByRole("heading", { name: placed }).waitFor();
+  check("order progress: Received is the current step, expected date shown",
+    (await page.locator('.stages li[aria-current="step"]').textContent()) === "Received" && await page.getByText(/^Expected: \d{4}-\d{2}-\d{2}$/).isVisible());
+  if (shots) await page.screenshot({ path: `${shots}/T002_connect_order_detail.png` });
+  await page.getByRole("button", { name: "Order again" }).click();
+  await page.getByRole("heading", { name: "Cart (2)" }).waitFor();
+  await page.getByRole("button", { name: "Review order" }).click();
+  await page.getByRole("heading", { name: "Check your order" }).waitFor();
+  check("order again: new cart, ERP quote at today's prices", await page.getByText("Total: KES 8,640.00").isVisible());
 
   const tok = me.accessToken;
   const inv = await fetch(`${APP}/erp-api/api/v1/portal-self/invoices`, { headers: { Authorization: `Bearer ${tok}` } });
