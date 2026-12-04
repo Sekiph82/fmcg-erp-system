@@ -3,6 +3,7 @@
 // proof of delivery through the field API; at each step the partner's order detail (phone size) shows the progress and the ERP connector's
 // notices arrive in the partner's CONNECT business room; another shop's partner cannot read the order. Temporary ERP (worker inside) on a
 // DISPOSABLE database behind the CONNECT proxy. Prints no secret.
+// CHAIN_DESKTOP=1 runs at desktop size (1366x900) instead of phone size.
 // Usage: node connect/app/e2e/chain.mjs <portal user hex> <fixture suffix> <other partner hex> [evidence dir]   (CHAIN_SECRETS = fixture file)
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
 import { spawnSync } from "node:child_process";
@@ -69,10 +70,10 @@ try {
   if (room) { await api(tok, "POST", `/_matrix/client/v3/join/${encodeURIComponent(room)}`, {}); rooms.push(room); }
   check("partner invited to the business room and joined", !!room);
 
-  const ctx = await browser.newContext({ locale: "en-US", viewport: { width: 390, height: 844 } });
+  const ctx = await browser.newContext({ locale: "en-US", viewport: env.CHAIN_DESKTOP ? { width: 1366, height: 900 } : { width: 390, height: 844 } });   // phone by default, CHAIN_DESKTOP=1 for desktop
   await ctx.addInitScript((x) => { localStorage.setItem("povu.connect.session", x); localStorage.setItem("povu.connect.lang", "en"); }, JSON.stringify(me));
   page = await ctx.newPage();
-  const shot = async (stage) => { if (shots) await page.screenshot({ path: `${shots}/S02_gate_chain_${secrets.account === "CUSTOMER" ? "" : secrets.account.toLowerCase() + "_"}${stage}.png` }); };
+  const shot = async (stage) => { if (shots) await page.screenshot({ path: `${shots}/S02_gate_chain_${secrets.account === "CUSTOMER" ? "" : secrets.account.toLowerCase() + "_"}${env.CHAIN_DESKTOP ? "desktop_" : ""}${stage}.png` }); };
   const step = () => page.locator('.stages li[aria-current="step"]').textContent();
 
   // a) partner orders in the app
