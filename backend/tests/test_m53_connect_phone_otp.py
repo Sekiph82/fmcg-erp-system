@@ -184,3 +184,25 @@ async def test_staff_phone_change_needs_step_up_and_ends_connect_sessions(world,
     await c.post(f"{API}/start", json={"phone": phones["amina"]})                    # old number: nothing
     await c.post(f"{API}/start", json={"phone": new})
     assert len(sent) == n + 1 and sent[-1][0] == "+254" + new[1:]
+
+
+@DB
+@pytest.mark.asyncio
+async def test_sms_failure_and_code_caps_reveal_nothing(world, monkeypatch):
+    from app.core import rate_limit
+    from app.services import sms_sender
+    c, phones, _, sent = world
+
+    async def broken(to, code):
+        raise RuntimeError("SMS provider down")
+    monkeypatch.setattr(sms_sender, "send_otp_sms", broken)
+    unknown = "07" + "".join(str(secrets.randbelow(10)) for _ in range(8))
+    known, other = await c.post(f"{API}/start", json={"phone": phones["amina"]}), await c.post(f"{API}/start", json={"phone": unknown})
+    assert known.status_code == other.status_code == 202 and known.json() == other.json()       # SMS failure is not an oracle
+
+    addr = iter(f"198.51.100.{i}" for i in range(1, 50))                                       # a new address for every call
+    monkeypatch.setattr(rate_limit, "client_ip", lambda request: next(addr))
+    for number in (phones["amina"], unknown):
+        codes = [(await c.post(f"{API}/start", json={"phone": number})).status_code for _ in range(6)]
+        assert 429 in codes and codes.index(429) <= 5, codes                                    # capped per number, any address
+    assert [x for x in (sent or [])] == []                                                      # (SMS was down throughout)

@@ -32,7 +32,7 @@ Screenshots: `coordination/milestones/M53/evidence/S02_gate_phone_chat.png`, `S0
 
 `npm sbom` of `connect/app` today: 74 components, identical name/version set to `connect/sbom/app.cdx.json`. Licences: MIT 64, Apache-2.0 5, OFL-1.1 2 (fonts), 0BSD 1;
 `@vector-im/compound-web` and `compound-design-tokens` declare "SEE LICENSE IN README" = AGPL-3.0 (or Element commercial), compatible with our AGPL-3.0-or-later app.
-Upstream images pinned by digest in `connect/sources.lock` (T001).
+Upstream images pinned by digest in `connect/UPSTREAM.lock.json` (T001).
 
 ## Not covered / open (honest)
 
@@ -44,3 +44,18 @@ Upstream images pinned by digest in `connect/sources.lock` (T001).
 - Sessions in `gate.mjs` are made with the Synapse admin login (the interactive sign-ins are proven by sso/backup/phone).
 
 Independent review: see `REVIEW.md` in this folder.
+
+## Review fixes (after REVIEW.md, same day)
+
+- [major 1] Phone sign-in start no longer reveals registration through timing or errors: the SMS is sent after the response (FastAPI background task),
+  a provider failure is only logged; the answer is the same 202 for known and unknown numbers.
+- [major 2] `login_guard` (shared by portal, supplier and CONNECT sign-ins) now uses the proxy-aware `rate_limit.client_ip` (X-Forwarded-For only from
+  TRUSTED_PROXIES), so partners behind the CONNECT proxy no longer share one lockout; plus a per-number cap on codes from any address
+  (`connect-otp-number:<e164>`, the login limiter's 5 per 10 minutes then 30 minutes), counted for unknown numbers too so a 429 says nothing either.
+  At most 5 codes x 5 tries per number per window.
+- Tests: `test_m53_connect_phone_otp.py::test_sms_failure_and_code_caps_reveal_nothing` (SMS down -> identical 202; rotating addresses -> 429 per number,
+  known and unknown alike); M53 + identity DB tests 17 passed, distributor and supplier portal DB tests 6 + 1 passed, no-DB suite 2422 passed.
+- Minor items from the review stay listed there (unread-badge and directory checks without positive controls, 1x1 test photo, password login still
+  enabled in Synapse, phone change audited as a portal activity only); they do not change the verdict.
+
+Verdict after fixes: PASS-WITH-OPEN-ITEMS (REVIEW.md). M53.S02.T001 stays open until the open requirements above are met.

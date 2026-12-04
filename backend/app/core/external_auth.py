@@ -77,7 +77,8 @@ async def sign_out(request: Request, response: Response, realm: str) -> None:
 async def login_guard(realm: str, email: str, request: Request | None = None):
     """Lockout key per (realm, e-mail, client address): failed guesses from one address lock only that address out
     of that account, so nobody can lock a known partner out remotely; guessing stays limited per address."""
-    ip = request.client.host if request is not None and request.client else "-"
+    from app.core.rate_limit import client_ip
+    ip = client_ip(request) if request is not None else "-"   # behind a trusted proxy: the real client, not the proxy
     key = f"{realm}:{email.strip().lower()}:{ip}"
     await check_login_allowed(key)
     return key

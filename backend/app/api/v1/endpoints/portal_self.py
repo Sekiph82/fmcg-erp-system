@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Query, Request, Response, UploadFile
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
@@ -233,23 +233,35 @@ async def _partner_by_phone(db: AsyncSession, e164: str) -> Optional[PortalUser]
     return rows[0] if len(rows) == 1 else None   # two people on one number: nobody (the code would reach both)
 
 
-@public.post("/connect/otp/start", status_code=202)
-async def connect_otp_start(body: PhoneIn, request: Request, db: AsyncSession = Depends(get_db)):
-    from app.core.login_limiter import record_login_failure
+async def _send_code(to: str, code: str) -> None:
+    """After the response: SMS latency or failure must not tell a caller whether the number is registered."""
+    import logging
     from app.services.sms_sender import send_otp_sms
+    try:
+        await send_otp_sms(to, code)
+    except Exception:
+        logging.getLogger(__name__).exception("CONNECT sign-in code SMS failed")
+
+
+@public.post("/connect/otp/start", status_code=202)
+async def connect_otp_start(body: PhoneIn, request: Request, background: BackgroundTasks, db: AsyncSession = Depends(get_db)):
+    from app.core.login_limiter import check_login_allowed, record_login_failure
 
     if not settings.CONNECT_JWT_SECRET:
         raise HTTPException(503, "Phone sign-in is not set up yet.")
     e164 = phone_e164(body.phone)
     key = await ext.login_guard("connect-otp", e164, request)
-    await record_login_failure(key)   # every request counts: a few codes per number and address per window
+    number = f"connect-otp-number:{e164}"   # per number from any address: caps codes (and so guesses and SMS) per number;
+    await check_login_allowed(number)       # counted for unknown numbers too, so a 429 says nothing about registration
+    await record_login_failure(key)         # every request counts: a few codes per number and address per window
+    await record_login_failure(number)
     user = await _partner_by_phone(db, e164)
     if user is not None:
         code = f"{secrets.randbelow(10 ** 6):06d}"
         user.connect_otp_hash, user.connect_otp_attempts = _otp_mac(user.id, code), 0
         user.connect_otp_expires_at = datetime.now(timezone.utc) + timedelta(seconds=OTP_TTL)
         await db.commit()
-        await send_otp_sms("+" + e164, code)
+        background.add_task(_send_code, "+" + e164, code)
     return SENT
 
 
