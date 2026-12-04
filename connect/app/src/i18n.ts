@@ -135,6 +135,8 @@ const STRINGS = {
   "calls.soon": { en: "Voice and video calls are being set up for POVU CONNECT.", sw: "Simu za sauti na video zinaandaliwa kwa POVU CONNECT.", tr: "POVU CONNECT için sesli ve görüntülü aramalar hazırlanıyor." },
   "erp.open": { en: "Open in POVU ERP", sw: "Fungua kwenye POVU ERP", tr: "POVU ERP'de aç" },
   "orders.text": { en: "See and place orders in POVU ERP. You only see the orders your account is allowed to.", sw: "Ona na weka oda kwenye POVU ERP. Unaona tu oda ambazo akaunti yako inaruhusiwa.", tr: "Siparişleri POVU ERP'de görün ve verin. Yalnızca hesabınızın izin verdiği siparişleri görürsünüz." },
+  "erp.portal": { en: "Open the partner portal", sw: "Fungua lango la washirika", tr: "İş ortağı portalını aç" },
+  "orders.partner": { en: "Order, see your invoices and statement, and raise claims in the POVU partner portal.", sw: "Agiza, ona ankara na taarifa ya akaunti yako, na wasilisha madai kwenye lango la washirika la POVU.", tr: "POVU iş ortağı portalında sipariş verin, faturalarınızı ve hesap ekstrenizi görün, talep oluşturun." },
   "alerts.text": { en: "Approvals, deliveries and other alerts from POVU ERP.", sw: "Idhini, usafirishaji na arifa nyingine kutoka POVU ERP.", tr: "POVU ERP'den onaylar, teslimatlar ve diğer bildirimler." },
   "profile.name": { en: "Display name", sw: "Jina linaloonyeshwa", tr: "Görünen ad" },
   "profile.save": { en: "Save", sw: "Hifadhi", tr: "Kaydet" },

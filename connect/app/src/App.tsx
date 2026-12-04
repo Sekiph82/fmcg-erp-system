@@ -23,8 +23,12 @@ const TABS: { id: Tab; icon: typeof ChatIcon; label: Key }[] = [
   { id: "profile", icon: ProfileIcon, label: "tab.profile" },
 ];
 
-function ErpPanel({ text, path }: { text: Key; path: string }) {
-  return <section className="panel"><p>{t(text)}</p><a className="erp-link" href={ERP + path} target="_blank" rel="noopener">{t("erp.open")}</a></section>;
+// Customers/distributors sign in by phone as @p-<portal user id>: their orders live in the POVU partner portal, not the staff ERP,
+// and staff-only screens (ERP alerts) are not offered to them. The ERP still enforces access on every page.
+const isPartner = (userId: string | null) => /^@p-[0-9a-f]{32}:/.test(userId ?? "");
+
+function ErpPanel({ text, path, open = "erp.open" }: { text: Key; path: string; open?: Key }) {
+  return <section className="panel"><p>{t(text)}</p><a className="erp-link" href={ERP + path} target="_blank" rel="noopener">{t(open)}</a></section>;
 }
 
 function Home({ onSignedOut }: { onSignedOut: () => void }) {
@@ -35,23 +39,25 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   const c = getClient();
   if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
+  const partner = isPartner(c.getUserId());
+  const tabs = partner ? TABS.filter((x) => x.id !== "alerts") : TABS;
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
   if (newChat) return <NewChat onOpen={(id) => { setNewChat(false); setRoomId(id); }} onClose={() => setNewChat(false)} />;
   if (roomId) return <><Offline show={offline} /><Conversation roomId={roomId} onBack={() => setRoomId(undefined)} /></>;
   return (
     <div className="home">
-      <header className="top"><img src="/povu-brand/connect/icons/app/connect-icon-192.png" alt="" /><h1>{t(TABS.find((x) => x.id === tab)!.label)}</h1></header>
+      <header className="top"><img src="/povu-brand/connect/icons/app/connect-icon-192.png" alt="" /><h1>{t(tabs.find((x) => x.id === tab)!.label)}</h1></header>
       <Offline show={offline} />
       <main className="tab-body">
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <section className="panel"><p>{t("calls.soon")}</p></section>}
-        {tab === "orders" && <ErpPanel text="orders.text" path="/dashboard/sales/orders" />}
-        {tab === "alerts" && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
+        {tab === "orders" && (partner ? <ErpPanel text="orders.partner" path="/portal" open="erp.portal" /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
+        {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}
       </main>
       <nav className="tabs" aria-label="POVU CONNECT">
-        {TABS.map(({ id, icon: Icon, label }) => (
+        {tabs.map(({ id, icon: Icon, label }) => (
           <button key={id} className={tab === id ? "tab on" : "tab"} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>
             <Icon width={24} height={24} />{t(label)}
             {id === "chats" && total > 0 && <span className="badge">{total > 99 ? "99+" : total}</span>}
