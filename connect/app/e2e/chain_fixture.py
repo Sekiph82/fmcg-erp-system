@@ -2,6 +2,8 @@
 POVU product, a customer (Nairobi GPS) with an active portal account + BUYER, a second customer/partner (cross-account denial), a sales team
 holder so the customer's CONNECT business room is created, a staff ERP login (sales rights, no 2FA) and a driver login (active SalesRep).
 Prints `<partner hex> <suffix> <other partner hex>`; the synthetic ERP passwords go only to the gitignored file named by CHAIN_SECRETS.
+CHAIN_ACCOUNT picks the partner's portal account type: CUSTOMER (default, list price 150), DISTRIBUTOR (linked ERP distributor with its own
+active distributor price list: 120) or RETAILER (retail shop, list price 150).
 `python chain_fixture.py sync` runs one customer-room reconcile pass (what the ERP worker loop does every 5 minutes) once the partner exists in Synapse."""
 import asyncio
 import json
@@ -28,11 +30,15 @@ async def main():
     from app.models.finance import AccountingPostingRule, AccountType, ChartOfAccount
     from app.models.inventory import Stock, StockType
     from app.models.master import Product, ProductCategory, UnitOfMeasure, Warehouse, WarehouseType
+    from app.models.distribution import Distributor
+    from app.models.price_list import PLAssignment, PLHeader, PLLine, PLStatus, PLType
     from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
     from app.models.role import AccessScope, Permission, Role
     from app.models.sales import Customer, CustomerChannel
     from app.models.user import User
     s = uuid.uuid4().hex[:6]
+    kind = PortalAccountType(os.environ.get("CHAIN_ACCOUNT", "CUSTOMER"))
+    unit = 120 if kind == PortalAccountType.DISTRIBUTOR else 150
     team = f"TEAM-{s}"
     pw = {"staff": uuid.uuid4().hex, "driver": uuid.uuid4().hex}
     async with AsyncSessionLocal() as db:
@@ -40,17 +46,27 @@ async def main():
         wh = Warehouse(code=f"FG-{s}", name="POVU finished goods Nairobi", warehouse_type=WarehouseType.FINISHED_GOODS, is_active=True)
         prod = Product(sku=f"POVU-SAFI-500-{s}", name="POVU Safi dish liquid 500 ml", category=ProductCategory.HOUSEHOLD,
                        uom=UnitOfMeasure.PCS, selling_price=Decimal("150"), standard_cost=Decimal("90"))
-        duka = Customer(code=f"DUKA-{s}", name="Duka Bora Kawangware", channel=CustomerChannel.RETAIL, currency="KES", sales_team_id=team,
+        duka = Customer(code=f"DUKA-{s}", name="Duka Bora Kawangware",
+                        channel=CustomerChannel.DISTRIBUTOR if kind == PortalAccountType.DISTRIBUTOR else CustomerChannel.RETAIL, currency="KES", sales_team_id=team,
                         gps_lat=Decimal("-1.2833000"), gps_lng=Decimal("36.8833000"), delivery_address="Kawangware, Nairobi",
                         email=f"duka-{s}@example.com", phone="0712345678", payment_terms_days=7)
         other = Customer(code=f"OTH-{s}", name="Mama Safi Duka Kibera", channel=CustomerChannel.RETAIL, currency="KES", sales_team_id=team)
-        db.add_all([wh, prod, duka, other])
+        dist = Distributor(code=f"DIST-{s}", name="POVU Westlands Distributors", currency="KES")
+        db.add_all([wh, prod, duka, other, dist])
         await db.flush()
+        if kind == PortalAccountType.DISTRIBUTOR:   # the distributor's own price list, found through its assignment
+            pl = PLHeader(price_list_code=f"PL-DIST-{s}", price_list_name="POVU distributor prices", currency="KES",
+                          pl_type=PLType.DISTRIBUTOR, valid_from=date.today(), status=PLStatus.ACTIVE)
+            db.add(pl)
+            await db.flush()
+            db.add_all([PLLine(header_id=pl.id, product_id=prod.id, uom="PCS", base_price=Decimal("120"), currency="KES"),
+                        PLAssignment(header_id=pl.id, distributor_id=dist.id, valid_from=date.today())])
         db.add(Stock(stock_type=StockType.PRODUCT, warehouse_id=wh.id, product_id=prod.id, quantity_on_hand=Decimal("500"),
                      quantity_reserved=Decimal("0"), quantity_available=Decimal("500"), is_blocked=False))
         hexes = []
         for cust, name, role in ((duka, "Amina Achieng", PortalUserRole.BUYER), (other, "Baraka Otieno", PortalUserRole.BUYER)):
-            acc = PortalAccount(account_code=f"PA-{cust.code}", account_type=PortalAccountType.CUSTOMER, linked_customer_id=str(cust.id),
+            acc = PortalAccount(account_code=f"PA-{cust.code}", account_type=kind if cust is duka else PortalAccountType.CUSTOMER, linked_customer_id=str(cust.id),
+                                linked_distributor_id=str(dist.id) if cust is duka and kind == PortalAccountType.DISTRIBUTOR else None,
                                 portal_status=PortalAccountStatus.ACTIVE, can_view_prices=True, preferred_language="en")
             db.add(acc)
             await db.flush()
@@ -96,7 +112,7 @@ async def main():
         warehouse_id = str(wh.id)
     with open(os.environ["CHAIN_SECRETS"], "w", encoding="utf-8") as f:
         json.dump({"staff": [f"chainstaff{s}", pw["staff"]], "driver": [f"chaindrv{s}", pw["driver"]], "warehouse_id": warehouse_id, "driver_name": f"Juma Driver {s}",
-                   "today": date.today().isoformat()}, f)
+                   "today": date.today().isoformat(), "unit_price": unit, "account": kind.value}, f)
     print(hexes[0], s, hexes[1])
 
 

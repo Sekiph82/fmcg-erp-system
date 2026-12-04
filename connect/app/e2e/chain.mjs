@@ -72,7 +72,7 @@ try {
   const ctx = await browser.newContext({ locale: "en-US", viewport: { width: 390, height: 844 } });
   await ctx.addInitScript((x) => { localStorage.setItem("povu.connect.session", x); localStorage.setItem("povu.connect.lang", "en"); }, JSON.stringify(me));
   page = await ctx.newPage();
-  const shot = async (stage) => { if (shots) await page.screenshot({ path: `${shots}/S02_gate_chain_${stage}.png` }); };
+  const shot = async (stage) => { if (shots) await page.screenshot({ path: `${shots}/S02_gate_chain_${secrets.account === "CUSTOMER" ? "" : secrets.account.toLowerCase() + "_"}${stage}.png` }); };
   const step = () => page.locator('.stages li[aria-current="step"]').textContent();
 
   // a) partner orders in the app
@@ -85,7 +85,8 @@ try {
   await page.getByRole("heading", { name: "Cart (1)" }).waitFor();
   await page.getByRole("button", { name: "Review order" }).click();
   await page.getByRole("heading", { name: "Check your order" }).waitFor();
-  check("server quote: 12 x 150 = KES 1,800.00", await page.getByText("Total: KES 1,800.00").isVisible());
+  const total = (12 * secrets.unit_price).toLocaleString("en-US", { minimumFractionDigits: 2 });
+  check(`${secrets.account} server quote: 12 x ${secrets.unit_price} = KES ${total}`, await page.getByText(`Total: KES ${total}`).isVisible());
   await page.getByRole("button", { name: "Place order" }).click();
   await page.getByRole("heading", { name: /Order placed:/ }).waitFor();
   const placed = (await page.getByRole("heading", { name: /Order placed:/ }).textContent()).replace("Order placed:", "").trim();
