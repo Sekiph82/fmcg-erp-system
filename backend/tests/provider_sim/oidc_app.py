@@ -52,7 +52,7 @@ def create_oidc_app(client_id: str = "erp-client", client_secret: str = "sim-sec
             raise HTTPException(400, "bad authorize request")
         code = secrets.token_urlsafe(16)
         codes[code] = {"challenge": q["code_challenge"], "nonce": q.get("nonce"), "redirect_uri": q["redirect_uri"],
-                       "email": q.get("login_hint")}
+                       "email": q.get("login_hint"), "reauth": q.get("prompt") == "login" and q.get("max_age") == "0"}
         return RedirectResponse(q["redirect_uri"] + "?" + urlencode({"code": code, "state": q["state"]}), status_code=302)
 
     @app.post("/token")
@@ -70,6 +70,8 @@ def create_oidc_app(client_id: str = "erp-client", client_secret: str = "sim-sec
         claims = {"iss": ISSUER, "aud": client_id, "sub": hashlib.sha256((c["email"] or "").encode()).hexdigest()[:20],
                   "iat": now, "exp": now + 300, "nonce": c["nonce"], "email": c["email"], "email_verified": True,
                   "groups": state["users"].get(c["email"], {}).get("groups", [])}
+        if c["reauth"]:   # a forced re-authentication: the person just typed password + authenticator code
+            claims.update(auth_time=now, amr=["pwd", "otp"])
         signer, kid = key, "k1"
         t = state["tamper"]
         if t == "nonce":
@@ -82,6 +84,10 @@ def create_oidc_app(client_id: str = "erp-client", client_secret: str = "sim-sec
             signer = other
         elif t == "unverified":
             claims["email_verified"] = False
+        elif t == "no_otp":
+            claims["amr"] = ["pwd"]
+        elif t == "stale_auth":
+            claims["auth_time"] = now - 3600
         elif t == "no_verified_claim":
             claims.pop("email_verified")
         state["tamper"] = None

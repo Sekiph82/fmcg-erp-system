@@ -83,6 +83,7 @@
 "GET /shared-mailboxes/{mailbox_id}/threads",
 "GET /shared-mailboxes/{mailbox_id}/threads/{thread_id}",
 "GET /sso/logout-url",
+"GET /sso/step-up/start",
 "GET /users/lookup/directory",
 "GET /users/lookup/directory/{user_id}",
 "GET /users/me",

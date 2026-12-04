@@ -67,3 +67,6 @@ class SSOState(Base):
     redirect_to  = Column(String(300), nullable=True)
     created_at   = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
     used_at      = Column(DateTime(timezone=True), nullable=True)
+    # step-up: a forced re-authentication (password + second factor at the IdP) for one action of one signed-in user
+    stepup_user_id = Column(UUID(as_uuid=True), nullable=True)
+    stepup_action  = Column(String(80), nullable=True)

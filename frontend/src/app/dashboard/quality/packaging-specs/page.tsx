@@ -2,7 +2,7 @@
 // M57.S03.T006 ERP release gate for PackLab packaging specifications (imported DRAFT -> first article -> independent approval).
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
-import { stepUp } from "@/lib/twoFactor";
+import { idpStepUp, stepUp, takeIdpStepUp } from "@/lib/twoFactor";
 import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard";
 import { tx } from "@/lib/i18n/core";
 
@@ -25,9 +25,16 @@ function Gate() {
   const [ref, setRef] = useState("");
   const [meas, setMeas] = useState<Record<string, { value: string; cal: string }>>({});
   const [code, setCode] = useState("");
+  const [idpToken, setIdpToken] = useState<string | null>(null);   // from the POVU sign-in confirmation
   const [msg, setMsg] = useState<string | null>(null);
   const load = useCallback(() => { apiClient.get("/api/v1/packaging-specs").then((r) => setSpecs(r.data)).catch((e) => setMsg(err(e))); }, []);
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {   // the IdP confirmation returns to ?open=<spec id>
+    const id = new URLSearchParams(window.location.search).get("open");
+    if (id) show(id);
+    const t = takeIdpStepUp("packaging_spec.approve");
+    if (t) { setIdpToken(t); setMsg(tx("Confirmed with your POVU sign-in for this action.")); }
+  }, []);
   const show = (id: string) => apiClient.get(`/api/v1/packaging-specs/${id}`).then((r) => { setOpen(r.data); setMeas({}); setRef(""); setCode(""); }).catch((e) => setMsg(err(e)));
   const designed = open?.dimensions.filter((d) => d.evidence.provenance === "designed") ?? [];
   const recordFA = () => open && apiClient.post(`/api/v1/packaging-specs/${open.id}/first-article`, {
@@ -37,8 +44,8 @@ function Gate() {
   const approve = async () => {
     if (!open) return;
     try {
-      const s = await stepUp(code, "packaging_spec.approve");
-      await apiClient.post(`/api/v1/packaging-specs/${open.id}/approve`, {}, { headers: { "X-Step-Up-Token": s.stepup_token ?? "" } });
+      const token = idpToken ?? (await stepUp(code, "packaging_spec.approve")).stepup_token ?? "";
+      await apiClient.post(`/api/v1/packaging-specs/${open.id}/approve`, {}, { headers: { "X-Step-Up-Token": token } });
       setMsg(tx("Specification approved for production.")); show(open.id); load();
     } catch (e) { setMsg(err(e)); }
   };
@@ -81,7 +88,9 @@ function Gate() {
             </fieldset></PermissionGuard>}
           {open.status === "DRAFT" && <PermissionGuard permission="quality.approve">
             <div data-testid="m52-quality-approve" className="flex gap-2 items-center"><input aria-label={tx("2FA code")} className="border rounded px-2 py-1 w-28" placeholder={tx("2FA code")} value={code} onChange={(e) => setCode(e.target.value)} />
-              <button className="bg-emerald-700 text-white rounded px-3 py-1 disabled:opacity-40" disabled={code.length < 6} onClick={approve}>{tx("Approve for production")}</button></div>
+              <button className="bg-emerald-700 text-white rounded px-3 py-1 disabled:opacity-40" disabled={!idpToken && code.length < 6} onClick={approve}>{tx("Approve for production")}</button>
+              {!idpToken && <button className="border border-indigo-700 text-indigo-700 rounded px-3 py-1"
+                onClick={() => idpStepUp("packaging_spec.approve", `/dashboard/quality/packaging-specs?open=${open.id}`)}>{tx("Confirm with POVU sign-in")}</button>}</div>
           </PermissionGuard>}
         </div>}
       </div>

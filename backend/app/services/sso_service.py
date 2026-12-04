@@ -75,16 +75,20 @@ async def discovery(issuer: str) -> dict:
     return meta
 
 
-async def start(db: AsyncSession, cfg: SSOConfig, redirect_to: Optional[str] = None) -> str:
+async def start(db: AsyncSession, cfg: SSOConfig, redirect_to: Optional[str] = None, stepup_user_id=None,
+                stepup_action: Optional[str] = None) -> str:
     meta = await discovery(cfg.issuer)
     verifier = secrets.token_urlsafe(64)[:96]
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     st = SSOState(state=secrets.token_urlsafe(32), config_id=cfg.id, nonce=secrets.token_urlsafe(24), verifier=verifier,
                   redirect_to=redirect_to if (redirect_to or "").startswith("/dashboard") else "/dashboard")
+    st.stepup_user_id, st.stepup_action = stepup_user_id, stepup_action
     db.add(st)
     await db.flush()
     q = {"response_type": "code", "client_id": cfg.client_id, "redirect_uri": redirect_uri(), "scope": cfg.scopes,
          "state": st.state, "nonce": st.nonce, "code_challenge": challenge, "code_challenge_method": "S256"}
+    if stepup_action:   # OIDC Core 3.1.2.1: the IdP must authenticate the person again now, not reuse its session
+        q.update(prompt="login", max_age="0")
     return meta["authorization_endpoint"] + "?" + urlencode(q)
 
 
@@ -136,8 +140,31 @@ async def callback(db: AsyncSession, state: str, code: str):
     email = str(claims.get("email") or "").strip().lower()
     if not email or claims.get("email_verified") is not True:
         raise SSOError(403, "The identity provider did not confirm an e-mail address.", "no_verified_email")
+    if st.stepup_action:
+        return await _step_up_user(db, st, email, claims), claims, st.redirect_to
     user = await login_user(db, email, claims.get("groups") or [], cfg.role_mapping or {})
     return user, claims, st.redirect_to
+
+
+async def stepup_action_of(db: AsyncSession, state: str) -> Optional[str]:
+    st = await db.get(SSOState, state)
+    return st.stepup_action if st else None
+
+
+async def _step_up_user(db: AsyncSession, st: SSOState, email: str, claims: dict):
+    """A step-up re-authentication counts only for the user who asked, with a second factor, just now (amr + auth_time)."""
+    import time
+    from app.models.user import User
+    from app.services.ecosystem_identity import SECOND_FACTORS, _cfg
+    user = await db.get(User, st.stepup_user_id)
+    if user is None or not user.is_active or (user.email or "").strip().lower() != email:
+        raise SSOError(403, "The confirmation was made by another account than the one signed in.", "stepup_other_user")
+    if not SECOND_FACTORS & {str(a).lower() for a in (claims.get("amr") or [])}:
+        raise SSOError(403, "The identity provider did not confirm a second factor.", "stepup_no_second_factor")
+    at = claims.get("auth_time")
+    if not isinstance(at, (int, float)) or time.time() - at > int(_cfg("STEP_UP_MAX_AGE_SECONDS", 300)):
+        raise SSOError(403, "The identity provider did not sign you in again just now.", "stepup_not_fresh")
+    return user
 
 
 async def login_user(db: AsyncSession, email: str, groups: list, role_mapping: dict):

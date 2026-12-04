@@ -3,8 +3,9 @@ Public: status, start, callback. Configuration: superusers only. The client secr
 returned."""
 from __future__ import annotations
 
+import re
 from typing import Optional
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
@@ -54,6 +55,28 @@ async def start(next: Optional[str] = None, db: AsyncSession = Depends(get_db)):
     return resp
 
 
+@router.get("/step-up/start")
+async def step_up_start(action: str, next: Optional[str] = None, db: AsyncSession = Depends(get_db),
+                        current_user=Depends(get_current_user)):
+    """Confirm one sensitive action with the company IdP: forced re-sign-in with password + second factor (SSO users with no
+    ERP authenticator). The callback hands the page the same short-lived per-user, per-action step-up token as POST /auth/2fa/step-up."""
+    if not re.fullmatch(r"[a-z_]+\.[a-z_]+", action or ""):
+        raise HTTPException(400, "Unknown action")
+    cfg = await sso.active_config(db)
+    if cfg is None:
+        raise HTTPException(404, "Single sign-on is not configured.")
+    try:
+        url = await sso.start(db, cfg, next, stepup_user_id=current_user.id, stepup_action=action)
+    except (sso.SSOError, EgressBlocked) as e:
+        raise HTTPException(getattr(e, "status", 503), str(e))
+    await db.commit()
+    resp = RedirectResponse(url, status_code=302)
+    state = url.split("state=", 1)[1].split("&", 1)[0]
+    resp.set_cookie("erp_sso_state", state, max_age=600, httponly=True, secure=settings.AUTH_COOKIE_SECURE,
+                    samesite="lax", path="/api/v1/sso")
+    return resp
+
+
 @router.get("/callback")
 async def callback(request: Request, state: str = "", code: str = "", error: str = "", db: AsyncSession = Depends(get_db)):
     app_url = settings.PUBLIC_APP_URL.rstrip("/")
@@ -71,6 +94,15 @@ async def callback(request: Request, state: str = "", code: str = "", error: str
                                    ip_address=request.client.host if request.client else None)
         await db.commit()
         return RedirectResponse(f"{app_url}/login?sso_error={quote(str(e)[:200])}", status_code=302)
+    if (st_action := await sso.stepup_action_of(db, state)):
+        from app.core.totp import create_stepup_token
+        await audit_crud.log_event(db, event_type=AuditEvent.TWO_FA_STEPUP_SUCCESS, actor_id=user.id, actor_email=user.email,
+                                   target_type="action", target_name=st_action, details={"method": "oidc", "sub": claims.get("sub")},
+                                   ip_address=request.client.host if request.client else None)
+        await db.commit()
+        # the token travels in the URL fragment: never sent to a server, never in access logs; the page takes it and clears it
+        return RedirectResponse(app_url + (redirect_to or "/dashboard") + "#" + urlencode(
+            {"stepup": create_stepup_token(str(user.id), st_action), "stepup_action": st_action}), status_code=302)
     await audit_crud.log_event(db, event_type=AuditEvent.LOGIN_SUCCESS, actor_id=user.id, actor_email=user.email,
                                target_type="user", target_id=str(user.id), target_name=user.email,
                                details={"method": "oidc", "sub": claims.get("sub")},

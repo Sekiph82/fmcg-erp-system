@@ -1,4 +1,4 @@
-import { apiClient } from "./api";
+import { apiClient, API_ORIGIN } from "./api";
 
 export type TwoFAMethod = "totp" | "sms" | "email";
 
@@ -117,4 +117,20 @@ export async function getSecurityRiskReport() {
 export async function getAccessAnomalyReport() {
   const res = await apiClient.get("/api/v1/auth/2fa/ai/access-anomaly");
   return res.data;
+}
+
+// M53.S01.T003: SSO users without an ERP authenticator confirm a sensitive action by signing in again at the company IdP
+// (password + second factor). The ERP hands back a short-lived step-up token for that one action in the URL fragment.
+export function idpStepUp(action: string, next: string): void {
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- the ERP API origin, a full-page redirect to the IdP
+  window.location.href = `${API_ORIGIN}/api/v1/sso/step-up/start?action=${encodeURIComponent(action)}&next=${encodeURIComponent(next)}`;
+}
+
+/** The IdP step-up token for `action` from the URL fragment, taken once (the fragment is cleared from the address bar). */
+export function takeIdpStepUp(action: string): string | null {
+  if (typeof window === "undefined" || !window.location.hash) return null;
+  const h = new URLSearchParams(window.location.hash.slice(1));
+  if (h.get("stepup_action") !== action || !h.get("stepup")) return null;
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  return h.get("stepup");
 }
