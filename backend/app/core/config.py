@@ -126,6 +126,8 @@ class Settings(BaseSettings):
     CONNECT_JWT_SECRET: str = ""
     CONNECT_JWT_ISSUER: str = "povu-erp"
     CONNECT_JWT_AUDIENCE: str = "povu-connect"
+    # Public address of the POVU CONNECT app; set = ERP team Messages become a read-only archive that points there (blank = ERP chat active)
+    CONNECT_PUBLIC_URL: str = ""
     DOCUMENT_MAX_UPLOAD_BYTES: int = 26_214_400  # 25 MiB
     MEDIA_STORAGE_PATH: str = "data/media"           # M46 CMS video/audio (local)
     SLACK_SIGNING_SECRET: str = ""                    # M47 Slack interactive approvals (NOT_CONFIGURED when empty)

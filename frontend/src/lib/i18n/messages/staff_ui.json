@@ -16035,7 +16035,9 @@
   "🛒 E-commerce Sync": "🛒 E-commerce Sync",
   "🟢 Google Meet": "🟢 Google Meet",
   "🤝 In person": "🤝 In person",
-  "🧪 Generate Formulation": "🧪 Generate Formulation"
+  "🧪 Generate Formulation": "🧪 Generate Formulation",
+  "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.": "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.",
+  "Open POVU CONNECT": "Open POVU CONNECT"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32073,7 +32075,9 @@
   "🛒 E-commerce Sync": "🛒 Usawazishaji wa Biashara ya Mtandaoni",
   "🟢 Google Meet": "🟢 Google Meet",
   "🤝 In person": "🤝 Ana kwa ana",
-  "🧪 Generate Formulation": "🧪 Zalisha Fomula"
+  "🧪 Generate Formulation": "🧪 Zalisha Fomula",
+  "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.": "Gumzo la timu limehamia POVU CONNECT. Historia hii inabaki hapa, inasomeka na kutafutika.",
+  "Open POVU CONNECT": "Fungua POVU CONNECT"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48111,6 +48115,8 @@
   "🛒 E-commerce Sync": "🛒 E-ticaret Senkronizasyonu",
   "🟢 Google Meet": "🟢 Google Meet",
   "🤝 In person": "🤝 Yüz yüze",
-  "🧪 Generate Formulation": "🧪 Formülasyon Oluştur"
+  "🧪 Generate Formulation": "🧪 Formülasyon Oluştur",
+  "Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.": "Ekip sohbeti POVU CONNECT'e taşındı. Bu geçmiş burada okunabilir ve aranabilir kalır.",
+  "Open POVU CONNECT": "POVU CONNECT'i aç"
  }
 }

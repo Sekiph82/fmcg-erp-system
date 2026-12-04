@@ -91,6 +91,23 @@ async def _notify_mentions(db: AsyncSession, message: ChannelMessage, channel: C
         db.add(notif)
 
 
+# ── Coexistence with POVU CONNECT (M53.S01.T003) ───────────────────────────────
+# With CONNECT_PUBLIC_URL set, team chat lives in POVU CONNECT: this module keeps every channel and message readable and
+# searchable (no migration, no data loss) but takes no new channels or messages, so there is one active chat system.
+# Reversible: clear CONNECT_PUBLIC_URL and posting works again.
+
+def _writable() -> None:
+    from app.core.config import settings
+    if settings.CONNECT_PUBLIC_URL:
+        raise HTTPException(409, "Team chat has moved to POVU CONNECT; this history stays readable here.")
+
+
+@router.get("/status")
+async def messaging_status(current_user: User = Depends(get_current_user)):
+    from app.core.config import settings
+    return {"read_only": bool(settings.CONNECT_PUBLIC_URL), "connect_url": settings.CONNECT_PUBLIC_URL or None}
+
+
 # ── Channels ──────────────────────────────────────────────────────────────────
 
 @router.get("/channels/", response_model=List[ChannelRead])
@@ -132,7 +149,7 @@ async def list_channels(
     return result
 
 
-@router.post("/channels/", response_model=ChannelRead, status_code=201)
+@router.post("/channels/", response_model=ChannelRead, status_code=201, dependencies=[Depends(_writable)])
 async def create_channel(
     body: ChannelCreate,
     db: AsyncSession = Depends(get_db),
@@ -170,7 +187,7 @@ async def create_channel(
     return row
 
 
-@router.post("/channels/dm", response_model=ChannelRead, status_code=201)
+@router.post("/channels/dm", response_model=ChannelRead, status_code=201, dependencies=[Depends(_writable)])
 async def get_or_create_dm(
     body: DMCreate,
     db: AsyncSession = Depends(get_db),
@@ -215,7 +232,7 @@ async def get_or_create_dm(
     return row
 
 
-@router.post("/channels/{channel_id}/join", response_model=ChannelRead)
+@router.post("/channels/{channel_id}/join", response_model=ChannelRead, dependencies=[Depends(_writable)])
 async def join_channel(
     channel_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
@@ -303,7 +320,7 @@ async def get_messages(
     )
 
 
-@router.post("/channels/{channel_id}/messages", response_model=MessageRead, status_code=201)
+@router.post("/channels/{channel_id}/messages", response_model=MessageRead, status_code=201, dependencies=[Depends(_writable)])
 async def post_message(
     channel_id: uuid.UUID,
     body: MessageCreate,
@@ -362,7 +379,7 @@ async def get_thread(
     return [_build_msg(r) for r in replies]
 
 
-@router.patch("/messages/{msg_id}", response_model=MessageRead)
+@router.patch("/messages/{msg_id}", response_model=MessageRead, dependencies=[Depends(_writable)])
 async def edit_message(
     msg_id: uuid.UUID,
     body: MessageCreate,

@@ -43,6 +43,10 @@ export interface MessagePage {
 const BASE = "/api/v1/messaging";
 
 export const messagingApi = {
+  /** POVU CONNECT coexistence: read_only = team chat moved to CONNECT, this module is the readable archive. */
+  async status(): Promise<{ read_only: boolean; connect_url: string | null }> {
+    return (await apiClient.get(`${BASE}/status`)).data;
+  },
   async listChannels(): Promise<Channel[]> {
     const r = await apiClient.get<Channel[]>(`${BASE}/channels/`);
     return r.data;

@@ -62,6 +62,7 @@
 "GET /integrations/oauth/providers",
 "GET /meeting-series/free-busy",
 "GET /meetings/availability",
+"GET /messaging/status",
 "GET /mobile/approvals",
 "GET /mobile/devices",
 "GET /mobile/push/public-key",

@@ -28,7 +28,7 @@ function MessageBubble({
 }: {
   msg: Message;
   onReply: (m: Message) => void;
-  onEdit: (m: Message) => void;
+  onEdit?: (m: Message) => void;
   onDelete: (m: Message) => void;
 }) {
   const [hover, setHover] = useState(false);
@@ -70,7 +70,7 @@ function MessageBubble({
       {hover && !msg.is_deleted && (
         <div className="flex gap-1 shrink-0">
           <button className="text-xs text-gray-400 hover:text-gray-700 px-1.5 py-0.5 rounded hover:bg-gray-200" onClick={() => onReply(msg)}>{tx("Reply")}</button>
-          <button className="text-xs text-gray-400 hover:text-gray-700 px-1.5 py-0.5 rounded hover:bg-gray-200" onClick={() => onEdit(msg)}>{tx("Edit")}</button>
+          {onEdit && <button className="text-xs text-gray-400 hover:text-gray-700 px-1.5 py-0.5 rounded hover:bg-gray-200" onClick={() => onEdit(msg)}>{tx("Edit")}</button>}
           <button className="text-xs text-red-400 hover:text-red-600 px-1.5 py-0.5 rounded hover:bg-red-50" onClick={() => onDelete(msg)}>{tx("Delete")}</button>
         </div>
       )}
@@ -89,6 +89,9 @@ export default function MessagesPage() {
   const [showNewChannel, setShowNewChannel] = useState(false);
   const [newChannelName, setNewChannelName] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  const { data: status } = useQuery({ queryKey: ["messaging-status"], queryFn: () => messagingApi.status() });
+  const archive = !!status?.read_only;
 
   const { data: channels = [], isLoading: chLoading } = useQuery({
     queryKey: ["channels"],
@@ -166,7 +169,7 @@ export default function MessagesPage() {
       <div className="w-64 border-r flex flex-col shrink-0">
         <div className="px-4 py-3 border-b flex items-center justify-between">
           <span className="font-semibold text-gray-800">{tx("Messages")}</span>
-          <button className="text-indigo-600 hover:underline text-xs" onClick={() => setShowNewChannel(true)}>{tx("+ New")}</button>
+          {!archive && <button className="text-indigo-600 hover:underline text-xs" onClick={() => setShowNewChannel(true)}>{tx("+ New")}</button>}
         </div>
 
         {/* Search */}
@@ -294,7 +297,7 @@ export default function MessagesPage() {
                   {messages.map((m) => (
                     <MessageBubble key={m.id} msg={m}
                       onReply={(msg) => { setReplyTo(msg); setThreadMsg(msg); }}
-                      onEdit={(msg) => { setEditMsg(msg); setCompose(msg.body); }}
+                      onEdit={archive ? undefined : (msg) => { setEditMsg(msg); setCompose(msg.body); }}
                       onDelete={(msg) => deleteMutation.mutate(msg.id)}
                     />
                   ))}
@@ -304,7 +307,17 @@ export default function MessagesPage() {
             </div>
           )}
 
-          {/* Compose */}
+          {/* Compose (or, once team chat lives in POVU CONNECT, a pointer there: this module is the readable archive) */}
+          {archive ? (
+            <div role="status" className="border-t p-3 text-sm text-gray-600 bg-gray-50 flex items-center gap-3">
+              <span className="flex-1">{tx("Team chat has moved to POVU CONNECT. This history stays here, readable and searchable.")}</span>
+              {status?.connect_url && (
+                <a className="text-indigo-600 hover:underline font-medium" href={status.connect_url} target="_blank" rel="noopener noreferrer">
+                  {tx("Open POVU CONNECT")}
+                </a>
+              )}
+            </div>
+          ) : (
           <div className="border-t p-3 space-y-2">
             {replyTo && !threadMsg && (
               <div className="flex items-center gap-2 text-xs text-gray-500 bg-gray-50 rounded px-3 py-1.5">
@@ -343,6 +356,7 @@ export default function MessagesPage() {
             </div>
             <p className="text-xs text-gray-400">{tx("Enter to send · Shift+Enter for newline")}</p>
           </div>
+          )}
         </div>
       )}
     </div>
