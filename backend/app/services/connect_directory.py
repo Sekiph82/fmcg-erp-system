@@ -102,10 +102,10 @@ async def _client(method: str, path: str, body: Optional[dict] = None) -> dict:
     return r.json()
 
 
-async def _desired_team_rooms(db) -> dict:
-    """{(company_id, scope_type, scope_id): {"name": str, "members": {subject: is_moderator}}} from the ERP."""
+async def _holders(db, scope_types) -> dict:
+    """{(company_id, scope_type, scope_id): {"name": str, "members": {subject: is_moderator}}}: the ERP users holding each scope."""
     from app.models.company import Company, UserCompanyAccess
-    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    from app.models.ecosystem_identity import IdentityLink
     from app.models.role import AccessScope, Role
     from app.models.user import User, user_role
 
@@ -113,7 +113,7 @@ async def _desired_team_rooms(db) -> dict:
         return (q.join(IdentityLink, IdentityLink.user_id == User.id)
                 .join(UserCompanyAccess, UserCompanyAccess.user_id == User.id)
                 .join(Company, Company.id == UserCompanyAccess.company_id)
-                .where(AccessScope.is_active.is_(True), AccessScope.scope_type.in_(TEAM_SCOPES), AccessScope.scope_id != "ALL",
+                .where(AccessScope.is_active.is_(True), AccessScope.scope_type.in_(scope_types), AccessScope.scope_id != "ALL",
                        User.is_active.is_(True), Company.is_active.is_(True)))
     cols = (Company.id, Company.short_code, AccessScope.scope_type, AccessScope.scope_id, AccessScope.scope_name,
             IdentityLink.subject, AccessScope.can_view, AccessScope.can_approve)
@@ -133,7 +133,14 @@ async def _desired_team_rooms(db) -> dict:
     for (cid, stype, sid, sub), (view, mod) in eff.items():
         if view:
             want.setdefault((cid, stype, sid), {"name": names[(cid, stype, sid)], "members": {}})["members"][sub] = mod
-    for r in (await db.execute(select(ConnectRoom))).scalars():   # rooms nobody holds any more: emptied, not deleted (history kept)
+    return want
+
+
+async def _desired_team_rooms(db) -> dict:
+    """{(company_id, scope_type, scope_id): {"name": str, "members": {subject: is_moderator}}} from the ERP."""
+    from app.models.ecosystem_identity import ConnectRoom
+    want = await _holders(db, TEAM_SCOPES)
+    for r in (await db.execute(select(ConnectRoom).where(ConnectRoom.scope_type.in_(TEAM_SCOPES)))).scalars():   # emptied, not deleted
         want.setdefault((r.company_id, r.scope_type, r.scope_id), {"name": None, "members": {}})
     return want
 
@@ -145,7 +152,8 @@ async def sync_team_rooms(db) -> dict:
     if not (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext('connect-team-rooms'))"))).scalar():
         return {"skipped": 1}
     me = (await _client("GET", "/account/whoami"))["user_id"]
-    rooms = {(r.company_id, r.scope_type, r.scope_id): r for r in (await db.execute(select(ConnectRoom))).scalars()}
+    rooms = {(r.company_id, r.scope_type, r.scope_id): r
+             for r in (await db.execute(select(ConnectRoom).where(ConnectRoom.scope_type.in_(TEAM_SCOPES)))).scalars()}
     mxids: dict = {}
     n = {"created": 0, "invited": 0, "removed": 0, "power": 0}
     for key, spec in (await _desired_team_rooms(db)).items():
@@ -161,6 +169,9 @@ async def _sync_room(db, key, spec, room, me, mxids, n) -> None:
     from app.models.ecosystem_identity import ConnectRoom
     want = {}
     for sub, mod in spec["members"].items():
+        if sub.startswith("@"):   # already a Matrix ID (portal partners)
+            want[sub] = mod
+            continue
         if sub not in mxids:
             mxids[sub] = await matrix_id(sub)
         if mxids[sub]:
@@ -169,7 +180,7 @@ async def _sync_room(db, key, spec, room, me, mxids, n) -> None:
         if not want:
             return
         rid = (await _client("POST", "/createRoom", {
-            "preset": "private_chat", "visibility": "private", "name": spec["name"], "topic": BUSINESS_TOPIC,
+            "preset": "private_chat", "visibility": "private", "name": spec["name"], "topic": spec.get("topic", BUSINESS_TOPIC),
             "initial_state": [{"type": "m.room.history_visibility", "state_key": "", "content": {"history_visibility": "shared"}},
                               {"type": "m.room.guest_access", "state_key": "", "content": {"guest_access": "forbidden"}}],
             # no "users": Synapse ranks the creator (the connector) itself; room version 12 makes the creator all-powerful and refuses it here
@@ -187,7 +198,7 @@ async def _sync_room(db, key, spec, room, me, mxids, n) -> None:
         await _client("POST", f"/rooms/{rq}/invite", {"user_id": mx})
         n["invited"] += 1
     for mx in sorted(have - set(want)):
-        await _client("POST", f"/rooms/{rq}/kick", {"user_id": mx, "reason": "No longer in this ERP team"})
+        await _client("POST", f"/rooms/{rq}/kick", {"user_id": mx, "reason": spec.get("leave_reason", "No longer in this ERP team")})
         n["removed"] += 1
     pl = await _client("GET", f"/rooms/{rq}/state/m.room.power_levels")
     users = {**{u: p for u, p in pl.get("users", {}).items() if u == me}, **{mx: 50 for mx, mod in want.items() if mod}}
@@ -196,8 +207,78 @@ async def _sync_room(db, key, spec, room, me, mxids, n) -> None:
         n["power"] += 1
 
 
+# ── Customer / distributor rooms: one business room per active portal account linked to a customer ─────────────────────────────────────
+# Staff = the ERP users holding the customer's sales team scope (else its sales region), moderators those with can_approve, exactly as in
+# team rooms; partners = active portal users of that account who signed in to CONNECT by phone (Matrix ID @p-<portal user id>, never a
+# moderator). Created only once both sides exist; a suspended account, an inactive person or a staff member leaving the scope is removed
+# on the next pass. Portal tables are per company, so the pass runs once per company (tenant_context.for_each_company).
+PORTAL_ROOM = "portal_account"
+
+
+async def _partner_exists(mx: str, seen: dict) -> bool:
+    if mx not in seen:
+        r = await _admin("GET", f"/_synapse/admin/v2/users/{quote(mx, safe='')}")
+        if r.status_code not in (200, 404):
+            r.raise_for_status()
+        seen[mx] = r.status_code == 200 and not r.json().get("deactivated")
+    return seen[mx]
+
+
+async def _sync_customer_rooms_here(me: str, seen: dict) -> dict:
+    from sqlalchemy import String, cast, literal_column, text
+    from app.api.v1.endpoints.portal_self import connect_localpart
+    from app.core.tenant_context import current_company_id
+    from app.db.session import AsyncSessionLocal
+    from app.models.ecosystem_identity import ConnectRoom
+    from app.models.portal import PortalAccount, PortalAccountStatus, PortalUser
+    from app.models.sales import Customer
+    cid, domain = current_company_id.get(), me.split(":", 1)[1]
+    n = {"created": 0, "invited": 0, "removed": 0, "power": 0}
+    async with AsyncSessionLocal() as db:
+        if not (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext('connect-customer-rooms:' || :c))"), {"c": str(cid)})).scalar():
+            return {"skipped": 1}
+        staff = await _holders(db, ("sales_team", "sales_region"))
+        accounts = (await db.execute(select(PortalAccount.id, Customer.name, Customer.sales_team_id, Customer.sales_region_id)
+                                     .join(Customer, cast(Customer.id, String) == PortalAccount.linked_customer_id)
+                                     .where(PortalAccount.portal_status == PortalAccountStatus.ACTIVE,
+                                            literal_column("portal_accounts.company_id") == cid))).all()   # also without RLS (superuser)
+        people: dict = {}
+        for uid, acc in (await db.execute(select(PortalUser.id, PortalUser.portal_account_id).where(
+                PortalUser.is_active.is_(True), literal_column("portal_users.company_id") == cid))).all():
+            mx = f"@{connect_localpart(uid)}:{domain}"
+            if await _partner_exists(mx, seen):
+                people.setdefault(acc, {})[mx] = False
+        rooms = {r.scope_id: r for r in (await db.execute(select(ConnectRoom).where(
+            ConnectRoom.company_id == cid, ConnectRoom.scope_type == PORTAL_ROOM))).scalars()}
+        want: dict = {}
+        for acc, name, team, region in accounts:
+            holders = (staff.get((cid, "sales_team", team or "")) or staff.get((cid, "sales_region", region or "")) or {}).get("members", {})
+            partners = people.get(acc, {})
+            if str(acc) in rooms or (holders and partners):
+                want[str(acc)] = {"name": f"{name} · POVU", "members": {**holders, **partners},
+                                  "topic": f"POVU business room with {name}: the company can read and keep these messages.",
+                                  "leave_reason": "No longer on this customer account"}
+        for sid in rooms.keys() - want.keys():   # account suspended or unlinked: emptied, history kept
+            want[sid] = {"name": None, "members": {}, "leave_reason": "No longer on this customer account"}
+        for sid, spec in want.items():
+            try:
+                await _sync_room(db, (cid, PORTAL_ROOM, sid), spec, rooms.get(sid), me, {}, n)
+            except httpx.HTTPError:
+                log.exception("CONNECT customer room %s failed; retrying next pass", sid)
+                n["failed"] = n.get("failed", 0) + 1
+        await db.commit()
+    return n
+
+
+async def sync_customer_rooms() -> dict:
+    """One pass over every active company; {company_id: counts or the exception}."""
+    from app.core.tenant_context import for_each_company
+    me = (await _client("GET", "/account/whoami"))["user_id"]
+    return await for_each_company(_sync_customer_rooms_here, me, {})
+
+
 async def run_connect_team_rooms(interval: float = 300) -> None:
-    """Background loop (app.worker): team room membership and moderators follow ERP scopes. Idle until CONNECT is configured."""
+    """Background loop (app.worker): team and customer room membership and moderators follow the ERP. Idle until CONNECT is configured."""
     from app.db.session import AsyncSessionLocal
     while True:
         if configured():
@@ -207,6 +288,9 @@ async def run_connect_team_rooms(interval: float = 300) -> None:
                     await db.commit()
                 if any(n.values()) and "skipped" not in n:
                     log.info("CONNECT team rooms reconciled: %s", n)
+                for cid, c in (await sync_customer_rooms()).items():
+                    if isinstance(c, dict) and any(v for k, v in c.items() if k != "skipped"):
+                        log.info("CONNECT customer rooms reconciled for company %s: %s", cid, c)
             except asyncio.CancelledError:
                 raise
             except Exception:

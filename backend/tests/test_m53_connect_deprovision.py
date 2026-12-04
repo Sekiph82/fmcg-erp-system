@@ -105,12 +105,14 @@ class _FakeRooms:
     ME = "@povu-erp-connector:connect.povu-demo.test"
 
     def __init__(self, accounts: dict):
-        self.accounts, self.rooms, self.calls = accounts, {}, []
+        self.accounts, self.rooms, self.calls, self.partners = accounts, {}, [], set()
 
     def __call__(self, req: httpx.Request) -> httpx.Response:
         import json
         path, body = unquote(req.url.path), json.loads(req.content or b"{}")
         self.calls.append((req.method, path))
+        if "/_synapse/admin/v2/users/" in path:                     # portal partners who signed in by phone
+            return httpx.Response(200, json={"deactivated": False}) if path.rsplit("/", 1)[-1] in self.partners else httpx.Response(404, json={})
         if "/auth_providers/oidc-povu/users/" in path:
             sub = path.rsplit("/", 1)[-1]
             return httpx.Response(200, json={"user_id": self.accounts[sub]}) if sub in self.accounts else httpx.Response(404, json={})
@@ -276,5 +278,81 @@ async def test_team_rooms_take_role_level_scopes_and_own_rows_override_them(conn
             await sync_team_rooms(db)
             await db.commit()
         assert fake.active(rid) == {mx["lela"]} and fake.rooms[rid]["members"][mx["rose"]] == "leave"
+    finally:
+        await engine.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_customer_rooms_join_the_sales_team_and_the_partners_who_signed_in(connect):
+    from sqlalchemy import select
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal, engine
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
+    from app.models.role import AccessScope
+    from app.models.sales import Customer, CustomerChannel
+    from app.models.user import User
+    from app.services.connect_directory import PORTAL_ROOM, sync_customer_rooms
+
+    s = uuid4().hex[:8]
+    team, accounts, staff = f"TEAM-{s}", {}, {}
+    dom = "connect.povu-demo.test"
+    try:
+        async with AsyncSessionLocal() as db:
+            c = Company(name=f"POVU Demo C {s}", short_code=f"PC{s[:6]}")
+            db.add(c)
+            await db.flush()
+            for name, approver in (("rehema", False), ("musa", True)):
+                u = User(email=f"{name}-{s}@povu-demo.example.com", username=f"{name}{s}", full_name=f"POVU {name}", hashed_password="x", is_active=True)
+                db.add(u)
+                await db.flush()
+                sub = f"{name}-{uuid4()}"
+                db.add_all([IdentityLink(user_id=u.id, issuer=ISS, subject=sub), UserCompanyAccess(user_id=u.id, company_id=c.id),
+                            AccessScope(user_id=u.id, scope_type="sales_team", scope_id=team, can_view=True, can_approve=approver)])
+                accounts[sub] = staff[name] = f"@{name}-{s}:{dom}"
+            await db.commit()
+            cid = c.id
+        with company_context(cid):
+            async with AsyncSessionLocal() as db:
+                duka = Customer(code=f"DUKA-{s}", name=f"Duka Bora {s}", channel=CustomerChannel.RETAIL, currency="KES", sales_team_id=team)
+                lone = Customer(code=f"LONE-{s}", name=f"No Team {s}", channel=CustomerChannel.RETAIL, currency="KES")
+                db.add_all([duka, lone])
+                await db.flush()
+                acc = {k: PortalAccount(account_code=f"PA-{k}-{s}", account_type=PortalAccountType.CUSTOMER, linked_customer_id=str(cu.id),
+                                        portal_status=PortalAccountStatus.ACTIVE) for k, cu in (("duka", duka), ("lone", lone))}
+                db.add_all(acc.values())
+                await db.flush()
+                ppl = {}
+                for name, a, active in (("wanjiru", "duka", True), ("kamau", "duka", True), ("otieno", "duka", False), ("halima", "lone", True)):
+                    u = PortalUser(portal_account_id=acc[a].id, full_name=f"POVU partner {name}", email=f"{name}-{s}@povu-demo.example.com",
+                                   role_type=PortalUserRole.BUYER, is_active=active)
+                    db.add(u)
+                    await db.flush()
+                    ppl[name] = f"@p-{u.id.hex}:{dom}"
+                await db.commit()
+                duka_acc = acc["duka"].id
+
+        fake = _FakeRooms(accounts)
+        fake.partners = {ppl["wanjiru"], ppl["otieno"], ppl["halima"]}       # kamau never signed in to CONNECT
+        connect(httpx.MockTransport(fake))
+        out = await sync_customer_rooms()
+        assert not [v for v in out.values() if isinstance(v, Exception)], out
+        async with AsyncSessionLocal() as db:
+            mine = {r.scope_id: r.room_id for r in (await db.execute(select(ConnectRoom).where(
+                ConnectRoom.company_id == cid, ConnectRoom.scope_type == PORTAL_ROOM))).scalars()}
+        assert set(mine) == {str(duka_acc)}                                      # no staff for the other customer: no room
+        rid = mine[str(duka_acc)]
+        assert fake.active(rid) == {staff["rehema"], staff["musa"], ppl["wanjiru"]}   # not the inactive or never-signed-in partner
+        assert fake.rooms[rid]["pl"]["users"] == {staff["musa"]: 50}             # partners never moderate
+        assert f"Duka Bora {s}" in fake.rooms[rid]["spec"]["topic"] and "can read and keep" in fake.rooms[rid]["spec"]["topic"]
+
+        with company_context(cid):                                               # the account is suspended
+            async with AsyncSessionLocal() as db:
+                (await db.get(PortalAccount, duka_acc)).portal_status = PortalAccountStatus.SUSPENDED
+                await db.commit()
+        await sync_customer_rooms()
+        assert fake.active(rid) == set() and fake.rooms[rid]["members"][ppl["wanjiru"]] == "leave"
     finally:
         await engine.dispose()
