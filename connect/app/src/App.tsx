@@ -39,7 +39,14 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
     if (o) window.history.replaceState(null, "", "/");
     return o && /^[0-9a-f-]{36}$/.test(o) ? o : undefined;
   });
-  const [tab, setTab] = useState<Tab>(openOrder ? "orders" : "chats");
+  const [preset] = useState(() => {   // an assistant order draft (/?cart=SKU:qty,...) opens Orders on that cart; nothing is ordered
+    const raw = new URLSearchParams(window.location.search).get("cart");
+    if (raw) window.history.replaceState(null, "", "/");
+    const out = (raw ?? "").split(",").map((x) => x.split(":")).filter(([s, n]) => /^POVU-[A-Z0-9-]{1,60}$/i.test(s ?? "") && /^\d{1,4}$/.test(n ?? ""))
+      .slice(0, 20).map(([s, n]) => [s, Number(n)] as [string, number]);
+    return out.length ? out : undefined;
+  });
+  const [tab, setTab] = useState<Tab>(openOrder || preset ? "orders" : "chats");
   const [roomId, setRoomId] = useState<string | undefined>(() => {   // a tapped push notification opens its room (/?room=)
     const r = new URLSearchParams(window.location.search).get("room") ?? undefined;
     if (r) window.history.replaceState(null, "", "/");
@@ -70,7 +77,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
       <main className="tab-body">
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <section className="panel"><p>{t("calls.soon")}</p></section>}
-        {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} open={orderStart ? undefined : openOrder} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
+        {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} open={orderStart ? undefined : openOrder} preset={orderStart ? undefined : preset} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
         {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}
       </main>

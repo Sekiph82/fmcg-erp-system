@@ -48,6 +48,9 @@ INVOICE_REF = re.compile(r"\b(INV[-_ ]?(?=[A-Z0-9-]*\d)[A-Z0-9-]{3,})\b", re.I) 
 OPEN_INVOICES = re.compile(r"\b(unpaid|open|outstanding|due)\b.{0,15}\binvoices?\b|\bwhat do i owe\b|\bmy balance\b|"
                            r"\bankara (zangu|ambazo)\b|\bdeni langu\b|\b(ödenmemiş|açık) faturalar\w*|\bborcum\b", re.I)
 LOYALTY = re.compile(r"\b(loyalty|my points|points balance|pointi|alama zangu|puan\w*)\b", re.I)
+ORDER_WORD = re.compile(r"\b(order|buy|want|need|oda|agiza|nataka|nahitaji|sipariş\w*|istiyorum|almak)\b", re.I)
+ORDER_LINE = re.compile(r"\b(\d{1,4})\s*(?:x|×|pcs|pieces|vipande|adet)?\s*(POVU-[A-Z0-9]+(?:-[A-Z0-9]+)*)\b|"
+                        r"\b(POVU-[A-Z0-9]+(?:-[A-Z0-9]+)*)\s*(?:x|×|:)?\s*(\d{1,4})\b", re.I)
 OFFERS_OFF = re.compile(r"\b(stop|no more|unsubscribe( from)?)\b.{0,12}\b(offers?|promotions?|promos?)\b|\bacha (ofa|matangazo)\b|"
                         r"\bkampanya\w* istemiyorum\b", re.I)
 OFFERS_ON = re.compile(r"\b(send me|i want|subscribe( me)?( to)?|start)\b.{0,12}\b(offers?|promotions?|promos?)\b|"
@@ -102,6 +105,11 @@ T = {
            "cancelled": "Okay, I did not create anything.",
            "offers_on": "Done: your account will receive POVU offers and announcements in POVU CONNECT (not between 20:00 and 08:00). Write 'stop offers' at any time to stop.",
            "offers_off": "Done: your account will not receive POVU offers in POVU CONNECT. Order, delivery and invoice updates continue.",
+           "draft_head": "Draft order, nothing is ordered yet (ERP prices now; promotions are applied when you place it):",
+           "draft_total": "Total {cur} {total}",
+           "draft_open": "Review and place it in Orders: {url}",
+           "draft_app": "Open Orders > New order in POVU CONNECT to review and place it.",
+           "draft_unknown": "I could not find {skus} in your catalogue.",
            "photo_added": "Thank you, your photo was added to ticket {ref}.",
            "photo_kept": "Thank you, I will add this photo to the ticket when you confirm it.",
            "photo_bad": "I could not take that photo. Please send a JPEG or PNG picture up to 10 MB.",
@@ -130,6 +138,11 @@ T = {
            "cancelled": "Sawa, sijaunda chochote.",
            "offers_on": "Tayari: akaunti yako itapokea ofa na matangazo ya POVU kwenye POVU CONNECT (si kati ya saa 20:00 na 08:00). Andika 'acha ofa' wakati wowote kuacha.",
            "offers_off": "Tayari: akaunti yako haitapokea ofa za POVU kwenye POVU CONNECT. Taarifa za oda, usafirishaji na ankara zinaendelea.",
+           "draft_head": "Rasimu ya oda, bado hakuna kilichoagizwa (bei za ERP sasa; ofa zinatumika ukiiweka):",
+           "draft_total": "Jumla {cur} {total}",
+           "draft_open": "Ikague na uiweke kwenye Oda: {url}",
+           "draft_app": "Fungua Oda > Oda mpya kwenye POVU CONNECT kuikagua na kuiweka.",
+           "draft_unknown": "Sikupata {skus} kwenye katalogi yako.",
            "photo_added": "Asante, picha yako imeongezwa kwenye tiketi {ref}.",
            "photo_kept": "Asante, nitaongeza picha hii kwenye tiketi utakapoithibitisha.",
            "photo_bad": "Sikuweza kupokea picha hiyo. Tafadhali tuma picha ya JPEG au PNG isiyozidi MB 10.",
@@ -158,6 +171,11 @@ T = {
            "cancelled": "Tamam, hiçbir şey oluşturmadım.",
            "offers_on": "Tamam: hesabınız POVU CONNECT'te POVU kampanya ve duyurularını alacak (20:00-08:00 arası hariç). Durdurmak için istediğiniz zaman 'kampanya istemiyorum' yazın.",
            "offers_off": "Tamam: hesabınız POVU CONNECT'te POVU kampanyası almayacak. Sipariş, teslimat ve fatura bildirimleri devam eder.",
+           "draft_head": "Sipariş taslağı, henüz hiçbir şey sipariş edilmedi (şu anki ERP fiyatları; kampanyalar siparişi verdiğinizde uygulanır):",
+           "draft_total": "Toplam {cur} {total}",
+           "draft_open": "Siparişler'de inceleyip verin: {url}",
+           "draft_app": "İncelemek ve vermek için POVU CONNECT'te Siparişler > Yeni sipariş'i açın.",
+           "draft_unknown": "{skus} kataloğunuzda bulunamadı.",
            "photo_added": "Teşekkürler, fotoğrafınız {ref} talebine eklendi.",
            "photo_kept": "Teşekkürler, talebi onayladığınızda bu fotoğrafı ekleyeceğim.",
            "photo_bad": "Bu fotoğrafı alamadım. Lütfen 10 MB'a kadar JPEG veya PNG gönderin.",
@@ -388,6 +406,52 @@ async def decide_action(db: AsyncSession, sess, action_id, confirm: bool, lang: 
     return Reply(t["ticket_created" if a.kind == "TICKET_CREATE" else "comment_added"].format(ref=ref), kind="ticket")
 
 
+async def _order_draft(db: AsyncSession, sess, t: dict, wanted: list[tuple[str, int]]) -> Reply:
+    """Catalogue lines priced by the ERP for this account (same pricing as the portal/CONNECT order quote); nothing is saved.
+    The link opens the cart in POVU CONNECT Orders, where the ERP quotes it again and only the person's Place order creates it."""
+    from decimal import Decimal
+    from urllib.parse import quote as q
+    from app.core.config import settings
+    from app.models.master import Product
+    from app.models.portal import PortalAccount
+    from app.models.sales import Customer
+    from app.services.customer_pricing import unit_price
+    acc = await db.get(PortalAccount, sess.portal_account_id) if getattr(sess, "portal_account_id", None) else None
+    cust_id = await _portal_customer(db, sess)
+    customer = await db.get(Customer, cust_id) if cust_id else None
+    if acc is None or customer is None or not customer.is_active:
+        return Reply(t["sign_in"], kind="refused")
+    try:
+        dist = uuid.UUID(acc.linked_distributor_id) if acc.linked_distributor_id else None
+    except ValueError:
+        dist = None
+    qty: dict[str, int] = {}
+    for sku, n in wanted:
+        if n > 0:
+            qty[sku.upper()] = qty.get(sku.upper(), 0) + n
+    lines, missing, total = [], [], Decimal("0")
+    for sku, n in list(qty.items())[:20]:
+        p = (await db.execute(select(Product).where(func.upper(Product.sku) == sku, Product.is_active.is_(True)))).scalar_one_or_none()
+        price = await unit_price(db, p, customer, dist, Decimal(n)) if p is not None else None
+        if price is None:
+            missing.append(sku)
+            continue
+        total += price * n
+        lines.append((p, n, price))
+    body = []
+    if lines:
+        show = bool(acc.can_view_prices)
+        body = [t["draft_head"], *(f"- {p.name} ({p.sku}) x {n}" + (f": {customer.currency} {price * n:,.2f}" if show else "") for p, n, price in lines)]
+        if show:
+            body.append(t["draft_total"].format(cur=customer.currency, total=f"{total:,.2f}"))
+        base = (settings.CONNECT_PUBLIC_URL or "").rstrip("/")
+        cart = ",".join(f"{q(p.sku, safe='')}:{n}" for p, n, _ in lines)
+        body.append(t["draft_open"].format(url=f"{base}/?cart={cart}") if base else t["draft_app"])
+    if missing:
+        body.append(t["draft_unknown"].format(skus=", ".join(missing)))
+    return Reply("\n".join(body), kind="draft" if lines else "refused")
+
+
 async def pending_action(db: AsyncSession, sess):
     from app.models.m50_service_agent import ServiceAgentAction
     sid = getattr(sess, "id", None)
@@ -556,6 +620,9 @@ async def respond(db: AsyncSession, sess, text: str, handoff_words: re.Pattern) 
         return await out(r, "SAFETY", **extra)
     if FINANCIAL.search(text):
         return await out(Reply(t["refuse_money"], handoff=True, kind="refused"), "REFUSED")
+    wanted = [(m.group(2) or m.group(3), int(m.group(1) or m.group(4))) for m in ORDER_LINE.finditer(text)]
+    if wanted and ORDER_WORD.search(text):   # M54.S01.T003: an order draft with the ERP's prices, placed only by the person in Orders
+        return await out(await _order_draft(db, sess, t, wanted), "DRAFT")
     order, ticket = ORDER_REF.search(text), TICKET_REF.search(text)
     if not (order or ticket) and FOLLOWUP.search(text) and re.search(r"status|where|when|arriv|deliver|wapi|lini|nerede|ne zaman", text, re.I):
         for _, b in reversed(history):       # follow-up about "it": the last reference the customer named

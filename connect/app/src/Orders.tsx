@@ -31,9 +31,9 @@ const money = (cur: string, n: number | null) => (n === null ? "" : `${cur} ${n.
 const status = (s: string) => s.split(".").pop()!;
 const tomorrow = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
-export default function Orders({ start = false, open }: { start?: boolean; open?: string }) {
+export default function Orders({ start = false, open, preset }: { start?: boolean; open?: string; preset?: [string, number][] }) {
   useLang();
-  const [view, setView] = useState<"list" | "new" | "review" | "done" | "detail">(start ? "new" : "list");
+  const [view, setView] = useState<"list" | "new" | "review" | "done" | "detail">(start || preset ? "new" : "list");
   const [detail, setDetail] = useState<Detail>();
   const [orders, setOrders] = useState<Order[]>();
   const [search, setSearch] = useState("");
@@ -60,6 +60,15 @@ export default function Orders({ start = false, open }: { start?: boolean; open?
 
   useEffect(() => { if (view === "list") run(async () => setOrders(await call<Order[]>("orders"))); }, [view]);
   useEffect(() => { if (open) run(async () => { setDetail(await call<Detail>(`orders/${open}`)); setView("detail"); }); }, [open]);
+  useEffect(() => {   // the assistant's draft: each SKU looked up in this account's catalogue; unknown ones are left out
+    if (!preset) return;
+    run(async () => {
+      for (const [sku, n] of preset) {
+        const hit = (await call<{ items: Item[] }>(`catalog?search=${encodeURIComponent(sku)}`)).items.find((i) => i.sku.toUpperCase() === sku.toUpperCase());
+        if (hit) { setCart((c) => ({ ...c, [hit.product_id]: n })); setNames((m) => ({ ...m, [hit.product_id]: hit.name })); }
+      }
+    });
+  }, [preset]);
   useEffect(() => {
     if (view !== "new") return;
     const id = setTimeout(() => run(async () => {

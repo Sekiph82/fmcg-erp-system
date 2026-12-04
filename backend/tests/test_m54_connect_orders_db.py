@@ -59,6 +59,26 @@ async def test_connect_partner_orders(monkeypatch):
         await db.commit()
         safi_id, duka_id = safi.id, duka.id
 
+    # M54.S01.T003 order draft in the assistant chat: the ERP's price for this account, nothing saved, the link opens the cart in Orders
+    import re
+    from types import SimpleNamespace
+    from app.core.config import settings
+    from app.services import service_agent as sa
+    monkeypatch.setattr(settings, "CONNECT_PUBLIC_URL", "https://connect.povu-demo.example.com")
+    async with AsyncSessionLocal() as db:
+        acc_id = (await db.get(PortalUser, users["buyer"])).portal_account_id
+        n_orders = lambda: db.execute(select(func.count()).select_from(SalesOrder).where(SalesOrder.customer_id == duka_id))  # noqa: E731
+        before = (await n_orders()).scalar_one()
+        r = await sa.respond(db, SimpleNamespace(portal_account_id=acc_id, id=None),
+                             f"Nataka oda: 12 x POVU-SAFI-500-{s} na 3 POVU-NOPE-{s}", re.compile("person"))
+        assert r.kind == "draft" and r.text.startswith("Rasimu ya oda, bado hakuna kilichoagizwa"), r.text
+        assert f"POVU Safi dish liquid 500 ml {s} (POVU-SAFI-500-{s}) x 12: KES 1,800.00" in r.text and "Jumla KES 1,800.00" in r.text
+        assert f"https://connect.povu-demo.example.com/?cart=POVU-SAFI-500-{s}:12" in r.text and f"POVU-NOPE-{s.upper()}" in r.text
+        assert (await n_orders()).scalar_one() == before   # a draft is not an order
+        r = await sa.respond(db, SimpleNamespace(portal_account_id=None, id=None), f"order 2 POVU-SAFI-500-{s}", re.compile("person"))
+        assert r.kind == "refused"
+        await db.rollback()
+
     tokens = {f"tok-{k}": f"@p-{v.hex}:connect.povu-demo.test" for k, v in users.items()}
     tokens["tok-staff"] = "@amina.wanjiru:connect.povu-demo.test"
 
