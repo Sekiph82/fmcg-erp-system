@@ -124,3 +124,12 @@ async def test_partner_events_reach_the_customer_room_once(monkeypatch):
 
         # the same event key never posts twice
         assert (await pe.deliver(db, [f"so:{so.id}:CONFIRMED", f"inv:{inv.id}:PAID"]))["sent"] == 0 and len(texts()) == 8
+
+        # CONNECT live: the notice links the order itself in the CONNECT app (the ERP checks access when it is opened)
+        monkeypatch.setattr(settings, "CONNECT_PUBLIC_URL", "http://localhost:8448/")
+        so2 = SalesOrder(order_no=f"SO2-{s}", customer_id=duka_id, order_date=date(2026, 12, 4), requested_delivery_date=date(2026, 12, 8),
+                         status=SOStatus.CONFIRMED, currency="KES")
+        db.add(so2)
+        await db.commit()
+        await settle()
+        assert texts()[-1] == f"Oda SO2-{s} imethibitishwa.\nMaelezo: http://localhost:8448/?order={so2.id}"

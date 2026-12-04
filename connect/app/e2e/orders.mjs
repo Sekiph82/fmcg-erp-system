@@ -65,6 +65,11 @@ try {
   check("order again: new cart, ERP quote at today's prices", await page.getByText("Total: KES 8,640.00").isVisible());
 
   const tok = me.accessToken;
+  // a tapped order notice (/?order=<id>) opens that order
+  const oid = (await api(tok, "GET", "/erp-api/api/v1/portal-self/orders", undefined, APP)).json.find((o) => o.order_no === placed).id;
+  await page.goto(`${APP}/?order=${oid}`);
+  await page.getByRole("heading", { name: placed }).waitFor();
+  check("order link from a notice opens the order", new URL(page.url()).search === "");
   // chat action: from a conversation, "New order" opens the same ordering flow (a chat message is never an order)
   const room = (await api(tok, "POST", "/_matrix/client/v3/createRoom", { preset: "private_chat", name: `Duka Bora orders ${sfx}` })).json.room_id;
   await page.goto(`${APP}/?room=${encodeURIComponent(room)}`);

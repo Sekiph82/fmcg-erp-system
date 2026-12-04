@@ -109,23 +109,23 @@ async def _deliver_after_commit(keys: list[str]) -> None:
 
 
 async def _describe(db, key: str):
-    """(customer id, text args) of one event key, or None when the row is gone."""
+    """(customer id, text args, sales order id or None) of one event key, or None when the row is gone."""
     from app.models.sales import Invoice, Payment, SalesOrder, Shipment
     kind, rid, state = key.split(":")
     rid = uuid.UUID(rid)
     if kind == "so":
         so = await db.get(SalesOrder, rid)
-        return so and (so.customer_id, {"ref": so.order_no})
+        return so and (so.customer_id, {"ref": so.order_no}, so.id)
     if kind == "sh":
         sh = await db.get(Shipment, rid)
         so = sh and await db.get(SalesOrder, sh.so_id)
-        return so and (so.customer_id, {"ref": f"{sh.shipment_no} ({so.order_no})"})
+        return so and (so.customer_id, {"ref": f"{sh.shipment_no} ({so.order_no})"}, so.id)
     if kind == "inv":
         inv = await db.get(Invoice, rid)
-        return inv and (inv.customer_id, {"ref": inv.invoice_no, "due": inv.due_date.isoformat()})
+        return inv and (inv.customer_id, {"ref": inv.invoice_no, "due": inv.due_date.isoformat()}, inv.so_id)
     pay = await db.get(Payment, rid)
     inv = pay and await db.get(Invoice, pay.invoice_id)
-    return inv and (inv.customer_id, {"ref": inv.invoice_no, "amount": f"{inv.currency} {pay.amount:,.2f}"})
+    return inv and (inv.customer_id, {"ref": inv.invoice_no, "amount": f"{inv.currency} {pay.amount:,.2f}"}, inv.so_id)
 
 
 async def deliver(db, keys) -> dict:
@@ -146,7 +146,8 @@ async def _send(db, rows) -> dict:
     from app.models.portal import PortalAccount, PortalAccountStatus
     counts = {"sent": 0, "failed": 0, "no_room": 0}
     now = datetime.now(timezone.utc)
-    url = f"{(settings.PUBLIC_APP_URL or '').rstrip('/')}/portal"
+    portal = f"{(settings.PUBLIC_APP_URL or '').rstrip('/')}/portal"
+    connect = (settings.CONNECT_PUBLIC_URL or "").rstrip("/")
     for row in rows:
         row.updated_at = now
         found = await _describe(db, row.key)
@@ -163,6 +164,8 @@ async def _send(db, rows) -> dict:
         kind, _, state = row.key.split(":")
         t = TEXT.get(room.preferred_language or "en", TEXT["en"])
         args = dict(found[1], date=f"{state[3:7]}-{state[7:9]}-{state[9:]}") if state.startswith("ETA") else found[1]
+        # the order itself in the CONNECT app (Orders, checked again by the ERP on open) once CONNECT is live, else the partner portal
+        url = f"{connect}/?order={found[2]}" if connect and found[2] else portal
         body = t[f"{kind}:ETA" if state.startswith("ETA") else f"{kind}:{state}"].format(**args) + "\n" + t["open"].format(url=url)
         row.attempts += 1
         try:

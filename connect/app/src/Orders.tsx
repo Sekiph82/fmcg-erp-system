@@ -30,7 +30,7 @@ const money = (cur: string, n: number | null) => (n === null ? "" : `${cur} ${n.
 const status = (s: string) => s.split(".").pop()!;
 const tomorrow = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
-export default function Orders({ start = false }: { start?: boolean }) {
+export default function Orders({ start = false, open }: { start?: boolean; open?: string }) {
   useLang();
   const [view, setView] = useState<"list" | "new" | "review" | "done" | "detail">(start ? "new" : "list");
   const [detail, setDetail] = useState<Detail>();
@@ -58,6 +58,7 @@ export default function Orders({ start = false }: { start?: boolean }) {
   };
 
   useEffect(() => { if (view === "list") run(async () => setOrders(await call<Order[]>("orders"))); }, [view]);
+  useEffect(() => { if (open) run(async () => { setDetail(await call<Detail>(`orders/${open}`)); setView("detail"); }); }, [open]);
   useEffect(() => {
     if (view !== "new") return;
     const id = setTimeout(() => run(async () => {

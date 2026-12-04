@@ -34,7 +34,12 @@ function ErpPanel({ text, path, open = "erp.open" }: { text: Key; path: string; 
 
 function Home({ onSignedOut }: { onSignedOut: () => void }) {
   useLang(); useClientTick();
-  const [tab, setTab] = useState<Tab>("chats");
+  const [openOrder] = useState(() => {   // a tapped order notice opens that order (/?order=); the ERP checks it is this account's
+    const o = new URLSearchParams(window.location.search).get("order");
+    if (o) window.history.replaceState(null, "", "/");
+    return o && /^[0-9a-f-]{36}$/.test(o) ? o : undefined;
+  });
+  const [tab, setTab] = useState<Tab>(openOrder ? "orders" : "chats");
   const [roomId, setRoomId] = useState<string | undefined>(() => {   // a tapped push notification opens its room (/?room=)
     const r = new URLSearchParams(window.location.search).get("room") ?? undefined;
     if (r) window.history.replaceState(null, "", "/");
@@ -59,7 +64,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
       <main className="tab-body">
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <section className="panel"><p>{t("calls.soon")}</p></section>}
-        {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
+        {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} open={orderStart ? undefined : openOrder} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
         {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}
       </main>
