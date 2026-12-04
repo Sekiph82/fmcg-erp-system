@@ -33,7 +33,8 @@ async def test_connect_partner_orders(monkeypatch):
     from app.db.session import AsyncSessionLocal
     from app.main import app
     from app.models.master import Product, ProductCategory, UnitOfMeasure
-    from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
+    from app.models.portal import (PortalAccount, PortalAccountStatus, PortalAccountType, PortalActivityLog, PortalActivityType,
+                                   PortalUser, PortalUserRole)
     from app.models.sales import Customer, CustomerChannel, Invoice, InvoiceStatus, SalesOrder, SOStatus
 
     s = uuid.uuid4().hex[:8]
@@ -128,6 +129,8 @@ async def test_connect_partner_orders(monkeypatch):
         assert (await c.get(f"{API}/orders/{r3['id']}", headers=h("buyer"))).json()["tracking"]["stage"] == "cancelled"
         async with AsyncSessionLocal() as db:
             assert "Cancelled by Amina buyer" in (await db.get(SalesOrder, uuid.UUID(r3["id"]))).notes
+            assert (await db.execute(select(PortalActivityLog.notes).where(PortalActivityLog.reference_id == r3["id"],
+                                                                         PortalActivityLog.activity_type == PortalActivityType.OTHER))).scalar_one() == "order_cancelled"
             (await db.get(SalesOrder, uuid.UUID(oid))).status = SOStatus.CONFIRMED
             await db.commit()
         assert (await c.post(f"{API}/orders/{oid}/cancel", headers=h("buyer"))).status_code == 409   # confirmed: the sales team decides

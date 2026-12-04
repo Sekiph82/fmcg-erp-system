@@ -183,6 +183,20 @@ try {
   check("owner reads the order detail through the proxy (200)", own.status === 200 && own.json.order_no === placed);
   check(`another shop's partner is refused the order (${denied.status})`, [403, 404].includes(denied.status) && denied.json.order_no === undefined);
   check("another shop's list holds none of it", !((await api(other.accessToken, "GET", "/erp-api/api/v1/portal-self/orders", undefined, APP)).json ?? []).some?.((o) => o.id === oid));
+
+  // g) what the ERP database holds for the order: records, stock movement, the CONNECT outbox and the audit trail
+  const ins = spawnSync("python", [resolve(here, "chain_fixture.py"), "inspect", oid], { env: { ...env, PYTHONPATH: resolve(repo, "backend"), PYTHONIOENCODING: "utf-8" }, cwd: resolve(repo, "backend"), encoding: "utf8" });
+  const db = JSON.parse(ins.stdout.trim().split("\n").pop());
+  console.log(`  DB order ${db.order.status} source ${db.order.source}; shipments ${db.shipments}; invoices ${JSON.stringify(db.invoices)}; stock moved ${db.stock_moved}; outbox ${db.events.map((e) => e[0].split(":")[0] + ":" + e[0].split(":")[2] + "=" + e[1]).join(" ")}; partner trail ${db.partner_trail}; staff trail ${JSON.stringify(db.staff_trail)}`);
+  check("DB: the order is the partner's own submission (portal client ref, POVU CONNECT note)", db.order.offline_id?.startsWith("portal:") && db.order.notes?.startsWith("POVU CONNECT order by"));
+  check(`DB: distributor link ${secrets.account === "DISTRIBUTOR" ? "set" : "empty"} for a ${secrets.account} account`, (secrets.account === "DISTRIBUTOR") === !!db.order.distributor_id);
+  check("DB: one shipment, DELIVERED", JSON.stringify(db.shipments) === '["DELIVERED"]');
+  check("DB: one invoice, issued", db.invoices.length === 1 && db.invoices[0][0] === "ISSUED");
+  check("DB: proof of delivery with signature and GPS", db.pod.length === 1 && db.pod[0].signature && db.pod[0].gps);
+  check("DB: 12 units issued from stock", db.stock_moved === 12);
+  check("DB: CONNECT outbox rows all sent", db.events.length >= 4 && db.events.every((e) => e[1] === "sent"));
+  check("DB: the partner's submission is in the portal activity trail", db.partner_trail.includes("SUBMIT_ORDER"));
+  check("DB: each staff step names who did it (confirm, shipment, invoice, POD)", Object.values(db.staff_trail).every(Boolean));
 } catch (e) {
   if (page && env.E2E_DEBUG) await page.screenshot({ path: env.E2E_DEBUG });
   check(`no exception (${String(e.message || e).split("\n")[0]})`, false);

@@ -600,6 +600,7 @@ async def cancel_order(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_p
         raise HTTPException(409, "This order is already confirmed. Please ask your sales contact to change or cancel it.")
     so = await cancel_so(db, so)
     so.notes = ((so.notes or "") + f"\nCancelled by {user.full_name} ({user.email}) in {'POVU CONNECT' if getattr(user, 'via_connect', False) else 'the portal'}.")
+    await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.OTHER, "sales_order", str(so.id), "order_cancelled")
     await db.commit()
     return {"id": str(so.id), "order_no": so.order_no, "status": so.status.value}
 

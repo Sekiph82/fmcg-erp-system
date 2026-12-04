@@ -20,6 +20,37 @@ async def sync():
     print({str(k): v if isinstance(v, dict) else repr(v) for k, v in out.items()})
 
 
+async def inspect(order_id: str):
+    """What the chain left in the ERP database for one order: the records, the stock movement, the CONNECT outbox and the audit trail."""
+    from sqlalchemy import func, or_, select
+    from app.db.session import AsyncSessionLocal
+    from app.models.portal import PortalActivityLog as PortalActivity
+    from app.models.delivery import ProofOfDelivery
+    from app.models.inventory import StockMovement
+    from app.models.notifications import ConnectPartnerEvent
+    from app.models.sales import Invoice, SalesOrder, Shipment
+    oid = uuid.UUID(order_id)
+    async with AsyncSessionLocal() as db:
+        so = await db.get(SalesOrder, oid)
+        shs = (await db.execute(select(Shipment).where(Shipment.so_id == oid))).scalars().all()
+        invs = (await db.execute(select(Invoice).where(Invoice.so_id == oid))).scalars().all()
+        pods = (await db.execute(select(ProofOfDelivery).where(ProofOfDelivery.shipment_id.in_([s.id for s in shs])))).scalars().all()
+        moved = (await db.execute(select(func.coalesce(func.sum(StockMovement.quantity), 0)).where(
+            StockMovement.reference_number.in_([so.order_no] + [s.shipment_no for s in shs])))).scalar_one()
+        ids = [str(oid)] + [str(s.id) for s in shs] + [str(i.id) for i in invs]
+        events = (await db.execute(select(ConnectPartnerEvent.key, ConnectPartnerEvent.status).where(
+            or_(*[ConnectPartnerEvent.key.like(f"%:{i}:%") for i in ids])))).all()
+        # the trail: the partner's own steps (portal activity) and who did each staff step (actor columns on the records)
+        partner = (await db.execute(select(PortalActivity.activity_type).where(PortalActivity.reference_id == str(oid)))).scalars().all()
+        staff = {"confirmed_by": bool(so.confirmed_by_id and so.confirmed_at), "shipment_by": all(s.created_by_id for s in shs),
+                 "invoice_by": all(i.created_by_id for i in invs), "pod_by": all(p.confirmed_by_id for p in pods)}
+    print(json.dumps({"order": {"status": so.status.value, "source": so.source.value, "offline_id": so.offline_id, "notes": so.notes,
+                                "distributor_id": str(so.distributor_id) if so.distributor_id else None},
+                      "shipments": [s.status.value for s in shs], "invoices": [[i.status.value, float(i.total_amount)] for i in invs],
+                      "pod": [{"signature": bool(p.signature_text or p.signature_key), "gps": p.gps_lat is not None} for p in pods],
+                      "stock_moved": float(moved), "events": [list(e) for e in events], "partner_trail": [getattr(a, "value", a) for a in partner], "staff_trail": staff}))
+
+
 async def main():
     from sqlalchemy import select
     from app.core.security import hash_password
@@ -116,4 +147,4 @@ async def main():
     print(hexes[0], s, hexes[1])
 
 
-asyncio.run(sync() if sys.argv[1:] == ["sync"] else main())
+asyncio.run(sync() if sys.argv[1:] == ["sync"] else inspect(sys.argv[2]) if sys.argv[1:2] == ["inspect"] else main())

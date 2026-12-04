@@ -1,8 +1,8 @@
 PASS two synthetic partner sessions (@p-<portal user>)
 PASS ERP connector made the customer's business room (room sync pass)
 PASS partner invited to the business room and joined
-PASS server quote: 12 x 150 = KES 1,800.00
-PASS order placed in the app (WEB-261204-B81C7835C1)
+PASS CUSTOMER server quote: 12 x 150 = KES 1,800.00
+PASS order placed in the app (WEB-261204-341D3D0981)
 PASS progress: Received
 PASS staff and driver ERP logins
 PASS staff confirmed the order
@@ -34,6 +34,15 @@ PASS notices link to the order in the app (?order=<id>)
 PASS owner reads the order detail through the proxy (200)
 PASS another shop's partner is refused the order (404)
 PASS another shop's list holds none of it
+  DB order INVOICED source DISTRIBUTOR; shipments DELIVERED; invoices [["ISSUED",1800]]; stock moved 12; outbox so:CONFIRMED=sent sh:DISPATCHED=sent so:SHIPPED=sent inv:ISSUED=sent sh:DELIVERED=sent; partner trail SUBMIT_ORDER; staff trail {"confirmed_by":true,"shipment_by":true,"invoice_by":true,"pod_by":true}
+PASS DB: the order is the partner's own submission (portal client ref, POVU CONNECT note)
+PASS DB: distributor link empty for a CUSTOMER account
+PASS DB: one shipment, DELIVERED
+PASS DB: one invoice, issued
+PASS DB: proof of delivery with signature and GPS
+PASS DB: 12 units issued from stock
+PASS DB: CONNECT outbox rows all sent
+PASS DB: the partner's submission is in the portal activity trail
+PASS DB: each staff step names who did it (confirm, shipment, invoice, POD)
 ALL PASS
 chain rc=0
-
