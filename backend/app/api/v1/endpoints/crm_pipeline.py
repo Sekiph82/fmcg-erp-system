@@ -1336,6 +1336,7 @@ class EmailCampaignIn(BaseModel):
     variant_b_body: Optional[str] = Field(None, max_length=50000)
     variant_b_design_id: Optional[str] = None
     send_time_optimize: bool = False
+    connect: bool = False                 # M54.S01.T003: also post to consenting partners' POVU CONNECT rooms
 
 
 async def _published_design(db, design_id):
@@ -1356,7 +1357,7 @@ async def _campaign_out(db, c) -> dict:
             "scheduled_at": c.scheduled_at.isoformat() if c.scheduled_at else None,
             "queued_at": c.queued_at.isoformat() if c.queued_at else None, "audience_size": c.audience_size,
             "track_engagement": bool(c.track_engagement), "ab_split_pct": c.ab_split_pct,
-            "send_time_optimize": bool(c.send_time_optimize), "approval_status": c.approval_status,
+            "send_time_optimize": bool(c.send_time_optimize), "approval_status": c.approval_status, "connect": bool(c.connect),
             "design_id": str(c.design_id) if c.design_id else None,
             "stats": await campaigns.stats(db, c)}
 
@@ -1393,7 +1394,7 @@ async def create_email_campaign(body: EmailCampaignIn, db: AsyncSession = Depend
                          design_id=await _published_design(db, body.design_id), ab_split_pct=body.ab_split_pct,
                          variant_b_subject=body.variant_b_subject, variant_b_body=body.variant_b_body,
                          variant_b_design_id=await _published_design(db, body.variant_b_design_id),
-                         send_time_optimize=body.send_time_optimize)
+                         send_time_optimize=body.send_time_optimize, connect=body.connect)
     db.add(c)
     await db.commit()
     return await _campaign_out(db, c)

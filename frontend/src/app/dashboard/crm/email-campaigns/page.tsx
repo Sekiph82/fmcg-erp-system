@@ -15,7 +15,7 @@ function errorText(e: unknown) {
   return tx("Request failed.");
 }
 
-const EMPTY = { name: "", subject: "", body: "", segment_id: "", company_id: "", track_engagement: false, design_id: "", ab_split_pct: 0, variant_b_subject: "", send_time_optimize: false };
+const EMPTY = { name: "", subject: "", body: "", segment_id: "", company_id: "", track_engagement: false, design_id: "", ab_split_pct: 0, variant_b_subject: "", send_time_optimize: false, connect: false };
 
 export default function CRMEmailCampaignsPage() {
   const [items, setItems] = useState<EmailCampaign[]>([]);
@@ -104,6 +104,7 @@ export default function CRMEmailCampaignsPage() {
           <p className="text-xs text-gray-500 md:col-span-3">{tx("A winner is shown only with at least 100 sent per variant and a significant click difference (p<0.05); otherwise “no winner”.")}</p>
         </fieldset>
         <div className="md:col-span-2"><label className="flex items-center gap-2 text-xs text-gray-600"><input type="checkbox" checked={draft.send_time_optimize} onChange={(e) => setDraft({ ...draft, send_time_optimize: e.target.checked })} /> {tx("Send at each person's usual opening hour (only where we have at least 3 recorded opens; others get it at the scheduled time)")}</label></div>
+        <div className="md:col-span-2"><label className="flex items-center gap-2 text-xs text-gray-600"><input type="checkbox" data-testid="campaign-connect" checked={draft.connect} onChange={(e) => setDraft({ ...draft, connect: e.target.checked })} /> {tx("Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)")}</label></div>
         <button type="submit" className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg md:col-start-2">{tx("Save draft")}</button>
       </form>}
 

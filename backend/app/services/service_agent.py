@@ -48,6 +48,10 @@ INVOICE_REF = re.compile(r"\b(INV[-_ ]?(?=[A-Z0-9-]*\d)[A-Z0-9-]{3,})\b", re.I) 
 OPEN_INVOICES = re.compile(r"\b(unpaid|open|outstanding|due)\b.{0,15}\binvoices?\b|\bwhat do i owe\b|\bmy balance\b|"
                            r"\bankara (zangu|ambazo)\b|\bdeni langu\b|\b(ödenmemiş|açık) faturalar\w*|\bborcum\b", re.I)
 LOYALTY = re.compile(r"\b(loyalty|my points|points balance|pointi|alama zangu|puan\w*)\b", re.I)
+OFFERS_OFF = re.compile(r"\b(stop|no more|unsubscribe( from)?)\b.{0,12}\b(offers?|promotions?|promos?)\b|\bacha (ofa|matangazo)\b|"
+                        r"\bkampanya\w* istemiyorum\b", re.I)
+OFFERS_ON = re.compile(r"\b(send me|i want|subscribe( me)?( to)?|start)\b.{0,12}\b(offers?|promotions?|promos?)\b|"
+                       r"\bnataka (ofa|matangazo)\b|\bkampanya\w* istiyorum\b", re.I)
 TICKET_REF = re.compile(r"\b(TKT[-_ ]?[A-Z0-9-]{3,}|HD[-_ ]?[A-Z0-9-]{3,})\b", re.I)
 SAFETY = re.compile(
     r"\b(rash|burn(ed|t|s|ing)?|blister\w*|allerg\w*|swallow\w*|ingest\w*|poison\w*|hospital|vomit\w*|inhal\w*|fumes?|"
@@ -96,6 +100,8 @@ T = {
            "ticket_created": "Done: ticket {ref} is open and our team has been notified.",
            "comment_added": "Done: your note was added to ticket {ref}.",
            "cancelled": "Okay, I did not create anything.",
+           "offers_on": "Done: your account will receive POVU offers and announcements in POVU CONNECT (not between 20:00 and 08:00). Write 'stop offers' at any time to stop.",
+           "offers_off": "Done: your account will not receive POVU offers in POVU CONNECT. Order, delivery and invoice updates continue.",
            "photo_added": "Thank you, your photo was added to ticket {ref}.",
            "photo_kept": "Thank you, I will add this photo to the ticket when you confirm it.",
            "photo_bad": "I could not take that photo. Please send a JPEG or PNG picture up to 10 MB.",
@@ -122,6 +128,8 @@ T = {
            "ticket_created": "Tayari: tiketi {ref} imefunguliwa na timu yetu imearifiwa.",
            "comment_added": "Tayari: ujumbe wako umeongezwa kwenye tiketi {ref}.",
            "cancelled": "Sawa, sijaunda chochote.",
+           "offers_on": "Tayari: akaunti yako itapokea ofa na matangazo ya POVU kwenye POVU CONNECT (si kati ya saa 20:00 na 08:00). Andika 'acha ofa' wakati wowote kuacha.",
+           "offers_off": "Tayari: akaunti yako haitapokea ofa za POVU kwenye POVU CONNECT. Taarifa za oda, usafirishaji na ankara zinaendelea.",
            "photo_added": "Asante, picha yako imeongezwa kwenye tiketi {ref}.",
            "photo_kept": "Asante, nitaongeza picha hii kwenye tiketi utakapoithibitisha.",
            "photo_bad": "Sikuweza kupokea picha hiyo. Tafadhali tuma picha ya JPEG au PNG isiyozidi MB 10.",
@@ -148,6 +156,8 @@ T = {
            "ticket_created": "Tamam: {ref} talebi açıldı ve ekibimiz bilgilendirildi.",
            "comment_added": "Tamam: notunuz {ref} talebine eklendi.",
            "cancelled": "Tamam, hiçbir şey oluşturmadım.",
+           "offers_on": "Tamam: hesabınız POVU CONNECT'te POVU kampanya ve duyurularını alacak (20:00-08:00 arası hariç). Durdurmak için istediğiniz zaman 'kampanya istemiyorum' yazın.",
+           "offers_off": "Tamam: hesabınız POVU CONNECT'te POVU kampanyası almayacak. Sipariş, teslimat ve fatura bildirimleri devam eder.",
            "photo_added": "Teşekkürler, fotoğrafınız {ref} talebine eklendi.",
            "photo_kept": "Teşekkürler, talebi onayladığınızda bu fotoğrafı ekleyeceğim.",
            "photo_bad": "Bu fotoğrafı alamadım. Lütfen 10 MB'a kadar JPEG veya PNG gönderin.",
@@ -530,6 +540,13 @@ async def respond(db: AsyncSession, sess, text: str, handoff_words: re.Pattern) 
         return await out(Reply(t["handoff"], handoff=True, kind="handoff"), "HANDOFF")
     if injection_in(text):
         return await out(Reply(t["refuse_inject"], kind="refused"), "INJECTION")
+    if OFFERS_OFF.search(text) or OFFERS_ON.search(text):   # M54.S01.T003: the account's own consent to offers in CONNECT
+        from app.models.portal import PortalAccount
+        acc = await db.get(PortalAccount, sess.portal_account_id) if getattr(sess, "portal_account_id", None) else None
+        if acc is None:
+            return await out(Reply(t["sign_in"], kind="refused"), "REFUSED")
+        acc.connect_offers, acc.connect_offers_at = not OFFERS_OFF.search(text), datetime.now(timezone.utc)
+        return await out(Reply(t["offers_on" if acc.connect_offers else "offers_off"], kind="consent"), "CONSENT")
     pend = await pending_action(db, sess)
     if pend is not None and (CONFIRM.search(text) or CANCEL.search(text)):
         r = await decide_action(db, sess, pend.id, bool(CONFIRM.search(text)), lang)

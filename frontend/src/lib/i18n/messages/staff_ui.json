@@ -16041,7 +16041,8 @@
   "Show the message text on the lock screen": "Show the message text on the lock screen",
   "Quiet hours (urgent alerts still arrive)": "Quiet hours (urgent alerts still arrive)",
   "Quiet from": "Quiet from",
-  "Quiet until": "Quiet until"
+  "Quiet until": "Quiet until",
+  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32085,7 +32086,8 @@
   "Show the message text on the lock screen": "Onyesha maandishi ya ujumbe kwenye skrini iliyofungwa",
   "Quiet hours (urgent alerts still arrive)": "Saa za utulivu (arifa za dharura bado zinafika)",
   "Quiet from": "Utulivu kuanzia",
-  "Quiet until": "Utulivu hadi"
+  "Quiet until": "Utulivu hadi",
+  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Pia tuma kwa washirika wa kundi hili kwenye POVU CONNECT (akaunti zilizokubali ofa tu; si kati ya saa 20:00 na 08:00)"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48129,6 +48131,7 @@
   "Show the message text on the lock screen": "Mesaj metnini kilit ekranında göster",
   "Quiet hours (urgent alerts still arrive)": "Sessiz saatler (acil uyarılar yine gelir)",
   "Quiet from": "Sessiz başlangıç",
-  "Quiet until": "Sessiz bitiş"
+  "Quiet until": "Sessiz bitiş",
+  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Segmentin POVU CONNECT'teki iş ortaklarına da gönder (yalnızca kampanyaya onay veren hesaplar; 20:00-08:00 arası değil)"
  }
 }

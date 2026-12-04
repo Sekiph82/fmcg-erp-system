@@ -622,6 +622,7 @@ class CRMEmailCampaign(Base, TimestampMixin):
     variant_b_body        = Column(Text, nullable=True)
     variant_b_design_id   = Column(UUID(as_uuid=True), ForeignKey("mkt_email_designs.id", ondelete="RESTRICT"), nullable=True)
     send_time_optimize    = Column(Boolean, nullable=False, default=False, server_default="false")
+    connect               = Column(Boolean, nullable=False, default=False, server_default="false")   # M54.S01.T003 also in CONNECT
     approval_status       = Column(String(10), nullable=False, default="NONE", server_default="NONE")  # NONE|PENDING|APPROVED|REJECTED
     approval_requested_by = Column(String(100), nullable=True)
     approved_by           = Column(String(100), nullable=True)

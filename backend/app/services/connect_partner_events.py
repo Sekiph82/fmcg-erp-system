@@ -30,20 +30,33 @@ TEXT = {
            "sh:DISPATCHED": "Delivery {ref} is on the way.", "sh:ETA": "Delivery {ref} is now expected on {date}.", "sh:DELIVERED": "Delivery {ref} is delivered.",
            "inv:ISSUED": "Invoice {ref} is issued, due {due}.", "inv:OVERDUE": "Invoice {ref} is overdue.",
            "inv:PAID": "Invoice {ref} is paid in full. Thank you.", "pay:RECEIVED": "Payment of {amount} received for invoice {ref}. Thank you.",
-           "open": "Details: {url}"},
+           "open": "Details: {url}", "promo": "Reply 'stop offers' in your POVU Assistant chat to stop offers."},
     "sw": {"so:CONFIRMED": "Oda {ref} imethibitishwa.", "so:PICKING": "Oda {ref} inaandaliwa.",
            "so:SHIPPED": "Oda {ref} imetumwa.", "so:CANCELLED": "Oda {ref} imeghairiwa.",
            "sh:DISPATCHED": "Mzigo {ref} uko njiani.", "sh:ETA": "Mzigo {ref} sasa unatarajiwa tarehe {date}.", "sh:DELIVERED": "Mzigo {ref} umefikishwa.",
            "inv:ISSUED": "Ankara {ref} imetolewa, inalipwa {due}.", "inv:OVERDUE": "Ankara {ref} imepitwa na muda.",
            "inv:PAID": "Ankara {ref} imelipwa yote. Asante.", "pay:RECEIVED": "Malipo ya {amount} yamepokelewa kwa ankara {ref}. Asante.",
-           "open": "Maelezo: {url}"},
+           "open": "Maelezo: {url}", "promo": "Andika 'acha ofa' kwenye mazungumzo ya Msaidizi wa POVU kuacha ofa."},
     "tr": {"so:CONFIRMED": "{ref} siparişi onaylandı.", "so:PICKING": "{ref} siparişi hazırlanıyor.",
            "so:SHIPPED": "{ref} siparişi sevk edildi.", "so:CANCELLED": "{ref} siparişi iptal edildi.",
            "sh:DISPATCHED": "{ref} teslimatı yolda.", "sh:ETA": "{ref} teslimatının yeni tahmini tarihi {date}.", "sh:DELIVERED": "{ref} teslimatı teslim edildi.",
            "inv:ISSUED": "{ref} faturası kesildi, vade {due}.", "inv:OVERDUE": "{ref} faturasının vadesi geçti.",
            "inv:PAID": "{ref} faturası tamamen ödendi. Teşekkürler.", "pay:RECEIVED": "{ref} faturası için {amount} ödeme alındı. Teşekkürler.",
-           "open": "Ayrıntılar: {url}"},
+           "open": "Ayrıntılar: {url}", "promo": "Kampanyaları durdurmak için POVU Asistanı sohbetine 'kampanya istemiyorum' yazın."},
 }
+QUIET = (20, 8)   # promotions wait between 20:00 and 08:00 Nairobi time (transactional events do not)
+
+
+def queue_after_commit(session, keys: list[str]) -> None:
+    """Send these event keys once the current transaction commits (same path as the flush hook)."""
+    t = session.get_nested_transaction() or session.get_transaction()
+    session.info.setdefault("connect_partner", []).extend((t, k) for k in keys)
+
+
+def _quiet(now) -> bool:
+    from zoneinfo import ZoneInfo
+    h = now.astimezone(ZoneInfo("Africa/Nairobi")).hour
+    return h >= QUIET[0] or h < QUIET[1]
 TRACKED = {"SalesOrder": "so", "Shipment": "sh", "Invoice": "inv"}
 
 
@@ -124,6 +137,12 @@ async def _describe(db, key: str):
     """(customer id, text args, sales order id or None) of one event key, or None when the row is gone."""
     from app.models.sales import Invoice, Payment, SalesOrder, Shipment
     kind, rid, state = key.split(":")
+    if kind == "promo":   # promo:<campaign>:<customer>: only while the campaign is still going out
+        from app.models.crm import CRMEmailCampaign
+        from app.models.sales import Customer
+        from app.services.crm_campaign_service import render
+        camp, cust = await db.get(CRMEmailCampaign, uuid.UUID(rid)), await db.get(Customer, uuid.UUID(state))
+        return camp and cust and camp.status == "QUEUED" and (cust.id, {"text": render(camp.body, cust)}, None)
     rid = uuid.UUID(rid)
     if kind == "so":
         so = await db.get(SalesOrder, rid)
@@ -165,7 +184,7 @@ async def _send(db, rows) -> dict:
         found = await _describe(db, row.key)
         room = None
         if found:
-            room = (await db.execute(select(ConnectRoom.room_id, PortalAccount.preferred_language)
+            room = (await db.execute(select(ConnectRoom.room_id, PortalAccount.preferred_language, PortalAccount.connect_offers)
                                      .join(PortalAccount, cast(PortalAccount.id, String) == ConnectRoom.scope_id)
                                      .where(ConnectRoom.scope_type == "portal_account", PortalAccount.linked_customer_id == str(found[0]),
                                             PortalAccount.portal_status == PortalAccountStatus.ACTIVE).limit(1))).first()
@@ -175,10 +194,18 @@ async def _send(db, rows) -> dict:
             continue
         kind, _, state = row.key.split(":")
         t = TEXT.get(room.preferred_language or "en", TEXT["en"])
-        args = dict(found[1], date=f"{state[3:7]}-{state[7:9]}-{state[9:]}") if state.startswith("ETA") else found[1]
-        # the order itself in the CONNECT app (Orders, checked again by the ERP on open) once CONNECT is live, else the partner portal
-        url = f"{connect}/?order={found[2]}" if connect and found[2] else portal
-        body = t[f"{kind}:ETA" if state.startswith("ETA") else f"{kind}:{state}"].format(**args) + "\n" + t["open"].format(url=url)
+        if kind == "promo":
+            if not room.connect_offers:   # the partner never opted in (or stopped): nothing is posted
+                row.status = "no_consent"
+                continue
+            if _quiet(now):               # stays queued; the reconciler posts it after the quiet hours
+                continue
+            body = found[1]["text"] + "\n\n" + t["promo"]
+        else:
+            args = dict(found[1], date=f"{state[3:7]}-{state[7:9]}-{state[9:]}") if state.startswith("ETA") else found[1]
+            # the order itself in the CONNECT app (Orders, checked again by the ERP on open) once CONNECT is live, else the partner portal
+            url = f"{connect}/?order={found[2]}" if connect and found[2] else portal
+            body = t[f"{kind}:ETA" if state.startswith("ETA") else f"{kind}:{state}"].format(**args) + "\n" + t["open"].format(url=url)
         row.attempts += 1
         try:
             ev = await cd._client("PUT", f"/rooms/{quote(room.room_id, safe='')}/send/m.room.message/{quote('povu-erp-' + row.key, safe='')}",

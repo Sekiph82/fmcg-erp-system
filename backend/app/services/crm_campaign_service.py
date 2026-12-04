@@ -144,8 +144,19 @@ async def _expand_one(db: AsyncSession, campaign: CRMEmailCampaign, now: datetim
                                    track=bool(campaign.track_engagement),
                                    send_after=await _send_after(db, campaign, email, now))
         msg.ab_variant = variant if campaign.ab_split_pct else None
+    if campaign.connect:   # M54.S01.T003: the segment's partners in POVU CONNECT (no e-mail needed; consent checked at send)
+        from app.services import connect_partner_events as cpe
+        ids = (await db.execute(_connect_audience(campaign))).scalars().all()
+        cpe.queue_after_commit(db.sync_session, [f"promo:{campaign.id}:{cid}" for cid in ids])
     campaign.status, campaign.queued_at, campaign.audience_size = "QUEUED", now, len(seen)
     return len(seen)
+
+
+def _connect_audience(campaign: CRMEmailCampaign):
+    return (select(Customer.id).join(CRMProfile, CRMProfile.customer_id == Customer.id)
+            .join(CustomerSegment, CustomerSegment.id == CRMProfile.segment_id)
+            .where(CRMProfile.segment_id == campaign.segment_id, CustomerSegment.is_active.is_(True),
+                   Customer.company_id == campaign.company_id, Customer.is_active.is_(True)))
 
 
 async def ab_result(db: AsyncSession, campaign: CRMEmailCampaign, min_per_arm: int = 100) -> dict:

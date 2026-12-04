@@ -122,6 +122,8 @@ class PortalAccount(Base, TimestampMixin):
     portal_status          = Column(Enum(PortalAccountStatus), nullable=False, default=PortalAccountStatus.PENDING)
     default_currency       = Column(String(10), default="KES")
     preferred_language     = Column(String(10), default="en")
+    connect_offers         = Column(Boolean, nullable=False, default=False, server_default="false")   # M54.S01.T003 opt-in
+    connect_offers_at      = Column(DateTime(timezone=True), nullable=True)
     order_mode             = Column(Enum(PortalOrderMode), default=PortalOrderMode.DRAFT_REQUEST)
     primary_contact_name   = Column(String(200))
     primary_contact_email  = Column(String(200))
