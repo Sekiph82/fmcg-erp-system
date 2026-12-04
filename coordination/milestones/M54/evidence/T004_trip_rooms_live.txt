@@ -1,0 +1,10 @@
+# M54.S01.T004 trip rooms live check 2026-12-04T19:45:02Z: connect/scripts/trip_live_check.py, real Synapse, disposable ERP DB from m54_tmpl, synthetic data; room purged and temporary driver account erased afterwards
+PASS trip reconciler ran without errors ({'created': 1, 'invited': 2, 'removed': 0, 'power': 1})
+PASS trip room recorded
+PASS dispatcher and driver invited
+PASS dispatcher moderates, driver does not
+PASS room named after the trip
+PASS second pass changes nothing
+PASS trip completed: both removed
+PASS room forgotten by the ERP
+ALL PASS
