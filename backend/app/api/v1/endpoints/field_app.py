@@ -682,7 +682,15 @@ async def fail_delivery(trip_order_id: uuid.UUID, body: FailIn, db: AsyncSession
         raise HTTPException(409, "This stop is not open.")
     to.status, to.failure_reason = TripOrderStatus.FAILED, body.reason
     await db.commit()
-    return {"status": to.status.value}
+    if trip.created_by_id and trip.created_by_id != user.id:   # M54.S01.T004: the dispatcher hears at once (ERP, push, POVU CONNECT)
+        from app.models.notifications import NotificationType
+        from app.schemas.notifications import NotificationCreate
+        from app.services.notifications_service import create_notification
+        await create_notification(db, NotificationCreate(
+            user_id=str(trip.created_by_id), title=f"Delivery failed on trip {trip.trip_no}, stop {to.delivery_sequence}",
+            message=f"{getattr(user, 'full_name', None) or 'The driver'}: {body.reason}", notification_type=NotificationType.WARNING,
+            reference_type="delivery_trip", reference_id=str(trip.id), module="delivery"))
+    return {"status": "FAILED"}
 
 
 # ── field controller: outlet audits ───────────────────────────────────────────

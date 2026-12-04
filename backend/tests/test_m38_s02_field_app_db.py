@@ -118,7 +118,7 @@ async def test_field_app_end_to_end(tmp_path, monkeypatch):
         U = {k: _as(u) for k, u in users.items()}
         U["ctl"] = _as(users["ctl"], "field.audit")
         U["sup"] = _as(users["sup"], "field.supervise")
-        U["fin"] = _as(users["fin"], "finance.approve", "sales.view", "sales.create")
+        U["fin"] = _as(users["fin"], "finance.approve", "sales.view", "sales.create", "sales.edit")
 
     def who(u):
         app.dependency_overrides[get_current_user] = lambda: u
@@ -249,10 +249,34 @@ async def test_field_app_end_to_end(tmp_path, monkeypatch):
             assert str(U["ali"].id) in logins and str(U["ctl"].id) not in logins       # reps/employees only
             trip = {"trip_no": f"TD-{s}", "trip_date": date.today().isoformat(), "driver_user_id": str(U["ctl"].id)}
             assert (await c.post("/api/v1/delivery/trips", json=trip)).status_code == 422
-            made = await c.post("/api/v1/delivery/trips", json={**trip, "driver_user_id": str(U["ali"].id)})
+            made = await c.post("/api/v1/delivery/trips", json={**trip, "driver_user_id": str(U["ali"].id), "vehicle_plate": "KDA 123P",
+                                                                "orders": [{"shipment_id": str(ids.ship), "delivery_sequence": 1}]})
             assert made.status_code == 201 and made.json()["driver_user_id"] == str(U["ali"].id), made.text
+            # M54.S01.T004: assignment notice to the driver (reaches POVU CONNECT through connect_notify); same driver again = no repeat
+            from app.models.notifications import Notification
+
+            async def notes(u):
+                async with AsyncSessionLocal() as db:
+                    return [(n.title, n.message, n.notification_type.value) for n in (await db.execute(
+                        select(Notification).where(Notification.user_id == str(u.id), Notification.reference_id == made.json()["id"])
+                        .order_by(Notification.created_at))).scalars()]
+            assert await notes(U["ali"]) == [(f"Delivery trip TD-{s} assigned to you",
+                                              f"{date.today()}: 1 stop(s), vehicle KDA 123P. Open the Field App, My deliveries, to start the trip.",
+                                              "task_assigned")]
+            tid = made.json()["id"]
+            assert (await c.patch(f"/api/v1/delivery/trips/{tid}", json={"driver_user_id": str(U["ali"].id), "route_notes": "x"})).status_code == 200
+            assert len(await notes(U["ali"])) == 1
+            assert (await c.patch(f"/api/v1/delivery/trips/{tid}", json={"driver_user_id": str(U["bea"].id)})).status_code == 200
+            assert len(await notes(U["bea"])) == 1
+            assert (await c.patch(f"/api/v1/delivery/trips/{tid}", json={"driver_user_id": str(U["ali"].id)})).status_code == 200
+            assert len(await notes(U["ali"])) == 2                      # reassigned back: told again
             who(U["ali"])
-            assert f"TD-{s}" in {t["trip_no"] for t in (await c.get(f"{F}/trips")).json()}
+            mine = {t["trip_no"]: t for t in (await c.get(f"{F}/trips")).json()}
+            assert f"TD-{s}" in mine
+            assert (await c.post(f"{F}/trips/{tid}/start")).status_code == 200
+            stop_id = mine[f"TD-{s}"]["stops"][0]["id"]
+            assert (await c.post(f"{F}/trip-orders/{stop_id}/fail", json={"reason": "Shop closed, owner away"})).json() == {"status": "FAILED"}
+            assert await notes(U["fin"]) == [(f"Delivery failed on trip TD-{s}, stop 1", "Ali: Shop closed, owner away", "warning")]
     finally:
         app.dependency_overrides.pop(get_current_user, None)
 

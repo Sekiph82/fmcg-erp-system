@@ -17,6 +17,18 @@ from app.schemas.delivery import (
 router = APIRouter()
 
 
+async def _tell_driver(db: AsyncSession, td: DeliveryTripRead) -> None:
+    """M54.S01.T004: the assigned driver gets a task notice (ERP bell, push, and POVU CONNECT via connect_notify)."""
+    from app.schemas.notifications import NotificationCreate
+    from app.models.notifications import NotificationType
+    from app.services.notifications_service import create_notification
+    veh = f", vehicle {td.vehicle_plate}" if td.vehicle_plate else ""
+    await create_notification(db, NotificationCreate(
+        user_id=str(td.driver_user_id), title=f"Delivery trip {td.trip_no} assigned to you",
+        message=f"{td.trip_date}: {td.order_count} stop(s){veh}. Open the Field App, My deliveries, to start the trip.",
+        notification_type=NotificationType.TASK_ASSIGNED, reference_type="delivery_trip", reference_id=str(td.id), module="delivery"))
+
+
 # ── Delivery Trips ────────────────────────────────────────────────────────────
 
 @router.get("/trips", response_model=List[DeliveryTripRead],
@@ -70,6 +82,8 @@ async def create_trip(
     trip = await crud.get_trip(db, trip.id)  # reload with orders: the response reads them (lazy load fails after commit)
     td = DeliveryTripRead.model_validate(trip)
     td.order_count = len(trip.orders)
+    if td.driver_user_id:
+        await _tell_driver(db, td)
     return td
 
 
@@ -96,10 +110,13 @@ async def update_trip(
         raise HTTPException(status_code=404, detail="Delivery trip not found")
     if data.driver_user_id and str(data.driver_user_id) not in {d["id"] for d in await _driver_logins(db)}:
         raise HTTPException(422, "The driver must be an active employee or sales rep login.")
+    before = trip.driver_user_id
     trip = await crud.update_trip(db, trip, data)
     await db.commit()
     td = DeliveryTripRead.model_validate(trip)
     td.order_count = len(trip.orders)
+    if td.driver_user_id and td.driver_user_id != before:   # newly assigned or reassigned
+        await _tell_driver(db, td)
     return td
 
 
