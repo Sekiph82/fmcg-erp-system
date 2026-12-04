@@ -10,13 +10,14 @@ import uuid
 from datetime import date, datetime, timezone
 from typing import Optional
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, Request, Response, UploadFile
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core import external_auth as ext
 from app.db.session import get_db
+from app.api.v1.endpoints.portal_self import PhoneCodeIn, PhoneIn, otp_start, otp_verify
 from app.models.supplier_portal import SPActivityType, SPDocUploadType, SPUser, SPUserRole
 from app.schemas.supplier_portal import SPDocumentCreate, SPETAPropose, SPPOAcknowledge
 from app.services import supplier_portal_service as svc
@@ -109,6 +110,32 @@ async def login(body: LoginIn, request: Request, response: Response, db: AsyncSe
     await db.commit()
     user.account = account
     return _me(user, await _supplier_name(db, user))
+
+
+# ── POVU CONNECT phone sign-in (M54.S02.T001): same rules as partners (portal_self.otp_start/otp_verify), sub = s-<sp user id> ──
+
+def connect_localpart(user_id) -> str:
+    return f"s-{uuid.UUID(str(user_id)).hex}"
+
+
+async def _supplier_by_phone(db: AsyncSession, e164: str) -> Optional[SPUser]:
+    from app.models.supplier_portal import SPAccount, SPAccountStatus
+    rows = (await db.execute(select(SPUser).join(SPAccount, SPAccount.id == SPUser.account_id)
+                             .where(SPUser.phone_e164 == e164, SPUser.is_active.is_(True),
+                                    SPAccount.portal_status == SPAccountStatus.ACTIVE))).scalars().all()
+    return rows[0] if len(rows) == 1 else None   # two contacts on one number: nobody
+
+
+@public.post("/connect/otp/start", status_code=202)
+async def connect_otp_start(body: PhoneIn, request: Request, background: BackgroundTasks, db: AsyncSession = Depends(get_db)):
+    return await otp_start(db, body, request, background, _supplier_by_phone)
+
+
+@public.post("/connect/otp/verify")
+async def connect_otp_verify(body: PhoneCodeIn, request: Request, db: AsyncSession = Depends(get_db)):
+    async def logged(user):
+        await svc._log(db, user.account_id, SPActivityType.LOGIN, user_id=user.id, ip=request.client.host if request.client else None)
+    return await otp_verify(db, body, request, _supplier_by_phone, connect_localpart, logged)
 
 
 @public.post("/auth/activate")

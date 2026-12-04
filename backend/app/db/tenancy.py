@@ -94,7 +94,7 @@ RESOLVER_KEYS = (
     ("social_channels", "external_id"), ("integration_mpesa_transactions", "checkout_request_id"),
     ("van_mpesa_payments", "checkout_request_id"), ("mpesa_transactions", "mpesa_request_id"),
     ("whatsapp_configs", "webhook_verify_token"), ("whatsapp_configs", "business_phone_id"), ("call_logs", "provider_session_id"),
-    ("portal_users", "email"), ("portal_users", "id"), ("portal_users", "phone_e164"), ("sp_users", "email"), ("sp_users", "id"), ("iot_devices", "device_code"),
+    ("portal_users", "email"), ("portal_users", "id"), ("portal_users", "phone_e164"), ("sp_users", "email"), ("sp_users", "id"), ("sp_users", "phone_e164"), ("iot_devices", "device_code"),
     ("ecosystem_artifacts", "id"),   # M57.S03.T007 signed artifact download
 )
 

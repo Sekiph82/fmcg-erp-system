@@ -206,3 +206,41 @@ async def test_sms_failure_and_code_caps_reveal_nothing(world, monkeypatch):
         codes = [(await c.post(f"{API}/start", json={"phone": number})).status_code for _ in range(6)]
         assert 429 in codes and codes.index(429) <= 5, codes                                    # capped per number, any address
     assert [x for x in (sent or [])] == []                                                      # (SMS was down throughout)
+
+
+@DB
+@pytest.mark.asyncio
+async def test_supplier_contact_phone_sign_in(world):   # M54.S02.T001: supplier portal contacts sign in the same way, as s-<id>
+    from app.db.session import AsyncSessionLocal
+    from app.models.supplier_portal import SPAccount, SPAccountStatus, SPActivityLog, SPActivityType, SPUser, SPUserRole
+    from app.models.master import Supplier
+    from sqlalchemy import select
+    c, phones, ids, sent = world
+    s = uuid.uuid4().hex[:8]
+    tel, held = "07" + "".join(str(secrets.randbelow(10)) for _ in range(8)), "07" + "".join(str(secrets.randbelow(10)) for _ in range(8))
+    async with AsyncSessionLocal() as db:
+        sups = [Supplier(code=f"SUP-{k}-{s}", name=f"POVU {k} supplier {s}") for k in ("pack", "resin")]
+        db.add_all(sups)
+        await db.flush()
+        ok = SPAccount(supplier_id=sups[0].id, portal_status=SPAccountStatus.ACTIVE)
+        hold = SPAccount(supplier_id=sups[1].id, portal_status=SPAccountStatus.SUSPENDED)
+        db.add_all([ok, hold])
+        await db.flush()
+        juma = SPUser(account_id=ok.id, full_name=f"Juma Supplier {s}", email=f"juma-{s}@povu-demo.example.com", phone=tel,
+                      role_type=SPUserRole.OWNER)
+        db.add_all([juma, SPUser(account_id=hold.id, full_name="On hold", email=f"hold-{s}@povu-demo.example.com", phone=held,
+                                 role_type=SPUserRole.OWNER)])
+        await db.commit()
+    sup = "/api/v1/supplier-self/connect/otp"
+    assert (await c.post(f"{sup}/start", json={"phone": held})).status_code == 202 and sent == []   # suspended supplier: nothing
+    assert (await c.post(f"{API}/start", json={"phone": tel})).status_code == 202 and sent == []    # not a partner number
+    assert (await c.post(f"{sup}/start", json={"phone": tel})).status_code == 202 and len(sent) == 1
+    assert (await c.post(f"{API}/verify", json={"phone": tel, "code": sent[0][1]})).status_code == 401  # partner route: no
+    ok = await c.post(f"{sup}/verify", json={"phone": tel, "code": sent[0][1]})
+    assert ok.status_code == 200, ok.text
+    claims = jwt.decode(ok.json()["login_token"], SECRET, algorithms=["HS256"], audience="povu-connect", issuer="povu-erp")
+    assert claims["sub"] == f"s-{juma.id.hex}" and ok.json()["display_name"] == f"Juma Supplier {s}"
+    assert (await c.post(f"{sup}/verify", json={"phone": tel, "code": sent[0][1]})).status_code == 401   # used once
+    async with AsyncSessionLocal() as db:
+        assert (await db.execute(select(SPActivityLog).where(SPActivityLog.user_id == juma.id,
+                                                             SPActivityLog.activity_type == SPActivityType.LOGIN))).scalars().first()

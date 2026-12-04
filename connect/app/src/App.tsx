@@ -27,6 +27,8 @@ const TABS: { id: Tab; icon: typeof ChatIcon; label: Key }[] = [
 // Customers/distributors sign in by phone as @p-<portal user id>: their orders live in the POVU partner portal, not the staff ERP,
 // and staff-only screens (ERP alerts) are not offered to them. The ERP still enforces access on every page.
 const isPartner = (userId: string | null) => /^@p-[0-9a-f]{32}:/.test(userId ?? "");
+// Supplier contacts sign in by phone as @s-<supplier portal user id> (M54.S02.T001): chats only; POs stay in the supplier portal.
+const isSupplier = (userId: string | null) => /^@s-[0-9a-f]{32}:/.test(userId ?? "");
 
 function ErpPanel({ text, path, open = "erp.open" }: { text: Key; path: string; open?: Key }) {
   return <section className="panel"><p>{t(text)}</p><a className="erp-link" href={ERP + path} target="_blank" rel="noopener">{t(open)}</a></section>;
@@ -64,7 +66,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
   const partner = isPartner(c.getUserId());
-  const tabs = partner ? TABS.filter((x) => x.id !== "alerts") : TABS;
+  const tabs = partner ? TABS.filter((x) => x.id !== "alerts") : isSupplier(c.getUserId()) ? TABS.filter((x) => x.id !== "alerts" && x.id !== "orders") : TABS;
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
   if (newChat) return <NewChat onOpen={(id) => { setNewChat(false); setRoomId(id); }} onClose={() => setNewChat(false)} />;

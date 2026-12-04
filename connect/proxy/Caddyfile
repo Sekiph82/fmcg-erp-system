@@ -19,8 +19,9 @@ http://localhost:8448 {
 	handle /_matrix/* {
 		reverse_proxy synapse:8008
 	}
-	# Partner phone sign-in (M53.S01.T003): only the ERP's two OTP routes, same origin for the app (no CORS); the ERP rate-limits
-	handle /erp-api/api/v1/portal-self/connect/otp/* {
+	# Partner phone sign-in (M53.S01.T003; supplier contacts M54.S02.T001): only the ERP's OTP routes, same origin for the app (no CORS); the ERP rate-limits
+	@erpotp path /erp-api/api/v1/portal-self/connect/otp/* /erp-api/api/v1/supplier-self/connect/otp/*
+	handle @erpotp {
 		uri strip_prefix /erp-api
 		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
 	}

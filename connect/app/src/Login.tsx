@@ -18,6 +18,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
   const [sent, setSent] = useState(false);
+  const [supplier, setSupplier] = useState(false);
 
   const run = (f: () => Promise<void>, wrong: Key) => async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,16 +32,17 @@ export default function Login({ onDone }: { onDone: () => void }) {
     <main className="login">
       {logo}
       {!sent ? (
-        <form onSubmit={run(async () => { await phoneStart(phone.trim()); setSent(true); }, "login.code_wrong")} className="login-form">
+        <form onSubmit={run(async () => { await phoneStart(phone.trim(), supplier); setSent(true); }, "login.code_wrong")} className="login-form">
           <label>{t("login.phone_number")}
             <input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required
               pattern="[+]?[0-9 ()\-]{9,20}" />
           </label>
+          <label className="check"><input type="checkbox" checked={supplier} onChange={(e) => setSupplier(e.target.checked)} /> {t("login.supplier")}</label>
           {err && <p role="alert" className="error">{err}</p>}
           <Button kind="primary" size="lg" type="submit" disabled={busy}>{t("login.send_code")}</Button>
         </form>
       ) : (
-        <form onSubmit={run(async () => { await phoneLogin(phone.trim(), code.trim()); onDone(); }, "login.code_wrong")} className="login-form">
+        <form onSubmit={run(async () => { await phoneLogin(phone.trim(), code.trim(), supplier); onDone(); }, "login.code_wrong")} className="login-form">
           <p>{t("login.code_sent")}</p>
           <label>{t("login.code")}
             <input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} required

@@ -3,11 +3,12 @@ import uuid
 import enum
 from sqlalchemy import (
     Column, String, Integer, Numeric, Boolean, Text, Date, DateTime,
-    ForeignKey, Enum, UniqueConstraint, JSON,
+    ForeignKey, Enum, UniqueConstraint, JSON, Computed,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from app.db.base import Base, TimestampMixin
+from app.models.portal import PHONE_E164_SQL
 
 
 # ── Enums ─────────────────────────────────────────────────────────────────────
@@ -150,6 +151,12 @@ class SPUser(Base, TimestampMixin):
     notes              = Column(Text, nullable=True)
     invitation_token   = Column(String(64), nullable=True, index=True)   # SHA-256 of the one-time set-password token
     token_expires_at   = Column(DateTime(timezone=True), nullable=True)
+    # M54.S02.T001 phone OTP sign-in to POVU CONNECT (migration 20261231_0129), same rule as portal_users
+    phone_e164             = Column(String(20), Computed(PHONE_E164_SQL, persisted=True))
+    connect_otp_hash       = Column(String(64))
+    connect_otp_expires_at = Column(DateTime(timezone=True))
+    connect_otp_attempts   = Column(Integer, nullable=False, default=0, server_default="0")
+    connect_deprovisioned_at = Column(DateTime(timezone=True))
 
     account            = relationship("SPAccount", back_populates="users")
     activity_logs      = relationship("SPActivityLog", back_populates="user")

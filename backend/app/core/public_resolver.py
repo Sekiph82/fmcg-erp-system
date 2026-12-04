@@ -154,6 +154,8 @@ def _e164(v: str) -> str:
 
 rule(r"^/portal-self/connect/otp/", _body("portal_users", "phone_e164", ("phone",), transform=_e164),
      "POVU CONNECT phone sign-in: the partner's phone (unique across companies, else closed)")
+rule(r"^/supplier-self/connect/otp/", _body("sp_users", "phone_e164", ("phone",), transform=_e164),
+     "POVU CONNECT phone sign-in: the supplier contact's phone (unique across companies, else closed)")
 rule(r"^/supplier-self/auth/", _body("sp_users", "email", ("email", "username", "login"), transform=lambda v: v.strip().lower()),
      "supplier sign-in: the person's e-mail (unique across companies)")
 

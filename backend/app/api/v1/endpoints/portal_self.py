@@ -245,6 +245,11 @@ async def _send_code(to: str, code: str) -> None:
 
 @public.post("/connect/otp/start", status_code=202)
 async def connect_otp_start(body: PhoneIn, request: Request, background: BackgroundTasks, db: AsyncSession = Depends(get_db)):
+    return await otp_start(db, body, request, background, _partner_by_phone)
+
+
+async def otp_start(db: AsyncSession, body: PhoneIn, request: Request, background: BackgroundTasks, lookup):
+    """Shared by partners (portal users) and supplier contacts (M54.S02.T001): lookup(db, e164) -> the one person or None."""
     from app.core.login_limiter import check_login_allowed, record_login_failure
 
     if not settings.CONNECT_JWT_SECRET:
@@ -255,7 +260,7 @@ async def connect_otp_start(body: PhoneIn, request: Request, background: Backgro
     await check_login_allowed(number)       # counted for unknown numbers too, so a 429 says nothing about registration
     await record_login_failure(key)         # every request counts: a few codes per number and address per window
     await record_login_failure(number)
-    user = await _partner_by_phone(db, e164)
+    user = await lookup(db, e164)
     if user is not None:
         code = f"{secrets.randbelow(10 ** 6):06d}"
         user.connect_otp_hash, user.connect_otp_attempts = _otp_mac(user.id, code), 0
@@ -267,6 +272,12 @@ async def connect_otp_start(body: PhoneIn, request: Request, background: Backgro
 
 @public.post("/connect/otp/verify")
 async def connect_otp_verify(body: PhoneCodeIn, request: Request, db: AsyncSession = Depends(get_db)):
+    async def logged(user):
+        await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.LOGIN, notes="POVU CONNECT phone sign-in")
+    return await otp_verify(db, body, request, _partner_by_phone, connect_localpart, logged)
+
+
+async def otp_verify(db: AsyncSession, body: PhoneCodeIn, request: Request, lookup, localpart, on_login) -> dict:
     import jwt
 
     from app.core.login_limiter import clear_login_failures, record_login_failure
@@ -275,7 +286,7 @@ async def connect_otp_verify(body: PhoneCodeIn, request: Request, db: AsyncSessi
         raise HTTPException(503, "Phone sign-in is not set up yet.")
     e164 = phone_e164(body.phone)
     key = await ext.login_guard("connect-otp", e164, request)
-    user = await _partner_by_phone(db, e164)
+    user = await lookup(db, e164)
     now = datetime.now(timezone.utc)
     live = (user is not None and user.connect_otp_hash and user.connect_otp_expires_at and user.connect_otp_expires_at > now
             and user.connect_otp_attempts < OTP_TRIES)
@@ -286,11 +297,11 @@ async def connect_otp_verify(body: PhoneCodeIn, request: Request, db: AsyncSessi
         await record_login_failure(key)
         raise HTTPException(401, "The code is wrong or has expired. Ask for a new code.")
     user.connect_otp_hash = user.connect_otp_expires_at = None   # used once
-    user.last_login_at = datetime.utcnow()
-    await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.LOGIN, notes="POVU CONNECT phone sign-in")
+    user.last_login_at = datetime.utcnow()   # naive: portal_users.last_login_at is timestamp without time zone
+    await on_login(user)
     await db.commit()
     clear_login_failures(key)
-    token = jwt.encode({"sub": connect_localpart(user.id), "iss": settings.CONNECT_JWT_ISSUER, "aud": settings.CONNECT_JWT_AUDIENCE,
+    token = jwt.encode({"sub": localpart(user.id), "iss": settings.CONNECT_JWT_ISSUER, "aud": settings.CONNECT_JWT_AUDIENCE,
                         "iat": now, "exp": now + timedelta(seconds=120), "jti": str(uuid.uuid4())},
                        settings.CONNECT_JWT_SECRET, algorithm="HS256")
     return {"login_token": token, "display_name": user.full_name}
