@@ -244,7 +244,7 @@ async def retry_pending(db: AsyncSession, client=None) -> dict:
 
 
 async def run_push_retry(interval: float = 60) -> None:
-    """Background loop (app.worker): retry failed pushes and release held ones after quiet hours."""
+    """Background loop (app.worker): retry failed pushes, release held ones after quiet hours, retry failed CONNECT notices."""
     from app.db.session import AsyncSessionLocal
     while True:
         try:
@@ -252,6 +252,13 @@ async def run_push_retry(interval: float = 60) -> None:
                 c = await retry_pending(db)
             if c["sent"] or c["failed"] or c["removed"]:
                 log.info("web push retry pass: %s", c)
+            from app.core.tenant_context import each_company
+            from app.services import connect_notify
+            async for cid in each_company():   # connect_notices and nc_notifications are company rows
+                async with AsyncSessionLocal() as db:
+                    n = await connect_notify.retry_pending(db)
+                if n["sent"] or n["failed"]:
+                    log.info("CONNECT notice retry pass for company %s: %s", cid, n)
         except asyncio.CancelledError:
             raise
         except Exception:
@@ -315,3 +322,9 @@ async def _deliver(items: list[dict]) -> None:
                 await send_to_users(db, [item["user_id"]], item)
     except Exception:
         log.warning("web push delivery failed", exc_info=True)
+    try:   # M54.S01.T001: the same notifications as POVU CONNECT notices (idle until CONNECT is configured)
+        from app.services import connect_notify
+        async with AsyncSessionLocal() as db:
+            await connect_notify.deliver(db, [uuid.UUID(i["tag"]) for i in items])
+    except Exception:
+        log.warning("CONNECT notice delivery failed", exc_info=True)

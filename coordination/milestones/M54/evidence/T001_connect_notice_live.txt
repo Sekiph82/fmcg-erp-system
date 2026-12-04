@@ -1,0 +1,7 @@
+M54.S01.T001 ERP notification -> POVU CONNECT notice, live local Synapse v1.166 (connect.povu-demo.test), disposable ERP DB from m52_tmpl, 2026-12-04
+Script: connect/scripts/erp_notice_live_check.py (synthetic user linked to @povu-test-buyer via its IdP subject; room purged, session logged out after)
+PASS ERP notification sent to the person's CONNECT account
+PASS a second delivery of the same notification posts nothing
+PASS the person is invited to the private alerts chat
+PASS the person reads exactly one ERP notice with the order and a link to the ERP
+ALL PASS

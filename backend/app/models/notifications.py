@@ -1,6 +1,6 @@
 from __future__ import annotations
 import uuid
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from enum import Enum as PyEnum
 from sqlalchemy import (
     Column, String, Boolean, DateTime, Date,
@@ -145,3 +145,18 @@ class NCNotifAIRecommendation(Base):
     actioned_by = Column(String(200), nullable=True)
     actioned_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class ConnectNotice(Base):
+    """M54.S01.T001: the POVU CONNECT (Matrix) notice of one ERP notification (connect_notify). Tenant table (company_id by
+    migration 20261231_0123). queued -> sent (homeserver stored the event) | failed (retried) | no_account (no CONNECT account)."""
+    __tablename__ = "connect_notices"
+
+    notification_id = Column(UUID(as_uuid=True), primary_key=True)
+    status = Column(String(20), nullable=False, default="queued")
+    room_id = Column(String(255), nullable=True)
+    event_id = Column(String(255), nullable=True)
+    attempts = Column(Integer, nullable=False, default=0)
+    error = Column(String(200), nullable=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    updated_at = Column(DateTime(timezone=True), nullable=True)
