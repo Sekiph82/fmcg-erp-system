@@ -87,3 +87,20 @@ class WebPushDelivery(Base):
     error = Column(String(200), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: __import__("datetime").datetime.now(__import__("datetime").timezone.utc))
     updated_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class ConnectPushSubscription(Base):
+    """M54.S01.T001: browser push subscription of one POVU CONNECT app (staff or partner Matrix account). Synapse's pusher calls the
+    ERP push gateway (/public/matrix-push/_matrix/push/v1/notify) with the pusher data, which carries a per-subscription token
+    (only its SHA-256 is kept here); the gateway then sends a generic Web Push with the ERP VAPID key."""
+    __tablename__ = "connect_push_subscriptions"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    matrix_user_id = Column(String(255), nullable=False, index=True)
+    endpoint = Column(String(1000), nullable=False, unique=True)
+    p256dh = Column(String(200), nullable=False)
+    auth = Column(String(100), nullable=False)
+    token_hash = Column(String(64), nullable=False)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: __import__("datetime").datetime.now(__import__("datetime").timezone.utc))
+    last_sent_at = Column(DateTime(timezone=True), nullable=True)
+    last_status = Column(String(40), nullable=True)

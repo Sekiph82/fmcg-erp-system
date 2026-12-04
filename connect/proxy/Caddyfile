@@ -24,6 +24,13 @@ http://localhost:8448 {
 		uri strip_prefix /erp-api
 		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
 	}
+	# Phone notifications (M54.S01.T001): the app registers its browser push subscription with the ERP push gateway (Matrix token checked
+	# by the ERP with Synapse). The gateway's notify route is called by Synapse directly, not through this proxy.
+	@erppush path /erp-api/api/v1/public/matrix-push/public-key /erp-api/api/v1/public/matrix-push/register /erp-api/api/v1/public/matrix-push/unregister
+	handle @erppush {
+		uri strip_prefix /erp-api
+		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
+	}
 	handle /_synapse/client/* {
 		reverse_proxy synapse:8008
 	}

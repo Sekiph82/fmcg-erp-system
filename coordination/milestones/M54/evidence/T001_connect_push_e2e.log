@@ -1,0 +1,10 @@
+PASS CONNECT service worker registered
+PASS ERP VAPID key reachable from the app origin
+PASS ERP accepts the subscription with the person's Matrix session
+PASS ERP refuses a registration without a Matrix session
+PASS Synapse accepts the pusher to the ERP gateway
+PASS Synapse -> ERP gateway -> push service: one encrypted push with a VAPID signature
+PASS push text is generic: no message, sender or room name
+PASS push links to the room
+PASS service worker shows it while the app page was closed
+ALL PASS

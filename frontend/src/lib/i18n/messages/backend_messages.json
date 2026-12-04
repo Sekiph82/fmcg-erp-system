@@ -3622,7 +3622,9 @@
   "This number belongs to another active portal user.": "This number belongs to another active portal user.",
   "Team chat has moved to POVU CONNECT; this history stays readable here.": "Team chat has moved to POVU CONNECT; this history stays readable here.",
   "Unknown time zone.": "Unknown time zone.",
-  "Set both the start and the end of quiet hours, or neither.": "Set both the start and the end of quiet hours, or neither."
+  "Set both the start and the end of quiet hours, or neither.": "Set both the start and the end of quiet hours, or neither.",
+  "Sign in to POVU CONNECT first.": "Sign in to POVU CONNECT first.",
+  "Not a Matrix push notification.": "Not a Matrix push notification."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7247,7 +7249,9 @@
   "This number belongs to another active portal user.": "Namba hii ni ya mtumiaji mwingine hai wa portal.",
   "Team chat has moved to POVU CONNECT; this history stays readable here.": "Gumzo la timu limehamia POVU CONNECT; historia hii inabaki ikisomeka hapa.",
   "Unknown time zone.": "Saa za eneo hazijulikani.",
-  "Set both the start and the end of quiet hours, or neither.": "Weka mwanzo na mwisho wa saa za utulivu, au usiweke kimoja."
+  "Set both the start and the end of quiet hours, or neither.": "Weka mwanzo na mwisho wa saa za utulivu, au usiweke kimoja.",
+  "Sign in to POVU CONNECT first.": "Ingia kwenye POVU CONNECT kwanza.",
+  "Not a Matrix push notification.": "Si arifa ya Matrix push."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10872,6 +10876,8 @@
   "This number belongs to another active portal user.": "Bu numara başka bir aktif portal kullanıcısına ait.",
   "Team chat has moved to POVU CONNECT; this history stays readable here.": "Ekip sohbeti POVU CONNECT'e taşındı; bu geçmiş burada okunabilir kalır.",
   "Unknown time zone.": "Bilinmeyen saat dilimi.",
-  "Set both the start and the end of quiet hours, or neither.": "Sessiz saatlerin hem başlangıcını hem bitişini girin ya da hiçbirini girmeyin."
+  "Set both the start and the end of quiet hours, or neither.": "Sessiz saatlerin hem başlangıcını hem bitişini girin ya da hiçbirini girmeyin.",
+  "Sign in to POVU CONNECT first.": "Önce POVU CONNECT'e giriş yapın.",
+  "Not a Matrix push notification.": "Bu bir Matrix push bildirimi değil."
  }
 }

@@ -30,7 +30,8 @@ _g("authentication and session state (login, refresh, 2FA, impersonation, SSO/SA
    "recovery_codes", "personal_access_tokens", "api_client_applications", "api_oauth_client_secrets", "dev_api_keys",
    "dev_api_key_usage_logs", "m50_saml_configs", "m50_saml_requests", "m50_saml_assertions", "m50_addin_grants")
 _g("per-user device registrations (a person's phone/browser receives pushes for every company they work in)",
-   "mobile_push_tokens", "mobile_app_sessions", "web_push_subscriptions", "web_push_settings", "web_push_deliveries")
+   "mobile_push_tokens", "mobile_app_sessions", "web_push_subscriptions", "web_push_settings", "web_push_deliveries",
+   "connect_push_subscriptions")
 _g("M57.S03.T003 Bearer authentication of desktops and service accounts: IdP subject links, registered desktops and service "
    "accounts are resolved before a company is active (a service account carries its own explicit company_id)",
    "identity_links", "identity_devices", "service_accounts")

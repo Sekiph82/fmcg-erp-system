@@ -34,7 +34,11 @@ function ErpPanel({ text, path, open = "erp.open" }: { text: Key; path: string; 
 function Home({ onSignedOut }: { onSignedOut: () => void }) {
   useLang(); useClientTick();
   const [tab, setTab] = useState<Tab>("chats");
-  const [roomId, setRoomId] = useState<string>();
+  const [roomId, setRoomId] = useState<string | undefined>(() => {   // a tapped push notification opens its room (/?room=)
+    const r = new URLSearchParams(window.location.search).get("room") ?? undefined;
+    if (r) window.history.replaceState(null, "", "/");
+    return r;
+  });
   const [newChat, setNewChat] = useState(false);
   const c = getClient();
   if (!c) return null;   // signed out: App switches to the login screen

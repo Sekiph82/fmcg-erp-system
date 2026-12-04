@@ -3,6 +3,7 @@ import { Button } from "@vector-im/compound-web";
 import { type BackupState, backupState, getClient, logout, restoreBackup, setupBackup } from "./matrix";
 import { LANG_NAMES, type Lang, getLang, setLang, t, useLang } from "./i18n";
 import { nameOf, useClientTick } from "./rooms";
+import { disablePush, enablePush, pushOn, pushSupported } from "./push";
 
 function Backup() {
   const [state, setState] = useState<BackupState>();
@@ -39,6 +40,30 @@ function Backup() {
             <Button size="md" kind="primary" type="submit" disabled={busy}>{busy ? t("backup.busy") : t("backup.restore")}</Button>
           </form>)}
       </>)}
+      {msg && <span role="status" className="muted">{msg}</span>}
+    </div>
+  );
+}
+
+function Push() {
+  const [on, setOn] = useState<boolean>();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  useEffect(() => { pushOn().then(setOn, () => setOn(false)); }, []);
+  if (!pushSupported()) return <div className="card"><h2>{t("push.title")}</h2><p className="muted">{t("push.unsupported")}</p></div>;
+  if (on === undefined) return null;
+  const flip = async () => {
+    setBusy(true); setMsg("");
+    try { if (on) { await disablePush(); setOn(false); } else { await enablePush(getLang()); setOn(true); } }
+    catch (x) { setMsg(Notification.permission === "denied" ? t("push.blocked") : t("push.failed")); console.warn(x); }
+    setBusy(false);
+  };
+  return (
+    <div className="card">
+      <h2>{t("push.title")}</h2>
+      <p className="muted">{on ? t("push.on") : t("push.off")}</p>
+      <p className="muted">{t("push.private")}</p>
+      <Button size="md" kind={on ? "secondary" : "primary"} disabled={busy} onClick={flip}>{on ? t("push.disable") : t("push.enable")}</Button>
       {msg && <span role="status" className="muted">{msg}</span>}
     </div>
   );
@@ -82,6 +107,7 @@ export default function Profile({ onSignedOut }: { onSignedOut: () => void }) {
               <Button size="md" kind="secondary" onClick={() => c.setIgnoredUsers(blocked.filter((x) => x !== u))}>{t("chat.unblock")}</Button></li>))}</ul>
         )}
       </div>
+      <Push />
       <Backup />
       <div className="card"><a href="/element/">{t("profile.security")}</a></div>
       <Button kind="secondary" destructive onClick={async () => { await logout(); onSignedOut(); }}>{t("profile.signOut")}</Button>

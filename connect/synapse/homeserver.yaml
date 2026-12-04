@@ -37,6 +37,12 @@ user_directory:
   search_all_users: false         # only people you share a room with
   prefer_local_users: true
 url_preview_enabled: false        # no server-side fetching of arbitrary URLs
+# Phone notifications (M54.S01.T001): pushers call the ERP push gateway. Synapse blocks private addresses for outbound push by
+# default; this local stack allows only the Docker host-gateway address where the ERP runs (production: only the ERP's internal
+# address). No message text, sender or room name ever goes to a push gateway.
+ip_range_whitelist: ["192.168.65.254/32", "fdc4:f303:9324::254/128"]
+push:
+  include_content: false
 enable_metrics: false
 presence:
   enabled: true

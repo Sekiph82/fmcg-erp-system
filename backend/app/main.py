@@ -4,7 +4,7 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
@@ -255,6 +255,10 @@ async def add_process_time_header(request: Request, call_next):
 
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
+# M54.S01.T001 Matrix push gateway for POVU CONNECT: Synapse requires the path /_matrix/push/v1/notify at the gateway root.
+from app.api.v1.endpoints.connect_push_public import gateway as _connect_push_gateway  # noqa: E402
+from app.core.rate_limit import limit_dep as _limit_dep  # noqa: E402
+app.include_router(_connect_push_gateway, dependencies=[Depends(_limit_dep("public:/_matrix/push", 600))])
 from app.core.route_cache import install as _install_route_cache  # M52: memoise FastAPI included-router matching (3k routes)
 _install_route_cache()
 register_handlers(app)

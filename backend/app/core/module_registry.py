@@ -630,6 +630,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="nps", route_prefix="/nps", import_path="app.api.v1.endpoints.nps", tags=('nps',)),
     EndpointRouteDefinition(key="mobile", route_prefix="/mobile", import_path="app.api.v1.endpoints.mobile", tags=('mobile',)),
     EndpointRouteDefinition(key="web_push_public", route_prefix="/public/push", import_path="app.api.v1.endpoints.web_push_public", tags=('mobile',)),  # M54.S01.T001 device receipts
+    EndpointRouteDefinition(key="connect_push_public", route_prefix="/public/matrix-push", import_path="app.api.v1.endpoints.connect_push_public", tags=('mobile',)),  # M54.S01.T001 CONNECT push gateway
     EndpointRouteDefinition(key="api_portal", route_prefix="/developer", import_path="app.api.v1.endpoints.api_portal", tags=('developer-portal',)),
     EndpointRouteDefinition(key="containers", route_prefix="/containers", import_path="app.api.v1.endpoints.containers", tags=('containers',)),
     # consumer_complaints promoted to MODULE_DEFINITIONS - see above
@@ -820,6 +821,9 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/public/visitor-verify/status", "POST"),
     ("/public/visitor-verify/revoke", "POST"),
     ("/public/push/receipt/{delivery_id}", "POST"),        # M54.S01.T001 service-worker receipt: per-push token, forward-only, same answer
+    ("/public/matrix-push/public-key", "GET"),             # M54.S01.T001 CONNECT push: VAPID public key (public by design)
+    ("/public/matrix-push/register", "POST"),              # Matrix access token checked with the homeserver (whoami)
+    ("/public/matrix-push/unregister", "POST"),
     ("/public/media-files/{token}", "GET"),                # M51.S01.T010 HMAC-signed short-lived token, DB re-check
     ("/public/media-files/member/{cms_media_id}", "POST"), # portal cookie + CMS access list
     ("/public/docs/{token}", "GET"),                       # shared sales document (M45.S01.T013): token, expiry, revocation
