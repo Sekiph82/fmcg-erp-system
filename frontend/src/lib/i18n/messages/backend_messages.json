@@ -3616,7 +3616,10 @@
   "Unknown document: the file of a brand asset must be a stored document.": "Unknown document: the file of a brand asset must be a stored document.",
   "The load optimizer answered {status_code}.": "The load optimizer answered {status_code}.",
   "The load optimizer did not answer.": "The load optimizer did not answer.",
-  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty)."
+  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).",
+  "Enter the number with its country code, e.g. +254 7XX XXX XXX.": "Enter the number with its country code, e.g. +254 7XX XXX XXX.",
+  "POVU CONNECT could not sign this person out; the number was not changed. Try again.": "POVU CONNECT could not sign this person out; the number was not changed. Try again.",
+  "This number belongs to another active portal user.": "This number belongs to another active portal user."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7235,7 +7238,10 @@
   "Unknown document: the file of a brand asset must be a stored document.": "Hati haijulikani: faili ya mali ya chapa lazima iwe hati iliyohifadhiwa.",
   "The load optimizer answered {status_code}.": "Kiboreshaji cha mizigo kimejibu {status_code}.",
   "The load optimizer did not answer.": "Kiboreshaji cha mizigo hakikujibu.",
-  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "Kiboreshaji cha mizigo hakijawekwa (LOAD_OPTIMIZER_URL ni tupu)."
+  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "Kiboreshaji cha mizigo hakijawekwa (LOAD_OPTIMIZER_URL ni tupu).",
+  "Enter the number with its country code, e.g. +254 7XX XXX XXX.": "Weka namba pamoja na msimbo wa nchi, k.m. +254 7XX XXX XXX.",
+  "POVU CONNECT could not sign this person out; the number was not changed. Try again.": "POVU CONNECT haikuweza kumtoa mtu huyu; namba haijabadilishwa. Jaribu tena.",
+  "This number belongs to another active portal user.": "Namba hii ni ya mtumiaji mwingine hai wa portal."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10854,6 +10860,9 @@
   "Unknown document: the file of a brand asset must be a stored document.": "Bilinmeyen belge: bir marka varlığının dosyası kayıtlı bir belge olmalıdır.",
   "The load optimizer answered {status_code}.": "Yük optimize edici {status_code} yanıtı verdi.",
   "The load optimizer did not answer.": "Yük optimize edici yanıt vermedi.",
-  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "Yük optimize edici kurulu değil (LOAD_OPTIMIZER_URL boş)."
+  "The load optimizer is not deployed (LOAD_OPTIMIZER_URL is empty).": "Yük optimize edici kurulu değil (LOAD_OPTIMIZER_URL boş).",
+  "Enter the number with its country code, e.g. +254 7XX XXX XXX.": "Numarayı ülke koduyla girin, ör. +254 7XX XXX XXX.",
+  "POVU CONNECT could not sign this person out; the number was not changed. Try again.": "POVU CONNECT bu kişinin oturumunu kapatamadı; numara değiştirilmedi. Tekrar deneyin.",
+  "This number belongs to another active portal user.": "Bu numara başka bir aktif portal kullanıcısına ait."
  }
 }

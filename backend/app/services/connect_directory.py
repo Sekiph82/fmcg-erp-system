@@ -72,6 +72,21 @@ async def _set_deactivated(mx: str, deactivated: bool) -> None:
     r.raise_for_status()
 
 
+async def end_partner_sessions(portal_user_id) -> int:
+    """Sign a partner (portal user) out of every CONNECT device, e.g. after staff changed their phone number; returns devices ended."""
+    from app.api.v1.endpoints.portal_self import connect_localpart
+    domain = (await _client("GET", "/account/whoami"))["user_id"].split(":", 1)[1]
+    base = f"/_synapse/admin/v2/users/{quote(f'@{connect_localpart(portal_user_id)}:{domain}', safe='')}"
+    r = await _admin("GET", base + "/devices")
+    if r.status_code == 404:   # never signed in to CONNECT
+        return 0
+    r.raise_for_status()
+    ids = [d["device_id"] for d in r.json().get("devices", [])]
+    if ids:
+        (await _admin("POST", base + "/delete_devices", {"devices": ids})).raise_for_status()
+    return len(ids)
+
+
 async def reprovision_pending(db) -> list[str]:
     """Reactivate the CONNECT accounts of ERP users who are active again; returns the Matrix IDs done in this pass."""
     from app.models.ecosystem_identity import IdentityLink

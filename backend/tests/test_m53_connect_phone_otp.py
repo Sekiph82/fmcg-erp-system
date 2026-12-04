@@ -128,3 +128,59 @@ async def test_every_resolver_key_is_in_the_compiled_allow_list():   # keys only
         assert [k for k in RESOLVER_KEYS if f"('{k[0]}', '{k[1]}')" not in src] == []
     finally:
         await engine.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_staff_phone_change_needs_step_up_and_ends_connect_sessions(world, monkeypatch):
+    from types import SimpleNamespace
+    from app.core import provider_http
+    from app.core.config import settings
+    from app.core.deps import get_current_user
+    from app.core.totp import create_stepup_token
+    from app.main import app
+    c, phones, ids, sent = world
+    staff = SimpleNamespace(id=uuid.uuid4(), username="povu-sales", email="sales@povu-demo.example.com", full_name="POVU Sales",
+                            is_superuser=False, is_active=True, access_scopes=[], roles=[SimpleNamespace(
+                                name="r", is_active=True, access_scopes=[], permissions=[
+                                    SimpleNamespace(code=p, module=p.split(".")[0], action=p.split(".")[1], is_active=True)
+                                    for p in ("sales.view", "sales.edit", "partner_portal.manage_access")])])
+    calls, down = [], []
+
+    def synapse(req: httpx.Request) -> httpx.Response:
+        calls.append((req.method, req.url.path))
+        if down:
+            return httpx.Response(500, json={})
+        if req.url.path.endswith("/account/whoami"):
+            return httpx.Response(200, json={"user_id": "@povu-erp-connector:connect.povu-demo.test"})
+        if req.url.path.endswith("/devices"):
+            return httpx.Response(200, json={"devices": [{"device_id": "PHONE1"}, {"device_id": "TAB2"}]})
+        if req.url.path.endswith("/delete_devices"):
+            return httpx.Response(200, json={})
+        return httpx.Response(400)
+    monkeypatch.setattr(settings, "CONNECT_ADMIN_URL", "http://127.0.0.1:8009")
+    monkeypatch.setattr(settings, "CONNECT_ADMIN_TOKEN", "test-admin-token")
+    provider_http.set_test_transport(httpx.MockTransport(synapse))
+    app.dependency_overrides[get_current_user] = lambda: staff
+    url = f"/api/v1/portal/users/{ids['amina']}/phone"
+    step = {"X-Step-Up-Token": create_stepup_token(str(staff.id), "portal_user.change_phone")}
+    new = "07" + "".join(str(secrets.randbelow(10)) for _ in range(8))
+    try:
+        await c.post(f"{API}/start", json={"phone": phones["amina"]})              # a code is pending on the old number
+        assert (await c.post(url, json={"phone": new})).status_code == 401          # no fresh second factor
+        assert (await c.post(url, json={"phone": phones["shared"]}, headers=step)).status_code == 409
+        down.append(1)                                                               # CONNECT down: nothing changes
+        assert (await c.post(url, json={"phone": new}, headers=step)).status_code == 502
+        down.clear()
+        r = await c.post(url, json={"phone": new}, headers=step)
+        assert r.status_code == 200, r.text
+        assert ("POST", f"/_synapse/admin/v2/users/@p-{ids['amina'].hex}:connect.povu-demo.test/delete_devices") in [
+            (m, p.replace("%40", "@").replace("%3A", ":")) for m, p in calls]
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
+        provider_http.set_test_transport(None)
+    assert (await c.post(f"{API}/verify", json={"phone": new, "code": sent[0][1]})).status_code == 401   # old pending code voided
+    n = len(sent)
+    await c.post(f"{API}/start", json={"phone": phones["amina"]})                    # old number: nothing
+    await c.post(f"{API}/start", json={"phone": new})
+    assert len(sent) == n + 1 and sent[-1][0] == "+254" + new[1:]

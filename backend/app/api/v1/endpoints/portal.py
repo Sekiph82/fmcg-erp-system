@@ -2,6 +2,7 @@ from __future__ import annotations
 from typing import List, Optional
 from datetime import date
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.access_control import has_permission
@@ -206,6 +207,50 @@ async def password_link(user_id: str, db: AsyncSession = Depends(get_db), staff=
     await db.commit()
     await db.refresh(user)
     return _with_link(user, token)
+
+
+class PhoneChange(BaseModel):
+    phone: str = Field(min_length=9, max_length=20)
+
+
+@router.post("/users/{user_id}/phone", response_model=PortalUserRead)
+async def change_phone(user_id: str, body: PhoneChange, request: Request, db: AsyncSession = Depends(get_db),
+                       staff=Depends(_manage_access)):
+    """Change a partner's phone (their CONNECT sign-in number): fresh second factor, pending codes voided, CONNECT devices signed out,
+    a number already on another active portal user refused (no shared/recycled-number takeover). The number is not written to the log."""
+    import httpx
+    import uuid as _uuid
+
+    from sqlalchemy import select
+
+    from app.models.portal import PortalUser, phone_e164
+    from app.services import connect_directory
+    from app.services.ecosystem_identity import require_step_up
+
+    require_step_up(request, staff, "portal_user.change_phone")
+    user = await db.get(PortalUser, _uuid.UUID(user_id))
+    if user is None:
+        raise HTTPException(404, "Portal user not found")
+    e164 = phone_e164(body.phone)
+    if not 11 <= len(e164) <= 15:
+        raise HTTPException(422, "Enter the number with its country code, e.g. +254 7XX XXX XXX.")
+    clash = (await db.execute(select(PortalUser.id).where(PortalUser.phone_e164 == e164, PortalUser.id != user.id,
+                                                          PortalUser.is_active.is_(True)).limit(1))).first()
+    if clash:
+        raise HTTPException(409, "This number belongs to another active portal user.")
+    user.phone = body.phone.strip()
+    user.connect_otp_hash = user.connect_otp_expires_at = None
+    user.connect_otp_attempts = 0
+    if connect_directory.configured():
+        try:
+            await connect_directory.end_partner_sessions(user.id)
+        except httpx.HTTPError:
+            raise HTTPException(502, "POVU CONNECT could not sign this person out; the number was not changed. Try again.")
+    await svc._log_activity(db, str(user.id), str(user.portal_account_id), svc.PortalActivityType.OTHER,
+                            notes=f"Phone number changed by {staff.username}; CONNECT sessions ended")
+    await db.commit()
+    await db.refresh(user)
+    return user
 
 
 @router.post("/users/{user_id}/deactivate", response_model=PortalUserRead, dependencies=[Depends(_manage_access)])
