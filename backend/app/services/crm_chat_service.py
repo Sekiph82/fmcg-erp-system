@@ -118,6 +118,7 @@ async def visitor_says(db: AsyncSession, sess: CRMChatSession, body: str, *, ema
         answer = reply.text
         if reply.handoff:
             sess.status = "WAITING"
+            await _route_to_rep(db, sess, body)
             if not sess.consent_given:
                 answer += " Leave your e-mail if you would like a reply by e-mail too."
         out.append(CRMChatMessage(session_id=sess.id, sender="BOT", body=answer, created_at=now + timedelta(milliseconds=1)))
@@ -125,6 +126,31 @@ async def visitor_says(db: AsyncSession, sess: CRMChatSession, body: str, *, ema
     db.add_all(out)
     await db.flush()
     return out
+
+
+async def _route_to_rep(db: AsyncSession, sess: CRMChatSession, body: str) -> None:
+    """M54.S01.T003: a signed-in partner's chat handed to a person goes to the sales rep of the customer's route (if that rep
+    has an active ERP login), who is told in the ERP (and so in POVU CONNECT); otherwise it waits in the CRM inbox for anyone."""
+    from app.models.field_sales import SalesRep, SalesRoute
+    from app.models.notifications import Notification, NotificationChannel, NotificationStatus, NotificationType
+    from app.models.sales import Customer
+    from app.models.user import User
+    from app.services.notification_policy_service import should_notify
+    if sess.assignee_id or not sess.portal_account_id:
+        return
+    from app.services.service_agent import _portal_customer
+    cid = await _portal_customer(db, sess)
+    cust = await db.get(Customer, cid) if cid else None
+    rep = (await db.execute(select(User.id).join(SalesRep, SalesRep.user_id == User.id).join(SalesRoute, SalesRoute.assigned_rep_id == SalesRep.id)
+                            .where(SalesRoute.id == cust.route_id, User.is_active.is_(True)))).scalar_one_or_none() if cust and cust.route_id else None
+    if rep is None:
+        return
+    sess.assignee_id = rep
+    if await should_notify(db, str(rep), NotificationType.TASK_ASSIGNED, NotificationChannel.IN_APP):
+        db.add(Notification(user_id=str(rep), title=f"Chat from {cust.name} needs you",
+                            message=f"{cust.name} asked for a person in the POVU Assistant chat: \"{body[:200]}\". Reply from the CRM inbox.",
+                            notification_type=NotificationType.TASK_ASSIGNED, reference_type="crm_chat", reference_id=str(sess.id),
+                            module="crm", status=NotificationStatus.SENT, sent_at=_now().replace(tzinfo=None)))
 
 
 async def agent_says(db: AsyncSession, sess: CRMChatSession, body: str, agent_id) -> CRMChatMessage:

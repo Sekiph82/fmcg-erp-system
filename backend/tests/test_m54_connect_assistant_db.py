@@ -57,7 +57,18 @@ async def test_connect_assistant(monkeypatch, tmp_path):
     async with AsyncSessionLocal() as db:
         await db.execute(ConnectSyncState.__table__.delete())   # this test owns the worker position and the assistant chats
         await db.execute(ConnectAssistantRoom.__table__.delete())
-        duka = Customer(code=f"DUKA-{s}", name=f"Duka Bora {s}", channel=CustomerChannel.RETAIL, currency="KES")
+        from app.models.field_sales import SalesRep, SalesRoute
+        from app.models.user import User
+        rep_user = User(email=f"baraka-{s}@povu.example", username=f"baraka{s}", full_name="Baraka Mwangi", hashed_password="x")
+        db.add(rep_user)
+        await db.flush()
+        rep = SalesRep(code=f"REP-{s}", name="Baraka Mwangi", user_id=rep_user.id)
+        db.add(rep)
+        await db.flush()
+        route = SalesRoute(code=f"RT-{s}", name=f"Kibera {s}", assigned_rep_id=rep.id)
+        db.add(route)
+        await db.flush()
+        duka = Customer(code=f"DUKA-{s}", name=f"Duka Bora {s}", channel=CustomerChannel.RETAIL, currency="KES", route_id=route.id)
         other = Customer(code=f"MAMA-{s}", name=f"Mama Mboga {s}", channel=CustomerChannel.RETAIL, currency="KES")
         db.add_all([duka, other])
         await db.flush()
@@ -72,7 +83,7 @@ async def test_connect_assistant(monkeypatch, tmp_path):
                     SalesOrder(order_no=f"WEB-X{s}", customer_id=other.id, order_date=date.today(), currency="KES",
                                requested_delivery_date=date.today() + timedelta(days=1), status=SOStatus.CONFIRMED)])
         await db.commit()
-        uid, duka_id = user.id, duka.id
+        uid, duka_id, rep_uid = user.id, duka.id, rep_user.id
     mx = f"@p-{uid.hex}:connect.povu-demo.test"
 
     async def who(authorization):
@@ -181,6 +192,11 @@ async def test_connect_assistant(monkeypatch, tmp_path):
         row = await db.get(ConnectAssistantRoom, room)
         sess = await db.get(CRMChatSession, row.crm_session_id)
         assert sess.status == "WAITING" and sess.portal_account_id is not None
+        # handed to the customer's route sales rep, who is told in the ERP
+        from app.models.notifications import Notification
+        assert sess.assignee_id == rep_uid
+        note = (await db.execute(select(Notification).where(Notification.user_id == str(rep_uid)))).scalar_one()
+        assert note.reference_id == str(sess.id) and f"Duka Bora {s}" in note.title
         msg = await chat.agent_says(db, sess, "Habari Amina, nitakusaidia sasa.", None)
         await db.commit()
         await ca.forward_agent_reply(db, sess, msg, "Baraka Mwangi")
