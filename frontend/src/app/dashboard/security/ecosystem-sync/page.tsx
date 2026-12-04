@@ -45,14 +45,15 @@ function summary(p: Proposal): string {
 function SyncHealth() {
   const { hasPermission } = useAuth();
   const canSeeProposals = hasPermission("products.view");   // GET /ecosystem-proposals needs products.view
+  const canSeeHealth = hasPermission("users.view");          // sync health is for administrators; deciders only need the proposals
   const [h, setH] = useState<Health | null>(null);
   const [props, setProps] = useState<Proposal[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const load = useCallback(() => {
-    apiClient.get("/api/v1/identity/sync-health").then((r) => setH(r.data)).catch((e) => setMsg(err(e)));
+    if (canSeeHealth) apiClient.get("/api/v1/identity/sync-health").then((r) => setH(r.data)).catch((e) => setMsg(err(e)));
     if (canSeeProposals) apiClient.get("/api/v1/ecosystem-proposals", { params: { status: "pending" } }).then((r) => setProps(r.data)).catch(() => setProps([]));
-  }, [canSeeProposals]);
+  }, [canSeeProposals, canSeeHealth]);
   useEffect(() => { load(); }, [load]);
   const decide = (p: Proposal, approve: boolean) =>
     apiClient.post(`/api/v1/ecosystem-proposals/${p.command_id}/decide`, { approve, note: notes[p.command_id] ?? "" })
@@ -122,5 +123,6 @@ function SyncHealth() {
 }
 
 export default function EcosystemSyncPage() {
-  return <RequirePermission permission="users.view"><SyncHealth /></RequirePermission>;
+  // products.view: a buyer with procurement.create decides FormuLab price proposals here without user-administration rights
+  return <RequirePermission permission="products.view"><SyncHealth /></RequirePermission>;
 }

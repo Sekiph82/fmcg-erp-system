@@ -24,6 +24,9 @@ ISSUER = os.environ.get("GATE_IDP_ISSUER", "http://127.0.0.1:9450").rstrip("/")
 USERS = {"m52_production_manager": "approver", "m52_procurement_officer": "buyer"}   # buyer holds procurement.create (price proposals)
 # GATE_USERS='{"<erp username>": "<login hint>"}' replaces USERS; with a real IdP, pre-fill users.<hint>.sub in GATE_IDP_CONFIG
 USERS = json.loads(os.environ["GATE_USERS"]) if os.environ.get("GATE_USERS") else USERS
+# GATE_NEW_USERS='{"<erp username>": {"roles": ["<ERP role>"], "full_name": "...", "email": "..."}}': ERP users the seed creates
+# and keeps at least these (least-privilege) roles
+NEW_USERS = json.loads(os.environ.get("GATE_NEW_USERS") or "{}")
 CROSSWALKS = [("product", "M52-DS-750", "FL-POVU-DS-750"), ("material", "M52-MAT-SLES", "FL-POVU-SLES-70"),
               ("material", "M52-MAT-LABSA", "FL-POVU-LABSA-96"), ("material", "M52-MAT-WATER", "FL-POVU-WATER"),
               ("material", "M52-MAT-NAOH50", "FL-POVU-NAOH-50"), ("material", "M52-MAT-NACL", "FL-POVU-NACL"),
@@ -89,8 +92,26 @@ async def main() -> None:
                                       created_by=owner.id))
         out["users"] = {}
         for hint, u in cfg["users"].items():
-            user = (await db.execute(select(User).where(User.username == u["erp_username"]))).scalars().one()
-            if os.environ.get("GATE_USER_EMAIL_DOMAIN"):   # ERP web SSO matches the IdP's verified e-mail <hint>@<domain>
+            user = (await db.execute(select(User).where(User.username == u["erp_username"]))).scalars().one_or_none()
+            if user is None and u["erp_username"] in NEW_USERS:   # a real person's gate account: SSO sign-in only, unusable password
+                from app.core.security import hash_password
+                spec = NEW_USERS[u["erp_username"]]
+                user = User(username=u["erp_username"], email=spec["email"], full_name=spec["full_name"],
+                            hashed_password=hash_password(secrets.token_urlsafe(32)))
+                db.add(user)
+                await db.flush()
+                db.add(UserCompanyAccess(user_id=user.id, company_id=company, is_default=True))
+            elif user is None:
+                raise SystemExit(f"ERP user {u['erp_username']} not found")
+            if u["erp_username"] in NEW_USERS:
+                user.email = NEW_USERS[u["erp_username"]]["email"]
+                have = set((await db.execute(text("SELECT r.name FROM roles r JOIN user_role ur ON ur.role_id = r.id WHERE ur.user_id = :u"),
+                                             {"u": user.id})).scalars())
+                for rn in NEW_USERS[u["erp_username"]]["roles"]:
+                    if rn not in have:
+                        await db.execute(text("INSERT INTO user_role (user_id, role_id) SELECT :u, id FROM roles WHERE name = :r"),
+                                         {"u": user.id, "r": rn})
+            elif os.environ.get("GATE_USER_EMAIL_DOMAIN"):   # ERP web SSO matches the IdP's verified e-mail <hint>@<domain>
                 user.email = f"{hint}@{os.environ['GATE_USER_EMAIL_DOMAIN']}"
             link = (await db.execute(select(IdentityLink).where(IdentityLink.issuer == ISSUER, IdentityLink.subject == u["sub"]))).scalar_one_or_none()
             if link is None:

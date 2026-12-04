@@ -3,7 +3,10 @@
 # Needs: Keycloak up and configured (connect/idp/README section), a disposable ERP database with the M52 personas, a Redis.
 #   GATE_DB_URL=postgresql+asyncpg://...:25432/idp_gate GATE_REDIS_URL=redis://...:46380/5 [GATE_PORT=8270] [PYTHON=...] \
 #     bash connect/idp/gate_erp_up.sh      (GATE_SEED_ONLY=1: re-seed without restarting anything)
-# Links: povu-test-buyer -> m52_procurement_officer, povu-test-logistics -> m52_logistics_officer (neither can approve).
+# Links: povu-test-buyer -> m52_procurement_officer, povu-test-logistics -> m52_logistics_officer (neither can approve);
+#        the owner's own Keycloak user "owner" -> ERP user povu_owner (created, roles quality_officer + procurement_officer: the human approver of PackLab
+#        releases and FormuLab price proposals; signs in through Keycloak only; the owner sets their own password and TOTP at first sign-in).
+# ERP web UI for the gate: a frontend built with NEXT_PUBLIC_API_URL=http://127.0.0.1:$PORT served on GATE_APP_URL (default :3270).
 # Service accounts formulab-server / packlab-server with the scopes of connect/idp/configure_realm.py. Prints no secret.
 # Stop: kill the uvicorn listening on GATE_PORT (Windows: taskkill /F /T /PID <pid from netstat -ano>);
 #       docker rm -f idp-gate-load-optimizer.
@@ -17,7 +20,10 @@ export GATE_IDP_ISSUER=http://localhost:8180/realms/povu
 export GATE_IDP_CONFIG=${GATE_IDP_CONFIG:-$(cd ~ && (pwd -W 2>/dev/null || pwd))/povu-gate/kc_gate_users.json}   # outside every repository
 export GATE_ERP_WEB_SECRET=$(grep '^ERP_WEB_SECRET=' "$ROOT/connect/.local/idp/.env" | cut -d= -f2-)   # not printed
 export GATE_USER_EMAIL_DOMAIN=povu-demo.example.com   # Keycloak sends <username>@povu-demo.example.com, verified
-export GATE_USERS='{"m52_procurement_officer": "povu-test-buyer", "m52_logistics_officer": "povu-test-logistics"}'
+export GATE_USERS='{"m52_procurement_officer": "povu-test-buyer", "m52_logistics_officer": "povu-test-logistics", "povu_owner": "owner"}'
+export GATE_NEW_USERS='{"povu_owner": {"roles": ["quality_officer", "procurement_officer"], "full_name": "POVU owner", "email": "povu.owner@povu-demo.example.com"}}'
+export PUBLIC_APP_URL=${GATE_APP_URL:-http://127.0.0.1:3270}
+export BACKEND_CORS_ORIGINS="[\"$PUBLIC_APP_URL\"]"
 
 # Keycloak subjects of the synthetic users -> the seed links them (the file holds only subjects, no secret)
 "$PY" -I - "$ROOT/connect/.local/idp/.env" "$GATE_IDP_CONFIG" <<'EOF'
@@ -27,10 +33,14 @@ form = urllib.parse.urlencode({"grant_type": "password", "client_id": "admin-cli
                                "username": env["KC_ADMIN_USER"], "password": env["KC_ADMIN_PASSWORD"]}).encode()
 tok = json.load(urllib.request.urlopen("http://localhost:8180/realms/master/protocol/openid-connect/token", form))["access_token"]
 users = {}
-for name in ("povu-test-buyer", "povu-test-logistics"):
-    req = urllib.request.Request("http://localhost:8180/admin/realms/povu/users?exact=true&username=" + name,
-                                 headers={"Authorization": "Bearer " + tok})
-    users[name] = {"sub": json.load(urllib.request.urlopen(req))[0]["id"]}
+H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
+for name in ("povu-test-buyer", "povu-test-logistics", "owner"):
+    u = json.load(urllib.request.urlopen(urllib.request.Request(
+        "http://localhost:8180/admin/realms/povu/users?exact=true&username=" + name, headers=H)))[0]
+    users[name] = {"sub": u["id"]}
+    if name == "owner" and u.get("email") != "povu.owner@povu-demo.example.com":   # ERP web sign-in matches this verified address
+        body = json.dumps({"email": "povu.owner@povu-demo.example.com", "emailVerified": True}).encode()
+        urllib.request.urlopen(urllib.request.Request("http://localhost:8180/admin/realms/povu/users/" + u["id"], body, H, method="PUT"))
 os.makedirs(os.path.dirname(sys.argv[2]), exist_ok=True)
 json.dump({"users": users}, open(sys.argv[2], "w"))
 EOF

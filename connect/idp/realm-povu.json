@@ -118,6 +118,8 @@
     {
       "username": "owner",
       "enabled": true,
+      "email": "povu.owner@povu-demo.example.com",
+      "emailVerified": true,
       "realmRoles": ["default-roles-povu"],
       "attributes": { "povu_role_note": ["Owner and administrator; the only real person in this realm"] },
       "credentials": [{ "type": "password", "value": "${OWNER_TEMP_PASSWORD}", "temporary": true }],

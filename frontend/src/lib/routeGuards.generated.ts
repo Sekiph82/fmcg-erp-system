@@ -287,7 +287,7 @@ export const ROUTE_GUARDS: ReadonlyArray<readonly [string, string, boolean]> = [
   ["/dashboard/secondary-sales/upload", "sales.view", false],
   ["/dashboard/security/config-sandbox", "users.view", false],
   ["/dashboard/security/ecosystem-access", "users.view", false],
-  ["/dashboard/security/ecosystem-sync", "users.view", false],
+  ["/dashboard/security/ecosystem-sync", "products.view", false],
   ["/dashboard/security/reliability", "users.view", false],
   ["/dashboard/security/sso", "users.view", false],
   ["/dashboard/security/support-access", "users.view", false],
