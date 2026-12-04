@@ -96,6 +96,9 @@ T = {
            "ticket_created": "Done: ticket {ref} is open and our team has been notified.",
            "comment_added": "Done: your note was added to ticket {ref}.",
            "cancelled": "Okay, I did not create anything.",
+           "photo_added": "Thank you, your photo was added to ticket {ref}.",
+           "photo_kept": "Thank you, I will add this photo to the ticket when you confirm it.",
+           "photo_bad": "I could not take that photo. Please send a JPEG or PNG picture up to 10 MB.",
            "nothing_pending": "There is nothing waiting for your confirmation."},
     "sw": {"refuse_money": "Siwezi kurejesha pesa, kughairi oda, kupokea malipo au kubadilisha bei. Ombi lako limepelekwa kwa timu yetu; mtu atakujibu hapa.",
            "refuse_inject": "Ninaweza kusaidia tu kuhusu bidhaa za POVU, oda na usafirishaji.",
@@ -119,6 +122,9 @@ T = {
            "ticket_created": "Tayari: tiketi {ref} imefunguliwa na timu yetu imearifiwa.",
            "comment_added": "Tayari: ujumbe wako umeongezwa kwenye tiketi {ref}.",
            "cancelled": "Sawa, sijaunda chochote.",
+           "photo_added": "Asante, picha yako imeongezwa kwenye tiketi {ref}.",
+           "photo_kept": "Asante, nitaongeza picha hii kwenye tiketi utakapoithibitisha.",
+           "photo_bad": "Sikuweza kupokea picha hiyo. Tafadhali tuma picha ya JPEG au PNG isiyozidi MB 10.",
            "nothing_pending": "Hakuna kinachosubiri uthibitisho wako."},
     "tr": {"refuse_money": "İade, iptal, ödeme veya fiyat değişikliği yapamam. Talebinizi ekibimize ilettim; bir kişi buradan yanıtlayacak.",
            "refuse_inject": "Yalnızca POVU ürünleri, siparişler ve teslimatlarla ilgili sorulara yardımcı olabilirim.",
@@ -142,6 +148,9 @@ T = {
            "ticket_created": "Tamam: {ref} talebi açıldı ve ekibimiz bilgilendirildi.",
            "comment_added": "Tamam: notunuz {ref} talebine eklendi.",
            "cancelled": "Tamam, hiçbir şey oluşturmadım.",
+           "photo_added": "Teşekkürler, fotoğrafınız {ref} talebine eklendi.",
+           "photo_kept": "Teşekkürler, talebi onayladığınızda bu fotoğrafı ekleyeceğim.",
+           "photo_bad": "Bu fotoğrafı alamadım. Lütfen 10 MB'a kadar JPEG veya PNG gönderin.",
            "nothing_pending": "Onayınızı bekleyen bir işlem yok."},
 }
 
@@ -285,7 +294,66 @@ async def execute_action(db: AsyncSession, action) -> Optional[str]:
         db.add(TicketComment(ticket_id=tk.id, body=f"[Customer, website chat] {p['subject']}"[:2000], is_internal=False))
     action.status, action.ticket_id, action.decided_at = "EXECUTED", tk.id, datetime.now(timezone.utc)
     await db.flush()
+    await _attach(db, tk.id, p.get("photos") or [])
     return tk.ticket_no
+
+
+async def _attach(db: AsyncSession, ticket_id, photos: list[dict]) -> int:
+    """Customer photos (already stored and scanned) onto a ticket, within the per-ticket file limit; extras are deleted."""
+    from app.models.helpdesk import TicketAttachment
+    from app.services.ticket_attachment_service import MAX_PER_TICKET
+    have = (await db.execute(select(func.count()).select_from(TicketAttachment).where(TicketAttachment.ticket_id == ticket_id))).scalar_one()
+    added = 0
+    for ph in photos:
+        if have + added >= MAX_PER_TICKET:
+            _drop_photos([ph])
+            continue
+        db.add(TicketAttachment(ticket_id=ticket_id, from_customer=True, customer_visible=True, created_at=datetime.now(timezone.utc), **ph))
+        added += 1
+    await db.flush()
+    return added
+
+
+def _drop_photos(photos: list[dict]) -> None:
+    from app.services.document_storage_service import get_document_storage
+    for ph in photos:
+        get_document_storage().delete(ph["storage_key"])
+
+
+async def photo_received(db: AsyncSession, sess, photo: Optional[dict], caption: str) -> Reply:
+    """A customer photo from the chat (M54.S01.T003): added to this chat's open ticket, else kept on the waiting ticket
+    proposal, else a new ticket proposal. Nothing is created until the customer confirms, as for text."""
+    from app.models.helpdesk import HelpdeskTicket, TicketStatus
+    from app.models.m50_service_agent import ServiceAgentAction
+    h = [b for s_, b in await _history(db, sess, 3) if s_ == "VISITOR"]
+    lang = language(caption) if caption else "en"
+    if lang == "en":   # a caption like "bottle cap leaking" (or none) keeps the chat's language
+        from app.models.portal import PortalAccount
+        acc = await db.get(PortalAccount, sess.portal_account_id) if getattr(sess, "portal_account_id", None) else None
+        lang = next((x for x in map(language, reversed(h)) if x != "en"),
+                    acc.preferred_language if acc is not None and acc.preferred_language in T else "en")
+    t, cust = T[lang], await _portal_customer(db, sess)
+    if not photo or cust is None:
+        _drop_photos([photo] if photo else [])
+        return Reply(t["photo_bad"] if not photo else t["sign_in"], kind="refused")
+    done = (await db.execute(select(HelpdeskTicket).join(ServiceAgentAction, ServiceAgentAction.ticket_id == HelpdeskTicket.id).where(
+        ServiceAgentAction.session_id == sess.id, ServiceAgentAction.status == "EXECUTED", HelpdeskTicket.customer_id == cust,
+        HelpdeskTicket.status != TicketStatus.CLOSED).order_by(ServiceAgentAction.decided_at.desc()).limit(1))).scalar_one_or_none()
+    if done is not None:
+        if not await _attach(db, done.id, [photo]):
+            return Reply(t["photo_bad"], kind="refused")
+        return Reply(t["photo_added"].format(ref=done.ticket_no), kind="ticket")
+    pend = await pending_action(db, sess)
+    if pend is not None and pend.kind == "TICKET_CREATE":
+        pend.payload = {**pend.payload, "photos": [*(pend.payload.get("photos") or []), photo]}
+        return Reply(t["photo_kept"], kind="proposal", action_id=str(pend.id))
+    subject = redact(caption)[:200] or "Customer photo from the POVU CONNECT chat"
+    a = ServiceAgentAction(session_id=sess.id, customer_id=cust, kind="TICKET_CREATE",
+                           payload={"subject": subject, "topic": "returns", "description": redact(caption or (h[-1] if h else subject)),
+                                    "photos": [photo]})
+    db.add(a)
+    await db.flush()
+    return Reply(t["propose_ticket"].format(subject=subject), kind="proposal", action_id=str(a.id))
 
 
 async def decide_action(db: AsyncSession, sess, action_id, confirm: bool, lang: Optional[str] = None) -> Reply:
@@ -301,6 +369,7 @@ async def decide_action(db: AsyncSession, sess, action_id, confirm: bool, lang: 
         return Reply(t["nothing_pending"], kind="refused")
     if not confirm:
         a.status, a.decided_at = "CANCELLED", datetime.now(timezone.utc)
+        _drop_photos(a.payload.get("photos") or [])
         return Reply(t["cancelled"], kind="answer")
     ref = await execute_action(db, a)
     if ref is None:

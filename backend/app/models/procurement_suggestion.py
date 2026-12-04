@@ -95,7 +95,7 @@ class SupplierItemPriceRevision(Base):
     __table_args__ = (UniqueConstraint("price_id", "revision_no", name="uq_sip_revision_no"),)
 
     id          = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, server_default=text("uuid_generate_v4()"))
-    price_id    = Column(UUID(as_uuid=True), ForeignKey("supplier_item_prices.id", ondelete="CASCADE"), nullable=False)
+    price_id    = Column(UUID(as_uuid=True), ForeignKey("supplier_item_prices.id", ondelete="CASCADE"), nullable=False, index=True)
     revision_no = Column(Integer, nullable=False)
     supplier_id = Column(UUID(as_uuid=True), nullable=False)
     material_id = Column(UUID(as_uuid=True), nullable=False)

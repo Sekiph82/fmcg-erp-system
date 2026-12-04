@@ -74,17 +74,54 @@ async def handle(row, events: list[dict]) -> int:
     for ev in events:
         content = ev.get("content") or {}
         body = content.get("body")
-        if (ev.get("type") != "m.room.message" or ev.get("sender") != row.matrix_user_id or content.get("msgtype") != "m.text"
-                or not isinstance(body, str) or not body.strip() or (content.get("m.relates_to") or {}).get("rel_type") == "m.replace"):
+        if (ev.get("type") != "m.room.message" or ev.get("sender") != row.matrix_user_id or content.get("msgtype") not in ("m.text", "m.image")
+                or not isinstance(body, str) or (content["msgtype"] == "m.text" and not body.strip())
+                or (content.get("m.relates_to") or {}).get("rel_type") == "m.replace"):
             continue
         try:
+            if content["msgtype"] == "m.image":   # the body is a caption only when a separate file name is given
+                caption = body if content.get("filename") and body != content["filename"] else ""
+                n += await _answer(row, ev, caption, photo=await _store_photo(content))
+                continue
             n += await _answer(row, ev, body)
         except Exception:   # logged and skipped: the sync position still moves on, so one bad message never stalls every
             log.exception("CONNECT assistant: message %s not answered", ev.get("event_id"))   # chat or repeats its side effects
     return n
 
 
-async def _answer(row, ev: dict, body: str) -> int:
+PHOTO_EXT = {"image/jpeg": ".jpg", "image/png": ".png"}
+
+
+async def _store_photo(content: dict) -> dict:
+    """The person's picture from the homeserver into the ERP document storage (type/content checks, malware scan);
+    {} when it cannot be taken (other type, too big, unreadable, infected)."""
+    from io import BytesIO
+    from fastapi import HTTPException, UploadFile
+    from starlette.datastructures import Headers
+    from app.services.document_storage_service import get_document_storage, scan_document
+    from app.services.ticket_attachment_service import MAX_BYTES
+    mime = ((content.get("info") or {}).get("mimetype") or "").lower()
+    url = content.get("url") or ""
+    if mime not in PHOTO_EXT or not url.startswith("mxc://"):
+        return {}
+    r = await cd._admin("GET", "/_matrix/client/v1/media/download/" + "/".join(quote(p, safe="") for p in url[6:].split("/", 1)))
+    if r.status_code != 200 or not 0 < len(r.content) <= MAX_BYTES:
+        return {}
+    storage = get_document_storage()
+    try:
+        f = await storage.store_upload(UploadFile(BytesIO(r.content), filename=f"connect-photo{PHOTO_EXT[mime]}",
+                                                  headers=Headers({"content-type": mime})), max_bytes=MAX_BYTES)
+    except HTTPException:
+        return {}
+    scan = await scan_document(storage.path_for(f.storage_key))
+    if scan.status == "INFECTED":
+        storage.delete(f.storage_key)
+        return {}
+    return {"storage_key": f.storage_key, "file_name": f.file_name, "file_size_bytes": f.file_size_bytes, "mime_type": f.mime_type,
+            "sha256": f.sha256, "scan_status": scan.status}
+
+
+async def _answer(row, ev: dict, body: str, photo: Optional[dict] = None) -> int:
     from app.core.tenant_context import company_context
     from app.db.session import AsyncSessionLocal
     from app.models.crm import CRMChatSession
@@ -103,10 +140,13 @@ async def _answer(row, ev: dict, body: str) -> int:
                 live = await db.get(ConnectAssistantRoom, row.room_id)
                 live.crm_session_id = row.crm_session_id = sess.id
             try:
-                out = await chat.visitor_says(db, sess, body.strip()[:2000])
+                out = await chat.visitor_says(db, sess, body.strip()[:2000], photo=photo)
                 replies = [m.body for m in out if m.sender == "BOT"]
             except chat.ChatRefused as e:
                 replies = [str(e)]
+                if photo:
+                    from app.services.service_agent import _drop_photos
+                    _drop_photos([photo])
             await db.commit()
     for i, text in enumerate(replies):   # the Matrix transaction id = the person's event: a replayed event is not answered twice
         await _send(row.room_id, f"povu-ai-{ev.get('event_id')}-{i}", text)

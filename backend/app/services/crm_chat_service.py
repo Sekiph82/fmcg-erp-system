@@ -89,7 +89,8 @@ async def by_token(db: AsyncSession, session_id, token: str, lock: bool = False)
 
 
 async def visitor_says(db: AsyncSession, sess: CRMChatSession, body: str, *, email: Optional[str] = None,
-                       consent: bool = False) -> list[CRMChatMessage]:
+                       consent: bool = False, photo: Optional[dict] = None) -> list[CRMChatMessage]:
+    """photo (POVU CONNECT): {} for a picture that could not be taken, else the stored file; body is its caption."""
     if sess.status == "CLOSED":
         raise ChatRefused(409, "This chat is closed. Start a new one if you need help.")
     recent = (await db.execute(select(func.count()).select_from(CRMChatMessage).where(
@@ -106,7 +107,12 @@ async def visitor_says(db: AsyncSession, sess: CRMChatSession, body: str, *, ema
     if email and consent and not sess.consent_given:
         sess.visitor_email, sess.consent_given = email.lower(), True
         await _ensure_lead(db, sess)
-    if sess.status == "BOT":   # M45.S01.T007 grounded service agent (help articles + own orders/tickets), else a person
+    if photo is not None:      # M54.S01.T003: to the chat's ticket or a ticket proposal, whoever is answering the chat
+        from app.services import service_agent
+        out[0].body = f"[photo] {body}".strip()
+        reply = await service_agent.photo_received(db, sess, photo, body)
+        out.append(CRMChatMessage(session_id=sess.id, sender="BOT", body=reply.text, created_at=now + timedelta(milliseconds=1)))
+    elif sess.status == "BOT":   # M45.S01.T007 grounded service agent (help articles + own orders/tickets), else a person
         from app.services import service_agent
         reply = await service_agent.respond(db, sess, body, HANDOFF_WORDS)
         answer = reply.text

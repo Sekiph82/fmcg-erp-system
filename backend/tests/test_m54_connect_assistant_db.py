@@ -27,7 +27,7 @@ async def _dispose():
 
 
 @pytest.mark.asyncio
-async def test_connect_assistant(monkeypatch):
+async def test_connect_assistant(monkeypatch, tmp_path):
     from sqlalchemy import func, select
     from app.api.v1.endpoints import connect_push_public as cp
     from app.core.config import settings
@@ -35,7 +35,7 @@ async def test_connect_assistant(monkeypatch):
     from app.db.session import AsyncSessionLocal
     from app.main import app
     from app.models.crm import CRMChatSession
-    from app.models.helpdesk import HelpdeskTicket
+    from app.models.helpdesk import HelpdeskTicket, TicketAttachment
     from app.models.notifications import ConnectAssistantRoom, ConnectSyncState
     from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
     from app.models.sales import Customer, CustomerChannel, SalesOrder, SOStatus
@@ -43,7 +43,15 @@ async def test_connect_assistant(monkeypatch):
 
     s = uuid.uuid4().hex[:8].upper()
     fake = FakeSynapse({})
-    monkeypatch.setattr(cd, "_admin", fake)
+    media = {}
+
+    async def admin(method, path, body=None):   # the fake homeserver also serves the person's uploaded pictures
+        if "/media/download/" in path:
+            key = path.split("/media/download/")[1]
+            return httpx.Response(200, content=media[key]) if key in media else httpx.Response(404)
+        return await fake(method, path, body)
+    monkeypatch.setattr(cd, "_admin", admin)
+    monkeypatch.setattr(settings, "DOCUMENT_STORAGE_PATH", str(tmp_path))
     monkeypatch.setattr(settings, "CONNECT_ADMIN_URL", "http://synapse.invalid")
     monkeypatch.setattr(settings, "CONNECT_ADMIN_TOKEN", "fake")
     async with AsyncSessionLocal() as db:
@@ -119,10 +127,10 @@ async def test_connect_assistant(monkeypatch):
     # M54 review: a message that fails inside the ERP is logged and skipped; the worker moves on and answers the next one
     real = chat.visitor_says
 
-    async def boom(db, sess, text):
+    async def boom(db, sess, text, **kw):
         if text == "boom":
             raise RuntimeError("synthetic failure")
-        return await real(db, sess, text)
+        return await real(db, sess, text, **kw)
     monkeypatch.setattr(chat, "visitor_says", boom)
     before = len(said())
     batches.append(batch("b1x", (mx, "$bad", "boom"), (mx, "$e3", f"hali ya oda WEB-{s} tena")))
@@ -131,15 +139,40 @@ async def test_connect_assistant(monkeypatch):
         assert (await db.get(ConnectSyncState, "assistant")).next_batch == "b1x"   # position moved past the bad message
     monkeypatch.setattr(chat, "visitor_says", real)
 
-    # ticket only after the person confirms
-    batches.append(batch("b2", (mx, "$e4", "open a ticket: POVU Safi bottle cap leaking")))
+    # a complaint photo with a caption: a ticket proposal carrying the photo; the ticket (with the photo) only after the person confirms
+    from io import BytesIO
+    from PIL import Image
+    png = BytesIO()
+    Image.new("RGB", (8, 8), (200, 30, 30)).save(png, format="PNG")
+    media["connect.povu-demo.test/leak1"] = media["connect.povu-demo.test/leak2"] = png.getvalue()
+
+    def image(eid, mxc, mime="image/png", caption=None):
+        c = {"msgtype": "m.image", "body": caption or "IMG_0001.png", "url": f"mxc://connect.povu-demo.test/{mxc}", "info": {"mimetype": mime}}
+        if caption:
+            c["filename"] = "IMG_0001.png"
+        return {"next_batch": f"b-{eid}", "rooms": {"join": {room: {"timeline": {"events": [
+            {"type": "m.room.message", "sender": mx, "event_id": eid, "content": c}]}}}}}
+
+    async def files():
+        async with AsyncSessionLocal() as db:
+            tks = (await db.execute(select(HelpdeskTicket).where(HelpdeskTicket.customer_id == duka_id))).scalars().all()
+            return tks, (await db.execute(select(TicketAttachment).where(TicketAttachment.ticket_id.in_([t.id for t in tks])))).scalars().all()
+    batches.append(image("$p1", "leak1", caption="POVU Safi bottle cap leaking"))
     await ca.sync_once()
-    async with AsyncSessionLocal() as db:
-        assert (await db.execute(select(func.count()).select_from(HelpdeskTicket).where(HelpdeskTicket.customer_id == duka_id))).scalar_one() == 0
+    assert said()[-1].startswith('Naweza kufungua tiketi ya msaada kwa ajili yako: "POVU Safi bottle cap leaking"')
+    assert (await files()) == ([], []) and len(list(tmp_path.iterdir())) == 1   # stored and scanned, no ticket yet
     batches.append(batch("b3", (mx, "$e5", "ndiyo")))
     await ca.sync_once()
-    async with AsyncSessionLocal() as db:
-        assert (await db.execute(select(func.count()).select_from(HelpdeskTicket).where(HelpdeskTicket.customer_id == duka_id))).scalar_one() == 1
+    tks, atts = await files()
+    assert len(tks) == 1 and tks[0].subject == "POVU Safi bottle cap leaking" and len(atts) == 1
+    assert atts[0].from_customer and atts[0].mime_type == "image/png" and atts[0].scan_status == "NOT_SCANNED"   # quarantined until scanned
+    # a later photo goes onto that ticket; a type the ERP does not take is refused and nothing is stored
+    batches.append(image("$p2", "leak2"))
+    await ca.sync_once()
+    assert said()[-1] == f"Asante, picha yako imeongezwa kwenye tiketi {tks[0].ticket_no}." and len((await files())[1]) == 2
+    batches.append(image("$p3", "leak3", mime="image/gif"))
+    await ca.sync_once()
+    assert said()[-1].startswith("Sikuweza kupokea picha hiyo") and len((await files())[1]) == 2 and len(list(tmp_path.iterdir())) == 2
 
     # money requests are refused and the chat goes to a person (CRM inbox); the staff reply comes back into the room
     batches.append(batch("b4", (mx, "$e6", "nataka refund ya pesa yangu")))
