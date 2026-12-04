@@ -581,6 +581,29 @@ async def order_detail(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_p
     return order
 
 
+@router.post("/orders/{order_id}/cancel")
+async def cancel_order(order_id: uuid.UUID, user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+    """M54.S02.T001: the partner withdraws their own order while staff have not confirmed it yet (DRAFT); after that it is the sales
+    team's call (stock may be reserved), so 409 tells them to ask. Same ERP cancel as staff use."""
+    from app.models.sales import SalesOrder, SOStatus
+    from app.services.sales_service import cancel_so
+
+    if user.role_type not in ORDERING_ROLES:
+        raise HTTPException(403, "Your portal role cannot change orders.")
+    await _customer(db, user)
+    if not await svc.get_portal_order_detail(db, user.account, str(order_id)):
+        raise HTTPException(404, "Order not found")
+    so = await db.get(SalesOrder, order_id)
+    if so.status == SOStatus.CANCELLED:
+        return {"id": str(so.id), "order_no": so.order_no, "status": so.status.value}   # retry: already done
+    if so.status != SOStatus.DRAFT:
+        raise HTTPException(409, "This order is already confirmed. Please ask your sales contact to change or cancel it.")
+    so = await cancel_so(db, so)
+    so.notes = ((so.notes or "") + f"\nCancelled by {user.full_name} ({user.email}) in {'POVU CONNECT' if getattr(user, 'via_connect', False) else 'the portal'}.")
+    await db.commit()
+    return {"id": str(so.id), "order_no": so.order_no, "status": so.status.value}
+
+
 @router.get("/invoices")
 async def invoices(page: int = Query(1, ge=1, le=500), user: PortalUser = Depends(ext.get_portal_user),
                    db: AsyncSession = Depends(get_db)):

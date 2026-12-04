@@ -142,6 +142,10 @@ export default function Orders({ start = false, open }: { start?: boolean; open?
                   try { const { url } = await call<{ url: string }>(`invoices/${i.id}/pay-link`, {}); if (w) w.location.href = url; else window.location.href = url; }
                   catch (x) { w?.close(); setErr(x instanceof Error ? x.message : t("orders.failed")); }
                   setBusy(false); }}>{t("orders.pay")}</button>}</span>))}
+          {/* M54.S02.T001: the partner may withdraw the order until staff confirm it; after that the sales team decides */}
+          {status(detail.status) === "DRAFT" && <Button size="md" kind="secondary" disabled={busy}
+            onClick={() => window.confirm(t("orders.cancelAsk")) && run(async () => {
+              await call(`orders/${detail.id}/cancel`, {}); setDetail(await call<Detail>(`orders/${detail.id}`)); })}>{t("orders.cancel")}</Button>}
           <Button size="md" kind="primary" onClick={() => {
             setCart(Object.fromEntries(detail.lines.map((l) => [l.product_id, l.ordered_quantity])));
             setNames((n) => ({ ...n, ...Object.fromEntries(detail.lines.map((l) => [l.product_id, l.product_name])) }));

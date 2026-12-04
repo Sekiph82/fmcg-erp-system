@@ -34,7 +34,7 @@ async def test_connect_partner_orders(monkeypatch):
     from app.main import app
     from app.models.master import Product, ProductCategory, UnitOfMeasure
     from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
-    from app.models.sales import Customer, CustomerChannel, Invoice, InvoiceStatus, SalesOrder
+    from app.models.sales import Customer, CustomerChannel, Invoice, InvoiceStatus, SalesOrder, SOStatus
 
     s = uuid.uuid4().hex[:8]
     async with AsyncSessionLocal() as db:
@@ -111,6 +111,26 @@ async def test_connect_partner_orders(monkeypatch):
         assert (await c.post(f"{API}/invoices/{inv_id}/pay-link", headers=h("other"))).status_code == 404   # not their invoice
         assert (await c.get(f"{API}/orders/{oid}", headers=h("other"))).status_code == 404   # another shop's order
         assert (await c.get(f"{API}/orders", headers=h("other"))).json() == []
+
+        # stale price: the price changed after the review step; the order takes the ERP's price at submit, never the reviewed one
+        async with AsyncSessionLocal() as db:
+            (await db.get(Product, safi_id)).selling_price = Decimal("160")
+            await db.commit()
+        stale = {**order, "client_ref": f"stale-{s}", "lines": [{"product_id": str(safi_id), "quantity": "10"}]}
+        r3 = (await c.post(f"{API}/orders", json=stale, headers=h("buyer"))).json()
+        assert (await c.get(f"{API}/orders/{r3['id']}", headers=h("buyer"))).json()["total"] == 1600.0
+        # withdraw: only the account's ordering people, only while staff have not confirmed it; a retry is harmless
+        assert (await c.post(f"{API}/orders/{r3['id']}/cancel", headers=h("other"))).status_code == 404
+        assert (await c.post(f"{API}/orders/{r3['id']}/cancel", headers=h("viewer"))).status_code == 403
+        for _ in range(2):
+            x = await c.post(f"{API}/orders/{r3['id']}/cancel", headers=h("buyer"))
+            assert x.status_code == 200 and x.json()["status"] == "CANCELLED", x.text
+        assert (await c.get(f"{API}/orders/{r3['id']}", headers=h("buyer"))).json()["tracking"]["stage"] == "cancelled"
+        async with AsyncSessionLocal() as db:
+            assert "Cancelled by Amina buyer" in (await db.get(SalesOrder, uuid.UUID(r3["id"]))).notes
+            (await db.get(SalesOrder, uuid.UUID(oid))).status = SOStatus.CONFIRMED
+            await db.commit()
+        assert (await c.post(f"{API}/orders/{oid}/cancel", headers=h("buyer"))).status_code == 409   # confirmed: the sales team decides
 
     async with AsyncSessionLocal() as db:
         so = await db.get(SalesOrder, uuid.UUID(oid))

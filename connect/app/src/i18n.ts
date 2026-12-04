@@ -172,6 +172,8 @@ const STRINGS = {
   "orders.deliveredAt": { en: "Delivered on", sw: "Ilifikishwa", tr: "Teslim tarihi" },
   "orders.invoice": { en: "Invoice", sw: "Ankara", tr: "Fatura" },
   "orders.pay": { en: "Pay", sw: "Lipa", tr: "Öde" },
+  "orders.cancel": { en: "Cancel order", sw: "Ghairi oda", tr: "Siparişi iptal et" },
+  "orders.cancelAsk": { en: "Cancel this order? POVU has not confirmed it yet.", sw: "Ghairi oda hii? POVU bado haijaithibitisha.", tr: "Bu sipariş iptal edilsin mi? POVU henüz onaylamadı." },
   "orders.again": { en: "Order again", sw: "Agiza tena", tr: "Tekrar sipariş ver" },
   "orders.againNote": { en: "Order again starts a new cart with today's prices and availability.", sw: "Agiza tena huanzisha kikapu kipya kwa bei na upatikanaji wa leo.", tr: "Tekrar sipariş, bugünkü fiyat ve stokla yeni bir sepet başlatır." },
   "orders.failed": { en: "Something went wrong. Try again.", sw: "Kuna hitilafu. Jaribu tena.", tr: "Bir sorun oluştu. Tekrar deneyin." },
