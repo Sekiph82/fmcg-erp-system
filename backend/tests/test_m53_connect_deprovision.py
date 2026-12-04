@@ -445,3 +445,71 @@ async def test_connect_accounts_close_and_reopen_with_the_erp(connect):
         assert (await sync_partner_accounts())[cid]["closed"] == 1 and wan in fake.deactivated
     finally:
         await engine.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_trip_rooms_join_dispatcher_and_driver_while_the_trip_is_open(connect):
+    """M54.S01.T004: one CONNECT room per open delivery trip with its dispatcher (moderator) and driver; emptied and forgotten when done."""
+    from datetime import date
+    from sqlalchemy import select
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal, engine
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.delivery import DeliveryTrip, TripStatus
+    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    from app.models.user import User
+    from app.services.connect_directory import TRIP_ROOM, sync_trip_rooms
+
+    s = uuid4().hex[:8]
+    dom, accounts, mx, uid = "connect.povu-demo.test", {}, {}, {}
+    try:
+        async with AsyncSessionLocal() as db:
+            c = Company(name=f"POVU Demo T {s}", short_code=f"PT{s[:6]}")
+            db.add(c)
+            await db.flush()
+            for name, linked in (("neema", True), ("juma", True), ("kibet", False)):
+                u = User(email=f"{name}-{s}@povu-demo.example.com", username=f"{name}{s}", full_name=f"POVU {name}", hashed_password="x", is_active=True)
+                db.add(u)
+                await db.flush()
+                db.add(UserCompanyAccess(user_id=u.id, company_id=c.id))
+                if linked:
+                    sub = f"{name}-{uuid4()}"
+                    db.add(IdentityLink(user_id=u.id, issuer=ISS, subject=sub))
+                    accounts[sub] = mx[name] = f"@{name}-{s}:{dom}"
+                uid[name] = u.id
+            await db.commit()
+            cid = c.id
+        with company_context(cid):
+            async with AsyncSessionLocal() as db:
+                trip = DeliveryTrip(trip_no=f"TR-{s}", trip_date=date.today(), driver_user_id=uid["juma"], created_by_id=uid["neema"])
+                unlinked = DeliveryTrip(trip_no=f"TU-{s}", trip_date=date.today(), driver_user_id=uid["kibet"], created_by_id=uid["neema"])
+                db.add_all([trip, unlinked])
+                await db.commit()
+                trip_id = trip.id
+
+        fake = _FakeRooms(accounts)
+        connect(httpx.MockTransport(fake))
+        out = await sync_trip_rooms()
+        assert not [v for v in out.values() if isinstance(v, Exception)], out
+        async with AsyncSessionLocal() as db:
+            mine = {r.scope_id: r.room_id for r in (await db.execute(select(ConnectRoom).where(
+                ConnectRoom.company_id == cid, ConnectRoom.scope_type == TRIP_ROOM))).scalars()}
+        assert set(mine) == {str(trip_id)}                                       # the driver without CONNECT gets no room
+        rid = mine[str(trip_id)]
+        assert fake.active(rid) == {mx["neema"], mx["juma"]}
+        assert fake.rooms[rid]["pl"]["users"] == {mx["neema"]: 50}               # the dispatcher moderates, the driver does not
+        assert fake.rooms[rid]["spec"]["name"] == f"Trip TR-{s} · {date.today()}" and "can read and keep" in fake.rooms[rid]["spec"]["topic"]
+        await sync_trip_rooms()
+        assert sum(1 for m, p in fake.calls if m == "POST" and p.endswith("/createRoom")) == 1   # second pass: nothing new
+
+        with company_context(cid):                                               # trip done: people out, room forgotten
+            async with AsyncSessionLocal() as db:
+                (await db.get(DeliveryTrip, trip_id)).status = TripStatus.COMPLETED
+                await db.commit()
+        await sync_trip_rooms()
+        assert fake.active(rid) == set()
+        async with AsyncSessionLocal() as db:
+            assert (await db.execute(select(ConnectRoom).where(ConnectRoom.room_id == rid))).scalar_one_or_none() is None
+    finally:
+        await engine.dispose()

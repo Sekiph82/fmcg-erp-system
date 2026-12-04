@@ -356,6 +356,63 @@ async def sync_customer_rooms() -> dict:
     return await for_each_company(_sync_customer_rooms_here, me, {})
 
 
+# ── Trip rooms (M54.S01.T004): one room per open delivery trip with its dispatcher (moderator) and driver ─────────────────────────────────
+# Open = planned/loading/in transit, dated from yesterday on, with a driver login and a dispatcher who both signed in to CONNECT. When the
+# trip is finished or cancelled (or loses its driver) the people are removed and the room is forgotten (history stays on the homeserver).
+TRIP_ROOM = "delivery_trip"
+
+
+async def _sync_trip_rooms_here(me: str) -> dict:
+    from datetime import date, timedelta
+    from sqlalchemy import literal_column, text
+    from app.core.tenant_context import current_company_id
+    from app.db.session import AsyncSessionLocal
+    from app.models.delivery import DeliveryTrip, TripStatus
+    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    cid = current_company_id.get()
+    n = {"created": 0, "invited": 0, "removed": 0, "power": 0}
+    async with AsyncSessionLocal() as db:
+        if not (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext('connect-trip-rooms:' || :c))"), {"c": str(cid)})).scalar():
+            return {"skipped": 1}
+        trips = (await db.execute(select(DeliveryTrip).where(
+            DeliveryTrip.status.in_((TripStatus.PLANNED, TripStatus.LOADING, TripStatus.IN_TRANSIT)),
+            DeliveryTrip.trip_date >= date.today() - timedelta(days=1), DeliveryTrip.driver_user_id.is_not(None),
+            DeliveryTrip.created_by_id.is_not(None), literal_column("delivery_trips.company_id") == cid))).scalars().all()
+        ids = {t.driver_user_id for t in trips} | {t.created_by_id for t in trips}
+        subs = dict((await db.execute(select(IdentityLink.user_id, IdentityLink.subject).where(IdentityLink.user_id.in_(ids))))
+                    .all()) if ids else {}
+        rooms = {r.scope_id: r for r in (await db.execute(select(ConnectRoom).where(
+            ConnectRoom.company_id == cid, ConnectRoom.scope_type == TRIP_ROOM))).scalars()}
+        want: dict = {}
+        for t in trips:
+            members = {subs[t.created_by_id]: True} if t.created_by_id in subs else {}
+            if t.driver_user_id in subs and t.driver_user_id != t.created_by_id:
+                members[subs[t.driver_user_id]] = False
+            if len(members) == 2 or str(t.id) in rooms:
+                want[str(t.id)] = {"name": f"Trip {t.trip_no} · {t.trip_date}", "members": members, "leave_reason": "No longer on this trip",
+                                   "topic": f"POVU delivery trip {t.trip_no} ({t.trip_date}): dispatcher and driver. The company can read and keep these messages."}
+        done = rooms.keys() - want.keys()
+        for sid in done:   # finished, cancelled or driver removed: emptied, then forgotten
+            want[sid] = {"name": None, "members": {}, "leave_reason": "Trip finished"}
+        for sid, spec in want.items():
+            try:
+                await _sync_room(db, (cid, TRIP_ROOM, sid), spec, rooms.get(sid), me, {}, n)
+                if sid in done:
+                    await db.delete(rooms[sid])
+            except httpx.HTTPError:
+                log.exception("CONNECT trip room %s failed; retrying next pass", sid)
+                n["failed"] = n.get("failed", 0) + 1
+        await db.commit()
+    return n
+
+
+async def sync_trip_rooms() -> dict:
+    """One pass over every active company; {company_id: counts or the exception}."""
+    from app.core.tenant_context import for_each_company
+    me = (await _client("GET", "/account/whoami"))["user_id"]
+    return await for_each_company(_sync_trip_rooms_here, me)
+
+
 async def run_connect_team_rooms(interval: float = 300) -> None:
     """Background loop (app.worker): team and customer room membership and moderators follow the ERP. Idle until CONNECT is configured."""
     from app.db.session import AsyncSessionLocal
@@ -370,6 +427,9 @@ async def run_connect_team_rooms(interval: float = 300) -> None:
                 for cid, c in (await sync_customer_rooms()).items():
                     if isinstance(c, dict) and any(v for k, v in c.items() if k != "skipped"):
                         log.info("CONNECT customer rooms reconciled for company %s: %s", cid, c)
+                for cid, c in (await sync_trip_rooms()).items():
+                    if isinstance(c, dict) and any(v for k, v in c.items() if k != "skipped"):
+                        log.info("CONNECT trip rooms reconciled for company %s: %s", cid, c)
             except asyncio.CancelledError:
                 raise
             except Exception:
