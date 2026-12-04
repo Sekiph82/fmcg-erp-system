@@ -37,7 +37,7 @@ class FakeSynapse:
             rid = f"!alerts{self.rooms}:connect.povu-demo.test"
             for mx in body["invite"]:
                 self.members[(rid, mx)] = "invite"
-            assert body["is_direct"] and body["preset"] == "trusted_private_chat"
+            assert body.get("is_direct", body.get("name") == "POVU Assistant") and body["preset"] == "trusted_private_chat"
             return r(200, {"room_id": rid})
         if "/state/m.room.member/" in p:
             rid, mx = p.split("/rooms/")[1].split("/state/m.room.member/")

@@ -175,3 +175,26 @@ class ConnectPartnerEvent(Base):
     error = Column(String(200), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class ConnectAssistantRoom(Base):
+    """M54.S01.T003: the private "POVU Assistant" chat of one portal user (partner signed in to POVU CONNECT by phone). Messages the
+    person writes there go to the website chat service agent through its CRM chat session (same grounding, limits, hand-off and CRM
+    inbox); staff replies from the CRM inbox come back into the room. Global table: the assistant worker resolves the company per room."""
+    __tablename__ = "connect_assistant_rooms"
+
+    room_id = Column(String(255), primary_key=True)
+    portal_user_id = Column(UUID(as_uuid=True), ForeignKey("portal_users.id", ondelete="CASCADE"), nullable=False, index=True)
+    matrix_user_id = Column(String(255), nullable=False)
+    company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id", ondelete="CASCADE"), nullable=False)
+    crm_session_id = Column(UUID(as_uuid=True), ForeignKey("crm_chat_sessions.id", ondelete="SET NULL"), nullable=True, index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+
+
+class ConnectSyncState(Base):
+    """M54.S01.T003: where a CONNECT worker's Matrix /sync stopped (next_batch), so a restart resumes without replaying or losing messages."""
+    __tablename__ = "connect_sync_state"
+
+    name = Column(String(40), primary_key=True)
+    next_batch = Column(Text, nullable=False)
+    updated_at = Column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))

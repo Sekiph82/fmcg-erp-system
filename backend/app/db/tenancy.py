@@ -32,6 +32,9 @@ _g("authentication and session state (login, refresh, 2FA, impersonation, SSO/SA
 _g("per-user device registrations (a person's phone/browser receives pushes for every company they work in)",
    "mobile_push_tokens", "mobile_app_sessions", "web_push_subscriptions", "web_push_settings", "web_push_deliveries",
    "connect_push_subscriptions")
+_g("M54.S01.T003 POVU CONNECT assistant worker state: one Matrix /sync position for the whole homeserver and the assistant chat of each "
+   "portal user (the row carries its company_id; the worker enters that company before touching the CRM chat session)",
+   "connect_assistant_rooms", "connect_sync_state")
 _g("M57.S03.T003 Bearer authentication of desktops and service accounts: IdP subject links, registered desktops and service "
    "accounts are resolved before a company is active (a service account carries its own explicit company_id)",
    "identity_links", "identity_devices", "service_accounts")

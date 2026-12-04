@@ -3624,7 +3624,8 @@
   "Unknown time zone.": "Unknown time zone.",
   "Set both the start and the end of quiet hours, or neither.": "Set both the start and the end of quiet hours, or neither.",
   "Sign in to POVU CONNECT first.": "Sign in to POVU CONNECT first.",
-  "Not a Matrix push notification.": "Not a Matrix push notification."
+  "Not a Matrix push notification.": "Not a Matrix push notification.",
+  "POVU CONNECT is not set up yet.": "POVU CONNECT is not set up yet."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7251,7 +7252,8 @@
   "Unknown time zone.": "Saa za eneo hazijulikani.",
   "Set both the start and the end of quiet hours, or neither.": "Weka mwanzo na mwisho wa saa za utulivu, au usiweke kimoja.",
   "Sign in to POVU CONNECT first.": "Ingia kwenye POVU CONNECT kwanza.",
-  "Not a Matrix push notification.": "Si arifa ya Matrix push."
+  "Not a Matrix push notification.": "Si arifa ya Matrix push.",
+  "POVU CONNECT is not set up yet.": "POVU CONNECT bado haijawekwa."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10878,6 +10880,7 @@
   "Unknown time zone.": "Bilinmeyen saat dilimi.",
   "Set both the start and the end of quiet hours, or neither.": "Sessiz saatlerin hem başlangıcını hem bitişini girin ya da hiçbirini girmeyin.",
   "Sign in to POVU CONNECT first.": "Önce POVU CONNECT'e giriş yapın.",
-  "Not a Matrix push notification.": "Bu bir Matrix push bildirimi değil."
+  "Not a Matrix push notification.": "Bu bir Matrix push bildirimi değil.",
+  "POVU CONNECT is not set up yet.": "POVU CONNECT henüz kurulmadı."
  }
 }

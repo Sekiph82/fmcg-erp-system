@@ -129,7 +129,7 @@ async def get_portal_user(request: Request, db: AsyncSession = Depends(get_db)):
 
 
 # Portal routes the CONNECT app may use with the person's Matrix session (ordering and its status); everything else needs the portal cookie
-CONNECT_PORTAL_PATHS = re.compile(r"^/api/v1/portal-self/(me|catalog|payment-options|promotions|orders(/quote|/[0-9a-f-]{36})?|invoices/[0-9a-f-]{36}/pay-link)$")
+CONNECT_PORTAL_PATHS = re.compile(r"^/api/v1/portal-self/(me|assistant|catalog|payment-options|promotions|orders(/quote|/[0-9a-f-]{36})?|invoices/[0-9a-f-]{36}/pay-link)$")
 _PARTNER_MXID = re.compile(r"^@p-([0-9a-f]{32}):")
 
 

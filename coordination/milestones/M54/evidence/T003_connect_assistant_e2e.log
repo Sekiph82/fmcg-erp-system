@@ -1,0 +1,8 @@
+# M54.S01.T003 POVU Assistant live e2e 2026-12-04T18:33:38Z: local Synapse + CONNECT app (Playwright, sw-KE, 390x844) + temporary ERP on a disposable DB, worker connect-assistant in-process, synthetic POVU data
+PASS order placed through the app (WEB-261204-14335554C8)
+PASS assistant chat offered on first start
+PASS welcome in the account language (Swahili)
+PASS own order status answered from the ERP
+PASS another shop's order is not found
+PASS money request refused and handed to a person
+ALL PASS

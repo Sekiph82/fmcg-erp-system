@@ -43,7 +43,7 @@ TR = {"merhaba", "lütfen", "teşekkürler", "sipariş", "siparişim", "nerede",
 FINANCIAL = re.compile(r"\b(refund|money back|cancel (my |the |an )?order|chargeback|reverse|discount|change (the )?price|"
                        r"credit note|pay me|write.?off|rudisha pesa|kurejesha|punguzo|ghairi|para iadesi|iade et|"
                        r"siparişi iptal|sipariş iptal|indirim)\b", re.I)
-ORDER_REF = re.compile(r"\b(SO[-_ ]?[A-Z0-9-]{3,})\b", re.I)
+ORDER_REF = re.compile(r"\b((?:SO|WEB)[-_ ]?[A-Z0-9-]{3,})\b", re.I)   # WEB-: portal / POVU CONNECT orders (M54.S01.T003)
 TICKET_REF = re.compile(r"\b(TKT[-_ ]?[A-Z0-9-]{3,}|HD[-_ ]?[A-Z0-9-]{3,})\b", re.I)
 SAFETY = re.compile(
     r"\b(rash|burn(ed|t|s|ing)?|blister\w*|allerg\w*|swallow\w*|ingest\w*|poison\w*|hospital|vomit\w*|inhal\w*|fumes?|"

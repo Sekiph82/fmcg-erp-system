@@ -5,7 +5,7 @@ import CallIcon from "@vector-im/compound-design-tokens/assets/web/icons/voice-c
 import OrdersIcon from "@vector-im/compound-design-tokens/assets/web/icons/document";
 import AlertsIcon from "@vector-im/compound-design-tokens/assets/web/icons/notifications";
 import ProfileIcon from "@vector-im/compound-design-tokens/assets/web/icons/user-profile";
-import { getClient, resume, sdk } from "./matrix";
+import { BASE_URL, getClient, resume, sdk } from "./matrix";
 import { type Key, t, useLang } from "./i18n";
 import Login from "./Login";
 import ChatList from "./ChatList";
@@ -48,6 +48,12 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   const [newChat, setNewChat] = useState(false);
   const [orderStart, setOrderStart] = useState(0);   // > 0: Orders opens on a new cart (chat action "New order")
   const c = getClient();
+  const me = c?.getUserId() ?? null;
+  useEffect(() => {   // partners get their POVU Assistant chat (made by the ERP on first use, kept afterwards)
+    if (!isPartner(me)) return;
+    fetch(`${BASE_URL}/erp-api/api/v1/portal-self/assistant`, { method: "POST", headers: { Authorization: `Bearer ${c!.getAccessToken()}` } })
+      .catch(() => {});   // offline or CONNECT not live: the next start tries again
+  }, [me]);
   if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
   const partner = isPartner(c.getUserId());

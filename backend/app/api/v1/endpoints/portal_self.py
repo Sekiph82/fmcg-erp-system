@@ -467,6 +467,15 @@ async def place_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_u
             "promotions": promotions if user.account.can_view_prices else [], "duplicate": False}
 
 
+@router.post("/assistant")
+async def connect_assistant_room(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+    """M54.S01.T003: the person's POVU Assistant chat in POVU CONNECT (created with a welcome on first use)."""
+    from app.services import connect_assistant, connect_directory as cd
+    if not cd.configured():
+        raise HTTPException(503, "POVU CONNECT is not set up yet.")
+    return {"room_id": await connect_assistant.ensure_room(db, user)}
+
+
 @router.get("/promotions")
 async def my_promotions(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
     """The shop's own promotion table (prices stay the same list price for every shop)."""

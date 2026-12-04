@@ -19,6 +19,7 @@ def job_factories():
     from app.services.booking_service import run_reminders
     from app.services.calendar_sync_service import run_calendar_sync
     from app.services.cbk_rates import run_cbk_rates
+    from app.services.connect_assistant import run_connect_assistant
     from app.services.connect_directory import run_connect_deprovision, run_connect_team_rooms
     from app.services.crm_automation_service import run_crm_automation
     from app.services.crm_chat_service import run_purge
@@ -36,6 +37,7 @@ def job_factories():
         ("call-transcription", run_transcriptions), ("chat-purge", run_purge), ("approval-notifier", run_approval_notifier),
         ("connect-deprovision", run_connect_deprovision),
         ("connect-team-rooms", run_connect_team_rooms), ("web-push-retry", run_push_retry),
+        ("connect-assistant", run_connect_assistant),
     ]
 
 

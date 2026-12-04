@@ -1693,10 +1693,12 @@ async def chat_reply(chat_id: str, body: ChatReplyIn, db: AsyncSession = Depends
 
     sess = await _chat(db, chat_id)
     try:
-        await chat.agent_says(db, sess, body.body.strip(), current_user.id)
+        msg = await chat.agent_says(db, sess, body.body.strip(), current_user.id)
     except chat.ChatRefused as e:
         raise HTTPException(e.status, str(e))
     await db.commit()
+    from app.services.connect_assistant import forward_agent_reply   # M54.S01.T003: a CONNECT assistant chat gets the reply in its room
+    await forward_agent_reply(db, sess, msg, getattr(current_user, "full_name", None) or "POVU team")
     return {"status": sess.status}
 
 
