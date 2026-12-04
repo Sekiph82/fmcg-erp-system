@@ -19,6 +19,21 @@ export const login = (username: string, password: string) =>
 /** Single sign-on through the POVU identity provider; Synapse sends the browser back here with ?loginToken=. */
 export const ssoUrl = () => `${BASE_URL}/_matrix/client/v3/login/sso/redirect/oidc-povu?redirectUrl=${encodeURIComponent(BASE_URL + "/")}`;
 
+/** Partner (customer/distributor) sign-in with the phone on record in POVU ERP: SMS code -> 2-minute ERP-signed JWT -> Synapse. */
+async function otp(step: "start" | "verify", body: Record<string, string>) {
+  const r = await fetch(`${BASE_URL}/erp-api/api/v1/portal-self/connect/otp/${step}`,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw Object.assign(new Error("otp " + step), { httpStatus: r.status });
+  return r.json() as Promise<{ login_token?: string; display_name?: string }>;
+}
+export const phoneStart = (phone: string) => otp("start", { phone });
+export async function phoneLogin(phone: string, code: string): Promise<void> {
+  const { login_token, display_name } = await otp("verify", { phone, code });
+  await loginWith({ type: "org.matrix.login.jwt", token: login_token });
+  const me = await client!.getProfileInfo(client!.getUserId()!).catch(() => ({ displayname: undefined }));
+  if (display_name && (!me.displayname || me.displayname.startsWith("p-"))) await client!.setDisplayName(display_name).catch(() => {});
+}
+
 async function loginWith(params: Record<string, unknown>): Promise<void> {
   const tmp = sdk.createClient({ baseUrl: BASE_URL });
   const r = await tmp.loginRequest({ ...params, initial_device_display_name: "POVU CONNECT" } as never);

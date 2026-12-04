@@ -19,6 +19,11 @@ http://localhost:8448 {
 	handle /_matrix/* {
 		reverse_proxy synapse:8008
 	}
+	# Partner phone sign-in (M53.S01.T003): only the ERP's two OTP routes, same origin for the app (no CORS); the ERP rate-limits
+	handle /erp-api/api/v1/portal-self/connect/otp/* {
+		uri strip_prefix /erp-api
+		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
+	}
 	handle /_synapse/client/* {
 		reverse_proxy synapse:8008
 	}

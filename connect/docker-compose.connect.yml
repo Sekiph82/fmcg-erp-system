@@ -19,7 +19,7 @@ services:
   synapse:
     image: matrixdotorg/synapse:v1.166.0@sha256:2cdc84f1de4687af89e4b7b1fe7b5f93e0ee7913243b63f79b05319cb6a8f525
     # tracked config + local secrets file (registration secret, macaroon key, DB password, signing key path) + SSO provider file
-    entrypoint: ["python", "-m", "synapse.app.homeserver", "-c", "/config/homeserver.yaml", "-c", "/data/secrets.yaml", "-c", "/data/oidc.yaml"]
+    entrypoint: ["python", "-m", "synapse.app.homeserver", "-c", "/config/homeserver.yaml", "-c", "/data/secrets.yaml", "-c", "/data/oidc.yaml", "-c", "/data/jwt.yaml"]
     volumes: ["./synapse:/config:ro", "./.local/synapse:/data"]
     extra_hosts: ["host.docker.internal:host-gateway"]   # reaches the local POVU identity provider (connect/idp) for token/keys
     depends_on: {connect-db: {condition: service_healthy}}
@@ -43,5 +43,6 @@ services:
               "./.upstream/banner:/srv/povu-modules/banner:ro",                  # Element banner module (scripts/fetch_sources.sh)
               "./i18n:/srv/povu-i18n:ro",                                      # Element Swahili + language list
               "./app/dist:/srv/povu-app:ro"]                                   # POVU CONNECT app (cd app && npm ci && npm run build)
+    environment: ["ERP_API_UPSTREAM=${ERP_API_UPSTREAM:-host.docker.internal:8000}"]   # ERP API for partner phone sign-in only
     depends_on: [synapse, element]
     restart: unless-stopped

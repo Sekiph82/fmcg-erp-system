@@ -21,6 +21,20 @@ EOF
 fi
 # single sign-on providers (filled by connect/idp/connect_oidc.sh from the POVU identity provider); none until then
 [ -f .local/synapse/oidc.yaml ] || echo "oidc_providers: []" > .local/synapse/oidc.yaml
+# partner phone sign-in (M53.S01.T003): the ERP signs a 2-minute JWT after the SMS code; Synapse accepts it with the same secret
+if [ ! -f .local/synapse/jwt.yaml ]; then
+  grep -q '^CONNECT_JWT_SECRET=' .local/.env || printf 'CONNECT_JWT_SECRET=%s
+' "$(rnd)" >> .local/.env
+  JS=$(grep '^CONNECT_JWT_SECRET=' .local/.env | cut -d= -f2-)
+  printf 'jwt_config:
+  enabled: true
+  secret: "%s"
+  algorithm: HS256
+  subject_claim: sub
+  issuer: povu-erp
+  audiences: [povu-connect]
+' "$JS" > .local/synapse/jwt.yaml
+fi
 if [ ! -f .local/synapse/signing.key ]; then
   MSYS_NO_PATHCONV=1 docker run --rm --entrypoint python "$SYNAPSE_IMAGE" -m synapse._scripts.generate_signing_key > .local/synapse/signing.key
 fi
