@@ -102,7 +102,34 @@ async def list_routes(
 async def create_route(data: SalesRouteCreate, db: AsyncSession = Depends(get_db)):
     route = await crud.create_route(db, data)
     await db.commit()
-    return route
+    if route.assigned_rep_id:
+        await _tell_rep(db, route)
+    return _route_read(await crud.get_route(db, route.id))   # reloaded with stops (lazy load fails in async)
+
+
+def _route_read(route) -> SalesRouteRead:
+    rd = SalesRouteRead.model_validate(route)
+    if route.assigned_rep:
+        rd.rep_name = route.assigned_rep.name
+    rd.stop_count = len(route.stops)
+    return rd
+
+
+async def _tell_rep(db: AsyncSession, route) -> None:
+    """M54.S01.T004: the rep (with a login) assigned to a route gets a task notice (ERP bell, push, POVU CONNECT via connect_notify)."""
+    from sqlalchemy import func
+    from app.models.field_sales import RouteStop, SalesRep
+    from app.models.notifications import NotificationType
+    from app.schemas.notifications import NotificationCreate
+    from app.services.notifications_service import create_notification
+    rep = await db.get(SalesRep, route.assigned_rep_id)
+    if rep is None or rep.user_id is None:
+        return
+    stops = (await db.execute(select(func.count()).select_from(RouteStop).where(RouteStop.route_id == route.id))).scalar_one()
+    await create_notification(db, NotificationCreate(
+        user_id=str(rep.user_id), title=f"Route {route.name} assigned to you",
+        message=f"{route.code}{f' ({route.region})' if route.region else ''}: {stops} outlet(s). Your day plan is in the Field App, Today.",
+        notification_type=NotificationType.TASK_ASSIGNED, reference_type="sales_route", reference_id=str(route.id), module="field_sales"))
 
 
 @router.get("/routes/{route_id}", response_model=SalesRouteRead,
@@ -124,9 +151,12 @@ async def update_route(route_id: uuid.UUID, data: SalesRouteUpdate, db: AsyncSes
     route = await crud.get_route(db, route_id)
     if not route:
         raise HTTPException(status_code=404, detail="Route not found")
+    before = route.assigned_rep_id
     route = await crud.update_route(db, route, data)
     await db.commit()
-    return route
+    if route.assigned_rep_id and route.assigned_rep_id != before:   # newly assigned or reassigned
+        await _tell_rep(db, route)
+    return _route_read(await crud.get_route(db, route.id))
 
 
 # ── Daily Targets ─────────────────────────────────────────────────────────────

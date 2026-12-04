@@ -587,6 +587,19 @@ async def my_trips(db: AsyncSession = Depends(get_db), user=Depends(get_current_
     return out
 
 
+async def _tell_dispatcher(db: AsyncSession, trip, user, title: str, text: str, warn: bool = False) -> None:
+    """M54.S01.T004: the trip's dispatcher hears trip progress at once (ERP bell, push, POVU CONNECT via connect_notify)."""
+    if not trip.created_by_id or trip.created_by_id == user.id:
+        return
+    from app.models.notifications import NotificationType
+    from app.schemas.notifications import NotificationCreate
+    from app.services.notifications_service import create_notification
+    await create_notification(db, NotificationCreate(
+        user_id=str(trip.created_by_id), title=title, message=f"{getattr(user, 'full_name', None) or 'The driver'}: {text}",
+        notification_type=NotificationType.WARNING if warn else NotificationType.INFO,
+        reference_type="delivery_trip", reference_id=str(trip.id), module="delivery"))
+
+
 @router.post("/trips/{trip_id}/start")
 async def start_trip(trip_id: uuid.UUID, background: BackgroundTasks, db: AsyncSession = Depends(get_db),
                      user=Depends(get_current_user)):
@@ -599,7 +612,8 @@ async def start_trip(trip_id: uuid.UUID, background: BackgroundTasks, db: AsyncS
     trip.status, trip.departed_at = TripStatus.IN_TRANSIT, datetime.now(timezone.utc)
     await db.commit()
     background.add_task(notify_trip_started, trip.id)  # "on the way" to each shop (WhatsApp / SMS once set up)
-    return {"status": trip.status.value}
+    await _tell_dispatcher(db, trip, user, f"Trip {trip.trip_no} started", "on the way.")
+    return {"status": "IN_TRANSIT"}
 
 
 @router.post("/trips/{trip_id}/finish")
@@ -615,7 +629,11 @@ async def finish_trip(trip_id: uuid.UUID, db: AsyncSession = Depends(get_db), us
         raise HTTPException(409, f"{pending} stop(s) still have no result.")
     trip.status, trip.returned_at = TripStatus.COMPLETED, datetime.now(timezone.utc)
     await db.commit()
-    return {"status": trip.status.value}
+    counts = dict((await db.execute(select(TripOrder.status, func.count()).where(TripOrder.trip_id == trip.id)
+                                    .group_by(TripOrder.status))).all())
+    summary = ", ".join(f"{n} {st.value.lower()}" for st, n in sorted(counts.items(), key=lambda x: x[0].value))
+    await _tell_dispatcher(db, trip, user, f"Trip {trip.trip_no} finished", f"{summary or 'no stops'}.")
+    return {"status": "COMPLETED"}
 
 
 @router.post("/trip-orders/{trip_order_id}/deliver", status_code=201)
@@ -682,14 +700,7 @@ async def fail_delivery(trip_order_id: uuid.UUID, body: FailIn, db: AsyncSession
         raise HTTPException(409, "This stop is not open.")
     to.status, to.failure_reason = TripOrderStatus.FAILED, body.reason
     await db.commit()
-    if trip.created_by_id and trip.created_by_id != user.id:   # M54.S01.T004: the dispatcher hears at once (ERP, push, POVU CONNECT)
-        from app.models.notifications import NotificationType
-        from app.schemas.notifications import NotificationCreate
-        from app.services.notifications_service import create_notification
-        await create_notification(db, NotificationCreate(
-            user_id=str(trip.created_by_id), title=f"Delivery failed on trip {trip.trip_no}, stop {to.delivery_sequence}",
-            message=f"{getattr(user, 'full_name', None) or 'The driver'}: {body.reason}", notification_type=NotificationType.WARNING,
-            reference_type="delivery_trip", reference_id=str(trip.id), module="delivery"))
+    await _tell_dispatcher(db, trip, user, f"Delivery failed on trip {trip.trip_no}, stop {to.delivery_sequence}", body.reason, warn=True)
     return {"status": "FAILED"}
 
 

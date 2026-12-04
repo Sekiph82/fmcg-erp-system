@@ -276,7 +276,23 @@ async def test_field_app_end_to_end(tmp_path, monkeypatch):
             assert (await c.post(f"{F}/trips/{tid}/start")).status_code == 200
             stop_id = mine[f"TD-{s}"]["stops"][0]["id"]
             assert (await c.post(f"{F}/trip-orders/{stop_id}/fail", json={"reason": "Shop closed, owner away"})).json() == {"status": "FAILED"}
-            assert await notes(U["fin"]) == [(f"Delivery failed on trip TD-{s}, stop 1", "Ali: Shop closed, owner away", "warning")]
+            assert (await c.post(f"{F}/trips/{tid}/finish")).json() == {"status": "COMPLETED"}
+            assert await notes(U["fin"]) == [(f"Trip TD-{s} started", "Ali: on the way.", "info"),
+                                             (f"Delivery failed on trip TD-{s}, stop 1", "Ali: Shop closed, owner away", "warning"),
+                                             (f"Trip TD-{s} finished", "Ali: 1 failed.", "info")]
+            # a rep assigned to a route hears it; saving the same rep again does not repeat
+            who(U["fin"])
+            r = await c.post("/api/v1/field-sales/routes", json={"code": f"RT-{s}", "name": f"Kawangware {s}", "region": "Nairobi West",
+                                                                 "assigned_rep_id": str(ids.rep_a), "stops": [{"customer_id": str(ids.c1), "stop_sequence": 1}]})
+            assert r.status_code == 201, r.text
+            async with AsyncSessionLocal() as db:
+                rn = [(n.title, n.message) for n in (await db.execute(select(Notification).where(
+                    Notification.reference_id == r.json()["id"]))).scalars()]
+            assert rn == [(f"Route Kawangware {s} assigned to you", f"RT-{s} (Nairobi West): 1 outlet(s). Your day plan is in the Field App, Today.")]
+            assert (await c.patch(f"/api/v1/field-sales/routes/{r.json()['id']}", json={"assigned_rep_id": str(ids.rep_a)})).status_code == 200
+            async with AsyncSessionLocal() as db:
+                assert (await db.execute(select(func.count()).select_from(Notification).where(
+                    Notification.reference_id == r.json()["id"], Notification.user_id == str(U["ali"].id)))).scalar_one() == 1
     finally:
         app.dependency_overrides.pop(get_current_user, None)
 
