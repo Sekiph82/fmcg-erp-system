@@ -87,6 +87,8 @@ def install_hook() -> None:
 
     @event.listens_for(Session, "after_commit")
     def _send(session):
+        if session.in_nested_transaction():   # a savepoint released: wait for the real commit
+            return
         keys = session.info.pop("connect_partner", None)
         if keys and cd.configured():
             try:

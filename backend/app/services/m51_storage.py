@@ -492,6 +492,8 @@ _POSTER_KEY = "m52_poster_cleanup"
 
 @event.listens_for(Session, "after_commit")
 def _poster_cleanup_after_commit(sess) -> None:
+    if sess.in_nested_transaction():   # a savepoint released: wait for the real commit
+        return
     keys = sess.info.pop(_POSTER_KEY, None)
     if keys:
         _delete_posters(keys)

@@ -306,6 +306,8 @@ def install_notification_hook() -> None:
 
     @event.listens_for(Session, "after_commit")
     def _send(session):
+        if session.in_nested_transaction():   # a savepoint released: wait for the real commit
+            return
         items = session.info.pop("web_push", None)
         if not items:
             return
