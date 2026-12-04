@@ -1,0 +1,2 @@
+Live check 2026-12-05 against the local CONNECT Synapse (connect_assistant.set_display_name):
+displayname: POVU

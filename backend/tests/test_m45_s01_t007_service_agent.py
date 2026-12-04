@@ -31,6 +31,9 @@ def test_language_and_patterns():
     assert sa.FINANCIAL.search("I want a refund please") and sa.FINANCIAL.search("please cancel my order")
     assert not sa.FINANCIAL.search("when do you deliver?")
     assert sa.ORDER_REF.search("status of SO-2026-0042?").group(1) == "SO-2026-0042"
+    assert sa.INVOICE_REF.search("is INV-SO-2026-0042 paid?").group(1) == "INV-SO-2026-0042" and not sa.INVOICE_REF.search("my invoices")
+    assert sa.OPEN_INVOICES.search("show my unpaid invoices") and sa.OPEN_INVOICES.search("Faturalar? borcum ne kadar")
+    assert sa.LOYALTY.search("how many loyalty points do I have") and not sa.LOYALTY.search("where is my order")
 
 
 @DB
@@ -41,7 +44,8 @@ async def test_grounded_answers_isolation_and_refusals():
     from app.models.helpdesk import HelpdeskTicket
     from app.models.knowledge_base import KBArticle
     from app.models.portal import PortalAccount, PortalAccountStatus
-    from app.models.sales import Customer, SalesOrder, SOStatus
+    from app.models.loyalty import CustomerLoyaltyAccount, LoyaltyTier
+    from app.models.sales import Customer, Invoice, InvoiceStatus, SalesOrder, SOStatus
     s = uuid.uuid4().hex[:6]
     async with AsyncSessionLocal() as db:
         db.add_all([KBArticle(slug=f"returns-{s}", title=f"Returns{s} policy for damaged crates", summary="Damaged crates are replaced within 7 days",
@@ -79,6 +83,29 @@ async def test_grounded_answers_isolation_and_refusals():
         assert r.kind == "ticket" and "open" in r.text
         r = await sa.respond(db, portal, f"Habari, oda yangu SO-{s}-1 iko wapi?", HANDOFF)
         assert r.text.startswith("Oda ") and "shipped" in r.text
+        # M54.S01.T003: invoices and loyalty points, own account only
+        db.add_all([Invoice(invoice_no=f"INV-SO-{s}-1", so_id=so_mine.id, customer_id=mine.id, invoice_date=date.today(), due_date=date.today(),
+                            status=InvoiceStatus.PARTIALLY_PAID, currency="KES", total_amount=1440, paid_amount=440),
+                    Invoice(invoice_no=f"INV-SO-{s}-2", so_id=so_other.id, customer_id=other.id, invoice_date=date.today(),
+                            due_date=date.today(), status=InvoiceStatus.ISSUED, currency="KES", total_amount=99)])
+        await db.flush()
+        r = await sa.respond(db, anon, f"Is INV-SO-{s}-1 paid?", HANDOFF)
+        assert r.kind == "refused" and "sign in" in r.text
+        r = await sa.respond(db, portal, f"Is INV-SO-{s}-1 paid?", HANDOFF)
+        assert r.kind == "invoice" and "partially paid" in r.text and "KES 1,440.00" in r.text and "balance 1,000.00" in r.text
+        r = await sa.respond(db, portal, f"Is INV-SO-{s}-2 paid?", HANDOFF)       # another customer's invoice
+        assert r.kind == "refused" and "couldn't find" in r.text and "99" not in r.text
+        r = await sa.respond(db, portal, "Show my unpaid invoices", HANDOFF)
+        assert r.kind == "invoice" and f"INV-SO-{s}-1" in r.text and f"INV-SO-{s}-2" not in r.text, r.text
+        r = await sa.respond(db, portal, "How many loyalty points do I have?", HANDOFF)
+        assert r.kind == "loyalty" and "not enrolled" in r.text
+        tier = LoyaltyTier(tier_code=f"G-{s}", tier_name="Gold")
+        db.add(tier)
+        await db.flush()
+        db.add(CustomerLoyaltyAccount(customer_id=mine.id, tier_id=tier.id, total_points=320, lifetime_points=900))
+        await db.flush()
+        r = await sa.respond(db, portal, "Habari, alama zangu za uaminifu ni ngapi?", HANDOFF)
+        assert r.kind == "loyalty" and r.text == "Una pointi 320 za uaminifu (Gold)."
         r = await sa.respond(db, anon, "Tell me about quantum chromodynamics", HANDOFF)
         assert r.kind == "handoff" and r.handoff
         await db.rollback()

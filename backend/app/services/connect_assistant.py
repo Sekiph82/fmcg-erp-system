@@ -24,6 +24,7 @@ from app.services import connect_directory as cd
 
 log = logging.getLogger(__name__)
 NAME = "assistant"
+DISPLAY_NAME = "POVU"
 WELCOME = {
     "en": "Hello {name}, I am the POVU assistant. Ask me about POVU products, the status of your orders (for example: status of {example}) "
           "or ask me to open a support ticket. Write \"person\" at any time to reach our team.",
@@ -166,12 +167,22 @@ async def sync_once(timeout_ms: int = 30000) -> Optional[int]:
         return handled
 
 
+async def set_display_name() -> None:
+    """Partners see the ERP connector as "POVU", not its account name (shown on every notice and assistant answer)."""
+    me = (await cd._client("GET", "/account/whoami"))["user_id"]
+    await cd._client("PUT", f"/profile/{quote(me, safe='')}/displayname", {"displayname": DISPLAY_NAME})
+
+
 async def run_connect_assistant() -> None:
+    named = False
     while True:
         if not cd.configured():
             await asyncio.sleep(60)
             continue
         try:
+            if not named:
+                await set_display_name()
+                named = True
             if await sync_once() is None:
                 await asyncio.sleep(30)   # another worker process is the active one
         except asyncio.CancelledError:

@@ -44,6 +44,10 @@ FINANCIAL = re.compile(r"\b(refund|money back|cancel (my |the |an )?order|charge
                        r"credit note|pay me|write.?off|rudisha pesa|kurejesha|punguzo|ghairi|para iadesi|iade et|"
                        r"siparişi iptal|sipariş iptal|indirim)\b", re.I)
 ORDER_REF = re.compile(r"\b((?:SO|WEB)[-_ ]?[A-Z0-9-]{3,})\b", re.I)   # WEB-: portal / POVU CONNECT orders (M54.S01.T003)
+INVOICE_REF = re.compile(r"\b(INV[-_ ]?(?=[A-Z0-9-]*\d)[A-Z0-9-]{3,})\b", re.I)   # needs a digit: not the word "invoices"   # checked before ORDER_REF: INV-SO-... names an invoice
+OPEN_INVOICES = re.compile(r"\b(unpaid|open|outstanding|due)\b.{0,15}\binvoices?\b|\bwhat do i owe\b|\bmy balance\b|"
+                           r"\bankara (zangu|ambazo)\b|\bdeni langu\b|\b(ödenmemiş|açık) faturalar\w*|\bborcum\b", re.I)
+LOYALTY = re.compile(r"\b(loyalty|my points|points balance|pointi|alama zangu|puan\w*)\b", re.I)
 TICKET_REF = re.compile(r"\b(TKT[-_ ]?[A-Z0-9-]{3,}|HD[-_ ]?[A-Z0-9-]{3,})\b", re.I)
 SAFETY = re.compile(
     r"\b(rash|burn(ed|t|s|ing)?|blister\w*|allerg\w*|swallow\w*|ingest\w*|poison\w*|hospital|vomit\w*|inhal\w*|fumes?|"
@@ -76,6 +80,11 @@ T = {
            "not_found": "I couldn't find {ref} on your account. Please check the number, or type 'person' to talk to our team.",
            "order": "Order {ref}: {status}. Ordered {date}; requested delivery {delivery}. Payment: {payment}.",
            "ticket": "Ticket {ref} ({subject}): {status}.",
+           "invoice": "Invoice {ref}: {status}. Total {cur} {total}, paid {paid}, balance {balance}; due {due}.",
+           "invoices_open": "Your unpaid invoices:",
+           "invoices_none": "You have no unpaid invoices.",
+           "loyalty": "You have {points} loyalty points{tier}.",
+           "loyalty_none": "Your account is not enrolled in the loyalty programme. Type 'person' to ask our team.",
            "articles": "Here is what our help articles say:",
            "answer_src": "Sources:",
            "more": "Type 'person' if you still need our team.",
@@ -94,6 +103,11 @@ T = {
            "not_found": "Sikupata {ref} kwenye akaunti yako. Tafadhali angalia namba, au andika 'person' kuongea na timu yetu.",
            "order": "Oda {ref}: {status}. Iliagizwa {date}; usafirishaji ulioombwa {delivery}. Malipo: {payment}.",
            "ticket": "Tiketi {ref} ({subject}): {status}.",
+           "invoice": "Ankara {ref}: {status}. Jumla {cur} {total}, imelipwa {paid}, salio {balance}; tarehe ya mwisho {due}.",
+           "invoices_open": "Ankara zako ambazo hazijalipwa:",
+           "invoices_none": "Huna ankara ambazo hazijalipwa.",
+           "loyalty": "Una pointi {points} za uaminifu{tier}.",
+           "loyalty_none": "Akaunti yako haijasajiliwa kwenye mpango wa uaminifu. Andika 'person' kuuliza timu yetu.",
            "articles": "Makala zetu za msaada (kwa Kiingereza) zinasema:",
            "answer_src": "Vyanzo:",
            "more": "Andika 'person' kama bado unahitaji timu yetu.",
@@ -112,6 +126,11 @@ T = {
            "not_found": "{ref} hesabınızda bulunamadı. Lütfen numarayı kontrol edin veya ekibimizle konuşmak için 'person' yazın.",
            "order": "Sipariş {ref}: {status}. Sipariş tarihi {date}; istenen teslimat {delivery}. Ödeme: {payment}.",
            "ticket": "Talep {ref} ({subject}): {status}.",
+           "invoice": "Fatura {ref}: {status}. Toplam {cur} {total}, ödenen {paid}, kalan {balance}; vade {due}.",
+           "invoices_open": "Ödenmemiş faturalarınız:",
+           "invoices_none": "Ödenmemiş faturanız yok.",
+           "loyalty": "{points} sadakat puanınız var{tier}.",
+           "loyalty_none": "Hesabınız sadakat programına kayıtlı değil. Ekibimize sormak için 'person' yazın.",
            "articles": "Yardım makalelerimiz şunu söylüyor (İngilizce):",
            "answer_src": "Kaynaklar:",
            "more": "Ekibimize yine de ihtiyacınız varsa 'person' yazın.",
@@ -127,14 +146,15 @@ T = {
 }
 
 # the only things the agent can do; anything else is refused. Reads need a signed-in customer; writes only propose.
-TOOLS = {"order_status": "read", "ticket_status": "read", "propose_ticket": "propose", "propose_comment": "propose"}
+TOOLS = {"order_status": "read", "ticket_status": "read", "invoice_status": "read", "open_invoices": "read", "loyalty_balance": "read",
+         "propose_ticket": "propose", "propose_comment": "propose"}
 
 
 @dataclass
 class Reply:
     text: str
     handoff: bool = False
-    kind: str = "answer"            # answer | order | ticket | refused | handoff | proposal | safety
+    kind: str = "answer"            # answer | order | ticket | invoice | loyalty | refused | handoff | proposal | safety
     citations: list[str] = field(default_factory=list)
     mode: str = "RULES"             # LLM | FALLBACK | RULES
     action_id: Optional[str] = None
@@ -215,6 +235,18 @@ async def call_tool(db: AsyncSession, name: str, cust: Optional[uuid.UUID], **kw
         from app.models.sales import SalesOrder
         return (await db.execute(select(SalesOrder).where(func.upper(SalesOrder.order_no) == kw["ref"],
                                                           SalesOrder.customer_id == cust))).scalar_one_or_none()
+    if name in ("invoice_status", "open_invoices"):
+        from app.models.sales import Invoice, InvoiceStatus
+        q = select(Invoice).where(Invoice.customer_id == cust, Invoice.status != InvoiceStatus.DRAFT)
+        if name == "invoice_status":
+            return (await db.execute(q.where(func.upper(Invoice.invoice_no) == kw["ref"]))).scalar_one_or_none()
+        return (await db.execute(q.where(Invoice.status.in_((InvoiceStatus.ISSUED, InvoiceStatus.PARTIALLY_PAID, InvoiceStatus.OVERDUE)))
+                                 .order_by(Invoice.due_date).limit(5))).scalars().all()
+    if name == "loyalty_balance":
+        from sqlalchemy.orm import selectinload
+        from app.models.loyalty import CustomerLoyaltyAccount
+        return (await db.execute(select(CustomerLoyaltyAccount).options(selectinload(CustomerLoyaltyAccount.tier)).where(
+            CustomerLoyaltyAccount.customer_id == cust, CustomerLoyaltyAccount.is_active.is_(True)))).scalar_one_or_none()
     if name in ("ticket_status", "propose_comment"):
         from app.models.helpdesk import HelpdeskTicket
         return (await db.execute(select(HelpdeskTicket).where(func.upper(HelpdeskTicket.ticket_no) == kw["ref"],
@@ -465,6 +497,25 @@ async def respond(db: AsyncSession, sess, text: str, handoff_words: re.Pattern) 
         await db.flush()
         r = Reply(msg, kind="proposal", action_id=str(a.id))
         return await out(r, "PROPOSAL")
+    invoice = INVOICE_REF.search(text)
+    if invoice or OPEN_INVOICES.search(text) or LOYALTY.search(text):
+        if cust is None:
+            return await out(Reply(t["sign_in"], kind="refused"), "REFUSED")
+        if invoice or OPEN_INVOICES.search(text):
+            rows = ([await call_tool(db, "invoice_status", cust, ref=_norm(invoice.group(1)))] if invoice
+                    else await call_tool(db, "open_invoices", cust))
+            if invoice and rows[0] is None:
+                return await out(Reply(t["not_found"].format(ref=_norm(invoice.group(1))), kind="refused"), "REFUSED")
+            lines = [t["invoice"].format(ref=i.invoice_no, status=i.status.value.lower().replace("_", " "), cur=i.currency,
+                                         total=f"{i.total_amount:,.2f}", paid=f"{i.paid_amount:,.2f}",
+                                         balance=f"{i.total_amount - i.paid_amount:,.2f}", due=i.due_date.isoformat()) for i in rows]
+            body = lines[0] if invoice else "\n".join([t["invoices_open"], *lines]) if lines else t["invoices_none"]
+            return await out(Reply(body, kind="invoice"), "INVOICE")
+        acc = await call_tool(db, "loyalty_balance", cust)
+        if acc is None:
+            return await out(Reply(t["loyalty_none"], kind="loyalty"), "LOYALTY")
+        return await out(Reply(t["loyalty"].format(points=acc.total_points, tier=f" ({acc.tier.tier_name})" if acc.tier else ""),
+                               kind="loyalty"), "LOYALTY")
     if order or ticket:
         if cust is None:
             return await out(Reply(t["sign_in"], kind="refused"), "REFUSED")
