@@ -303,7 +303,14 @@ async def readiness():
 async def health():
     """Legacy combined health endpoint with cached DB check."""
     db_status = await _check_db_health()
-    return {"status": "ok", "database": db_status}
+    out = {"status": "ok", "database": db_status}
+    if db_status == "connected":   # M54.S01.T003: the 24/7 CONNECT assistant worker's last pass (no data, no secrets)
+        from app.services import connect_assistant
+        try:
+            out["connect_assistant"] = await connect_assistant.health()
+        except Exception:
+            out["connect_assistant"] = {"status": "unknown"}
+    return out
 
 
 @app.get("/metrics")

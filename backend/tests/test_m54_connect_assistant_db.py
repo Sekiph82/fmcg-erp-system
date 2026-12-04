@@ -205,3 +205,12 @@ async def test_connect_assistant(monkeypatch, tmp_path):
     batches.append(batch("b5", (mx, "$e7", "asante")))   # waiting for a person: the bot stays quiet, the message is in the CRM chat
     await ca.sync_once()
     assert len(said()) == n
+
+    # worker health on /health: ok after a recent pass, stale when the worker stopped (no data, no secrets in the answer)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        h = (await c.get("/health")).json()["connect_assistant"]
+        assert h["status"] == "ok" and h["last_pass_age_s"] <= ca.HEALTHY_AGE_S
+        async with AsyncSessionLocal() as db:
+            (await db.get(ConnectSyncState, "assistant")).updated_at -= timedelta(minutes=10)
+            await db.commit()
+        assert (await c.get("/health")).json()["connect_assistant"]["status"] == "stale"

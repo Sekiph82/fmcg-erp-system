@@ -25,6 +25,7 @@ from app.services import connect_directory as cd
 log = logging.getLogger(__name__)
 NAME = "assistant"
 DISPLAY_NAME = "POVU"
+HEALTHY_AGE_S = 120
 WELCOME = {
     "en": "Hello {name}, I am the POVU assistant. Ask me about POVU products, the status of your orders (for example: status of {example}) "
           "or ask me to open a support ticket. Write \"person\" at any time to reach our team.",
@@ -205,6 +206,21 @@ async def sync_once(timeout_ms: int = 30000) -> Optional[int]:
         state.next_batch, state.updated_at = r["next_batch"], datetime.now(timezone.utc)
         await db.commit()
         return handled
+
+
+async def health() -> dict:
+    """For /health: "off" (CONNECT not configured), "not_started", "ok" (a /sync pass finished in the last 2 minutes; a pass
+    long-polls 30 s) or "stale" (worker down or stuck: partners' messages wait, nothing is lost, the position resumes)."""
+    from app.db.session import AsyncSessionLocal
+    from app.models.notifications import ConnectSyncState
+    if not cd.configured():
+        return {"status": "off"}
+    async with AsyncSessionLocal() as db:
+        row = await db.get(ConnectSyncState, NAME)
+    if row is None or not row.next_batch:
+        return {"status": "not_started"}
+    age = int((datetime.now(timezone.utc) - row.updated_at).total_seconds())
+    return {"status": "ok" if age <= HEALTHY_AGE_S else "stale", "last_pass_age_s": age}
 
 
 async def set_display_name() -> None:

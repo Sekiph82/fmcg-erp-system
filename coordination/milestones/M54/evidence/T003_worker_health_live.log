@@ -1,0 +1,21 @@
+M54.S01.T003 worker health, live 2026-12-05: connect-assistant worker (run_connect_assistant) against the local CONNECT Synapse on a disposable DB from m54_tmpl; health = connect_assistant.health() as served under /health (stale window shortened to 60 s for this run, production 120 s). Run 90 s, stop, watch, restart 60 s.
+[   4.1s] start 2026-12-04T22:52:20+00:00 health {'status': 'not_started'}
+[   4.3s] health {'status': 'not_started'}
+[  19.3s] health {'status': 'ok', 'last_pass_age_s': 14}
+[  34.3s] health {'status': 'ok', 'last_pass_age_s': 29}
+[  49.4s] health {'status': 'ok', 'last_pass_age_s': 14}
+[  64.4s] health {'status': 'ok', 'last_pass_age_s': 29}
+[  79.4s] health {'status': 'ok', 'last_pass_age_s': 13}
+[  94.4s] worker stopped
+[  94.4s] health {'status': 'ok', 'last_pass_age_s': 28}
+[ 109.5s] health {'status': 'ok', 'last_pass_age_s': 43}
+[ 124.5s] health {'status': 'ok', 'last_pass_age_s': 59}
+[ 139.5s] health {'status': 'stale', 'last_pass_age_s': 74}
+[ 154.5s] health {'status': 'stale', 'last_pass_age_s': 89}
+[ 169.6s] health {'status': 'stale', 'last_pass_age_s': 104}
+[ 184.6s] restart
+[ 184.9s] health {'status': 'stale', 'last_pass_age_s': 119}
+[ 199.9s] health {'status': 'stale', 'last_pass_age_s': 134}
+[ 215.0s] health {'status': 'stale', 'last_pass_age_s': 149}
+[ 230.0s] health {'status': 'ok', 'last_pass_age_s': 14}
+[ 245.0s] worker stopped
