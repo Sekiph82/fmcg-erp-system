@@ -41,6 +41,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
     return r;
   });
   const [newChat, setNewChat] = useState(false);
+  const [orderStart, setOrderStart] = useState(0);   // > 0: Orders opens on a new cart (chat action "New order")
   const c = getClient();
   if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
@@ -49,7 +50,8 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
   if (newChat) return <NewChat onOpen={(id) => { setNewChat(false); setRoomId(id); }} onClose={() => setNewChat(false)} />;
-  if (roomId) return <><Offline show={offline} /><Conversation roomId={roomId} onBack={() => setRoomId(undefined)} /></>;
+  if (roomId) return <><Offline show={offline} /><Conversation roomId={roomId} onBack={() => setRoomId(undefined)}
+    onOrder={partner ? () => { setRoomId(undefined); setTab("orders"); setOrderStart((n) => n + 1); } : undefined} /></>;
   return (
     <div className="home">
       <header className="top"><img src="/povu-brand/connect/icons/app/connect-icon-192.png" alt="" /><h1>{t(tabs.find((x) => x.id === tab)!.label)}</h1></header>
@@ -57,7 +59,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
       <main className="tab-body">
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <section className="panel"><p>{t("calls.soon")}</p></section>}
-        {tab === "orders" && (partner ? <Orders /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
+        {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
         {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}
       </main>

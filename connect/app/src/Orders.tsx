@@ -30,9 +30,9 @@ const money = (cur: string, n: number | null) => (n === null ? "" : `${cur} ${n.
 const status = (s: string) => s.split(".").pop()!;
 const tomorrow = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
-export default function Orders() {
+export default function Orders({ start = false }: { start?: boolean }) {
   useLang();
-  const [view, setView] = useState<"list" | "new" | "review" | "done" | "detail">("list");
+  const [view, setView] = useState<"list" | "new" | "review" | "done" | "detail">(start ? "new" : "list");
   const [detail, setDetail] = useState<Detail>();
   const [orders, setOrders] = useState<Order[]>();
   const [search, setSearch] = useState("");

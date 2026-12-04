@@ -1,6 +1,6 @@
 // M54.S01.T002 self-service order from the POVU CONNECT app, end to end on the local stack with synthetic data: a partner (@p-<portal
 // user id>, as the phone sign-in creates it) opens Orders, searches the ERP catalogue, fills the cart, gets the ERP's quote, places the
-// order (submit tapped twice: one order), sees it in "My orders", opens it (progress, expected date) and orders again; then checks the ERP refuses the same session outside the ordering
+// order (submit tapped twice: one order), sees it in "My orders", opens it (progress, expected date) and orders again, starts an order from a chat; then checks the ERP refuses the same session outside the ordering
 // routes. Runs against a temporary ERP on a DISPOSABLE database behind the CONNECT proxy. Prints no secret.
 // Usage: node connect/app/e2e/orders.mjs <portal user hex> <fixture suffix> [evidence dir]
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
@@ -65,6 +65,14 @@ try {
   check("order again: new cart, ERP quote at today's prices", await page.getByText("Total: KES 8,640.00").isVisible());
 
   const tok = me.accessToken;
+  // chat action: from a conversation, "New order" opens the same ordering flow (a chat message is never an order)
+  const room = (await api(tok, "POST", "/_matrix/client/v3/createRoom", { preset: "private_chat", name: `Duka Bora orders ${sfx}` })).json.room_id;
+  await page.goto(`${APP}/?room=${encodeURIComponent(room)}`);
+  await page.getByRole("button", { name: "More options" }).click();
+  await page.getByRole("menuitem", { name: "New order" }).click();
+  await page.getByRole("searchbox", { name: "Search products" }).waitFor();
+  check("chat action New order opens an empty cart in Orders", await page.getByRole("heading", { name: "Cart (0)" }).isVisible());
+  await api(env.CONNECT_ADMIN_TOKEN, "DELETE", `/_synapse/admin/v2/rooms/${encodeURIComponent(room)}`, { purge: true });
   const inv = await fetch(`${APP}/erp-api/api/v1/portal-self/invoices`, { headers: { Authorization: `Bearer ${tok}` } });
   check("proxy does not pass non-ordering ERP routes (app page, not ERP JSON)", !(inv.headers.get("content-type") || "").includes("json"));
   check("ERP itself refuses the session outside ordering", (await api(tok, "GET", "/api/v1/portal-self/invoices", undefined, env.ERP_DIRECT)).status === 401);

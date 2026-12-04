@@ -40,7 +40,7 @@ function Media({ content }: { content: sdk.IContent }) {
   return <a href={src} download={content.body || "file"}>📎 {content.body || t("chat.file")}</a>;
 }
 
-export default function Conversation({ roomId, onBack }: { roomId: string; onBack: () => void }) {
+export default function Conversation({ roomId, onBack, onOrder }: { roomId: string; onBack: () => void; onOrder?: () => void }) {
   useLang(); useClientTick();
   const c = getClient()!;
   const me = c.getUserId()!;
@@ -282,6 +282,7 @@ export default function Conversation({ roomId, onBack }: { roomId: string; onBac
       </header>
       {menu && (
         <ul className="sheet" role="menu">
+          {onOrder && <li><button role="menuitem" onClick={() => { setMenu(false); onOrder(); }}>{t("orders.new")}</button></li>}
           <li><button role="menuitem" onClick={() => setMuted(roomId, !isMuted(roomId)).catch(fail)}>{isMuted(roomId) ? t("chat.unmute") : t("chat.mute")}</button></li>
           <li><button role="menuitem" onClick={() => { setPollForm(["", "", ""]); setMenu(false); }}>{t("poll.create")}</button></li>
           <li><button role="menuitem" onClick={() => toggleTag(PIN)}>{hasTag(room, PIN) ? t("chat.unpin") : t("chat.pin")}</button></li>
