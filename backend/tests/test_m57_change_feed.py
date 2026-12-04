@@ -224,3 +224,46 @@ async def test_change_feed_commit_order_tombstones_versions_snapshot_and_expiry(
         assert (await feed(encode_cursor(uuid4(), 1), ok=422))["code"] == "validation_failed"
         r = await c.get(f"/api/v1/sync/snapshots/{fresh['snapshot_id']}/recipe", headers=svc)
         assert r.status_code == 422
+
+
+@DB
+@pytest.mark.asyncio
+async def test_1_4_0_product_barcode_symbology_in_feed_and_snapshot():   # PackLab PL-0518 reads the symbology, never guesses it
+    from sqlalchemy import select
+
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.company import Company
+    from app.models.ecosystem_identity import ServiceAccount
+    from app.models.gs1 import BarcodeType, PackagingLevel, ProductGS1Config
+    from app.models.master import Product, ProductCategory, UnitOfMeasure
+    from app.services.ecosystem_contract import validate
+
+    s = uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        cid = (await db.execute(select(Company.id).limit(1))).scalar_one()
+        db.add(ServiceAccount(name="PackLab server", client_id=f"packlab-{s}", app="packlab", company_id=cid, scopes=["feed.read"]))
+        await db.commit()
+    svc = {"Authorization": f"Bearer {_token(str(uuid4()), azp=f'packlab-{s}', scope='feed.read')}"}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        manifest = (await c.post("/api/v1/sync/snapshots", headers=svc)).json()
+        assert "product_barcode" in {e["entity"] for e in manifest["entities"]}
+        async with AsyncSessionLocal() as db:
+            prod = Product(sku=f"POVU-HW-250-{s}", name=f"POVU hand wash 250 ml {s}", category=ProductCategory.PERSONAL_CARE,
+                           uom=UnitOfMeasure.PCS)
+            db.add(prod)
+            await db.flush()
+            gs1 = ProductGS1Config(product_id=prod.id, gtin=f"0{int(s, 16) % 10 ** 11:011d}", barcode_type=BarcodeType.UPC_A,
+                                   packaging_level=PackagingLevel.UNIT, carton_gtin="1" + "0" * 13)
+            db.add(gs1)
+            await db.commit()
+            pid, gid, gtin = str(prod.id), str(gs1.id), gs1.gtin
+        r = await c.get("/api/v1/sync/feed", params={"cursor": manifest["resume_cursor"]}, headers=svc)
+        validate("change_feed_page", r.json())
+        ev = [e for e in r.json()["events"] if e["entity"] == "product_barcode"]
+        assert [e["record_id"] for e in ev] == [gid] and ev[0]["op"] == "upsert"
+        assert ev[0]["data"] == {"id": gid, "product_id": pid, "gtin": gtin, "barcode_type": "UPC_A", "packaging_level": "UNIT",
+                                 "carton_gtin": "1" + "0" * 13, "pallet_gtin": None, "is_active": True}
+        snap = (await c.post("/api/v1/sync/snapshots", headers=svc)).json()
+        page = (await c.get(f"/api/v1/sync/snapshots/{snap['snapshot_id']}/product_barcode", params={"page": 1}, headers=svc)).json()
+        assert gid in {e["record_id"] for e in page["events"]}

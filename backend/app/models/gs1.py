@@ -21,6 +21,8 @@ class BarcodeType(str, enum.Enum):
     QR_CODE    = "QR_CODE"
     CODE128    = "CODE128"
     GS1_DATAMATRIX = "GS1_DATAMATRIX"
+    UPC_A      = "UPC_A"
+    ITF14      = "ITF14"
 
 
 class PackagingLevel(str, enum.Enum):
