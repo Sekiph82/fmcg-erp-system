@@ -136,3 +136,4 @@ label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
 .poll-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .poll-form input { min-height: 40px; padding: 0 10px; border: 1px solid var(--cpd-color-border-interactive-primary, #9199a4); border-radius: 8px; font: inherit; }
 .login-or { text-align: center; margin: 4px 0 0; font-size: 13px; opacity: .8; }
+.order-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }

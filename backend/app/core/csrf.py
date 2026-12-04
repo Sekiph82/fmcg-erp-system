@@ -28,6 +28,10 @@ class CSRFOriginMiddleware(BaseHTTPMiddleware):
         # assertion, InResponseTo bound to this browser's request cookie and the replay store, not the Origin.
         if request.method == "POST" and request.url.path == "/api/v1/sso/saml/acs":
             return await call_next(request)
+        # M54.S01.T002: a request carrying its own Authorization header and no cookies (the POVU CONNECT app with the person's Matrix
+        # token) cannot be forged by another site: a browser never adds that header by itself, so no ambient credential is at stake.
+        if "authorization" in request.headers and "cookie" not in request.headers:
+            return await call_next(request)
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
             origin = request.headers.get("origin")
             referer = request.headers.get("referer")

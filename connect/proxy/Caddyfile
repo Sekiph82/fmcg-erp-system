@@ -31,6 +31,13 @@ http://localhost:8448 {
 		uri strip_prefix /erp-api
 		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
 	}
+	# Self-service ordering (M54.S01.T002): only the partner portal's ordering routes; the ERP accepts the person's Matrix token there
+	# (checked with Synapse) and only for @p-<portal user> accounts
+	@erporders path_regexp ^/erp-api/api/v1/portal-self/(me|catalog|payment-options|promotions|orders(/quote|/[0-9a-f-]{36})?)$
+	handle @erporders {
+		uri strip_prefix /erp-api
+		reverse_proxy {$ERP_API_UPSTREAM:host.docker.internal:8000}
+	}
 	handle /_synapse/client/* {
 		reverse_proxy synapse:8008
 	}

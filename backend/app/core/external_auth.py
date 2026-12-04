@@ -113,14 +113,36 @@ async def get_portal_user(request: Request, db: AsyncSession = Depends(get_db)):
     """The signed-in distributor/customer portal user, with an ACTIVE account."""
     from app.models.portal import PortalAccountStatus, PortalUser
 
-    claims = await _claims(request, "portal")
+    matrix = not request.cookies.get(COOKIES["portal"]) and request.headers.get("authorization", "").startswith("Bearer ")
+    if matrix:   # M54.S01.T002: the POVU CONNECT app, signed in by phone as @p-<portal user id>
+        claims = {"uid": await _connect_portal_user(request)}
+    else:
+        claims = await _claims(request, "portal")
     await _enter_company("portal_users", claims["uid"])   # M52.S01.T017: the signed cookie names the person; their own row names the company
     user = (await db.execute(select(PortalUser).options(selectinload(PortalUser.account))
                              .where(PortalUser.id == claims["uid"]))).scalar_one_or_none()
     if (user is None or not user.is_active or user.account.portal_status != PortalAccountStatus.ACTIVE
-            or not hmac.compare_digest(claims.get("pwf", ""), _fingerprint(user.password_hash))):
+            or not (matrix or hmac.compare_digest(claims.get("pwf", ""), _fingerprint(user.password_hash)))):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Please sign in.")
+    user.via_connect = matrix   # order notes/audit say the order came from POVU CONNECT
     return user
+
+
+# Portal routes the CONNECT app may use with the person's Matrix session (ordering and its status); everything else needs the portal cookie
+CONNECT_PORTAL_PATHS = re.compile(r"^/api/v1/portal-self/(me|catalog|payment-options|promotions|orders(/quote|/[0-9a-f-]{36})?)$")
+_PARTNER_MXID = re.compile(r"^@p-([0-9a-f]{32}):")
+
+
+async def _connect_portal_user(request: Request) -> uuid.UUID:
+    """The portal user behind a CONNECT Matrix access token: the homeserver says whose token it is (whoami); partner accounts are
+    created only by the ERP's phone sign-in as @p-<portal user id hex>, so staff and other Matrix accounts never match."""
+    from app.api.v1.endpoints.connect_push_public import _matrix_user
+    if not CONNECT_PORTAL_PATHS.match(request.url.path):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Please sign in.")
+    m = _PARTNER_MXID.match(await _matrix_user(request.headers.get("authorization")))
+    if not m:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Please sign in.")
+    return uuid.UUID(m.group(1))
 
 
 async def get_supplier_user(request: Request, db: AsyncSession = Depends(get_db)):

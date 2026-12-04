@@ -12,6 +12,7 @@ import ChatList from "./ChatList";
 import Conversation from "./Conversation";
 import Profile from "./Profile";
 import NewChat from "./NewChat";
+import Orders from "./Orders";
 import { unread, useClientTick } from "./rooms";
 
 // ERP pages open in POVU ERP itself; the ERP decides what this account may see.
@@ -56,7 +57,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
       <main className="tab-body">
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <section className="panel"><p>{t("calls.soon")}</p></section>}
-        {tab === "orders" && (partner ? <ErpPanel text="orders.partner" path="/portal" open="erp.portal" /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
+        {tab === "orders" && (partner ? <Orders /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
         {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}
       </main>

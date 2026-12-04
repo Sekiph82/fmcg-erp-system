@@ -380,24 +380,11 @@ async def catalog(search: Optional[str] = Query(None, max_length=100), page: int
     return {"currency": customer.currency, "page": page, "items": items, "has_more": len(rows) == 50}
 
 
-@router.post("/orders", status_code=201)
-async def place_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+async def _priced(db: AsyncSession, body: OrderIn, customer, dist):
+    """Server prices of an order's lines (list price for the account, before promotions) and the payment method; 422 when not orderable."""
     from app.models.master import Product
-    from app.models.sales import OrderSource, PaymentMethod, SalesOrder, SOLine, SOStatus
-    from app.services.commercial_access_service import inherit_commercial_scope
-
-    if user.role_type not in ORDERING_ROLES:
-        raise HTTPException(403, "Your portal role cannot place orders.")
-    customer = await _customer(db, user)
-    if body.requested_delivery_date < date.today():
-        raise HTTPException(422, "The delivery date cannot be in the past.")
-    offline_id = f"portal:{user.account.id}:{body.client_ref}"
-    existing = (await db.execute(select(SalesOrder).where(SalesOrder.offline_id == offline_id))).scalar_one_or_none()
-    if existing is not None:  # same submission again (double click, retry): the first order, never a second
-        return {"id": str(existing.id), "order_no": existing.order_no, "status": existing.status.value, "duplicate": True}
     if len({l.product_id for l in body.lines}) != len(body.lines):
         raise HTTPException(422, "Each product may appear only once in an order.")
-    dist = _distributor_id(user)
     priced = []
     for line in body.lines:
         product = await db.get(Product, line.product_id)
@@ -411,12 +398,45 @@ async def place_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_u
     method = body.payment_method or opts["default"]
     if method not in opts["allowed"]:
         raise HTTPException(422, "This payment method is not available for your account.")
+    return priced, method
+
+
+@router.post("/orders/quote")
+async def quote_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+    """M54.S01.T002 review step: the ERP's own prices for the cart, nothing saved. Promotions are applied when the order is placed."""
+    if user.role_type not in ORDERING_ROLES:
+        raise HTTPException(403, "Your portal role cannot place orders.")
+    customer = await _customer(db, user)
+    priced, method = await _priced(db, body, customer, _distributor_id(user))
+    show = bool(user.account.can_view_prices)
+    lines = [{"product_id": str(p.id), "sku": p.sku, "name": p.name, "quantity": float(q), "uom": p.uom.value,
+              "unit_price": float(price) if show else None, "line_total": float(q * price) if show else None} for p, q, price in priced]
+    return {"currency": customer.currency, "payment_method": method, "lines": lines,
+            "total": float(sum((q * price for _, q, price in priced), Decimal("0"))) if show else None}
+
+
+@router.post("/orders", status_code=201)
+async def place_order(body: OrderIn, user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+    from app.models.sales import OrderSource, PaymentMethod, SalesOrder, SOLine, SOStatus
+    from app.services.commercial_access_service import inherit_commercial_scope
+
+    if user.role_type not in ORDERING_ROLES:
+        raise HTTPException(403, "Your portal role cannot place orders.")
+    customer = await _customer(db, user)
+    if body.requested_delivery_date < date.today():
+        raise HTTPException(422, "The delivery date cannot be in the past.")
+    offline_id = f"portal:{user.account.id}:{body.client_ref}"
+    existing = (await db.execute(select(SalesOrder).where(SalesOrder.offline_id == offline_id))).scalar_one_or_none()
+    if existing is not None:  # same submission again (double click, retry): the first order, never a second
+        return {"id": str(existing.id), "order_no": existing.order_no, "status": existing.status.value, "duplicate": True}
+    dist = _distributor_id(user)
+    priced, method = await _priced(db, body, customer, dist)
     so = SalesOrder(order_no=f"WEB-{date.today():%y%m%d}-{secrets.token_hex(5).upper()}", customer_id=customer.id,
                     order_date=date.today(), requested_delivery_date=body.requested_delivery_date,
                     status=SOStatus.DRAFT, currency=customer.currency, payment_method=PaymentMethod(method),
                     source=OrderSource.DISTRIBUTOR, distributor_id=dist, offline_id=offline_id,
                     offline_synced_at=datetime.now(timezone.utc),
-                    notes=f"Portal order by {user.full_name} ({user.email})" + (f": {body.notes}" if body.notes else ""))
+                    notes=f"{'POVU CONNECT' if getattr(user, 'via_connect', False) else 'Portal'} order by {user.full_name} ({user.email})" + (f": {body.notes}" if body.notes else ""))
     inherit_commercial_scope(so, customer)
     db.add(so)
     try:

@@ -1,0 +1,110 @@
+"""M54.S01.T002 self-service ordering from POVU CONNECT on a disposable PostgreSQL: the partner portal ordering routes accept the
+person's Matrix session (the homeserver says whose token it is) only for @p-<portal user> accounts and only on the ordering routes;
+the catalogue/quote/order are the ERP's own (server prices, quote saves nothing), a retried submit gives the same order, the order
+says it came from POVU CONNECT, and another account's order is not visible."""
+from __future__ import annotations
+
+import os
+import uuid
+from datetime import date, timedelta
+from decimal import Decimal
+
+import httpx
+import pytest
+import pytest_asyncio
+from fastapi import HTTPException
+
+pytestmark = pytest.mark.skipif(os.environ.get("ECO_DB") != "1", reason="requires the task-owned disposable PostgreSQL")
+API = "/api/v1/portal-self"
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def _dispose():
+    from app.db.session import engine
+    yield
+    await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_connect_partner_orders(monkeypatch):
+    from sqlalchemy import func, select
+    from app.api.v1.endpoints import connect_push_public as cp
+    from app.core.security import hash_password
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.master import Product, ProductCategory, UnitOfMeasure
+    from app.models.portal import PortalAccount, PortalAccountStatus, PortalAccountType, PortalUser, PortalUserRole
+    from app.models.sales import Customer, CustomerChannel, SalesOrder
+
+    s = uuid.uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        duka = Customer(code=f"DUKA-{s}", name=f"Duka Bora {s}", channel=CustomerChannel.RETAIL, currency="KES")
+        other = Customer(code=f"MAMA-{s}", name=f"Mama Mboga {s}", channel=CustomerChannel.RETAIL, currency="KES")
+        safi = Product(sku=f"POVU-SAFI-500-{s}", name=f"POVU Safi dish liquid 500 ml {s}", category=ProductCategory.HOUSEHOLD,
+                       uom=UnitOfMeasure.PCS, selling_price=Decimal("150"), standard_cost=Decimal("90"))
+        db.add_all([duka, other, safi])
+        await db.flush()
+        users = {}
+        for key, cust, role in (("buyer", duka, PortalUserRole.BUYER), ("viewer", duka, PortalUserRole.FINANCE), ("other", other, PortalUserRole.BUYER)):
+            acc = PortalAccount(account_code=f"PA-{key}-{s}", account_type=PortalAccountType.CUSTOMER, linked_customer_id=str(cust.id),
+                                portal_status=PortalAccountStatus.ACTIVE, can_view_prices=True)
+            db.add(acc)
+            await db.flush()
+            u = PortalUser(portal_account_id=acc.id, full_name=f"Amina {key}", email=f"{key}-{s}@example.com",
+                           password_hash=hash_password("unused-" + s), role_type=role, is_active=True)
+            db.add(u)
+            await db.flush()
+            users[key] = u.id
+        await db.commit()
+        safi_id, duka_id = safi.id, duka.id
+
+    tokens = {f"tok-{k}": f"@p-{v.hex}:connect.povu-demo.test" for k, v in users.items()}
+    tokens["tok-staff"] = "@amina.wanjiru:connect.povu-demo.test"
+
+    async def who(authorization):
+        mx = tokens.get((authorization or "").removeprefix("Bearer "))
+        if mx is None:
+            raise HTTPException(401, "Sign in to POVU CONNECT first.")
+        return mx
+    monkeypatch.setattr(cp, "_matrix_user", who)
+    h = lambda k: {"Authorization": f"Bearer tok-{k}"}   # noqa: E731
+    tomorrow = (date.today() + timedelta(days=1)).isoformat()
+    order = {"client_ref": f"connect-{s}", "requested_delivery_date": tomorrow, "lines": [{"product_id": str(safi_id), "quantity": "40"}]}
+
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        # who may use the Matrix session: partner accounts, ordering routes only
+        assert (await c.get(f"{API}/catalog", headers=h("nobody"))).status_code == 401
+        assert (await c.get(f"{API}/catalog", headers=h("staff"))).status_code == 401
+        assert (await c.get(f"{API}/invoices", headers=h("buyer"))).status_code == 401   # not an ordering route
+        assert (await c.post(f"{API}/password", json={"current_password": "x", "new_password": "y" * 12}, headers=h("buyer"))).status_code == 401
+
+        cat = (await c.get(f"{API}/catalog", params={"search": f"SAFI-500-{s}"}, headers=h("buyer"))).json()
+        assert [(i["sku"], i["unit_price"]) for i in cat["items"]] == [(f"POVU-SAFI-500-{s}", 150.0)] and cat["currency"] == "KES"
+        assert (await c.get(f"{API}/payment-options", headers=h("buyer"))).json()["allowed"] == ["credit", "mpesa", "cash"]
+
+        q = await c.post(f"{API}/orders/quote", json=order, headers=h("buyer"))
+        assert q.status_code == 200 and q.json()["total"] == 6000.0 and q.json()["lines"][0]["line_total"] == 6000.0
+        assert (await c.post(f"{API}/orders/quote", json=order, headers=h("viewer"))).status_code == 403   # finance role cannot order
+        async with AsyncSessionLocal() as db:
+            assert (await db.execute(select(func.count()).select_from(SalesOrder).where(SalesOrder.customer_id == duka_id))).scalar_one() == 0
+
+        r1 = await c.post(f"{API}/orders", json=order, headers=h("buyer"))
+        r2 = await c.post(f"{API}/orders", json=order, headers=h("buyer"))   # double tap / retry
+        assert r1.status_code == 201 and r1.json()["status"] == "DRAFT" and r1.json()["duplicate"] is False
+        assert r2.json()["id"] == r1.json()["id"] and r2.json()["duplicate"] is True
+        oid = r1.json()["id"]
+        mine = (await c.get(f"{API}/orders", headers=h("buyer"))).json()
+        assert [o["order_no"] for o in mine] == [r1.json()["order_no"]]
+        assert (await c.get(f"{API}/orders/{oid}", headers=h("buyer"))).json()["order_no"] == r1.json()["order_no"]
+        assert (await c.get(f"{API}/orders/{oid}", headers=h("other"))).status_code == 404   # another shop's order
+        assert (await c.get(f"{API}/orders", headers=h("other"))).json() == []
+
+    async with AsyncSessionLocal() as db:
+        so = await db.get(SalesOrder, uuid.UUID(oid))
+        assert so.notes.startswith("POVU CONNECT order by Amina buyer")
+        # a deactivated portal user loses access even with a live Matrix session
+        u = await db.get(PortalUser, users["buyer"])
+        u.is_active = False
+        await db.commit()
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        assert (await c.get(f"{API}/orders", headers=h("buyer"))).status_code == 401
