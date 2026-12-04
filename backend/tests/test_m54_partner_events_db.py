@@ -1,5 +1,5 @@
 """M54.S01.T001 customer/distributor business events in the customer's CONNECT room, disposable PostgreSQL + in-memory Synapse fake:
-order confirmed/prepared/dispatched, delivery on the way/delivered, invoice issued/paid, payment received are posted once each (any
+order confirmed/prepared/dispatched, delivery on the way/new expected date/delivered, invoice issued/paid, payment received are posted once each (any
 code path: after-flush hook), in the account's language, to the one customer room; a customer without a room gets no_room; a
 rolled-back change posts nothing; a failed post is retried by the reconciler."""
 from __future__ import annotations
@@ -94,6 +94,9 @@ async def test_partner_events_reach_the_customer_room_once(monkeypatch):
         db.add(sh)
         await db.commit()
         await settle()
+        sh.scheduled_date = date(2026, 12, 7)   # delivery date moved: new ETA notice
+        await db.commit()
+        await settle()
         sh.status = ShipmentStatus.DELIVERED
         inv = Invoice(invoice_no=f"INV-{s}", so_id=so.id, customer_id=duka_id, invoice_date=date(2026, 12, 5), due_date=date(2027, 1, 4),
                       status=InvoiceStatus.ISSUED, currency="KES", subtotal=Decimal("1000"), tax_amount=Decimal("160"), total_amount=Decimal("1160"))
@@ -112,11 +115,12 @@ async def test_partner_events_reach_the_customer_room_once(monkeypatch):
 
         got = texts()
         joined = "\n".join(got)
-        for line in (f"Oda SO-{s} inaandaliwa.", f"Mzigo SH-{s} (SO-{s}) uko njiani.", f"Mzigo SH-{s} (SO-{s}) umefikishwa.",
+        for line in (f"Oda SO-{s} inaandaliwa.", f"Mzigo SH-{s} (SO-{s}) uko njiani.", f"Mzigo SH-{s} (SO-{s}) sasa unatarajiwa tarehe 2026-12-07.",
+                     f"Mzigo SH-{s} (SO-{s}) umefikishwa.",
                      f"Ankara INV-{s} imetolewa, inalipwa 2027-01-04.", f"Malipo ya KES 1,160.00 yamepokelewa kwa ankara INV-{s}. Asante.",
                      f"Ankara INV-{s} imelipwa yote. Asante."):
             assert joined.count(line) == 1, line
-        assert len(got) == 7
+        assert len(got) == 8
 
         # the same event key never posts twice
-        assert (await pe.deliver(db, [f"so:{so.id}:CONFIRMED", f"inv:{inv.id}:PAID"]))["sent"] == 0 and len(texts()) == 7
+        assert (await pe.deliver(db, [f"so:{so.id}:CONFIRMED", f"inv:{inv.id}:PAID"]))["sent"] == 0 and len(texts()) == 8

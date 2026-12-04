@@ -1,6 +1,6 @@
 """M54.S01.T001: customer/distributor business events in POVU CONNECT.
 
-Order confirmed / being prepared / dispatched / cancelled, shipment on the way / delivered, invoice issued / overdue / paid and payment
+Order confirmed / being prepared / dispatched / cancelled, shipment on the way / new expected date / delivered, invoice issued / overdue / paid and payment
 received are posted by the ERP connector as one notice in the customer's CONNECT business room (connect_rooms scope
 `portal_account`, people of that portal account + the responsible sales staff). One room message, not one per person or per
 channel, so the app and the portal never show the same event twice.
@@ -27,19 +27,19 @@ MAX_ATTEMPTS = 3
 TEXT = {
     "en": {"so:CONFIRMED": "Order {ref} is confirmed.", "so:PICKING": "Order {ref} is being prepared.",
            "so:SHIPPED": "Order {ref} is dispatched.", "so:CANCELLED": "Order {ref} is cancelled.",
-           "sh:DISPATCHED": "Delivery {ref} is on the way.", "sh:DELIVERED": "Delivery {ref} is delivered.",
+           "sh:DISPATCHED": "Delivery {ref} is on the way.", "sh:ETA": "Delivery {ref} is now expected on {date}.", "sh:DELIVERED": "Delivery {ref} is delivered.",
            "inv:ISSUED": "Invoice {ref} is issued, due {due}.", "inv:OVERDUE": "Invoice {ref} is overdue.",
            "inv:PAID": "Invoice {ref} is paid in full. Thank you.", "pay:RECEIVED": "Payment of {amount} received for invoice {ref}. Thank you.",
            "open": "Details: {url}"},
     "sw": {"so:CONFIRMED": "Oda {ref} imethibitishwa.", "so:PICKING": "Oda {ref} inaandaliwa.",
            "so:SHIPPED": "Oda {ref} imetumwa.", "so:CANCELLED": "Oda {ref} imeghairiwa.",
-           "sh:DISPATCHED": "Mzigo {ref} uko njiani.", "sh:DELIVERED": "Mzigo {ref} umefikishwa.",
+           "sh:DISPATCHED": "Mzigo {ref} uko njiani.", "sh:ETA": "Mzigo {ref} sasa unatarajiwa tarehe {date}.", "sh:DELIVERED": "Mzigo {ref} umefikishwa.",
            "inv:ISSUED": "Ankara {ref} imetolewa, inalipwa {due}.", "inv:OVERDUE": "Ankara {ref} imepitwa na muda.",
            "inv:PAID": "Ankara {ref} imelipwa yote. Asante.", "pay:RECEIVED": "Malipo ya {amount} yamepokelewa kwa ankara {ref}. Asante.",
            "open": "Maelezo: {url}"},
     "tr": {"so:CONFIRMED": "{ref} siparişi onaylandı.", "so:PICKING": "{ref} siparişi hazırlanıyor.",
            "so:SHIPPED": "{ref} siparişi sevk edildi.", "so:CANCELLED": "{ref} siparişi iptal edildi.",
-           "sh:DISPATCHED": "{ref} teslimatı yolda.", "sh:DELIVERED": "{ref} teslimatı teslim edildi.",
+           "sh:DISPATCHED": "{ref} teslimatı yolda.", "sh:ETA": "{ref} teslimatının yeni tahmini tarihi {date}.", "sh:DELIVERED": "{ref} teslimatı teslim edildi.",
            "inv:ISSUED": "{ref} faturası kesildi, vade {due}.", "inv:OVERDUE": "{ref} faturasının vadesi geçti.",
            "inv:PAID": "{ref} faturası tamamen ödendi. Teşekkürler.", "pay:RECEIVED": "{ref} faturası için {amount} ödeme alındı. Teşekkürler.",
            "open": "Ayrıntılar: {url}"},
@@ -59,6 +59,10 @@ def _changes(session) -> list[str]:
                 state = getattr(hist.added[0], "value", hist.added[0])
                 if f"{kind}:{state}" in TEXT["en"]:
                     out.append(f"{kind}:{obj.id}:{state}")
+            if kind == "sh" and obj not in session.new:   # planned delivery date moved: tell the customer the new ETA
+                eta = inspect(obj).attrs.scheduled_date.history
+                if eta.has_changes() and eta.deleted and eta.added and eta.added[0]:
+                    out.append(f"sh:{obj.id}:ETA{eta.added[0]:%Y%m%d}")
         elif type(obj).__name__ == "Payment" and obj in session.new:
             out.append(f"pay:{obj.id}:RECEIVED")
     return out
@@ -158,7 +162,8 @@ async def _send(db, rows) -> dict:
             continue
         kind, _, state = row.key.split(":")
         t = TEXT.get(room.preferred_language or "en", TEXT["en"])
-        body = t[f"{kind}:{state}"].format(**found[1]) + "\n" + t["open"].format(url=url)
+        args = dict(found[1], date=f"{state[3:7]}-{state[7:9]}-{state[9:]}") if state.startswith("ETA") else found[1]
+        body = t[f"{kind}:ETA" if state.startswith("ETA") else f"{kind}:{state}"].format(**args) + "\n" + t["open"].format(url=url)
         row.attempts += 1
         try:
             ev = await cd._client("PUT", f"/rooms/{quote(room.room_id, safe='')}/send/m.room.message/{quote('povu-erp-' + row.key, safe='')}",
