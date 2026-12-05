@@ -154,3 +154,14 @@ No persona with `hr.view` may open My HR, so the label can never be seen by an A
 page itself: no "AI Insights" link on `/dashboard/ess`, and `/dashboard/ess/ai` shows the access denial (`persona-matrix.mjs`,
 `nav:my-hr|AI Insights`). `run_25_myhr_deny.log`: P05 and P09 x 3 locales x 2 viewports = 12 PASS. `audit_step3f.log`:
 PASS 66125, BLOCKED 265, ACTION_VISIBLE_ONLY 126, FAIL 0.
+
+## Step 3g (logistics arrivals and shipments cells reached by the driver), 2026-12-05
+
+The 68 logistics cells were not a seed gap: the controls exist for the seeded shipment M52-ISHP-0001 (no clearance record), the driver just never reached them.
+`persona-matrix.mjs` ROW_OPEN gained `pickFirst` (select the first shipment in `#arrival-shipment-selector`) and three rows: arrivals `logistics.view`
+(then the "Local Costs & Payments" tab), arrivals `logistics.create` (the "Open Clearance" button is in the "Customs Clearance (KRA)" tab), shipments
+`logistics.create` (click the row's "View POs & containers", translated per locale; the old reveal loop matched only English `^View`, so sw/tr and mobile failed).
+No app change, no seed change. Stack: m52_walk upgraded to alembic 20261231_0140, personas re-seeded, `erp_app` role re-ensured, backend restarted.
+Command (frontend/): `node e2e/persona-matrix.mjs --persona owner,coo,ceo,cto,data_manager,logistics_officer --locale en,sw,tr --viewport desktop,mobile --retry --workers 3 --no-shots --screen "nav:logistics#arrivals::logistics.view,nav:logistics#arrivals::logistics.create,nav:logistics#shipments::logistics.create"`.
+Log `run_26_logistics.log` (the first attempt was cut by a laptop shutdown; the log is of the rerun, which finished PASS 46, BLOCKED 1, then S.owner en/desktop arrivals view re-run alone: PASS).
+All 68 cells PASS. `audit_step3g.log`: PASS 66193, BLOCKED 197, ACTION_VISIBLE_ONLY 126, FAIL 0 (before: PASS 66125, BLOCKED 265), without result 0.

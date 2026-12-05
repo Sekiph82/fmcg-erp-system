@@ -613,14 +613,19 @@ const ROW_OPEN = {
   "nav:documents#esign::esign.view": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.admin": { clicks: ["DocuSign / Adobe Sign"] },
   "nav:utility-management#iot::iot.ingest": { clicks: ["Ingest Data"] }, "nav:utility-management#iot::iot.configure": { clicks: ["+ Threshold"] },
   "page:/dashboard/quality/packaging-specs::quality.create": { clicks: ["M52-MAT-SLES"] }, "page:/dashboard/quality/packaging-specs::quality.approve": { clicks: ["M52-MAT-SLES"] },
+  // logistics arrivals: pick the first shipment in the selector, then open the tab that holds the control; shipments: open the first row's "View POs & containers" dialog
+  "nav:logistics#arrivals::logistics.view": { pickFirst: "#arrival-shipment-selector", clicks: ["Local Costs & Payments"] },
+  "nav:logistics#arrivals::logistics.create": { pickFirst: "#arrival-shipment-selector", clicks: ["Customs Clearance (KRA)"] },
+  "nav:logistics#shipments::logistics.create": { clicks: ["View POs & containers"] },
   "nav:maintenance#predictive::maintenance.create": { select: ["REVIEWED"] }, "nav:maintenance#predictive::maintenance.review_prediction": { select: ["REVIEWED"] },
 };
 async function openRow(page, rowId, locale) {   // reads only: writes are aborted while the opening clicks run
-  const o = ROW_OPEN[rowId.replace(/^[^|]+\|/, "")]; if (!o || (!o.clicks && !o.rowClick && !o.select)) return;
+  const o = ROW_OPEN[rowId.replace(/^[^|]+\|/, "")]; if (!o || (!o.clicks && !o.rowClick && !o.select && !o.pickFirst)) return;
   const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
   await page.route(`${API}/**`, guard);
   try {
     for (const v of o.select || []) { await page.locator("main select").evaluateAll((els, val) => { const el = els.find((e) => [...e.options].some((x) => x.value === val)); if (el) el.dataset.m52pick = "1"; }, v); await page.locator("main select[data-m52pick]").first().selectOption(v).catch(() => {}); await sleep(900); }
+    if (o.pickFirst) { const sel = page.locator(o.pickFirst).first(); await sel.waitFor({ timeout: 15000 }).catch(() => {}); const v = await sel.evaluate((e) => [...e.options].find((x) => x.value && !x.disabled)?.value || "").catch(() => ""); if (v) await sel.selectOption(v).catch(() => {}); await sleep(900); }
     if (o.rowClick) { const row = page.locator("main tr, main li, main [role=row]").filter({ hasText: o.rowClick[0] }).first(); await row.locator("button, a").filter({ hasText: tr(locale, o.rowClick[1]) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
     for (const l of o.clicks || []) { await page.locator("main button, main [role=tab], main a").filter({ hasText: tr(locale, l) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
   } finally { await page.unroute(`${API}/**`, guard).catch(() => {}); }
