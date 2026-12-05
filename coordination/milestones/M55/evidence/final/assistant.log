@@ -1,0 +1,7 @@
+PASS order placed through the app (WEB-261205-E7970F217B)
+PASS assistant chat offered on first start
+PASS welcome in the account language (Swahili)
+PASS own order status answered from the ERP
+PASS another shop's order is not found
+PASS money request refused and handed to a person
+ALL PASS

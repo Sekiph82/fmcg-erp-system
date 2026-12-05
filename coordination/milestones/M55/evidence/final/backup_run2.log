@@ -1,0 +1,9 @@
+PASS device 1 sends a private message
+PASS backup starts off
+PASS recovery key shown once (48 characters in groups)
+PASS backup is on for device 1
+FAIL device 2 cannot read the old private message yet
+PASS device 2 asks for the recovery key
+PASS a wrong recovery key is refused
+PASS the right recovery key unlocks the backup
+PASS device 2 reads the old private message after restore

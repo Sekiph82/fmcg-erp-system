@@ -18,7 +18,7 @@ const browser = await chromium.launch();
 const page = await (await browser.newContext({ locale: "en-US", viewport: { width: 375, height: 812 } })).newPage();
 const toPhone = async () => {
   await page.goto("http://localhost:8448/");
-  await page.getByRole("button", { name: "Customer or distributor? Sign in with your phone" }).click();
+  await page.getByRole("button", { name: "Customer, distributor or supplier? Sign in with your phone" }).click();
 };
 try {
   await toPhone();                                                         // unknown number: same screen, no SMS
@@ -54,6 +54,7 @@ try {
   check("a forged JWT is refused by Synapse (403)", forged === 403);
 } catch (e) {
   check(`no exception (${e.message.split("\n")[0]})`, false);
+  console.log("screen:", (await page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 300));
 } finally {
   await browser.close();
 }

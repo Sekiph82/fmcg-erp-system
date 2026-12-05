@@ -1,0 +1,10 @@
+PASS trip reconciler ran without errors ()
+PASS trip room recorded
+PASS dispatcher and driver invited
+PASS dispatcher moderates, driver does not
+PASS room named after the trip
+PASS second pass changes nothing
+PASS trip completed: both removed
+PASS room forgotten by the ERP
+ALL PASS
+rc=0

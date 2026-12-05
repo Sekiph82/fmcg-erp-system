@@ -1,0 +1,4 @@
+PASS order placed through the app (WEB-261205-D7D43FFD4A)
+PASS assistant chat offered on first start
+FAIL no exception (locator.waitFor: Timeout 30000ms exceeded.)
+SOME FAILED

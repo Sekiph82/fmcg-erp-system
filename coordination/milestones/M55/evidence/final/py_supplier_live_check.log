@@ -1,0 +1,11 @@
+PASS supplier code requested (202) and sent to the number on record
+PASS right code gives a CONNECT login
+PASS Synapse accepts the ERP login as the supplier contact
+PASS supplier room reconciler ran ()
+PASS supplier room: procurement approver invited as moderator
+PASS supplier room: contact invited, never moderator
+PASS the contact reads the PO notice in the room with their own token
+PASS suspended supplier: contact removed from the room
+PASS suspended supplier: CONNECT account closed
+ALL PASS
+rc=0

@@ -1,0 +1,5 @@
+PASS partner: Orders is in-app ordering (New order), no main ERP app needed
+PASS partner: no staff Alerts tab
+PASS staff: Orders opens ERP sales orders
+PASS staff: Alerts tab shown
+ALL PASS

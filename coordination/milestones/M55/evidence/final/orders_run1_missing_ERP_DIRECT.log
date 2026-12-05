@@ -1,0 +1,14 @@
+PASS synthetic partner session (@p-<portal user>)
+PASS ERP catalogue with the account's prices
+PASS server quote: 12 x 220 + 40 x 150 = KES 8,640.00
+PASS ERP order number shown (WEB-261205-F2A5FD62FA), status DRAFT until POVU confirms
+PASS one order in My orders, even after a double tap
+PASS 1 submit request(s) for one order
+PASS order progress: Received is the current step, expected date shown
+PASS order again: new cart, ERP quote at today's prices
+PASS order link from a notice opens the order
+PASS chat action New order opens an empty cart in Orders
+PASS proxy does not pass non-ordering ERP routes (app page, not ERP JSON)
+FAIL ERP itself refuses the session outside ordering
+PASS a made-up token is refused
+SOME FAILED

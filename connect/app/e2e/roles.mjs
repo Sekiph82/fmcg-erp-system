@@ -1,4 +1,4 @@
-// Role-aware tabs: a partner (customer/distributor, @p-<portal user id>) gets Orders -> partner portal and no staff Alerts tab;
+// Role-aware tabs: a partner (customer/distributor, @p-<portal user id>) gets Orders -> in-app ordering (M54.S01.T002) and no staff Alerts tab;
 // staff keep Orders -> ERP sales orders and Alerts. Sessions: partner via an ERP-style JWT login (CONNECT_JWT_SECRET), staff via
 // the Synapse admin login of a synthetic test user (CONNECT_ADMIN_URL/TOKEN). Nothing secret is printed.
 // Usage: node connect/app/e2e/roles.mjs <partner portal user id hex> <staff matrix id> [evidence dir]   (env from connect/.local/.env)
@@ -35,12 +35,13 @@ try {
     await page.goto("http://localhost:8448/");
     const nav = page.getByRole("navigation", { name: "POVU CONNECT" });
     await nav.getByRole("button", { name: "Orders" }).click();
-    const href = await page.getByRole("link", { name: /^Open/ }).first().getAttribute("href");
     const alerts = await nav.getByRole("button", { name: "Alerts" }).count();
     if (who === "partner") {
-      check("partner: Orders opens the partner portal", href?.endsWith("/portal"));
+      check("partner: Orders is in-app ordering (New order), no main ERP app needed",
+        await page.getByRole("button", { name: "New order" }).waitFor({ timeout: 30000 }).then(() => true, () => false));
       check("partner: no staff Alerts tab", alerts === 0);
     } else {
+      const href = await page.getByRole("link", { name: /^Open/ }).first().getAttribute("href");
       check("staff: Orders opens ERP sales orders", href?.endsWith("/dashboard/sales/orders"));
       check("staff: Alerts tab shown", alerts === 1);
     }

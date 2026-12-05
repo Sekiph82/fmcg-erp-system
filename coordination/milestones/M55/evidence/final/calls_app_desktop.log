@@ -1,0 +1,12 @@
+PASS two synthetic people in one group chat
+PASS caller is in the call inside the app (Element Call hosted by POVU CONNECT)
+PASS callee gets the incoming-call bar with the caller's name
+PASS LiveKit SFU: both people in one call (2)
+PASS each publishes audio and video (fake devices)
+PASS MatrixRTC call memberships in the chat (2)
+PASS no blocked-media warning when camera/microphone are allowed
+PASS call recovers after a 10 s network drop (2 in the SFU, audio+video)
+PASS hang up closes the call view in the app
+PASS hang up: nobody left in the SFU room
+PASS media refused: call opens and the person is told camera/microphone are blocked
+ALL PASS

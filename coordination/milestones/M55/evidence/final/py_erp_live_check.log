@@ -1,0 +1,11 @@
+PASS reconcilers ran without errors (team , customer )
+PASS team room and customer room recorded
+PASS team room: staff invited, approver is moderator
+PASS customer room: staff and partner invited
+PASS customer room: partner never moderates
+PASS inactive partner: CONNECT account closed
+PASS inactive partner removed from the customer room
+PASS reactivated partner: CONNECT account reopened
+PASS reactivated partner invited back
+ALL PASS
+rc=0

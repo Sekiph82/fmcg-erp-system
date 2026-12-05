@@ -1,0 +1,15 @@
+PASS message from the phone reaches the desktop user
+PASS read receipt shown to the sender after the other person reads
+PASS thread reply shows as a thread on the other device
+PASS photo sent from the phone is shown on the desktop
+PASS unread count badge for a new message
+PASS second device of the same person sees the conversation
+PASS offline state shown
+PASS message written offline arrives after reconnect
+PASS partner cannot join the staff room (invite only)
+PASS partner cannot read the staff room
+PASS partner's people search does not show staff they share no chat with
+PASS partner cannot use the admin API
+PASS staff without admin rights cannot use the admin API
+PASS public proxy keeps the admin API closed
+ALL PASS

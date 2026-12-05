@@ -1,0 +1,7 @@
+PASS two synthetic staff in one chat
+PASS both signed in to Element Web and opened the chat
+PASS LiveKit SFU: both people in one call (2)
+PASS each publishes audio and video (fake devices)
+PASS MatrixRTC call memberships in the chat (2)
+PASS hang up: nobody left in the SFU room
+ALL PASS

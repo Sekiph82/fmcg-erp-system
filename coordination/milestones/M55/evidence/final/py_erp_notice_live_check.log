@@ -1,0 +1,6 @@
+PASS ERP notification sent to the person's CONNECT account
+PASS a second delivery of the same notification posts nothing
+PASS the person is invited to the private alerts chat
+PASS the person reads exactly one ERP notice with the order and a link to the ERP
+ALL PASS
+rc=0

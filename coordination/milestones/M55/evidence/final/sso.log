@@ -1,0 +1,7 @@
+PASS the app sends the person to the POVU identity provider
+PASS the identity provider asks for the authenticator code
+PASS back in the app with the one-time login token removed from the address
+PASS signed in: chat list shown
+PASS CONNECT account named from the identity provider (shown: "Test Buyer")
+PASS signed out back to the sign-in screen
+PASS a forged login token does not sign anyone in

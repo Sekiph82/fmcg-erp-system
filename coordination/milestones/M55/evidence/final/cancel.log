@@ -1,0 +1,5 @@
+PASS Cancel order offered on an unconfirmed order
+PASS one cancel request sent to the ERP
+PASS detail shows Cancelled
+PASS no Cancel button on a cancelled order
+ALL PASS

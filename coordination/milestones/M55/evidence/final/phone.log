@@ -1,0 +1,8 @@
+PASS unknown number: the same answer, no code sent
+PASS a 6-digit code went to the number on record (local SMS sink)
+PASS a wrong code is refused
+PASS signed in with the right code: chat list shown
+PASS CONNECT account named from the ERP partner record (shown: "Amina Achieng")
+PASS the used code cannot be replayed (401)
+PASS a forged JWT is refused by Synapse (403)
+ALL PASS

@@ -1,0 +1,19 @@
+PASS staff en phone: tabs ["Chats","Calls","Orders","Alerts","Profile"], no raw keys, no sideways scroll
+PASS staff en desktop: tabs ["Chats","Calls","Orders","Alerts","Profile"], no raw keys
+PASS staff sw phone: tabs ["Gumzo","Simu","Oda","Arifa","Wasifu"], no raw keys, no sideways scroll
+PASS staff sw desktop: tabs ["Gumzo","Simu","Oda","Arifa","Wasifu"], no raw keys
+PASS staff tr phone: tabs ["Sohbetler","Aramalar","Siparişler","Bildirimler","Profil"], no raw keys, no sideways scroll
+PASS staff tr desktop: tabs ["Sohbetler","Aramalar","Siparişler","Bildirimler","Profil"], no raw keys
+PASS partner en phone: tabs ["Chats","Calls","Orders","Profile"], no raw keys, no sideways scroll
+PASS partner en desktop: tabs ["Chats","Calls","Orders","Profile"], no raw keys
+PASS partner sw phone: tabs ["Gumzo","Simu","Oda","Wasifu"], no raw keys, no sideways scroll
+PASS partner sw desktop: tabs ["Gumzo","Simu","Oda","Wasifu"], no raw keys
+PASS partner tr phone: tabs ["Sohbetler","Aramalar","Siparişler","Profil"], no raw keys, no sideways scroll
+PASS partner tr desktop: tabs ["Sohbetler","Aramalar","Siparişler","Profil"], no raw keys
+PASS supplier en phone: tabs ["Chats","Calls","Profile"], no raw keys, no sideways scroll
+PASS supplier en desktop: tabs ["Chats","Calls","Profile"], no raw keys
+PASS supplier sw phone: tabs ["Gumzo","Simu","Wasifu"], no raw keys, no sideways scroll
+PASS supplier sw desktop: tabs ["Gumzo","Simu","Wasifu"], no raw keys
+PASS supplier tr phone: tabs ["Sohbetler","Aramalar","Profil"], no raw keys, no sideways scroll
+PASS supplier tr desktop: tabs ["Sohbetler","Aramalar","Profil"], no raw keys
+ALL PASS
