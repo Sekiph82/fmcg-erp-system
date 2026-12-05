@@ -165,3 +165,17 @@ No app change, no seed change. Stack: m52_walk upgraded to alembic 20261231_0140
 Command (frontend/): `node e2e/persona-matrix.mjs --persona owner,coo,ceo,cto,data_manager,logistics_officer --locale en,sw,tr --viewport desktop,mobile --retry --workers 3 --no-shots --screen "nav:logistics#arrivals::logistics.view,nav:logistics#arrivals::logistics.create,nav:logistics#shipments::logistics.create"`.
 Log `run_26_logistics.log` (the first attempt was cut by a laptop shutdown; the log is of the rerun, which finished PASS 46, BLOCKED 1, then S.owner en/desktop arrivals view re-run alone: PASS).
 All 68 cells PASS. `audit_step3g.log`: PASS 66193, BLOCKED 197, ACTION_VISIBLE_ONLY 126, FAIL 0 (before: PASS 66125, BLOCKED 265), without result 0.
+
+## Step 3h (one retry pass over every remaining BLOCKED cell), 2026-12-05
+
+`--retry`, all locales and viewports, `--workers 3`, `--no-shots`, over the 16 personas that held BLOCKED cells (`run_27_retry_blocked.log`: PASS 69, BLOCKED 128).
+The 69 that passed were flaky (slow first load, quality-gate and similar rows). `audit_step3h.log`: PASS 66262, BLOCKED 128, ACTION_VISIBLE_ONLY 126, FAIL 0,
+without result 0 (before: PASS 66193, BLOCKED 197). No driver change in this step.
+
+Remaining 128 by reason:
+- By design (not a defect): `inventory.delete` 18 (no warehouse delete scope, flow VO-MV proves the refusal); maintenance create 6 + review_prediction 6 (nested guard needs both rights, step 3c);
+  `/portal` 6 and `/kb/members` 6 (need a portal session, covered by the portal personas); van_stock P03 6 (ALLOW, van load/sell flow not scripted).
+- Need provider or seed state: e-sign cancel/request on documents 36 and on quotes 24, e-sign admin on quotes 12 (need provider envelopes or an approved quote snapshot; the admin control lives on Documents > E-sign);
+  `quality.approve` on substitutes 1 (disabled until a reason is typed and a substitute is in review); `campaigns.approve` 1 (needs a campaign in a state that shows Approve);
+  supplier `quality.view|quality.view_all` section 6 (needs a supplier record with quality data).
+- Real driver gaps that are a small ROW_OPEN entry: none found; each remaining group needs seed data or a provider simulator, not a click path.
