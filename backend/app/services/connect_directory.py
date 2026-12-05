@@ -131,7 +131,32 @@ async def _sync_partner_accounts_here(domain: str) -> dict:
             user.connect_deprovisioned_at = None if live else datetime.now(timezone.utc)
             await db.flush()
         await db.commit()
+        await _sync_supplier_accounts(db, cid, domain, n)
     return n
+
+
+async def _sync_supplier_accounts(db, cid, domain: str, n: dict) -> None:
+    """Supplier contacts (M54.S02.T001, @s-<sp user id>): same rule as partners, against the supplier account's status."""
+    from sqlalchemy import literal_column
+    from app.api.v1.endpoints.supplier_self import connect_localpart as s_localpart
+    from app.models.supplier_portal import SPAccount, SPAccountStatus, SPUser
+    rows = (await db.execute(select(SPUser, SPAccount.portal_status).join(SPAccount, SPAccount.id == SPUser.account_id)
+                             .where(literal_column("sp_users.company_id") == cid)
+                             .with_for_update(of=SPUser, skip_locked=True))).all()
+    for user, status in rows:
+        live = bool(user.is_active) and status == SPAccountStatus.ACTIVE
+        if live == (user.connect_deprovisioned_at is None):
+            continue
+        mx = f"@{s_localpart(user.id)}:{domain}"
+        r = await _admin("GET", f"/_synapse/admin/v2/users/{quote(mx, safe='')}")
+        if r.status_code not in (200, 404):
+            r.raise_for_status()
+        if r.status_code == 200 and bool(r.json().get("deactivated")) == live:
+            await _set_deactivated(mx, not live)
+            n["reopened" if live else "closed"] += 1
+        user.connect_deprovisioned_at = None if live else datetime.now(timezone.utc)
+        await db.flush()
+    await db.commit()
 
 
 async def sync_partner_accounts() -> dict:
@@ -356,6 +381,84 @@ async def sync_customer_rooms() -> dict:
     return await for_each_company(_sync_customer_rooms_here, me, {})
 
 
+# ── Supplier rooms (M54.S02.T001): one business room per active supplier portal account ───────────────────────────────────────────────────
+# Staff = active, IdP-linked ERP users of the company holding procurement.edit or procurement.approve (or their _all forms) through an
+# active role; approvers moderate. Supplier side = active contacts of that account who signed in to CONNECT by phone (@s-<id>), never
+# moderators. Created once both sides exist; a suspended account / inactive contact / staff losing the right is removed on the next pass.
+SUPPLIER_ROOM = "supplier_account"
+PROCUREMENT_VIEW, PROCUREMENT_MOD = ("procurement.edit", "procurement.edit_all"), ("procurement.approve", "procurement.approve_all")
+
+
+async def _procurement_staff(db, cid) -> dict:
+    from app.models.company import UserCompanyAccess
+    from app.models.ecosystem_identity import IdentityLink
+    from app.models.role import Permission, Role, role_permission
+    from app.models.user import User, user_role
+    rows = (await db.execute(select(IdentityLink.subject, Permission.code).select_from(User)
+                             .join(IdentityLink, IdentityLink.user_id == User.id)
+                             .join(UserCompanyAccess, UserCompanyAccess.user_id == User.id)
+                             .join(user_role, user_role.c.user_id == User.id).join(Role, Role.id == user_role.c.role_id)
+                             .join(role_permission, role_permission.c.role_id == Role.id)
+                             .join(Permission, Permission.id == role_permission.c.permission_id)
+                             .where(User.is_active.is_(True), Role.is_active.is_(True), Permission.is_active.is_(True),
+                                    UserCompanyAccess.company_id == cid,
+                                    Permission.code.in_(PROCUREMENT_VIEW + PROCUREMENT_MOD)))).all()
+    out: dict = {}
+    for sub, code in rows:
+        out[sub] = out.get(sub, False) or code in PROCUREMENT_MOD
+    return out
+
+
+async def _sync_supplier_rooms_here(me: str, seen: dict) -> dict:
+    from sqlalchemy import literal_column, text
+    from app.api.v1.endpoints.supplier_self import connect_localpart as s_localpart
+    from app.core.tenant_context import current_company_id
+    from app.db.session import AsyncSessionLocal
+    from app.models.ecosystem_identity import ConnectRoom
+    from app.models.master import Supplier
+    from app.models.supplier_portal import SPAccount, SPAccountStatus, SPUser
+    cid, domain = current_company_id.get(), me.split(":", 1)[1]
+    n = {"created": 0, "invited": 0, "removed": 0, "power": 0}
+    async with AsyncSessionLocal() as db:
+        if not (await db.execute(text("SELECT pg_try_advisory_xact_lock(hashtext('connect-supplier-rooms:' || :c))"), {"c": str(cid)})).scalar():
+            return {"skipped": 1}
+        staff = await _procurement_staff(db, cid)
+        accounts = (await db.execute(select(SPAccount.id, Supplier.name).join(Supplier, Supplier.id == SPAccount.supplier_id)
+                                     .where(SPAccount.portal_status == SPAccountStatus.ACTIVE,
+                                            literal_column("sp_accounts.company_id") == cid))).all()
+        people: dict = {}
+        for uid, acc in (await db.execute(select(SPUser.id, SPUser.account_id).where(
+                SPUser.is_active.is_(True), literal_column("sp_users.company_id") == cid))).all():
+            mx = f"@{s_localpart(uid)}:{domain}"
+            if await _partner_exists(mx, seen):
+                people.setdefault(acc, {})[mx] = False
+        rooms = {r.scope_id: r for r in (await db.execute(select(ConnectRoom).where(
+            ConnectRoom.company_id == cid, ConnectRoom.scope_type == SUPPLIER_ROOM))).scalars()}
+        want: dict = {}
+        for acc, name in accounts:
+            contacts = people.get(acc, {})
+            if str(acc) in rooms or (staff and contacts):
+                want[str(acc)] = {"name": f"{name} · POVU procurement", "members": {**staff, **contacts},
+                                  "topic": f"POVU business room with supplier {name}: the company can read and keep these messages.",
+                                  "leave_reason": "No longer on this supplier account"}
+        for sid in rooms.keys() - want.keys():
+            want[sid] = {"name": None, "members": {}, "leave_reason": "No longer on this supplier account"}
+        for sid, spec in want.items():
+            try:
+                await _sync_room(db, (cid, SUPPLIER_ROOM, sid), spec, rooms.get(sid), me, {}, n)
+            except httpx.HTTPError:
+                log.exception("CONNECT supplier room %s failed; retrying next pass", sid)
+                n["failed"] = n.get("failed", 0) + 1
+        await db.commit()
+    return n
+
+
+async def sync_supplier_rooms() -> dict:
+    from app.core.tenant_context import for_each_company
+    me = (await _client("GET", "/account/whoami"))["user_id"]
+    return await for_each_company(_sync_supplier_rooms_here, me, {})
+
+
 # ── Trip rooms (M54.S01.T004): one room per open delivery trip with its dispatcher (moderator) and driver ─────────────────────────────────
 # Open = planned/loading/in transit, dated from yesterday on, with a driver login and a dispatcher who both signed in to CONNECT. When the
 # trip is finished or cancelled (or loses its driver) the people are removed and the room is forgotten (history stays on the homeserver).
@@ -427,6 +530,9 @@ async def run_connect_team_rooms(interval: float = 300) -> None:
                 for cid, c in (await sync_customer_rooms()).items():
                     if isinstance(c, dict) and any(v for k, v in c.items() if k != "skipped"):
                         log.info("CONNECT customer rooms reconciled for company %s: %s", cid, c)
+                for cid, c in (await sync_supplier_rooms()).items():
+                    if isinstance(c, dict) and any(v for k, v in c.items() if k != "skipped"):
+                        log.info("CONNECT supplier rooms reconciled for company %s: %s", cid, c)
                 for cid, c in (await sync_trip_rooms()).items():
                     if isinstance(c, dict) and any(v for k, v in c.items() if k != "skipped"):
                         log.info("CONNECT trip rooms reconciled for company %s: %s", cid, c)

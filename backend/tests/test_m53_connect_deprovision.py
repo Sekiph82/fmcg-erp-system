@@ -513,3 +513,82 @@ async def test_trip_rooms_join_dispatcher_and_driver_while_the_trip_is_open(conn
             assert (await db.execute(select(ConnectRoom).where(ConnectRoom.room_id == rid))).scalar_one_or_none() is None
     finally:
         await engine.dispose()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_supplier_rooms_join_procurement_staff_and_signed_in_contacts(connect):   # M54.S02.T001
+    from sqlalchemy import select
+    from app.core.tenant_context import company_context
+    from app.db.session import AsyncSessionLocal, engine
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.ecosystem_identity import ConnectRoom, IdentityLink
+    from app.models.master import Supplier
+    from app.models.role import Permission, Role
+    from app.models.supplier_portal import SPAccount, SPAccountStatus, SPUser, SPUserRole
+    from app.models.user import User
+    from app.services.connect_directory import SUPPLIER_ROOM, sync_partner_accounts, sync_supplier_rooms
+
+    s, dom = uuid4().hex[:8], "connect.povu-demo.test"
+    accounts, staff = {}, {}
+    try:
+        async with AsyncSessionLocal() as db:
+            async def perm(code):
+                p = (await db.execute(select(Permission).where(Permission.code == code))).scalar_one_or_none()
+                return p or Permission(code=code, name=code, module=code.split(".")[0], action=code.split(".")[1])
+            roles = {k: Role(name=f"{k} {s}", permissions=[await perm(code)])
+                     for k, code in (("buyer", "procurement.edit"), ("boss", "procurement.approve"), ("seller", "sales.edit"))}
+            c = Company(name=f"POVU Demo S {s}", short_code=f"PS{s[:6]}")
+            db.add_all([c, *roles.values()])
+            await db.flush()
+            for name in roles:
+                u = User(email=f"{name}-{s}@povu-demo.example.com", username=f"{name}{s}", full_name=f"POVU {name}", hashed_password="x",
+                         is_active=True, roles=[roles[name]])
+                db.add(u)
+                await db.flush()
+                sub = f"{name}-{uuid4()}"
+                db.add_all([IdentityLink(user_id=u.id, issuer=ISS, subject=sub), UserCompanyAccess(user_id=u.id, company_id=c.id)])
+                accounts[sub] = staff[name] = f"@{name}-{s}:{dom}"
+            await db.commit()
+            cid = c.id
+        with company_context(cid):
+            async with AsyncSessionLocal() as db:
+                sup = Supplier(code=f"SUP-{s}", name=f"POVU Packaging {s}")
+                db.add(sup)
+                await db.flush()
+                acc = SPAccount(supplier_id=sup.id, portal_status=SPAccountStatus.ACTIVE)
+                db.add(acc)
+                await db.flush()
+                ppl = {}
+                for name, active in (("juma", True), ("neema", True), ("old", False)):
+                    u = SPUser(account_id=acc.id, full_name=f"POVU supplier {name}", email=f"{name}-{s}@povu-demo.example.com",
+                               role_type=SPUserRole.SALES, is_active=active)
+                    db.add(u)
+                    await db.flush()
+                    ppl[name] = f"@s-{u.id.hex}:{dom}"
+                await db.commit()
+                acc_id = acc.id
+
+        fake = _FakeRooms(accounts)
+        fake.partners = {ppl["juma"], ppl["old"]}                                # neema never signed in to CONNECT
+        connect(httpx.MockTransport(fake))
+        out = await sync_supplier_rooms()
+        assert not [v for v in out.values() if isinstance(v, Exception)], out
+        async with AsyncSessionLocal() as db:
+            mine = {r.scope_id: r.room_id for r in (await db.execute(select(ConnectRoom).where(
+                ConnectRoom.company_id == cid, ConnectRoom.scope_type == SUPPLIER_ROOM))).scalars()}
+        rid = mine[str(acc_id)]
+        assert fake.active(rid) == {staff["buyer"], staff["boss"], ppl["juma"]}  # no sales-only staff, no inactive / unsigned contact
+        assert fake.rooms[rid]["pl"]["users"] == {staff["boss"]: 50}             # approvers moderate, suppliers never
+        assert f"POVU Packaging {s}" in fake.rooms[rid]["spec"]["name"] and "can read and keep" in fake.rooms[rid]["spec"]["topic"]
+
+        with company_context(cid):                                               # supplier account suspended
+            async with AsyncSessionLocal() as db:
+                (await db.get(SPAccount, acc_id)).portal_status = SPAccountStatus.SUSPENDED
+                await db.commit()
+        await sync_supplier_rooms()
+        assert fake.active(rid) == set() and fake.rooms[rid]["members"][ppl["juma"]] == "leave"
+        assert (await sync_partner_accounts())[cid]["closed"] == 2                  # CONNECT closed too: juma (account suspended)
+        assert {ppl["juma"], ppl["old"]} <= fake.deactivated                     # and the inactive contact; neema has no account
+    finally:
+        await engine.dispose()
