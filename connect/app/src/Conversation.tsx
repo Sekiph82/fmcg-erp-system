@@ -10,6 +10,8 @@ import StopIcon from "@vector-im/compound-design-tokens/assets/web/icons/stop-so
 import LockIcon from "@vector-im/compound-design-tokens/assets/web/icons/lock-solid";
 import CloseIcon from "@vector-im/compound-design-tokens/assets/web/icons/close";
 import SearchIcon from "@vector-im/compound-design-tokens/assets/web/icons/search";
+import VoiceCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/voice-call";
+import VideoCallIcon from "@vector-im/compound-design-tokens/assets/web/icons/video-call";
 import { getClient, mediaFor, sdk, uploadFor } from "./matrix";
 import { t, useLang } from "./i18n";
 import RoomAvatar from "./RoomAvatar";
@@ -40,7 +42,7 @@ function Media({ content }: { content: sdk.IContent }) {
   return <a href={src} download={content.body || "file"}>📎 {content.body || t("chat.file")}</a>;
 }
 
-export default function Conversation({ roomId, onBack, onOrder }: { roomId: string; onBack: () => void; onOrder?: () => void }) {
+export default function Conversation({ roomId, onBack, onOrder, onCall }: { roomId: string; onBack: () => void; onOrder?: () => void; onCall?: (video: boolean) => void }) {
   useLang(); useClientTick();
   const c = getClient()!;
   const me = c.getUserId()!;
@@ -277,6 +279,8 @@ export default function Conversation({ roomId, onBack, onOrder }: { roomId: stri
           <span className="chat-name">{thread ? `${t("thread.title")} · ${roomTitle(room)}` : roomTitle(room)}</span>
           <span className="convo-sub">{typing.length ? `${typing.map((m) => nameOf(m.userId, m)).join(", ")} ${t("chat.typing")}` : ""}</span>
         </span>
+        {onCall && !thread && <IconButton onClick={() => onCall(false)} tooltip={t("call.voice")} aria-label={t("call.voice")}><VoiceCallIcon /></IconButton>}
+        {onCall && !thread && <IconButton onClick={() => onCall(true)} tooltip={t("call.video")} aria-label={t("call.video")}><VideoCallIcon /></IconButton>}
         <IconButton onClick={() => setQuery(query === undefined ? "" : undefined)} tooltip={t("chat.search")} aria-label={t("chat.search")}><SearchIcon /></IconButton>
         <IconButton onClick={() => setMenu(!menu)} tooltip={t("chat.more")} aria-label={t("chat.more")}><MoreIcon /></IconButton>
       </header>

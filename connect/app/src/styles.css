@@ -143,3 +143,11 @@ label.check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
 .stages li::before { content: ""; position: absolute; left: 4px; top: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
 .stages li.done { color: var(--povu); font-weight: 600; }
 .stages li.done::before { background: currentColor; }
+/* M55.S01.T001 calls: Element Call fills the window; incoming-call bar */
+.call { position: fixed; inset: 0; z-index: 50; background: #111; }
+.call iframe { width: 100%; height: 100%; border: 0; }
+.ring { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: #e8f5e9; color: #1b5e20; font-size: 14px; }
+.ring span { flex: 1; }
+.ring button { border: 0; border-radius: 16px; padding: 6px 14px; font-weight: 600; cursor: pointer; }
+.ring .accept { background: #2e7d32; color: #fff; }
+.ring .decline { background: #c62828; color: #fff; }

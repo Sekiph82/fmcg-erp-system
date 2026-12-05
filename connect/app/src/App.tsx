@@ -13,7 +13,8 @@ import Conversation from "./Conversation";
 import Profile from "./Profile";
 import NewChat from "./NewChat";
 import Orders from "./Orders";
-import { unread, useClientTick } from "./rooms";
+import { roomTitle, nameOf, unread, useClientTick } from "./rooms";
+import Call, { RTC_NOTIFY, callMembers } from "./Call";
 
 // ERP pages open in POVU ERP itself; the ERP decides what this account may see.
 const ERP = (import.meta.env.VITE_ERP_URL as string | undefined) ?? "http://localhost:3000";
@@ -56,7 +57,25 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   });
   const [newChat, setNewChat] = useState(false);
   const [orderStart, setOrderStart] = useState(0);   // > 0: Orders opens on a new cart (chat action "New order")
+  const [call, setCall] = useState<{ roomId: string; video: boolean }>();   // the call this device is in (M55.S01.T001)
+  const [ring, setRing] = useState<{ roomId: string; sender: string }>();   // someone is calling this person
   const c = getClient();
+  useEffect(() => {   // Element Call announces a new call with an RTC notification event: ring for a fresh one from someone else
+    if (!c) return;
+    const check = (ev: sdk.MatrixEvent) => {
+      if (!RTC_NOTIFY.includes(ev.getType()) || ev.getSender() === c.getUserId()) return;
+      if (Date.now() - ev.getTs() > 60_000 || !ev.getRoomId()) return;
+      setRing({ roomId: ev.getRoomId()!, sender: ev.getSender()! });
+      setTimeout(() => setRing((r) => (r?.roomId === ev.getRoomId() ? undefined : r)), 60_000);
+    };
+    const on = (ev: sdk.MatrixEvent, _r?: sdk.Room, _s?: boolean, _x?: boolean, data?: { liveEvent?: boolean }) => {
+      if (data?.liveEvent === false) return;
+      if (ev.isBeingDecrypted() || ev.shouldAttemptDecryption()) ev.once(sdk.MatrixEventEvent.Decrypted, check);   // encrypted chats
+      else check(ev);
+    };
+    c.on(sdk.RoomEvent.Timeline, on);
+    return () => { c.off(sdk.RoomEvent.Timeline, on); };
+  }, [c]);
   const me = c?.getUserId() ?? null;
   useEffect(() => {   // partners get their POVU Assistant chat (made by the ERP on first use, kept afterwards)
     if (!isPartner(me)) return;
@@ -69,16 +88,26 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   const tabs = partner ? TABS.filter((x) => x.id !== "alerts") : isSupplier(c.getUserId()) ? TABS.filter((x) => x.id !== "alerts" && x.id !== "orders") : TABS;
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
+  if (call) return <Call roomId={call.roomId} video={call.video} onClose={() => setCall(undefined)} />;
+  const ringRoom = ring && c.getRoom(ring.roomId);
+  const ringing = ring && ringRoom && (
+    <div className="ring" role="alertdialog" aria-label={t("call.incoming")}>
+      <span>{t("call.incoming")}: <b>{nameOf(ring.sender, ringRoom.getMember(ring.sender))}</b> · {roomTitle(ringRoom)}</span>
+      <button className="accept" onClick={() => { setRing(undefined); setCall({ roomId: ring.roomId, video: true }); }}>{t("call.join")}</button>
+      <button className="decline" onClick={() => setRing(undefined)}>{t("call.decline")}</button>
+    </div>);
+  const startCall = (video: boolean) => roomId && setCall({ roomId, video });
   if (newChat) return <NewChat onOpen={(id) => { setNewChat(false); setRoomId(id); }} onClose={() => setNewChat(false)} />;
-  if (roomId) return <><Offline show={offline} /><Conversation roomId={roomId} onBack={() => setRoomId(undefined)}
+  if (roomId) return <><Offline show={offline} />{ringing}<Conversation roomId={roomId} onBack={() => setRoomId(undefined)} onCall={startCall}
     onOrder={partner ? () => { setRoomId(undefined); setTab("orders"); setOrderStart((n) => n + 1); } : undefined} /></>;
   return (
     <div className="home">
       <header className="top"><img src="/povu-brand/connect/icons/app/connect-icon-192.png" alt="" /><h1>{t(tabs.find((x) => x.id === tab)!.label)}</h1></header>
       <Offline show={offline} />
+      {ringing}
       <main className="tab-body">
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
-        {tab === "calls" && <section className="panel"><p>{t("calls.soon")}</p></section>}
+        {tab === "calls" && <CallsTab onJoin={(id) => setCall({ roomId: id, video: true })} />}
         {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} open={orderStart ? undefined : openOrder} preset={orderStart ? undefined : preset} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
         {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}
@@ -92,6 +121,16 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
       </nav>
     </div>
   );
+}
+
+function CallsTab({ onJoin }: { onJoin: (roomId: string) => void }) {   // calls going on now in this person's chats
+  const c = getClient()!;
+  const live = c.getRooms().filter((r) => r.getMyMembership() === "join" && callMembers(r).length > 0);
+  return live.length === 0 ? <section className="panel"><p>{t("calls.none")}</p></section> : (
+    <ul className="chat-list">{live.map((r) => (
+      <li key={r.roomId}><button className="chat-row" onClick={() => onJoin(r.roomId)}>
+        <span className="chat-name">{roomTitle(r)}</span><span className="chat-preview">{t("calls.ongoing")} · {callMembers(r).length} · {t("call.join")}</span>
+      </button></li>))}</ul>);
 }
 
 const Offline = ({ show }: { show: boolean }) => (show ? <p className="offline" role="status">{t("state.offline")}</p> : null);

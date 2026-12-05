@@ -90,7 +90,10 @@ Element's LiveKit token service (`lk-jwt`). First run: `bash connect/scripts/ini
   room ID they know. Close it by upgrading Synapse and running lk-jwt as an application service before production.
 - Production: public IP for LiveKit (`use_external_ip`), TURN over TLS on 443 with a real certificate, the real server name's
   certificate on the OpenID route, `wss://` URLs.
-- Check: `node connect/app/e2e/calls_element.mjs` (two browsers with fake camera/microphone, real Synapse + SFU).
+- In the app: `connect/app/src/Call.tsx` hosts the same Element Call widget (matrix-widget-api); chat header Voice/Video call,
+  incoming-call bar, Calls tab.
+- Check: `node connect/app/e2e/calls_element.mjs` (Element Web) and `node connect/app/e2e/calls_app.mjs` (the app; `CALLS_DM=1`
+  encrypted direct chat, `CALLS_DESKTOP=1` desktop size); two browsers with fake camera/microphone, real Synapse + SFU.
 
 ## Production (not done here; owner approval needed)
 
