@@ -1,314 +1,144 @@
-"""AI-Powered Receipt OCR endpoints.
+"""Receipt and supplier-invoice OCR (M56.S03.T001).
 
 Prefix: /api/v1/receipt-ocr
 
-Stub implementation: simulates OCR extraction from image URL/filename.
-Production: integrate Google Cloud Vision API, AWS Textract, or Azure Form Recognizer.
+POST /scan (multipart picture, kind RECEIPT|SUPPLIER_INVOICE) reads the picture with the configured OCR engine
+(services/ocr_engine.py: RapidOCR by default, PaddleOCR on onnxruntime or an internal sidecar when activated), extracts fields
+quoted from the OCR text (services/document_ocr_service.py) and stores a DRAFT. A person reviews it (POST /{id}/review);
+nothing is posted from here. The former stub that invented values from the file name is gone.
+Scans are company-scoped (row level security) and a user sees their own scans unless they hold finance.view.
 """
 from __future__ import annotations
 
 import hashlib
-import re
 import uuid
-from datetime import datetime, date
-from typing import List, Optional
+from datetime import datetime
+from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel
-from sqlalchemy import select, desc
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from pydantic import BaseModel, Field
+from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.access_control import has_permission
 from app.core.deps import get_current_user, get_db
-from app.models.receipt_ocr import ReceiptOCRRecord, OCRStatus
+from app.models.receipt_ocr import OCRStatus, ReceiptOCRRecord
+from app.services import document_ocr_service as docs
+from app.services import ocr_engine
 
 router = APIRouter()
 
 
-# ── Schemas ───────────────────────────────────────────────────────────────────
-
-class ReceiptSubmitIn(BaseModel):
-    image_url: str
-    file_name: Optional[str] = None
-    mime_type: Optional[str] = None
-    submitted_by: Optional[str] = None
-
-
 class LinkExpenseIn(BaseModel):
-    expense_claim_id: str
+    expense_claim_id: str = Field(min_length=1, max_length=100)
 
 
-# ── Stub OCR Engine ───────────────────────────────────────────────────────────
-
-def _stub_extract(image_url: str, file_name: Optional[str]) -> dict:
-    """
-    Stub OCR extraction.
-    In production: POST image to Google Vision / AWS Textract / Azure Form Recognizer.
-    Simulates extraction by parsing URL/filename patterns.
-    Returns: {vendor, amount, currency, date, category, confidence, raw_text}
-    """
-    name = (file_name or image_url).lower()
-
-    # ── Vendor detection from filename ────────────────────────────────────────
-    vendor_patterns = {
-        "naivas": "Naivas Supermarket",
-        "quickmart": "Quickmart",
-        "carrefour": "Carrefour Kenya",
-        "java": "Java House",
-        "kfc": "KFC Kenya",
-        "shell": "Shell Petrol Station",
-        "total": "TotalEnergies",
-        "safaricom": "Safaricom",
-        "kplc": "Kenya Power",
-        "uber": "Uber",
-        "grab": "Grab",
-        "airbnb": "Airbnb",
-        "hotel": "Hotel",
-        "pharmacy": "Pharmacy",
-        "chemist": "Chemist",
-    }
-    vendor = "Unknown Vendor"
-    for key, label in vendor_patterns.items():
-        if key in name:
-            vendor = label
-            break
-
-    # ── Amount detection from filename (e.g. receipt_1250.50_naivas.jpg) ─────
-    amount_match = re.search(r"(\d{1,6}(?:[.,]\d{2})?)", name)
-    amount = float(amount_match.group(1).replace(",", "")) if amount_match else None
-    if amount and amount > 999999:
-        amount = None  # implausible
-
-    # ── Category from vendor ──────────────────────────────────────────────────
-    category_map = {
-        "Safaricom": "Airtime/Data",
-        "Kenya Power": "Utilities",
-        "Shell Petrol Station": "Fuel",
-        "TotalEnergies": "Fuel",
-        "Naivas Supermarket": "Grocery",
-        "Quickmart": "Grocery",
-        "Carrefour Kenya": "Grocery",
-        "Java House": "Meals & Entertainment",
-        "KFC Kenya": "Meals & Entertainment",
-        "Hotel": "Accommodation",
-        "Airbnb": "Accommodation",
-        "Uber": "Transport",
-        "Grab": "Transport",
-        "Pharmacy": "Medical",
-        "Chemist": "Medical",
-    }
-    category = category_map.get(vendor, "Other")
-
-    # Confidence: higher if amount found, higher if vendor matched
-    confidence = 55
-    if vendor != "Unknown Vendor":
-        confidence += 20
-    if amount is not None:
-        confidence += 15
-    confidence = min(confidence, 92)
-
-    raw_text = (
-        f"[OCR STUB — Production: integrate Google Vision/AWS Textract]\n"
-        f"Vendor: {vendor}\n"
-        f"Amount: KES {amount or '?'}\n"
-        f"Date: {date.today().isoformat()}\n"
-        f"Category: {category}\n"
-        f"Extracted from: {image_url}"
-    )
-
-    return {
-        "vendor": vendor,
-        "amount": amount,
-        "currency": "KES",
-        "date": date.today().isoformat(),
-        "category": category,
-        "confidence": confidence,
-        "raw_text": raw_text,
-    }
+class ReviewIn(BaseModel):
+    fields: dict[str, str | None] = Field(default_factory=dict)
+    line_items: Optional[list[dict]] = None
 
 
-def _duplicate_hash(vendor: str, amount: Optional[float], extracted_date: str) -> str:
-    payload = f"{vendor.lower().strip()}|{amount or ''}|{extracted_date}"
-    return hashlib.sha256(payload.encode()).hexdigest()
+def _all(user) -> bool:
+    return bool(getattr(user, "is_superuser", False)) or has_permission(user, "finance.view")
 
 
-# ── Endpoints ─────────────────────────────────────────────────────────────────
+async def _get(db: AsyncSession, record_id: uuid.UUID, user) -> ReceiptOCRRecord:
+    rec = (await db.execute(select(ReceiptOCRRecord).where(ReceiptOCRRecord.id == record_id))).scalar_one_or_none()
+    if rec is None or (not _all(user) and rec.user_id != str(user.id)):
+        raise HTTPException(404, "Receipt OCR record not found")
+    return rec
 
-@router.post("/", status_code=201)
-async def submit_receipt(
-    payload: ReceiptSubmitIn,
-    db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
-):
-    """
-    Submit receipt image for OCR processing.
-    Returns extracted fields + confidence score.
-    Checks for duplicate receipts (same vendor + amount + date).
-    """
-    # Run stub OCR
-    extracted = _stub_extract(payload.image_url, payload.file_name)
 
-    # Duplicate detection
-    dup_hash = _duplicate_hash(
-        extracted["vendor"],
-        extracted["amount"],
-        extracted["date"],
-    )
-    dup_r = await db.execute(
-        select(ReceiptOCRRecord).where(
-            ReceiptOCRRecord.duplicate_hash == dup_hash,
-            ReceiptOCRRecord.is_duplicate == False,
-        ).limit(1)
-    )
-    existing = dup_r.scalar_one_or_none()
-    is_dup = existing is not None
-    dup_id = existing.id if existing else None
+def _out(r: ReceiptOCRRecord, full: bool = False) -> dict:
+    d = {"id": str(r.id), "file_name": r.file_name, "doc_kind": r.doc_kind, "engine": r.engine,
+         "extracted_vendor": r.extracted_vendor, "extracted_amount": float(r.extracted_amount) if r.extracted_amount is not None else None,
+         "extracted_tax_amount": float(r.extracted_tax_amount) if r.extracted_tax_amount is not None else None,
+         "extracted_date": r.extracted_date, "extracted_currency": r.extracted_currency, "confidence_score": r.confidence_score,
+         "status": r.status, "review_status": r.review_status, "is_duplicate": r.is_duplicate,
+         "linked_expense_claim_id": r.linked_expense_claim_id, "submitted_by": r.submitted_by,
+         "created_at": r.created_at.isoformat() if r.created_at else ""}
+    if full:
+        d.update(fields=r.fields or {}, line_items=r.line_items or [], checks=r.checks or {}, rejected=r.rejected or [],
+                 ocr_lines=r.ocr_lines or [], raw_extracted_text=r.raw_extracted_text, reviewed_fields=r.reviewed_fields,
+                 reviewed_by=r.reviewed_by, reviewed_at=r.reviewed_at.isoformat() if r.reviewed_at else None,
+                 processing_notes=r.processing_notes, duplicate_of_id=str(r.duplicate_of_id) if r.duplicate_of_id else None)
+    return d
 
-    record = ReceiptOCRRecord(
-        submitted_by=payload.submitted_by or getattr(current_user, "username", None) or str(current_user.id),
-        user_id=str(current_user.id),
-        image_url=payload.image_url,
-        file_name=payload.file_name,
-        mime_type=payload.mime_type,
-        extracted_date=extracted["date"],
-        extracted_vendor=extracted["vendor"],
-        extracted_amount=extracted["amount"],
-        extracted_currency=extracted["currency"],
-        extracted_category=extracted["category"],
-        raw_extracted_text=extracted["raw_text"],
-        confidence_score=extracted["confidence"],
-        status=OCRStatus.PROCESSED,
-        duplicate_hash=dup_hash,
-        is_duplicate=is_dup,
-        duplicate_of_id=dup_id,
-        processed_at=datetime.utcnow(),
-        processing_notes=(
-            "STUB mode — wire Google Vision/AWS Textract for production OCR."
-            + (" | DUPLICATE DETECTED — matches existing record." if is_dup else "")
-        ),
-    )
-    db.add(record)
+
+@router.get("/engine")
+async def engine_status(_=Depends(get_current_user)):
+    return ocr_engine.status()
+
+
+@router.post("/scan", status_code=201)
+async def scan(file: UploadFile = File(...), kind: Literal["RECEIPT", "SUPPLIER_INVOICE"] = Form("RECEIPT"),
+               db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    data = await file.read(ocr_engine.MAX_IMAGE_BYTES + 1)
+    try:
+        rec = await docs.scan(db, user, data, kind, file.filename)
+    except ocr_engine.OcrError as e:
+        raise HTTPException(e.status, str(e))
+    # duplicate: same vendor + total + date as an earlier scan of this company
+    if rec.extracted_vendor and rec.extracted_amount is not None:
+        h = hashlib.sha256(f"{rec.extracted_vendor.lower().strip()}|{rec.extracted_amount}|{rec.extracted_date or ''}".encode()).hexdigest()
+        first = (await db.execute(select(ReceiptOCRRecord.id).where(ReceiptOCRRecord.duplicate_hash == h, ReceiptOCRRecord.id != rec.id,
+                                                                  ReceiptOCRRecord.is_duplicate.is_(False)).limit(1))).scalar_one_or_none()
+        rec.duplicate_hash, rec.is_duplicate, rec.duplicate_of_id = h, first is not None, first
     await db.commit()
-    await db.refresh(record)
-
-    return {
-        "id": str(record.id),
-        "status": record.status,
-        "extracted": {
-            "vendor": record.extracted_vendor,
-            "amount": float(record.extracted_amount) if record.extracted_amount else None,
-            "currency": record.extracted_currency,
-            "date": record.extracted_date,
-            "category": record.extracted_category,
-            "confidence_score": record.confidence_score,
-        },
-        "is_duplicate": record.is_duplicate,
-        "duplicate_of_id": str(record.duplicate_of_id) if record.duplicate_of_id else None,
-        "processing_notes": record.processing_notes,
-    }
+    return _out(rec, full=True)
 
 
 @router.get("/")
-async def list_receipts(
-    user_id: Optional[str] = None,
-    status: Optional[str] = None,
-    is_duplicate: Optional[bool] = None,
-    limit: int = Query(50, le=200),
-    db: AsyncSession = Depends(get_db),
-    _=Depends(get_current_user),
-):
-    """List OCR receipt records."""
+async def list_receipts(status: Optional[str] = None, review_status: Optional[str] = None, limit: int = Query(50, le=200),
+                        db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     q = select(ReceiptOCRRecord)
-    if user_id:
-        q = q.where(ReceiptOCRRecord.user_id == user_id)
+    if not _all(user):
+        q = q.where(ReceiptOCRRecord.user_id == str(user.id))
     if status:
         q = q.where(ReceiptOCRRecord.status == status)
-    if is_duplicate is not None:
-        q = q.where(ReceiptOCRRecord.is_duplicate == is_duplicate)
-    q = q.order_by(desc(ReceiptOCRRecord.created_at)).limit(limit)
-    rows = (await db.execute(q)).scalars().all()
-    return [
-        {
-            "id": str(r.id),
-            "file_name": r.file_name,
-            "extracted_vendor": r.extracted_vendor,
-            "extracted_amount": float(r.extracted_amount) if r.extracted_amount else None,
-            "extracted_date": r.extracted_date,
-            "extracted_category": r.extracted_category,
-            "confidence_score": r.confidence_score,
-            "status": r.status,
-            "is_duplicate": r.is_duplicate,
-            "linked_expense_claim_id": r.linked_expense_claim_id,
-            "submitted_by": r.submitted_by,
-            "created_at": r.created_at.isoformat() if r.created_at else "",
-        }
-        for r in rows
-    ]
+    if review_status:
+        q = q.where(ReceiptOCRRecord.review_status == review_status)
+    rows = (await db.execute(q.order_by(desc(ReceiptOCRRecord.created_at)).limit(limit))).scalars().all()
+    return [_out(r) for r in rows]
+
+
+@router.get("/stats/summary")
+async def ocr_stats(db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    base = select(func.count()).select_from(ReceiptOCRRecord)
+    if not _all(user):
+        base = base.where(ReceiptOCRRecord.user_id == str(user.id))
+    total = (await db.execute(base)).scalar() or 0
+    drafts = (await db.execute(base.where(ReceiptOCRRecord.review_status == "DRAFT"))).scalar() or 0
+    dups = (await db.execute(base.where(ReceiptOCRRecord.is_duplicate.is_(True)))).scalar() or 0
+    linked = (await db.execute(base.where(ReceiptOCRRecord.status == OCRStatus.LINKED))).scalar() or 0
+    return {"total_receipts": total, "drafts_to_review": drafts, "duplicates_caught": dups, "linked_to_expenses": linked}
 
 
 @router.get("/{record_id}")
-async def get_receipt(
-    record_id: str,
-    db: AsyncSession = Depends(get_db),
-    _=Depends(get_current_user),
-):
-    r = await db.execute(select(ReceiptOCRRecord).where(ReceiptOCRRecord.id == uuid.UUID(record_id)))
-    rec = r.scalar_one_or_none()
-    if not rec:
-        raise HTTPException(404, "Receipt OCR record not found")
-    return {
-        "id": str(rec.id),
-        "image_url": rec.image_url,
-        "file_name": rec.file_name,
-        "extracted_vendor": rec.extracted_vendor,
-        "extracted_amount": float(rec.extracted_amount) if rec.extracted_amount else None,
-        "extracted_date": rec.extracted_date,
-        "extracted_category": rec.extracted_category,
-        "extracted_currency": rec.extracted_currency,
-        "confidence_score": rec.confidence_score,
-        "raw_extracted_text": rec.raw_extracted_text,
-        "status": rec.status,
-        "is_duplicate": rec.is_duplicate,
-        "linked_expense_claim_id": rec.linked_expense_claim_id,
-        "processing_notes": rec.processing_notes,
-        "created_at": rec.created_at.isoformat() if rec.created_at else "",
-    }
+async def get_receipt(record_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    return _out(await _get(db, record_id, user), full=True)
+
+
+@router.post("/{record_id}/review")
+async def review(record_id: uuid.UUID, body: ReviewIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    rec = await _get(db, record_id, user)
+    try:
+        docs.reviewed(rec, user, {k: v for k, v in body.fields.items() if v is not None}, body.line_items)
+    except ocr_engine.OcrError as e:
+        raise HTTPException(e.status, str(e))
+    await db.commit()
+    return _out(rec, full=True)
 
 
 @router.post("/{record_id}/link-expense")
-async def link_to_expense(
-    record_id: str,
-    payload: LinkExpenseIn,
-    db: AsyncSession = Depends(get_db),
-    _=Depends(get_current_user),
-):
-    """Link an OCR record to an existing expense claim."""
-    r = await db.execute(select(ReceiptOCRRecord).where(ReceiptOCRRecord.id == uuid.UUID(record_id)))
-    rec = r.scalar_one_or_none()
-    if not rec:
-        raise HTTPException(404, "Receipt not found")
+async def link_to_expense(record_id: uuid.UUID, payload: LinkExpenseIn, db: AsyncSession = Depends(get_db),
+                          user=Depends(get_current_user)):
+    """Link a reviewed scan to an existing expense claim."""
+    rec = await _get(db, record_id, user)
+    if rec.review_status == "DRAFT":
+        raise HTTPException(409, "Review the scanned values before linking them")
     rec.linked_expense_claim_id = payload.expense_claim_id
     rec.status = OCRStatus.LINKED
     rec.linked_at = datetime.utcnow()
     await db.commit()
-    return {"record_id": record_id, "linked_to": payload.expense_claim_id, "status": "LINKED"}
-
-
-@router.get("/stats/summary")
-async def ocr_stats(db: AsyncSession = Depends(get_db), _=Depends(get_current_user)):
-    from sqlalchemy import func
-    total_r = await db.execute(select(func.count()).select_from(ReceiptOCRRecord))
-    dup_r = await db.execute(
-        select(func.count()).select_from(ReceiptOCRRecord).where(ReceiptOCRRecord.is_duplicate == True)
-    )
-    linked_r = await db.execute(
-        select(func.count()).select_from(ReceiptOCRRecord).where(ReceiptOCRRecord.status == OCRStatus.LINKED)
-    )
-    avg_conf_r = await db.execute(
-        select(func.avg(ReceiptOCRRecord.confidence_score)).where(ReceiptOCRRecord.confidence_score.isnot(None))
-    )
-    return {
-        "total_receipts": total_r.scalar() or 0,
-        "duplicates_caught": dup_r.scalar() or 0,
-        "linked_to_expenses": linked_r.scalar() or 0,
-        "avg_confidence_score": round(float(avg_conf_r.scalar()), 1) if avg_conf_r.scalar() else None,
-    }
+    return {"record_id": str(record_id), "linked_to": payload.expense_claim_id, "status": "LINKED"}

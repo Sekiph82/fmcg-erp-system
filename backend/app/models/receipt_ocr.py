@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from enum import Enum as PyEnum
 from sqlalchemy import Column, String, Text, Numeric, Boolean, DateTime, Integer, Enum, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from app.db.base import Base
 
 
@@ -54,3 +54,16 @@ class ReceiptOCRRecord(Base):
 
     created_at = Column(DateTime, default=datetime.utcnow)
     processed_at = Column(DateTime, nullable=True)
+
+    # M56.S03.T001 real OCR: grounded fields (each {value, confidence, box, source, quote}), table lines, human review
+    doc_kind = Column(String(20), nullable=True)            # RECEIPT | SUPPLIER_INVOICE
+    engine = Column(String(60), nullable=True)
+    fields = Column(JSONB, nullable=True)
+    line_items = Column(JSONB, nullable=True)
+    checks = Column(JSONB, nullable=True)
+    rejected = Column(JSONB, nullable=True)                 # LLM values dropped because they are not in the OCR text
+    ocr_lines = Column(JSONB, nullable=True)                # [{text, score, box}]
+    review_status = Column(String(12), nullable=True)       # DRAFT | REVIEWED
+    reviewed_fields = Column(JSONB, nullable=True)
+    reviewed_by = Column(String(200), nullable=True)
+    reviewed_at = Column(DateTime(timezone=True), nullable=True)

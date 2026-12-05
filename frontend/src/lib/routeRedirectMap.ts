@@ -226,7 +226,6 @@ export const EXACT_REDIRECTS: Record<string, RedirectTarget> = {
   "/dashboard/expenses/advances":               { pathname: "/dashboard/hr", tab: "expenses" },
   "/dashboard/expenses/categories":             { pathname: "/dashboard/hr", tab: "expenses" },
   "/dashboard/expenses/policies":               { pathname: "/dashboard/hr", tab: "expenses" },
-  "/dashboard/expenses/receipt-ocr":            { pathname: "/dashboard/hr", tab: "expenses" },
   "/dashboard/expenses/reports":                { pathname: "/dashboard/hr", tab: "expenses" },
   "/dashboard/expenses/ai":                     { pathname: "/dashboard/hr", tab: "expenses" },
 

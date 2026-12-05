@@ -301,6 +301,12 @@ class Settings(BaseSettings):
     INTERNAL_SERVICE_TOKEN: str = ""
     INTERNAL_SERVICE_MODE: str = ""
     PDF_RENDER_URL: str = "http://localhost:3000"   # M56.S01.T001 pdf-render sidecar; must also be listed in INTERNAL_SERVICE_HOSTS
+    # M56.S03.T001 receipt / supplier-document OCR (services/ocr_engine.py)
+    OCR_ENGINE: str = "rapidocr"             # rapidocr | paddle_onnx (activation: package + staged models) | http (sidecar)
+    OCR_PADDLE_MODEL_DIR: str = ""           # staged PP-OCR ONNX models (det/, rec/); never downloaded at run time
+    OCR_HTTP_URL: str = ""                   # internal OCR sidecar; must also be listed in INTERNAL_SERVICE_HOSTS
+    OCR_MAX_CONCURRENT_PER_COMPANY: int = 2
+    OCR_LLM_EXTRACTION: bool = True          # ask the ERP's own ai_provider too (skipped on the mock provider); values must quote the OCR text
     # M56.S02.T001 POS: a line discount above this percent of the line needs pos.discount_override; a held cart lives this long
     POS_DISCOUNT_OVERRIDE_PCT: float = 10.0
     POS_HOLD_HOURS: float = 8.0

@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Scripts\python.exe
+rootdir: C:\Users\sekip\Desktop\fmcg-erp-system\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_m56_document_ocr_db.py::test_supplier_invoice_becomes_a_grounded_draft_that_is_not_posted[en] PASSED [ 16%]
+tests/test_m56_document_ocr_db.py::test_supplier_invoice_becomes_a_grounded_draft_that_is_not_posted[sw] PASSED [ 33%]
+tests/test_m56_document_ocr_db.py::test_supplier_invoice_becomes_a_grounded_draft_that_is_not_posted[tr] PASSED [ 50%]
+tests/test_m56_document_ocr_db.py::test_oversized_blank_and_hostile_pictures PASSED [ 66%]
+tests/test_m56_document_ocr_db.py::test_llm_values_not_in_the_ocr_text_are_dropped PASSED [ 83%]
+tests/test_m56_document_ocr_db.py::test_review_own_scope_and_company_isolation PASSED [100%]
+
+============================= 6 passed in 38.21s ==============================
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Scripts\python.exe
+rootdir: C:\Users\sekip\Desktop\fmcg-erp-system\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_m56_document_templates_db.py::test_render_invoice_delivery_note_and_receipt_through_the_sidecar PASSED [ 16%]
+tests/test_m56_document_templates_db.py::test_record_right_is_required PASSED [ 33%]
+tests/test_m56_document_templates_db.py::test_draft_is_never_used_and_approval_needs_a_second_person PASSED [ 50%]
+tests/test_m56_document_templates_db.py::test_company_b_cannot_read_or_render_a PASSED [ 66%]
+tests/test_m56_document_templates_db.py::test_no_token_no_call PASSED    [ 83%]
+tests/test_m56_document_templates_db.py::test_t002_quote_po_grn_payslip_and_gs1_lot_label PASSED [100%]
+
+============================= 6 passed in 36.49s ==============================
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Scripts\python.exe
+rootdir: C:\Users\sekip\Desktop\fmcg-erp-system\backend
+configfile: pytest.ini
+plugins: anyio-4.16.0, asyncio-1.5.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 9 items
+
+tests/test_m56_s00_internal_client.py::test_allow_listed_local_service_gets_the_token PASSED [ 11%]
+tests/test_m56_s00_internal_client.py::test_not_allow_listed_is_refused[http://ocr.test:9999] PASSED [ 22%]
+tests/test_m56_s00_internal_client.py::test_not_allow_listed_is_refused[http://other.test:8866] PASSED [ 33%]
+tests/test_m56_s00_internal_client.py::test_not_allow_listed_is_refused[http://169.254.169.254:80] PASSED [ 44%]
+tests/test_m56_s00_internal_client.py::test_not_allow_listed_is_refused[file://ocr.test:8866] PASSED [ 55%]
+tests/test_m56_s00_internal_client.py::test_no_token_no_client PASSED    [ 66%]
+tests/test_m56_s00_internal_client.py::test_other_origin_on_the_same_client_is_refused PASSED [ 77%]
+tests/test_m56_s00_internal_client.py::test_modes PASSED                 [ 88%]
+tests/test_m56_s00_internal_client.py::test_live_pins_to_private_addresses_after_a_dns_change PASSED [100%]
+
+============================== 9 passed in 0.75s ==============================

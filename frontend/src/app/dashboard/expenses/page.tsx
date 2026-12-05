@@ -30,6 +30,7 @@ export default function ExpenseDashboardPage() {
     { href: "/dashboard/expenses/policies",      label: tx("Policies") },
     { href: "/dashboard/expenses/reports",       label: tx("Reports") },
     { href: "/dashboard/expenses/ai",            label: tx("AI Insights") },
+    { href: "/dashboard/expenses/receipt-ocr",   label: tx("Scan Receipt") },
   ];
 
   return (

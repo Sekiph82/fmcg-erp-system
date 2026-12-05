@@ -19,3 +19,10 @@ export async function qrOnPage(doc, n, scale = 3) {
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
   return jsQR(new Uint8ClampedArray(img.data), img.width, img.height)?.data ?? null;
 }
+export async function pagePng(doc, n, scale = 2) {
+  const page = await doc.getPage(n); const vp = page.getViewport({ scale });
+  const canvas = createCanvas(Math.ceil(vp.width), Math.ceil(vp.height)); const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  return canvas.toBuffer("image/png");
+}

@@ -3670,7 +3670,8 @@
   "This crate is not for this trip: put it aside": "This crate is not for this trip: put it aside",
   "This crate was already delivered": "This crate was already delivered",
   "Pack the shipment into crates first": "Pack the shipment into crates first",
-  "{missing} crate(s) of this trip are not scanned onto the vehicle": "{missing} crate(s) of this trip are not scanned onto the vehicle"
+  "{missing} crate(s) of this trip are not scanned onto the vehicle": "{missing} crate(s) of this trip are not scanned onto the vehicle",
+  "Review the scanned values before linking them": "Review the scanned values before linking them"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7343,7 +7344,8 @@
   "This crate is not for this trip: put it aside": "Kreti hii si ya safari hii: iweke kando",
   "This crate was already delivered": "Kreti hii tayari imefikishwa",
   "Pack the shipment into crates first": "Funga usafirishaji kwenye kreti kwanza",
-  "{missing} crate(s) of this trip are not scanned onto the vehicle": "Kreti {missing} za safari hii hazijachanganuliwa kwenye gari"
+  "{missing} crate(s) of this trip are not scanned onto the vehicle": "Kreti {missing} za safari hii hazijachanganuliwa kwenye gari",
+  "Review the scanned values before linking them": "Kagua thamani zilizochanganuliwa kabla ya kuziunganisha"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11016,6 +11018,7 @@
   "This crate is not for this trip: put it aside": "Bu kasa bu sefere ait değil: kenara ayırın",
   "This crate was already delivered": "Bu kasa zaten teslim edildi",
   "Pack the shipment into crates first": "Önce sevkiyatı kasalara paketleyin",
-  "{missing} crate(s) of this trip are not scanned onto the vehicle": "Bu seferin {missing} kasası araca okutulmadı"
+  "{missing} crate(s) of this trip are not scanned onto the vehicle": "Bu seferin {missing} kasası araca okutulmadı",
+  "Review the scanned values before linking them": "Bağlamadan önce taranan değerleri gözden geçirin"
  }
 }
