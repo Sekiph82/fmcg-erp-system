@@ -124,3 +124,19 @@ The "create work order" button sits inside nested guards that need BOTH `mainten
 All 699 remaining BLOCKED cells are the by-design list of step 3b: `inventory.delete` (18), `inventory.transfer_all` (128), e-sign request/cancel/view/admin on quotes and documents (need provider envelopes),
 logistics arrivals/shipments create and view, `van_stock` (42), `/portal` and `/kb/members` (12), `my-hr hr.view` (12), `quality.view_all` on quality and gates (text hint, not a testid),
 `procurement#suppliers quality.view` (6), `substitutes quality.approve` (5), `integrations.provider_keys` (2), `campaigns.approve` (1), plus the 12 nested-guard cells above.
+
+## Step 3d (2026-12-05): DENY cells re-run after their ALLOW label was recorded
+
+Cause: DENY cells only count as proven when an ALLOW persona has already shown the same control (`results/_actions_seen.json`); the
+`inventory.transfer_all` and quote e-sign DENY cells had run before their ALLOW runs, so they stayed BLOCKED.
+Command (frontend/, via `g32_run2.sh` env): the 33 personas with such cells, `--screen "nav:inventory::inventory.transfer_all,nav:sales#quotes::esign."`,
+en/sw/tr x desktop/mobile, `--retry`. Log `run_23_deny_retry.log`: PASS 386, BLOCKED 36. Audit `audit_step3d.log`: applicable 66516, with result 66516,
+without result 0, PASS 66077, BLOCKED 313, ACTION_VISIBLE_ONLY 126, FAIL 0 (before: BLOCKED 699, PASS 65691).
+
+Remaining 313 BLOCKED (by row): van_stock DENY rows proven by the absent tab (42); logistics arrivals view/create and shipments create need a shipment with
+local costs in the seed (68); e-sign request/cancel/admin on quotes and documents need an approved document snapshot or are configured on Documents > E-sign
+(the admin control lives there: 42 PASS) (109); `inventory.delete` (18, no warehouse delete scope by design, flow VO-MV proves the refusal);
+quality gate container hint on quality and gates (32); `my-hr hr.view` (12); `/portal`, `/kb/members` (12, portal personas cover them);
+maintenance nested guard (12, by design, step 3c); supplier quality section (6); substitutes approve (5, disabled until a reason is typed);
+provider keys (2); campaign approve (1). None is a FAIL; the seed-dependent ones need `backend/scripts/seed_personas.py` records (shipment with local costs,
+approved quote snapshot), which is left unchanged here.
