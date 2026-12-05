@@ -15,8 +15,8 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 234,
-  "BLOCKED": 24
+  "PASS": 258,
+  "BLOCKED": 30
  },
  "flows_scripted": [
   "CRM-1",
@@ -61,7 +61,12 @@
   "HR-2",
   "LM-1",
   "LM-3",
-  "SE-1"
+  "SE-1",
+  "SE-A1",
+  "SE-A2",
+  "SE-A3",
+  "SE-A4",
+  "SE-A5"
  ],
  "flows_delegated": [
   "AD-1",

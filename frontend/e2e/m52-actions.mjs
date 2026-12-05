@@ -857,6 +857,13 @@ flow("LM-3", "loc", "PWA manifest, service worker (no API caching), camera permi
 // 4.20 Security
 flow("SE-1", "sec", "SAML sign-in against the simulator IdP (public flow)", [["flowResult", "saml_sso_login"]]);
 
+// authentication pages for --a11y only (axe; the other modes skip them): login, 2FA challenge, 2FA enrolment, forced/own password change, security monitor
+flow("SE-A1", "sec", "Login page (signed out)", [["authPage", "login"]]);
+flow("SE-A2", "sec", "2FA challenge page after the password step", [["authPage", "challenge"]]);
+flow("SE-A3", "sec", "2FA enrolment page (signed in)", [["authPage", "/auth/2fa/enroll"]]);
+flow("SE-A4", "sec", "Change password page (signed in)", [["authPage", "/auth/change-password"]]);
+flow("SE-A5", "sec", "Security administration tab (signed in)", [["authPage", "/dashboard/security"]]);
+
 export const FLOWS = F;
 
 // ---------------------------------------------------------------- extra steps (kept apart from the interpreter's switch for readability)
@@ -1008,7 +1015,7 @@ export async function runMode(mode, env) {
     const only = env.opt("flow", "").split(",").filter(Boolean);
     const cats = env.opt("category", "").split(",").filter(Boolean);
     let flows = FLOWS.filter((f) => (!only.length || only.some((o) => f.id === o || f.id.startsWith(o))) && (!cats.length || cats.includes(f.cat)));
-    const scripted = flows.filter((f) => !f.status);
+    const scripted = flows.filter((f) => !f.status && (mode === "a11y" || f.steps[0][0] !== "authPage"));
     env.until = mode === "a11y" ? true : false;
     const jobs = []; const byPersona = {};
     for (const f of scripted) (byPersona[f.persona] ||= []).push(f);
@@ -1053,6 +1060,34 @@ const CONTRAST_JS = () => {
   return out.slice(0, 12);
 };
 
+// one authentication page: axe (serious/critical) + the contrast check, in the cell format of the other a11y_*.json files
+async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg) {
+  const signedIn = what.startsWith("/");
+  if (signedIn && !lg.ok) return { status: "BLOCKED", reason: "login failed: " + lg.note };
+  let own = null, p2;
+  try {
+    if (signedIn) { p2 = await ctx.newPage(); await p2.goto(env.BASE + what, { waitUntil: "load", timeout: 60000 }); }
+    else {
+      own = await browser.newContext({ viewport: VPA[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
+      await own.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
+      p2 = await own.newPage(); p2.setDefaultTimeout(20000);
+      await p2.goto(env.BASE + "/login", { waitUntil: "load", timeout: 60000 }); await env.settle(p2);
+      if (what === "challenge") {
+        await p2.getByTestId("login-username").fill("m52_owner"); await p2.getByTestId("login-password").fill(process.env.M52_PERSONA_PASSWORD || "");
+        await p2.getByTestId("login-submit").click(); await p2.waitForURL(/\/auth\/2fa/, { timeout: 60000 }); await env.settle(p2);
+      }
+    }
+    await env.settle(p2); await sleep(800);
+    if (signedIn && !p2.url().includes(what.split("?")[0]) && !/security/.test(p2.url())) return { status: "BLOCKED", reason: `${what} redirects to ${p2.url().replace(env.BASE, "")} for this session (the enrolment page needs a pending required-2FA setup token; every seeded persona is already enrolled)` };
+    const ax = await new Axe({ page: p2 }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    const bad = ax.violations.filter((v) => ["serious", "critical"].includes(v.impact));
+    const con = await p2.evaluate(CONTRAST_JS).catch(() => []);
+    return { status: bad.length || con.length ? "FAIL" : "PASS", reason: bad.length || con.length ? `${bad.length} serious/critical axe rule(s), ${con.length} low-contrast control(s)` : "", persona: signedIn ? "owner" : "anonymous", url: p2.url().replace(env.BASE, ""),
+      axe_serious_critical: bad.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) })), axe_minor_moderate: ax.violations.filter((v) => !["serious", "critical"].includes(v.impact)).map((v) => `${v.id}(${v.impact}) x${v.nodes.length}`), contrast_manual: con };
+  } catch (e) { return { status: "FAIL", reason: "could not reach the page: " + String(e.message).slice(0, 200) }; }
+  finally { await p2?.close().catch(() => {}); await own?.close().catch(() => {}); }
+}
+
 async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
   let Axe; try { ({ AxeBuilder: Axe } = await import("@axe-core/playwright")); } catch { throw new Error("@axe-core/playwright is not installed: run `npm install` in frontend (it is a pinned devDependency)"); }
   const spec = personaSpec(persona);
@@ -1061,7 +1096,9 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
   const page = await ctx.newPage(); page.setDefaultTimeout(20000);
   const lg = await env.login(page, spec);
   for (const f of flows) {
-    const key = `${f.id}|${vpName}.${locale}`; if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
+    const key = `${f.id}|${vpName}.${locale}`;
+    if (f.steps[0][0] === "authPage") { out[key] = await authA11y(browser, env, ctx, f.steps[0][1], vpName, locale, Axe, lg); console.log(JSON.stringify({ a11y: key, status: out[key].status })); continue; }
+    if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
     const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale);
     try {
       p2.on("dialog", (d) => d.accept().catch(() => {}));
