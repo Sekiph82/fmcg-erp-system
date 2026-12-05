@@ -14,7 +14,7 @@ type Device = { id: string; name: string; app: string; username: string | null; 
 type DeadLetter = { command_id: string; type: string; received_at: string; error: string | null };
 type Health = { head_sequence: number; unnumbered_events: number; accounts: Account[];
   devices: Device[]; commands_7d: Record<string, number>; dead_letters: DeadLetter[]; pending_proposals: number };
-type Proposal = { command_id: string; type: string; payload: Record<string, unknown>; issued_by_subject: string; received_at: string | null };
+type Proposal = { command_id: string; type: string; payload: Record<string, unknown>; issued_by_subject: string; issued_by_name?: string | null; received_at: string | null };
 
 const APPS: Record<string, string> = { formulab: "FormuLab", packlab: "PackLab" };   // product names, not translated
 const when = (v: string | null) => (v ? new Date(v).toLocaleString() : "—");
@@ -110,7 +110,7 @@ function SyncHealth() {
         {props.length === 0 && <p className="text-gray-500 text-xs">{tx("No proposal is waiting.")}</p>}
         <ul className="divide-y">{props.map((p) => <li key={p.command_id} className="py-2 space-y-1">
           <div className="flex flex-wrap gap-2 items-center"><b>{TYPES[p.type] ?? p.type}</b><span className="font-mono text-xs">{summary(p)}</span>
-            <span className="text-xs text-gray-500">{tx("proposed by {who} at {when}", { who: p.issued_by_subject, when: when(p.received_at) })}</span></div>
+            <span className="text-xs text-gray-500">{tx("proposed by {who} at {when}", { who: p.issued_by_name || p.issued_by_subject, when: when(p.received_at) })}</span></div>
           <div className="flex flex-wrap gap-2 items-center">
             <input aria-label={tx("Decision note")} className="border rounded px-2 py-1 text-xs flex-1" placeholder={tx("Decision note (optional)")}
               value={notes[p.command_id] ?? ""} onChange={(e) => setNotes({ ...notes, [p.command_id]: e.target.value })} />

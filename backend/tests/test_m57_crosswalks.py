@@ -134,7 +134,9 @@ async def test_crosswalk_and_price_proposals_need_an_independent_erp_decision():
             r = await decide(p_ok)                                                  # the proposer cannot approve it
             assert r.status_code == 403 and r.json()["detail"]["code"] == "independent_approval_required"
             app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "products.view")
-            assert {x["command_id"] for x in (await c.get("/api/v1/ecosystem-proposals")).json()} >= {p_ok, p_price}
+            listed = {x["command_id"]: x for x in (await c.get("/api/v1/ecosystem-proposals")).json()}
+            assert set(listed) >= {p_ok, p_price}
+            assert listed[p_ok]["issued_by_name"] == "POVU formulation chemist"   # the proposer by name, not the IdP subject
             assert (await decide(p_ok)).status_code == 403                          # lacks products.edit
             app.dependency_overrides[get_current_user] = lambda: _staff(ids["buyer"], "products.view", "products.edit",
                                                                         "procurement.create")

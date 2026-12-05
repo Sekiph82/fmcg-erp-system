@@ -34,9 +34,9 @@ class DecisionIn(BaseModel):
     note: str = Field(default="", max_length=500)
 
 
-def _out(c) -> dict:
+def _out(c, names: dict | None = None) -> dict:
     return {"command_id": str(c.id), "type": c.type, "status": c.status, "decision": c.decision, "payload": c.payload,
-            "issued_by_subject": c.issued_by_subject, "received_at": c.received_at.isoformat() if c.received_at else None,
+            "issued_by_subject": c.issued_by_subject, "issued_by_name": (names or {}).get(c.issued_by_subject), "received_at": c.received_at.isoformat() if c.received_at else None,
             "decided_at": c.decided_at.isoformat() if c.decided_at else None}
 
 
@@ -49,7 +49,14 @@ async def list_proposals(status: str = "pending", db: AsyncSession = Depends(get
     from app.models.ecosystem_sync import SyncCommand
     q = select(SyncCommand).where(SyncCommand.status == "pending_approval")
     q = q.where(SyncCommand.decision.is_(None) if status == "pending" else SyncCommand.decision.isnot(None))
-    return [_out(c) for c in (await db.execute(q.order_by(SyncCommand.received_at.desc()).limit(200))).scalars().all()]
+    rows = (await db.execute(q.order_by(SyncCommand.received_at.desc()).limit(200))).scalars().all()
+    # the proposer by name: issued_by is an IdP subject linked to an ERP user (checked on receipt)
+    from app.models.ecosystem_identity import IdentityLink
+    from app.models.user import User
+    subjects = {c.issued_by_subject for c in rows}
+    names = dict((await db.execute(select(IdentityLink.subject, User.full_name).join(User, User.id == IdentityLink.user_id)
+                                   .where(IdentityLink.subject.in_(subjects)))).all()) if subjects else {}
+    return [_out(c, names) for c in rows]
 
 
 async def _crosswalk(db: AsyncSession, cmd, user_id) -> None:
