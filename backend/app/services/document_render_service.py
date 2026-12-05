@@ -23,7 +23,10 @@ from app.core.config import settings
 from app.models.document_template import DocumentTemplate
 
 BUILTIN_DIR = Path(__file__).resolve().parent.parent / "document_templates"
-RENDERABLE = {"SALES_INVOICE": "sales_invoice", "DELIVERY_NOTE": "delivery_note", "POS_RECEIPT": "pos_receipt"}
+RENDERABLE = {"SALES_INVOICE": "sales_invoice", "DELIVERY_NOTE": "delivery_note", "POS_RECEIPT": "pos_receipt", "QUOTE": "quote",
+              "PO": "purchase_order", "GRN": "goods_receipt", "PAYSLIP": "payslip", "LOT_LABEL": "lot_label"}
+HEADS = {"SALES_INVOICE": "head_invoice", "DELIVERY_NOTE": "head_delivery", "POS_RECEIPT": "head_receipt", "QUOTE": "head_quote",
+         "PO": "head_po", "GRN": "head_grn", "PAYSLIP": "head_payslip"}
 LOCALES = ("en", "sw", "tr")
 
 LABELS = {
@@ -44,6 +47,10 @@ LABELS = {
            "head_invoice": ["#", "Ürün", "Miktar", "Birim fiyat", "Tutar"], "head_delivery": ["#", "Ürün", "Miktar", "Birim", "Parti"],
            "head_receipt": ["Ürün", "Miktar", "Tutar"], "kra_pin": "KRA PIN", "order": "Sipariş"},
 }
+
+EXTRA_LABELS = {'en': {'QUOTE': 'Quotation', 'PO': 'Purchase order', 'GRN': 'Goods received note', 'PAYSLIP': 'Payslip', 'LOT_LABEL': 'Lot label', 'valid_until': 'Valid until', 'supplier': 'Supplier', 'expected': 'Expected', 'warehouse': 'Warehouse', 'employee': 'Employee', 'net': 'Net pay', 'lot': 'Lot', 'expiry': 'Expiry', 'made': 'Made', 'period': 'Period', 'head_quote': ['#', 'Item', 'Qty', 'Unit price', 'Disc %', 'Amount'], 'head_po': ['#', 'Item', 'Qty', 'Unit', 'Unit price', 'Amount'], 'head_grn': ['#', 'Item', 'Received', 'Accepted', 'Rejected', 'Unit', 'Lot', 'Expiry'], 'head_payslip': ['Item', 'Amount (KES)'], 'pay_rows': ['Basic salary', 'Housing allowance', 'Transport allowance', 'Other allowances', 'Overtime', 'Gross pay', 'PAYE', 'SHIF', 'NSSF', 'Housing levy', 'Other deductions', 'Total deductions']}, 'sw': {'QUOTE': 'Nukuu ya bei', 'PO': 'Agizo la ununuzi', 'GRN': 'Hati ya kupokea bidhaa', 'PAYSLIP': 'Hati ya mshahara', 'LOT_LABEL': 'Lebo ya kundi', 'valid_until': 'Halali hadi', 'supplier': 'Msambazaji', 'expected': 'Inatarajiwa', 'warehouse': 'Ghala', 'employee': 'Mfanyakazi', 'net': 'Mshahara halisi', 'lot': 'Kundi', 'expiry': 'Mwisho wa matumizi', 'made': 'Imetengenezwa', 'period': 'Kipindi', 'head_quote': ['#', 'Bidhaa', 'Idadi', 'Bei ya kipimo', 'Punguzo %', 'Kiasi'], 'head_po': ['#', 'Bidhaa', 'Idadi', 'Kipimo', 'Bei ya kipimo', 'Kiasi'], 'head_grn': ['#', 'Bidhaa', 'Imepokelewa', 'Imekubaliwa', 'Imekataliwa', 'Kipimo', 'Kundi', 'Mwisho'], 'head_payslip': ['Kipengele', 'Kiasi (KES)'], 'pay_rows': ['Mshahara wa msingi', 'Posho ya nyumba', 'Posho ya usafiri', 'Posho nyingine', 'Saa za ziada', 'Mshahara jumla', 'PAYE', 'SHIF', 'NSSF', 'Ushuru wa nyumba', 'Makato mengine', 'Jumla ya makato']}, 'tr': {'QUOTE': 'Teklif', 'PO': 'Satın alma siparişi', 'GRN': 'Mal kabul fişi', 'PAYSLIP': 'Maaş bordrosu', 'LOT_LABEL': 'Parti etiketi', 'valid_until': 'Geçerlilik', 'supplier': 'Tedarikçi', 'expected': 'Beklenen', 'warehouse': 'Depo', 'employee': 'Çalışan', 'net': 'Net ödeme', 'lot': 'Parti', 'expiry': 'Son kullanma', 'made': 'Üretim', 'period': 'Dönem', 'head_quote': ['#', 'Ürün', 'Miktar', 'Birim fiyat', 'İnd. %', 'Tutar'], 'head_po': ['#', 'Ürün', 'Miktar', 'Birim', 'Birim fiyat', 'Tutar'], 'head_grn': ['#', 'Ürün', 'Gelen', 'Kabul', 'Red', 'Birim', 'Parti', 'SKT'], 'head_payslip': ['Kalem', 'Tutar (KES)'], 'pay_rows': ['Temel maaş', 'Konut yardımı', 'Ulaşım yardımı', 'Diğer yardımlar', 'Fazla mesai', 'Brüt maaş', 'PAYE', 'SHIF', 'NSSF', 'Konut vergisi', 'Diğer kesintiler', 'Toplam kesinti']}}
+for _loc, _extra in EXTRA_LABELS.items():
+    LABELS[_loc].update(_extra)
 
 
 class TemplateError(ValueError):
@@ -137,15 +144,15 @@ async def _company(db: AsyncSession):
 
 
 def _localize_builtin(tpl: dict, doc_type: str, L: dict) -> None:
-    key = {"SALES_INVOICE": "head_invoice", "DELIVERY_NOTE": "head_delivery", "POS_RECEIPT": "head_receipt"}[doc_type]
+    key = HEADS.get(doc_type)
     for s in tpl["schemas"][0]:
-        if s.get("type") == "table":
+        if key and s.get("type") == "table":
             s["head"] = L[key]
 
 
 def _drop_empty_qr(tpl: dict, inputs: dict) -> None:
     for page in tpl["schemas"]:
-        page[:] = [s for s in page if not (s.get("type") == "qrcode" and not inputs.get(s["name"]))]
+        page[:] = [s for s in page if not (s.get("type") in ("qrcode", "gs1datamatrix") and not inputs.get(s["name"]))]
 
 
 async def build_inputs(db: AsyncSession, doc_type: str, record_id: uuid.UUID, L: dict) -> dict:
@@ -198,6 +205,87 @@ async def build_inputs(db: AsyncSession, doc_type: str, record_id: uuid.UUID, L:
                 "totals": f"{L['subtotal']} {money(s.subtotal)}\n{L['vat']} {money(s.tax_total)}\n{L['total']} {money(s.sale_total)}",
                 "payment": pay + (f"\n{L['change']} {money(s.change_given)}" if s.change_given else ""),
                 "etims_qr": "", "footer": L["thanks"]}
+    if doc_type == "QUOTE":
+        from app.models.quotation import Quotation, QuotationLine
+        q = (await db.execute(select(Quotation).where(Quotation.id == record_id).options(
+            selectinload(Quotation.customer), selectinload(Quotation.lines).selectinload(QuotationLine.product)))).scalar_one_or_none()
+        if q is None:
+            raise TemplateError("Quotation not found", 404)
+        cur = q.currency or "KES"
+        rows = [[str(i), ln.description or (ln.product.name if ln.product else ""), num(ln.qty), f"{Decimal(ln.unit_price or 0):,.2f}",
+                 num(ln.discount_pct), f"{Decimal(ln.line_total or 0):,.2f}"] for i, ln in enumerate(sorted(q.lines, key=lambda x: x.line_no or 0), 1)]
+        c = q.customer
+        return {**head, "quote_number": f"{q.quote_no} v{q.version}", "quote_date": q.quote_date.isoformat(),
+                "valid_until": f"{L['valid_until']} {q.valid_until.isoformat()}" if q.valid_until else "", "customer_label": L["bill_to"],
+                "customer": "\n".join(x for x in (c.name, c.address or "") if x) if c else "", "lines": json.dumps(rows, ensure_ascii=False),
+                "totals": f"{L['subtotal']} {money(q.total_amount, cur)}\n{L['vat']} {money(q.tax_amount, cur)}\n{L['total']} {money(q.grand_total, cur)}",
+                "footer": L["thanks"]}
+    if doc_type in ("PO", "GRN"):
+        from app.models.procurement import GoodsReceipt, GRNLine, POLine, PurchaseOrder
+        if doc_type == "PO":
+            po = (await db.execute(select(PurchaseOrder).where(PurchaseOrder.id == record_id).options(
+                selectinload(PurchaseOrder.supplier), selectinload(PurchaseOrder.lines).selectinload(POLine.product),
+                selectinload(PurchaseOrder.lines).selectinload(POLine.material)))).scalar_one_or_none()
+            if po is None:
+                raise TemplateError("Purchase order not found", 404)
+            cur, sub, vat, rows = po.currency or "KES", Decimal(0), Decimal(0), []
+            for i, ln in enumerate(sorted(po.lines, key=lambda x: x.line_no or 0), 1):
+                amt = Decimal(ln.ordered_quantity or 0) * Decimal(ln.unit_price or 0)
+                sub += amt
+                vat += amt * Decimal(ln.tax_rate or 0) / 100
+                item = ln.description or (ln.product.name if ln.product else ln.material.name if ln.material else "")
+                rows.append([str(i), item, num(ln.ordered_quantity), ln.unit or "", f"{Decimal(ln.unit_price or 0):,.2f}", f"{amt:,.2f}"])
+            return {**head, "po_number": po.po_no, "po_date": po.order_date.isoformat(),
+                    "expected_date": f"{L['expected']} {po.expected_delivery_date.isoformat()}" if po.expected_delivery_date else "",
+                    "supplier_label": L["supplier"], "supplier": po.supplier.name if po.supplier else "",
+                    "lines": json.dumps(rows, ensure_ascii=False),
+                    "totals": f"{L['subtotal']} {money(sub, cur)}\n{L['vat']} {money(vat, cur)}\n{L['total']} {money(sub + vat, cur)}",
+                    "footer": ""}
+        g = (await db.execute(select(GoodsReceipt).where(GoodsReceipt.id == record_id).options(
+            selectinload(GoodsReceipt.po).selectinload(PurchaseOrder.supplier), selectinload(GoodsReceipt.warehouse),
+            selectinload(GoodsReceipt.received_by), selectinload(GoodsReceipt.lines).selectinload(GRNLine.product),
+            selectinload(GoodsReceipt.lines).selectinload(GRNLine.material)))).scalar_one_or_none()
+        if g is None:
+            raise TemplateError("Goods receipt not found", 404)
+        rows = [[str(i), ln.product.name if ln.product else ln.material.name if ln.material else "", num(ln.received_quantity),
+                 num(ln.accepted_quantity), num(ln.rejected_quantity), ln.unit or "", ln.lot_number or "",
+                 ln.expiry_date.isoformat() if ln.expiry_date else ""] for i, ln in enumerate(g.lines, 1)]
+        return {**head, "grn_number": g.grn_no, "grn_date": g.received_date.isoformat(), "po_ref": g.po.po_no if g.po else "",
+                "supplier_label": L["supplier"], "supplier": g.po.supplier.name if g.po and g.po.supplier else "",
+                "warehouse": f"{L['warehouse']}: {g.warehouse.name}" if g.warehouse else "", "lines": json.dumps(rows, ensure_ascii=False),
+                "received_by": f"{L['received_by']}: {g.received_by.full_name}" if g.received_by else L["received_by"]}
+    if doc_type == "PAYSLIP":
+        from app.models.payroll_ke import Payslip
+        ps = (await db.execute(select(Payslip).where(Payslip.id == record_id).options(
+            selectinload(Payslip.payroll_line), selectinload(Payslip.employee), selectinload(Payslip.run)))).scalar_one_or_none()
+        if ps is None or ps.payroll_line is None:
+            raise TemplateError("Payslip not found", 404)
+        ln, e, r = ps.payroll_line, ps.employee, ps.run
+        vals = [ln.basic_salary, ln.housing_allowance, ln.transport_allowance, ln.other_allowances, ln.overtime_pay, ln.gross_salary,
+                ln.paye_amount, ln.nhif_amount, ln.nssf_employee, ln.housing_levy, ln.other_deductions, ln.total_deductions]
+        rows = [[name, f"{Decimal(v or 0):,.2f}"] for name, v in zip(L["pay_rows"], vals)]
+        return {**head, "payslip_number": r.run_no if r else "", "period": f"{L['period']} {r.period_year}-{r.period_month:02d}" if r else "",
+                "employee_label": L["employee"], "employee": f"{e.full_name}\n{e.employee_code} · {e.department}" if e else "",
+                "lines": json.dumps(rows, ensure_ascii=False), "net": f"{L['net']} {money(ln.net_salary)}", "footer": ""}
+    if doc_type == "LOT_LABEL":
+        from app.models.gs1 import ProductGS1Config
+        from app.models.inventory import Lot
+        from app.models.master import Material, Product
+        lot = (await db.execute(select(Lot).where(Lot.id == record_id))).scalar_one_or_none()
+        if lot is None:
+            raise TemplateError("Lot not found", 404)
+        prod = await db.get(Product, lot.product_id) if lot.product_id else None
+        mat = await db.get(Material, lot.material_id) if getattr(lot, "material_id", None) else None
+        gtin = (await db.execute(select(ProductGS1Config.gtin).where(ProductGS1Config.product_id == lot.product_id))).scalar_one_or_none() \
+            if lot.product_id else None
+        gs1 = f"(01){gtin.zfill(14)}(10){lot.lot_number}" + (f"(17){lot.expiry_date:%y%m%d}" if lot.expiry_date else "") if gtin else ""
+        lines = [f"{L['lot']}: {lot.lot_number}"]
+        if lot.manufacture_date:
+            lines.append(f"{L['made']}: {lot.manufacture_date.isoformat()}")
+        if lot.expiry_date:
+            lines.append(f"{L['expiry']}: {lot.expiry_date.isoformat()}")
+        return {"company_name": head["company_name"], "product": prod.name if prod else mat.name if mat else "",
+                "lot_text": "\n".join(lines), "gs1": gs1}
     raise TemplateError(f"{doc_type} cannot be rendered yet", 422)
 
 
@@ -213,3 +301,55 @@ async def render_record(db: AsyncSession, doc_type: str, record_id: uuid.UUID, l
     _drop_empty_qr(tpl, inputs)
     names = {s["name"] for p in tpl["schemas"] for s in p}
     return await _call("/render", {"template": tpl, "inputs": [{k: v for k, v in inputs.items() if k in names}]})
+
+
+def sample_inputs(doc_type: str, locale: str = "en") -> dict:
+    """Synthetic POVU values for the designer preview (never a real record)."""
+    L = LABELS[locale if locale in LOCALES else "en"]
+    head = {"company_name": "POVU Demo Ltd", "company_address": f"Industrial Area, Nairobi\n{L['kra_pin']} P000000000X",
+            "title": L.get(doc_type, doc_type)}
+    rows3 = [["1", "POVU Safi dish soap 500 ml", "12", "120.00", "1,440.00"], ["2", "POVU Usafi floor cleaner 1 l", "6", "280.00", "1,680.00"]]
+    samples = {
+        "SALES_INVOICE": {"invoice_number": "INV-POVU-0001", "invoice_date": "2026-12-05", "customer_label": L["bill_to"],
+                          "customer": "Duka Safi\nKawangware Market", "due_label": L["due"], "due_date": "2027-01-04", "kra_pin": "",
+                          "lines": json.dumps(rows3, ensure_ascii=False),
+                          "totals": f"{L['subtotal']} KES 3,120.00\n{L['vat']} KES 499.20\n{L['total']} KES 3,619.20",
+                          "etims_qr": "https://etims.povu-demo.test/verify?inv=INV-POVU-0001", "footer": L["thanks"]},
+        "DELIVERY_NOTE": {"note_number": "SH-POVU-0001", "note_date": "2026-12-05", "order_ref": f"{L['order']} SO-POVU-0001",
+                          "customer_label": L["deliver_to"], "customer": "Duka Safi\nKawangware Market",
+                          "lines": json.dumps([["1", "POVU Safi dish soap 500 ml", "12", "PCS", "LOT-2612"]], ensure_ascii=False),
+                          "received_by": L["received_by"]},
+        "POS_RECEIPT": {"receipt_number": "POS-POVU-0001", "receipt_date": "2026-12-05 10:00",
+                        "lines": json.dumps([["POVU Usafi floor cleaner 1 l", "2", "560.00"]], ensure_ascii=False),
+                        "totals": f"{L['subtotal']} KES 482.76\n{L['vat']} KES 77.24\n{L['total']} KES 560.00",
+                        "payment": f"{L['paid']} KES 600.00 (CASH)\n{L['change']} KES 40.00",
+                        "etims_qr": "https://etims.povu-demo.test/verify?inv=POS-POVU-0001", "footer": L["thanks"]},
+        "QUOTE": {"quote_number": "QT-POVU-0001 v1", "quote_date": "2026-12-05", "valid_until": f"{L['valid_until']} 2027-01-04",
+                  "customer_label": L["bill_to"], "customer": "Duka Safi\nKawangware Market",
+                  "lines": json.dumps([["1", "POVU Safi dish soap 500 ml", "12", "120.00", "5", "1,368.00"]], ensure_ascii=False),
+                  "totals": f"{L['subtotal']} KES 1,368.00\n{L['vat']} KES 218.88\n{L['total']} KES 1,586.88", "footer": L["thanks"]},
+        "PO": {"po_number": "PO-POVU-0001", "po_date": "2026-12-05", "expected_date": f"{L['expected']} 2026-12-12",
+               "supplier_label": L["supplier"], "supplier": "POVU Packaging Supplies",
+               "lines": json.dumps([["1", "POVU 500 ml bottle", "1000", "PCS", "12.00", "12,000.00"]], ensure_ascii=False),
+               "totals": f"{L['subtotal']} KES 12,000.00\n{L['vat']} KES 1,920.00\n{L['total']} KES 13,920.00", "footer": ""},
+        "GRN": {"grn_number": "GRN-POVU-0001", "grn_date": "2026-12-12", "po_ref": "PO-POVU-0001", "supplier_label": L["supplier"],
+                "supplier": "POVU Packaging Supplies", "warehouse": f"{L['warehouse']}: Nairobi Main",
+                "lines": json.dumps([["1", "POVU 500 ml bottle", "1000", "990", "10", "PCS", "LOT-2612", "2028-12-01"]], ensure_ascii=False),
+                "received_by": L["received_by"]},
+        "PAYSLIP": {"payslip_number": "PR-POVU-2026-11", "period": f"{L['period']} 2026-11", "employee_label": L["employee"],
+                    "employee": "Amina Wanjiru\nEMP-POVU-001 · Operations",
+                    "lines": json.dumps([[n, "0.00"] for n in L["pay_rows"]], ensure_ascii=False), "net": f"{L['net']} KES 0.00", "footer": ""},
+        "LOT_LABEL": {"product": "POVU Safi dish soap 500 ml", "lot_text": f"{L['lot']}: LOT-2612\n{L['expiry']}: 2028-12-01",
+                      "gs1": "(01)06164000000010(10)LOT-2612(17)281201"},
+    }
+    return {**head, **samples.get(doc_type, {})}
+
+
+async def preview(doc_type: str, template_json: dict, locale: str = "en", inputs: dict | None = None) -> bytes:
+    """Render a (possibly unsaved) template with sample inputs. Fields without a sample keep their own default content."""
+    if doc_type not in RENDERABLE:
+        raise TemplateError(f"{doc_type} templates are not available yet", 422)
+    await validate_remote(template_json)
+    names = {s.get("name") for p in template_json["schemas"] for s in p}
+    data = {k: v for k, v in {**sample_inputs(doc_type, locale), **(inputs or {})}.items() if k in names and isinstance(v, str)}
+    return await _call("/render", {"template": template_json, "inputs": [data]})

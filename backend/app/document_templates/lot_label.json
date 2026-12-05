@@ -1,0 +1,63 @@
+{
+ "basePdf": {
+  "width": 100,
+  "height": 60,
+  "padding": [
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "schemas": [
+  [
+   {
+    "name": "product",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 3
+    },
+    "width": 94,
+    "height": 8,
+    "fontSize": 11,
+    "alignment": "left",
+    "fontName": "NotoSansBold"
+   },
+   {
+    "name": "lot_text",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 12
+    },
+    "width": 55,
+    "height": 22,
+    "fontSize": 9,
+    "alignment": "left"
+   },
+   {
+    "name": "gs1",
+    "type": "gs1datamatrix",
+    "position": {
+     "x": 62,
+     "y": 12
+    },
+    "width": 34,
+    "height": 34
+   },
+   {
+    "name": "company_name",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 50
+    },
+    "width": 94,
+    "height": 6,
+    "fontSize": 7,
+    "alignment": "left"
+   }
+  ]
+ ]
+}

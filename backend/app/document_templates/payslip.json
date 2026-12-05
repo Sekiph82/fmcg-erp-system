@@ -1,0 +1,199 @@
+{
+ "basePdf": {
+  "width": 210,
+  "height": 297,
+  "padding": [
+   15,
+   15,
+   15,
+   15
+  ]
+ },
+ "schemas": [
+  [
+   {
+    "name": "company_name",
+    "type": "text",
+    "position": {
+     "x": 15,
+     "y": 15
+    },
+    "width": 120,
+    "height": 8,
+    "fontSize": 14,
+    "alignment": "left",
+    "fontName": "NotoSansBold"
+   },
+   {
+    "name": "company_address",
+    "type": "text",
+    "position": {
+     "x": 15,
+     "y": 24
+    },
+    "width": 120,
+    "height": 12,
+    "fontSize": 9,
+    "alignment": "left"
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "position": {
+     "x": 135,
+     "y": 15
+    },
+    "width": 60,
+    "height": 8,
+    "fontSize": 14,
+    "alignment": "right",
+    "fontName": "NotoSansBold"
+   },
+   {
+    "name": "payslip_number",
+    "type": "text",
+    "position": {
+     "x": 135,
+     "y": 24
+    },
+    "width": 60,
+    "height": 6,
+    "fontSize": 10,
+    "alignment": "right"
+   },
+   {
+    "name": "period",
+    "type": "text",
+    "position": {
+     "x": 135,
+     "y": 30
+    },
+    "width": 60,
+    "height": 6,
+    "fontSize": 10,
+    "alignment": "right"
+   },
+   {
+    "name": "employee_label",
+    "type": "text",
+    "position": {
+     "x": 15,
+     "y": 45
+    },
+    "width": 90,
+    "height": 6,
+    "fontSize": 9,
+    "alignment": "left",
+    "fontName": "NotoSansBold"
+   },
+   {
+    "name": "employee",
+    "type": "text",
+    "position": {
+     "x": 15,
+     "y": 51
+    },
+    "width": 120,
+    "height": 14,
+    "fontSize": 10,
+    "alignment": "left"
+   },
+   {
+    "name": "lines",
+    "type": "table",
+    "position": {
+     "x": 15,
+     "y": 70
+    },
+    "width": 180,
+    "height": 20,
+    "showHead": true,
+    "head": [
+     "Item",
+     "Amount (KES)"
+    ],
+    "headWidthPercentages": [
+     70,
+     30
+    ],
+    "columnStyles": {
+     "alignment": {
+      "1": "right"
+     }
+    },
+    "headStyles": {
+     "fontName": "NotoSansBold",
+     "fontSize": 9,
+     "alignment": "left",
+     "verticalAlignment": "middle",
+     "lineHeight": 1,
+     "characterSpacing": 0,
+     "fontColor": "#ffffff",
+     "backgroundColor": "#1f6f5c",
+     "borderColor": "",
+     "borderWidth": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+     },
+     "padding": {
+      "top": 1.5,
+      "right": 2,
+      "bottom": 1.5,
+      "left": 2
+     }
+    },
+    "bodyStyles": {
+     "fontSize": 8,
+     "alignment": "left",
+     "verticalAlignment": "middle",
+     "lineHeight": 1,
+     "characterSpacing": 0,
+     "fontColor": "#000000",
+     "backgroundColor": "",
+     "alternateBackgroundColor": "#f2f5f4",
+     "borderColor": "#888888",
+     "borderWidth": {
+      "top": 0.1,
+      "right": 0.1,
+      "bottom": 0.1,
+      "left": 0.1
+     },
+     "padding": {
+      "top": 1.5,
+      "right": 2,
+      "bottom": 1.5,
+      "left": 2
+     }
+    },
+    "repeatHead": true
+   },
+   {
+    "name": "net",
+    "type": "text",
+    "position": {
+     "x": 110,
+     "y": 150
+    },
+    "width": 85,
+    "height": 8,
+    "fontSize": 12,
+    "alignment": "right",
+    "fontName": "NotoSansBold"
+   },
+   {
+    "name": "footer",
+    "type": "text",
+    "position": {
+     "x": 15,
+     "y": 165
+    },
+    "width": 180,
+    "height": 10,
+    "fontSize": 8,
+    "alignment": "left"
+   }
+  ]
+ ]
+}

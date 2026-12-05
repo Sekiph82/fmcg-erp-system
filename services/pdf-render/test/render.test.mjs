@@ -60,3 +60,20 @@ test("refused: unknown field type, PDF/URL base, remote image, non-string input"
   await assert.rejects(render(img, [{ logo: "http://169.254.169.254/latest/meta-data" }]), BadTemplate);
   await assert.rejects(render(t, [{ note_number: 5 }]), BadTemplate);
 });
+
+test("M56.S01.T002 built-ins: quote, PO, GRN, payslip and GS1 lot label render", async () => {
+  const one = async (n, inputs) => (await pageTexts(await open(await render(tpl(n), [inputs])))).join(" ");
+  assert.ok((await one("quote", { company_name: "POVU Demo Ltd", title: "Quotation", quote_number: "QT-POVU-1 v1",
+    lines: JSON.stringify([["1", "POVU Safi dish soap 500 ml", "12", "120.00", "5", "1,368.00"]]), totals: "Total KES 1,586.88" })).includes("QT-POVU-1 v1"));
+  assert.ok((await one("purchase_order", { company_name: "POVU Demo Ltd", title: "Purchase order", po_number: "PO-POVU-1",
+    lines: JSON.stringify([["1", "POVU 500 ml bottle", "1000", "PCS", "12.00", "12,000.00"]]) })).includes("12,000.00"));
+  assert.ok((await one("goods_receipt", { company_name: "POVU Demo Ltd", title: "Goods received note", grn_number: "GRN-POVU-1",
+    lines: JSON.stringify([["1", "POVU 500 ml bottle", "1000", "990", "10", "PCS", "LOT-2612", "2028-12-01"]]) })).includes("LOT-2612"));
+  assert.ok((await one("payslip", { company_name: "POVU Demo Ltd", title: "Payslip", employee: "Amina Wanjiru",
+    lines: JSON.stringify([["Basic salary", "50,000.00"]]), net: "Net pay KES 41,000.00" })).includes("Net pay KES 41,000.00"));
+  const lab = await open(await render(tpl("lot_label"), [{ company_name: "POVU Demo Ltd", product: "POVU Safi dish soap 500 ml",
+    lot_text: "Lot: LOT-2612", gs1: "(01)06164000000010(10)LOT-2612(17)281201" }]));
+  const [, , w, h] = (await lab.getPage(1)).view;
+  assert.deepEqual([Math.round(w / 72 * 25.4), Math.round(h / 72 * 25.4)], [100, 60], "lot label is 100 x 60 mm");
+  assert.ok((await pageTexts(lab))[0].includes("LOT-2612"));
+});

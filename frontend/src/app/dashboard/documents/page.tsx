@@ -89,6 +89,14 @@ function DocumentsContent() {
         </div>
         <div className="flex items-center gap-2">
           <PageHelpTooltip topic="documents" />
+          <PermissionGuard permission="document_templates.view">
+            <button
+              onClick={() => router.push("/dashboard/documents/templates")}
+              className="px-4 py-2 border rounded text-sm hover:bg-gray-50"
+            >
+              {tx("Print templates")}
+            </button>
+          </PermissionGuard>
           <PermissionGuard permission="documents.create">
             <button
               onClick={() => router.push("/dashboard/documents?drawer=create")}

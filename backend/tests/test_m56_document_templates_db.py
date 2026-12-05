@@ -206,7 +206,8 @@ async def test_render_invoice_delivery_note_and_receipt_through_the_sidecar(worl
         t = " ".join(_extract(r.content)["texts"])
         assert r.status_code == 200 and "Risiti" in t and "Chenji KES 40.00" in t
         assert (await c.get(f"/api/v1/document-templates/render/SALES_INVOICE/{uuid.uuid4()}")).status_code == 404
-        assert (await c.get(f"/api/v1/document-templates/render/PAYSLIP/{world['invoice']}")).status_code == 422
+        assert (await c.get(f"/api/v1/document-templates/render/STOCK_CARD/{world['invoice']}")).status_code == 422
+        assert (await c.get(f"/api/v1/document-templates/render/PAYSLIP/{world['invoice']}")).status_code == 403   # no payroll_ke.view
 
 
 @DB
@@ -271,3 +272,120 @@ async def test_no_token_no_call(world, sidecar, monkeypatch):
     monkeypatch.setattr(settings, "INTERNAL_SERVICE_TOKEN", "")
     async with client(world["drafter"]) as c:
         assert (await c.get(f"/api/v1/document-templates/render/SALES_INVOICE/{world['invoice']}")).status_code == 503
+
+
+def _gtin(body13: str) -> str:
+    total = sum(int(d) * (3 if i % 2 == 0 else 1) for i, d in enumerate(reversed(body13)))
+    return body13 + str((10 - total % 10) % 10)
+
+
+async def _setup_t002():
+    """M56.S01.T002: one quotation, PO, GRN, payslip and GS1-tracked lot in company A, a user holding the record rights."""
+    from sqlalchemy import select
+
+    from app.core.security import hash_password
+    from app.db import tenancy as T
+    from app.db.base import Base
+    from app.models.company import Company, UserCompanyAccess
+    from app.models.gs1 import ProductGS1Config
+    from app.models.hr import Employee
+    from app.models.inventory import Lot
+    from app.models.master import Product, ProductCategory, Supplier, Warehouse
+    from app.models.payroll_ke import KePayrollLine, PayrollRun, Payslip
+    from app.models.procurement import GoodsReceipt, GRNLine, POLine, PurchaseOrder
+    from app.models.quotation import Quotation, QuotationLine
+    from app.models.role import Permission, Role
+    from app.models.sales import Customer
+    from app.models.user import User
+    T.install_orm_defaults(Base.metadata)
+    s = uuid.uuid4().hex[:6]
+    eng = create_async_engine(SUPER_URL)
+    async with AsyncSession(eng, expire_on_commit=False) as db:
+        A = (await db.execute(select(Company).order_by(Company.is_default.desc()).limit(1))).scalar_one()
+        codes = ("document_templates.view", "sales.view", "procurement.view", "payroll_ke.view", "inventory.view")
+        perms = []
+        for code in codes:
+            p = (await db.execute(select(Permission).where(Permission.code == code))).scalar_one_or_none()
+            perms.append(p or Permission(code=code, name=code, module=code.split(".")[0], action="view"))
+        u = User(email=f"m56-clerk-{s}@example.com", username=f"m56clerk{s}", full_name="POVU clerk", hashed_password=hash_password(uuid.uuid4().hex),
+                 is_active=True, roles=[Role(name=f"m56-doc-clerk-{s}", description="synthetic", permissions=perms)])
+        db.add(u)
+        prod = Product(sku=f"POVU-DISH-500-{s}", name="POVU Safi dish soap 500 ml", category=ProductCategory.HOUSEHOLD)
+        sup = Supplier(code=f"SUP-M56-{s}", name="POVU Packaging Supplies")
+        db.add_all([prod, sup])
+        await db.flush()
+        db.add(UserCompanyAccess(user_id=u.id, company_id=A.id, is_default=True))
+        gtin = _gtin("0616" + str(uuid.uuid4().int)[:9])
+        db.add(ProductGS1Config(product_id=prod.id, gtin=gtin))
+        wh = (await db.execute(select(Warehouse).limit(1))).scalar_one()
+        cust = (await db.execute(select(Customer).limit(1))).scalar_one()
+        q = Quotation(quote_no=f"QT-M56-{s}", customer_id=cust.id, quote_date=date(2026, 12, 5), valid_until=date(2027, 1, 4),
+                      total_amount=Decimal("1368"), tax_amount=Decimal("218.88"), grand_total=Decimal("1586.88"))
+        po = PurchaseOrder(po_no=f"PO-M56-{s}", supplier_id=sup.id, order_date=date(2026, 12, 5), expected_delivery_date=date(2026, 12, 12),
+                           currency="KES")
+        db.add_all([q, po])
+        await db.flush()
+        db.add(QuotationLine(quote_id=q.id, line_no=1, product_id=prod.id, qty=Decimal("12"), unit_price=Decimal("120"),
+                             discount_pct=Decimal("5"), line_total=Decimal("1368")))
+        db.add(POLine(po_id=po.id, line_no=1, product_id=prod.id, ordered_quantity=Decimal("1000"), unit="PCS", unit_price=Decimal("12"),
+                      tax_rate=Decimal("16")))
+        grn = GoodsReceipt(grn_no=f"GRN-M56-{s}", po_id=po.id, received_date=date(2026, 12, 12), warehouse_id=wh.id, received_by_id=u.id)
+        db.add(grn)
+        await db.flush()
+        db.add(GRNLine(grn_id=grn.id, product_id=prod.id, received_quantity=Decimal("1000"), accepted_quantity=Decimal("990"),
+                       rejected_quantity=Decimal("10"), unit="PCS", lot_number=f"LOT-{s}", expiry_date=date(2028, 12, 1)))
+        lot = Lot(lot_number=f"LOT-{s}", product_id=prod.id, manufacture_date=date(2026, 12, 1), expiry_date=date(2028, 12, 1))
+        emp = Employee(employee_code=f"EMP-M56-{s}", full_name="Amina Wanjiru", department="Operations", role="Operator",
+                       hire_date=date(2025, 1, 6))
+        run = PayrollRun(run_no=f"PR-M56-{s}", period_month=uuid.uuid4().int % 12 + 1, period_year=2090 + uuid.uuid4().int % 9,
+                         period_start=date(2026, 11, 1), period_end=date(2026, 11, 30))
+        db.add_all([lot, emp, run])
+        await db.flush()
+        line = KePayrollLine(run_id=run.id, employee_id=emp.id, basic_salary=Decimal("50000"), gross_salary=Decimal("50000"),
+                             taxable_income=Decimal("47000"), paye_amount=Decimal("6000"), total_deductions=Decimal("9000"),
+                             net_salary=Decimal("41000"))
+        db.add(line)
+        await db.flush()
+        slip = Payslip(payroll_line_id=line.id, employee_id=emp.id, run_id=run.id, issue_date=date(2026, 11, 30))
+        db.add(slip)
+        await db.commit()
+        out = dict(clerk=u.id, quote=q.id, quote_no=q.quote_no, po=po.id, po_no=po.po_no, grn=grn.id, grn_no=grn.grn_no, slip=slip.id,
+                   lot=lot.id, lot_no=lot.lot_number, gtin=gtin)
+    await eng.dispose()
+    return out
+
+
+@DB
+@pytest.mark.asyncio
+async def test_t002_quote_po_grn_payslip_and_gs1_lot_label(world):
+    w = await _setup_t002()
+    async with client(w["clerk"]) as c:
+        def ok(r):
+            assert r.status_code == 200 and r.content[:5] == b"%PDF-", r.text[:300]
+            return " ".join(_extract(r.content)["texts"])
+        t = ok(await c.get(f"/api/v1/document-templates/render/QUOTE/{w['quote']}"))
+        assert w["quote_no"] in t and "KES 1,586.88" in t and "Valid until 2027-01-04" in t
+        t = ok(await c.get(f"/api/v1/document-templates/render/PO/{w['po']}?locale=tr"))
+        assert "Satın alma siparişi" in t and w["po_no"] in t and "KES 13,920.00" in t and "POVU Packaging Supplies" in t
+        t = ok(await c.get(f"/api/v1/document-templates/render/GRN/{w['grn']}"))
+        assert w["grn_no"] in t and w["po_no"] in t and "990" in t and "POVU clerk" in t
+        t = ok(await c.get(f"/api/v1/document-templates/render/PAYSLIP/{w['slip']}?locale=sw"))
+        assert "Hati ya mshahara" in t and "Amina Wanjiru" in t and "Mshahara halisi KES 41,000.00" in t and "50,000.00" in t
+        r = await c.get(f"/api/v1/document-templates/render/LOT_LABEL/{w['lot']}")
+        t = ok(r)
+        assert w["lot_no"] in t and "POVU Safi dish soap 500 ml" in t and "2028-12-01" in t
+        assert w["gtin"] not in t, "the GTIN is printed only inside the GS1 DataMatrix (rendered, not text)"
+    async with client(world["viewer"]) as c:      # templates.view only: no record right
+        for dt, rid in (("QUOTE", w["quote"]), ("PO", w["po"]), ("GRN", w["grn"]), ("PAYSLIP", w["slip"]), ("LOT_LABEL", w["lot"])):
+            assert (await c.get(f"/api/v1/document-templates/render/{dt}/{rid}")).status_code == 403, dt
+    async with client(world["drafter"]) as c:     # designer endpoints: built-in + sample preview, saved version preview
+        r = await c.get("/api/v1/document-templates/builtin/LOT_LABEL?locale=tr")
+        assert r.status_code == 200 and r.json()["sample_inputs"]["gs1"].startswith("(01)")
+        tpl = r.json()["template_json"]
+        r = await c.post("/api/v1/document-templates/preview", json={"doc_type": "PAYSLIP", "locale": "tr",
+                                                                       "template_json": (await c.get("/api/v1/document-templates/builtin/PAYSLIP")).json()["template_json"]})
+        assert "Maaş bordrosu" in ok(r)
+        r = await c.post("/api/v1/document-templates", json={"doc_type": "LOT_LABEL", "name": "POVU lot label", "template_json": tpl})
+        assert r.status_code == 201
+        assert (await c.get(f"/api/v1/document-templates/{r.json()['id']}")).json()["template_json"]["basePdf"]["width"] == 100
+        assert ok(await c.get(f"/api/v1/document-templates/{r.json()['id']}/preview"))

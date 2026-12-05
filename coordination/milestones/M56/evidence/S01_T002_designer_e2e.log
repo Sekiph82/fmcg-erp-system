@@ -1,0 +1,10 @@
+PASS designer opens with the built-in layout
+PASS a field is dragged on the canvas (372,288) -> (411,318)
+PASS preview renders a PDF
+PASS draft saved
+PASS the saved draft carries the moved field company_address
+console error (drafter): Failed to load resource: the server responded with a status of 409 (Conflict)
+PASS the drafter cannot approve their own draft
+PASS second user approves in the UI
+PASS a real invoice renders with the approved template
+8/8 checks passed

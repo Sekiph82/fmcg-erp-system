@@ -1,0 +1,8 @@
+✔ golden 60-line invoice: %PDF, page breaks, every line once, QR decodes, per-page text hash (648.1985ms)
+✔ EN/SW/TR glyphs survive (ğ ş İ ı ç ö ü, Swahili text) (134.874ms)
+✔ delivery note and 80 mm POS receipt render (244.703ms)
+✔ refused: unknown field type, PDF/URL base, remote image, non-string input (1.6918ms)
+✔ M56.S01.T002 built-ins: quote, PO, GRN, payslip and GS1 lot label render (71.8453ms)
+✔ token required, render and validate work, bad template is 422 (169.5435ms)
+ℹ pass 6
+ℹ fail 0

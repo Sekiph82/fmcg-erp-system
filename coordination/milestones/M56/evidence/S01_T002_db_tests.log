@@ -1,0 +1,12 @@
+plugins: anyio-4.16.0, asyncio-1.5.0, timeout-2.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_m56_document_templates_db.py::test_render_invoice_delivery_note_and_receipt_through_the_sidecar PASSED [ 16%]
+tests/test_m56_document_templates_db.py::test_record_right_is_required PASSED [ 33%]
+tests/test_m56_document_templates_db.py::test_draft_is_never_used_and_approval_needs_a_second_person PASSED [ 50%]
+tests/test_m56_document_templates_db.py::test_company_b_cannot_read_or_render_a PASSED [ 66%]
+tests/test_m56_document_templates_db.py::test_no_token_no_call PASSED    [ 83%]
+tests/test_m56_document_templates_db.py::test_t002_quote_po_grn_payslip_and_gs1_lot_label PASSED [100%]
+
+============================= 6 passed in 43.04s ==============================

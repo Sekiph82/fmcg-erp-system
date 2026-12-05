@@ -76,6 +76,7 @@ export const ROUTE_GUARDS: ReadonlyArray<readonly [string, string, boolean]> = [
   ["/dashboard/dimensions/values", "finance.view", true],
   ["/dashboard/documents/[id]", "documents.view", false],
   ["/dashboard/documents/new", "documents.create", false],
+  ["/dashboard/documents/templates", "document_templates.view", false],
   ["/dashboard/dunning/aging", "finance.view", true],
   ["/dashboard/dunning/cases", "finance.view", true],
   ["/dashboard/dunning/cases/[id]", "finance.view", true],

@@ -30,6 +30,9 @@
     "audit:workspace-tabs": "node ../scripts/check-workspace-tabs.js"
   },
   "dependencies": {
+    "@pdfme/common": "6.2.8",
+    "@pdfme/schemas": "6.2.8",
+    "@pdfme/ui": "6.2.8",
     "@tanstack/react-query": "^5.35.1",
     "axios": "^1.6.8",
     "barcode-detector": "3.2.3",

@@ -3635,7 +3635,8 @@
   "Only a draft can be approved": "Only a draft can be approved",
   "A template must be approved by someone other than the person who drafted it": "A template must be approved by someone other than the person who drafted it",
   "PDF renderer answered {status_code}": "PDF renderer answered {status_code}",
-  "template_json must be a pdfme template": "template_json must be a pdfme template"
+  "template_json must be a pdfme template": "template_json must be a pdfme template",
+  "Goods receipt not found": "Goods receipt not found"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7273,7 +7274,8 @@
   "Only a draft can be approved": "Rasimu pekee ndiyo inaweza kuidhinishwa",
   "A template must be approved by someone other than the person who drafted it": "Kiolezo lazima kiidhinishwe na mtu mwingine, si aliyekiandaa",
   "PDF renderer answered {status_code}": "Kichapishi cha PDF kilijibu {status_code}",
-  "template_json must be a pdfme template": "template_json lazima kiwe kiolezo cha pdfme"
+  "template_json must be a pdfme template": "template_json lazima kiwe kiolezo cha pdfme",
+  "Goods receipt not found": "Hati ya kupokea bidhaa haijapatikana"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10911,6 +10913,7 @@
   "Only a draft can be approved": "Yalnızca taslak onaylanabilir",
   "A template must be approved by someone other than the person who drafted it": "Şablonu, hazırlayan kişiden başka biri onaylamalıdır",
   "PDF renderer answered {status_code}": "PDF oluşturucu {status_code} yanıtı verdi",
-  "template_json must be a pdfme template": "template_json bir pdfme şablonu olmalı"
+  "template_json must be a pdfme template": "template_json bir pdfme şablonu olmalı",
+  "Goods receipt not found": "Mal kabul fişi bulunamadı"
  }
 }

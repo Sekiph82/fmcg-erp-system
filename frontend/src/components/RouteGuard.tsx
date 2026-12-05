@@ -9,7 +9,7 @@ const COMPILED = ROUTE_GUARDS.map(([pattern, permission, exact]) => ({
   re: new RegExp("^" + pattern.replace(/\[[^/\]]+\]/g, "[^/]+") + "/?$"),
   permission,
   exact,
-}));
+})).sort((a, b) => Number(a.re.source.includes("[^/]+")) - Number(b.re.source.includes("[^/]+")));   // a static page beats a sibling [id] pattern
 
 /**
  * Dashboard pages that carry no RequirePermission of their own (detail pages, sub-pages that middleware lets through,
