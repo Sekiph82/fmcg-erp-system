@@ -51,7 +51,22 @@ export interface ProofOfDelivery {
   created_at: string;
 }
 
+export interface ShipmentCrate { id: string; seq: number; code: string; status: "PACKED" | "LOADED" | "DELIVERED"; trip_id: string | null; loaded_at: string | null }
+export interface TripLoadStatus {
+  trip_id: string; trip_no: string; trip_status: TripStatus; expected: number; loaded: number; missing: string[]; empties_collected: number;
+  crates: { code: string; seq: number; stop: number; shipment_no: string; status: string; loaded: boolean }[];
+}
+
 export const deliveryApi = {
+  // M56.S02.T003 order crates and scan-to-load
+  crates: (shipmentId: string) =>
+    apiClient.get<ShipmentCrate[]>(`/api/v1/delivery/shipments/${shipmentId}/crates`).then((r) => r.data),
+  packCrates: (shipmentId: string, count: number) =>
+    apiClient.post<ShipmentCrate[]>(`/api/v1/delivery/shipments/${shipmentId}/crates`, { count }).then((r) => r.data),
+  tripLoad: (tripId: string) =>
+    apiClient.get<TripLoadStatus>(`/api/v1/delivery/trips/${tripId}/load`).then((r) => r.data),
+  loadScan: (tripId: string, code: string) =>
+    apiClient.post<{ code: string; stop: number; seq: number; duplicate: boolean }>(`/api/v1/delivery/trips/${tripId}/load-scan`, { code }).then((r) => r.data),
   driverLogins: () =>
     apiClient.get<{ id: string; name: string }[]>("/api/v1/delivery/driver-logins").then((r) => r.data),
   listTrips: (params?: { status?: TripStatus }) =>

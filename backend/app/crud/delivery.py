@@ -81,7 +81,7 @@ async def create_pod(
     data: ProofOfDeliveryCreate,
     confirmed_by_id: uuid.UUID,
 ) -> ProofOfDelivery:
-    pod = ProofOfDelivery(**data.model_dump(), confirmed_by_id=confirmed_by_id)
+    pod = ProofOfDelivery(**data.model_dump(exclude={"crates_returned"}), confirmed_by_id=confirmed_by_id)
     db.add(pod)
     await db.flush()
     await db.refresh(pod)

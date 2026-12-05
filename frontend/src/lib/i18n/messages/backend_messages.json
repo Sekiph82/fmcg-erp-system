@@ -3663,7 +3663,14 @@
   "E-mail is not configured": "E-mail is not configured",
   "Only the register's cashier or a cash-up approver sees its reports": "Only the register's cashier or a cash-up approver sees its reports",
   "Only the register's cashier records its cash movements": "Only the register's cashier records its cash movements",
-  "This cash-up does not wait for approval": "This cash-up does not wait for approval"
+  "This cash-up does not wait for approval": "This cash-up does not wait for approval",
+  "Crates of this shipment are already loaded; they cannot be repacked": "Crates of this shipment are already loaded; they cannot be repacked",
+  "This trip has left; crates are no longer loaded onto it": "This trip has left; crates are no longer loaded onto it",
+  "Unknown crate label": "Unknown crate label",
+  "This crate is not for this trip: put it aside": "This crate is not for this trip: put it aside",
+  "This crate was already delivered": "This crate was already delivered",
+  "Pack the shipment into crates first": "Pack the shipment into crates first",
+  "{missing} crate(s) of this trip are not scanned onto the vehicle": "{missing} crate(s) of this trip are not scanned onto the vehicle"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7329,7 +7336,14 @@
   "E-mail is not configured": "Barua pepe haijawekwa",
   "Only the register's cashier or a cash-up approver sees its reports": "Ni keshia wa kaunta au mwidhinishaji wa ufungaji wa fedha pekee anayeona ripoti zake",
   "Only the register's cashier records its cash movements": "Ni keshia wa kaunta pekee anayerekodi mwendo wa fedha zake",
-  "This cash-up does not wait for approval": "Ufungaji huu wa fedha hausubiri idhini"
+  "This cash-up does not wait for approval": "Ufungaji huu wa fedha hausubiri idhini",
+  "Crates of this shipment are already loaded; they cannot be repacked": "Kreti za usafirishaji huu tayari zimepakiwa; haziwezi kufungwa upya",
+  "This trip has left; crates are no longer loaded onto it": "Safari hii imeondoka; kreti hazipakiwi tena",
+  "Unknown crate label": "Lebo ya kreti haijulikani",
+  "This crate is not for this trip: put it aside": "Kreti hii si ya safari hii: iweke kando",
+  "This crate was already delivered": "Kreti hii tayari imefikishwa",
+  "Pack the shipment into crates first": "Funga usafirishaji kwenye kreti kwanza",
+  "{missing} crate(s) of this trip are not scanned onto the vehicle": "Kreti {missing} za safari hii hazijachanganuliwa kwenye gari"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -10995,6 +11009,13 @@
   "E-mail is not configured": "E-posta yapılandırılmamış",
   "Only the register's cashier or a cash-up approver sees its reports": "Raporları yalnızca kasanın kasiyeri veya kasa kapanışı onaylayıcısı görür",
   "Only the register's cashier records its cash movements": "Kasa hareketlerini yalnızca kasanın kasiyeri kaydeder",
-  "This cash-up does not wait for approval": "Bu kasa kapanışı onay beklemiyor"
+  "This cash-up does not wait for approval": "Bu kasa kapanışı onay beklemiyor",
+  "Crates of this shipment are already loaded; they cannot be repacked": "Bu sevkiyatın kasaları yüklendi; yeniden paketlenemez",
+  "This trip has left; crates are no longer loaded onto it": "Bu sefer çıktı; artık kasa yüklenmez",
+  "Unknown crate label": "Bilinmeyen kasa etiketi",
+  "This crate is not for this trip: put it aside": "Bu kasa bu sefere ait değil: kenara ayırın",
+  "This crate was already delivered": "Bu kasa zaten teslim edildi",
+  "Pack the shipment into crates first": "Önce sevkiyatı kasalara paketleyin",
+  "{missing} crate(s) of this trip are not scanned onto the vehicle": "Bu seferin {missing} kasası araca okutulmadı"
  }
 }

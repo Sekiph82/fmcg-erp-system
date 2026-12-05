@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { deliveryApi, TripStatus, DeliveryTrip } from "@/lib/delivery";
+import { TripLoad } from "@/components/delivery/Crates";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -209,6 +210,8 @@ export default function DeliveryPage() {
                 </div>
               )}
             </div>
+
+            <TripLoad tripId={selectedTrip.id} canLoad={selectedTrip.status === "PLANNED" || selectedTrip.status === "LOADING"} />
 
             {selectedTrip.route_notes && (
               <div>

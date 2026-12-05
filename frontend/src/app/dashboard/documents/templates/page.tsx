@@ -8,14 +8,14 @@ import { RequirePermission, PermissionGuard } from "@/components/PermissionGuard
 import { tx, txApi } from "@/lib/i18n/core";
 
 const B = "/api/v1/document-templates";
-const DOC_TYPES = ["SALES_INVOICE", "DELIVERY_NOTE", "POS_RECEIPT", "QUOTE", "PO", "GRN", "PAYSLIP", "LOT_LABEL"] as const;
+const DOC_TYPES = ["SALES_INVOICE", "DELIVERY_NOTE", "POS_RECEIPT", "QUOTE", "PO", "GRN", "PAYSLIP", "LOT_LABEL", "CRATE_LABEL"] as const;
 const LOCALES = ["en", "sw", "tr"] as const;
 type Row = { id: string; doc_type: string; locale: string; version: number; status: string; name: string; created_at: string };
 type Designer = { getTemplate: () => unknown; updateTemplate: (t: unknown) => void; destroy: () => void };
 
 const docLabel = (d: string) => ({
   SALES_INVOICE: tx("Sales invoice"), DELIVERY_NOTE: tx("Delivery note"), POS_RECEIPT: tx("POS receipt"), QUOTE: tx("Quotation"),
-  PO: tx("Purchase order"), GRN: tx("Goods received note"), PAYSLIP: tx("Payslip"), LOT_LABEL: tx("Lot label"),
+  PO: tx("Purchase order"), GRN: tx("Goods received note"), PAYSLIP: tx("Payslip"), LOT_LABEL: tx("Lot label"), CRATE_LABEL: tx("Crate label"),
 } as Record<string, string>)[d] || d;
 
 const errText = (e: unknown) => {

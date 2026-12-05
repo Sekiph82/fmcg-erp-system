@@ -13,6 +13,7 @@ import { ToastContainer } from "@/components/ui/Toast";
 import { useToast } from "@/hooks/useToast";
 import { tx, getLocale } from "@/lib/i18n/core";
 import { apiClient } from "@/lib/api";
+import { ShipmentCrates } from "@/components/delivery/Crates";
 
 export default function ShipmentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -138,6 +139,8 @@ export default function ShipmentDetailPage() {
           )}
         </div>
       </div>
+
+      <ShipmentCrates shipmentId={shipment.id} />
 
       {/* Shipment Info */}
       <div className="grid grid-cols-4 gap-4">

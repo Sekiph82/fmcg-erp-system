@@ -16116,7 +16116,21 @@
   "Z report": "Z report",
   "VAT": "VAT",
   "Scan or type receipt number": "Scan or type receipt number",
-  "No sale with receipt number": "No sale with receipt number"
+  "No sale with receipt number": "No sale with receipt number",
+  "Order crates": "Order crates",
+  "Number of crates": "Number of crates",
+  "Repack": "Repack",
+  "Pack into crates": "Pack into crates",
+  "Print crate labels": "Print crate labels",
+  "Put the printed delivery note in the first crate.": "Put the printed delivery note in the first crate.",
+  "already loaded": "already loaded",
+  "No crates packed for this trip.": "No crates packed for this trip.",
+  "crates": "crates",
+  "Empty crates collected": "Empty crates collected",
+  "Scan crate label": "Scan crate label",
+  "Load the last stop first.": "Load the last stop first.",
+  "Loaded": "Loaded",
+  "Crate label": "Crate label"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32235,7 +32249,21 @@
   "Z report": "Ripoti ya Z",
   "VAT": "VAT",
   "Scan or type receipt number": "Changanua au andika namba ya risiti",
-  "No sale with receipt number": "Hakuna mauzo yenye namba ya risiti"
+  "No sale with receipt number": "Hakuna mauzo yenye namba ya risiti",
+  "Order crates": "Kreti za oda",
+  "Number of crates": "Idadi ya kreti",
+  "Repack": "Funga upya",
+  "Pack into crates": "Funga kwenye kreti",
+  "Print crate labels": "Chapisha lebo za kreti",
+  "Put the printed delivery note in the first crate.": "Weka hati ya kupokea mzigo iliyochapishwa kwenye kreti ya kwanza.",
+  "already loaded": "tayari imepakiwa",
+  "No crates packed for this trip.": "Hakuna kreti zilizofungwa kwa safari hii.",
+  "crates": "kreti",
+  "Empty crates collected": "Kreti tupu zilizokusanywa",
+  "Scan crate label": "Changanua lebo ya kreti",
+  "Load the last stop first.": "Pakia kituo cha mwisho kwanza.",
+  "Loaded": "Imepakiwa",
+  "Crate label": "Lebo ya kreti"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48354,6 +48382,20 @@
   "Z report": "Z raporu",
   "VAT": "KDV",
   "Scan or type receipt number": "Fiş numarasını okut veya yaz",
-  "No sale with receipt number": "Bu fiş numarasıyla satış yok:"
+  "No sale with receipt number": "Bu fiş numarasıyla satış yok:",
+  "Order crates": "Sipariş kasaları",
+  "Number of crates": "Kasa sayısı",
+  "Repack": "Yeniden paketle",
+  "Pack into crates": "Kasalara paketle",
+  "Print crate labels": "Kasa etiketlerini yazdır",
+  "Put the printed delivery note in the first crate.": "Yazdırılan irsaliyeyi ilk kasaya koyun.",
+  "already loaded": "zaten yüklendi",
+  "No crates packed for this trip.": "Bu sefer için paketlenmiş kasa yok.",
+  "crates": "kasa",
+  "Empty crates collected": "Toplanan boş kasa",
+  "Scan crate label": "Kasa etiketini okut",
+  "Load the last stop first.": "Önce son durağı yükleyin.",
+  "Loaded": "Yüklendi",
+  "Crate label": "Kasa etiketi"
  }
 }

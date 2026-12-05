@@ -24,7 +24,8 @@ from app.models.document_template import DocumentTemplate
 
 BUILTIN_DIR = Path(__file__).resolve().parent.parent / "document_templates"
 RENDERABLE = {"SALES_INVOICE": "sales_invoice", "DELIVERY_NOTE": "delivery_note", "POS_RECEIPT": "pos_receipt", "QUOTE": "quote",
-              "PO": "purchase_order", "GRN": "goods_receipt", "PAYSLIP": "payslip", "LOT_LABEL": "lot_label"}
+              "PO": "purchase_order", "GRN": "goods_receipt", "PAYSLIP": "payslip", "LOT_LABEL": "lot_label",
+              "CRATE_LABEL": "crate_label"}
 HEADS = {"SALES_INVOICE": "head_invoice", "DELIVERY_NOTE": "head_delivery", "POS_RECEIPT": "head_receipt", "QUOTE": "head_quote",
          "PO": "head_po", "GRN": "head_grn", "PAYSLIP": "head_payslip"}
 LOCALES = ("en", "sw", "tr")
@@ -302,18 +303,49 @@ async def build_inputs(db: AsyncSession, doc_type: str, record_id: uuid.UUID, L:
     raise TemplateError(f"{doc_type} cannot be rendered yet", 422)
 
 
+CRATE_LABELS = {"en": {"CRATE_LABEL": "Crate label", "stop": "Stop", "crate": "Crate", "no_trip": "No trip yet"},
+                "sw": {"CRATE_LABEL": "Lebo ya kreti", "stop": "Kituo", "crate": "Kreti", "no_trip": "Bado haina safari"},
+                "tr": {"CRATE_LABEL": "Kasa etiketi", "stop": "Durak", "crate": "Kasa", "no_trip": "Henüz sefer yok"}}
+for _loc, _extra in CRATE_LABELS.items():
+    LABELS[_loc].update(_extra)
+
+
+async def crate_label_inputs(db: AsyncSession, shipment_id: uuid.UUID, L: dict) -> list[dict]:
+    """M56.S02.T003 one label page per crate of the shipment: route (trip) + stop, k/n, customer and address, order, Code 128."""
+    from app.models.delivery import DeliveryTrip, ShipmentCrate, TripOrder
+    from app.models.sales import SalesOrder, Shipment
+    sh = (await db.execute(select(Shipment).where(Shipment.id == shipment_id).options(
+        selectinload(Shipment.so).selectinload(SalesOrder.customer)))).scalar_one_or_none()
+    if sh is None:
+        raise TemplateError("Shipment not found", 404)
+    crates = (await db.execute(select(ShipmentCrate).where(ShipmentCrate.shipment_id == shipment_id)
+                               .order_by(ShipmentCrate.seq))).scalars().all()
+    if not crates:
+        raise TemplateError("Pack the shipment into crates first", 409)
+    stop = (await db.execute(select(DeliveryTrip.trip_no, TripOrder.delivery_sequence).join(TripOrder, TripOrder.trip_id == DeliveryTrip.id)
+                             .where(TripOrder.shipment_id == shipment_id).order_by(DeliveryTrip.trip_date.desc()).limit(1))).first()
+    route = f"{stop[0]} · {L['stop']} {stop[1]}" if stop else L["no_trip"]
+    co = await _company(db)
+    c = sh.so.customer
+    cust = "\n".join(x for x in (c.name, c.delivery_address or c.address or "", c.phone or "") if x)
+    n = len(crates)
+    return [{"route_code": route, "crate_of": f"{k.seq}/{n}", "customer": cust,
+             "order_ref": f"{L['order']} {sh.so.order_no} · {sh.shipment_no}", "crate_code": k.code,
+             "crate_text": f"{L['crate']} {k.code}", "company_name": co.name if co else ""} for k in crates]
+
+
 async def render_record(db: AsyncSession, doc_type: str, record_id: uuid.UUID, locale: str = "en") -> bytes:
     if doc_type not in RENDERABLE:
         raise TemplateError(f"{doc_type} cannot be rendered yet", 422)
     locale = locale if locale in LOCALES else "en"
     L = LABELS[locale]
-    inputs = await build_inputs(db, doc_type, record_id, L)
+    pages = await crate_label_inputs(db, record_id, L) if doc_type == "CRATE_LABEL" else [await build_inputs(db, doc_type, record_id, L)]
     tpl, is_builtin = await active_template(db, doc_type, locale)
     if is_builtin:
         _localize_builtin(tpl, doc_type, L)
-    _drop_empty_qr(tpl, inputs)
+    _drop_empty_qr(tpl, pages[0])
     names = {s["name"] for p in tpl["schemas"] for s in p}
-    return await _call("/render", {"template": tpl, "inputs": [{k: v for k, v in inputs.items() if k in names}]})
+    return await _call("/render", {"template": tpl, "inputs": [{k: v for k, v in i.items() if k in names} for i in pages]})
 
 
 def sample_inputs(doc_type: str, locale: str = "en") -> dict:
@@ -355,6 +387,9 @@ def sample_inputs(doc_type: str, locale: str = "en") -> dict:
         "PAYSLIP": {"payslip_number": "PR-POVU-2026-11", "period": f"{L['period']} 2026-11", "employee_label": L["employee"],
                     "employee": "Amina Wanjiru\nEMP-POVU-001 · Operations",
                     "lines": json.dumps([[n, "0.00"] for n in L["pay_rows"]], ensure_ascii=False), "net": f"{L['net']} KES 0.00", "footer": ""},
+        "CRATE_LABEL": {"route_code": f"TRIP-POVU-0001 · {L['stop']} 3", "crate_of": "1/3", "customer": "Duka Safi\nKawangware Market",
+                        "order_ref": f"{L['order']} SO-POVU-0001 · SH-POVU-0001", "crate_code": "SH-POVU-0001-01",
+                        "crate_text": f"{L['crate']} SH-POVU-0001-01"},
         "LOT_LABEL": {"product": "POVU Safi dish soap 500 ml", "lot_text": f"{L['lot']}: LOT-2612\n{L['expiry']}: 2028-12-01",
                       "gs1": "(01)06164000000010(10)LOT-2612(17)281201"},
     }

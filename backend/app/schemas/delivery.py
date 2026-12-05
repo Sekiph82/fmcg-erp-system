@@ -3,7 +3,7 @@ from datetime import date, datetime
 from typing import Optional, List
 import uuid
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from app.models.delivery import TripStatus, TripOrderStatus
 
 
@@ -84,6 +84,7 @@ class ProofOfDeliveryCreate(BaseModel):
     gps_lat: Optional[float] = None
     gps_lng: Optional[float] = None
     notes: Optional[str] = None
+    crates_returned: int = Field(0, ge=0, le=500)   # M56.S02.T003 empty crates collected from the shop
 
 
 class ProofOfDeliveryRead(BaseModel):

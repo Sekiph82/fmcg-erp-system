@@ -321,6 +321,7 @@ function DeliveryPanel({ stop, tripActive, say, fail, reload }: Say & { stop: Tr
   const [photos, setPhotos] = useState<File[]>([]);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
+  const [empties, setEmpties] = useState("0");
   const maps = mapsLink(stop.lat, stop.lng, stop.address);
   async function deliver() {
     setBusy(true);
@@ -330,6 +331,7 @@ function DeliveryPanel({ stop, tripActive, say, fail, reload }: Say & { stop: Tr
       fd.append("received_by", receivedBy);
       if (gps) { fd.append("lat", String(gps.lat)); fd.append("lng", String(gps.lng)); }
       fd.append("signature", sig!, "signature.png");
+      fd.append("crates_returned", String(Math.max(0, parseInt(empties) || 0)));
       for (const p of photos) fd.append("photos", p);
       const r = await fpost<{ id: string | null; duplicate: boolean }>(`/field/trip-orders/${stop.id}/deliver`, fd);
       say(true, r.duplicate ? tx("Delivery to {customer} was already recorded.", { customer: stop.customer }) : `Delivered to ${stop.customer}.`); reload();
@@ -346,6 +348,9 @@ function DeliveryPanel({ stop, tripActive, say, fail, reload }: Say & { stop: Tr
         <input aria-label={tx("Received by")} placeholder={tx("Name of person receiving")} value={receivedBy} onChange={(e) => setReceivedBy(e.target.value)} className={input} />
         <SignaturePad onChange={setSig} />
         <PhotosInput label={tx("Photos of delivered goods (optional)")} files={photos} onChange={setPhotos} />
+        <label className="flex items-center gap-2 text-sm">{tx("Empty crates collected")}
+          <input type="number" min={0} max={500} inputMode="numeric" value={empties} onChange={(e) => setEmpties(e.target.value)} className={`${input} w-24`} />
+        </label>
         {(receivedBy.trim().length < 2 || !sig) && <p className="text-xs text-amber-700">{tx("To confirm:")} {[receivedBy.trim().length < 2 && "type the name of the person receiving", !sig && "get their signature"].filter(Boolean).join(" and ")}.</p>}
         <button onClick={deliver} disabled={busy || receivedBy.trim().length < 2 || !sig} className={`${btn} w-full bg-emerald-600 text-white`}>{busy ? tx("Saving…") : tx("Confirm delivery")}</button>
         <div className="flex gap-2"><input aria-label={tx("Reason not delivered")} placeholder={tx("Reason not delivered")} value={reason} onChange={(e) => setReason(e.target.value)} className={input} />

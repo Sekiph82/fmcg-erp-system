@@ -97,3 +97,34 @@ class ProofOfDelivery(Base, TimestampMixin):
     shipment = relationship("Shipment")
     trip_order = relationship("TripOrder", back_populates="pod")
     confirmed_by = relationship("User")
+
+
+class ShipmentCrate(Base, TimestampMixin):
+    """M56.S02.T003 one returnable crate of a shipment (one order per crate set), labelled `{shipment_no}-{seq:02d}`.
+    PACKED at packing, LOADED when scanned onto the trip's vehicle, DELIVERED at the POD."""
+
+    __tablename__ = "shipment_crates"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    shipment_id = Column(UUID(as_uuid=True), ForeignKey("shipments.id", ondelete="CASCADE"), nullable=False, index=True)
+    seq = Column(Integer, nullable=False)
+    code = Column(String(80), nullable=False)
+    status = Column(String(10), nullable=False, default="PACKED")   # PACKED | LOADED | DELIVERED
+    trip_id = Column(UUID(as_uuid=True), ForeignKey("delivery_trips.id", ondelete="SET NULL"), nullable=True, index=True)
+    loaded_at = Column(DateTime(timezone=True), nullable=True)
+    loaded_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class CrateMovement(Base, TimestampMixin):
+    """M56.S02.T003 returnable crates: OUT = left full with the shop at delivery, RETURN = empties collected.
+    The shop's balance is OUT - RETURN; a trip's empties on the van are its RETURN rows."""
+
+    __tablename__ = "crate_movements"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    customer_id = Column(UUID(as_uuid=True), ForeignKey("customers.id", ondelete="RESTRICT"), nullable=False, index=True)
+    shipment_id = Column(UUID(as_uuid=True), ForeignKey("shipments.id", ondelete="SET NULL"), nullable=True)
+    trip_id = Column(UUID(as_uuid=True), ForeignKey("delivery_trips.id", ondelete="SET NULL"), nullable=True, index=True)
+    kind = Column(String(10), nullable=False)   # OUT | RETURN
+    qty = Column(Integer, nullable=False)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)

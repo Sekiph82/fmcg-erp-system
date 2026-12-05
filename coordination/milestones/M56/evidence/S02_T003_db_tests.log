@@ -1,0 +1,16 @@
+== test_m56_crates_db
+tests/test_m56_crates_db.py::test_pack_three_crates_prints_three_labels_with_route_and_k_of_n PASSED [ 25%]
+tests/test_m56_crates_db.py::test_scan_to_load_blocks_wrong_trip_and_departure_with_missing_crates PASSED [ 50%]
+tests/test_m56_crates_db.py::test_pod_delivers_crates_and_moves_the_shop_crate_balance PASSED [ 75%]
+tests/test_m56_crates_db.py::test_company_isolation_on_crate_tables PASSED [100%]
+============================= 4 passed in 23.28s ==============================
+== test_m56_document_templates_db
+6 passed in 36.07s
+== test_m38_s02_field_app_db
+1 passed in 16.95s
+== test_m47_s01_t002_integrated_flow
+5 passed in 23.64s
+== test_m52_s01_t013_integrated_regression
+4 passed in 23.66s
+== test_m52_s01_t017_tenancy_db
+45 passed in 180.33s (0:03:00)

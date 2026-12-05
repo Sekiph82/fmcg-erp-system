@@ -26,7 +26,8 @@ router = APIRouter()
 # any one of these rights opens the record (first one is named in the 403)
 RECORD_RIGHT = {"SALES_INVOICE": ("sales.view",), "DELIVERY_NOTE": ("sales.view",), "POS_RECEIPT": ("sales.view",),
                 "QUOTE": ("sales.view", "crm.view"), "PO": ("procurement.view",), "GRN": ("procurement.view",),
-                "PAYSLIP": ("payroll_ke.view",), "LOT_LABEL": ("inventory.view", "inventory.view_all", "inventory.view_own_scope")}
+                "PAYSLIP": ("payroll_ke.view",), "LOT_LABEL": ("inventory.view", "inventory.view_all", "inventory.view_own_scope"),
+                "CRATE_LABEL": ("sales.view",)}
 
 
 class DraftIn(BaseModel):

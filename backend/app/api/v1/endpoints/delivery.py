@@ -3,12 +3,14 @@ from typing import List, Optional
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
 from app.core.deps import get_current_user, require_permission
 from app.crud import delivery as crud
 from app.models.delivery import TripStatus
+from app.services import crate_service
 from app.schemas.delivery import (
     DeliveryTripCreate, DeliveryTripUpdate, DeliveryTripRead,
     ProofOfDeliveryCreate, ProofOfDeliveryRead,
@@ -111,6 +113,8 @@ async def update_trip(
     if data.driver_user_id and str(data.driver_user_id) not in {d["id"] for d in await _driver_logins(db)}:
         raise HTTPException(422, "The driver must be an active employee or sales rep login.")
     before = trip.driver_user_id
+    if data.status == TripStatus.IN_TRANSIT and trip.status != TripStatus.IN_TRANSIT:
+        await crate_service.assert_loaded(db, trip_id)   # M56.S02.T003: no departure with an unscanned crate
     trip = await crud.update_trip(db, trip, data)
     await db.commit()
     td = DeliveryTripRead.model_validate(trip)
@@ -169,6 +173,11 @@ async def create_pod(
     if existing is not None:
         return existing
     pod = await crud.create_pod(db, data, current_user.id)
+    trip_id = None
+    if data.trip_order_id:
+        from app.models.delivery import TripOrder
+        trip_id = (await db.execute(select(TripOrder.trip_id).where(TripOrder.id == data.trip_order_id))).scalar_one_or_none()
+    await crate_service.delivered(db, data.shipment_id, trip_id, data.crates_returned, current_user.id)
     if shipment and shipment.status == ShipmentStatus.DISPATCHED:
         # same as the field app: the invoice is cut at delivery and e-mailed (never blocks the delivery)
         from app.services.invoice_delivery_service import invoice_on_delivery
@@ -177,3 +186,54 @@ async def create_pod(
         shipment.status = ShipmentStatus.DELIVERED
     await db.commit()
     return pod
+
+
+# ── M56.S02.T003 order crates and scan-to-load ─────────────────────────────────────
+
+class CratePackIn(BaseModel):
+    count: int = Field(ge=1, le=crate_service.MAX_CRATES)
+
+
+class CrateScanIn(BaseModel):
+    code: str = Field(min_length=1, max_length=80)
+
+
+def _crate(c) -> dict:
+    return {"id": str(c.id), "seq": c.seq, "code": c.code, "status": c.status,
+            "trip_id": str(c.trip_id) if c.trip_id else None, "loaded_at": c.loaded_at.isoformat() if c.loaded_at else None}
+
+
+@router.post("/shipments/{shipment_id}/crates", status_code=201,
+             dependencies=[Depends(require_permission("sales", "create"))])
+async def pack_crates(shipment_id: uuid.UUID, body: CratePackIn, db: AsyncSession = Depends(get_db)):
+    """Pack the shipment (one order) into `count` crates; repacking is allowed until a crate is loaded."""
+    crates = await crate_service.pack(db, shipment_id, body.count)
+    await db.commit()
+    return [_crate(c) for c in crates]
+
+
+@router.get("/shipments/{shipment_id}/crates", dependencies=[Depends(require_permission("sales", "view"))])
+async def list_crates(shipment_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    return [_crate(c) for c in await crate_service.crates_of(db, shipment_id)]
+
+
+@router.get("/trips/{trip_id}/load", dependencies=[Depends(require_permission("sales", "view"))])
+async def trip_load(trip_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    """Crates to load, last stop first, with what is scanned and what is missing; plus empties collected on the trip."""
+    out = await crate_service.load_status(db, trip_id)
+    out["empties_collected"] = await crate_service.trip_empties(db, trip_id)
+    return out
+
+
+@router.post("/trips/{trip_id}/load-scan", dependencies=[Depends(require_permission("sales", "edit"))])
+async def load_scan(trip_id: uuid.UUID, body: CrateScanIn, db: AsyncSession = Depends(get_db),
+                    current_user=Depends(get_current_user)):
+    res = await crate_service.scan(db, trip_id, body.code, current_user.id)
+    await db.commit()
+    return res
+
+
+@router.get("/customers/{customer_id}/crates", dependencies=[Depends(require_permission("sales", "view"))])
+async def customer_crates(customer_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    """Returnable crates the shop holds: delivered full minus empties collected."""
+    return await crate_service.customer_balance(db, customer_id)

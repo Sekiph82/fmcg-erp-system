@@ -609,6 +609,8 @@ async def start_trip(trip_id: uuid.UUID, background: BackgroundTasks, db: AsyncS
     trip = await _my_trip(db, user, trip_id)
     if trip.status not in (TripStatus.PLANNED, TripStatus.LOADING):
         raise HTTPException(409, f"Trip is {trip.status.value}.")
+    from app.services.crate_service import assert_loaded
+    await assert_loaded(db, trip.id)   # M56.S02.T003: every crate of the trip is scanned onto the vehicle first
     trip.status, trip.departed_at = TripStatus.IN_TRANSIT, datetime.now(timezone.utc)
     await db.commit()
     background.add_task(notify_trip_started, trip.id)  # "on the way" to each shop (WhatsApp / SMS once set up)
@@ -640,6 +642,7 @@ async def finish_trip(trip_id: uuid.UUID, db: AsyncSession = Depends(get_db), us
 async def deliver(trip_order_id: uuid.UUID, received_by: str = Form(..., min_length=2, max_length=255),
                   lat: Optional[Decimal] = Form(None, ge=-90, le=90), lng: Optional[Decimal] = Form(None, ge=-180, le=180),
                   notes: Optional[str] = Form(None, max_length=1000), signature: UploadFile = File(...),
+                  crates_returned: int = Form(0, ge=0, le=500),
                   photo: Optional[UploadFile] = File(None), photos: Optional[list[UploadFile]] = File(None),
                   db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     from app.models.delivery import ProofOfDelivery, TripOrderStatus, TripStatus
@@ -673,6 +676,8 @@ async def deliver(trip_order_id: uuid.UUID, received_by: str = Form(..., min_len
                           gps_lat=lat, gps_lng=lng, notes=notes, confirmed_by_id=user.id)
     db.add(pod)
     to.status = TripOrderStatus.DELIVERED
+    from app.services.crate_service import delivered as crates_delivered
+    await crates_delivered(db, to.shipment_id, trip.id, crates_returned, user.id)
     shipment = await db.get(Shipment, to.shipment_id)
     if shipment is not None and shipment.status == ShipmentStatus.DISPATCHED:
         # the invoice is cut at delivery and e-mailed to the shop (never blocks the delivery)
