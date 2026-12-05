@@ -99,6 +99,8 @@ async def lifespan(app: FastAPI):
     install_notification_hook()  # new in-app notifications are also pushed to installed apps (M37.S03.T001)
     from app.services.connect_partner_events import install_hook as install_partner_hook
     install_partner_hook()  # M54.S01.T001: order/shipment/invoice/payment events to the customer's CONNECT room
+    from app.services.ops_alerts import install_hook as install_ops_hook
+    install_ops_hook()  # M54.S02.T001: QC fail, lot hold, recall, breakdown -> responsible staff (bell, push, CONNECT)
     try:
         yield
     finally:
