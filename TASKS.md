@@ -3953,7 +3953,8 @@ Dependency: prior major milestone accepted and synchronized; extend actual exist
     - AI endpoints answer 503 with a notice instead of 500, and `AI_SEND_*` name masking is wired.
     - BOM import controls are gated by `bom.import`.
     - graphql-core 3.2.12 is pinned.
-  - **Still open (owner decision: rubric items deferred):** R-A UI action evidence and axe; R-B advertising formats; R-C hash vectors; R-D social formats and quotas; LLM HTTP simulator; faster-whisper; Flutterwave and M-Pesa refund; dependency rescan artefact; T014/T047 re-scoring.
+  - ~~Still open (owner decision: rubric items deferred)~~ Corrected 2026-12-05: the deferred items (R-A action-completion/a11y/390px/strict-XHR driver modes, R-B carousel/video/review states/async assets/Retry-After, R-C hash vectors, R-D LinkedIn Document/Poll and X/LinkedIn quotas, LLM HTTP simulator, faster-whisper, Flutterwave, M-Pesa reversal, OSV rescan) were implemented in 4714ec49 (2026-11-29) and follow-ups (b3a7f925 whisper, 47398067 axe).
+  - Re-scored independently at 89f26e9 (2026-11-30, `coordination/milestones/M52/gate/19_rescore_89f26e9.json`): average 8.53, 1 of 29 categories at 9.0 (social automation). Open = the per-category `next_step` evidence items in that file (mostly UI flows with backend readback); owner resumed this work 2026-12-05 ('basla'). Worked one category at a time; acceptance unchanged: re-score on one frozen SHA.
   - **Acceptance:** rerun T014/T047 on a single frozen SHA; every category at or above its threshold.
 
 ## M52.S02 — Mandatory exhaustive staff-role and external-persona mobile/desktop acceptance (not a sample)
