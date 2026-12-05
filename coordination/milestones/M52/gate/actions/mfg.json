@@ -1,6 +1,6 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-12-05T19:30:30.667Z",
+ "updated": "2026-12-05T23:40:43.763Z",
  "cells": {
   "VO-RD@admin|desktop.en": {
    "status": "PASS",
@@ -3466,13 +3466,15 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "MRP run produces suggestions",
-   "ms": 3702,
+   "flow": "MRP run completes and its suggestions are listed for that run",
+   "ms": 3838,
    "click_log": [
-    "1. open /dashboard/mrp/run",
-    "2. click \"Run|Start|Calculate\"",
-    "3. open /dashboard/mrp/suggestions",
-    "4. API GET /api/v1/mrp/suggestions -> 200"
+    "setup (m52_owner): 1. API POST /api/v1/products -> id c4f35270-835d-4592-86bb-56e4455cdf6b",
+    "2. open /dashboard/mrp/run",
+    "3. click \"Run|Start|Calculate\"",
+    "4. last response has COMPLETED\"",
+    "5. open /dashboard/mrp/suggestions",
+    "6. API GET /api/v1/mrp/suggestions?run_id=a7c9e313-19da-4b82-b963-524d53cad03f -> 200 contains \"c4f35270-835d-4592-86bb-56e4455cdf6b\""
    ],
    "xhr": [
     "201 POST /api/v1/mrp/runs"
@@ -3867,13 +3869,15 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "MRP run produces suggestions",
-   "ms": 4115,
+   "flow": "MRP run completes and its suggestions are listed for that run",
+   "ms": 3406,
    "click_log": [
-    "1. open /dashboard/mrp/run",
-    "2. click \"Run|Start|Calculate\"",
-    "3. open /dashboard/mrp/suggestions",
-    "4. API GET /api/v1/mrp/suggestions -> 200"
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 691f51dc-ccd9-45dd-9934-05f07e83b6ac",
+    "2. open /dashboard/mrp/run",
+    "3. click \"Run|Start|Calculate\"",
+    "4. last response has COMPLETED\"",
+    "5. open /dashboard/mrp/suggestions",
+    "6. API GET /api/v1/mrp/suggestions?run_id=1402e839-c74a-4371-adb4-8f8107a71766 -> 200 contains \"691f51dc-ccd9-45dd-9934-05f07e83b6ac\""
    ],
    "xhr": [
     "201 POST /api/v1/mrp/runs"
@@ -4268,13 +4272,15 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "MRP run produces suggestions",
-   "ms": 3786,
+   "flow": "MRP run completes and its suggestions are listed for that run",
+   "ms": 3636,
    "click_log": [
-    "1. open /dashboard/mrp/run",
-    "2. click \"Run|Start|Calculate\"",
-    "3. open /dashboard/mrp/suggestions",
-    "4. API GET /api/v1/mrp/suggestions -> 200"
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 7228a94c-83e6-4c58-b4a6-6365e1416825",
+    "2. open /dashboard/mrp/run",
+    "3. click \"Run|Start|Calculate\"",
+    "4. last response has COMPLETED\"",
+    "5. open /dashboard/mrp/suggestions",
+    "6. API GET /api/v1/mrp/suggestions?run_id=e1fc723d-9bd6-4a50-94f8-818306498e56 -> 200 contains \"7228a94c-83e6-4c58-b4a6-6365e1416825\""
    ],
    "xhr": [
     "201 POST /api/v1/mrp/runs"
@@ -4669,13 +4675,15 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "MRP run produces suggestions",
-   "ms": 3492,
+   "flow": "MRP run completes and its suggestions are listed for that run",
+   "ms": 3758,
    "click_log": [
-    "1. open /dashboard/mrp/run",
-    "2. click \"Run|Start|Calculate\"",
-    "3. open /dashboard/mrp/suggestions",
-    "4. API GET /api/v1/mrp/suggestions -> 200"
+    "setup (m52_owner): 1. API POST /api/v1/products -> id f9666cce-d149-473c-b5be-6f5cf39a698c",
+    "2. open /dashboard/mrp/run",
+    "3. click \"Run|Start|Calculate\"",
+    "4. last response has COMPLETED\"",
+    "5. open /dashboard/mrp/suggestions",
+    "6. API GET /api/v1/mrp/suggestions?run_id=81ceb9b7-68e3-4749-9ec3-3ae280ddd2b5 -> 200 contains \"f9666cce-d149-473c-b5be-6f5cf39a698c\""
    ],
    "xhr": [
     "201 POST /api/v1/mrp/runs"
@@ -5070,13 +5078,15 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "MRP run produces suggestions",
-   "ms": 3776,
+   "flow": "MRP run completes and its suggestions are listed for that run",
+   "ms": 3490,
    "click_log": [
-    "1. open /dashboard/mrp/run",
-    "2. click \"Run|Start|Calculate\"",
-    "3. open /dashboard/mrp/suggestions",
-    "4. API GET /api/v1/mrp/suggestions -> 200"
+    "setup (m52_owner): 1. API POST /api/v1/products -> id bea6761c-7d42-470b-b390-cfbf548266b8",
+    "2. open /dashboard/mrp/run",
+    "3. click \"Run|Start|Calculate\"",
+    "4. last response has COMPLETED\"",
+    "5. open /dashboard/mrp/suggestions",
+    "6. API GET /api/v1/mrp/suggestions?run_id=3ebfb29f-ee8f-4bcf-9f21-794f46d2a656 -> 200 contains \"bea6761c-7d42-470b-b390-cfbf548266b8\""
    ],
    "xhr": [
     "201 POST /api/v1/mrp/runs"
@@ -5471,13 +5481,15 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "MRP run produces suggestions",
-   "ms": 3293,
+   "flow": "MRP run completes and its suggestions are listed for that run",
+   "ms": 3455,
    "click_log": [
-    "1. open /dashboard/mrp/run",
-    "2. click \"Run|Start|Calculate\"",
-    "3. open /dashboard/mrp/suggestions",
-    "4. API GET /api/v1/mrp/suggestions -> 200"
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 34b143e3-17c0-4c9e-a928-f41b7608c6b7",
+    "2. open /dashboard/mrp/run",
+    "3. click \"Run|Start|Calculate\"",
+    "4. last response has COMPLETED\"",
+    "5. open /dashboard/mrp/suggestions",
+    "6. API GET /api/v1/mrp/suggestions?run_id=bd1381f8-4a89-45fb-8c27-bb07ebb59b88 -> 200 contains \"34b143e3-17c0-4c9e-a928-f41b7608c6b7\""
    ],
    "xhr": [
     "201 POST /api/v1/mrp/runs"

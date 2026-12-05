@@ -826,8 +826,8 @@ flow("MF-1", "mfg", "Work order created", [
 ]);
 flow("MF-2", "mfg", "MRP run completes and its suggestions are listed for that run", [
   ["goto", "/dashboard/mrp/run"], ["submit", "Run|Start|Calculate", { expect: "POST /api/v1/mrp" }], ["keep", "run"], ["expectLast", "COMPLETED\""],
-  ["goto", "/dashboard/mrp/suggestions"], ["api", "GET", "/api/v1/mrp/suggestions?run_id={k:run}", { contains: "\"run_id\":\"{k:run}\"" }],   // at least one suggestion of THIS run, with its quantity
-]);
+  ["goto", "/dashboard/mrp/suggestions"], ["api", "GET", "/api/v1/mrp/suggestions?run_id={k:run}", { contains: "{k:pd}" }],   // THIS run suggests producing the product that sits below its reorder point
+], { setup: [["apiKeep", "pd", "POST /api/v1/products", { sku: "M52-MRP-{u}", name: "M52 {u} POVU dish soap 500ml", category: "HOUSEHOLD", reorder_point: 50 }]] });
 
 // 4.14 Stock / warehouse
 flow("WH-1", "stock", "Stock received by entry, then issued", [
@@ -838,11 +838,13 @@ flow("WH-1", "stock", "Stock received by entry, then issued", [
 ]);
 flow("WH-2", "stock", "Traceability forward/backward pages answer for a lot", [
   ["goto", "/dashboard/traceability/search"], ["fillAll", { all: true }], ["press", "Enter"],
-  ["goto", "/dashboard/traceability/forward"], ["type", "Lot", "M52"], ["pickFirstOption"], ["act", "Forward Trace →", { expect: "GET /api/v1/traceability/forward/" }],
+  ["goto", "/dashboard/traceability/forward"], ["type", "Lot", "M52-LOT-{u}"], ["pickFirstOption"], ["act", "Forward Trace →", { expect: "GET /api/v1/traceability/forward/" }],
   ["keep", "lot"], ["expectLast", "\"root_lot_id\":\"{k:lot}\""], ["expectLast", "qty_in_stock"], ["expectText", "Total Affected"],
   ["goto", "/dashboard/traceability/backward?lot_id={k:lot}"], ["expectText", "Backward Traceability"],
   ["api", "GET", "/api/v1/traceability/backward/{k:lot}", { contains: "\"root_lot_id\":\"{k:lot}\"" }],   // the same lot traced back: sources, orders, suppliers
-], { allow: ["^404 GET /api/v1/traceability"] });
+], { allow: ["^404 GET /api/v1/traceability"], setup: [   // a lot of this run: received into stock with its lot number
+  ["apiFind", "prod", "/api/v1/products?limit=200", "M52-DS-750"], ["apiFind", "wh", "/api/v1/warehouses?limit=200", "M52-WH-1"],
+  ["apiKeep", "rcv", "POST /api/v1/inventory/stock/entry", { product_id: "{k:prod}", warehouse_id: "{k:wh}", quantity: 24, lot_number: "M52-LOT-{u}", reference: "M52-LOT-{u}", notes: "M52 {u} lot receipt" }]] });
 
 // 4.15 Quality
 flow("QA-1", "quality", "Inspection recorded", NEW("+ New Inspection", "/dashboard/quality", [], "Create Inspection", "POST /api/v1/quality/inspections"));
