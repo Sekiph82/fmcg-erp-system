@@ -1,6 +1,7 @@
 """Local simulator for ad customer lists and offline conversions (M47.S01.T010), shaped like the documented APIs:
 Meta Custom Audiences (act_<id>/customaudiences, <audience>/users) and Conversions API (<pixel>/events); Google Ads
-Customer Match (userLists:mutate, offlineUserDataJobs:create / :addOperations / :run) and uploadClickConversions.
+Customer Match (userLists:mutate, offlineUserDataJobs:create / :addOperations / :run) and uploadClickConversions;
+LinkedIn Conversions API (rest/conversionEvents BATCH_CREATE) and TikTok Events API (open_api/v1.3/event/track/).
 It refuses any identifier that is not a 64-character lower-case hex SHA-256, so a raw e-mail or phone fails the test.
 Synthetic, local only. Tokens are the ones in ads_app.TOKENS."""
 from __future__ import annotations
@@ -97,5 +98,27 @@ def create_lists_app() -> FastAPI:
         if bad(v for c in body["conversions"] for i in c["userIdentifiers"] for v in i.values()):
             return {"partialFailureError": {"code": 3, "message": "not hashed"}}
         return {"results": [{"conversionAction": c["conversionAction"]} for c in body["conversions"]]}
+
+    @app.post("/linkedin/rest/conversionEvents")
+    async def li_conv(request: Request, authorization: Optional[str] = Header(None),
+                      x_restli_method: Optional[str] = Header(None)):
+        body = await request.json()
+        app.state.calls.append(("linkedin_conversions", body))
+        if authorization != f"Bearer {TOKENS['linkedin']}":
+            return JSONResponse({"status": 401, "message": "Invalid access token"}, 401)
+        if x_restli_method != "BATCH_CREATE":
+            return JSONResponse({"status": 400, "message": "BATCH_CREATE expected"}, 400)
+        res = [{"status": 400 if bad(u["idValue"] for u in e["user"]["userIds"]) else 201} for e in body["elements"]]
+        return JSONResponse({"elements": res}, 200)
+
+    @app.post("/tiktok/open_api/v1.3/event/track/")
+    async def tt_conv(request: Request, access_token: Optional[str] = Header(None)):
+        body = await request.json()
+        app.state.calls.append(("tiktok_conversions", body))
+        if access_token != TOKENS["tiktok"]:
+            return {"code": 40105, "message": "Access token is invalid", "data": {}}
+        if body.get("event_source") != "offline" or bad(v for e in body["data"] for v in e["user"].values()):
+            return {"code": 40002, "message": "Invalid user data", "data": {}}
+        return {"code": 0, "message": "OK", "data": {}}
 
     return app

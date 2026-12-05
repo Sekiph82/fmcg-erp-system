@@ -47,11 +47,11 @@ MINIMUMS = {"meta": (100, False, "Meta needs a lookalike seed of at least 100 me
 CAPS = {  # what each provider's public API allows (T011)
     "meta": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": True, "conversions": True},
     "google": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": True},
-    "linkedin": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": False},
-    "tiktok": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": False}}
+    "linkedin": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": True},
+    "tiktok": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": True}}
 NOTES = {"google": "Lookalike / similar segments are not offered through the Data Manager API; delete closes the list (UNVERIFIED).",
-         "linkedin": "No lookalike or conversion upload is implemented (conversions API details UNVERIFIED).",
-         "tiktok": "No lookalike is implemented (API UNVERIFIED); conversion events (/event/track/) are not implemented here.",
+         "linkedin": "No lookalike is implemented. Conversions go to the Conversions API (SHA256_EMAIL; simulator-checked, not live).",
+         "tiktok": "No lookalike is implemented (API UNVERIFIED). Conversions go to Events API /event/track/ (simulator-checked, not live).",
          "meta": "Conversion upload is the M47 Conversions API path."}
 
 

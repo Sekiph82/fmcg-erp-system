@@ -468,6 +468,8 @@ async def test_ad_audience_and_conversion_uploads(monkeypatch):
     monkeypatch.setattr(settings, "AUDIENCE_EXPORT_ENABLED", True)
     monkeypatch.setenv("META_PIXEL_ID", "998877")
     monkeypatch.setenv("GOOGLE_ADS_CONVERSION_ACTION", "customers/4445556666/conversionActions/55")
+    monkeypatch.setenv("LINKEDIN_ADS_CONVERSION_ID", "7311")
+    monkeypatch.setenv("TIKTOK_EVENT_SOURCE_ID", "TTSRC9")
     tag = uuid.uuid4().hex[:5]
     yes, no = f"duka-{tag}@povu-demo.test", f"nope-{tag}@povu-demo.test"
     now = datetime.now(timezone.utc)
@@ -499,12 +501,16 @@ async def test_ad_audience_and_conversion_uploads(monkeypatch):
             assert (await c.post("/api/v1/audiences/conversion-uploads/google")).json()["status"] == "NOT_CONFIGURED"
             async with AsyncSessionLocal() as db:
                 db.add_all([AdAccount(provider="meta", external_id="1001", name="POVU Synthetic Meta", currency="KES"),
-                            AdAccount(provider="google", external_id="444-555-6666", name="POVU Synthetic Google", currency="KES")])
+                            AdAccount(provider="google", external_id="444-555-6666", name="POVU Synthetic Google", currency="KES"),
+                            AdAccount(provider="linkedin", external_id="508001", name="POVU Synthetic LinkedIn", currency="KES"),
+                            AdAccount(provider="tiktok", external_id="7001", name="POVU Synthetic TikTok", currency="KES")])
                 await db.commit()
             for p in ("meta", "google"):
                 r = await c.post(f"/api/v1/audiences/{aid}/upload/{p}")
                 assert r.status_code == 200 and r.json()["status"] == "UPLOADED" and r.json()["sent"] == 1, r.text   # consent-filtered
-            for p in ("meta", "google"):
+            for p in ("linkedin", "tiktok"):                                              # lists stay meta/google only
+                assert (await c.post(f"/api/v1/audiences/{aid}/upload/{p}")).status_code in (400, 422)
+            for p in ("meta", "google", "linkedin", "tiktok"):
                 r = await c.post(f"/api/v1/audiences/conversion-uploads/{p}")
                 assert r.status_code == 200 and r.json()["status"] == "OK" and r.json()["uploaded"] >= 1, r.text
                 assert (await c.post(f"/api/v1/audiences/conversion-uploads/{p}")).json()["uploaded"] == 0      # once only
@@ -514,9 +520,10 @@ async def test_ad_audience_and_conversion_uploads(monkeypatch):
         kinds = [k for k, _ in sim.state.calls]
         assert kinds.count("meta_users") == 1 and "google_addOperations" in kinds and "google_run" in kinds
         assert "meta_events" in kinds and "google_conversions" in kinds
+        assert "linkedin_conversions" in kinds and "tiktok_conversions" in kinds
         async with AsyncSessionLocal() as db:
             rows = list((await db.execute(select(AdsConversionUpload).where(AdsConversionUpload.source_id == won.id))).scalars())
-            assert {r.provider for r in rows} == {"meta", "google"} and {r.status for r in rows} == {"UPLOADED"}
+            assert {r.provider for r in rows} == {"meta", "google", "linkedin", "tiktok"} and {r.status for r in rows} == {"UPLOADED"}
     finally:
         provider_http.set_test_transport(None)
 

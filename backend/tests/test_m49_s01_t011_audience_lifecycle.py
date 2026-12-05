@@ -269,7 +269,7 @@ async def test_t011_lookalike_only_where_documented_and_local_score_is_labelled(
             assert not [a for a in (await sim_aud(prov)).values() if a["kind"] == "LOOKALIKE"]
     caps = {c["provider"]: c for c in (await _caps())["providers"]}
     assert caps["meta"]["operations"]["lookalike"] and not any(caps[x]["operations"]["lookalike"] for x in ("google", "linkedin", "tiktok"))
-    assert caps["linkedin"]["operations"]["conversions"] is False and caps["meta"]["operations"]["conversions"] is True
+    assert all(caps[x]["operations"]["conversions"] for x in ("meta", "google", "linkedin", "tiktok"))
 
 
 async def _caps():

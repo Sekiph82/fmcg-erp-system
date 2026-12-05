@@ -150,7 +150,7 @@ async def upload(aid: uuid.UUID, provider: str, current_user=Depends(get_current
 @router.post("/conversion-uploads/{provider}")
 async def upload_conversions(provider: str, days: int = 7, db: AsyncSession = Depends(get_db),
                              current_user=Depends(get_current_user)):
-    """M47.S01.T010 Meta CAPI / Google offline conversions from won deals and paid invoices of the last `days`
+    """M47.S01.T010 / M52 Meta CAPI, Google offline, LinkedIn Conversions API and TikTok Events API conversions from won deals and paid invoices of the last `days`
     (consented e-mails only, hashed). Each source is uploaded once per provider."""
     from datetime import datetime, timedelta, timezone
     from app.services import ads_adapters as ads

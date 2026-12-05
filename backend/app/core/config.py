@@ -133,6 +133,8 @@ class Settings(BaseSettings):
     SLACK_SIGNING_SECRET: str = ""                    # M47 Slack interactive approvals (NOT_CONFIGURED when empty)
     META_PIXEL_ID: str = ""                           # M47 Meta CAPI conversions
     GOOGLE_ADS_CONVERSION_ACTION: str = ""            # M47 customers/<id>/conversionActions/<id>
+    LINKEDIN_ADS_CONVERSION_ID: str = ""              # M52 numeric conversion rule id (urn:lla:llaPartnerConversion:<id>)
+    TIKTOK_EVENT_SOURCE_ID: str = ""                  # M52 TikTok offline event set id (Events API event_source_id)
     MAIL_AUTHSERV_ID: str = ""                        # M47: our mail server's Authentication-Results authserv-id
     METRICS_TOKEN: str = ""                           # M47: /metrics needs this bearer token when set; else loopback only
     OPS_HEARTBEAT_TOKEN: str = ""                     # M56.S05.T001: bearer token of GET /api/v1/ops/job-heartbeats; blank = endpoint off (404)

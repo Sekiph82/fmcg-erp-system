@@ -104,11 +104,10 @@ export default function AudienceSync() {
       <section className="border rounded p-3 bg-white text-gray-900 space-y-2">
         <h3 className="font-semibold">{tx("4. Conversion upload and what each platform supports")}</h3>
         <div className="flex flex-wrap gap-2 items-center">
-          {(["meta", "google"] as Provider[]).map((p) => <button key={p} className={btn} disabled={busy || !caps?.export_enabled}
+          {(["meta", "google", "linkedin", "tiktok"] as Provider[]).map((p) => <button key={p} className={btn} disabled={busy || !caps?.export_enabled}
             title={caps?.export_enabled ? "" : tx("AUDIENCE_EXPORT_ENABLED is off.")}
             onClick={() => run(async () => { const r = await apiClient.post(`/api/v1/audiences/conversion-uploads/${p}`); if (r.data.status === "NOT_CONFIGURED") throw new Error(r.data.message); },
               tx("{LABEL} conversions uploaded (consented, hashed, once per source).", { LABEL: LABEL[p] }))}>{tx("Upload")} {LABEL[p]} {tx("conversions")}</button>)}
-          {(["linkedin", "tiktok"] as Provider[]).map((p) => <button key={p} className={btn} disabled title={caps?.providers.find((c) => c.provider === p)?.note ?? ""}>{tx("Upload")} {LABEL[p]} {tx("conversions")}</button>)}
         </div>
         {conv && conv.rows.length > 0 && <p className="text-xs">{tx("Uploaded so far:")} {conv.rows.map((r) => `${r.provider} ${r.status.toLowerCase()} ${r.count}`).join(" · ")}</p>}
         <table className="w-full text-xs"><thead><tr className="text-left text-gray-500"><th>{tx("Platform")}</th><th>{tx("Create")}</th><th>{tx("Add / remove")}</th><th>{tx("Delete")}</th><th>{tx("Status")}</th><th>{tx("Lookalike")}</th><th>{tx("Minimum size")}</th><th>{tx("Note")}</th></tr></thead>

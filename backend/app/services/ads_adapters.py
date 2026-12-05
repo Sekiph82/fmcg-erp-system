@@ -548,11 +548,64 @@ async def google_conversions(customer_id: str, events: list[dict]) -> int:
     return ok
 
 
-async def _account(db, provider: str):
+async def linkedin_conversions(events: list[dict]) -> int:
+    """LinkedIn Conversions API (rest/conversionEvents, BATCH_CREATE): one event per won deal / paid invoice, matched by
+    SHA256_EMAIL (LinkedIn takes no phone identifier here). LINKEDIN_ADS_CONVERSION_ID is the numeric id of the
+    conversion rule created in Campaign Manager. Request shape from the public LinkedIn Marketing API docs
+    (Conversions API, li-lms versioned REST); checked against the local simulator only, not a live account."""
+    a = ADAPTERS["linkedin"]
+    a._need()
+    rule = _setting("LINKEDIN_ADS_CONVERSION_ID")
+    if not rule:
+        raise AdsError("NOT_CONFIGURED", "LINKEDIN_ADS_CONVERSION_ID is not set.")
+    els = [{"conversion": f"urn:lla:llaPartnerConversion:{rule}", "conversionHappenedAt": int(ev["at"].timestamp() * 1000),
+            "conversionValue": {"currencyCode": ev["currency"], "amount": str(float(ev["value"]))}, "eventId": ev["id"],
+            "user": {"userIds": [{"idType": "SHA256_EMAIL", "idValue": hash_email(ev.get("email"))}]}}
+           for ev in events if hash_email(ev.get("email"))]
+    ok = 0
+    async with provider_client() as c:
+        for i in range(0, len(els), 5000):
+            body = a._check(await c.post(f"{settings.LINKEDIN_ADS_API_URL.rstrip('/')}/rest/conversionEvents",
+                                         headers={**a._h(), "X-RestLi-Method": "BATCH_CREATE"}, json={"elements": els[i:i + 5000]}))
+            res = body.get("elements") or []
+            bad = [r for r in res if int(r.get("status", 0)) >= 400]
+            if bad:
+                raise AdsError("VALIDATION", f"LinkedIn refused {len(bad)} conversion event(s): {bad[0].get('error', {}).get('message', '')}")
+            ok += len(res) if res else len(els[i:i + 5000])     # an empty 201 body means all accepted
+    return ok
+
+
+async def tiktok_conversions(events: list[dict]) -> int:
+    """TikTok Events API 2.0 (open_api/v1.3/event/track/, event_source offline): CompletePayment per won deal / paid invoice,
+    e-mail and E.164 phone SHA-256 hashed, event_id for de-duplication, at most 1000 events per call. TIKTOK_EVENT_SOURCE_ID
+    is the offline event set id. Shape from the public TikTok Events API docs; checked against the local simulator only."""
+    a = ADAPTERS["tiktok"]
+    a._need()
+    src = _setting("TIKTOK_EVENT_SOURCE_ID")
+    if not src:
+        raise AdsError("NOT_CONFIGURED", "TIKTOK_EVENT_SOURCE_ID is not set.")
+    data = []
+    for ev in events:
+        user = {k: v for k, v in (("email", hash_email(ev.get("email"))), ("phone", hash_phone(ev.get("phone"), plus=True))) if v}
+        data.append({"event": "CompletePayment", "event_time": int(ev["at"].timestamp()), "event_id": ev["id"], "user": user,
+                     "properties": {"currency": ev["currency"], "value": float(ev["value"])}})
+    url = f"{settings.TIKTOK_ADS_API_URL.rstrip('/')}/open_api/v1.3/event/track/"
+    async with provider_client() as c:
+        for i in range(0, len(data), 1000):
+            a._check(await c.post(url, headers=a._h(), json={"event_source": "offline", "event_source_id": src,
+                                                               "data": data[i:i + 1000]}))
+    return len(data)
+
+
+CONVERSION_UPLOADERS = {"meta": lambda acct, ev: meta_conversions(ev), "google": lambda acct, ev: google_conversions(acct.external_id, ev),
+                        "linkedin": lambda acct, ev: linkedin_conversions(ev), "tiktok": lambda acct, ev: tiktok_conversions(ev)}
+
+
+async def _account(db, provider: str, kinds=("meta", "google")):
     from sqlalchemy import select
     from app.models.crm import AdAccount
-    if provider not in ("meta", "google"):
-        raise AdsError("VALIDATION", "Customer lists and conversions support meta and google.")
+    if provider not in kinds:
+        raise AdsError("VALIDATION", f"This upload supports {', '.join(kinds)}.")
     acct = (await db.execute(select(AdAccount).where(AdAccount.provider == provider, AdAccount.status == "ACTIVE")
                              .order_by(AdAccount.created_at))).scalars().first()
     if acct is None or not ADAPTERS[provider].configured():
@@ -614,7 +667,7 @@ async def upload_conversions(db, provider: str, since) -> dict:
     from sqlalchemy import select
     from sqlalchemy.dialects.postgresql import insert
     from app.models.m47_platform import AdsConversionUpload
-    acct = await _account(db, provider)
+    acct = await _account(db, provider, tuple(CONVERSION_UPLOADERS))
     done = {(t, str(i)) for t, i in (await db.execute(select(AdsConversionUpload.source_type, AdsConversionUpload.source_id)
                                                       .where(AdsConversionUpload.provider == provider,
                                                              AdsConversionUpload.status == "UPLOADED"))).all()}
@@ -625,7 +678,7 @@ async def upload_conversions(db, provider: str, since) -> dict:
         ev["at"] = ev["at"] if ev["at"].tzinfo else ev["at"].replace(tzinfo=timezone.utc)
     events = [e for _, e in todo]
     try:
-        n = await (meta_conversions(events) if provider == "meta" else google_conversions(acct.external_id, events))
+        n = await CONVERSION_UPLOADERS[provider](acct, events)
         status, err = "UPLOADED", None
     except AdsError as e:
         if e.kind == "NOT_CONFIGURED":
