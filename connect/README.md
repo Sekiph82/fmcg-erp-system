@@ -132,7 +132,12 @@ Security fixes follow the same steps, prioritising the Synapse and Element advis
 | --- | --- | --- |
 | Synapse | AGPL-3.0-only (or Element commercial) | Unmodified upstream image |
 | Element Web | AGPL-3.0-only or GPL-3.0-only (or Element commercial) | Unmodified upstream image, configured by `config.json` and POVU assets (M53.S01.T002) |
-| matrix-js-sdk | Apache-2.0 | npm dependency |
+| Element Call | AGPL-3.0 (Element multi-licence) | Inside the Element Web image, unmodified; hosted by the app for calls |
+| lk-jwt-service | AGPL-3.0 or Element commercial (check LICENSE at the tag) | Unmodified image, pinned digest |
+| LiveKit server | Apache-2.0 | Unmodified image, pinned digest |
+| POVU CONNECT app | AGPL-3.0-or-later | Our code (`connect/app`) |
+| Compound web, design tokens | AGPL-3.0 (Element multi-licence) | npm dependency of the app |
+| matrix-js-sdk, matrix-widget-api | Apache-2.0 | npm dependencies |
 | PostgreSQL, Caddy | PostgreSQL, Apache-2.0 | Unmodified images |
 
 - **Source offer:** we run the AGPL components unmodified. Their corresponding source is the pinned upstream tag, which `scripts/fetch_sources.sh` downloads and verifies against the recorded SHA-256. If POVU later patches Element or Synapse, the patch set goes in `connect/patches/`, and the source of the modified version must be offered to its users (for example a link in the app's About page).

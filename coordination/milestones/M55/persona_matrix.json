@@ -1,0 +1,1814 @@
+{
+ "rules": {
+  "login_staff": [
+   "company IdP (OIDC) single sign-on; one identity ERP+CONNECT",
+   "connect_directory.py (IdentityLink -> Synapse external id)",
+   "e2e/sso.mjs"
+  ],
+  "login_partner": [
+   "phone number + one-time code, or ERP-issued JWT from the portal",
+   "portal_self.py connect login, Synapse JWT login",
+   "e2e/phone.mjs, e2e/roles.mjs"
+  ],
+  "team_rooms": [
+   "one room per held scope: department, sales_region, sales_team, branch, warehouse (can_approve = moderator)",
+   "connect_directory.TEAM_SCOPES/_holders",
+   "test_m53_connect_deprovision.py (team rooms tests)"
+  ],
+  "customer_rooms": [
+   "business room per active portal account, staff of its sales_team/sales_region",
+   "connect_directory._sync_customer_rooms_here",
+   "test_m53_connect_deprovision.py, e2e/chain.mjs"
+  ],
+  "supplier_rooms": [
+   "business room per supplier account, staff with procurement.edit(_all) (approve = moderator)",
+   "connect_directory.PROCUREMENT_VIEW/MOD",
+   "test_m53_connect_deprovision.py, test_m54_connect_supplier_events_db.py"
+  ],
+  "trip_rooms": [
+   "room per active delivery trip: driver + trip creator",
+   "connect_directory._sync_trip_rooms_here",
+   "test_m53_connect_deprovision.py (trip rooms test)"
+  ],
+  "alerts_quality": [
+   "QC failed, lot hold, active recall",
+   "ops_alerts.py quality.approve",
+   "test_m54_ops_alerts_db.py"
+  ],
+  "alerts_maint": [
+   "new machine breakdown",
+   "ops_alerts.py maintenance.edit",
+   "test_m54_ops_alerts_db.py"
+  ],
+  "alerts_orders": [
+   "new portal/CONNECT order",
+   "notifications_service sales.edit",
+   "e2e/chain.mjs"
+  ],
+  "alerts_field": [
+   "field team daily summary",
+   "field_daily_summary field.supervise",
+   "test_m38_s02_field_app_db.py"
+  ],
+  "room_ai": [
+   "!povu summary/tasks/translate in ERP-made unencrypted rooms, staff members only",
+   "connect_room_ai.py",
+   "test_m54_connect_room_ai.py"
+  ],
+  "campaigns": [
+   "segment campaign sent to partners' CONNECT business rooms (consent + quiet hours)",
+   "crm_pipeline CRM_CONFIG crm.edit_all",
+   "test_m54_connect_offers_db.py, connect/scripts/offers_live_check.py"
+  ],
+  "calls": [
+   "voice/video in every chat they are in (group, encrypted DM), ring/join/decline, mute/camera/screen",
+   "connect_directory.CALL_EVENTS, app Call.tsx",
+   "e2e/calls_app.mjs, e2e/calls_element.mjs"
+  ],
+  "push": [
+   "phone/desktop notifications, call notice when closed, deep link to the room",
+   "connect_push_public.py, app push.ts",
+   "e2e/push.mjs 14/14"
+  ],
+  "media": [
+   "voice notes, files, photos; encrypted in private chats",
+   "app Conversation.tsx",
+   "e2e/media_pwa.mjs, e2e/gate.mjs"
+  ],
+  "offboarding": [
+   "ERP deactivation -> CONNECT deactivated, devices logged out, removed from rooms",
+   "connect_directory.deprovision_pending",
+   "test_m53_connect_deprovision.py"
+  ],
+  "denied_admin": [
+   "no Synapse admin API, public proxy keeps it closed",
+   "proxy Caddyfile, Synapse admin flag",
+   "e2e/gate.mjs"
+  ]
+ },
+ "staff": [
+  {
+   "persona": "owner",
+   "kind": "staff",
+   "perms": 450,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes",
+    "supplier (moderator)"
+   ],
+   "alerts": [
+    "quality",
+    "breakdowns",
+    "new orders",
+    "field summary"
+   ],
+   "room_ai": true,
+   "campaigns": true,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "admin",
+   "kind": "staff",
+   "perms": 109,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [
+    "breakdowns"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "ceo",
+   "kind": "staff",
+   "perms": 101,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes",
+    "supplier (moderator)"
+   ],
+   "alerts": [
+    "quality"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "coo",
+   "kind": "staff",
+   "perms": 137,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes",
+    "supplier (moderator)"
+   ],
+   "alerts": [
+    "quality",
+    "breakdowns"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "cfo",
+   "kind": "staff",
+   "perms": 69,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes",
+    "supplier (moderator)"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "cto",
+   "kind": "staff",
+   "perms": 95,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "cmo",
+   "kind": "staff",
+   "perms": 114,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [
+    "new orders"
+   ],
+   "room_ai": true,
+   "campaigns": true,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "data_manager",
+   "kind": "staff",
+   "perms": 59,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "finance_manager",
+   "kind": "staff",
+   "perms": 20,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "sales_manager",
+   "kind": "staff",
+   "perms": 25,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [
+    "new orders"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [
+    "own_region"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "procurement_officer",
+   "kind": "staff",
+   "perms": 13,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes",
+    "supplier"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "warehouse_operator",
+   "kind": "staff",
+   "perms": 21,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "production_supervisor",
+   "kind": "staff",
+   "perms": 19,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "quality_officer",
+   "kind": "staff",
+   "perms": 15,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [
+    "quality"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "logistics_officer",
+   "kind": "staff",
+   "perms": 12,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "maintenance_technician",
+   "kind": "staff",
+   "perms": 7,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [
+    "breakdowns"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "hr_manager",
+   "kind": "staff",
+   "perms": 17,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "company_admin",
+   "kind": "staff",
+   "perms": 19,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "factory_manager",
+   "kind": "staff",
+   "perms": 33,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "warehouse_manager",
+   "kind": "staff",
+   "perms": 11,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "production_manager",
+   "kind": "staff",
+   "perms": 47,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "quality_manager",
+   "kind": "staff",
+   "perms": 27,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "procurement_manager",
+   "kind": "staff",
+   "perms": 12,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "regional_sales_manager",
+   "kind": "staff",
+   "perms": 15,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_region"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "scoped_finance_manager",
+   "kind": "staff",
+   "perms": 7,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "scoped_hr_manager",
+   "kind": "staff",
+   "perms": 5,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "read_only_auditor",
+   "kind": "staff",
+   "perms": 17,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "shop_floor_operator",
+   "kind": "staff",
+   "perms": 4,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [
+    "own_line",
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "field_auditor",
+   "kind": "staff",
+   "perms": 1,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "field_supervisor",
+   "kind": "staff",
+   "perms": 2,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [
+    "field summary"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "warehouse_picker",
+   "kind": "staff",
+   "perms": 2,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "accountant",
+   "kind": "staff",
+   "perms": 7,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "payroll_officer",
+   "kind": "staff",
+   "perms": 4,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "planner",
+   "kind": "staff",
+   "perms": 15,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [
+    "own_scope"
+   ],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "sales_order_desk",
+   "kind": "staff",
+   "perms": 5,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [
+    "new orders"
+   ],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "marketing_manager",
+   "kind": "staff",
+   "perms": 48,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "field_marketing_agent",
+   "kind": "staff",
+   "perms": 14,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "brand_manager",
+   "kind": "staff",
+   "perms": 29,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "trade_marketing_manager",
+   "kind": "staff",
+   "perms": 25,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "digital_marketing_manager",
+   "kind": "staff",
+   "perms": 23,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "ecommerce_manager",
+   "kind": "staff",
+   "perms": 23,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  },
+  {
+   "persona": "crm_manager",
+   "kind": "staff",
+   "perms": 9,
+   "login": "SSO",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "ERP sales orders",
+   "scope_variants": [],
+   "offboarding": "deactivate ERP user",
+   "denied": "other scopes' rooms, partner assistant chats, admin API"
+  }
+ ],
+ "external": [
+  {
+   "persona": "P01 Sales rep / pre-seller (on foot)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "field app orders",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P02 Moto rider (motorbike sales, M-Pesa STK)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "field app orders",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P03 Van seller (van stock, van sales)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "field app orders",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P04 Delivery driver (my trip, proof of delivery)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes",
+    "delivery trip room"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P05 Fleet driver (fleet register record linked to a driver login)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes",
+    "delivery trip room"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P06 Collector (open balances: cash, M-Pesa, cheque)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P07 Merchandiser (shelf check after check-in)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "field app orders",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P08 POS cashier (till session)",
+   "kind": "field",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P09 Employee self-service (My HR, payslips, leave, business card)",
+   "kind": "ess",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P10 Support admin impersonating another user (audited, time-boxed)",
+   "kind": "special",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P11 SSO user (SAML against the M50 simulator IdP)",
+   "kind": "special",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P12 API client (personal access token) and API portal user",
+   "kind": "special",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P13 MCP server client (AI agent)",
+   "kind": "special",
+   "login": "token (no chat account)",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "no CONNECT account"
+  },
+  {
+   "persona": "P14 Company membership ADMIN (narrows a staff role inside one company)",
+   "kind": "special",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P15 Company membership USER (narrows a staff role inside one company)",
+   "kind": "special",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P16 Company membership VIEWER (narrows a staff role inside one company)",
+   "kind": "special",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P17 Outlook / Gmail CRM add-in user",
+   "kind": "special",
+   "login": "SSO (staff)",
+   "rooms": [
+    "team + customer rooms of held scopes"
+   ],
+   "alerts": [],
+   "room_ai": true,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "-",
+   "offboarding": "deactivate ERP user",
+   "denied": "as staff role"
+  },
+  {
+   "persona": "P18 Portal CUSTOMER account, user role OWNER",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "CONNECT Orders tab",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P19 Portal CUSTOMER account, user role BUYER",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "CONNECT Orders tab",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P20 Portal CUSTOMER account, user role FINANCE",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "pay only",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P21 Portal CUSTOMER account, user role LOGISTICS",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "view only",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P22 Portal CUSTOMER account, user role VIEWER",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "view only",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P23 Portal CUSTOMER account, user role CUSTOM",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "view only",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P24 Portal DISTRIBUTOR account, BUYER (distributor / dealer / retailer ordering)",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "CONNECT Orders tab",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P25 Portal KEY_ACCOUNT account, BUYER (distributor / dealer / retailer ordering)",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "CONNECT Orders tab",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P26 Portal RETAILER account, BUYER (distributor / dealer / retailer ordering)",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "CONNECT Orders tab",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P27 Portal INSTITUTIONAL account, BUYER (distributor / dealer / retailer ordering)",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "CONNECT Orders tab",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P28 Portal MIXED account, BUYER (distributor / dealer / retailer ordering)",
+   "kind": "portal",
+   "login": "phone OTP / portal JWT",
+   "rooms": [
+    "own account business room",
+    "POVU Assistant chat"
+   ],
+   "alerts": [
+    "order/delivery/invoice notices",
+    "offers if opted in"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "CONNECT Orders tab",
+   "offboarding": "deactivate portal user / account -> sessions ended",
+   "denied": "staff rooms, other accounts' rooms, staff directory, room AI, admin API"
+  },
+  {
+   "persona": "P29 Shop sign-up applicant (before approval)",
+   "kind": "portal",
+   "login": "none until approved",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account before approval"
+  },
+  {
+   "persona": "P30 Supplier portal user, role OWNER",
+   "kind": "supplier",
+   "login": "supplier account (@s-)",
+   "rooms": [
+    "own supplier business room"
+   ],
+   "alerts": [
+    "PO notices"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "respond to POs",
+   "offboarding": "deactivate supplier user",
+   "denied": "staff and customer rooms, admin API"
+  },
+  {
+   "persona": "P31 Supplier portal user, role SALES",
+   "kind": "supplier",
+   "login": "supplier account (@s-)",
+   "rooms": [
+    "own supplier business room"
+   ],
+   "alerts": [
+    "PO notices"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "respond to POs",
+   "offboarding": "deactivate supplier user",
+   "denied": "staff and customer rooms, admin API"
+  },
+  {
+   "persona": "P32 Supplier portal user, role LOGISTICS",
+   "kind": "supplier",
+   "login": "supplier account (@s-)",
+   "rooms": [
+    "own supplier business room"
+   ],
+   "alerts": [
+    "PO notices"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "respond to POs",
+   "offboarding": "deactivate supplier user",
+   "denied": "staff and customer rooms, admin API"
+  },
+  {
+   "persona": "P33 Supplier portal user, role FINANCE",
+   "kind": "supplier",
+   "login": "supplier account (@s-)",
+   "rooms": [
+    "own supplier business room"
+   ],
+   "alerts": [
+    "PO notices"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "view",
+   "offboarding": "deactivate supplier user",
+   "denied": "staff and customer rooms, admin API"
+  },
+  {
+   "persona": "P34 Supplier portal user, role QUALITY",
+   "kind": "supplier",
+   "login": "supplier account (@s-)",
+   "rooms": [
+    "own supplier business room"
+   ],
+   "alerts": [
+    "PO notices"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "view",
+   "offboarding": "deactivate supplier user",
+   "denied": "staff and customer rooms, admin API"
+  },
+  {
+   "persona": "P35 Supplier portal user, role VIEWER",
+   "kind": "supplier",
+   "login": "supplier account (@s-)",
+   "rooms": [
+    "own supplier business room"
+   ],
+   "alerts": [
+    "PO notices"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "view",
+   "offboarding": "deactivate supplier user",
+   "denied": "staff and customer rooms, admin API"
+  },
+  {
+   "persona": "P36 Supplier portal user, role CUSTOM",
+   "kind": "supplier",
+   "login": "supplier account (@s-)",
+   "rooms": [
+    "own supplier business room"
+   ],
+   "alerts": [
+    "PO notices"
+   ],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": true,
+   "push": true,
+   "media": true,
+   "orders": "view",
+   "offboarding": "deactivate supplier user",
+   "denied": "staff and customer rooms, admin API"
+  },
+  {
+   "persona": "P37 Website visitor (analytics consent and collection)",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P38 Known web identity (verified portal visitor)",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P39 Website chat visitor",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P40 Lead-form submitter / landing-page visitor",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P41 CMS site reader and members-only member",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P42 Knowledge-base / help-centre reader",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P43 Quote or document link recipient / customer signer",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P44 Deal-plan (mutual action plan) buyer",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P45 Payer (payment link or card checkout)",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P46 NPS / survey respondent",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P47 Meeting invitee / booking-page guest",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P48 E-mail recipient (unsubscribe, preferences, consent confirm, verify e-mail)",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  },
+  {
+   "persona": "P49 Consumer scanning a pack QR code / business-card viewer",
+   "kind": "public",
+   "login": "-",
+   "rooms": [],
+   "alerts": [],
+   "room_ai": false,
+   "campaigns": false,
+   "calls": false,
+   "push": false,
+   "media": false,
+   "orders": "-",
+   "offboarding": "-",
+   "denied": "no CONNECT account (website/QR/links only)"
+  }
+ ]
+}
