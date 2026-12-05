@@ -72,7 +72,7 @@ exact version, adds it to the SBOM outputs above and keeps the upstream licence 
 | `@pdfme/ui` (pdfme) | MIT | M56.S01.T002 template designer | published npm package, pinned | not installed yet |
 | LiveKit Agents (`livekit-agents`) | Apache-2.0 | M56.S06.T001 voice agent worker | published Python package, pinned, own process | not installed yet |
 | PaddleOCR models (ONNX exports) | Apache-2.0 | M56.S03.T001 OCR sidecar | model files with their licence and model card | not installed yet |
-| Uptime Kuma 2 image (`louislam/uptime-kuma`) | MIT | M56.S05.T001 monitoring sidecar | upstream image pinned by digest, no code copied | not installed yet |
+| Uptime Kuma 2 image (`louislam/uptime-kuma`) | MIT | M56.S05.T001 monitoring sidecar | upstream image `louislam/uptime-kuma:2@sha256:d4cc60d8…279e` pinned by digest, no code copied; seed client `uptime-kuma-api` (MIT) operator venv only | compose profile `monitoring` (prod), not started in CI |
 | Noto Sans fonts (`@expo-google-fonts/noto-sans` 0.4.2, Regular + Bold TTF) | OFL-1.1 (package MIT AND OFL-1.1) | M56.S01.T001 PDF glyphs (Turkish/Swahili) | npm package, pinned | installed (sidecar only) |
 | `pdfjs-dist` 4.10.38, `@napi-rs/canvas` 0.1.80, `jsqr` 1.4.0 | Apache-2.0, MIT, Apache-2.0 | M56.S01.T001 sidecar tests only (read PDF text, decode the QR) | devDependencies, not in the image (`npm ci --omit=dev`) | installed (dev) |
 | CampaignCue (instagram-comment-to-dm, Copyright (c) 2026 Anish Raj) | MIT | M56.S04.T001 comment-to-DM (`services/social_automation_service.py`, `tests/test_m56_social_dm_matcher.py`) | keyword matcher, private-reply error map, DM worker state machine, Lua rate limiter and merge tags ported to Python; MIT notice kept in the module docstring; no package installed | ported |

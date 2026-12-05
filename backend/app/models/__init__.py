@@ -995,3 +995,4 @@ __all__ = [
 from app.services import business_events as _business_events  # noqa: E402,F401
 from app.models.document_template import DocumentTemplate  # noqa: F401  (M56.S01.T001)
 from app.models.social_automation import SocialAutomation, SocialDMLog  # noqa: F401,E402  (M56.S04.T001)
+from app.models.ops_heartbeat import OpsJobHeartbeat  # noqa: F401,E402  M56.S05.T001

@@ -1,0 +1,38 @@
+{
+  "_about": "M56.S05.T001 seed monitor list for the Uptime Kuma sidecar (docker-compose.prod.yml profile 'monitoring'). Created by seed_kuma.py. Values written ${LIKE_THIS} are read from the environment at seed time; no secret is stored here.",
+  "ready_components": ["database"],
+  "heartbeat_jobs": [
+    "crm.automation", "crm.workflows", "crm.audience_removals", "crm.sequences", "crm.campaigns", "crm.outbound_mail", "crm.social",
+    "crm.slack", "crm.hub",
+    "hub.reconcile", "hub.daily", "hub.payment_attempts", "hub.agents", "hub.warehouse_exports", "hub.sla", "hub.data_sync",
+    "hub.pos_holds", "hub.social_dm", "hub.textbacks"
+  ],
+  "notifications": [
+    {"name": "CONNECT ops room", "type": "matrix", "homeserverUrl": "${KUMA_MATRIX_HOMESERVER_URL}", "internalRoomId": "${KUMA_MATRIX_ROOM_ID}",
+     "accessToken": "${KUMA_MATRIX_ACCESS_TOKEN}"},
+    {"name": "Ops e-mail", "type": "smtp", "smtpHost": "${KUMA_SMTP_HOST}", "smtpPort": "${KUMA_SMTP_PORT}", "smtpUsername": "${KUMA_SMTP_USER}",
+     "smtpPassword": "${KUMA_SMTP_PASSWORD}", "smtpFrom": "${KUMA_SMTP_FROM}", "smtpTo": "${KUMA_ALERT_EMAIL}"},
+    {"name": "Ops Web Push", "type": "webpush", "optional": true}
+  ],
+  "monitors": [
+    {"name": "ERP API ready", "type": "http", "url": "http://backend:8000/ready", "interval": 60, "maxretries": 2, "accepted_statuscodes": ["200-299"]},
+    {"name": "ERP API health", "type": "keyword", "url": "http://backend:8000/health", "keyword": "\"database\":\"connected\"", "interval": 60, "maxretries": 2},
+    {"name": "ERP metrics", "type": "http", "url": "http://backend:8000/metrics", "headers": {"Authorization": "Bearer ${METRICS_TOKEN}"}, "interval": 300},
+    {"name": "ERP job heartbeats", "type": "json-query", "url": "http://backend:8000/api/v1/ops/job-heartbeats",
+     "headers": {"Authorization": "Bearer ${OPS_HEARTBEAT_TOKEN}"}, "jsonPath": "stale_count", "jsonPathOperator": "==", "expectedValue": "0",
+     "interval": 120, "maxretries": 1, "covers": "every heartbeat_jobs entry: a job with no success for 15 min is listed in $.stale"},
+    {"name": "Web app", "type": "http", "url": "http://frontend:3000/", "interval": 120},
+    {"name": "PostgreSQL", "type": "port", "hostname": "db", "port": 5432, "interval": 60},
+    {"name": "Redis", "type": "port", "hostname": "redis", "port": 6379, "interval": 60},
+    {"name": "PDF renderer (profile documents)", "type": "port", "hostname": "pdf-render", "port": 3000, "interval": 300, "optional": true},
+    {"name": "Public TLS certificate", "type": "http", "url": "${ERP_PUBLIC_URL}/ready", "expiryNotification": true, "interval": 3600},
+    {"name": "SIP trunk OPTIONS", "type": "sip-options", "hostname": "${SIP_TRUNK_HOST}", "port": 5060, "interval": 300, "optional": true,
+     "when": "a SIP trunk is in use (M55)"},
+    {"name": "CONNECT homeserver", "type": "http", "url": "${CONNECT_PUBLIC_URL}/_matrix/client/versions", "interval": 120, "optional": true,
+     "when": "POVU CONNECT (Synapse, M53) is deployed"},
+    {"name": "LiveKit signalling", "type": "http", "url": "${LIVEKIT_PUBLIC_URL}", "interval": 120, "optional": true,
+     "when": "LiveKit (M55) is deployed"}
+  ],
+  "status_page": {"slug": "povu-status", "title": "POVU service status", "show": ["ERP API ready", "Web app", "CONNECT homeserver"],
+                  "note": "optional public page: component names only, no URLs or errors"}
+}

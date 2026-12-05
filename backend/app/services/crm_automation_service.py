@@ -265,12 +265,16 @@ async def run_crm_automation(interval: float = 15.0) -> None:
     async def stage(name: str, fn) -> None:
         """M52.S01.T003: every stage is isolated, so one failing job can no longer starve the ones after it."""
         from app.core.tenant_context import for_each_company   # M52.S01.T017: every stage runs once per active company
+        from app.services.job_heartbeats import beat   # M56.S05.T001 last success per stage for the external monitor
         try:
             await for_each_company(fn)
         except asyncio.CancelledError:
             raise
         except Exception:
             logger.exception("CRM background stage %s failed", name)
+            await beat(f"crm.{name}", ok=False)
+            return
+        await beat(f"crm.{name}")
 
     async def with_db(fn):
         async with AsyncSessionLocal() as db:

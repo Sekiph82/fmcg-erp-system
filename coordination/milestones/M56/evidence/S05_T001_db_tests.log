@@ -1,0 +1,22 @@
+== tests/test_m56_job_heartbeats_db.py
+...                                                                      [100%]
+3 passed in 19.57s
+== tests/test_m56_textback_db.py
+......                                                                   [100%]
+6 passed in 25.11s
+== tests/test_m36_s01_t004_crm_automation_db.py
+.                                                                        [100%]
+1 passed in 6.43s
+== tests/test_m52_s01_t003_job_claims.py
+......                                                                   [100%]
+6 passed in 5.77s
+== tests/test_m52_rf_sv5_sla_escalation_once.py
+.                                                                        [100%]
+1 passed in 5.57s
+== tests/test_m52_s01_t017_tenancy_db.py
+=========================== short test summary info ===========================
+FAILED tests/test_m52_s01_t017_tenancy_db.py::test_migration_from_a_populated_0087_backfills_to_the_default_company_and_loses_nothing
+1 failed, 44 passed in 192.75s (0:03:12)
+DONE
+
+Note: test_migration_from_a_populated_0087_... fails identically before this task (see coordination/milestones/M57/evidence/T012_tests.txt, T016_tests.txt); re-run alone on a fresh DB: the 0088 downgrade no longer refuses. Pre-existing, unrelated to M56.S05.T001.

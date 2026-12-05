@@ -135,6 +135,7 @@ class Settings(BaseSettings):
     GOOGLE_ADS_CONVERSION_ACTION: str = ""            # M47 customers/<id>/conversionActions/<id>
     MAIL_AUTHSERV_ID: str = ""                        # M47: our mail server's Authentication-Results authserv-id
     METRICS_TOKEN: str = ""                           # M47: /metrics needs this bearer token when set; else loopback only
+    OPS_HEARTBEAT_TOKEN: str = ""                     # M56.S05.T001: bearer token of GET /api/v1/ops/job-heartbeats; blank = endpoint off (404)
     MEDIA_MAX_UPLOAD_BYTES: int = 209_715_200        # 200 MiB
     DOCUMENT_CLAMAV_HOST: str = ""
     DOCUMENT_CLAMAV_PORT: int = 3310

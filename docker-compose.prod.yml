@@ -220,6 +220,24 @@ services:
           cpus: "1.0"
           memory: 512M
 
+  # M56.S05.T001 monitoring sidecar (profile "monitoring"): Uptime Kuma 2 (MIT, image only, pinned by digest). Pull-only: it polls the
+  # ERP (/ready, /health, /metrics, /api/v1/ops/job-heartbeats), Postgres, Redis and TLS expiry; the ERP never calls it. The admin UI
+  # listens on the host loopback only (127.0.0.1:3001): reach it through the host reverse proxy with TLS + auth or an SSH tunnel, and
+  # create the Kuma admin account on first start. Monitors: ops/monitoring/monitors.json + seed script; runbook ops/monitoring/RUNBOOK.md.
+  uptime-kuma:
+    image: louislam/uptime-kuma:2@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+
   # M57.S03.T010 backup (profile "backup": docker compose -f docker-compose.prod.yml --profile backup run --rm backup, then
   # ... run --rm backup-seal). Step 1 dumps the database (owner role) and archives the three storage volumes into backup_work;
   # step 2 encrypts the set (AES-256-GCM, BACKUP_ENCRYPTION_KEY) into ./backups/sealed for the off-site copy and deletes the
@@ -266,3 +284,4 @@ volumes:
   ecosystem_artifacts:
   clamav_db:
   backup_work:
+  uptime_kuma_data:

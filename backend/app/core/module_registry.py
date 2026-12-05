@@ -586,6 +586,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="social_tiktok_webhook_public", route_prefix="/public/social/tiktok", import_path="app.api.v1.endpoints.social_tiktok_webhook_public", tags=('marketing',)),  # M48.S01.T005
     EndpointRouteDefinition(key="social_link_public", route_prefix="/public/social/r", import_path="app.api.v1.endpoints.social_link_public", tags=('marketing',)),  # M56.S04.T001
     EndpointRouteDefinition(key="sms_inbound_public", route_prefix="/public/sms/inbound", import_path="app.api.v1.endpoints.sms_inbound_public", tags=('crm',)),  # M56.S04.T002
+    EndpointRouteDefinition(key="ops_heartbeats", route_prefix="/ops", import_path="app.api.v1.endpoints.ops_heartbeats", tags=('admin',)),  # M56.S05.T001
     EndpointRouteDefinition(key="card_payments_public", route_prefix="/public/card-ipn", import_path="app.api.v1.endpoints.card_payments_public", tags=('sales',)),  # M48.S01.T010
     EndpointRouteDefinition(key="esign_connect_public", route_prefix="/public/esign", import_path="app.api.v1.endpoints.esign_connect_public", tags=('esign',)),  # M48.S01.T009
     EndpointRouteDefinition(key="crm_consent_confirm_public", route_prefix="/public/consent-confirm", import_path="app.api.v1.endpoints.crm_consent_confirm_public", tags=('crm',)),  # M48.S01.T022 double opt-in
@@ -845,6 +846,7 @@ PUBLIC_ROUTES: frozenset[tuple[str, str]] = frozenset({
     ("/public/social/meta", "GET"),                      # Meta webhook verify (hub.verify_token) (M44.S01.T008)
     ("/public/social/meta", "POST"),                     # X-Hub-Signature-256 with META_APP_SECRET; fail closed; also Messenger/IG DMs (T013)
     ("/public/social/r/{slug}", "GET"),                  # tracked link of a comment-to-DM reply: counts the click, redirects (M56.S04.T001)
+    ("/ops/job-heartbeats", "GET"),                      # monitoring sidecar: OPS_HEARTBEAT_TOKEN bearer, job names + timestamps only (M56.S05.T001)
     ("/public/sms/inbound/{token}", "POST"),             # carrier reply URL (secret path token): inbound SMS to the inbox, STOP/START (M56.S04.T002)
     ("/public/channels/{key}/messages", "POST"),         # custom channels API: Bearer channel token (M44.S01.T013)
     ("/public/channels/{key}/outbox", "GET"),

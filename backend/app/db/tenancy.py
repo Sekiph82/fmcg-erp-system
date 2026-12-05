@@ -43,6 +43,8 @@ _g("M53.S01.T003 POVU CONNECT team rooms: the connector job reconciles every com
 _g("system: schema version, process-wide configuration and code-owned registries", "alembic_version",
    "integration_connector_registry", "ai_decision_type_registry", "ai_provider_configs", "webhook_event_definitions",
    "webhook_event_definition_versions", "m52_tenancy_log", "m52_resolver_keys")
+_g("M56.S05.T001 job heartbeats: last success time per background job (the job runs for every company; no company data)",
+   "ops_job_heartbeats")
 _g("shared reference data that a group shares: currency codes, units of measure, country tax profiles, Kenyan statutory tables",
    "currencies", "uom_conversions", "country_tax_configs", "ke_nhif_tiers", "ke_shif_tiers", "ke_statutory_rates", "ke_tax_bands")
 

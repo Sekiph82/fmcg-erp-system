@@ -3683,7 +3683,8 @@
   "SMS rejected: {recipient}": "SMS rejected: {recipient}",
   "The SMS was not sent: {e}": "The SMS was not sent: {e}",
   "This number replied STOP: no SMS is sent to it.": "This number replied STOP: no SMS is sent to it.",
-  "Write the custom status text.": "Write the custom status text."
+  "Write the custom status text.": "Write the custom status text.",
+  "Not Found": "Not Found"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7369,7 +7370,8 @@
   "SMS rejected: {recipient}": "SMS imekataliwa: {recipient}",
   "The SMS was not sent: {e}": "SMS haikutumwa: {e}",
   "This number replied STOP: no SMS is sent to it.": "Nambari hii ilijibu STOP: haitumiwi SMS.",
-  "Write the custom status text.": "Andika maandishi ya hali maalum."
+  "Write the custom status text.": "Andika maandishi ya hali maalum.",
+  "Not Found": "Haikupatikana"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11055,6 +11057,7 @@
   "SMS rejected: {recipient}": "SMS reddedildi: {recipient}",
   "The SMS was not sent: {e}": "SMS gönderilmedi: {e}",
   "This number replied STOP: no SMS is sent to it.": "Bu numara STOP yanıtı verdi: ona SMS gönderilmez.",
-  "Write the custom status text.": "Özel durum metnini yazın."
+  "Write the custom status text.": "Özel durum metnini yazın.",
+  "Not Found": "Bulunamadı"
  }
 }

@@ -160,9 +160,14 @@ JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla
 
 async def tick() -> None:
     from app.db.session import AsyncSessionLocal
+    from app.services.job_heartbeats import beat   # M56.S05.T001
     for job in JOBS:
+        name = "hub." + job.__name__.lstrip("_")
         try:
             async with AsyncSessionLocal() as db:
                 await job(db)
         except Exception:
             logger.exception("hub job %s failed", job.__name__)
+            await beat(name, ok=False)
+            continue
+        await beat(name)

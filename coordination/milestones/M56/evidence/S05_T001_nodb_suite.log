@@ -1,0 +1,6 @@
+tests\test_m52_backend_message_catalog.py:25: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+1 failed, 2453 passed, 1069 skipped in 181.27s (0:03:01)
+
+After adding the 'Not Found' catalogue entry (en/sw/tr): tests/test_m52_backend_message_catalog.py 4 passed; tests/test_m56_monitoring_seed.py 4 passed; frontend npm run test:i18n pass 5 fail 0.
