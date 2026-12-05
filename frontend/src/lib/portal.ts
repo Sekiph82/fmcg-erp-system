@@ -209,6 +209,8 @@ export const portalApi = {
     r(ax.post<PortalUser & { activation_link: string }>(`/portal/accounts/${accountId}/users/invite`, data)),
   passwordLink: (userId: string) => r(ax.post<PortalUser & { activation_link: string }>(`/portal/users/${userId}/password-link`)),
   deactivateUser: (userId: string) => r(ax.post<PortalUser>(`/portal/users/${userId}/deactivate`)),
+  changePhone: (userId: string, phone: string, stepUpToken: string) =>
+    r(ax.post<PortalUser>(`/portal/users/${userId}/phone`, { phone }, { headers: { "X-Step-Up-Token": stepUpToken } })),
 
   // Self-service (per account)
   getDashboard: (accountId: string) => r(ax.get<PortalDashboard>(`/portal/accounts/${accountId}/dashboard`)),

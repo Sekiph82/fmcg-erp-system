@@ -1,0 +1,18 @@
+PASS staff signed in with password + TOTP code
+PASS old team message readable
+PASS archive notice shown in the channel
+PASS "Open POVU CONNECT" link points to the CONNECT app (http://localhost:8448)
+PASS no compose box and no + New channel button
+PASS partner has a live CONNECT session before the change
+PASS a wrong 2FA code is refused, number unchanged
+PASS phone changed with the 2FA code (confirmation shown)
+PASS ERP record holds the new number
+PASS partner's old CONNECT session ended (401)
+PASS invitation gives a one-time set-password link
+PASS partner sets the password on the activation page
+PASS the invited partner signs in (200)
+PASS the same link cannot be used again
+PASS shop owner sends the sign-up request
+PASS staff approve the request: customer created, set-password link given
+PASS the approved shop owner sets a password and signs in (200)
+ALL PASS

@@ -16042,7 +16042,11 @@
   "Quiet hours (urgent alerts still arrive)": "Quiet hours (urgent alerts still arrive)",
   "Quiet from": "Quiet from",
   "Quiet until": "Quiet until",
-  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)"
+  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)",
+  "Phone number changed. This person was signed out of POVU CONNECT and signs in again with the new number.": "Phone number changed. This person was signed out of POVU CONNECT and signs in again with the new number.",
+  "New phone number": "New phone number",
+  "Save phone": "Save phone",
+  "Change phone": "Change phone"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32087,7 +32091,11 @@
   "Quiet hours (urgent alerts still arrive)": "Saa za utulivu (arifa za dharura bado zinafika)",
   "Quiet from": "Utulivu kuanzia",
   "Quiet until": "Utulivu hadi",
-  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Pia tuma kwa washirika wa kundi hili kwenye POVU CONNECT (akaunti zilizokubali ofa tu; si kati ya saa 20:00 na 08:00)"
+  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Pia tuma kwa washirika wa kundi hili kwenye POVU CONNECT (akaunti zilizokubali ofa tu; si kati ya saa 20:00 na 08:00)",
+  "Phone number changed. This person was signed out of POVU CONNECT and signs in again with the new number.": "Namba ya simu imebadilishwa. Mtu huyu ametolewa kwenye POVU CONNECT na ataingia tena kwa namba mpya.",
+  "New phone number": "Namba mpya ya simu",
+  "Save phone": "Hifadhi simu",
+  "Change phone": "Badilisha simu"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48132,6 +48140,10 @@
   "Quiet hours (urgent alerts still arrive)": "Sessiz saatler (acil uyarılar yine gelir)",
   "Quiet from": "Sessiz başlangıç",
   "Quiet until": "Sessiz bitiş",
-  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Segmentin POVU CONNECT'teki iş ortaklarına da gönder (yalnızca kampanyaya onay veren hesaplar; 20:00-08:00 arası değil)"
+  "Also post to the segment's partners in POVU CONNECT (only accounts that opted in to offers; not between 20:00 and 08:00)": "Segmentin POVU CONNECT'teki iş ortaklarına da gönder (yalnızca kampanyaya onay veren hesaplar; 20:00-08:00 arası değil)",
+  "Phone number changed. This person was signed out of POVU CONNECT and signs in again with the new number.": "Telefon numarası değişti. Bu kişinin POVU CONNECT oturumu kapatıldı; yeni numarayla tekrar giriş yapar.",
+  "New phone number": "Yeni telefon numarası",
+  "Save phone": "Telefonu kaydet",
+  "Change phone": "Telefonu değiştir"
  }
 }

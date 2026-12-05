@@ -26,6 +26,18 @@ before(async () => {
       return;
     }
 
+    if (request.url === "/api/v1/auth/2fa/step-up") {   // a wrong code for a sensitive action
+      response.writeHead(401, { "content-type": "application/json" });
+      response.end(JSON.stringify({ detail: "Invalid 2FA code" }));
+      return;
+    }
+
+    if (request.url === "/api/v1/portal/users/u1/phone") {   // the action itself without a fresh second factor
+      response.writeHead(401, { "content-type": "application/json" });
+      response.end(JSON.stringify({ detail: { code: "step_up_required", message: "Confirm this action with a second factor." } }));
+      return;
+    }
+
     if (request.url === "/api/v1/auth/2fa/login-verify") {
       response.writeHead(401, { "content-type": "application/json" });
       response.end(JSON.stringify({ detail: "invalid challenge" }));
@@ -64,6 +76,17 @@ test("2FA login challenge failures do not attempt refresh or redirect", async ()
   navigation = [];
 
   await assert.rejects(apiClient.post("/api/v1/auth/2fa/login-verify", {}), (error) => error.response?.status === 401);
+
+  assert.equal(refreshCalls, 0);
+  assert.deepEqual(navigation, []);
+});
+
+test("a wrong step-up code or a missing step-up keeps the session (no refresh, no sign-out)", async () => {
+  refreshCalls = 0;
+  navigation = [];
+
+  await assert.rejects(apiClient.post("/api/v1/auth/2fa/step-up", { code: "000000", action: "x" }), (error) => error.response?.status === 401);
+  await assert.rejects(apiClient.post("/api/v1/portal/users/u1/phone", { phone: "+254711222333" }), (error) => error.response?.status === 401);
 
   assert.equal(refreshCalls, 0);
   assert.deepEqual(navigation, []);

@@ -1,0 +1,12 @@
+PASS password login over the TLS proxy
+PASS open registration refused - status 403
+PASS wrong password refused - status 403
+PASS private room created, not federated
+PASS invitee joined
+PASS message delivered by sync
+PASS read receipt seen by sender - m.read
+PASS outsider cannot read the room - status 403
+PASS outsider cannot post
+PASS outsider cannot join uninvited - status 403
+PASS user directory hides people you share no room with - 0 results
+12/12 checks passed

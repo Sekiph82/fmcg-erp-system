@@ -46,6 +46,7 @@ Stop the stack with `docker compose ... down`. To remove all local data, also de
 - The Synapse admin API returns 404 at the proxy. Use it from inside the container only.
 - Secrets live only in `connect/.local/` (gitignored), created by `scripts/init.sh`: registration secret, macaroon key, form secret, DB password and signing key.
 - The proxy publishes on 127.0.0.1 only. `http://localhost` is a secure context in browsers, so Element's crypto works without a local CA.
+- New devices: the POVU CONNECT app restores encrypted history with the person's key backup (recovery key, Profile tab; `e2e/backup.mjs`). Interactive device verification (emoji/QR cross-signing) is not rebuilt in the app: people who need it (for example security staff) use Element Web (`/element/`) with the same account and verify there. The app does not show a verification badge.
 
 ## Identity provider (connect/idp, local gate)
 

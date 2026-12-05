@@ -56,8 +56,8 @@ export const apiV1Client = axios.create({
   withCredentials: true,
 });
 
-// Credential-checking endpoints: a 401 there means "wrong credentials", not "session expired".
-const AUTH_ENDPOINT = /\/api\/v1\/(?:auth\/(?:login|refresh|2fa\/(?:login-verify|use-recovery-code|resend-otp|required-setup(?:\/verify)?))|ess\/login|portal\/auth\/(?:login|activate)|supplier-portal\/auth\/login)(?:[/?]|$)/;
+// Credential-checking endpoints: a 401 there means "wrong credentials", not "session expired" (2fa/step-up: a wrong code for a sensitive action).
+const AUTH_ENDPOINT = /\/api\/v1\/(?:auth\/(?:login|refresh|2fa\/(?:login-verify|step-up|use-recovery-code|resend-otp|required-setup(?:\/verify)?))|ess\/login|portal\/auth\/(?:login|activate)|supplier-portal\/auth\/login)(?:[/?]|$)/;
 
 function refreshSession(): Promise<void> {
   if (!refreshInFlight) {
@@ -135,7 +135,9 @@ const handleResponseError = async (error: AxiosError) => {
     if (error.response?.status === 401) {
       const original = error.config as RetryableConfig | undefined;
       const requestPath = original?.url ?? "";
-      const isLoginOrRefreshRequest = AUTH_ENDPOINT.test(`${original?.baseURL ?? ""}${requestPath}`);
+      // a sensitive action without a fresh second factor (step_up_required) is not an expired session either
+      const isLoginOrRefreshRequest = AUTH_ENDPOINT.test(`${original?.baseURL ?? ""}${requestPath}`)
+        || (error.response.data as { detail?: { code?: string } } | undefined)?.detail?.code === "step_up_required";
 
       if (original && !original._authRefreshAttempted && !isLoginOrRefreshRequest) {
         original._authRefreshAttempted = true;

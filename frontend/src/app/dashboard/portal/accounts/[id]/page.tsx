@@ -7,6 +7,7 @@ import {
   fmtCurrency, ACCOUNT_TYPE_LABELS, ACCOUNT_STATUS_COLORS, USER_ROLE_LABELS, ORDER_MODE_LABELS,
 } from "@/lib/portal";
 import { AccessLinkNotice } from "@/components/AccessLinkNotice";
+import { stepUp } from "@/lib/twoFactor";
 import { tx } from "@/lib/i18n/core";
 
 type Tab = "overview" | "users" | "orders" | "invoices" | "claims" | "drafts";
@@ -25,6 +26,8 @@ export default function PortalAccountDetailPage() {
   const [inviteSaving, setInviteSaving] = useState(false);
   const [accessLink, setAccessLink] = useState<{ link: string; who: string } | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [phoneEdit, setPhoneEdit] = useState<{ id: string; phone: string; code: string } | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const errText = (e: unknown) => {
     const d = (e as { response?: { data?: { detail?: unknown } } }).response?.data?.detail;
     return typeof d === "string" ? d : tx("Request failed.");
@@ -65,6 +68,17 @@ export default function PortalAccountDetailPage() {
   const handlePasswordLink = async (userId: string) => {
     try { const u = await portalApi.passwordLink(userId); setAccessLink({ link: u.activation_link, who: u.email }); setActionError(null); }
     catch (e) { setActionError(errText(e)); }
+  };
+
+  const handleChangePhone = async () => {   // the partner's CONNECT sign-in number: 2FA code, then their CONNECT devices are signed out
+    if (!phoneEdit) return;
+    try {
+      const token = (await stepUp(phoneEdit.code, "portal_user.change_phone")).stepup_token ?? "";
+      await portalApi.changePhone(phoneEdit.id, phoneEdit.phone, token);
+      setPhoneEdit(null); setActionError(null);
+      setNotice(tx("Phone number changed. This person was signed out of POVU CONNECT and signs in again with the new number."));
+      await load();
+    } catch (e) { setActionError(errText(e)); }
   };
 
   if (loading) return <div className="p-6 text-gray-500">{tx("Loading…")}</div>;
@@ -202,6 +216,18 @@ export default function PortalAccountDetailPage() {
       {tab === "users" && (
         <div className="space-y-3">
           {actionError && <p role="alert" className="rounded-lg p-2 text-sm bg-red-50 border border-red-200 text-red-700">{actionError}</p>}
+          {notice && <p role="status" className="rounded-lg p-2 text-sm bg-green-50 border border-green-200 text-green-700">{notice}</p>}
+          {phoneEdit && (
+            <div className="flex flex-wrap gap-2 items-center rounded-lg border p-2 bg-gray-50">
+              <input aria-label={tx("New phone number")} placeholder={tx("New phone number")} className="border rounded px-2 py-1 text-sm"
+                value={phoneEdit.phone} onChange={e => setPhoneEdit({ ...phoneEdit, phone: e.target.value })} />
+              <input aria-label={tx("2FA code")} placeholder={tx("2FA code")} className="border rounded px-2 py-1 text-sm w-28"
+                value={phoneEdit.code} onChange={e => setPhoneEdit({ ...phoneEdit, code: e.target.value })} />
+              <button disabled={phoneEdit.phone.trim().length < 9 || phoneEdit.code.length < 6} onClick={handleChangePhone}
+                className="px-3 py-1 text-sm bg-blue-600 text-white rounded disabled:opacity-40">{tx("Save phone")}</button>
+              <button onClick={() => setPhoneEdit(null)} className="px-3 py-1 text-sm border rounded">{tx("Cancel")}</button>
+            </div>
+          )}
           {accessLink && <AccessLinkNotice link={accessLink.link} who={accessLink.who} onClose={() => setAccessLink(null)} />}
           <button onClick={() => setShowInvite(true)}
             className="px-3 py-1.5 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700">
@@ -237,6 +263,10 @@ export default function PortalAccountDetailPage() {
                     <td className="px-3 py-2">
                       <button onClick={() => handlePasswordLink(user.id)}
                         className="text-xs text-blue-600 hover:underline mr-3">{user.last_login_at ? tx("Password link") : tx("New invite link")}</button>
+                      {user.is_active && (
+                        <button onClick={() => { setNotice(null); setPhoneEdit({ id: user.id, phone: user.phone ?? "", code: "" }); }}
+                          className="text-xs text-blue-600 hover:underline mr-3">{tx("Change phone")}</button>
+                      )}
                       {user.is_active && (
                         <button onClick={() => handleDeactivateUser(user.id)}
                           className="text-xs text-red-600 hover:underline">{tx("Deactivate")}</button>
