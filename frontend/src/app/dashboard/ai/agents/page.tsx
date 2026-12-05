@@ -46,6 +46,7 @@ export default function AgentsPage() {
   const [gates, setGates] = useState<Gate[]>([]);
   const [usage, setUsage] = useState<Usage | null>(null);
   const [tplName, setTplName] = useState("");
+  const [govEdit, setGovEdit] = useState<Record<string, number>>({});   // limits typed but not saved yet
   const loadCat = useCallback(() => apiClient.get("/api/v1/ai-agents/catalog").then((r) => setCat(r.data)).catch(() => setCat(null)), []);
   const load = useCallback(() => {
     apiClient.get("/api/v1/ai-agents").then((r) => { setList(r.data.agents); setGov(r.data.settings); }).catch((e) => setMsg(err(e)));
@@ -111,7 +112,9 @@ export default function AgentsPage() {
         <summary className="cursor-pointer text-xs font-semibold">{tx("Budgets, reservations and recovery")}</summary>
         <div className="space-y-2 text-xs mt-2">
           <div className="flex flex-wrap gap-2 items-end">{GOV.map((k) => <label key={k}>{k.replaceAll("_", " ")}<input aria-label={k} type="number" min={0} step="any" className="border rounded px-1 block w-28" defaultValue={Number(gov[k] ?? 0)}
-            onBlur={(e) => act(apiClient.put("/api/v1/ai-agents/settings/governance", { [k]: +e.target.value }), tx("Governance setting saved."))} /></label>)}
+            onChange={(e) => setGovEdit({ ...govEdit, [k]: +e.target.value })} /></label>)}
+            <button className="bg-indigo-600 text-white rounded px-2 py-1 disabled:opacity-50" disabled={!Object.keys(govEdit).length}
+              onClick={() => act(apiClient.put("/api/v1/ai-agents/settings/governance", govEdit).then(() => setGovEdit({})), tx("Governance setting saved."))}>{tx("Save limits")}</button>
             <button className="border rounded px-2 py-1" onClick={() => act(apiClient.post("/api/v1/ai-agents/budget/recover"), tx("Recovery ran: expired reservations settled, stuck jobs queued or dead-lettered."))}>{tx("Recover stuck runs")}</button></div>
           <table className="w-full border"><thead><tr className="bg-gray-50 text-left"><th className="p-1">{tx("Scope")}</th><th>{tx("Cap / day")}</th><th>{tx("Reserved")}</th><th>{tx("Spent")}</th><th>{tx("Tokens spent")}</th></tr></thead>
             <tbody>{(usage?.counters ?? []).map((c) => <tr key={c.scope + c.id} className="border-t"><td className="p-1">{c.scope}{c.scope === "COMPANY" ? "" : ` ${c.id.slice(0, 8)}`}</td><td>{c.cap_cost}</td><td>{c.reserved_cost}</td><td>{c.spent_cost}</td><td>{c.spent_tokens}</td></tr>)}

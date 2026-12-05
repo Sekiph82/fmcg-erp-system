@@ -49,7 +49,7 @@ export const voipApi = {
   createCall: (data: object) =>
     apiClient.post<{ id: string; call_ref: string }>(`${BASE}/logs`, data).then(r => r.data),
   clickToCall: (data: { phone_number: string; customer_id?: string | null }) =>
-    apiClient.post<{ id: string; call_ref: string; dial: string; provider: string | null }>(`${BASE}/click-to-call`, data).then(r => r.data),
+    apiClient.post<{ id: string; call_ref: string; dial: string | null; provider: string | null }>(`${BASE}/click-to-call`, data).then(r => r.data),
   updateCall: (id: string, data: object) =>
     apiClient.patch<{ id: string }>(`${BASE}/logs/${id}`, data).then(r => r.data),
 

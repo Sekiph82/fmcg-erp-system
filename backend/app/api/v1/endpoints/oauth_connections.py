@@ -61,11 +61,16 @@ async def start(provider: str, purpose: str, response: Response, db: AsyncSessio
     except oauth.OAuthError as e:
         raise _fail(e) from None
     await db.commit()
-    # review M43 #6: the callback must come back to the browser that started it (no attaching someone else's mailbox)
-    state = parse_qs(urlsplit(url).query)["state"][0]
+    set_bind_cookie(response, url)
+    return {"authorize_url": url}
+
+
+def set_bind_cookie(response: Response, authorize_url: str) -> None:
+    """Review M43 #6: the callback must come back to the browser that started it (no attaching someone else's account).
+    Every route that hands out an authorize URL for the shared callback sets this cookie."""
+    state = parse_qs(urlsplit(authorize_url).query)["state"][0]
     response.set_cookie(BIND_COOKIE, _bind(state), max_age=600, httponly=True, samesite="lax",
                         secure=settings.PUBLIC_API_URL.startswith("https"), path="/api/v1/integrations/oauth")
-    return {"authorize_url": url}
 
 
 @router.get("/callback")

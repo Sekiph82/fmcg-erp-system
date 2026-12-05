@@ -138,7 +138,7 @@ async function channelFor(m, net) {
   const T = (k, v) => m.T(k, v);
   const p = m.page;
   await m.go("/dashboard/crm?tab=social");
-  await m.click(p.getByRole("button", { name: "Channels", exact: true }), "tab Channels");
+  await m.click(p.getByRole("button", { name: "Channels", exact: true }), "tab Channels"); await axeScan(m, "channels-tab");
   const existing = p.locator("li", { hasText: `POVU ${net} (M52 sim)` });
   if (await existing.count()) return false;
   await p.getByLabel(T("Network"), { exact: true }).selectOption(net);
@@ -215,6 +215,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
       const txt = await textOf(c);
       record(id("schedule", "marketer"), e, ok && /#m52-sim|:00/.test(txt) || ok ? "PASS" : "FAIL", ok ? "scheduled time shown on the card" : "no card", { shot, ui_status: txt.slice(0, 120) });
       if (!ok) return;
+      await axeScan(m, "calendar-draft");
       if (net === "tiktok" && /^(video|photo)(_inbox)?$/.test(key)) await tiktokOptions(m, tag);
     } catch (err) { record(id("create_draft", "marketer"), e, "FAIL", String(err.message).slice(0, 200), { clicks: [...m.clicks] }); return; }
     let c = card(m, tag); await c.waitFor({ timeout: 15000 }).catch(() => {});
@@ -223,11 +224,13 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     if (!(await reqBtn.count())) { const probs = await textOf(c); record(id("request_approval", "marketer"), e, "FAIL", "no Request approval button: " + probs.slice(0, 160)); return; }
     await m.click(reqBtn, "Request approval");
     const pend = await waitUntil(async () => (await card(m, tag).getByRole("button", { name: T("Approve"), exact: true }).count()) > 0); c = card(m, tag);
+    if (pend) await axeScan(m, "calendar-pending");
     record(id("request_approval", "marketer"), e, pend ? "PASS" : "FAIL", pend ? "" : "card did not become pending", { clicks: [...m.clicks], shot: await m.shot(`${id("request_approval", "marketer")}-${e}`) });
     // self approval refused
     await m.click(c.getByRole("button", { name: T("Approve"), exact: true }), "Approve (own request)");
     await waitUntil(async () => (await m.status()).length > 0, 6000); const msg = await m.status();
     const refused = /second editor|editör|mhariri/i.test(msg) || msg.includes(T("A second editor must approve."));
+    await axeScan(m, "calendar-self-approval-refused");
     record(id("self_approval_refused", "marketer"), e, refused ? "PASS" : "FAIL", refused ? "" : `message "${msg}"`, { ui_status: msg });
     // second editor approves
     await s.go("/dashboard/crm?tab=social"); await s.click(s.page.getByRole("button", { name: "Calendar", exact: true }), "tab Calendar");
@@ -236,6 +239,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     const appr = await waitUntil(async () => /approved|onaylan|imeidhinishwa/i.test(await textOf(card(s, tag))));
     record(id("approve_by_second_editor", "second_editor"), e, appr ? "PASS" : "FAIL", appr ? "" : "card not approved", { clicks: [...s.clicks], shot: await s.shot(`${id("approve_by_second_editor", "second_editor")}-${e}`) });
     if (!appr) return;
+    await axeScan(s, "calendar-approved");
     // submit (double click: one provider call only)
     await m.go("/dashboard/crm?tab=social"); await m.click(m.page.getByRole("button", { name: "Calendar", exact: true }), "tab Calendar");
     c = card(m, tag); await c.waitFor({ timeout: 15000 }).catch(() => {}); const sub = c.getByRole("button", { name: T("Submit now"), exact: true });
@@ -244,7 +248,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     m.log("double-click Submit now"); await sub.dblclick({ timeout: 15000 }); await m.settle(); await sleep(800);
     c = card(m, tag); const after = await simCalls("social");
     const creates = after.slice(before).filter((x) => /POST|PUT/.test(x.method || x.m || "")).length;
-    const subTxt = await textOf(c);
+    const subTxt = await textOf(c); await axeScan(m, "calendar-submitted");
     record(id("submit", "marketer"), e, /SUBMIT|PROCESS|publish|yay|gönder|imetumwa|submitted|PUBLISHED/i.test(subTxt + (await m.status())) ? "PASS" : "FAIL", "", { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
       requests: { provider_calls_after_double_click: after.length - before, post_or_put_calls: creates } });
     // poll until final
@@ -255,7 +259,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
       if (/Simulated|SIMULATED/.test(t) && /(published|yayınlandı|imechapishwa)/i.test(t)) { final = "PUBLISHED"; if (net === "tiktok") { const ps = await (await m.page.request.get(`${API}/api/v1/social/posts`)).json().catch(() => []); const me = ps.find((p) => (p.text || "").includes(tag)); ttEarly = !(me && (me.provider_status === "PUBLISH_COMPLETE" || me.provider_status === "SEND_TO_USER_INBOX")); ttFinal = me ? me.provider_status : "none"; ttText = t.replace(/\s+/g, " ").slice(0, 200); } break; }
       const rf = c.getByRole("button", { name: T("Refresh status"), exact: true }); if (await rf.count()) await m.click(rf, "Refresh status", { timeout: 4000 }).catch(() => {}); else await sleep(900); await sleep(300);
     }
-    c = card(m, tag); const ft = await textOf(c);
+    c = card(m, tag); const ft = await textOf(c); if (final === "PUBLISHED") await axeScan(m, "calendar-published");
     const live = /\bLIVE\b/.test(ft) || /\bLive\b/.test(ft.replace(/live post/i, ""));
     record(id("poll_confirm", "marketer"), e, final === "PUBLISHED" && !live ? "PASS" : (/SUBMITTED|PROCESSING|submitted|processing/i.test(ft) && net === "tiktok" ? "PASS" : "FAIL"), `final=${final || "none"} seen=${[...seen].join(",")}`,
       { clicks: [...m.clicks], ui_status: ft.slice(0, 200), shot: await m.shot(`${id("poll_confirm", "marketer")}-${e}`) });
@@ -317,6 +321,7 @@ async function socialNetworkOps(browser, m, s, locale, vpName, net, f, tagBase) 
       const relBtn = () => card(m, tag1).getByRole("button", { name: T("Checked: not posted"), exact: true });
       const unknownSafe = !/failed|başarısız|imeshindwa/i.test(t) && (await relBtn().count()) > 0;   // X: an ambiguous provider error is never shown as published; the card asks a person to check the channel
       const failed = /failed|başarısız|imeshindwa/i.test(t) || unknownSafe;
+      if (failed) await axeScan(m, unknownSafe ? "calendar-unknown" : "calendar-failed");
       record(rid("failure_injection_failed"), e, failed ? "PASS" : "FAIL", failed ? "" : "card never showed FAILED: " + t.slice(0, 500), { clicks: [...m.clicks], ui_status: t.slice(0, 200), shot: await m.shot(`${rid("failure_injection_failed")}-${e}`), requests: { sim_calls: (await simCalls("social")).length } });
       if (net === "tiktok") await simCtl2("social", { next_outcome: null }); if (net === "youtube") await simCtl2("social", { yt_outcome: null });
       if (unknownSafe) { m.page.once("dialog", (d) => d.accept()); await m.click(relBtn(), "Checked: not posted"); await waitUntil(async () => (await card(m, tag1).getByRole("button", { name: T("Submit now"), exact: true }).count()) > 0, 8000); }
@@ -335,6 +340,7 @@ async function socialNetworkOps(browser, m, s, locale, vpName, net, f, tagBase) 
     const tag2 = `${tagBase}-${net}-edit`;
     c = await approvedPost(m, s, net, key, fmt, tag2);
     await m.click(c.getByRole("button", { name: T("Edit"), exact: true }), "Edit");
+    await axeScan(m, "calendar-editing");
     await m.page.getByLabel(T("Post text"), { exact: true }).fill(`${tag2} POVU edited text`);
     await m.click(m.page.locator("form button:not([type=button])").last(), "Save changes");
     await waitUntil(async () => /v2/.test(await textOf(card(m, tag2))), 10000); c = card(m, tag2); const t2 = await textOf(c);
@@ -342,7 +348,7 @@ async function socialNetworkOps(browser, m, s, locale, vpName, net, f, tagBase) 
     record(rid("edit_after_approval_new_version"), e, v2 ? "PASS" : "FAIL", v2 ? "" : "after the edit: " + t2.slice(0, 600), { clicks: [...m.clicks], ui_status: t2.slice(0, 200), shot: await m.shot(`${rid("edit_after_approval_new_version")}-${e}`) });
     // ---- cancel
     const cb = c.getByRole("button", { name: T("Cancel"), exact: true });
-    if (await cb.count()) { await m.click(cb, "Cancel"); await waitUntil(async () => /cancelled|iptal|imeghairiwa/i.test(await textOf(card(m, tag2))), 10000); const ct = await textOf(card(m, tag2)); const okc = /cancelled|iptal|imeghairiwa/i.test(ct) || /cancel|iptal|ghairi/i.test(await m.status());
+    if (await cb.count()) { await m.click(cb, "Cancel"); await waitUntil(async () => /cancelled|iptal|imeghairiwa/i.test(await textOf(card(m, tag2))), 10000); const ct = await textOf(card(m, tag2)); const okc = /cancelled|iptal|imeghairiwa/i.test(ct) || /cancel|iptal|ghairi/i.test(await m.status()); if (okc) await axeScan(m, "calendar-cancelled");
       record(rid("cancel"), e, okc ? "PASS" : "FAIL", okc ? "" : ct.slice(0, 160), { clicks: [...m.clicks], ui_status: await m.status() }); }
     else record(rid("cancel"), e, "FAIL", "no Cancel button");
     // ---- double click: the app-side evidence is the number of CLAIMED events (every Submit in this run was double-clicked)
@@ -396,6 +402,7 @@ async function socialCaps(browser, m, locale, vpName, net, scope) {
     await section.waitFor({ timeout: 10000 }).catch(() => {});
     const secText = await textOf(section);
     await axeScan(m, "capabilities-tab");
+    { const at = m.page.getByRole("button", { name: T("Comment-to-DM"), exact: true }); if (await at.count()) { await m.click(at, "tab Comment-to-DM"); await axeScan(m, "automations-tab"); await m.click(m.page.getByRole("button", { name: T("What each network allows"), exact: true }), "back to tab What each network allows"); } }   // calendar sibling tab, axe only
     if (net === "x" || net === "linkedin") { const qm = /Publish quota: at most (\d+) posts per day/i.exec(secText); record(`social.${net}.(network).publish_quota_stated.marketer`, e, qm ? "PASS" : "FAIL", qm ? `capabilities tab states the limit: "${qm[0]}"` : "no 'Publish quota: at most N posts per day' note in the capability table: " + secText.replace(/\s+/g, " ").slice(-300)); }
     // ---- unsupported formats: the option is disabled and carries the official reason; the capability table repeats it
     await m.go("/dashboard/crm?tab=social"); await m.click(m.page.getByRole("button", { name: "Calendar", exact: true }), "tab Calendar");

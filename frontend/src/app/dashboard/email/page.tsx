@@ -246,12 +246,14 @@ export default function EmailPage() {
                     value={compose[field]}
                     onChange={(e) => setCompose((f) => ({ ...f, [field]: e.target.value }))}
                     placeholder={placeholder}
+                    aria-label={label}
                   />
                 </div>
               ))}
               <textarea
                 className="w-full border rounded px-3 py-2 text-sm mt-2 h-48 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-300"
                 placeholder={tx("Write your email…")}
+                aria-label={tx("Message")}
                 value={compose.body}
                 onChange={(e) => setCompose((f) => ({ ...f, body: e.target.value }))}
               />

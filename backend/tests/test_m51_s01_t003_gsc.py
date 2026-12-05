@@ -59,7 +59,10 @@ async def test_not_configured_then_connect_scopes(monkeypatch):
         assert r.status_code == 409 and "NOT_CONFIGURED" in r.text
         setv(monkeypatch, "GOOGLE_OAUTH_CLIENT_ID", "x")
         setv(monkeypatch, "GOOGLE_OAUTH_CLIENT_SECRET", "y")
-        ro = (await c.get(f"{P}/gsc/connect-url")).json()["authorize_url"]
+        r0 = await c.get(f"{P}/gsc/connect-url")
+        ro = r0.json()["authorize_url"]
+        # the shared OAuth callback only accepts the browser that started it: the bind cookie must be set here too
+        assert "oauth_state_bind=" in r0.headers.get("set-cookie", "") and "Path=/api/v1/integrations/oauth" in r0.headers["set-cookie"]
         rw = (await c.get(f"{P}/gsc/connect-url?write=true")).json()["authorize_url"]
         assert "webmasters.readonly" in ro
         assert "readonly" not in rw and "auth%2Fwebmasters" in rw

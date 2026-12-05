@@ -220,7 +220,8 @@ class Run {
   }
   async field(label, within) {
     const sc = within || (await this.scope()); const rx = this.rx(label);
-    for (const mk of [() => sc.getByLabel(rx), () => sc.getByPlaceholder(rx),
+    const exact = new RegExp(String.raw`^\s*(?:${rx.source})\s*[*:]?\s*$`, rx.flags);   // a short label ("To") must not win over a longer one that merely contains it ("Total")
+    for (const mk of [() => sc.getByLabel(exact), () => sc.getByLabel(rx), () => sc.getByPlaceholder(rx),
                       () => sc.locator("label").filter({ hasText: rx }).locator("xpath=descendant::*[self::input or self::select or self::textarea][1]"),
                       () => sc.locator("label").filter({ hasText: rx }).locator("xpath=following::*[self::input or self::select or self::textarea][1]"),
                       () => sc.locator("input, select, textarea").and(sc.locator(`[name*="${esc(this.x(label)).toLowerCase().replace(/[^a-z0-9_]+/g, "")}" i]`))]) {
@@ -291,7 +292,7 @@ class Run {
   respMatches(r, expect) {
     const rq = r.request(), m = rq.method(), u = r.url();
     if (!u.includes("/api/v1/")) return false;
-    if (/\/(auth\/|notifications|web-analytics\/(event|collect)|\/audit(?:[\/?]|$)|unread|presence)/.test(u)) return false;   // "audit" = the audit-log route, not "aeo-audit"
+    if (/\/(auth\/|notifications|web-analytics\/(event(?!-definitions)|collect)|\/audit(?:[\/?]|$)|unread|presence)/.test(u)) return false;   // "audit" = the audit-log route, not "aeo-audit"
     if (!expect) return !["GET", "HEAD", "OPTIONS"].includes(m);
     const mm = /^\(?((?:GET|POST|PUT|PATCH|DELETE)(?:\|(?:GET|POST|PUT|PATCH|DELETE))*)\)?\s+(.*)$/.exec(expect);
     const methods = mm ? mm[1].split("|") : null; const pat = mm ? mm[2] : expect;
@@ -386,7 +387,7 @@ class Run {
         if (!el) throw new Error(`no enabled "${this.x(b)}" button inside ${a}`);
         await this.doClick(el, this.x(b), c || {}); return;
       }
-      case "keep": { const id = this.last?.body?.id; if (!id) throw new Error("keep: the last write returned no id"); this.kept[a] = id; return; }   // {k:name} in later steps
+      case "keep": { const id = this.last?.body?.id ?? this.last?.body?.customer_id ?? this.last?.body?.root_lot_id; if (!id) throw new Error("keep: the last write returned no id"); this.kept[a] = id; return; }   // {k:name} in later steps
       // a record the flow acts on, made through the API (by the setup persona when the actor may not create it): ["apiKeep", name, "POST /url", body]
       case "apiKeep": { const [m, u] = b.split(" "); const j = await this.apiJson(m, u, c); const id = j?.id; if (!id) throw new Error(`apiKeep ${a}: ${b} returned no id`); this.kept[a] = id; this.L(`API ${m} ${this.x(u)} -> id ${id}`); return; }
       // the id of the first listed record whose JSON contains the text: ["apiFind", name, "/url", text]
@@ -441,6 +442,52 @@ class Run {
       case "expectLast": { const t = JSON.stringify(this.last?.body ?? null); if (!t.includes(this.x(a))) throw new Error(`last response lacks ${a}: ${t.slice(0, 160)}`); this.L(`last response has ${a}`); return; }
       case "readback": return void (await this.readback(a));
       case "api": { await this.apiCheck(a, b, c); return; }
+      // provider simulator control (backend phase "web" of m52_walk_sims.py): ["sim", "/_control", {json with {u}}]; b.mail = {provider, subject} delivers an inbound RFC 822 message
+      case "sim": {
+        const body = JSON.parse(this.x(JSON.stringify(b || {})));
+        if (body.mail) { const m = body.mail; delete body.mail; body.deliver = [{ provider: m.provider, raw_b64: Buffer.from(`From: Wanjiru Buyer <buyer-${this.u}@povu-demo.test>\r\nTo: ${m.to}\r\nSubject: ${m.subject}\r\nMessage-ID: <m52-${this.u}-${Date.now()}@povu-demo.test>\r\nDate: ${new Date().toUTCString()}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nPOVU order question ${this.u}\r\n`).toString("base64") }]; }
+        const r = await fetch(SIM_BASE + a, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (!r.ok) throw new Error(`simulator POST ${a} answered ${r.status}`); this.L(`simulator POST ${a} ${Object.keys(body).join(",")}`); return;
+      }
+      // the public site serves a published CMS page: ["publicPage", keptPageId, {contains, html: [texts the raw HTML must hold], path: "/blog"}]
+      case "publicPage": {
+        const pg = await this.apiJson("GET", `/api/v1/cms/pages/${this.kept[a]}`); const sites = await this.apiJson("GET", "/api/v1/cms/sites");
+        const site = (Array.isArray(sites) ? sites : sites?.items || []).find((s) => s.id === pg.site_id); if (!site) throw new Error(`publicPage: no site ${pg.site_id}`);
+        const url = `${this.env.BASE}/site/${site.key}/${pg.locale}${b?.path ?? (pg.live_path || pg.path)}`;
+        const r = await fetch(url); const html = await r.text();   // no session cookie: what an anonymous visitor gets
+        if (r.status !== 200) throw new Error(`public ${url.replace(this.env.BASE, "")} answered ${r.status}`);
+        for (const t of [b?.contains, ...(b?.html || [])].filter(Boolean)) if (!html.includes(this.x(t))) throw new Error(`public ${url.replace(this.env.BASE, "")} lacks ${this.x(t)}`);
+        this.L(`public ${url.replace(this.env.BASE, "")} -> 200, holds ${[b?.contains, ...(b?.html || [])].filter(Boolean).map((t) => this.x(t)).join(" | ")}`); return;
+      }
+      case "simSent": {   // the simulator received an outbound message whose MIME text holds b: ["simSent", "google", "subject"]
+        const j = await (await fetch(`${SIM_BASE}/_control/sent/${a}`)).json(); const all = (j.sent || []).map((x) => Buffer.from(x, "base64").toString("utf8"));
+        if (!all.some((t) => t.includes(this.x(b)))) throw new Error(`the ${a} simulator received ${all.length} message(s), none with "${this.x(b)}"`); this.L(`simulator ${a} received the message "${this.x(b)}"`); return;
+      }
+      // Mailpit received the campaign mail with subject a (waits for the 15 s worker tick): b = {to, contains}; keeps its one-click List-Unsubscribe URL
+      case "mailpit": {
+        let msg = null;
+        for (let i = 0; i < 40 && !msg; i++) {
+          const j = await (await fetch(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`subject:"${this.x(a)}"`)}`)).json().catch(() => ({}));
+          msg = (j.messages || [])[0]; if (!msg) await sleep(3000);
+        }
+        if (!msg) throw new Error(`Mailpit received no mail with subject "${this.x(a)}" within 120 s`);
+        const full = await (await fetch(`${MAILPIT}/api/v1/message/${msg.ID}`)).json(); const h = await (await fetch(`${MAILPIT}/api/v1/message/${msg.ID}/headers`)).json();
+        const to = (full.To || []).map((t) => t.Address).join(","); if (b?.to && to !== this.x(b.to)) throw new Error(`mail went to ${to}, expected ${this.x(b.to)}`);
+        if (b?.contains && !String(full.Text || "").includes(this.x(b.contains))) throw new Error(`mail text lacks "${this.x(b.contains)}"`);
+        if ((h["List-Unsubscribe-Post"] || [])[0] !== "List-Unsubscribe=One-Click") throw new Error("mail has no RFC 8058 List-Unsubscribe-Post header");
+        const lu = ((h["List-Unsubscribe"] || [])[0] || "").replace(/^<|>$/g, ""); if (!lu) throw new Error("mail has no List-Unsubscribe header");
+        this.kept.unsub = lu; this.L(`Mailpit: "${this.x(a)}" to ${to}, List-Unsubscribe one-click header present`); return;
+      }
+      // POST the kept List-Unsubscribe URL with no session (what a mail client does), then GET it: both say unsubscribed
+      case "oneClick": {
+        const url = new URL(this.kept.unsub), api = new URL(this.env.API);
+        if (url.port !== api.port || !["localhost", "127.0.0.1"].includes(url.hostname)) throw new Error(`List-Unsubscribe points to ${url.origin}, not this stack's backend ${api.origin}`);
+        const target = api.origin + url.pathname + url.search;   // same backend; localhost vs 127.0.0.1 only
+        const r = await fetch(target, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "List-Unsubscribe=One-Click" });
+        const t = await r.text(); if (r.status !== 200 || !t.includes('"unsubscribed":true')) throw new Error(`one-click POST answered ${r.status}: ${t.slice(0, 120)}`);
+        const g = await (await fetch(target)).text(); if (!g.includes('"unsubscribed":true')) throw new Error(`unsubscribe check after POST: ${g.slice(0, 120)}`);
+        this.L(`one-click unsubscribe POST ${url.pathname} -> 200, GET reads back unsubscribed`); return;
+      }
       case "soft": { try { await this.step(a); } catch (e) { this.notes.push(`soft step ${a[0]} ${a[1] ?? ""}: ${String(e.message).slice(0, 100)}`); } return; }
       default: throw new Error("unknown step " + name);
     }
@@ -468,7 +515,7 @@ class Run {
     throw new Error(`backend state not found: no GET among [${[...new Set(cands)].join(", ")}] returned 200 containing "${marker}" (last status ${lastStatus})`);
   }
   async apiCheck(method, url, o = {}) {
-    const u = this.x(url); const r = await this.page.request.fetch(this.env.API + u, { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: o.body ? JSON.stringify(o.body) : undefined });
+    const u = this.x(url); const r = await this.page.request.fetch(this.env.API + u, { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: o.body ? JSON.stringify(this.xo(o.body)) : undefined });
     const ex = o.status || 200; const txt = await r.text();
     if (r.status() !== ex) throw new Error(`${method} ${u} answered ${r.status()}, expected ${ex}: ${txt.slice(0, 160)}`);
     if (o.contains !== undefined && !txt.toLowerCase().includes(this.x(o.contains).toLowerCase())) throw new Error(`${method} ${u} body lacks "${this.x(o.contains)}"`);
@@ -478,7 +525,10 @@ class Run {
   }
 }
 
+const SIM_BASE = (process.env.M52_SIM_BASE || "http://127.0.0.1:8765").replace(/\/$/, "");   // m52_walk_sims.py sims
+const MAILPIT = (process.env.M52_MAILPIT || "http://127.0.0.1:48025").replace(/\/$/, "");   // Mailpit HTTP API; the backend's M52_SMTP is its SMTP side
 const FIXTURES = {   // generated on demand under gate/actions/fixtures (synthetic, tiny)
+  "povu-receipt-ocr.png": () => fs.readFileSync(new URL("./fixtures/povu-receipt-ocr.png", import.meta.url)),   // rendered text, read by the real OCR engine (AI-6)
   "povu-receipt.png": () => Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082", "hex"),
 };
 
@@ -528,12 +578,42 @@ flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
 ]);
 
 // 4.2 Sales / communication
-ns("COM-1", "comm", "Two-way mail sync (IMAP/SMTP, Gmail, Graph) against the simulator", "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only.");
+// COM-1 / WA-1 need the backend phase "web" of m52_walk_sims.py (Google OAuth, Gmail, Search Console simulators). Each cell signs in as the
+// same owner, so a connection left by the previous cell is removed first; the simulator then answers with a fresh mailbox address per cell.
+const DROP_CONN = (purpose) => [["soft", ["apiFind", "oc", "/api/v1/integrations/oauth/connections", `"purpose":"${purpose}"`]], ["soft", ["api", "DELETE", "/api/v1/integrations/oauth/connections/{k:oc}", { status: 204 }]]];
+flow("COM-1", "comm", "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail", [
+  ...DROP_CONN("mail"), ["sim", "/_control", { email: { google: "m52-{u}@povu-demo.test" } }],
+  ["goto", "/dashboard/email"], ["click", "Connect"], ["click", "Allow"], ["expectText", "connected", 30000],   // consent on the simulated Google page, back to the ERP
+  ["api", "GET", "/api/v1/integrations/oauth/connections", { contains: "m52-{u}@povu-demo.test" }],
+  ["sim", "/_control", { mail: { provider: "google", to: "m52-{u}@povu-demo.test", subject: "M52 {u} inbound" } }],
+  ["click", "m52-"], ["act", "↻ Sync", { expect: "POST /api/v1/email/sync/" }], ["expectText", "M52 {u} inbound", 30000],
+  ["api", "GET", "/api/v1/email/threads", { contains: "M52 {u} inbound" }],
+  ["click", "Compose"], ["fill", "To", "buyer-{u}@povu-demo.example.com"], ["fill", "Subject", "M52 {u} outbound"], ["fill", "Message", "POVU price list {u}"],
+  ["submit", "Send", { expect: "POST /api/v1/email/send" }], ["simSent", "google", "M52 {u} outbound"],
+]);
 flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", [   // the modal's labels are not bound to its inputs, so fillAll cannot see the required ones: fill them by label
   ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{yr}-03-04T10:00"],
   ["submit", "Schedule Meeting", { expect: "POST /api/v1/meetings" }], ["readback"],
 ]);
 flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/calls"], ["click", "Log Call"], ["fill", "Phone Number", "+254700555123"], ["fill", "Notes", "M52 {u} call summary"], ["check", "The other person agreed to this call being recorded"], ["fill", "How consent was given", "verbal at call start"], ["submit", "Log Call", { expect: "POST /api/v1/" }], ["readback"]]);
+flow("PH-1", "comm", "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider", [
+  ["goto", "/dashboard/calls"], ["fill", "My answering phone", "+254700555777"], ["act", "Save", { expect: "PUT /api/v1/calls/me/phone" }],
+  ["click", "Log Call"], ["fill", "Phone Number", "+254700{yr}1"], ["fill", "Notes", "M52 {u} call target"], ["submit", "Log Call", { expect: "POST /api/v1/calls/logs" }],
+  ["act", "+254700{yr}1", { expect: "POST /api/v1/calls/click-to-call" }], ["expectLast", "\"provider\":\"twilio\""], ["expectLast", "\"dial\":null"],
+  ["api", "GET", "/api/v1/calls/logs?limit=100", { contains: "\"provider\":\"twilio\"" }], ["expectNoText", "Could not start the call"],
+]);
+
+flow("SM-1", "comm", "Sales quota set, then shown against actual and forecast (projected, gap)", [
+  ["goto", "/dashboard/crm/quotas"], ["click", "+ Quota"], ["select", "Scope", "COMPANY"], ["fill", "Scope id", "M52{u}"], ["fill", "Label", "M52 {u} quota"],
+  ["fill", "From", "{yr}-01-01"], ["fill", "To", "{yr}-12-31"], ["select", "Period", "YEAR"], ["select", "Currency", "KES"], ["fill", "Target", "1000000"],
+  ["submit", "Save", { expect: "POST /api/v1/sales-quotas$" }], ["readback", { url: "/api/v1/sales-quotas", contains: "$id" }],
+  ["expectText", "M52 {u} quota"], ["expectText", "Gap to target"],   // the card puts the target next to actual, projected and the gap
+  ["api", "GET", "/api/v1/sales-quotas?commit=0.8", { contains: "\"scope_label\":\"M52 {u} quota\"" }], ["api", "GET", "/api/v1/sales-quotas", { contains: "\"projected\"" }],
+]);
+flow("SM-2", "comm", "Pipeline forecast viewed and a labelled snapshot saved, then read back", [
+  ["goto", "/dashboard/crm/forecast"], ["fill", "Snapshot label", "M52 {u} forecast"],
+  ["submit", "Save snapshot", { expect: "POST /api/v1/crm/forecast/snapshots" }], ["readback", { contains: "M52 {u} forecast" }], ["expectText", "M52 {u} forecast"],
+]);
 
 // 4.3 Sales automation
 flow("SA-1", "auto", "Sequence created, record enrolled, reply stops it", [
@@ -568,12 +648,47 @@ for (const [id, t] of [["AU-1", "Segment with member preview and count"], ["AU-2
 for (const [id, t] of [["SO-1", "Compose, approve, schedule, publish per platform and format"], ["SO-2", "Unsupported cell shows disabled control with reason"], ["SO-3", "Metrics and comments read back, reply"]]) dg(id, "social", t, "social");
 
 // 4.7 Marketing / e-mail / analytics
+flow("WA-1", "mkt", "Search Console: connected by OAuth, property listed, search analytics pulled and stored", [
+  ...DROP_CONN("searchconsole"),
+  ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
+  ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-11-01"], ["fill", "End date", "2026-11-30"],
+  ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics" }], ["expectText", "LOCAL SIMULATOR (not Google data)"], ["expectText", "povu allclean"],
+  ["api", "GET", "/api/v1/seo-pro/gsc/snapshots", { contains: "povu-demo.test" }],
+]);
+flow("WA-2", "mkt", "Website analytics dashboard: period changed, custom event defined and read back, funnel shown", [
+  ["goto", "/dashboard/crm/web-analytics"], ["select", "Period", "7"], ["expectText", "Top pages"], ["api", "GET", "/api/v1/web-analytics/summary?days=7", { contains: "visitors" }],
+  ["fill", "Event name", "m52_{u}_sample"], ["fill", "Event properties", "product:string, cartons:number"],
+  ["submit", "Add event", { expect: "POST /api/v1/web-analytics/event-definitions" }], ["readback", { contains: "m52_{u}_sample" }], ["expectText", "m52_{u}_sample"],
+  ["fill", "Funnel steps", "/,/pricing"], ["click", "Show"], ["api", "GET", "/api/v1/web-analytics/funnel?steps=/,/pricing&days=7", { status: 200 }],
+]);
 flow("MK-1", "mkt", "E-mail campaign draft saved and submitted for approval", [
   ["goto", "/dashboard/crm/email-campaigns"], ["fill", "Campaign name", "M52 {u} spring"], ["fill", "Campaign subject", "POVU spring clean {u}"], ["fill", "Campaign body", "Hello {contact_name}, POVU dish soap is back."],
   ["select", "Segment", "first"], ["select", "Company", "POVU Demo Kenya Ltd"], ["submit", "Save draft", { expect: "POST /api/v1/" }], ["readback"],
   ["clickRow", "{u}", "Request approval", { expect: "POST /api/v1/crm/email-campaigns/.*/approval/request" }], ["expectText", "Sent for approval"], ["readback", { url: "/api/v1/crm/email-campaigns", contains: "PENDING" }],
 ]);
-ns("MK-2", "mkt", "One-click List-Unsubscribe honoured on every channel", "the unsubscribe token is minted per sent mail; it needs MK-1 to send through the Mailpit simulator, which this stack run does not start. Backend test only.");
+// MK-1s / MK-2: the owner builds a one-customer audience (segment, customer with a per-run address, CRM profile, recorded consent),
+// drafts the campaign and asks for approval; the CMO (a second editor) approves and sends; the mail reaches Mailpit (backend M52_SMTP).
+const MK_SETUP = [
+  ["apiFind", "co", "/api/v1/crm/email-campaigns/companies", "POVU"],
+  ["apiKeep", "seg", "POST /api/v1/marketing/segments", { segment_name: "M52 {u} mail test", segment_type: "RETAIL" }],
+  ["apiKeep", "cust", "POST /api/v1/sales/customers/", { code: "M52-MK-{u}", name: "M52 {u} Duka", contact_person: "Amina {u}", email: "mk-{u}@povu-demo.test", company_id: "{k:co}" }],
+  ["apiKeep", "prof", "POST /api/v1/marketing/crm", { customer_id: "{k:cust}", segment_id: "{k:seg}" }],
+  ["api", "POST", "/api/v1/crm/consents", { body: { email: "mk-{u}@povu-demo.test", status: "SUBSCRIBED", consent_text: "M52 synthetic opt-in" }, contains: "SUBSCRIBED" }],
+  ["goto", "/dashboard/crm/email-campaigns"], ["fill", "Campaign name", "M52 {u} send"], ["fill", "Campaign subject", "POVU dish soap {u}"], ["fill", "Campaign body", "Hello {contact_name}, POVU dish soap is back."],
+  ["select", "Segment", "M52 {u} mail test"], ["select", "Company", "first"], ["submit", "Save draft", { expect: "POST /api/v1/crm/email-campaigns" }],
+  ["clickRow", "{u} send", "Request approval", { expect: "POST /api/v1/crm/email-campaigns/.*/approval/request" }],
+];
+const MK_SEND = [
+  ["goto", "/dashboard/crm/email-campaigns"], ["clickRow", "{u} send", "Approve", { expect: "POST /api/v1/crm/email-campaigns/.*/approval/approve" }], ["expectLast", "\"approval_status\":\"APPROVED\""],
+  ["clickRow", "{u} send", "Send now", { expect: "POST /api/v1/crm/email-campaigns/.*/schedule" }], ["expectLast", "\"status\":\"SCHEDULED\""],
+  ["mailpit", "POVU dish soap {u}", { to: "mk-{u}@povu-demo.test", contains: "Hello Amina {u}, POVU dish soap is back." }],
+];
+flow("MK-1s", "mkt", "Second editor approves the campaign, it is sent and the mail arrives (Mailpit)", [
+  ...MK_SEND, ["api", "GET", "/api/v1/crm/email-campaigns", { contains: "M52 {u} send" }],
+], { personas: ["cmo"], setup: MK_SETUP });
+flow("MK-2", "mkt", "One-click List-Unsubscribe from the sent mail is honoured and read back as consent", [
+  ...MK_SEND, ["oneClick"], ["api", "GET", "/api/v1/crm/consents?email=mk-{u}@povu-demo.test", { contains: "\"status\":\"UNSUBSCRIBED\"" }],
+], { personas: ["cmo"], setup: MK_SETUP });
 flow("MK-3", "mkt", "Attribution report reconciles with order totals", [
   ["goto", "/dashboard/crm/attribution"], ["select", "Model", "Linear (equal split)"], ["expectText", "✓ reconciles with order totals"], ["expectNoText", "⚠ does not reconcile"],
 ]);
@@ -600,8 +715,20 @@ for (const [id, t, r] of [["DI-1", "Snowflake writer through SQL API v2", "Snowf
 flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible notice", [
   ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }], ["expectNoText", "Thinking…"], ["expectText", "Mock mode"],
 ], { allow: ["^50[23] POST /api/v1/ai"] });
-flow("AI-2", "ai", "Prospect research cites sources and lists unknowns", [
-  ["goto", "/dashboard/crm/data-hub"], ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri", { expect: "POST /api/v1/customer-data/research/" }], ["expectText", "Sourced values"],
+flow("AI-1p", "ai", "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock", [
+  ["sim", "/llm/_control/reply", { text: "POVU AllClean 1 L led Nairobi sales (M52 {u} provider answer)" }],
+  ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }],
+  ["expectText", "M52 {u} provider answer", 45000], ["expectLast", "M52 {u} provider answer"],
+]);
+flow("AI-2", "ai", "Prospect research cites sources and lists unknowns; the stored research reads back after a reload", [   // own source: one row with city and e-mail only, so channel/segment/size stay unknown
+  ["goto", "/dashboard/crm/data-hub"], ["fill", "Source name", "M52 {u} research list"], ["fill", "Licence note", "Synthetic POVU research list {u}, internal use"],
+  ["fill", "CSV", "company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r{u}@povu-demo.example.com,\n"],
+  ["act", "Import", { expect: "POST /api/v1/customer-data/sources" }], ["readback", { url: "/api/v1/customer-data/sources", contains: "M52 {u} research list" }],
+  ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri", { expect: "POST /api/v1/customer-data/research/" }],
+  ["expectText", "Sourced values"], ["expectText", "M52 {u} research list, row"], ["expectText", "unknown"],
+  ["expectLast", "M52 {u} research list, row 1, column email"], ["expectLast", "\"unknown\":true"],
+  ["goto", "/dashboard/crm/data-hub"], ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri", { expect: "POST /api/v1/customer-data/research/" }],
+  ["expectLast", "r{u}@povu-demo.example.com"],   // the fact stored by the first run is read back from the database, with its citation
 ], { allow: ["^409 POST /api/v1/customer-data/research"] });
 flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, validate, save a new version", [
   ["goto", "/dashboard/ai/agents"], ["act", "Quote Q&A (closing)", { expect: "POST /api/v1/ai-agents$" }], ["readback", { contains: "$id" }], ["expectText", "Agent created as draft v1."],
@@ -615,20 +742,27 @@ flow("AI-4", "ai", "Content studio: generate a draft from a brief with a brand p
   ["submit", "Write draft", { expect: "POST /api/v1/content-studio/drafts" }], ["readback", { contains: "$id" }],
   ["act", "Submit for approval", { expect: "POST /api/v1/content-studio/drafts/.*/submit" }], ["readback", { url: "/api/v1/content-studio/drafts?status=IN_REVIEW", contains: "$id" }],
 ], { persona: "cmo" });
-flow("AI-5", "ai", "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved", [   // the limit saves on blur, so the next click (Recover) carries the PUT; the original default (5) is put back at the end
+flow("AI-5", "ai", "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved", [   // typed limits are kept until the explicit "Save limits"; the original default (5) is put back at the end
   ["goto", "/dashboard/ai/governance"], ["expectText", "AI Agent Governance"],
   ["goto", "/dashboard/ai/agents"], ["click", "Budgets, reservations and recovery"], ["expectText", "Cap / day"], ["expectText", "Spent"], ["fill", "company_cost_per_day", "7.25"],
-  ["act", "Recover stuck runs", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":7.25" }],
-  ["fill", "company_cost_per_day", "5"], ["act", "Recover stuck runs", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":5," }],
+  ["act", "Save limits", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["expectText", "Governance setting saved."], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":7.25" }],
+  ["fill", "company_cost_per_day", "5"], ["act", "Save limits", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":5," }],
 ], { persona: "cto" });
 flow("DE-1", "data", "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied", [   // two rows of one authorized source disagree on the phone: shown as a conflict; a verified field is then refused an overwrite (409)
   ["goto", "/dashboard/crm/data-hub"], ["fill", "Source name", "M52 {u} trade list"], ["fill", "Licence note", "Synthetic POVU test list {u}, internal use"],
-  ["fill", "CSV", "company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a{u}@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b{u}@povu-demo.example.com,+254711000002\n"],
+  ["fill", "CSV", "company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R{u},,,,a{u}@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R{u},,,,b{u}@povu-demo.example.com,+254711000002\n"],
+  ["fill", "Column mapping", "company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone"],   // the page default has no region column
   ["act", "Import", { expect: "POST /api/v1/customer-data/sources" }], ["readback", { url: "/api/v1/customer-data/sources" }],
-  ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri Duka", { expect: "POST /api/v1/customer-data/research/" }], ["expectText", "Sourced values"], ["expectText", "· conflict"],
+  ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri Duka", { expect: "POST /api/v1/customer-data/research/" }], ["keep", "cust"], ["expectText", "Sourced values"], ["expectText", "· conflict"],
+  ["soft", ["act", "unverify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/", timeout: 4000 }]],   // an aborted earlier run can leave the phone verified; "verify" would then match the "unverify" button
+  // make the phone value deterministic (an earlier run may have left the other candidate applied): applying candidate 1 while unverified sets it, through the overwrite confirmation if needed
+  ["soft", ["clickRow", "+254711000001", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }]], ["wait", 2500],
   ["act", "verify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/" }],
-  ["act", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }], ["expectText", "is verified"],
+  ["clickRow", "+254711000002", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }], ["expectText", "is verified"],
   ["act", "unverify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/" }],
+  // a non-conflicting value (both rows agree on the region) is applied; an earlier run's region is replaced through the overwrite confirmation
+  ["clickRow", "M52R{u}", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }], ["wait", 2500], ["expectText", "Applied."],   // the overwrite confirmation sends a second apply request
+  ["api", "POST", "/api/v1/customer-data/research/{k:cust}", { contains: "\"field\":\"region\",\"current\":\"M52R{u}\"" }],   // read back on the customer record
   ["clickRow", "Synthetic POVU test list {u}", "Delete", { expect: "DELETE /api/v1/customer-data/sources/" }],
 ], { persona: "cmo", allow: ["^409 POST /api/v1/customer-data/facts/.*/apply"] });
 flow("CRM-6", "crm", "Prospecting agent: save an ideal-customer profile and run prospecting, ranked results appear", [
@@ -647,7 +781,12 @@ flow("CRM-6r", "crm", "Prospecting agent: a CRM reader without edit rights is re
   ["submit", "Save profile", { expect: "POST /api/v1/prospecting-agent/icps", allowStatus: [403] }],
   ["api", "GET", "/api/v1/prospecting-agent/icps", { absent: "M52 {u} denied profile" }],
 ], { persona: "sales_order_desk", allow: ["^403 POST /api/v1/prospecting-agent/icps"] });
-ns("AI-6", "ai", "Receipt OCR on a local fixture", "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.");
+flow("AI-6", "ai", "Receipt OCR on a local fixture: the real OCR engine reads a synthetic POVU receipt into a draft, a person saves the reviewed values", [   // fixture: gate/actions/fixtures/povu-receipt-ocr.png (rendered text, no real receipt)
+  ["goto", "/dashboard/expenses/receipt-ocr"], ["upload", "povu-receipt-ocr.png"], ["expectText", "POVU Safi Supplies", 90000],
+  ["expectText", "read from the picture"], ["expectText", "Subtotal + VAT = total"],
+  ["act", "Save reviewed values", { expect: "POST /api/v1/receipt-ocr/.*/review" }], ["expectLast", "\"review_status\":\"REVIEWED\""], ["expectLast", "1,160.00"],
+  ["api", "GET", "/api/v1/receipt-ocr/?limit=50", { contains: "POVU Safi Supplies" }],
+]);
 
 // 4.11 CPQ / finance
 flow("FI-1", "fin", "E-signature request created for a quote or contract", [
@@ -662,9 +801,21 @@ flow("CMS-1", "cms", "Page draft saved, then published", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill guide"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
   ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],   // only the editor's action bar: the page list above has buttons whose (untranslated) text says "published" and would be matched by "Publish"
   ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"status\":\"PUBLISHED\"" }],
+  ["publicPage", "pg", { contains: "M52 {u} refill guide" }],   // the public site serves it to an anonymous visitor
 ]);
-flow("CMS-2", "cms", "AEO audit of a page returns JSON-LD checks", [
+flow("CMS-2", "cms", "AEO audit of a page returns its answer-engine checks, read back from the response", [
   ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "Run AEO check", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }], ["expectText", "checks met"],
+  ["expectLast", "\"code\":\"faq_schema\""], ["expectLast", "\"code\":\"language\",\"ok\":true"], ["expectLast", "\"status\":\"NOT_AVAILABLE\""],   // answer-engine visibility is never estimated
+]);
+flow("BL-1", "cms", "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data", [
+  ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill tips"], ["select", "Page kind", "POST"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"],
+  ["expectText", "Slug"], ["fill", "Slug", "m52-post-{u}"], ["fill", "Author", "POVU shop team"], ["fill", "Meta title", "M52 {u} refill tips | POVU"], ["fill", "Meta description", "How POVU shops refill AllClean, note {u}"],
+  ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-post-{u}" }],
+  ["act", "Run AEO check", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }], ["expectLast", "\"code\":\"author\",\"ok\":true"],
+  ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"status\":\"PUBLISHED\"" }],
+  ["publicPage", "pg", { contains: "M52 {u} refill tips", html: ["<title>M52 {u} refill tips | POVU", "How POVU shops refill AllClean, note {u}", "BlogPosting", "POVU shop team"] }],
+  ["publicPage", "pg", { path: "/blog", contains: "M52 {u} refill tips" }],   // listed on the public blog index
 ]);
 
 // 4.13 Manufacturing
@@ -673,7 +824,10 @@ flow("MF-1", "mfg", "Work order created", [
   ["fill", "Scheduled Start *", "{yr}-03-04T08:00"], ["fill", "Scheduled End *", "{yr}-03-04T17:00"],
   ["submit", "Create Order", { expect: "POST /api/v1/production" }], ["readback", { contains: "M52-WO-{u}" }],
 ]);
-flow("MF-2", "mfg", "MRP run produces suggestions", [["goto", "/dashboard/mrp/run"], ["submit", "Run|Start|Calculate", { expect: "POST /api/v1/mrp" }], ["goto", "/dashboard/mrp/suggestions"], ["api", "GET", "/api/v1/mrp/suggestions", { status: 200 }]]);
+flow("MF-2", "mfg", "MRP run completes and its suggestions are listed for that run", [
+  ["goto", "/dashboard/mrp/run"], ["submit", "Run|Start|Calculate", { expect: "POST /api/v1/mrp" }], ["keep", "run"], ["expectLast", "COMPLETED\""],
+  ["goto", "/dashboard/mrp/suggestions"], ["api", "GET", "/api/v1/mrp/suggestions?run_id={k:run}", { contains: "\"run_id\":\"{k:run}\"" }],   // at least one suggestion of THIS run, with its quantity
+]);
 
 // 4.14 Stock / warehouse
 flow("WH-1", "stock", "Stock received by entry, then issued", [
@@ -683,7 +837,11 @@ flow("WH-1", "stock", "Stock received by entry, then issued", [
   ["submit", "Issue Stock", { expect: "POST /api/v1/inventory" }], ["readback", { url: "/api/v1/inventory/movements?limit=200", contains: "$id" }],
 ]);
 flow("WH-2", "stock", "Traceability forward/backward pages answer for a lot", [
-  ["goto", "/dashboard/traceability/search"], ["fillAll", { all: true }], ["press", "Enter"], ["goto", "/dashboard/traceability/forward"], ["goto", "/dashboard/traceability/backward"],
+  ["goto", "/dashboard/traceability/search"], ["fillAll", { all: true }], ["press", "Enter"],
+  ["goto", "/dashboard/traceability/forward"], ["type", "Lot", "M52"], ["pickFirstOption"], ["act", "Forward Trace →", { expect: "GET /api/v1/traceability/forward/" }],
+  ["keep", "lot"], ["expectLast", "\"root_lot_id\":\"{k:lot}\""], ["expectLast", "qty_in_stock"], ["expectText", "Total Affected"],
+  ["goto", "/dashboard/traceability/backward?lot_id={k:lot}"], ["expectText", "Backward Traceability"],
+  ["api", "GET", "/api/v1/traceability/backward/{k:lot}", { contains: "\"root_lot_id\":\"{k:lot}\"" }],   // the same lot traced back: sources, orders, suppliers
 ], { allow: ["^404 GET /api/v1/traceability"] });
 
 // 4.15 Quality
@@ -695,6 +853,7 @@ flow("PR-1", "proc", "PO created and approved", [
   ["submit", "Create PO", { expect: "POST /api/v1/procurement" }], ["readback", { contains: "M52-PO-{u}" }], ["keep", "po"],
   ["openRow", "M52-PO-{u}"], ["act", "Approve", { expect: "(POST|PATCH) /api/v1/procurement" }],
   ["api", "GET", "/api/v1/procurement/po/{k:po}", { contains: "\"status\":\"APPROVED\"" }],
+  ["api", "GET", "/api/v1/procurement/po/{k:po}", { contains: "\"po_no\":\"M52-PO-{u}\"" }], ["api", "GET", "/api/v1/procurement/po/{k:po}", { contains: "\"lines\":[{", absent: "\"approved_by_id\":null" }],   // its lines, and the approval names its approver
 ]);
 
 // 4.17 Logistics / field / distribution (needs the seeded logins and stops)

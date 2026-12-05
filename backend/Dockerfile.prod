@@ -14,6 +14,14 @@ RUN pip install --no-cache-dir --upgrade "pip>=26.2" \
     && pip install --no-cache-dir -r requirements.txt
 # M50.S01.T010: SAML (xmlsec), Parquet (pyarrow) and OCR (rapidocr + onnxruntime) are pip wheels only; fail the build if one does not load
 RUN python -c "import xmlsec, pyarrow, rapidocr, onnxruntime; from onelogin.saml2.auth import OneLogin_Saml2_Auth"
+# M52 R-E21 local speech-to-text, opt-in: docker compose build --build-arg INSTALL_LOCAL_STT=true, then TRANSCRIPTION_PROVIDER=local.
+# Only faster-whisper and its pinned PyAV come from requirements-media.txt (piper stays out). Without it the app uses the OpenAI/HTTP
+# transcription engine when one is configured, else calls show transcription NOT_AVAILABLE (never an invented transcript).
+ARG INSTALL_LOCAL_STT=false
+COPY requirements-media.txt .
+RUN if [ "$INSTALL_LOCAL_STT" = "true" ]; then \
+      grep -E '^(faster-whisper|av)==' requirements-media.txt | xargs pip install --no-cache-dir \
+      && python -c "import faster_whisper, av"; fi
 
 COPY . .
 

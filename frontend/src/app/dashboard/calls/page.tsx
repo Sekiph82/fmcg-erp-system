@@ -75,7 +75,7 @@ export default function CallsPage() {
   const dial = async (c: CallLog) => {
     try {
       const r = await voipApi.clickToCall({ phone_number: c.phone_number, customer_id: c.customer_id ?? null });
-      window.location.href = r.dial;
+      if (r.dial) window.location.href = r.dial;   // null: the voice provider is ringing the rep's phone, then the customer
       await load();
     } catch { setError(tx("Could not start the call")); }
   };

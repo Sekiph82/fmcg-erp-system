@@ -12,7 +12,7 @@ from __future__ import annotations
 import uuid
 from typing import Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -55,12 +55,14 @@ async def gsc_state(db: AsyncSession = Depends(get_db), user=Depends(get_current
 
 
 @router.get("/gsc/connect-url")
-async def gsc_connect(write: bool = False, db: AsyncSession = Depends(get_db), user=Depends(_writer)):
+async def gsc_connect(response: Response, write: bool = False, db: AsyncSession = Depends(get_db), user=Depends(_writer)):
+    from app.api.v1.endpoints.oauth_connections import set_bind_cookie
     try:
         url = await oauth.start(db, user.id, "google", "searchconsole_edit" if write else "searchconsole")
     except oauth.OAuthError as e:
         raise HTTPException(e.status_code, {"code": e.code, "message": str(e)}) from None
     await db.commit()
+    set_bind_cookie(response, url)   # without it the shared callback refuses the return (bad_state)
     return {"authorize_url": url, "scope": "webmasters" if write else "webmasters.readonly"}
 
 

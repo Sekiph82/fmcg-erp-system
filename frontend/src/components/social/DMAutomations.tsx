@@ -47,13 +47,13 @@ export function DMAutomations({ channels }: { channels: Ch[] }) {
 
   return (
     <section className="space-y-3">
-      {!enabled && <p className="text-xs border rounded p-2 bg-amber-50">{tx("Sending is switched off for this installation (Meta app review and activation pending). Matching comments are queued but no message is sent.")}</p>}
+      {!enabled && <p className="text-xs border rounded p-2 bg-amber-50 text-amber-900">{tx("Sending is switched off for this installation (Meta app review and activation pending). Matching comments are queued but no message is sent.")}</p>}
       {ig.filter((c) => c.dm_reauth_required).map((c) => (
-        <p key={c.id} className="text-xs border rounded p-2 bg-red-50 flex items-center gap-2">
+        <p key={c.id} className="text-xs border rounded p-2 bg-red-50 text-red-800 flex items-center gap-2">
           {tx("Instagram token of {name} expired: replies are held until it is renewed.", { name: c.name })}
           <button className="border rounded px-2 py-0.5 bg-white" onClick={() => run(() => apiClient.post(`/api/v1/social/channels/${c.id}/dm-reauthorized`), tx("Held replies will be sent."))}>{tx("Token renewed")}</button>
         </p>))}
-      {msg && <p role="status" className="text-xs border rounded p-2 bg-gray-50">{msg}</p>}
+      {msg && <p role="status" className="text-xs border rounded p-2 bg-gray-50 text-gray-900">{msg}</p>}
 
       <form className="border rounded p-3 bg-white space-y-2" onSubmit={(e) => { e.preventDefault();
         run(() => (editing ? apiClient.put(`/api/v1/social/automations/${editing}`, body()) : apiClient.post("/api/v1/social/automations", body()))

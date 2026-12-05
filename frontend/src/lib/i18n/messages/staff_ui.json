@@ -16245,7 +16245,8 @@
   "Logo image assets (customers/…/assets/…, one per line)": "Logo image assets (customers/…/assets/…, one per line)",
   "Long headlines (1–5, one per line, ≤90 chars)": "Long headlines (1–5, one per line, ≤90 chars)",
   "YouTube video assets (link them under Creative assets first, one per line)": "YouTube video assets (link them under Creative assets first, one per line)",
-  "YouTube video id (11 characters)": "YouTube video id (11 characters)"
+  "YouTube video id (11 characters)": "YouTube video id (11 characters)",
+  "Save limits": "Save limits"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32493,7 +32494,8 @@
   "Logo image assets (customers/…/assets/…, one per line)": "Picha za nembo (customers/…/assets/…, moja kwa kila mstari)",
   "Long headlines (1–5, one per line, ≤90 chars)": "Vichwa virefu (1–5, kimoja kwa kila mstari, herufi ≤90)",
   "YouTube video assets (link them under Creative assets first, one per line)": "Video za YouTube (ziunganishe kwanza chini ya Rasilimali za matangazo, moja kwa kila mstari)",
-  "YouTube video id (11 characters)": "Kitambulisho cha video ya YouTube (herufi 11)"
+  "YouTube video id (11 characters)": "Kitambulisho cha video ya YouTube (herufi 11)",
+  "Save limits": "Hifadhi vikomo"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48741,6 +48743,7 @@
   "Logo image assets (customers/…/assets/…, one per line)": "Logo görsel varlıkları (customers/…/assets/…, her satıra bir tane)",
   "Long headlines (1–5, one per line, ≤90 chars)": "Uzun başlıklar (1–5, her satıra bir tane, ≤90 karakter)",
   "YouTube video assets (link them under Creative assets first, one per line)": "YouTube video varlıkları (önce Kreatif varlıklar altında bağlayın, her satıra bir tane)",
-  "YouTube video id (11 characters)": "YouTube video kimliği (11 karakter)"
+  "YouTube video id (11 characters)": "YouTube video kimliği (11 karakter)",
+  "Save limits": "Limitleri kaydet"
  }
 }

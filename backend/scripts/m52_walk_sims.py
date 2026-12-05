@@ -3,9 +3,11 @@
 
     python backend/scripts/m52_walk_sims.py sims                 provider simulators on 127.0.0.1:8765
     python backend/scripts/m52_walk_sims.py https-media         the same simulators over TLS on :8766 (media files the app downloads); backend needs SSL_CERT_FILE=<cert>
-    python backend/scripts/m52_walk_sims.py backend <phase>      ERP backend on :8262; phase = ads | audience | social
+    python backend/scripts/m52_walk_sims.py backend <phase>      ERP backend on :8262; phase = ads | audience | social | web
+      web: Google/Microsoft OAuth + Gmail/Graph/Calendar (base simulator), Search Console/CrUX (/seo), LLM HTTP (/llm, AI_PROVIDER=anthropic),
+           Twilio voice + OpenAI transcription (/voice2)
 Env: DATABASE_URL (postgresql+asyncpg, disposable DB), M52_BACKEND_PORT (8262), M52_FRONTEND_ORIGIN (http://localhost:3252),
-     M52_SIM_BASE (http://127.0.0.1:8765).
+     M52_SIM_BASE (http://127.0.0.1:8765), M52_SMTP (web phase, optional: host:port of a local Mailpit SMTP side for campaign mail).
 The provider URL settings are shared between simulators (Meta/Google/LinkedIn/TikTok ads vs. audience sync), so the backend is
 restarted per phase, exactly like the M49 gate walk. PROVIDER_EGRESS=local: nothing can reach a real provider.
 """
@@ -35,11 +37,14 @@ if sys.argv[1] == "sims":
     from tests.provider_sim.ads_app import create_ads_app
     from tests.provider_sim.social_app import create_social_app
     from tests.provider_sim.audience_sync_app import create_audience_sync_app
+    from tests.provider_sim.seo_m51_app import create_app as create_seo_app
+    from tests.provider_sim.llm_app import make_app as create_llm_app
+    from tests.provider_sim.voice2_app import create_app as create_voice2_app
     # TikTok PULL_FROM_URL ownership: the simulator verifies this prefix; the walk serves its clip files from the https-media simulator
     from tests.provider_sim import social_app as _sa, social_m49_app as _sm
     _sa.VERIFIED_PREFIX = _sm.VERIFIED = os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/"
     app = create_app()
-    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app())):
+    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app()), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app())):
         app.mount(prefix, prefixed(prefix, sub))
     uvicorn.run(app, host="127.0.0.1", port=int(SIM.rsplit(":", 1)[1]))
     sys.exit()
@@ -94,12 +99,39 @@ elif phase == "social":
     vals.update(social_sim_settings(f"{SIM}/social"), **m49_sim_settings(f"{SIM}/social"),
                 TIKTOK_VERIFIED_URL_PREFIXES=os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/",
                 SOCIAL_PUBLISHING_ENABLED=True, SOCIAL_STATUS_BACKOFF_SECONDS=0.0, SOCIAL_STATUS_POLL_SECONDS=0)
+elif phase == "web":
+    from tests.provider_sim.app import sim_settings as base_sim
+    from tests.provider_sim.seo_m51_app import sim_settings as seo_sim
+    from tests.provider_sim.llm_app import sim_settings as llm_sim
+    from tests.provider_sim.voice2_app import sim_settings as voice2_sim
+    vals.update(base_sim(SIM), **seo_sim(f"{SIM}/seo"), **llm_sim(f"{SIM}/llm"), AI_PROVIDER="anthropic")
+    vals.update({k: v for k, v in voice2_sim(f"{SIM}/voice2").items() if k != "PUBLIC_API_URL"})   # Twilio voice (click-to-call); keeps this backend's own public URL
+    if os.environ.get("M52_SMTP"):   # MK-1/MK-2: campaign mail goes to a local Mailpit (host:port of its SMTP side), no auth, no TLS
+        host, port = os.environ["M52_SMTP"].rsplit(":", 1)
+        vals.update(CRM_OUTBOUND_EMAIL_ENABLED=True, SMTP_HOST=host, SMTP_PORT=int(port), SMTP_USE_TLS=False, SMTP_USERNAME="")
 else:
-    sys.exit("phase must be ads, audience or social")
+    sys.exit("phase must be ads, audience, social or web")
 for k, v in vals.items():
     if k in type(settings).model_fields:
         setattr(settings, k, v)
     else:
         settings.__dict__[k] = v
+if phase == "web":
+    # With several active companies (the persona seed adds two) a company without stored provider keys never inherits the .env keys
+    # (config.py N3), so the simulator keys would be invisible to every persona: give each company's overlay the simulator values.
+    from app.services import provider_credentials as _pc
+    _orig_apply = _pc.apply
+
+    async def _apply_with_sim_keys(db):
+        await _orig_apply(db)
+        from app.core.config import COMPANY_OVERLAYS, CREDENTIAL_ATTRS
+        from app.core.tenant_context import current_company_id
+        from sqlalchemy import text
+        cid = current_company_id.get() or (await db.execute(text("SELECT app_default_company_id()"))).scalar()
+        ov = COMPANY_OVERLAYS.setdefault(cid, {})
+        for k, v in vals.items():
+            if k in CREDENTIAL_ATTRS:
+                ov.setdefault(k, v)
+    _pc.apply = _apply_with_sim_keys
 from app.main import app  # noqa: E402
 uvicorn.run(app, host="127.0.0.1", port=PORT)
