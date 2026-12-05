@@ -207,6 +207,7 @@ async def test_team_rooms_follow_erp_scopes_per_company(connect):
         assert spec["name"].endswith("Depot team") and spec["topic"] == BUSINESS_TOPIC and "m.room.encryption" not in str(spec)
         assert spec["visibility"] == "private" and spec["power_level_content_override"]["invite"] == 100
         assert fake.rooms[ra]["pl"]["users"] == {mx["amina"]: 50}
+        assert fake.rooms[ra]["pl"]["events"]["org.matrix.msc3401.call.member"] == 0   # M55: every member may join a call
 
         async with AsyncSessionLocal() as db:                                   # Baraka leaves the team; Amina is no longer an approver
             for sc in (await db.execute(select(AccessScope).where(AccessScope.scope_id == dept))).scalars():

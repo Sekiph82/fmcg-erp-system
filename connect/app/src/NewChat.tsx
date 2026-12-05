@@ -64,6 +64,10 @@ export default function NewChat({ onOpen, onClose }: { onOpen: (roomId: string) 
   const createGroup = () => run(async () => (await c.createRoom({
     name: name.trim(), preset: sdk.Preset.PrivateChat, invite: picked.map((p) => p.user_id),
     initial_state: privateGroup ? [{ type: "m.room.encryption", state_key: "", content: { algorithm: "m.megolm.v1.aes-sha2" } }] : [],
+    // M55.S01.T001: every member may join a call (MatrixRTC membership); the rest are Synapse's defaults for this preset
+    power_level_content_override: { events: { "m.room.name": 50, "m.room.avatar": 50, "m.room.canonical_alias": 50, "m.room.power_levels": 100,
+      "m.room.history_visibility": 100, "m.room.encryption": 100, "m.room.tombstone": 100, "m.room.server_acl": 100,
+      "org.matrix.msc3401.call.member": 0 } },
   })).room_id);
 
   const person = (p: Person, onClick: () => void, on = false) => (

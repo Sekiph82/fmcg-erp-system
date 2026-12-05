@@ -196,6 +196,7 @@ async def run_connect_deprovision(interval: float = 60) -> None:
 # Rooms are business rooms (not end-to-end encrypted; the company can read and keep them), invite-only, history visible to members only.
 TEAM_SCOPES = ("department", "sales_region", "sales_team", "branch", "warehouse")
 BUSINESS_TOPIC = "POVU business room: the company can read and keep these messages."
+CALL_EVENTS = {"org.matrix.msc3401.call.member": 0}   # M55.S01.T001: every member may join a call (MatrixRTC membership)
 
 
 async def _client(method: str, path: str, body: Optional[dict] = None) -> dict:
@@ -289,7 +290,7 @@ async def _sync_room(db, key, spec, room, me, mxids, n) -> None:
                               {"type": "m.room.guest_access", "state_key": "", "content": {"guest_access": "forbidden"}}],
             # no "users": Synapse ranks the creator (the connector) itself; room version 12 makes the creator all-powerful and refuses it here
             "power_level_content_override": {"invite": 100, "kick": 100, "ban": 100, "redact": 50,
-                                             "state_default": 100, "events_default": 0},
+                                             "state_default": 100, "events_default": 0, "events": CALL_EVENTS},
         }))["room_id"]
         room = ConnectRoom(company_id=key[0], scope_type=key[1], scope_id=key[2], room_id=rid)
         db.add(room)
@@ -306,8 +307,9 @@ async def _sync_room(db, key, spec, room, me, mxids, n) -> None:
         n["removed"] += 1
     pl = await _client("GET", f"/rooms/{rq}/state/m.room.power_levels")
     users = {**{u: p for u, p in pl.get("users", {}).items() if u == me}, **{mx: 50 for mx, mod in want.items() if mod}}
-    if pl.get("users", {}) != users:
-        await _client("PUT", f"/rooms/{rq}/state/m.room.power_levels", {**pl, "users": users})
+    events = {**pl.get("events", {}), **CALL_EVENTS}   # M55.S01.T001: members may join calls (rooms made before calls too)
+    if pl.get("users", {}) != users or pl.get("events", {}) != events:
+        await _client("PUT", f"/rooms/{rq}/state/m.room.power_levels", {**pl, "users": users, "events": events})
         n["power"] += 1
 
 

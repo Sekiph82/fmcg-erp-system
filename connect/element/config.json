@@ -56,17 +56,18 @@
             }
         ],
         "UIFeature.advancedSettings": false,
-        "UIFeature.widgets": false,
+        "UIFeature.widgets": true,
         "UIFeature.urlPreviews": false,
         "UIFeature.allowCreatingPublicRooms": false,
         "UIFeature.allowCreatingPublicSpaces": false,
         "UIFeature.passwordReset": false,
         "UIFeature.deactivate": false,
         "UIFeature.locationSharing": false,
-        "UIFeature.voip": false
+        "UIFeature.voip": true
     },
     "element_call": {
-        "disable": true
+        "use_exclusively": true,
+        "brand": "POVU CONNECT calls"
     },
     "modules": [
         "/povu-modules/banner/index.js"

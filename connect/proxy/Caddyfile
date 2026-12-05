@@ -5,7 +5,7 @@
 
 # Local test origin: loopback only (compose binds 127.0.0.1), and http://localhost is a secure context in browsers, so Element's
 # crypto and service worker work without a local CA. Production puts TLS in front (connect/README.md "Production").
-http://localhost:8448 {
+http://localhost:8448, http://livekit.localhost:8448 {
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
@@ -45,7 +45,14 @@ http://localhost:8448 {
 	handle /.well-known/matrix/client {
 		header Content-Type application/json
 		header Access-Control-Allow-Origin *
-		respond `{"m.homeserver":{"base_url":"http://localhost:8448"}}`
+		respond `{"m.homeserver":{"base_url":"http://localhost:8448"},"org.matrix.msc4143.rtc_foci":[{"type":"livekit","livekit_service_url":"http://localhost:8448/livekit/jwt"}]}`
+	}
+	# Calls (M55.S01.T001): LiveKit token service (checks the caller's Matrix OpenID token) and the SFU's signalling websocket
+	handle_path /livekit/jwt/* {
+		reverse_proxy lk-jwt:8080
+	}
+	handle_path /livekit/sfu/* {
+		reverse_proxy livekit:7880
 	}
 
 	# POVU CONNECT branding (M53.S01.T002): approved Brand Vault files straight from the ERP's public folder, no copies.
@@ -122,3 +129,4 @@ http://localhost:8448 {
 		file_server
 	}
 }
+

@@ -47,6 +47,25 @@
       "release_asset": "banner-v2.2.0.zip",
       "release_asset_sha256": "f46c5ac232385a13a99bd8d016e9f9b65544692294ec4e7b6e135b34e200426e",
       "licence": "AGPL-3.0-only (or Element commercial); used unmodified, fetched by scripts/fetch_sources.sh into .upstream/banner"
+    },
+    "livekit-server": {
+      "role": "Calls (M55.S01.T001): self-hosted SFU for MatrixRTC / Element Call, embedded TURN",
+      "repo": "https://github.com/livekit/livekit",
+      "tag": "v1.13.11",
+      "commit": "385aa40f9292fe1db8caad87301e4b285b7c198a",
+      "image": "livekit/livekit-server:v1.13.11@sha256:25cd902de7cacbd5f1f779f6a6ac1eae20ba8f56b0935934ce6b0ab80d1e3d20",
+      "licence": "Apache-2.0 (image label); used unmodified"
+    },
+    "lk-jwt-service": {
+      "role": "Calls (M55.S01.T001): MatrixRTC authorisation service, swaps a Matrix OpenID token for a LiveKit token",
+      "repo": "https://github.com/element-hq/lk-jwt-service",
+      "tag": "0.10.0",
+      "image": "ghcr.io/element-hq/lk-jwt-service:0.10.0@sha256:b821befeb148929825f1a9059253d9faa0764991f45c07a91db5ad21a81c2dde",
+      "licence": "Element dual licence (AGPL-3.0 or commercial) per upstream repository; used unmodified; check LICENSE at the tag before production"
+    },
+    "element-call": {
+      "role": "Calls UI: the Element Call widget embedded in the pinned Element Web image (/app/widgets/element-call), no separate deployment",
+      "licence": "as element-web"
     }
   },
   "selected_for_later": {

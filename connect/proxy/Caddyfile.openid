@@ -1,0 +1,15 @@
+{
+	admin off
+}
+
+# Calls (M55.S01.T001): the LiveKit token service checks a caller's Matrix OpenID token by looking up this homeserver by its server
+# name (federation discovery: https://<server_name>:8448). This internal-only proxy (Docker network alias, no published port) answers
+# for the server name with the OpenID user-info route and nothing else; Synapse keeps no federation listener. Local certificate;
+# production uses the real server name's certificate and drops LIVEKIT_INSECURE_SKIP_VERIFY_TLS.
+https://connect.povu-demo.test:8448 {
+	tls internal
+	handle /_matrix/federation/v1/openid/userinfo {
+		reverse_proxy synapse:8008
+	}
+	respond 404
+}

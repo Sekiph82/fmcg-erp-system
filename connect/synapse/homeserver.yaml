@@ -16,7 +16,7 @@ listeners:
     tls: false
     x_forwarded: true
     resources:
-      - names: [client]          # no federation listener
+      - names: [client, openid]  # no federation listener; openid = token check for calls (M55)
         compress: false
 
 # No federation, no public room directory, no open registration, no identity server, no telemetry.
@@ -70,3 +70,23 @@ database:
 # connect/idp/connect_oidc.sh). Only the POVU CONNECT app may receive the login token without an extra confirmation page.
 sso:
   client_whitelist: ["http://localhost:8448/"]
+
+# Calls (M55.S01.T001): MatrixRTC / Element Call with the self-hosted LiveKit SFU (docker-compose livekit + lk-jwt services).
+# Room summaries (MSC3266), delayed events so a crashed client leaves the call (MSC4140), state_after in sync (MSC4222), RTC transports
+# (MSC4143). The openid resource lets the LiveKit token service check that a caller really is a user of this server.
+experimental_features:
+  msc3266_enabled: true
+  msc4143_enabled: true
+  msc4222_enabled: true
+max_event_delay_duration: 24h
+rc_message:
+  per_second: 0.5
+  burst_count: 30
+rc_delayed_event_mgmt:
+  per_second: 1
+  burst_count: 20
+# Clients ask this homeserver where calls run (MSC4143 /rtc/transports): the LiveKit token service behind the proxy.
+matrix_rtc:
+  transports:
+    - type: livekit
+      livekit_service_url: http://localhost:8448/livekit/jwt

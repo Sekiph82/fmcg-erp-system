@@ -41,7 +41,7 @@ Stop the stack with `docker compose ... down`. To remove all local data, also de
 
 - No federation listener and an empty federation whitelist. No trusted key servers. New rooms are created non-federating.
 - Registration is off; there is no guest access and no identity server, 3PID lookup or 3PID login.
-- No URL previews, no metrics or stats reporting, and no integration manager. No Element Call or Jitsi until M55.
+- No URL previews, no metrics or stats reporting, and no integration manager. Calls only through the self-hosted Element Call / LiveKit stack (no Jitsi, no external call servers).
 - The user directory only finds people you share a room with. Profiles need authentication and are limited to shared rooms. Login is rate limited.
 - The Synapse admin API returns 404 at the proxy. Use it from inside the container only.
 - Secrets live only in `connect/.local/` (gitignored), created by `scripts/init.sh`: registration secret, macaroon key, form secret, DB password and signing key.
@@ -70,6 +70,27 @@ python -I connect/idp/verify_idp.py connect/.local/idp/.env        # end-to-end 
 - ERP connector (M53.S01.T003): Synapse's own port is published on `127.0.0.1:${CONNECT_ADMIN_PORT:-8449}` only, for the ERP's reconcilers (the public proxy keeps `/_synapse/admin` closed). `bash connect/scripts/connector.sh` creates or re-keys the admin account `povu-erp-connector` and writes `CONNECT_ADMIN_URL`/`CONNECT_ADMIN_TOKEN` to `.local/.env` (not printed); give the ERP the same two values. Live check against a disposable ERP database: `PYTHONPATH=backend DATABASE_URL=... python connect/scripts/erp_live_check.py` with the two values in the environment.
 - ERP chat coexistence: set the ERP's `CONNECT_PUBLIC_URL` (e.g. `http://localhost:8448/`) when CONNECT goes live for a company; the ERP's own team Messages then stay readable and searchable as an archive but take no new messages, and point people to CONNECT. Clear it to go back.
 - start-dev (file database, HTTP) is for this local gate. Production needs a database, TLS hostname, `start` mode and the owner's approval.
+
+## Calls (M55.S01.T001)
+
+Upstream, unmodified: Element Call (the widget inside the pinned Element Web image), LiveKit SFU (`livekit`) with its embedded TURN, and
+Element's LiveKit token service (`lk-jwt`). First run: `bash connect/scripts/init_calls.sh` (adds `LIVEKIT_SECRET` to `.local/.env`), then
+`docker compose ... up -d`.
+
+- Synapse advertises the call service (`matrix_rtc.transports`, MSC4143) and has the MatrixRTC features on (room summary, delayed events,
+  state_after); the `openid` resource lets the token service check that a caller is a user of this server. Still no federation listener.
+- The token service finds the homeserver by its server name; inside the Docker network the internal-only `openid-proxy` answers for
+  `connect.povu-demo.test:8448` with the OpenID user-info route only (local certificate, `LIVEKIT_INSECURE_SKIP_VERIFY_TLS` locally only).
+- Browsers and the token service reach the SFU by one URL, `ws://livekit.localhost:8448/livekit/sfu` (`*.localhost` is loopback in
+  browsers; network alias on the proxy). Media: UDP 50100-50120 and TCP 7881, TURN UDP 3478 (relay 50130-50150), loopback only locally.
+- Rooms: every member may send the MatrixRTC membership (`org.matrix.msc3401.call.member` at power 0) in ERP business rooms (set and
+  back-filled by the room reconciler) and in groups made in the app; direct chats give both people full power already.
+- Known limitation: lk-jwt 0.10.0 runs standalone (not as an application service, which needs a newer Synapse), so it trusts this
+  server's users but cannot check room membership; anyone with an account here could ask for a token to a call room whose Matrix
+  room ID they know. Close it by upgrading Synapse and running lk-jwt as an application service before production.
+- Production: public IP for LiveKit (`use_external_ip`), TURN over TLS on 443 with a real certificate, the real server name's
+  certificate on the OpenID route, `wss://` URLs.
+- Check: `node connect/app/e2e/calls_element.mjs` (two browsers with fake camera/microphone, real Synapse + SFU).
 
 ## Production (not done here; owner approval needed)
 

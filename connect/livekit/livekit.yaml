@@ -1,0 +1,19 @@
+# POVU CONNECT calls (M55.S01.T001): LiveKit SFU, upstream image unmodified. API key/secret come from the environment (LIVEKIT_KEYS,
+# connect/.local/.env via scripts/init_calls.sh). Local test: media on loopback; production: public IP, TURN/TLS on 443 (README "Calls").
+port: 7880
+bind_addresses: ["0.0.0.0"]
+rtc:
+  tcp_port: 7881
+  port_range_start: 50100
+  port_range_end: 50120
+  use_external_ip: false
+  node_ip: 127.0.0.1
+room:
+  auto_create: false          # only the token service creates call rooms
+turn:
+  enabled: true               # embedded TURN (UDP 3478) for networks that block the media ports
+  udp_port: 3478
+  relay_range_start: 50130
+  relay_range_end: 50150
+logging:
+  level: info

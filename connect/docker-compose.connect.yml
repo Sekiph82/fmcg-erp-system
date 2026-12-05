@@ -34,6 +34,40 @@ services:
     volumes: ["./element/config.json:/app/config.json:ro"]
     restart: unless-stopped
 
+  # Calls (M55.S01.T001): upstream LiveKit SFU + Element's LiveKit token service (MatrixRTC authorisation), both unmodified.
+  livekit:
+    image: livekit/livekit-server:v1.13.11@sha256:25cd902de7cacbd5f1f779f6a6ac1eae20ba8f56b0935934ce6b0ab80d1e3d20
+    command: ["--config", "/etc/livekit.yaml"]
+    environment: ["LIVEKIT_KEYS=povu-connect: ${LIVEKIT_SECRET:?run connect/scripts/init_calls.sh}"]
+    volumes: ["./livekit/livekit.yaml:/etc/livekit.yaml:ro"]
+    # media: TCP fallback + UDP range + embedded TURN, loopback only locally (signalling goes through the proxy)
+    ports: ["127.0.0.1:7881:7881", "127.0.0.1:50100-50120:50100-50120/udp", "127.0.0.1:3478:3478/udp", "127.0.0.1:50130-50150:50130-50150/udp"]
+    restart: unless-stopped
+
+  lk-jwt:
+    image: ghcr.io/element-hq/lk-jwt-service:0.10.0@sha256:b821befeb148929825f1a9059253d9faa0764991f45c07a91db5ad21a81c2dde
+    environment:
+      # one name for browsers (*.localhost is loopback) and for this service (network alias on the proxy): SFU behind the proxy
+      LIVEKIT_URL: "ws://livekit.localhost:8448/livekit/sfu"
+      LIVEKIT_KEY: povu-connect
+      LIVEKIT_SECRET: ${LIVEKIT_SECRET:?run connect/scripts/init_calls.sh}
+      LIVEKIT_JWT_BIND: ":8080"
+      LIVEKIT_FULL_ACCESS_HOMESERVERS: connect.povu-demo.test      # only this server's users may start calls
+      LIVEKIT_CS_API_URL_OVERRIDES: "connect.povu-demo.test=http://synapse:8008"
+      # the proxy's internal certificate for the server name (local only; production: real certificate, drop this)
+      LIVEKIT_INSECURE_SKIP_VERIFY_TLS: YES_I_KNOW_WHAT_I_AM_DOING
+    depends_on: [synapse, livekit, openid-proxy]
+    restart: unless-stopped
+
+  openid-proxy:   # internal only: answers the token service's server-name lookup (proxy/Caddyfile.openid)
+    image: caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17
+    volumes: ["./proxy/Caddyfile.openid:/etc/caddy/Caddyfile:ro"]
+    networks:
+      default:
+        aliases: [connect.povu-demo.test]
+    depends_on: [synapse]
+    restart: unless-stopped
+
   proxy:
     image: caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17
     ports: ["127.0.0.1:${CONNECT_PORT:-8448}:8448"]
@@ -46,5 +80,9 @@ services:
               "./i18n:/srv/povu-i18n:ro",                                      # Element Swahili + language list
               "./app/dist:/srv/povu-app:ro"]                                   # POVU CONNECT app (cd app && npm ci && npm run build)
     environment: ["ERP_API_UPSTREAM=${ERP_API_UPSTREAM:-host.docker.internal:8000}"]   # ERP API for partner phone sign-in only
-    depends_on: [synapse, element]
+    depends_on: [synapse, element, livekit, lk-jwt]
+    networks:
+      default:
+        aliases: [livekit.localhost]   # the token service reaches the SFU by the same URL as browsers
+
     restart: unless-stopped
