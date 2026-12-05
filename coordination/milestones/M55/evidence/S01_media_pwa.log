@@ -1,6 +1,6 @@
 PASS two synthetic people in one encrypted direct chat
 PASS voice note arrives as a playable audio message
-PASS voice note decrypted and loadable on the other phone (duration 2.04)
+PASS voice note decrypted and loadable on the other phone (duration 1.98)
 PASS media sent encrypted (server sees only m.room.encrypted)
 PASS file arrives as a download link with its name
 PASS downloaded file has the sent bytes (decrypted)

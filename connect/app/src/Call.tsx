@@ -2,13 +2,13 @@
 // element-call/) runs in this window, hosted through the Matrix widget API (matrix-widget-api, as Element Web does). This file is only the
 // host side: it lets the widget act as the signed-in person in this one room (state/room events, delayed leave events, to-device call
 // keys, OpenID for the LiveKit token service) and feeds it the room's events. Media, encryption and the call UI are Element Call's.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ClientWidgetApi, OpenIDRequestState, Widget, WidgetDriver,
   type Capability, type IOpenIDUpdate, type IRoomEvent, type ISendDelayedEventDetails, type ISendEventDetails, type SimpleObservable,
 } from "matrix-widget-api";
 import { getClient, sdk } from "./matrix";
-import { getLang } from "./i18n";
+import { getLang, t } from "./i18n";
 
 export const CALL_MEMBER = "org.matrix.msc3401.call.member";
 export const RTC_NOTIFY = ["org.matrix.msc4075.rtc.notification", "m.rtc.notification", "org.matrix.msc4075.call.notify", "m.call.notify"];
@@ -94,6 +94,11 @@ export default function Call({ roomId, video, onClose }: { roomId: string; video
   const c = getClient()!;
   const room = c.getRoom(roomId)!;
   const id = useRef(`povu-call-${crypto.randomUUID()}`).current;
+  const [noMedia, setNoMedia] = useState(false);
+  useEffect(() => {   // Element Call joins without media when the browser refuses it, silently: ask once here (same site) and say so
+    navigator.mediaDevices?.getUserMedia({ audio: true, video })
+      .then((s) => s.getTracks().forEach((tr) => tr.stop()), () => setNoMedia(true));
+  }, [video]);
   const url = useRef("");   // fixed at open: a later re-render (call memberships changing) must not reload the call
   if (!url.current) {
     const params = new URLSearchParams({
@@ -140,6 +145,7 @@ export default function Call({ roomId, video, onClose }: { roomId: string; video
   return (
     <div className="call" role="dialog" aria-label={room.name}>
       <iframe ref={frame} src={url.current} title="POVU CONNECT call" allow="camera; microphone; display-capture; autoplay; clipboard-write" />
+      {noMedia && <p className="no-media" role="alert">{t("call.noMedia")}</p>}
     </div>
   );
 }

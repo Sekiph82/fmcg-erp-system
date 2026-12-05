@@ -84,16 +84,19 @@ try {
   await sleep(3000);
 
   const av = (p) => { const t = (p.tracks ?? []).map((x) => x.type); return t.includes("AUDIO") && t.includes("VIDEO"); };
-  let parts = [];
-  for (let i = 0; i < 60; i++) {   // publishing can lag the join by some seconds
-    const rooms = (await lk("ListRooms", {})).rooms ?? [];
-    for (const r of rooms) {
-      const ps = (await lk("ListParticipants", { room: r.name })).participants ?? [];
-      if (ps.length >= 2) parts = ps;
+  const sfu = async () => {   // the call room's participants once both publish audio+video (publishing can lag the join), else the last seen
+    let ps = [];
+    for (let i = 0; i < 60; i++) {
+      for (const r of (await lk("ListRooms", {})).rooms ?? []) {
+        const x = (await lk("ListParticipants", { room: r.name })).participants ?? [];
+        if (x.length >= 2) ps = x;
+      }
+      if (ps.length >= 2 && ps.every(av)) break;
+      await sleep(1000);
     }
-    if (parts.length >= 2 && parts.every(av)) break;
-    await sleep(1000);
-  }
+    return ps;
+  };
+  let parts = await sfu();
   const ids = parts.map((p) => p.identity).join(" ");
   check(`LiveKit SFU: both people in one call (${parts.length})`, parts.length === 2 && ids.includes(a.mx) && ids.includes(b.mx));
   check("each publishes audio and video (fake devices)", parts.length === 2 && parts.every(av));
@@ -102,7 +105,17 @@ try {
   const st = (await api(a.token, "GET", `/_matrix/client/v3/rooms/${encodeURIComponent(room)}/state`)).json;
   const mem = (Array.isArray(st) ? st : []).filter((e) => /call\.member$/.test(e.type) && Object.keys(e.content ?? {}).length);
   check(`MatrixRTC call memberships in the chat (${mem.length})`, mem.length >= 2);
+  check("no blocked-media warning when camera/microphone are allowed",
+    (await pa.getByText("Camera or microphone blocked").count()) + (await pb.getByText("Camera or microphone blocked").count()) === 0);
   if (shots) { await pa.screenshot({ path: `${shots}/S01_app_call_${tag}a.png` }); await pb.screenshot({ path: `${shots}/S01_app_call_${tag}b.png` }); }
+
+  // network drop: the callee's phone loses the network for 10 s; the call comes back by itself (both publishing again)
+  await pb.context().setOffline(true);
+  await sleep(10000);
+  await pb.context().setOffline(false);
+  parts = await sfu();
+  check(`call recovers after a 10 s network drop (${parts.length} in the SFU, audio+video)`, parts.length === 2 && parts.every(av)
+    && (await callFrame(pb).getByRole("button", { name: /leave|end call|hang up/i }).first().isVisible()));
 
   for (const page of [pb, pa]) {
     await callFrame(page).getByRole("button", { name: /leave|end call|hang up/i }).first().click().catch(() => {});
@@ -116,6 +129,21 @@ try {
     if (!left) await sleep(1000);
   }
   check("hang up: nobody left in the SFU room", left);
+
+  // camera/microphone refused (browser without the fake permission UI): the person still joins and is told why nobody sees or hears them
+  const plain = await chromium.launch();
+  try {
+    const ctx = await plain.newContext({ locale: "en-US", viewport: { width: 390, height: 844 }, permissions: [] });
+    await ctx.addInitScript((x) => { localStorage.setItem("povu.connect.session", JSON.stringify({ userId: x.mx, deviceId: x.device, accessToken: x.token }));
+      localStorage.setItem("povu.connect.lang", "en"); }, a);
+    const pc = await ctx.newPage();
+    await pc.goto(`${APP}/?room=${encodeURIComponent(room)}`);
+    await pc.getByRole("button", { name: "Video call" }).click({ timeout: 60000 });
+    check("media refused: call opens and the person is told camera/microphone are blocked",
+      await pc.getByRole("alert").filter({ hasText: "Camera or microphone blocked" }).waitFor({ timeout: 20000 }).then(() => true, () => false));
+    if (shots) await pc.screenshot({ path: `${shots}/S01_app_call_${tag}no_media.png` });
+    await callFrame(pc).getByRole("button", { name: /leave|end call|hang up/i }).first().click({ timeout: 30000 }).catch(() => {});
+  } finally { await plain.close(); }
 } catch (e) {
   console.log("FAIL error", String(e).slice(0, 300));
   if (shots) for (const [i, ctx] of browser.contexts().entries()) for (const pg of ctx.pages()) await pg.screenshot({ path: `${shots}/S01_app_call_fail_${i}.png` }).catch(() => {});
