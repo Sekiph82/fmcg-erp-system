@@ -5,6 +5,8 @@
 // DISPOSABLE database behind the CONNECT proxy. Prints no secret.
 // CHAIN_DESKTOP=1 runs at desktop size (1366x900) instead of phone size.
 // CHAIN_STAFF_UI=<ERP web app origin> makes the dispatcher confirm, allocate and create the shipment on the real ERP screens.
+// CHAIN_FROM_CHAT=1 starts from the chat: the partner asks the POVU Assistant (ERP worker) for the order, opens the draft link it answers
+// with, and places the order from that cart.
 // Usage: node connect/app/e2e/chain.mjs <portal user hex> <fixture suffix> <other partner hex> [evidence dir]   (CHAIN_SECRETS = fixture file)
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
 import { spawnSync } from "node:child_process";
@@ -74,16 +76,35 @@ try {
   const ctx = await browser.newContext({ locale: "en-US", viewport: env.CHAIN_DESKTOP ? { width: 1366, height: 900 } : { width: 390, height: 844 } });   // phone by default, CHAIN_DESKTOP=1 for desktop
   await ctx.addInitScript((x) => { localStorage.setItem("povu.connect.session", x); localStorage.setItem("povu.connect.lang", "en"); }, JSON.stringify(me));
   page = await ctx.newPage();
-  const shot = async (stage) => { if (shots) await page.screenshot({ path: `${shots}/S02_gate_chain_${secrets.account === "CUSTOMER" ? "" : secrets.account.toLowerCase() + "_"}${env.CHAIN_DESKTOP ? "desktop_" : ""}${stage}.png` }); };
+  const shot = async (stage) => { if (shots) await page.screenshot({ path: `${shots}/S02_gate_chain_${secrets.account === "CUSTOMER" ? "" : secrets.account.toLowerCase() + "_"}${env.CHAIN_DESKTOP ? "desktop_" : ""}${env.CHAIN_FROM_CHAT ? "chat_" : ""}${stage}.png` }); };
   const step = () => page.locator('.stages li[aria-current="step"]').textContent();
 
-  // a) partner orders in the app
-  await page.goto(APP + "/");
-  await page.getByRole("button", { name: "Orders" }).click();
-  await page.getByRole("button", { name: "New order" }).click();
-  await page.getByRole("searchbox", { name: "Search products" }).fill(sfx);
-  await page.getByText("POVU Safi dish liquid 500 ml").waitFor();
-  await page.getByLabel("Quantity").first().fill("12");
+  // a) partner orders in the app (CHAIN_FROM_CHAT: from the assistant's draft link)
+  if (env.CHAIN_FROM_CHAT) {
+    const ar = await api(tok, "POST", "/erp-api/api/v1/portal-self/assistant", {}, APP);
+    check("POVU Assistant chat opened by the ERP", ar.status === 200 && ar.json.room_id);
+    const aroom = ar.json.room_id;
+    rooms.push(aroom);
+    await api(tok, "POST", `/_matrix/client/v3/join/${encodeURIComponent(aroom)}`, {});
+    await api(tok, "PUT", `/_matrix/client/v3/rooms/${encodeURIComponent(aroom)}/send/m.room.message/chain${Date.now()}`,
+      { msgtype: "m.text", body: `Nataka oda: 12 x POVU-SAFI-500-${sfx}` });
+    let link;
+    for (let i = 0; i < 45 && !link; i++) {   // the assistant worker answers from its own /sync loop
+      const msgs = await api(tok, "GET", `/_matrix/client/v3/rooms/${encodeURIComponent(aroom)}/messages?dir=b&limit=10`);
+      const body = (msgs.json.chunk ?? []).map((e) => e.content?.body ?? "").find((b) => b.includes("?cart="));
+      link = body?.match(/https?:\/\/\S+\?cart=\S+/)?.[0];
+      if (!link) await sleep(1000);
+    }
+    check("assistant answered with a draft link priced by the ERP", !!link && link.startsWith(APP));
+    await page.goto(link ?? APP + "/");
+  } else {
+    await page.goto(APP + "/");
+    await page.getByRole("button", { name: "Orders" }).click();
+    await page.getByRole("button", { name: "New order" }).click();
+    await page.getByRole("searchbox", { name: "Search products" }).fill(sfx);
+    await page.getByText("POVU Safi dish liquid 500 ml").waitFor();
+    await page.getByLabel("Quantity").first().fill("12");
+  }
   await page.getByRole("heading", { name: "Cart (1)" }).waitFor();
   await page.getByRole("button", { name: "Review order" }).click();
   await page.getByRole("heading", { name: "Check your order" }).waitFor();

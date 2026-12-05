@@ -1,0 +1,8 @@
+PASS ERP made each shop's business room
+PASS partner opted in in the assistant chat (account consent on, reply in the chat)
+PASS offer posted to the shop's business room, read with the partner's own token, opt-out line included
+PASS shop of another segment gets nothing
+PASS partner opted out in the assistant chat
+PASS after opting out the next campaign is not posted
+PASS outbox: first offer sent, second no_consent (['sent', 'no_consent'])
+ALL PASS

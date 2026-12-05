@@ -78,3 +78,15 @@ Earlier task evidence reused by the gate: `T001_*` (notices, phone push), `T002_
 tenancy re-keying of `uq_sip_revision_no`. Fixed by migration `20261231_0127` (+ model `index=True`); the file passes on the updated
 template. Files touched by the later review fixes (`test_m37_s03_t001_web_push_db.py`, `test_m39_invoicing_db.py`) and the CRM chat /
 ticket files / tenancy files touched by the assistant work were rerun on the final code (see TASKS.md M54.S01.T003 step 3).
+
+## 7. Follow-up 2026-12-05 — section 5 gaps closed (verdict: every feasible cell PASS; gate stays open only for owner-blocked cells)
+
+| Gap (section 5) | Now | Evidence |
+|---|---|---|
+| Approver | M41 discount approval reaches the approver (not the rep) in CONNECT, rep cannot decide, approval notice back to the rep | `backend/tests/test_m54_connect_approver_db.py` (TASKS M54.S02.T001 step 9) |
+| Supplier account | phone sign-in `@s-<id>`, supplier business room with procurement staff, PO notices, suspension offboarding; live 9/9 on the real Synapse | `S02_supplier_live.txt` (steps 10-12) |
+| Quality / batch / maintenance | QC fail, lot hold/quarantine/reject, active recall -> quality approvers; new breakdown -> maintenance editors; bell + push + CONNECT | `backend/tests/test_m54_ops_alerts_db.py` (step 13) |
+| Chat -> order draft by the AI | `CHAIN_FROM_CHAT=1`: the partner writes "Nataka oda: 12 x <SKU>" to the POVU Assistant (ERP worker), opens the draft link it answers with, places the order from that cart, then the whole chain (confirm ... invoice, DB checks) 47/47 PASS | `S02_gate_chain_chat_e2e.log`, `S02_gate_chain_chat_*.png` |
+| Marketing segmentation / consent / opt-out | live on the real Synapse: opt-in in the assistant chat (worker answers), segment campaign expanded by the ERP posted to the shop's business room with the opt-out line, other segment nothing, opt-out -> next campaign `no_consent`; 7/7 PASS (quiet hours switched off for the live run, covered by `test_m54_connect_offers_db.py`) | `S02_offers_live.txt` |
+
+Still BLOCKED on owner decisions: DEALER account type (M54.S01.T002) and a live driver map (M54.S01.T004). M54.S02.T001 is not marked [x].
