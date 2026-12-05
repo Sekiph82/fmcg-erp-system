@@ -427,7 +427,7 @@ _PDF_FALLBACK = str.maketrans({"ı": "i", "İ": "I", "ğ": "g", "Ğ": "G", "ş":
 def _pdf_text(s: str) -> str:
     """Text the built-in Helvetica (WinAnsi) can show. A letter it lacks becomes its base letter (the Turkish letters above,
     other accented letters through Unicode decomposition) instead of "?"; only what still cannot be shown becomes "?".
-    ponytail: no embedded font, so those letters lose their marks in the snapshot; embed a TrueType font if exact glyphs are required."""
+    Used for Helvetica-only text and for the rare character the embedded Noto Sans lacks."""
     import unicodedata
     out = []
     for ch in s.translate(_PDF_FALLBACK):
@@ -444,24 +444,111 @@ def _pdf_text(s: str) -> str:
     return "".join(out)
 
 
+_FONT = __import__("pathlib").Path(__file__).resolve().parent.parent / "assets" / "fonts" / "NotoSans-Regular.ttf"   # SIL OFL 1.1
+
+
+def _ttf():
+    """The few TrueType tables an embedded CID font needs (no font library): units per em, bounding box, ascent/descent,
+    advance widths, and the Unicode (3,1) format-4 cmap as a code point -> glyph id function."""
+    import struct
+    global _TTF
+    if "_TTF" in globals():
+        return _TTF
+    data = _FONT.read_bytes()
+    u16 = lambda o: struct.unpack(">H", data[o:o + 2])[0]                                 # noqa: E731
+    tabs = {data[12 + 16 * i:16 + 16 * i].decode("latin-1"): struct.unpack(">I", data[20 + 16 * i:24 + 16 * i])[0]
+            for i in range(u16(4))}
+    head, hhea, hmtx, cmap = tabs["head"], tabs["hhea"], tabs["hmtx"], tabs["cmap"]
+    upm = u16(head + 18)
+    bbox = struct.unpack(">hhhh", data[head + 36:head + 44])
+    asc, desc = struct.unpack(">hh", data[hhea + 4:hhea + 8])
+    adv = [u16(hmtx + 4 * i) for i in range(u16(hhea + 34))]
+    sub = next(cmap + struct.unpack(">I", data[cmap + 8 + 8 * i:cmap + 12 + 8 * i])[0] for i in range(u16(cmap + 2))
+               if (u16(cmap + 4 + 8 * i), u16(cmap + 6 + 8 * i)) == (3, 1))
+    assert u16(sub) == 4, "NotoSans (3,1) cmap must be format 4"
+    n2 = u16(sub + 6)
+    n = n2 // 2
+    ends = struct.unpack(f">{n}H", data[sub + 14:sub + 14 + n2])
+    starts = struct.unpack(f">{n}H", data[sub + 16 + n2:sub + 16 + 2 * n2])
+    deltas = struct.unpack(f">{n}h", data[sub + 16 + 2 * n2:sub + 16 + 3 * n2])
+    ro_at = sub + 16 + 3 * n2
+    ros = struct.unpack(f">{n}H", data[ro_at:ro_at + n2])
+
+    def gid(cp: int) -> int:
+        for k in range(n):
+            if cp <= ends[k]:
+                if cp < starts[k]:
+                    return 0
+                if ros[k] == 0:
+                    return (cp + deltas[k]) & 0xFFFF
+                g = u16(ro_at + 2 * k + ros[k] + 2 * (cp - starts[k]))
+                return (g + deltas[k]) & 0xFFFF if g else 0
+        return 0
+
+    sc = lambda v: round(v * 1000 / upm)                                                   # noqa: E731
+    _TTF = {"data": data, "gid": gid, "width": lambda g: sc(adv[min(g, len(adv) - 1)]), "bbox": [sc(v) for v in bbox],
+            "ascent": sc(asc), "descent": sc(desc)}
+    return _TTF
+
+
 def _pdf(lines: list[str]) -> bytes:
-    """Deterministic plain-text PDF (Helvetica with WinAnsi encoding, A4), 50 lines per page."""
-    def esc(s: str) -> str:
-        return _pdf_text(s).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+    """Deterministic plain-text PDF (A4, 50 lines per page). Text that WinAnsi can show uses the built-in Helvetica; text with
+    a letter it lacks (Turkish ş ğ ı İ, other scripts) embeds Noto Sans as a CID font (Identity-H, ToUnicode for search and
+    copy), so the snapshot keeps the exact letters. Only a character Noto Sans lacks falls back through _pdf_text."""
+    try:
+        "".join(lines).encode("cp1252")
+        uni = None
+    except UnicodeEncodeError:
+        uni = _ttf()
+    used: dict[int, str] = {}
+
+    def show(s: str) -> str:
+        if uni is None:
+            return "(" + _pdf_text(s).replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)") + ")"
+        out = []
+        for ch in s:
+            g = uni["gid"](ord(ch))
+            if not g:
+                ch = _pdf_text(ch)[:1] or "?"
+                g = uni["gid"](ord(ch))
+            used.setdefault(g, ch)
+            out.append(f"{g:04X}")
+        return "<" + "".join(out) + ">"
+
     pages = [lines[i:i + 50] for i in range(0, max(len(lines), 1), 50)]
-    objs = ["<< /Type /Catalog /Pages 2 0 R >>", "", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"]
+    streams = ["BT /F1 10 Tf 14 TL 50 800 Td " + " ".join(f"{show(ln)} '" for ln in pg) + " ET" for pg in pages]
+    stream = lambda body, extra="": f"<< /Length {len(body)}{extra} >>\nstream\n".encode() + body + b"\nendstream"   # noqa: E731
+    objs: list[bytes] = [b"<< /Type /Catalog /Pages 2 0 R >>", b""]
+    if uni is None:
+        objs.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
+    else:
+        gids = sorted(used)
+        widths = " ".join(f"{g} [{uni['width'](g)}]" for g in gids)
+        bf = [f"<{g:04X}> <{used[g].encode('utf-16-be').hex().upper()}>" for g in gids]
+        cmap = ("/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) "
+                "/Supplement 0 >> def /CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> "
+                "endcodespacerange " + " ".join(f"{len(bf[i:i + 100])} beginbfchar {' '.join(bf[i:i + 100])} endbfchar"
+                                                 for i in range(0, len(bf), 100))
+                + " endcmap CMapName currentdict /CMap defineresource pop end end")
+        b = uni["bbox"]
+        objs += [b"<< /Type /Font /Subtype /Type0 /BaseFont /NotoSans-Regular /Encoding /Identity-H /DescendantFonts [4 0 R] /ToUnicode 5 0 R >>",
+                 ("<< /Type /Font /Subtype /CIDFontType2 /BaseFont /NotoSans-Regular /CIDSystemInfo << /Registry (Adobe) "
+                  f"/Ordering (Identity) /Supplement 0 >> /FontDescriptor 6 0 R /CIDToGIDMap /Identity /DW 1000 /W [{widths}] >>").encode(),
+                 stream(cmap.encode()),
+                 (f"<< /Type /FontDescriptor /FontName /NotoSans-Regular /Flags 32 /FontBBox [{b[0]} {b[1]} {b[2]} {b[3]}] /ItalicAngle 0 "
+                  f"/Ascent {uni['ascent']} /Descent {uni['descent']} /CapHeight {uni['ascent']} /StemV 80 /FontFile2 7 0 R >>").encode(),
+                 stream(uni["data"], f" /Length1 {len(uni['data'])}")]
     kids = []
-    for pg in pages:
-        stream = "BT /F1 10 Tf 14 TL 50 800 Td " + " ".join(f"({esc(l)}) '" for l in pg) + " ET"
-        objs.append(f"<< /Length {len(stream.encode('cp1252'))} >>\nstream\n{stream}\nendstream")
-        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {len(objs)} 0 R >>")
+    for st in streams:
+        objs.append(stream(st.encode("cp1252")))
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {len(objs)} 0 R >>".encode())
         kids.append(f"{len(objs)} 0 R")
-    objs[1] = f"<< /Type /Pages /Kids [{' '.join(kids)}] /Count {len(kids)} >>"
+    objs[1] = f"<< /Type /Pages /Kids [{' '.join(kids)}] /Count {len(kids)} >>".encode()
     out = bytearray(b"%PDF-1.4\n")
     offsets = []
     for i, o in enumerate(objs, start=1):
         offsets.append(len(out))
-        out += f"{i} 0 obj\n{o}\nendobj\n".encode("cp1252")
+        out += f"{i} 0 obj\n".encode() + o + b"\nendobj\n"
     xref = len(out)
     out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode()
     out += "".join(f"{o:010d} 00000 n \n" for o in offsets).encode()
