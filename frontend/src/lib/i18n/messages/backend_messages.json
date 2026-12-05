@@ -3684,7 +3684,13 @@
   "The SMS was not sent: {e}": "The SMS was not sent: {e}",
   "This number replied STOP: no SMS is sent to it.": "This number replied STOP: no SMS is sent to it.",
   "Write the custom status text.": "Write the custom status text.",
-  "Not Found": "Not Found"
+  "Not Found": "Not Found",
+  "A room is required.": "A room is required.",
+  "No voice agent answers this number.": "No voice agent answers this number.",
+  "Voice session not found.": "Voice session not found.",
+  "This call has ended.": "This call has ended.",
+  "Nothing was said.": "Nothing was said.",
+  "The phone number must be in international format, e.g. +254712345678.": "The phone number must be in international format, e.g. +254712345678."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7371,7 +7377,13 @@
   "The SMS was not sent: {e}": "SMS haikutumwa: {e}",
   "This number replied STOP: no SMS is sent to it.": "Nambari hii ilijibu STOP: haitumiwi SMS.",
   "Write the custom status text.": "Andika maandishi ya hali maalum.",
-  "Not Found": "Haikupatikana"
+  "Not Found": "Haikupatikana",
+  "A room is required.": "Chumba kinahitajika.",
+  "No voice agent answers this number.": "Hakuna msaidizi wa sauti anayejibu nambari hii.",
+  "Voice session not found.": "Kipindi cha simu hakikupatikana.",
+  "This call has ended.": "Simu hii imeisha.",
+  "Nothing was said.": "Hakuna kilichosemwa.",
+  "The phone number must be in international format, e.g. +254712345678.": "Nambari ya simu lazima iwe katika muundo wa kimataifa, mfano +254712345678."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11058,6 +11070,12 @@
   "The SMS was not sent: {e}": "SMS gönderilmedi: {e}",
   "This number replied STOP: no SMS is sent to it.": "Bu numara STOP yanıtı verdi: ona SMS gönderilmez.",
   "Write the custom status text.": "Özel durum metnini yazın.",
-  "Not Found": "Bulunamadı"
+  "Not Found": "Bulunamadı",
+  "A room is required.": "Bir oda gerekli.",
+  "No voice agent answers this number.": "Bu numarayı yanıtlayan bir sesli asistan yok.",
+  "Voice session not found.": "Sesli görüşme bulunamadı.",
+  "This call has ended.": "Bu görüşme sona erdi.",
+  "Nothing was said.": "Hiçbir şey söylenmedi.",
+  "The phone number must be in international format, e.g. +254712345678.": "Telefon numarası uluslararası biçimde olmalı, örn. +254712345678."
  }
 }

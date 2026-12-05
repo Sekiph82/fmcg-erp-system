@@ -24,6 +24,8 @@ class VoiceQueue(Base, TimestampMixin):
     booking_page_id = Column(UUID(as_uuid=True), ForeignKey("booking_pages.id", ondelete="SET NULL"), nullable=True)
     textback_templates = Column(JSONB, nullable=False, default=dict)            # {preset: text} overrides of the defaults
     overflow = Column(String(10), nullable=False, default="CALLBACK")           # CALLBACK | VOICEMAIL
+    did = Column(String(20), nullable=True)                                       # M56.S06.T001 dialled number (digits) this queue answers
+    ai_agent = Column(Boolean, nullable=False, default=False)                     # the voice AI agent answers calls to the DID first
     is_active = Column(Boolean, nullable=False, default=True)
 
 
@@ -181,3 +183,23 @@ class VoiceTextback(Base, TimestampMixin):
     cost = Column(String(32), nullable=True)                         # as the carrier reported it, e.g. "KES 0.8000"
     error = Column(String(300), nullable=True)
     sent_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class VoiceAiSession(Base, TimestampMixin):
+    """M56.S06.T001 one call handled by the voice-agent worker: the CallLog (transcript, consent, retention), the chat session the
+    grounded service agent answers in, and the queue a caller is handed to."""
+    __tablename__ = "voice_ai_sessions"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    room = Column(String(120), nullable=False, unique=True)                      # LiveKit room / job: a restarted worker resumes it
+    queue_id = Column(UUID(as_uuid=True), ForeignKey("voice_queues.id", ondelete="SET NULL"), nullable=True)
+    call_id = Column(UUID(as_uuid=True), ForeignKey("call_logs.id", ondelete="SET NULL"), nullable=True)
+    chat_session_id = Column(UUID(as_uuid=True), ForeignKey("crm_chat_sessions.id", ondelete="SET NULL"), nullable=True)
+    caller = Column(String(20), nullable=False)
+    language = Column(String(2), nullable=False, default="en")
+    consent = Column(Boolean, nullable=True)                                      # None: not answered yet; recording needs True
+    status = Column(String(12), nullable=False, default="ACTIVE")               # ACTIVE | TRANSFERRED | ENDED | ABANDONED
+    turns = Column(Integer, nullable=False, default=0)
+    started_at = Column(DateTime(timezone=True), nullable=False)
+    last_turn_at = Column(DateTime(timezone=True), nullable=False)
+    ended_at = Column(DateTime(timezone=True), nullable=True)

@@ -5,7 +5,7 @@
     "crm.automation", "crm.workflows", "crm.audience_removals", "crm.sequences", "crm.campaigns", "crm.outbound_mail", "crm.social",
     "crm.slack", "crm.hub",
     "hub.reconcile", "hub.daily", "hub.payment_attempts", "hub.agents", "hub.warehouse_exports", "hub.sla", "hub.data_sync",
-    "hub.pos_holds", "hub.social_dm", "hub.textbacks"
+    "hub.pos_holds", "hub.social_dm", "hub.textbacks", "hub.voice_ai_stale"
   ],
   "notifications": [
     {"name": "CONNECT ops room", "type": "matrix", "homeserverUrl": "${KUMA_MATRIX_HOMESERVER_URL}", "internalRoomId": "${KUMA_MATRIX_ROOM_ID}",

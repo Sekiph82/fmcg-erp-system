@@ -155,7 +155,15 @@ async def _textbacks(db) -> None:
     await textback_service.process_due(db)
 
 
-JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks]
+async def _voice_ai_stale(db) -> None:
+    """M56.S06.T001: close voice-agent calls whose worker went away (no orphan CallLog)."""
+    from app.services import voice_ai_service
+    await voice_ai_service.close_stale(db)
+    await db.commit()
+
+
+JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,
+        _voice_ai_stale]
 
 
 async def tick() -> None:

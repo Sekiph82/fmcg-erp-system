@@ -1,0 +1,19 @@
+== migration 0138 up/down/up OK
+== tests/test_m56_voice_ai_db.py
+8 passed in 22.96s
+== tests/test_m56_job_heartbeats_db.py
+3 passed in 22.08s
+== tests/test_m56_textback_db.py
+6 passed in 26.66s
+== tests/test_m54_connect_assistant_db.py
+1 passed in 36.89s
+== tests/test_m36_s03_t005_live_chat_db.py
+1 passed in 10.32s
+== tests/test_m53_connect_phone_otp.py
+7 passed in 33.36s
+== tests/test_m52_s01_t017_tenancy_db.py
+FAILED tests/test_m52_s01_t017_tenancy_db.py::test_migration_from_a_populated_0087_backfills_to_the_default_company_and_loses_nothing
+1 failed, 44 passed in 211.02s (0:03:31)
+DONE
+
+Note: populated_0087 tenancy failure is pre-existing (same in S05_T001_db_tests.log and M57 T012/T016 evidence).

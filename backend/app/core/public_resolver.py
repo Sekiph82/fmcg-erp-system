@@ -262,6 +262,9 @@ async def _social(request, m, db):
 
 rule(r"^/public/social/(meta|tiktok)", _social, "page / account id in the webhook body (social_channels.external_id)")
 rule(r"^/public/social/r/([^/]+)", _path("social_automations", "link_slug"), "tracked link slug of a comment-to-DM reply (globally unique)")
+rule(r"^/voice-ai/sessions$", _body("voice_queues", "did", ("did",), lambda v: "".join(c for c in str(v) if c.isdigit())),
+     "dialled number of a voice-agent call (voice_queues.did)")
+rule(r"^/voice-ai/sessions/([^/]+)/", _path("voice_ai_sessions", "id"), "voice-agent session id (M56.S06.T001)")
 rule(r"^/public/sms/inbound/", _body("voice_textbacks", "phone_number", ("From", "from"), form=True), "sender phone of an inbound SMS (voice_textbacks)")
 
 
