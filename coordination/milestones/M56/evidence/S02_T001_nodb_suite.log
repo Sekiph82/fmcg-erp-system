@@ -1,0 +1,3 @@
+# M56.S02.T001 no-DB suite: env -u DATABASE_URL python -m pytest -q -p no:cacheprovider -W ignore tests
+2436 passed, 1038 skipped in 204.16s (re-run after the numbering fix)
+# frontend: npx tsc --noEmit (0 errors), eslint src/app/dashboard/pos src/lib/pos.ts (clean), npm run test:i18n (5/5), NEXT_DIST_DIR=.next-pos next build (exit 0; /dashboard/pos, /pos/sales, /pos/sessions built)

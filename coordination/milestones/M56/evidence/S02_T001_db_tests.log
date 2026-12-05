@@ -1,0 +1,16 @@
+# M56.S02.T001 DB tests, fresh disposable m56pos_091317 from m54_tmpl on m49-gate-pg:25432, app role m56pos_app (NOBYPASSRLS), 2026-12-05T06:13:23Z
+tests/test_m56_pos_completion_db.py::test_return_restores_stock_and_reverses_the_gl_once PASSED [ 14%]
+tests/test_m56_pos_completion_db.py::test_hold_resume_keeps_prices_and_an_expired_hold_is_released PASSED [ 28%]
+tests/test_m56_pos_completion_db.py::test_split_tender_sixty_forty_and_change_on_cash_only PASSED [ 42%]
+tests/test_m56_pos_completion_db.py::test_discount_above_threshold_needs_override PASSED [ 57%]
+tests/test_m56_pos_completion_db.py::test_barcode_and_gs1_scan PASSED    [ 71%]
+tests/test_m56_pos_completion_db.py::test_close_session_counts_cash_tenders_less_change_and_refunds PASSED [ 85%]
+tests/test_m56_pos_completion_db.py::test_company_isolation_on_pos_tables PASSED [100%]
+============================= 7 passed in 21.37s ==============================
+# touched-module DB tests (same DB)
+test_m46_s01_t008_carryovers: 4 passed in 5.53s
+test_m48_s01_t010_card_payments: 10 passed in 23.07s
+test_m52_rf_sv5_sla_escalation_once: 1 passed in 5.20s
+test_m52_s01_t003_job_claims: 6 passed in 5.56s
+# POS test again on the same DB after the superuser UI trial wrote rows (numbering must not collide)
+7 passed in 22.28s

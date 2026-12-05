@@ -2,15 +2,19 @@
 
 import dynamic from "next/dynamic";
 import { ModuleWorkspace } from "@/components/workspace";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { posApi, POSPaymentMethod, POSSaleLineCreate, fmtKES } from "@/lib/pos";
-import { productsApi, Product } from "@/lib/products";
+import { posApi, POSTender, POSTenderMethod, fmtKES } from "@/lib/pos";
+import { productsApi } from "@/lib/products";
+import { warehousesApi } from "@/lib/warehouses";
 import { Button } from "@/components/ui/Button";
+import { BarcodeScanButton } from "@/components/BarcodeScanButton";
 import { tx } from "@/lib/i18n/core";
 
+interface CartProduct { id: string; name: string; sku?: string }
+
 interface CartLine {
-  product: Product;
+  product: CartProduct;
   qty: number;
   unit_price: number;
   discount_pct: number;
@@ -35,8 +39,10 @@ function cartTotals(cart: CartLine[]) {
 function OpenSessionModal({ onClose, onOpen }: { onClose: () => void; onOpen: () => void }) {
   const [float, setFloat] = useState("0");
   const [register, setRegister] = useState("REGISTER-1");
+  const [warehouse, setWarehouse] = useState("");
+  const { data: warehouses = [] } = useQuery({ queryKey: ["warehouses-pos"], queryFn: () => warehousesApi.list(0, 200) });
   const mut = useMutation({
-    mutationFn: () => posApi.openSession(register, parseFloat(float) || 0),
+    mutationFn: () => posApi.openSession(register, parseFloat(float) || 0, warehouse),
     onSuccess: () => { onOpen(); onClose(); },
   });
   return (
@@ -52,6 +58,14 @@ function OpenSessionModal({ onClose, onOpen }: { onClose: () => void; onOpen: ()
           <label className="text-sm font-medium text-gray-700">{tx("Opening Float (KES)")}</label>
           <input type="number" min={0} className="w-full border rounded px-3 py-2 text-sm mt-1" value={float}
             onChange={e => setFloat(e.target.value)} />
+        </div>
+        <div>
+          <label className="text-sm font-medium text-gray-700">{tx("Stock warehouse")}</label>
+          <select className="w-full border rounded px-3 py-2 text-sm mt-1" value={warehouse}
+            onChange={e => setWarehouse(e.target.value)}>
+            <option value="">{tx("No stock movement")}</option>
+            {warehouses.map(w => <option key={w.id} value={w.id}>{w.code} · {w.name}</option>)}
+          </select>
         </div>
         <div className="flex gap-2 justify-end">
           <Button variant="secondary" onClick={onClose}>{tx("Cancel")}</Button>
@@ -101,63 +115,106 @@ function CloseSessionModal({ sessionId, onClose }: { sessionId: string; onClose:
   );
 }
 
-// ── Payment modal ─────────────────────────────────────────────────────────────
+// ── Payment modal (split tenders; M-Pesa by STK push) ────────────────────────
 
-function PaymentModal({ total, onPay, onClose }: {
+interface TenderRow { method: POSTenderMethod; amount: string; reference: string; phone: string; txId?: string; status?: string }
+
+function PaymentModal({ total, busy, error, onPay, onClose }: {
   total: number;
-  onPay: (method: POSPaymentMethod, amountPaid: number, mpesaRef?: string) => void;
+  busy: boolean;
+  error: string;
+  onPay: (payments: POSTender[]) => void;
   onClose: () => void;
 }) {
-  const [method, setMethod] = useState<POSPaymentMethod>("CASH");
-  const [amountPaid, setAmountPaid] = useState(String(Math.ceil(total)));
-  const [mpesaRef, setMpesaRef] = useState("");
+  const [rows, setRows] = useState<TenderRow[]>([{ method: "CASH", amount: String(total), reference: "", phone: "" }]);
+  const [stkError, setStkError] = useState("");
+  const paid = rows.reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
+  const change = Math.round((paid - total) * 100) / 100;
+  const pending = rows.some(r => r.method === "MPESA" && r.status !== "SUCCESS");
+  const set = (i: number, patch: Partial<TenderRow>) => setRows(prev => prev.map((r, k) => k === i ? { ...r, ...patch } : r));
 
-  const change = parseFloat(amountPaid) - total;
+  // Poll STK pushes still waiting for the customer's PIN.
+  useEffect(() => {
+    const waiting = rows.map((r, i) => [r, i] as const).filter(([r]) => r.txId && r.status === "PENDING");
+    if (!waiting.length) return;
+    const t = setTimeout(async () => {
+      for (const [r, i] of waiting) {
+        try { const st = await posApi.mpesaStatus(r.txId!); set(i, { status: st.status, reference: st.receipt ?? "" }); }
+        catch (e) { setStkError((e as Error).message); }
+      }
+    }, 3000);
+    return () => clearTimeout(t);
+  }, [rows]);
+
+  const sendStk = async (i: number) => {
+    setStkError("");
+    try {
+      const r = await posApi.stkPush(rows[i].phone, parseFloat(rows[i].amount) || 0);
+      set(i, { txId: r.id, status: r.status });
+    } catch (e) { setStkError((e as Error).message); }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="bg-white rounded-2xl shadow-2xl w-80 p-6 space-y-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-[30rem] max-w-full p-6 space-y-4">
         <h2 className="text-lg font-bold">{tx("Payment")}</h2>
         <div className="text-center">
           <div className="text-xs text-gray-500">{tx("Amount Due")}</div>
           <div className="text-3xl font-bold text-gray-900">{fmtKES(total)}</div>
         </div>
 
-        <div className="flex gap-2">
-          {(["CASH", "MPESA", "CARD"] as POSPaymentMethod[]).map(m => (
-            <button key={m} onClick={() => setMethod(m)}
-              className={`flex-1 py-2 rounded text-sm font-medium border transition-colors ${method === m ? "bg-blue-600 text-white border-blue-600" : "bg-white text-gray-600 border-gray-200"}`}>
-              {m}
-            </button>
-          ))}
-        </div>
-
-        <div>
-          <label className="text-sm font-medium text-gray-700">{tx("Amount Received")}</label>
-          <input type="number" min={total} step={1} className="w-full border rounded px-3 py-2 text-sm mt-1 text-xl"
-            value={amountPaid} onChange={e => setAmountPaid(e.target.value)} />
-        </div>
-
-        {method === "MPESA" && (
-          <div>
-            <label className="text-sm font-medium text-gray-700">{tx("M-Pesa Reference")}</label>
-            <input className="w-full border rounded px-3 py-2 text-sm mt-1" value={mpesaRef}
-              onChange={e => setMpesaRef(e.target.value)} placeholder={tx("e.g. OGH12345KJ")} />
+        {rows.map((r, i) => (
+          <div key={i} className="border rounded-lg p-2 space-y-2">
+            <div className="flex gap-2 items-center">
+              <select value={r.method} disabled={!!r.txId} aria-label={tx("Tender")}
+                onChange={e => set(i, { method: e.target.value as POSTenderMethod, txId: undefined, status: undefined })}
+                className="border rounded px-2 py-1.5 text-sm">
+                {(["CASH", "MPESA", "CARD"] as POSTenderMethod[]).map(m => <option key={m} value={m}>{m}</option>)}
+              </select>
+              <input type="number" min={0} step={0.01} value={r.amount} disabled={!!r.txId} aria-label={tx("Amount")}
+                onChange={e => set(i, { amount: e.target.value })} className="flex-1 border rounded px-2 py-1.5 text-sm" />
+              {rows.length > 1 && !r.txId && (
+                <button onClick={() => setRows(prev => prev.filter((_, k) => k !== i))} className="text-gray-400 hover:text-red-500 text-lg">×</button>
+              )}
+            </div>
+            {r.method === "MPESA" && (
+              <div className="flex gap-2 items-center">
+                <input value={r.phone} disabled={!!r.txId} placeholder={tx("Customer phone 2547…")}
+                  onChange={e => set(i, { phone: e.target.value })} className="flex-1 border rounded px-2 py-1.5 text-sm" />
+                {!r.txId || r.status !== "PENDING" && r.status !== "SUCCESS"
+                  ? <Button onClick={() => sendStk(i)} disabled={r.phone.length < 9}>{tx("Send STK push")}</Button>
+                  : <span className={`text-xs font-medium ${r.status === "SUCCESS" ? "text-green-700" : "text-amber-700"}`}>
+                      {r.status === "SUCCESS" ? `${tx("Paid")} ${r.reference}` : tx("Waiting for the customer…")}
+                    </span>}
+              </div>
+            )}
+            {r.method === "CARD" && (
+              <input value={r.reference} placeholder={tx("Card slip reference")}
+                onChange={e => set(i, { reference: e.target.value })} className="w-full border rounded px-2 py-1.5 text-sm" />
+            )}
           </div>
-        )}
+        ))}
+        <button onClick={() => setRows(prev => [...prev, { method: "MPESA", amount: String(Math.max(0, Math.round((total - paid) * 100) / 100)), reference: "", phone: "" }])}
+          className="text-sm text-blue-600 hover:underline">{tx("+ Split payment")}</button>
 
-        {method === "CASH" && change >= 0 && (
+        {change > 0 && (
           <div className="bg-green-50 rounded-lg p-3 text-center">
             <div className="text-xs text-green-600">{tx("Change")}</div>
             <div className="text-2xl font-bold text-green-700">{fmtKES(change)}</div>
           </div>
         )}
+        {change < 0 && <p className="text-xs text-red-600">{tx("Remaining")}: {fmtKES(-change)}</p>}
+        {(stkError || error) && <p className="text-xs text-red-600">{stkError || error}</p>}
 
         <div className="flex gap-2 justify-end">
           <Button variant="secondary" onClick={onClose}>{tx("Cancel")}</Button>
           <button
-            onClick={() => onPay(method, parseFloat(amountPaid) || total, mpesaRef || undefined)}
-            className="px-4 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700">
+            disabled={busy || change < 0 || pending}
+            onClick={() => onPay(rows.map(r => ({
+              method: r.method, amount: parseFloat(r.amount) || 0,
+              reference: r.reference || undefined, mpesa_transaction_id: r.txId,
+            })))}
+            className="px-4 py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 disabled:opacity-40">
             {tx("Complete Sale")}
           </button>
         </div>
@@ -176,6 +233,11 @@ function POSTerminalTab() {
   const [showCloseSession, setShowCloseSession] = useState(false);
   const [showPayment, setShowPayment] = useState(false);
   const [lastSale, setLastSale] = useState<{ no: string; total: number; change: number } | null>(null);
+  const [heldId, setHeldId] = useState<string | null>(null);
+  const [showHeld, setShowHeld] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [scanError, setScanError] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const { data: session, refetch: refetchSession } = useQuery({
     queryKey: ["pos-session"],
@@ -202,21 +264,64 @@ function POSTerminalTab() {
 
   const totals = cartTotals(cart);
 
-  const addToCart = (product: Product) => {
+  const addToCart = (product: CartProduct, unit_price: number, tax_rate = 16) => {
     setCart(prev => {
       const existing = prev.find(l => l.product.id === product.id);
       if (existing) {
         return prev.map(l => l.product.id === product.id ? { ...l, qty: l.qty + 1 } : l);
       }
-      return [...prev, {
-        product,
-        qty: 1,
-        unit_price: product.selling_price ?? 0,
-        discount_pct: 0,
-        tax_rate: 16,
-      }];
+      return [...prev, { product, qty: 1, unit_price, discount_pct: 0, tax_rate }];
     });
   };
+
+  // Barcode-first: a USB wedge scanner types the code and Enter; the camera button feeds the same path.
+  const scanCode = async (code: string) => {
+    const c = code.trim();
+    if (!c) return;
+    setScanError("");
+    try {
+      const hit = await posApi.scan(c);
+      addToCart({ id: hit.product_id, name: hit.name, sku: hit.sku }, Number(hit.unit_price), Number(hit.tax_rate));
+      setSearch("");
+    } catch (e) {
+      setScanError((e as Error).message);
+    }
+    searchRef.current?.focus();
+  };
+
+  const setDiscount = (productId: string, pct: number) =>
+    setCart(prev => prev.map(l => l.product.id === productId ? { ...l, discount_pct: Math.min(100, Math.max(0, pct || 0)) } : l));
+
+  const cartLines = () => cart.map(l => ({
+    product_id: l.product.id, qty: l.qty, unit_price: l.unit_price, discount_pct: l.discount_pct, tax_rate: l.tax_rate,
+  }));
+
+  const { data: held = [], refetch: refetchHeld } = useQuery({
+    queryKey: ["pos-held"], queryFn: posApi.listHeld, enabled: showHeld,
+  });
+
+  const holdMut = useMutation({
+    mutationFn: async () => {
+      const r = await posApi.holdSale(cartLines());
+      if (heldId) await posApi.discardHeld(heldId);   // re-holding a resumed cart replaces the old hold
+      return r;
+    },
+    onSuccess: () => { setCart([]); setHeldId(null); qc.invalidateQueries({ queryKey: ["pos-held"] }); },
+  });
+
+  const resumeHeld = (h: { id: string; lines: { product_id: string; product_name: string | null; product_sku: string | null; qty: number; unit_price: number; discount_pct: number; tax_rate: number }[] }) => {
+    setCart(h.lines.map(l => ({
+      product: { id: l.product_id, name: l.product_name ?? l.product_sku ?? l.product_id, sku: l.product_sku ?? undefined },
+      qty: Number(l.qty), unit_price: Number(l.unit_price), discount_pct: Number(l.discount_pct), tax_rate: Number(l.tax_rate),
+    })));
+    setHeldId(h.id);
+    setShowHeld(false);
+  };
+
+  const discardMut = useMutation({
+    mutationFn: (id: string) => posApi.discardHeld(id),
+    onSuccess: () => refetchHeld(),
+  });
 
   const removeFromCart = (productId: string) =>
     setCart(prev => prev.filter(l => l.product.id !== productId));
@@ -227,33 +332,33 @@ function POSTerminalTab() {
   };
 
   const saleMut = useMutation({
-    mutationFn: (args: { method: POSPaymentMethod; amountPaid: number; mpesaRef?: string }) =>
-      posApi.createSale({
-        payment_method: args.method,
-        amount_paid: args.amountPaid,
-        mpesa_ref: args.mpesaRef,
-        lines: cart.map(l => ({
-          product_id: l.product.id,
-          qty: l.qty,
-          unit_price: l.unit_price,
-          discount_pct: l.discount_pct,
-          tax_rate: l.tax_rate,
-        })),
-      }),
+    mutationFn: (payments: POSTender[]) =>
+      posApi.createSale({ lines: cartLines(), payments, held_sale_id: heldId ?? undefined }),
     onSuccess: (sale) => {
-      setLastSale({ no: sale.sale_no, total: sale.sale_total, change: sale.change_given ?? 0 });
+      setLastSale({ no: sale.sale_no, total: Number(sale.sale_total), change: Number(sale.change_given ?? 0) });
       setCart([]);
+      setHeldId(null);
       setShowPayment(false);
       refetchSession();
       refetchDash();
     },
   });
 
-  const handlePay = (method: POSPaymentMethod, amountPaid: number, mpesaRef?: string) => {
-    saleMut.mutate({ method, amountPaid, mpesaRef });
-  };
-
   const hasSession = session && session.status === "OPEN";
+
+  // Keyboard shortcuts (F1 help, F2 scan, F4 hold, F8 held carts, F9 pay, Esc close dialogs)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "F1") { e.preventDefault(); setShowHelp(true); }
+      else if (e.key === "F2") { e.preventDefault(); searchRef.current?.focus(); }
+      else if (e.key === "F4") { e.preventDefault(); if (hasSession && cart.length) holdMut.mutate(); }
+      else if (e.key === "F8") { e.preventDefault(); if (hasSession) setShowHeld(true); }
+      else if (e.key === "F9") { e.preventDefault(); if (hasSession && cart.length) setShowPayment(true); }
+      else if (e.key === "Escape") { setShowHelp(false); setShowHeld(false); setShowPayment(false); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
     <div className="flex flex-col md:flex-row md:h-screen bg-gray-100 md:overflow-hidden">
@@ -275,6 +380,14 @@ function POSTerminalTab() {
               {tx("Today:")} <strong>{dash.today_sales_count} {tx("sales ·")} {fmtKES(dash.today_sales_total)}</strong>
             </div>
           )}
+          <button onClick={() => setShowHelp(true)} title={tx("Keyboard shortcuts")}
+            className="text-xs px-2 py-1.5 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">?</button>
+          {hasSession && (
+            <button onClick={() => setShowHeld(true)}
+              className="text-xs px-3 py-1.5 rounded bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100">
+              {tx("Held carts")}
+            </button>
+          )}
           {hasSession ? (
             <button onClick={() => setShowCloseSession(true)}
               className="text-xs px-3 py-1.5 rounded bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">
@@ -290,13 +403,19 @@ function POSTerminalTab() {
 
         {/* Search */}
         <div className="px-4 py-2 bg-white border-b">
-          <input
-            className="w-full border rounded-lg px-4 py-2.5 text-sm"
-            placeholder={tx("Search by product name or SKU…")}
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            autoFocus
-          />
+          <div className="flex gap-2 items-center">
+            <input
+              ref={searchRef}
+              className="w-full border rounded-lg px-4 py-2.5 text-sm"
+              placeholder={tx("Scan a barcode or search by name or SKU…")}
+              value={search}
+              onChange={e => { setSearch(e.target.value); setScanError(""); }}
+              onKeyDown={e => { if (e.key === "Enter" && hasSession) { e.preventDefault(); scanCode(search); } }}
+              autoFocus
+            />
+            {hasSession && <BarcodeScanButton onScan={scanCode} label={tx("Camera")} />}
+          </div>
+          {scanError && <p className="text-xs text-red-600 mt-1">{scanError}</p>}
         </div>
 
         {/* Product grid */}
@@ -311,7 +430,7 @@ function POSTerminalTab() {
               <button
                 key={p.id}
                 disabled={!hasSession}
-                onClick={() => addToCart(p)}
+                onClick={() => addToCart(p, p.selling_price ?? 0)}
                 className="bg-white rounded-xl border p-3 text-left hover:shadow-md hover:border-blue-300 transition-all disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
               >
                 <div className="text-xs text-gray-400 font-mono">{p.sku}</div>
@@ -364,6 +483,12 @@ function POSTerminalTab() {
                 <span className="text-sm font-semibold w-8 text-center">{l.qty}</span>
                 <button onClick={() => updateQty(l.product.id, l.qty + 1)}
                   className="w-7 h-7 rounded-full border text-gray-600 hover:bg-gray-100 font-bold flex items-center justify-center">+</button>
+                <label className="text-xs text-gray-500 flex items-center gap-1">
+                  {tx("Disc %")}
+                  <input type="number" min={0} max={100} step={0.5} value={l.discount_pct}
+                    onChange={e => setDiscount(l.product.id, parseFloat(e.target.value))}
+                    className="w-14 border rounded px-1 py-0.5 text-xs" />
+                </label>
                 <span className="ml-auto text-sm font-bold text-gray-900">{fmtKES(lineTotal(l))}</span>
               </div>
             </div>
@@ -397,13 +522,19 @@ function POSTerminalTab() {
           >
             {saleMut.isPending ? tx("Processing…") : tx("Pay Now")}
           </button>
-          <button onClick={() => setCart([])} disabled={cart.length === 0}
-            className="w-full py-2 bg-gray-100 text-gray-600 rounded-xl text-sm hover:bg-gray-200 disabled:opacity-40">
-            {tx("Clear Cart")}
-          </button>
-          {saleMut.isError && (
-            <p className="text-xs text-red-600 text-center">{(saleMut.error as Error).message}</p>
-          )}
+          <div className="flex gap-2">
+            <button onClick={() => holdMut.mutate()} disabled={!hasSession || cart.length === 0 || holdMut.isPending}
+              className="flex-1 py-2 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl text-sm hover:bg-amber-100 disabled:opacity-40">
+              {tx("Hold")}
+            </button>
+            <button onClick={() => { setCart([]); setHeldId(null); }} disabled={cart.length === 0}
+              className="flex-1 py-2 bg-gray-100 text-gray-600 rounded-xl text-sm hover:bg-gray-200 disabled:opacity-40">
+              {tx("Clear Cart")}
+            </button>
+          </div>
+          {[saleMut, holdMut].map((m, i) => m.isError && (
+            <p key={i} className="text-xs text-red-600 text-center">{(m.error as Error).message}</p>
+          ))}
         </div>
       </div>
 
@@ -415,7 +546,41 @@ function POSTerminalTab() {
         <CloseSessionModal sessionId={session.id} onClose={() => setShowCloseSession(false)} />
       )}
       {showPayment && (
-        <PaymentModal total={totals.total} onPay={handlePay} onClose={() => setShowPayment(false)} />
+        <PaymentModal total={Math.round(totals.total * 100) / 100} busy={saleMut.isPending}
+          error={saleMut.isError ? (saleMut.error as Error).message : ""}
+          onPay={p => saleMut.mutate(p)} onClose={() => setShowPayment(false)} />
+      )}
+      {showHeld && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+          <div className="bg-white rounded-2xl shadow-2xl w-[28rem] max-w-full p-6 space-y-3">
+            <h2 className="text-lg font-bold">{tx("Held carts")}</h2>
+            {held.length === 0 && <p className="text-sm text-gray-400">{tx("No held carts on this register.")}</p>}
+            {held.map(h => (
+              <div key={h.id} className="flex items-center gap-2 border rounded-lg px-3 py-2 text-sm">
+                <div className="flex-1">
+                  <div className="font-mono text-xs text-gray-500">{h.sale_no}</div>
+                  <div>{h.lines.length} {tx("lines")} · {fmtKES(Number(h.sale_total))}</div>
+                </div>
+                <Button onClick={() => resumeHeld(h)} disabled={cart.length > 0}>{tx("Resume")}</Button>
+                <Button variant="secondary" onClick={() => discardMut.mutate(h.id)}>{tx("Discard")}</Button>
+              </div>
+            ))}
+            {cart.length > 0 && held.length > 0 && <p className="text-xs text-amber-700">{tx("Hold or clear the current cart before resuming another.")}</p>}
+            <div className="flex justify-end"><Button variant="secondary" onClick={() => setShowHeld(false)}>{tx("Close")}</Button></div>
+          </div>
+        </div>
+      )}
+      {showHelp && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" onClick={() => setShowHelp(false)}>
+          <div className="bg-white rounded-2xl shadow-2xl w-80 p-6 space-y-2 text-sm" onClick={e => e.stopPropagation()}>
+            <h2 className="text-lg font-bold">{tx("Keyboard shortcuts")}</h2>
+            {[["F1", tx("Show this help")], ["F2", tx("Focus the scan box")], ["Enter", tx("Add the scanned code")],
+              ["F4", tx("Hold the cart")], ["F8", tx("Held carts")], ["F9", tx("Pay")], ["Esc", tx("Close dialogs")]].map(([k, d]) => (
+              <div key={k} className="flex justify-between"><kbd className="font-mono bg-gray-100 rounded px-1.5">{k}</kbd><span>{d}</span></div>
+            ))}
+            <div className="flex justify-end pt-2"><Button variant="secondary" onClick={() => setShowHelp(false)}>{tx("Close")}</Button></div>
+          </div>
+        </div>
       )}
     </div>
   );

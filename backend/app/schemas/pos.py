@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
-from typing import Optional, List
+from typing import List, Literal, Optional
 import uuid
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.pos import POSSessionStatus, POSPaymentMethod, POSSaleStatus
 
@@ -14,7 +14,8 @@ class POSSaleLineCreate(BaseModel):
     product_id:  uuid.UUID
     qty:         Decimal
     unit_price:  Decimal
-    discount_pct: Decimal = Decimal("0")
+    discount_pct: Decimal = Field(Decimal("0"), ge=0, le=100)
+    discount_amount: Decimal = Field(Decimal("0"), ge=0)   # M56.S02.T001 fixed discount for the whole line
     tax_rate:    Decimal = Decimal("16")
 
 
@@ -28,8 +29,24 @@ class POSSaleLineRead(BaseModel):
     qty:          Decimal
     unit_price:   Decimal
     discount_pct: Decimal
+    discount_amount: Decimal = Decimal("0")
+    returned_qty: Decimal = Decimal("0")
     tax_rate:     Decimal
     line_total:   Decimal
+
+
+class POSPaymentIn(BaseModel):
+    method: Literal["CASH", "MPESA", "CARD"]
+    amount: Decimal = Field(gt=0)
+    reference: Optional[str] = Field(None, max_length=100)
+    mpesa_transaction_id: Optional[uuid.UUID] = None   # a SUCCESS STK push started with POST /pos/mpesa/stk
+
+
+class POSPaymentRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    method: str
+    amount: Decimal
+    reference: Optional[str] = None
 
 
 class POSSaleCreate(BaseModel):
@@ -39,6 +56,40 @@ class POSSaleCreate(BaseModel):
     mpesa_ref:      Optional[str]         = None
     notes:          Optional[str]         = None
     lines:          List[POSSaleLineCreate]
+    payments:       Optional[List[POSPaymentIn]] = None   # M56.S02.T001 tenders; several = SPLIT
+    held_sale_id:   Optional[uuid.UUID]   = None          # completing a held cart keeps its prices
+
+
+class POSHoldCreate(BaseModel):
+    customer_id: Optional[uuid.UUID] = None
+    notes:       Optional[str] = None
+    lines:       List[POSSaleLineCreate]
+
+
+class POSReturnLine(BaseModel):
+    line_id: uuid.UUID
+    qty:     Decimal = Field(gt=0)
+
+
+class POSReturnCreate(BaseModel):
+    lines:  Optional[List[POSReturnLine]] = None   # None = everything not yet returned
+    refund_method: Literal["CASH", "MPESA", "CARD"] = "CASH"
+    notes:  Optional[str] = None
+
+
+class POSStkIn(BaseModel):
+    phone:  str = Field(min_length=9, max_length=15)
+    amount: Decimal = Field(gt=0)
+
+
+class POSScanRead(BaseModel):
+    product_id: uuid.UUID
+    name:       str
+    sku:        str
+    unit_price: Decimal
+    tax_rate:   Decimal
+    lot_number: Optional[str] = None
+    expiry:     Optional[str] = None
 
 
 class POSSaleRead(BaseModel):
@@ -61,12 +112,18 @@ class POSSaleRead(BaseModel):
     mpesa_ref:      Optional[str]
     notes:          Optional[str]
     created_at:     datetime
+    sale_type:      str = "SALE"
+    original_sale_id: Optional[uuid.UUID] = None
+    register_id:    Optional[str] = None
+    held_until:     Optional[datetime] = None
     lines:          List[POSSaleLineRead] = []
+    payments:       List[POSPaymentRead] = []
 
 
 class OpenSessionRequest(BaseModel):
     register_id:   str = "REGISTER-1"
     opening_float: Decimal = Decimal("0")
+    warehouse_id:  Optional[uuid.UUID] = None   # M56.S02.T001 stock leaves (and returns to) this warehouse
 
 
 class CloseSessionRequest(BaseModel):
@@ -81,6 +138,7 @@ class POSSessionRead(BaseModel):
     cashier_id:        Optional[uuid.UUID]
     cashier_name:      Optional[str] = None
     register_id:       str
+    warehouse_id:      Optional[uuid.UUID] = None
     status:            POSSessionStatus
     opened_at:         datetime
     closed_at:         Optional[datetime]

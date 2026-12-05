@@ -137,7 +137,13 @@ async def _reconcile(db) -> None:
             logger.exception("reconcile %s failed", name)
 
 
-JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync]
+async def _pos_holds(db) -> None:
+    """M56.S02.T001: held POS carts past their expiry are released."""
+    from app.api.v1.endpoints.pos import release_expired_holds
+    await release_expired_holds(db)
+
+
+JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds]
 
 
 async def tick() -> None:

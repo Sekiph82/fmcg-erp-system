@@ -25,6 +25,8 @@ class POSPaymentMethod(str, enum.Enum):
 class POSSaleStatus(str, enum.Enum):
     COMPLETED = "COMPLETED"
     VOIDED    = "VOIDED"
+    HELD      = "HELD"       # M56.S02.T001 suspended cart, resumable at the same register until held_until
+    RELEASED  = "RELEASED"   # an expired hold, let go by the hold-expiry job
 
 
 class POSSession(Base, TimestampMixin):
@@ -35,6 +37,7 @@ class POSSession(Base, TimestampMixin):
     session_no     = Column(String(50), unique=True, nullable=False, index=True)
     cashier_id     = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     register_id    = Column(String(50), nullable=False, default="REGISTER-1")
+    warehouse_id   = Column(UUID(as_uuid=True), ForeignKey("warehouses.id", ondelete="RESTRICT"), nullable=True)   # stock leaves / returns here
     status         = Column(Enum(POSSessionStatus), nullable=False, default=POSSessionStatus.OPEN, index=True)
     opened_at      = Column(DateTime(timezone=True), nullable=False)
     closed_at      = Column(DateTime(timezone=True), nullable=True)
@@ -71,12 +74,18 @@ class POSSale(Base, TimestampMixin):
 
     mpesa_ref      = Column(String(100), nullable=True)
     notes          = Column(Text, nullable=True)
+    # M56.S02.T001 returns and holds
+    sale_type        = Column(String(10), nullable=False, default="SALE")   # SALE | RETURN
+    original_sale_id = Column(UUID(as_uuid=True), ForeignKey("pos_sales.id", ondelete="RESTRICT"), nullable=True, index=True)
+    register_id      = Column(String(50), nullable=True)
+    held_until       = Column(DateTime(timezone=True), nullable=True)
 
     session  = relationship("POSSession", back_populates="sales")
     cashier  = relationship("User", foreign_keys=[cashier_id])
     customer = relationship("Customer", foreign_keys=[customer_id])
     lines    = relationship("POSSaleLine", back_populates="sale", cascade="all, delete-orphan",
                             order_by="POSSaleLine.line_no")
+    payments = relationship("POSPayment", back_populates="sale", cascade="all, delete-orphan")
 
 
 class POSSaleLine(Base, TimestampMixin):
@@ -90,8 +99,26 @@ class POSSaleLine(Base, TimestampMixin):
     qty         = Column(Numeric(14, 3), nullable=False)
     unit_price  = Column(Numeric(14, 4), nullable=False)
     discount_pct = Column(Numeric(6, 4), nullable=False, default=0)
+    discount_amount = Column(Numeric(14, 2), nullable=False, default=0)   # fixed discount for the whole line, before tax
+    returned_qty = Column(Numeric(14, 3), nullable=False, default=0)      # how much of this line came back (SALE lines)
+    original_line_id = Column(UUID(as_uuid=True), ForeignKey("pos_sale_lines.id", ondelete="RESTRICT"), nullable=True)   # RETURN lines
     tax_rate    = Column(Numeric(6, 4), nullable=False, default=16)  # 16% VAT
     line_total  = Column(Numeric(14, 4), nullable=False)
 
     sale    = relationship("POSSale", back_populates="lines")
     product = relationship("Product", foreign_keys=[product_id])
+
+
+class POSPayment(Base, TimestampMixin):
+    """M56.S02.T001 one tender of a sale: SPLIT is several rows. Change is paid on cash only."""
+    __tablename__ = "pos_payments"
+
+    id          = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    sale_id     = Column(UUID(as_uuid=True), ForeignKey("pos_sales.id", ondelete="CASCADE"), nullable=False, index=True)
+    method      = Column(String(10), nullable=False)   # CASH | MPESA | CARD
+    amount      = Column(Numeric(14, 2), nullable=False)
+    reference   = Column(String(100), nullable=True)   # card slip / M-Pesa receipt
+    mpesa_transaction_id = Column(UUID(as_uuid=True), ForeignKey("integration_mpesa_transactions.id", ondelete="RESTRICT"),
+                                  nullable=True, unique=True)
+
+    sale = relationship("POSSale", back_populates="payments")

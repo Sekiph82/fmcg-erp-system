@@ -23,6 +23,7 @@ function MethodBadge({ m }: { m: POSPaymentMethod }) {
 export default function POSSalesPage() {
   const qc = useQueryClient();
   const [selected, setSelected] = useState<POSSale | null>(null);
+  const [retQty, setRetQty] = useState<Record<string, string>>({});
 
   const { data: sales = [], isLoading } = useQuery({
     queryKey: ["pos-sales"],
@@ -33,6 +34,19 @@ export default function POSSalesPage() {
     mutationFn: (id: string) => posApi.voidSale(id),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["pos-sales"] }); setSelected(null); },
   });
+
+  // M56.S02.T001: return some or all lines of a completed sale (restock + GL reversal on the server)
+  const returnMut = useMutation({
+    mutationFn: (sale: POSSale) => {
+      const lines = sale.lines
+        .map(l => ({ line_id: l.id, qty: parseFloat(retQty[l.id] ?? "") || 0 }))
+        .filter(l => l.qty > 0);
+      return posApi.returnSale(sale.id, lines.length ? lines : undefined);
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["pos-sales"] }); setSelected(null); setRetQty({}); },
+  });
+  const canReturn = (s: POSSale) => s.status === "COMPLETED" && s.sale_type !== "RETURN"
+    && s.lines.some(l => Number(l.returned_qty) < Number(l.qty));
 
   const totals = {
     count: sales.length,
@@ -82,7 +96,10 @@ export default function POSSalesPage() {
               <tbody className="divide-y divide-gray-100">
                 {sales.map(s => (
                   <tr key={s.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-mono font-medium text-gray-900">{s.sale_no}</td>
+                    <td className="px-4 py-3 font-mono font-medium text-gray-900">
+                      {s.sale_no}
+                      {s.sale_type === "RETURN" && <span className="ml-1 text-xs font-semibold px-1.5 py-0.5 rounded bg-orange-100 text-orange-700">{tx("RETURN")}</span>}
+                    </td>
                     <td className="px-4 py-3 text-gray-700">{s.cashier_name ?? "—"}</td>
                     <td className="px-4 py-3 text-gray-700">{s.customer_name ?? "—"}</td>
                     <td className="px-4 py-3"><MethodBadge m={s.payment_method} /></td>
@@ -124,13 +141,23 @@ export default function POSSalesPage() {
               {selected.mpesa_ref && <div className="col-span-2"><span className="font-medium">{tx("M-Pesa ref:")}</span> {selected.mpesa_ref}</div>}
             </div>
             <table className="w-full text-sm">
-              <thead><tr className="border-b"><th className="text-left py-1">{tx("Product")}</th><th className="text-right py-1">{tx("Qty")}</th><th className="text-right py-1">{tx("Total")}</th></tr></thead>
+              <thead><tr className="border-b"><th className="text-left py-1">{tx("Product")}</th><th className="text-right py-1">{tx("Qty")}</th><th className="text-right py-1">{tx("Total")}</th>{canReturn(selected) && <th className="text-right py-1">{tx("Return qty")}</th>}</tr></thead>
               <tbody>
                 {selected.lines.map(l => (
                   <tr key={l.id} className="border-b border-gray-50">
                     <td className="py-1.5">{l.product_name ?? l.product_id}</td>
                     <td className="py-1.5 text-right">{l.qty}</td>
                     <td className="py-1.5 text-right font-medium">{fmtKES(l.line_total)}</td>
+                    {canReturn(selected) && (
+                      <td className="py-1.5 text-right">
+                        {Number(l.returned_qty) >= Number(l.qty)
+                          ? <span className="text-xs text-gray-400">{tx("Returned")}</span>
+                          : <input type="number" min={0} max={Number(l.qty) - Number(l.returned_qty)} step={1}
+                              aria-label={tx("Return qty")} value={retQty[l.id] ?? ""}
+                              onChange={e => setRetQty(q => ({ ...q, [l.id]: e.target.value }))}
+                              className="w-16 border rounded px-1 py-0.5 text-xs text-right" />}
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>
@@ -138,8 +165,17 @@ export default function POSSalesPage() {
             <div className="flex justify-between font-bold text-lg border-t pt-2">
               <span>{tx("Total")}</span><span>{fmtKES(selected.sale_total)}</span>
             </div>
+            {(voidMut.isError || returnMut.isError) && (
+              <p className="text-xs text-red-600">{((voidMut.error ?? returnMut.error) as Error).message}</p>
+            )}
             <div className="flex justify-end gap-2 pt-2">
-              {selected.status === "COMPLETED" && (
+              {canReturn(selected) && (
+                <Button variant="secondary" onClick={() => returnMut.mutate(selected)} disabled={returnMut.isPending}
+                  title={tx("Empty quantities return the whole sale")}>
+                  {returnMut.isPending ? tx("Returning…") : tx("Return")}
+                </Button>
+              )}
+              {selected.status === "COMPLETED" && selected.sale_type !== "RETURN" && selected.lines.every(l => !Number(l.returned_qty)) && (
                 <Button variant="danger" onClick={() => voidMut.mutate(selected.id)} disabled={voidMut.isPending}>
                   {voidMut.isPending ? tx("Voiding…") : tx("Void Sale")}
                 </Button>

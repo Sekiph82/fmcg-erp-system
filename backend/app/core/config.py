@@ -301,6 +301,9 @@ class Settings(BaseSettings):
     INTERNAL_SERVICE_TOKEN: str = ""
     INTERNAL_SERVICE_MODE: str = ""
     PDF_RENDER_URL: str = "http://localhost:3000"   # M56.S01.T001 pdf-render sidecar; must also be listed in INTERNAL_SERVICE_HOSTS
+    # M56.S02.T001 POS: a line discount above this percent of the line needs pos.discount_override; a held cart lives this long
+    POS_DISCOUNT_OVERRIDE_PCT: float = 10.0
+    POS_HOLD_HOURS: float = 8.0
     OAUTH_REDIRECT_BASE_URL: str = ""          # blank = PUBLIC_API_URL; callback is /api/v1/integrations/oauth/callback
     GOOGLE_OAUTH_CLIENT_ID: str = ""
     GOOGLE_OAUTH_CLIENT_SECRET: str = ""

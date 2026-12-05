@@ -1,0 +1,12 @@
+PASS register opens on a stock warehouse
+PASS a wedge-scanned barcode + Enter adds the product (twice = qty 2)
+console error: Failed to load resource: the server responded with a status of 404 (Not Found)
+PASS an unknown code shows an error
+PASS F1 opens the shortcut help
+PASS hold empties the cart and resume brings it back
+PASS a 5 % line discount shows in the totals
+PASS cash 100 + card remainder completes the sale POS-20261205-0008
+PASS the sale shows SPLIT
+PASS a partial return adds a RETURN sale to the list
+PASS the returned line shows the remaining quantity to return
+10/10 checks passed

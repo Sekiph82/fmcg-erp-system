@@ -3,19 +3,22 @@ const BASE = "/api/v1/pos";
 
 export type POSSessionStatus = "OPEN" | "CLOSED";
 export type POSPaymentMethod = "CASH" | "MPESA" | "CARD" | "SPLIT";
-export type POSSaleStatus    = "COMPLETED" | "VOIDED";
+export type POSSaleStatus    = "COMPLETED" | "VOIDED" | "HELD" | "RELEASED";
+export type POSTenderMethod  = "CASH" | "MPESA" | "CARD";
 
 export interface POSSaleLineCreate {
   product_id:   string;
   qty:          number;
   unit_price:   number;
   discount_pct: number;
+  discount_amount?: number;   // fixed discount for the whole line (M56.S02.T001)
   tax_rate:     number;
 }
 
 export interface POSSaleLine extends POSSaleLineCreate {
   id:           string;
   line_no:      number;
+  returned_qty: number;
   product_name: string | null;
   product_sku:  string | null;
   line_total:   number;
@@ -40,7 +43,23 @@ export interface POSSale {
   mpesa_ref:      string | null;
   notes:          string | null;
   created_at:     string;
+  sale_type:      "SALE" | "RETURN";
+  original_sale_id: string | null;
+  held_until:     string | null;
   lines:          POSSaleLine[];
+  payments:       { method: POSTenderMethod; amount: number; reference: string | null }[];
+}
+
+export interface POSTender {
+  method: POSTenderMethod;
+  amount: number;
+  reference?: string;
+  mpesa_transaction_id?: string;
+}
+
+export interface POSScan {
+  product_id: string; name: string; sku: string; unit_price: number; tax_rate: number;
+  lot_number: string | null; expiry: string | null;
 }
 
 export interface POSSession {
@@ -95,21 +114,32 @@ export const posApi = {
     const q = status ? `?status=${status}` : "";
     return req<POSSession[]>(`${BASE}/sessions${q}`);
   },
-  openSession: (register_id: string, opening_float: number) =>
-    req<POSSession>(BASE + "/sessions", json({ register_id, opening_float })),
+  openSession: (register_id: string, opening_float: number, warehouse_id?: string) =>
+    req<POSSession>(BASE + "/sessions", json({ register_id, opening_float, warehouse_id: warehouse_id || undefined })),
   closeSession: (id: string, closing_cash: number, notes?: string) =>
     req<POSSession>(`${BASE}/sessions/${id}/close`, json({ closing_cash, notes })),
 
   createSale: (body: {
     customer_id?: string;
-    payment_method: POSPaymentMethod;
+    payment_method?: POSPaymentMethod;
     amount_paid?: number;
     mpesa_ref?: string;
     lines: POSSaleLineCreate[];
+    payments?: POSTender[];
+    held_sale_id?: string;
   }) => req<POSSale>(BASE + "/sales", json(body)),
 
   listSales: () => req<POSSale[]>(`${BASE}/sales`),
   voidSale: (id: string) => req<POSSale>(`${BASE}/sales/${id}/void`, { method: "POST" }),
+  // M56.S02.T001
+  holdSale: (lines: POSSaleLineCreate[]) => req<POSSale>(`${BASE}/sales/hold`, json({ lines })),
+  listHeld: () => req<POSSale[]>(`${BASE}/sales/held`),
+  discardHeld: (id: string) => apiFetch(`${BASE}/sales/held/${id}/discard`, { method: "POST" }),
+  returnSale: (id: string, lines?: { line_id: string; qty: number }[]) =>
+    req<POSSale>(`${BASE}/sales/${id}/return`, json({ lines })),
+  stkPush: (phone: string, amount: number) => req<{ id: string; status: string }>(`${BASE}/mpesa/stk`, json({ phone, amount })),
+  mpesaStatus: (id: string) => req<{ id: string; status: string; receipt: string | null }>(`${BASE}/mpesa/${id}`),
+  scan: (code: string) => req<POSScan>(`${BASE}/scan?code=${encodeURIComponent(code)}`),
 };
 
 export function fmtKES(v: number) {

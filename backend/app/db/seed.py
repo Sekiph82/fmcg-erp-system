@@ -272,6 +272,9 @@ PERMISSIONS = [
     ("document_templates", "view",    "View Document Templates",    "List document templates and their versions", False),
     ("document_templates", "manage",  "Manage Document Templates",  "Create and edit draft document templates", False),
     ("document_templates", "approve", "Approve Document Templates", "Approve a template another person drafted", False),
+    # M56.S02.T001 POS: voids and returns, and line discounts above POS_DISCOUNT_OVERRIDE_PCT
+    ("pos", "void",              "Void / Return POS Sales",  "Void a POS sale or take back its lines",            False),
+    ("pos", "discount_override", "POS Discount Override",   "Give a line discount above the POS threshold",       False),
 
     # ── Bulk Import permissions ────────────────────────────────────────────────
     # Each module gets:  <module>.import  (run the import) and
@@ -919,6 +922,7 @@ ROLE_DEFINITIONS = {
             "consumer_complaints.view", "consumer_complaints.create", "consumer_complaints.edit",
             "mpesa.initiate_payment", "mpesa.view_transactions",
             "inventory.view", "products.view",
+            "pos.void", "pos.discount_override",   # M56.S02.T001 store / sales manager signs off voids, returns and big discounts
             # Import: own module only
             *_import("sales", "products"),
         ],
@@ -1160,6 +1164,10 @@ ROLE_DEFINITIONS = {
         "permissions": ["planning.view_all", "planning.create_all", "planning.edit_all", "planning.calculate_all",
                         "mps.view", "mps.create", "mps.edit", "mps.calculate", "mps.simulate", "mrp.view_all", "mrp.run_own_scope",
                         "production.view", "inventory.view", "sales.view", "procurement.view"],
+    },
+    "pos_cashier": {   # M56.S02.T001 counter till: sells, holds, scans, takes M-Pesa; voids, returns and big discounts need a manager
+        "description": "POS cashier: runs a register session, sells, holds carts, scans, takes cash / M-Pesa / card",
+        "permissions": ["sales.view", "sales.create", "products.view", "inventory.view", "mpesa.initiate_payment"],
     },
     "sales_order_desk": {
         "description": "Order desk: confirms incoming shop/distributor/field orders and follows them to delivery",
