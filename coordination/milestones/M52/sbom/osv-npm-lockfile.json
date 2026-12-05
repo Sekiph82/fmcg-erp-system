@@ -1,0 +1,8 @@
+{
+ "source": "api.osv.dev querybatch on frontend/package-lock.json (every installed package, prod and dev)",
+ "scanned_on": "2026-12-05",
+ "packages": 698,
+ "vulnerable": [],
+ "high_or_critical": [],
+ "details": {}
+}

@@ -58,7 +58,8 @@
     "typescript": "^5"
   },
   "overrides": {
+    "cross-spawn": "7.1.2",
     "follow-redirects": "1.16.2",
-    "minimatch": "11.0.1"
+    "minimatch": "11.0.10"
   }
 }
