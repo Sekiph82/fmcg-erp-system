@@ -204,6 +204,22 @@ services:
           cpus: "2.0"
           memory: 1G
 
+  # M56.S01.T001 PDF render sidecar (pdfme). Internal network only (no ports); every call needs INTERNAL_SERVICE_TOKEN. The ERP needs
+  # PDF_RENDER_URL=http://pdf-render:3000, INTERNAL_SERVICE_HOSTS=pdf-render:3000 and the same INTERNAL_SERVICE_TOKEN. Profile "documents".
+  pdf-render:
+    image: fmcg-erp-pdf-render:prod
+    build:
+      context: ./services/pdf-render
+    profiles: ["documents"]
+    restart: unless-stopped
+    environment:
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-}   # empty = the sidecar refuses to start
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+
   # M57.S03.T010 backup (profile "backup": docker compose -f docker-compose.prod.yml --profile backup run --rm backup, then
   # ... run --rm backup-seal). Step 1 dumps the database (owner role) and archives the three storage volumes into backup_work;
   # step 2 encrypts the set (AES-256-GCM, BACKUP_ENCRYPTION_KEY) into ./backups/sealed for the off-site copy and deletes the

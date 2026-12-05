@@ -1,0 +1,16 @@
+{
+  "name": "povu-pdf-render",
+  "private": true,
+  "version": "1.0.0",
+  "description": "M56.S01.T001 internal PDF render sidecar: pdfme generator (MIT) behind a service token",
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": { "start": "node server.mjs", "test": "node --test test/render.test.mjs test/server.test.mjs" },
+  "dependencies": {
+    "@pdfme/common": "6.2.8",
+    "@pdfme/generator": "6.2.8",
+    "@pdfme/schemas": "6.2.8",
+    "@expo-google-fonts/noto-sans": "0.4.2"
+  },
+  "devDependencies": { "jsqr": "1.4.0", "pdfjs-dist": "4.10.38", "@napi-rs/canvas": "0.1.80" }
+}

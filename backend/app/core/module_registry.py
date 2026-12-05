@@ -619,6 +619,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="helpdesk", route_prefix="/helpdesk", import_path="app.api.v1.endpoints.helpdesk", tags=('helpdesk',)),
     EndpointRouteDefinition(key="project", route_prefix="/projects", import_path="app.api.v1.endpoints.project", tags=('projects',)),
     EndpointRouteDefinition(key="pos", route_prefix="/pos", import_path="app.api.v1.endpoints.pos", tags=('pos',)),
+    EndpointRouteDefinition(key="document_templates", route_prefix="/document-templates", import_path="app.api.v1.endpoints.document_templates", tags=('documents',)),  # M56.S01.T001
     EndpointRouteDefinition(key="bank_api", route_prefix="/bank-api", import_path="app.api.v1.endpoints.bank_api", tags=('bank-api',)),
     EndpointRouteDefinition(key="graphql", route_prefix="/graphql", import_path="app.api.v1.endpoints.graphql_api", tags=('graphql',)),
     EndpointRouteDefinition(key="surveys", route_prefix="/surveys", import_path="app.api.v1.endpoints.surveys", tags=('surveys',)),

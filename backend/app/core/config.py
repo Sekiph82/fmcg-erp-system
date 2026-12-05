@@ -300,6 +300,7 @@ class Settings(BaseSettings):
     INTERNAL_SERVICE_HOSTS: str = ""
     INTERNAL_SERVICE_TOKEN: str = ""
     INTERNAL_SERVICE_MODE: str = ""
+    PDF_RENDER_URL: str = "http://localhost:3000"   # M56.S01.T001 pdf-render sidecar; must also be listed in INTERNAL_SERVICE_HOSTS
     OAUTH_REDIRECT_BASE_URL: str = ""          # blank = PUBLIC_API_URL; callback is /api/v1/integrations/oauth/callback
     GOOGLE_OAUTH_CLIENT_ID: str = ""
     GOOGLE_OAUTH_CLIENT_SECRET: str = ""

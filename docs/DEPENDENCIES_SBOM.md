@@ -68,12 +68,13 @@ exact version, adds it to the SBOM outputs above and keeps the upstream licence 
 
 | Component | Licence | Used by | How it is taken | Status |
 |---|---|---|---|---|
-| `@pdfme/common`, `@pdfme/schemas`, `@pdfme/generator` (pdfme) | MIT | M56.S01.T001 `pdf-render` sidecar | published npm packages, pinned; no source vendored | not installed yet |
+| `@pdfme/common`, `@pdfme/schemas`, `@pdfme/generator` (pdfme) | MIT | M56.S01.T001 `pdf-render` sidecar | published npm packages 6.2.8, exact pins + `services/pdf-render/package-lock.json`; no source vendored | installed (sidecar only) |
 | `@pdfme/ui` (pdfme) | MIT | M56.S01.T002 template designer | published npm package, pinned | not installed yet |
 | LiveKit Agents (`livekit-agents`) | Apache-2.0 | M56.S06.T001 voice agent worker | published Python package, pinned, own process | not installed yet |
 | PaddleOCR models (ONNX exports) | Apache-2.0 | M56.S03.T001 OCR sidecar | model files with their licence and model card | not installed yet |
 | Uptime Kuma 2 image (`louislam/uptime-kuma`) | MIT | M56.S05.T001 monitoring sidecar | upstream image pinned by digest, no code copied | not installed yet |
-| Noto Sans fonts | OFL-1.1 | M56.S01.T001 PDF glyphs (Turkish/Swahili) | font files with OFL text | not installed yet |
+| Noto Sans fonts (`@expo-google-fonts/noto-sans` 0.4.2, Regular + Bold TTF) | OFL-1.1 (package MIT AND OFL-1.1) | M56.S01.T001 PDF glyphs (Turkish/Swahili) | npm package, pinned | installed (sidecar only) |
+| `pdfjs-dist` 4.10.38, `@napi-rs/canvas` 0.1.80, `jsqr` 1.4.0 | Apache-2.0, MIT, Apache-2.0 | M56.S01.T001 sidecar tests only (read PDF text, decode the QR) | devDependencies, not in the image (`npm ci --omit=dev`) | installed (dev) |
 
 Sidecars are called only through `core/provider_http.internal_client()` (allow-list, service token, private-IP pinning; see
 `docs/INTEGRATION_HARNESS.md`). opensourcepos, missed-call-textback and auto-reply-calls contribute behaviours/ideas only (clean-room); no code or

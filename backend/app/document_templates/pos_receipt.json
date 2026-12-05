@@ -1,0 +1,198 @@
+{
+ "basePdf": {
+  "width": 80,
+  "height": 200,
+  "padding": [
+   4,
+   3,
+   4,
+   3
+  ]
+ },
+ "schemas": [
+  [
+   {
+    "name": "company_name",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 4
+    },
+    "width": 74,
+    "height": 6,
+    "fontSize": 11,
+    "alignment": "center",
+    "fontName": "NotoSansBold"
+   },
+   {
+    "name": "company_address",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 10
+    },
+    "width": 74,
+    "height": 10,
+    "fontSize": 7,
+    "alignment": "center"
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 21
+    },
+    "width": 74,
+    "height": 5,
+    "fontSize": 9,
+    "alignment": "center",
+    "fontName": "NotoSansBold"
+   },
+   {
+    "name": "receipt_number",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 26
+    },
+    "width": 37,
+    "height": 4,
+    "fontSize": 7,
+    "alignment": "left"
+   },
+   {
+    "name": "receipt_date",
+    "type": "text",
+    "position": {
+     "x": 40,
+     "y": 26
+    },
+    "width": 37,
+    "height": 4,
+    "fontSize": 7,
+    "alignment": "right"
+   },
+   {
+    "name": "lines",
+    "type": "table",
+    "position": {
+     "x": 3,
+     "y": 34
+    },
+    "width": 74,
+    "height": 20,
+    "showHead": true,
+    "head": [
+     "Item",
+     "Qty",
+     "Amount"
+    ],
+    "headWidthPercentages": [
+     58,
+     14,
+     28
+    ],
+    "columnStyles": {
+     "alignment": {
+      "1": "right",
+      "2": "right"
+     }
+    },
+    "headStyles": {
+     "fontName": "NotoSansBold",
+     "fontSize": 7,
+     "alignment": "left",
+     "verticalAlignment": "middle",
+     "lineHeight": 1,
+     "characterSpacing": 0,
+     "fontColor": "#000000",
+     "backgroundColor": "#ffffff",
+     "borderColor": "",
+     "borderWidth": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0.2,
+      "left": 0
+     },
+     "padding": {
+      "top": 1.5,
+      "right": 2,
+      "bottom": 1.5,
+      "left": 2
+     }
+    },
+    "bodyStyles": {
+     "fontSize": 7,
+     "alignment": "left",
+     "verticalAlignment": "middle",
+     "lineHeight": 1,
+     "characterSpacing": 0,
+     "fontColor": "#000000",
+     "backgroundColor": "",
+     "alternateBackgroundColor": "#ffffff",
+     "borderColor": "#888888",
+     "borderWidth": {
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+     },
+     "padding": {
+      "top": 1.5,
+      "right": 2,
+      "bottom": 1.5,
+      "left": 2
+     }
+    },
+    "repeatHead": true
+   },
+   {
+    "name": "totals",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 44
+    },
+    "width": 74,
+    "height": 14,
+    "fontSize": 8,
+    "alignment": "right"
+   },
+   {
+    "name": "payment",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 59
+    },
+    "width": 74,
+    "height": 9,
+    "fontSize": 7,
+    "alignment": "right"
+   },
+   {
+    "name": "etims_qr",
+    "type": "qrcode",
+    "position": {
+     "x": 25,
+     "y": 69
+    },
+    "width": 30,
+    "height": 30
+   },
+   {
+    "name": "footer",
+    "type": "text",
+    "position": {
+     "x": 3,
+     "y": 100
+    },
+    "width": 74,
+    "height": 6,
+    "fontSize": 7,
+    "alignment": "center"
+   }
+  ]
+ ]
+}

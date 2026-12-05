@@ -268,6 +268,10 @@ PERMISSIONS = [
     ("esign", "sign",    "Sign Electronically", "Sign assigned electronic signature tasks", False),
     ("esign", "cancel",  "Cancel E-Signature",  "Cancel own signature requests",            False),
     ("esign", "admin",   "Admin E-Signatures",  "Administer electronic signature workflow", False),
+    # M56.S01.T001 document templates (pdfme): printing a record needs that record's own right; templates need these
+    ("document_templates", "view",    "View Document Templates",    "List document templates and their versions", False),
+    ("document_templates", "manage",  "Manage Document Templates",  "Create and edit draft document templates", False),
+    ("document_templates", "approve", "Approve Document Templates", "Approve a template another person drafted", False),
 
     # ── Bulk Import permissions ────────────────────────────────────────────────
     # Each module gets:  <module>.import  (run the import) and
@@ -661,6 +665,7 @@ ROLE_DEFINITIONS = {
             "knowledge_base.view", "knowledge_base.create", "knowledge_base.edit", "knowledge_base.publish", "knowledge_base.delete", "knowledge_base.admin",
             "esign.view", "esign.request", "esign.sign", "esign.cancel", "esign.admin",
             "partner_portal.manage_access",
+            "document_templates.view", "document_templates.manage", "document_templates.approve",
             "hr.view", "hr.cards_manage",   # IT prints and fixes business cards (M42)
             "reports.view", "reports.create", "reports.edit", "reports.run", "reports.export", "reports.admin",
             "notifications.view", "notifications.manage", "notifications.send", "notifications.configure", "notifications.report", "notifications.admin",
