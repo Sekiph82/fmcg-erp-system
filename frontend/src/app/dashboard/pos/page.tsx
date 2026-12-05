@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { ModuleWorkspace } from "@/components/workspace";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { posApi, POSTender, POSTenderMethod, fmtKES } from "@/lib/pos";
+import { posApi, POSTender, POSTenderMethod, fmtKES, printReceipt } from "@/lib/pos";
 import { productsApi } from "@/lib/products";
 import { warehousesApi } from "@/lib/warehouses";
 import { Button } from "@/components/ui/Button";
@@ -84,9 +84,12 @@ function OpenSessionModal({ onClose, onOpen }: { onClose: () => void; onOpen: ()
 function CloseSessionModal({ sessionId, onClose }: { sessionId: string; onClose: () => void }) {
   const qc = useQueryClient();
   const [cash, setCash] = useState("0");
+  const [mpesa, setMpesa] = useState("");
+  const [card, setCard] = useState("");
   const [notes, setNotes] = useState("");
+  const num = (v: string) => (v.trim() === "" ? undefined : parseFloat(v) || 0);
   const mut = useMutation({
-    mutationFn: () => posApi.closeSession(sessionId, parseFloat(cash) || 0, notes || undefined),
+    mutationFn: () => posApi.closeSession(sessionId, parseFloat(cash) || 0, notes || undefined, num(mpesa), num(card)),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["pos-session"] }); onClose(); },
   });
   return (
@@ -98,6 +101,17 @@ function CloseSessionModal({ sessionId, onClose }: { sessionId: string; onClose:
           <input type="number" min={0} step={0.01} className="w-full border rounded px-3 py-2 text-sm mt-1" value={cash}
             onChange={e => setCash(e.target.value)} />
         </div>
+        <div className="grid grid-cols-2 gap-2">
+          <label className="text-sm font-medium text-gray-700">{tx("M-Pesa counted (KES)")}
+            <input type="number" min={0} step={0.01} className="w-full border rounded px-3 py-2 text-sm mt-1" value={mpesa}
+              onChange={e => setMpesa(e.target.value)} />
+          </label>
+          <label className="text-sm font-medium text-gray-700">{tx("Card slips counted (KES)")}
+            <input type="number" min={0} step={0.01} className="w-full border rounded px-3 py-2 text-sm mt-1" value={card}
+              onChange={e => setCard(e.target.value)} />
+          </label>
+        </div>
+        <p className="text-xs text-gray-500">{tx("Blind count: enter what you counted. The system works out the expected amounts and any difference.")}</p>
         <div>
           <label className="text-sm font-medium text-gray-700">{tx("Notes")}</label>
           <textarea className="w-full border rounded px-3 py-2 text-sm mt-1" rows={2} value={notes}
@@ -108,6 +122,39 @@ function CloseSessionModal({ sessionId, onClose }: { sessionId: string; onClose:
           <Button onClick={() => mut.mutate()} disabled={mut.isPending} className="bg-red-600 hover:bg-red-700">
             {mut.isPending ? tx("Closing…") : tx("Close Register")}
           </Button>
+        </div>
+        {mut.isError && <p className="text-xs text-red-600">{(mut.error as Error).message}</p>}
+      </div>
+    </div>
+  );
+}
+
+// ── Cash drop / paid-out (M56.S02.T002) ───────────────────────────────────────
+
+function CashMovementModal({ sessionId, onClose }: { sessionId: string; onClose: () => void }) {
+  const [kind, setKind] = useState<"DROP" | "PAYOUT">("DROP");
+  const [amount, setAmount] = useState("");
+  const [reason, setReason] = useState("");
+  const mut = useMutation({
+    mutationFn: () => posApi.cashMovement(sessionId, kind, parseFloat(amount) || 0, reason || undefined),
+    onSuccess: onClose,
+  });
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+      <div className="bg-white rounded-2xl shadow-2xl w-80 p-6 space-y-4">
+        <h2 className="text-lg font-bold">{tx("Cash out of the drawer")}</h2>
+        <select aria-label={tx("Kind")} value={kind} onChange={e => setKind(e.target.value as "DROP" | "PAYOUT")}
+          className="w-full border rounded px-3 py-2 text-sm">
+          <option value="DROP">{tx("Cash drop to the safe")}</option>
+          <option value="PAYOUT">{tx("Paid-out (petty expense)")}</option>
+        </select>
+        <input type="number" min={0} step={0.01} aria-label={tx("Amount")} placeholder={tx("Amount")} value={amount}
+          onChange={e => setAmount(e.target.value)} className="w-full border rounded px-3 py-2 text-sm" />
+        <input aria-label={tx("Reason")} placeholder={tx("Reason")} value={reason} maxLength={200}
+          onChange={e => setReason(e.target.value)} className="w-full border rounded px-3 py-2 text-sm" />
+        <div className="flex gap-2 justify-end">
+          <Button variant="secondary" onClick={onClose}>{tx("Cancel")}</Button>
+          <Button onClick={() => mut.mutate()} disabled={mut.isPending || !(parseFloat(amount) > 0)}>{tx("Record")}</Button>
         </div>
         {mut.isError && <p className="text-xs text-red-600">{(mut.error as Error).message}</p>}
       </div>
@@ -232,7 +279,9 @@ function POSTerminalTab() {
   const [showOpenSession, setShowOpenSession] = useState(false);
   const [showCloseSession, setShowCloseSession] = useState(false);
   const [showPayment, setShowPayment] = useState(false);
-  const [lastSale, setLastSale] = useState<{ no: string; total: number; change: number } | null>(null);
+  const [lastSale, setLastSale] = useState<{ id: string; no: string; total: number; change: number } | null>(null);
+  const [showCash, setShowCash] = useState(false);
+  const [printError, setPrintError] = useState("");
   const [heldId, setHeldId] = useState<string | null>(null);
   const [showHeld, setShowHeld] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
@@ -335,7 +384,7 @@ function POSTerminalTab() {
     mutationFn: (payments: POSTender[]) =>
       posApi.createSale({ lines: cartLines(), payments, held_sale_id: heldId ?? undefined }),
     onSuccess: (sale) => {
-      setLastSale({ no: sale.sale_no, total: Number(sale.sale_total), change: Number(sale.change_given ?? 0) });
+      setLastSale({ id: sale.id, no: sale.sale_no, total: Number(sale.sale_total), change: Number(sale.change_given ?? 0) });
       setCart([]);
       setHeldId(null);
       setShowPayment(false);
@@ -382,6 +431,12 @@ function POSTerminalTab() {
           )}
           <button onClick={() => setShowHelp(true)} title={tx("Keyboard shortcuts")}
             className="text-xs px-2 py-1.5 rounded border border-gray-200 text-gray-600 hover:bg-gray-50">?</button>
+          {hasSession && (
+            <button onClick={() => setShowCash(true)}
+              className="text-xs px-3 py-1.5 rounded bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100">
+              {tx("Cash drop / paid-out")}
+            </button>
+          )}
           {hasSession && (
             <button onClick={() => setShowHeld(true)}
               className="text-xs px-3 py-1.5 rounded bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100">
@@ -459,7 +514,12 @@ function POSTerminalTab() {
             <div className="font-semibold text-green-700">{tx("Sale")} {lastSale.no} {tx("complete")}</div>
             <div className="text-green-600">{tx("Total:")} {fmtKES(lastSale.total)}</div>
             {lastSale.change > 0 && <div className="text-green-600">{tx("Change:")} {fmtKES(lastSale.change)}</div>}
-            <button onClick={() => setLastSale(null)} className="text-xs text-green-500 mt-1 hover:underline">{tx("Dismiss")}</button>
+            <div className="flex gap-3 mt-1">
+              <button onClick={() => { setPrintError(""); printReceipt(lastSale.id).catch(e => setPrintError((e as Error).message)); }}
+                className="text-xs text-green-700 font-semibold hover:underline">{tx("Print receipt")}</button>
+              <button onClick={() => setLastSale(null)} className="text-xs text-green-500 hover:underline">{tx("Dismiss")}</button>
+            </div>
+            {printError && <div className="text-xs text-red-600 mt-1">{printError}</div>}
           </div>
         )}
 
@@ -542,6 +602,7 @@ function POSTerminalTab() {
       {showOpenSession && (
         <OpenSessionModal onClose={() => setShowOpenSession(false)} onOpen={() => refetchSession()} />
       )}
+      {showCash && hasSession && <CashMovementModal sessionId={session.id} onClose={() => setShowCash(false)} />}
       {showCloseSession && hasSession && (
         <CloseSessionModal sessionId={session.id} onClose={() => setShowCloseSession(false)} />
       )}

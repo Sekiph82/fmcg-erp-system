@@ -34,18 +34,18 @@ LABELS = {
            "deliver_to": "Deliver to", "due": "Due", "subtotal": "Subtotal", "vat": "VAT", "total": "Total", "paid": "Paid",
            "change": "Change", "thanks": "Thank you for your business.", "received_by": "Received by (name, signature, date)",
            "head_invoice": ["#", "Item", "Qty", "Unit price", "Amount"], "head_delivery": ["#", "Item", "Qty", "Unit", "Lot"],
-           "head_receipt": ["Item", "Qty", "Amount"], "kra_pin": "KRA PIN", "order": "Order"},
+           "head_receipt": ["Item", "Qty", "Amount"], "kra_pin": "KRA PIN", "order": "Order", "discount": "Discount", "on": "on"},
     "sw": {"SALES_INVOICE": "Ankara ya kodi", "DELIVERY_NOTE": "Hati ya kupokea mzigo", "POS_RECEIPT": "Risiti", "bill_to": "Mnunuzi",
            "deliver_to": "Peleka kwa", "due": "Tarehe ya kulipa", "subtotal": "Jumla ndogo", "vat": "VAT", "total": "Jumla",
            "paid": "Imelipwa", "change": "Chenji", "thanks": "Asante kwa biashara yako.",
            "received_by": "Imepokelewa na (jina, sahihi, tarehe)",
            "head_invoice": ["#", "Bidhaa", "Idadi", "Bei ya kipimo", "Kiasi"], "head_delivery": ["#", "Bidhaa", "Idadi", "Kipimo", "Kundi"],
-           "head_receipt": ["Bidhaa", "Idadi", "Kiasi"], "kra_pin": "PIN ya KRA", "order": "Oda"},
+           "head_receipt": ["Bidhaa", "Idadi", "Kiasi"], "kra_pin": "PIN ya KRA", "order": "Oda", "discount": "Punguzo", "on": "juu ya"},
     "tr": {"SALES_INVOICE": "Vergi faturası", "DELIVERY_NOTE": "İrsaliye", "POS_RECEIPT": "Fiş", "bill_to": "Fatura adresi",
            "deliver_to": "Teslim adresi", "due": "Vade", "subtotal": "Ara toplam", "vat": "KDV", "total": "Toplam", "paid": "Ödenen",
            "change": "Para üstü", "thanks": "Teşekkür ederiz.", "received_by": "Teslim alan (ad, imza, tarih)",
            "head_invoice": ["#", "Ürün", "Miktar", "Birim fiyat", "Tutar"], "head_delivery": ["#", "Ürün", "Miktar", "Birim", "Parti"],
-           "head_receipt": ["Ürün", "Miktar", "Tutar"], "kra_pin": "KRA PIN", "order": "Sipariş"},
+           "head_receipt": ["Ürün", "Miktar", "Tutar"], "kra_pin": "KRA PIN", "order": "Sipariş", "discount": "İndirim", "on": "matrah"},
 }
 
 EXTRA_LABELS = {'en': {'QUOTE': 'Quotation', 'PO': 'Purchase order', 'GRN': 'Goods received note', 'PAYSLIP': 'Payslip', 'LOT_LABEL': 'Lot label', 'valid_until': 'Valid until', 'supplier': 'Supplier', 'expected': 'Expected', 'warehouse': 'Warehouse', 'employee': 'Employee', 'net': 'Net pay', 'lot': 'Lot', 'expiry': 'Expiry', 'made': 'Made', 'period': 'Period', 'head_quote': ['#', 'Item', 'Qty', 'Unit price', 'Disc %', 'Amount'], 'head_po': ['#', 'Item', 'Qty', 'Unit', 'Unit price', 'Amount'], 'head_grn': ['#', 'Item', 'Received', 'Accepted', 'Rejected', 'Unit', 'Lot', 'Expiry'], 'head_payslip': ['Item', 'Amount (KES)'], 'pay_rows': ['Basic salary', 'Housing allowance', 'Transport allowance', 'Other allowances', 'Overtime', 'Gross pay', 'PAYE', 'SHIF', 'NSSF', 'Housing levy', 'Other deductions', 'Total deductions']}, 'sw': {'QUOTE': 'Nukuu ya bei', 'PO': 'Agizo la ununuzi', 'GRN': 'Hati ya kupokea bidhaa', 'PAYSLIP': 'Hati ya mshahara', 'LOT_LABEL': 'Lebo ya kundi', 'valid_until': 'Halali hadi', 'supplier': 'Msambazaji', 'expected': 'Inatarajiwa', 'warehouse': 'Ghala', 'employee': 'Mfanyakazi', 'net': 'Mshahara halisi', 'lot': 'Kundi', 'expiry': 'Mwisho wa matumizi', 'made': 'Imetengenezwa', 'period': 'Kipindi', 'head_quote': ['#', 'Bidhaa', 'Idadi', 'Bei ya kipimo', 'Punguzo %', 'Kiasi'], 'head_po': ['#', 'Bidhaa', 'Idadi', 'Kipimo', 'Bei ya kipimo', 'Kiasi'], 'head_grn': ['#', 'Bidhaa', 'Imepokelewa', 'Imekubaliwa', 'Imekataliwa', 'Kipimo', 'Kundi', 'Mwisho'], 'head_payslip': ['Kipengele', 'Kiasi (KES)'], 'pay_rows': ['Mshahara wa msingi', 'Posho ya nyumba', 'Posho ya usafiri', 'Posho nyingine', 'Saa za ziada', 'Mshahara jumla', 'PAYE', 'SHIF', 'NSSF', 'Ushuru wa nyumba', 'Makato mengine', 'Jumla ya makato']}, 'tr': {'QUOTE': 'Teklif', 'PO': 'Satın alma siparişi', 'GRN': 'Mal kabul fişi', 'PAYSLIP': 'Maaş bordrosu', 'LOT_LABEL': 'Parti etiketi', 'valid_until': 'Geçerlilik', 'supplier': 'Tedarikçi', 'expected': 'Beklenen', 'warehouse': 'Depo', 'employee': 'Çalışan', 'net': 'Net ödeme', 'lot': 'Parti', 'expiry': 'Son kullanma', 'made': 'Üretim', 'period': 'Dönem', 'head_quote': ['#', 'Ürün', 'Miktar', 'Birim fiyat', 'İnd. %', 'Tutar'], 'head_po': ['#', 'Ürün', 'Miktar', 'Birim', 'Birim fiyat', 'Tutar'], 'head_grn': ['#', 'Ürün', 'Gelen', 'Kabul', 'Red', 'Birim', 'Parti', 'SKT'], 'head_payslip': ['Kalem', 'Tutar (KES)'], 'pay_rows': ['Temel maaş', 'Konut yardımı', 'Ulaşım yardımı', 'Diğer yardımlar', 'Fazla mesai', 'Brüt maaş', 'PAYE', 'SHIF', 'NSSF', 'Konut vergisi', 'Diğer kesintiler', 'Toplam kesinti']}}
@@ -195,16 +195,29 @@ async def build_inputs(db: AsyncSession, doc_type: str, record_id: uuid.UUID, L:
     if doc_type == "POS_RECEIPT":
         from app.models.pos import POSSale, POSSaleLine
         s = (await db.execute(select(POSSale).where(POSSale.id == record_id).options(
-            selectinload(POSSale.lines).selectinload(POSSaleLine.product)))).scalar_one_or_none()
+            selectinload(POSSale.lines).selectinload(POSSaleLine.product), selectinload(POSSale.payments)))).scalar_one_or_none()
         if s is None:
             raise TemplateError("Sale not found", 404)
-        rows = [[ln.product.name if ln.product else "", num(ln.qty), f"{Decimal(ln.line_total or 0):,.2f}"] for ln in s.lines]
-        pay = f"{L['paid']} {money(s.amount_paid)} ({s.payment_method.value if hasattr(s.payment_method, 'value') else s.payment_method})"
+        # M56.S02.T002: line discounts, VAT per rate, every tender, eTIMS receipt number + QR, receipt barcode
+        rows, vat = [], {}
+        for ln in s.lines:
+            gross = Decimal(ln.unit_price) * Decimal(ln.qty)
+            disc = gross * Decimal(ln.discount_pct or 0) / 100 + Decimal(ln.discount_amount or 0)
+            rows.append([ln.product.name if ln.product else "", num(ln.qty), f"{gross:,.2f}"])
+            if disc > 0:
+                rows.append([f"  {L['discount']} {num(ln.discount_pct)}%" if ln.discount_pct else f"  {L['discount']}", "", f"-{disc:,.2f}"])
+            base, b0 = gross - disc, vat.get(num(ln.tax_rate), (Decimal(0), Decimal(0)))
+            vat[num(ln.tax_rate)] = (b0[0] + base, b0[1] + base * Decimal(ln.tax_rate) / 100)
+        vat_rows = "\n".join(f"{L['vat']} {r}% {L['on']} {money(b)}: {money(t)}" for r, (b, t) in sorted(vat.items()))
+        tenders = "\n".join(f"{p.method} {money(p.amount)}" + (f" ({p.reference})" if p.reference else "") for p in s.payments) \
+            or f"{L['paid']} {money(s.amount_paid)}"
         return {**head, "receipt_number": s.sale_no, "receipt_date": (s.created_at or datetime.now(timezone.utc)).strftime("%Y-%m-%d %H:%M"),
                 "lines": json.dumps(rows, ensure_ascii=False),
-                "totals": f"{L['subtotal']} {money(s.subtotal)}\n{L['vat']} {money(s.tax_total)}\n{L['total']} {money(s.sale_total)}",
-                "payment": pay + (f"\n{L['change']} {money(s.change_given)}" if s.change_given else ""),
-                "etims_qr": "", "footer": L["thanks"]}
+                "totals": f"{L['subtotal']} {money(s.subtotal)}\n{L['discount']} -{money(s.discount_total)}\n{vat_rows}\n"
+                          f"{L['total']} {money(s.sale_total)}",
+                "payment": tenders + (f"\n{L['change']} {money(s.change_given)}" if s.change_given else ""),
+                "etims_qr": s.etims_qr or "", "etims_no": f"eTIMS {s.etims_receipt_no}" if s.etims_receipt_no else "",
+                "receipt_barcode": s.sale_no, "footer": L["thanks"]}
     if doc_type == "QUOTE":
         from app.models.quotation import Quotation, QuotationLine
         q = (await db.execute(select(Quotation).where(Quotation.id == record_id).options(
@@ -320,10 +333,13 @@ def sample_inputs(doc_type: str, locale: str = "en") -> dict:
                           "lines": json.dumps([["1", "POVU Safi dish soap 500 ml", "12", "PCS", "LOT-2612"]], ensure_ascii=False),
                           "received_by": L["received_by"]},
         "POS_RECEIPT": {"receipt_number": "POS-POVU-0001", "receipt_date": "2026-12-05 10:00",
-                        "lines": json.dumps([["POVU Usafi floor cleaner 1 l", "2", "560.00"]], ensure_ascii=False),
-                        "totals": f"{L['subtotal']} KES 482.76\n{L['vat']} KES 77.24\n{L['total']} KES 560.00",
-                        "payment": f"{L['paid']} KES 600.00 (CASH)\n{L['change']} KES 40.00",
-                        "etims_qr": "https://etims.povu-demo.test/verify?inv=POS-POVU-0001", "footer": L["thanks"]},
+                        "lines": json.dumps([["POVU Usafi floor cleaner 1 l", "2", "500.00"], [f"  {L['discount']} 10%", "", "-50.00"]],
+                                            ensure_ascii=False),
+                        "totals": f"{L['subtotal']} KES 500.00\n{L['discount']} -KES 50.00\n{L['vat']} 16% {L['on']} KES 450.00: KES 72.00\n"
+                                  f"{L['total']} KES 522.00",
+                        "payment": f"CASH KES 600.00\n{L['change']} KES 78.00",
+                        "etims_qr": "https://etims.povu-demo.test/verify?inv=POS-POVU-0001", "etims_no": "eTIMS KRA-POS-POVU-0001",
+                        "receipt_barcode": "POS-POVU-0001", "footer": L["thanks"]},
         "QUOTE": {"quote_number": "QT-POVU-0001 v1", "quote_date": "2026-12-05", "valid_until": f"{L['valid_until']} 2027-01-04",
                   "customer_label": L["bill_to"], "customer": "Duka Safi\nKawangware Market",
                   "lines": json.dumps([["1", "POVU Safi dish soap 500 ml", "12", "120.00", "5", "1,368.00"]], ensure_ascii=False),

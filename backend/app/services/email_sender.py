@@ -48,7 +48,8 @@ def _send_smtp(to_email: str, otp: str) -> None:
 
 
 
-def send_email(to_email: str, subject: str, body: str, headers: dict | None = None, html: str | None = None) -> str:
+def send_email(to_email: str, subject: str, body: str, headers: dict | None = None, html: str | None = None,
+               attachments: list[tuple[str, bytes, str]] | None = None) -> str:
     """Send one plain-text e-mail (plus an optional HTML alternative, M43.S01.T006 tracked mail) over the
     configured SMTP server (blocking; call in a thread).
     Returns the Message-ID. Raises on any SMTP failure, so callers never mark unsent mail as sent."""
@@ -63,6 +64,16 @@ def send_email(to_email: str, subject: str, body: str, headers: dict | None = No
         msg.attach(MIMEText(html, "html", "utf-8"))
     else:
         msg = MIMEText(body, "plain", "utf-8")
+    if attachments:   # M56.S02.T002 e-mailed POS receipt: (filename, bytes, mime type)
+        from email.mime.application import MIMEApplication
+        from email.mime.multipart import MIMEMultipart
+        outer = MIMEMultipart("mixed")
+        outer.attach(msg)
+        for name, data, mime in attachments:
+            part = MIMEApplication(data, _subtype=mime.split("/", 1)[1])
+            part.add_header("Content-Disposition", "attachment", filename=name)
+            outer.attach(part)
+        msg = outer
     msg["Subject"] = subject
     msg["From"] = settings.SMTP_FROM_EMAIL
     msg["To"] = to_email

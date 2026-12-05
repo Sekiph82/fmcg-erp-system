@@ -207,9 +207,11 @@ class SimulationETIMSConnector:
 
         # Normal path — ACCEPTED
         tims_serial = f"KRA-{invoice_no}-{invoice_date.replace('-', '')}"
+        # The QR is a verification link (live KRA receipts open KRA's invoice checker); plain text made phone
+        # cameras read the date as a phone number. Simulation points at a reserved example.com host, never at KRA.
         qr_data = (
-            f"INV={invoice_no}|DATE={invoice_date}"
-            f"|TOTAL={total}|HASH={invoice_hash[:16]}"
+            f"https://etims-sim.povu-demo.example.com/verify?inv={invoice_no}&date={invoice_date}"
+            f"&total={total}&sig={invoice_hash[:16]}"
         )
         accepted_at = datetime.now(timezone.utc)
         return ETimsConnectorResponse(

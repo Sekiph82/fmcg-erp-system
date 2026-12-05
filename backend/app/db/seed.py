@@ -275,6 +275,7 @@ PERMISSIONS = [
     # M56.S02.T001 POS: voids and returns, and line discounts above POS_DISCOUNT_OVERRIDE_PCT
     ("pos", "void",              "Void / Return POS Sales",  "Void a POS sale or take back its lines",            False),
     ("pos", "discount_override", "POS Discount Override",   "Give a line discount above the POS threshold",       False),
+    ("pos", "cashup_approve",    "Approve POS Cash-up",     "See X reports and approve a cash-up over the variance limit", False),
 
     # ── Bulk Import permissions ────────────────────────────────────────────────
     # Each module gets:  <module>.import  (run the import) and
@@ -922,7 +923,7 @@ ROLE_DEFINITIONS = {
             "consumer_complaints.view", "consumer_complaints.create", "consumer_complaints.edit",
             "mpesa.initiate_payment", "mpesa.view_transactions",
             "inventory.view", "products.view",
-            "pos.void", "pos.discount_override",   # M56.S02.T001 store / sales manager signs off voids, returns and big discounts
+            "pos.void", "pos.discount_override", "pos.cashup_approve",   # M56.S02.T001/T002 store / sales manager signs off voids, returns and big discounts
             # Import: own module only
             *_import("sales", "products"),
         ],

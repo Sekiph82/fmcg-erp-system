@@ -11,7 +11,8 @@ import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { ToastContainer } from "@/components/ui/Toast";
 import { useToast } from "@/hooks/useToast";
-import { tx } from "@/lib/i18n/core";
+import { tx, getLocale } from "@/lib/i18n/core";
+import { apiClient } from "@/lib/api";
 
 export default function ShipmentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -98,6 +99,19 @@ export default function ShipmentDetailPage() {
           <Badge label={shipment.status} variant={statusColor(shipment.status) as "green" | "blue" | "yellow" | "red"} />
         </div>
         <div className="flex gap-2">
+          <Button variant="secondary" onClick={async () => {
+            // delivery note (irsaliye) PDF from the pdfme template DELIVERY_NOTE, in the user's language
+            const w = window.open("", "_blank");
+            try {
+              const r = await apiClient.get(`/api/v1/document-templates/render/DELIVERY_NOTE/${shipment.id}?locale=${getLocale()}`,
+                { responseType: "blob" });
+              const url = URL.createObjectURL(r.data);
+              if (w) w.location.href = url; else window.open(url, "_blank");
+            } catch (e) {
+              w?.close();
+              toast("error", extractApiError(e));
+            }
+          }}>{tx("Print delivery note")}</Button>
           {canStartPicking && (
             <Button onClick={() => startPickingMut.mutate()} disabled={startPickingMut.isPending}>{tx("Start Picking")}</Button>
           )}

@@ -46,6 +46,7 @@ from app.schemas.pos import (
     OpenSessionRequest, CloseSessionRequest, POSSessionRead,
     POSSaleCreate, POSSaleRead, POSSaleLineRead, POSPaymentRead,
     POSDashboard, POSHoldCreate, POSReturnCreate, POSStkIn, POSScanRead,
+    CashMovementIn, ReceiptEmailIn,
 )
 
 router = APIRouter()
@@ -189,27 +190,162 @@ async def get_session(session_id: uuid.UUID, db: AsyncSession = Depends(get_db),
     return _session_read(await _get_session_or_404(db, session_id))
 
 
+async def _tender_totals(db: AsyncSession, session_id) -> dict:
+    """Per tender: what came in on sales, what went back on returns, net. Cash also loses the change given. Server-side only."""
+    rows = (await db.execute(
+        select(POSPayment.method, POSSale.sale_type, func.coalesce(func.sum(POSPayment.amount), 0))
+        .join(POSSale, POSPayment.sale_id == POSSale.id)
+        .where(POSSale.session_id == session_id, POSSale.status == POSSaleStatus.COMPLETED)
+        .group_by(POSPayment.method, POSSale.sale_type))).all()
+    out = {m: {"sales": Decimal("0"), "refunds": Decimal("0")} for m in ("CASH", "MPESA", "CARD")}
+    for method, kind, amount in rows:
+        out[method]["refunds" if kind == "RETURN" else "sales"] += Decimal(str(amount))
+    change = Decimal(str((await db.execute(select(func.coalesce(func.sum(POSSale.change_given), 0)).where(
+        POSSale.session_id == session_id, POSSale.status == POSSaleStatus.COMPLETED, POSSale.sale_type == "SALE"))).scalar()))
+    out["CASH"]["sales"] -= change
+    for t in out.values():
+        t["net"] = t["sales"] - t["refunds"]
+    return out
+
+
+async def _report_totals(db: AsyncSession, s: POSSession, counted: dict | None = None) -> tuple[dict, Decimal | None]:
+    """X/Z figures. Expected cash = float + net cash - drops - paid-outs; M-Pesa / card expected = their net tenders.
+    With `counted` (Z) each tender gets counted and variance; returns (totals, largest absolute variance)."""
+    from app.models.pos import POSCashMovement
+    sid = s.id
+    tenders = await _tender_totals(db, sid)
+    moves = dict((await db.execute(select(POSCashMovement.kind, func.coalesce(func.sum(POSCashMovement.amount), 0))
+                                   .where(POSCashMovement.session_id == sid).group_by(POSCashMovement.kind))).all())
+    drops, payouts = Decimal(str(moves.get("DROP", 0))), Decimal(str(moves.get("PAYOUT", 0)))
+    agg = lambda kind, col: select(func.count(POSSale.id), func.coalesce(func.sum(col), 0)).where(   # noqa: E731
+        POSSale.session_id == sid, POSSale.status == POSSaleStatus.COMPLETED, POSSale.sale_type == kind)
+    n_sales, gross = (await db.execute(agg("SALE", POSSale.sale_total))).one()
+    n_ret, ret_total = (await db.execute(agg("RETURN", POSSale.sale_total))).one()
+    disc, vat = (await db.execute(select(func.coalesce(func.sum(POSSale.discount_total), 0), func.coalesce(func.sum(POSSale.tax_total), 0))
+                                  .where(POSSale.session_id == sid, POSSale.status == POSSaleStatus.COMPLETED,
+                                         POSSale.sale_type == "SALE"))).one()
+    voids = (await db.execute(select(func.count(POSSale.id)).where(POSSale.session_id == sid,
+                                                                    POSSale.status == POSSaleStatus.VOIDED))).scalar()
+    float_ = Decimal(s.opening_float or 0)
+    out, worst = {}, None
+    for m, t in tenders.items():
+        expected = t["net"] + (float_ - drops - payouts if m == "CASH" else 0)
+        row = {"sales": t["sales"], "refunds": t["refunds"], "net": t["net"], "expected": expected}
+        if counted is not None and counted.get(m) is not None:
+            row["counted"] = Decimal(counted[m])
+            row["variance"] = row["counted"] - expected
+            worst = max(worst or Decimal("0"), abs(row["variance"]))
+        out[m] = {k: str(Decimal(v).quantize(CENT)) for k, v in row.items()}
+    totals = {"sales_count": n_sales, "returns_count": n_ret, "voids_count": voids, "gross_sales": str(Decimal(gross).quantize(CENT)),
+              "returns_total": str(Decimal(ret_total).quantize(CENT)), "discounts": str(Decimal(disc).quantize(CENT)),
+              "vat": str(Decimal(vat).quantize(CENT)), "opening_float": str(float_.quantize(CENT)),
+              "drops": str(drops.quantize(CENT)), "payouts": str(payouts.quantize(CENT)), "tenders": out}
+    return totals, worst
+
+
+def _report_read(r) -> dict:
+    return {"id": str(r.id), "session_id": str(r.session_id), "kind": r.kind, "report_no": r.report_no, "status": r.status,
+            "totals": r.totals, "variance": str(r.variance) if r.variance is not None else None,
+            "created_by": str(r.created_by) if r.created_by else None, "approved_by": str(r.approved_by) if r.approved_by else None,
+            "created_at": r.created_at.isoformat() if r.created_at else None}
+
+
 @router.post("/sessions/{session_id}/close", response_model=POSSessionRead)
 async def close_session(
     session_id: uuid.UUID,
     body: CloseSessionRequest,
     db: AsyncSession = Depends(get_db),
-    _: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
+    """Blind count: the cashier sends counted amounts only. The server writes the Z report; a variance over
+    POS_CASHUP_VARIANCE_LIMIT leaves it PENDING_APPROVAL for a second person with pos.cashup_approve."""
+    from app.models.pos import POSSessionReport
     s = await _get_session_or_404(db, session_id)
     if s.status == POSSessionStatus.CLOSED:
         raise HTTPException(422, "Session already closed")
-
-    cash_sales = await _session_cash(db, session_id)   # M56.S02.T001: cash tenders less change and cash refunds
-
+    counted = {"CASH": body.closing_cash, "MPESA": body.counted_mpesa, "CARD": body.counted_card}
+    totals, worst = await _report_totals(db, s, counted)
     s.status = POSSessionStatus.CLOSED
     s.closed_at = datetime.now(tz=timezone.utc)
     s.closing_cash = body.closing_cash
-    s.expected_cash = s.opening_float + cash_sales
+    s.expected_cash = Decimal(totals["tenders"]["CASH"]["expected"])
     s.cash_difference = body.closing_cash - s.expected_cash
     s.notes = body.notes
+    over = worst is not None and worst > Decimal(str(settings.POS_CASHUP_VARIANCE_LIMIT))
+    db.add(POSSessionReport(session_id=s.id, kind="Z", report_no=await _next_no(db, POSSessionReport.report_no, "Z"),
+                            status="PENDING_APPROVAL" if over else "FINAL", totals=totals, variance=worst, created_by=current_user.id))
     await db.commit()
     return _session_read(await _get_session_or_404(db, session_id))
+
+
+@router.post("/sessions/{session_id}/cash-movements", status_code=201)
+async def add_cash_movement(session_id: uuid.UUID, body: CashMovementIn, db: AsyncSession = Depends(get_db),
+                            current_user: User = Depends(get_current_user)):
+    """A cash drop to the safe or a paid-out from the drawer, by the session's cashier while the register is open."""
+    from app.models.pos import POSCashMovement
+    s = await _get_session_or_404(db, session_id)
+    if s.status != POSSessionStatus.OPEN:
+        raise HTTPException(422, "Session already closed")
+    if s.cashier_id != current_user.id and not has_permission(current_user, "pos.cashup_approve"):
+        raise HTTPException(403, "Only the register's cashier records its cash movements")
+    m = POSCashMovement(session_id=s.id, kind=body.kind, amount=body.amount, reason=body.reason, created_by=current_user.id)
+    db.add(m)
+    await db.commit()
+    return {"id": str(m.id), "kind": m.kind, "amount": str(m.amount), "reason": m.reason}
+
+
+@router.post("/sessions/{session_id}/x-report", status_code=201)
+async def x_report(session_id: uuid.UUID, db: AsyncSession = Depends(get_db),
+                   current_user: User = Depends(require_permission("pos", "cashup_approve"))):
+    """Mid-shift X report (supervisor only: it shows expected cash, which a blind-counting cashier must not see)."""
+    from app.models.pos import POSSessionReport
+    s = await _get_session_or_404(db, session_id)
+    totals, _ = await _report_totals(db, s)
+    r = POSSessionReport(session_id=s.id, kind="X", report_no=await _next_no(db, POSSessionReport.report_no, "X"), status="FINAL",
+                         totals=totals, created_by=current_user.id)
+    db.add(r)
+    await db.commit()
+    await db.refresh(r)
+    return _report_read(r)
+
+
+@router.get("/sessions/{session_id}/reports")
+async def session_reports(session_id: uuid.UUID, db: AsyncSession = Depends(get_db),
+                          current_user: User = Depends(get_current_user)):
+    """The session's X/Z reports. A cashier sees the Z of their own closed session; X reports need pos.cashup_approve."""
+    from app.models.pos import POSSessionReport
+    s = await _get_session_or_404(db, session_id)
+    boss = has_permission(current_user, "pos.cashup_approve")
+    if not boss and s.cashier_id != current_user.id:
+        raise HTTPException(403, "Only the register's cashier or a cash-up approver sees its reports")
+    q = select(POSSessionReport).where(POSSessionReport.session_id == s.id).order_by(POSSessionReport.created_at)
+    return [_report_read(r) for r in (await db.execute(q)).scalars() if boss or r.kind == "Z"]
+
+
+@router.get("/reports/pending")
+async def pending_cashups(db: AsyncSession = Depends(get_db),
+                          _: User = Depends(require_permission("pos", "cashup_approve"))):
+    from app.models.pos import POSSessionReport
+    q = select(POSSessionReport).where(POSSessionReport.status == "PENDING_APPROVAL").order_by(POSSessionReport.created_at)
+    return [_report_read(r) for r in (await db.execute(q)).scalars()]
+
+
+@router.post("/reports/{report_id}/approve")
+async def approve_cashup(report_id: uuid.UUID, db: AsyncSession = Depends(get_db),
+                         current_user: User = Depends(require_permission("pos", "cashup_approve"))):
+    from app.models.pos import POSSessionReport
+    r = (await db.execute(select(POSSessionReport).where(POSSessionReport.id == report_id).with_for_update())).scalar_one_or_none()
+    if r is None:
+        raise HTTPException(404, "Cash-up report not found")
+    if r.status != "PENDING_APPROVAL":
+        raise HTTPException(409, "This cash-up does not wait for approval")
+    cashier = (await db.execute(select(POSSession.cashier_id).where(POSSession.id == r.session_id))).scalar()
+    if current_user.id in (r.created_by, cashier):
+        raise HTTPException(409, "A second person approves the cash-up")
+    r.status, r.approved_by, r.approved_at = "APPROVED", current_user.id, datetime.now(tz=timezone.utc)
+    await db.commit()
+    await db.refresh(r)
+    return _report_read(r)
 
 
 # ── Sales ─────────────────────────────────────────────────────────────────────
@@ -303,18 +439,6 @@ def _add_lines(sale: POSSale, priced) -> None:
         sale.lines.append(POSSaleLine(line_no=i, product_id=lc.product_id, qty=lc.qty, unit_price=lc.unit_price,
                                       discount_pct=lc.discount_pct, discount_amount=lc.discount_amount, tax_rate=lc.tax_rate,
                                       line_total=total))
-
-
-async def _session_cash(db: AsyncSession, session_id) -> Decimal:
-    """Cash the drawer should hold beyond the float: cash tenders less change on sales, less cash refunds."""
-    sales = POSSale.session_id == session_id
-    cash_in = (await db.execute(select(func.coalesce(func.sum(POSPayment.amount), 0)).join(POSSale).where(
-        sales, POSSale.status == POSSaleStatus.COMPLETED, POSSale.sale_type == "SALE", POSPayment.method == "CASH"))).scalar()
-    change = (await db.execute(select(func.coalesce(func.sum(POSSale.change_given), 0)).where(
-        sales, POSSale.status == POSSaleStatus.COMPLETED, POSSale.sale_type == "SALE"))).scalar()
-    refunds = (await db.execute(select(func.coalesce(func.sum(POSPayment.amount), 0)).join(POSSale).where(
-        sales, POSSale.status == POSSaleStatus.COMPLETED, POSSale.sale_type == "RETURN", POSPayment.method == "CASH"))).scalar()
-    return Decimal(str(cash_in)) - Decimal(str(change)) - Decimal(str(refunds))
 
 
 async def _move_stock(db: AsyncSession, sale: POSSale, lines, user_id, *, restock: bool) -> None:
@@ -707,3 +831,60 @@ async def pos_dashboard(db: AsyncSession = Depends(get_db), _: User = Depends(ge
         open_sessions=open_cnt,
         avg_basket_value=avg,
     )
+
+
+# ── M56.S02.T002 eTIMS retail receipt and the printable / e-mailed receipt ────────────────────────────────────────
+
+async def _etims_submit(db: AsyncSession, s: POSSale) -> None:
+    """Send a completed sale to KRA eTIMS once (etims_connector: simulation until the provider is activated; whether retail
+    receipts need OSCU/VSCU or eTIMS Lite is verified at activation). Stores the control-unit receipt number and QR data."""
+    if s.etims_status == "ACCEPTED" or s.status != POSSaleStatus.COMPLETED or s.sale_type != "SALE":
+        return
+    from types import SimpleNamespace as NS
+
+    from app.services.etims_connector import build_etims_payload, get_etims_connector, missing_item_codes
+    lines = [NS(product=l.product, description=None, quantity=l.qty, unit_price=l.unit_price, discount_pct=l.discount_pct,
+                tax_rate=Decimal(l.tax_rate) / 100, line_total=l.line_total) for l in s.lines]
+    doc = NS(lines=lines, invoice_no=s.sale_no, invoice_date=(s.created_at or datetime.now(timezone.utc)).date(), customer=None,
+             currency="KES", subtotal=Decimal(s.subtotal) - Decimal(s.discount_total), tax_amount=s.tax_total, total_amount=s.sale_total)
+    if (settings.ETIMS_PROVIDER or "simulation") != "simulation" and (gaps := missing_item_codes(doc)):
+        raise HTTPException(422, "Add the KRA eTIMS item code, classification code and tax type on these products first: "
+                                 + ", ".join(sorted(set(gaps))[:20]))
+    res = await get_etims_connector(settings).submit_invoice(build_etims_payload(doc, settings))
+    s.etims_status = res.status
+    if res.success:
+        s.etims_receipt_no, s.etims_qr = res.control_unit_invoice_no, res.invoice_qr_data
+    await db.commit()
+
+
+async def _receipt_pdf(db: AsyncSession, sale_id: uuid.UUID, locale: str) -> tuple[POSSale, bytes]:
+    from app.services import document_render_service as R
+    s = await _get_sale_or_404(db, sale_id)
+    await _etims_submit(db, s)
+    try:
+        return s, await R.render_record(db, "POS_RECEIPT", s.id, locale)
+    except R.TemplateError as e:
+        raise HTTPException(e.status, str(e))
+
+
+@router.post("/sales/{sale_id}/receipt")
+async def receipt(sale_id: uuid.UUID, locale: str = Query("en", pattern="^(en|sw|tr)$"), db: AsyncSession = Depends(get_db),
+                  _: User = Depends(get_current_user)):
+    """80 mm receipt PDF (pdfme template POS_RECEIPT) for the browser / ESC-POS print path; submits to eTIMS first if needed."""
+    from fastapi.responses import Response
+    s, pdf = await _receipt_pdf(db, sale_id, locale)
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'inline; filename="{s.sale_no}.pdf"'})
+
+
+@router.post("/sales/{sale_id}/receipt/email", status_code=202)
+async def email_receipt(sale_id: uuid.UUID, body: ReceiptEmailIn, db: AsyncSession = Depends(get_db),
+                        _: User = Depends(get_current_user)):
+    import asyncio
+
+    from app.services.email_sender import send_email
+    if not settings.SMTP_HOST:
+        raise HTTPException(503, "E-mail is not configured")
+    s, pdf = await _receipt_pdf(db, sale_id, body.locale)
+    await asyncio.to_thread(send_email, body.to, f"Receipt {s.sale_no}", f"Your receipt {s.sale_no} is attached.",
+                            attachments=[(f"{s.sale_no}.pdf", pdf, "application/pdf")])
+    return {"sent_to": body.to, "sale_no": s.sale_no}

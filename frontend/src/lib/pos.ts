@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import { getLocale } from "@/lib/i18n/core";
 const BASE = "/api/v1/pos";
 
 export type POSSessionStatus = "OPEN" | "CLOSED";
@@ -48,6 +49,8 @@ export interface POSSale {
   held_until:     string | null;
   lines:          POSSaleLine[];
   payments:       { method: POSTenderMethod; amount: number; reference: string | null }[];
+  etims_status?:     string | null;
+  etims_receipt_no?: string | null;
 }
 
 export interface POSTender {
@@ -55,6 +58,17 @@ export interface POSTender {
   amount: number;
   reference?: string;
   mpesa_transaction_id?: string;
+}
+
+export interface POSTenderTotals { sales: string; refunds: string; net: string; expected: string; counted?: string; variance?: string }
+
+export interface POSReport {
+  id: string; session_id: string; kind: "X" | "Z"; report_no: string; status: "FINAL" | "PENDING_APPROVAL" | "APPROVED";
+  variance: string | null; created_by: string | null; approved_by: string | null; created_at: string | null;
+  totals: {
+    sales_count: number; returns_count: number; voids_count: number; gross_sales: string; returns_total: string; discounts: string;
+    vat: string; opening_float: string; drops: string; payouts: string; tenders: Record<"CASH" | "MPESA" | "CARD", POSTenderTotals>;
+  };
 }
 
 export interface POSScan {
@@ -106,6 +120,18 @@ const json = (body: unknown, method = "POST") => ({
   body: JSON.stringify(body),
 });
 
+export async function printReceipt(saleId: string) {
+  // 80 mm receipt PDF (eTIMS QR included) opened for the browser print dialog / ESC-POS printer driver
+  const w = window.open("", "_blank");
+  try {
+    const url = URL.createObjectURL(await posApi.receiptPdf(saleId, getLocale()));
+    if (w) w.location.href = url; else window.open(url, "_blank");
+  } catch (e) {
+    w?.close();
+    throw e;
+  }
+}
+
 export const posApi = {
   dashboard: () => req<POSDashboard>(`${BASE}/dashboard`),
 
@@ -116,8 +142,22 @@ export const posApi = {
   },
   openSession: (register_id: string, opening_float: number, warehouse_id?: string) =>
     req<POSSession>(BASE + "/sessions", json({ register_id, opening_float, warehouse_id: warehouse_id || undefined })),
-  closeSession: (id: string, closing_cash: number, notes?: string) =>
-    req<POSSession>(`${BASE}/sessions/${id}/close`, json({ closing_cash, notes })),
+  // M56.S02.T002 blind count: counted amounts only, the server computes expected and variance
+  closeSession: (id: string, closing_cash: number, notes?: string, counted_mpesa?: number, counted_card?: number) =>
+    req<POSSession>(`${BASE}/sessions/${id}/close`, json({ closing_cash, notes, counted_mpesa, counted_card })),
+  cashMovement: (id: string, kind: "DROP" | "PAYOUT", amount: number, reason?: string) =>
+    req<{ id: string }>(`${BASE}/sessions/${id}/cash-movements`, json({ kind, amount, reason })),
+  xReport: (id: string) => req<POSReport>(`${BASE}/sessions/${id}/x-report`, { method: "POST" }),
+  sessionReports: (id: string) => req<POSReport[]>(`${BASE}/sessions/${id}/reports`),
+  pendingCashups: () => req<POSReport[]>(`${BASE}/reports/pending`),
+  approveCashup: (id: string) => req<POSReport>(`${BASE}/reports/${id}/approve`, { method: "POST" }),
+  receiptPdf: async (id: string, locale: string) => {
+    const r = await apiFetch(`${BASE}/sales/${id}/receipt?locale=${locale}`, { method: "POST" });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({ detail: r.statusText }))).detail ?? r.statusText);
+    return r.blob();
+  },
+  emailReceipt: (id: string, to: string, locale: string) =>
+    req<{ sent_to: string }>(`${BASE}/sales/${id}/receipt/email`, json({ to, locale })),
 
   createSale: (body: {
     customer_id?: string;

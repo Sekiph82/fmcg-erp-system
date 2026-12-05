@@ -116,6 +116,8 @@ class POSSaleRead(BaseModel):
     original_sale_id: Optional[uuid.UUID] = None
     register_id:    Optional[str] = None
     held_until:     Optional[datetime] = None
+    etims_status:   Optional[str] = None
+    etims_receipt_no: Optional[str] = None
     lines:          List[POSSaleLineRead] = []
     payments:       List[POSPaymentRead] = []
 
@@ -127,8 +129,22 @@ class OpenSessionRequest(BaseModel):
 
 
 class CloseSessionRequest(BaseModel):
-    closing_cash: Decimal
+    """Counted amounts only (blind count); any totals a client sends are ignored, the server computes them."""
+    closing_cash: Decimal = Field(ge=0)
+    counted_mpesa: Optional[Decimal] = Field(None, ge=0)   # None = not counted
+    counted_card:  Optional[Decimal] = Field(None, ge=0)
     notes:        Optional[str] = None
+
+
+class CashMovementIn(BaseModel):
+    kind:   Literal["DROP", "PAYOUT"]
+    amount: Decimal = Field(gt=0)
+    reason: Optional[str] = Field(None, max_length=200)
+
+
+class ReceiptEmailIn(BaseModel):
+    to:     str = Field(min_length=3, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    locale: Literal["en", "sw", "tr"] = "en"
 
 
 class POSSessionRead(BaseModel):

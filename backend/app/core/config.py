@@ -304,6 +304,7 @@ class Settings(BaseSettings):
     # M56.S02.T001 POS: a line discount above this percent of the line needs pos.discount_override; a held cart lives this long
     POS_DISCOUNT_OVERRIDE_PCT: float = 10.0
     POS_HOLD_HOURS: float = 8.0
+    POS_CASHUP_VARIANCE_LIMIT: float = 200.0   # KES; a Z report with a larger tender variance needs pos.cashup_approve
     OAUTH_REDIRECT_BASE_URL: str = ""          # blank = PUBLIC_API_URL; callback is /api/v1/integrations/oauth/callback
     GOOGLE_OAUTH_CLIENT_ID: str = ""
     GOOGLE_OAUTH_CLIENT_SECRET: str = ""

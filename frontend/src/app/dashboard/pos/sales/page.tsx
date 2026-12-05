@@ -4,7 +4,9 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { posApi, POSSale, POSPaymentMethod, fmtKES } from "@/lib/pos";
 import { Button } from "@/components/ui/Button";
-import { tx } from "@/lib/i18n/core";
+import { tx, getLocale } from "@/lib/i18n/core";
+import { printReceipt } from "@/lib/pos";
+import { BarcodeScanButton } from "@/components/BarcodeScanButton";
 
 function fmtDate(d: string) {
   return new Date(d).toLocaleString("en-KE", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -24,6 +26,15 @@ export default function POSSalesPage() {
   const qc = useQueryClient();
   const [selected, setSelected] = useState<POSSale | null>(null);
   const [retQty, setRetQty] = useState<Record<string, string>>({});
+  const [mailTo, setMailTo] = useState("");
+  const [receiptMsg, setReceiptMsg] = useState("");
+  const [lookup, setLookup] = useState("");
+  const [lookupMsg, setLookupMsg] = useState("");
+  const mailMut = useMutation({
+    mutationFn: (id: string) => posApi.emailReceipt(id, mailTo, getLocale()),
+    onSuccess: (r) => setReceiptMsg(`${tx("Receipt sent to")} ${r.sent_to}`),
+    onError: (e) => setReceiptMsg((e as Error).message),
+  });
 
   const { data: sales = [], isLoading } = useQuery({
     queryKey: ["pos-sales"],
@@ -54,6 +65,12 @@ export default function POSSalesPage() {
     voided: sales.filter(r => r.status === "VOIDED").length,
   };
 
+  function openReceipt(code: string) {
+    const hit = sales.find(x => x.sale_no === code.trim());
+    setLookupMsg(hit ? "" : `${tx("No sale with receipt number")} ${code.trim()}`);
+    if (hit) { setSelected(hit); setLookup(""); }
+  }
+
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto">
       <div className="flex items-center justify-between">
@@ -61,6 +78,15 @@ export default function POSSalesPage() {
           <h1 className="text-2xl font-bold text-gray-900">{tx("Sales History")}</h1>
           <p className="text-sm text-gray-500">{tx("All POS transactions")}</p>
         </div>
+      </div>
+
+      {/* the receipt barcode carries the sale number: a scanner (keyboard wedge or camera) opens that sale for reprint or return */}
+      <div className="flex gap-2 items-center">
+        <input value={lookup} onChange={e => setLookup(e.target.value)} placeholder={tx("Scan or type receipt number")}
+          aria-label={tx("Scan or type receipt number")} className="flex-1 border rounded px-3 py-2 text-sm font-mono"
+          onKeyDown={e => { if (e.key === "Enter") openReceipt(lookup); }} />
+        <BarcodeScanButton onScan={openReceipt} label={tx("Camera")} />
+        {lookupMsg && <span className="text-xs text-red-600">{lookupMsg}</span>}
       </div>
 
       <div className="grid grid-cols-3 gap-4">
@@ -165,6 +191,20 @@ export default function POSSalesPage() {
             <div className="flex justify-between font-bold text-lg border-t pt-2">
               <span>{tx("Total")}</span><span>{fmtKES(selected.sale_total)}</span>
             </div>
+            {selected.status === "COMPLETED" && selected.sale_type !== "RETURN" && (
+              <div className="flex flex-wrap gap-2 items-center border-t pt-3">
+                <Button variant="secondary" onClick={() => { setReceiptMsg(""); printReceipt(selected.id).catch(e => setReceiptMsg((e as Error).message)); }}>
+                  {tx("Print receipt")}
+                </Button>
+                <input type="email" value={mailTo} onChange={e => setMailTo(e.target.value)} placeholder={tx("Customer e-mail")}
+                  aria-label={tx("Customer e-mail")} className="flex-1 min-w-0 border rounded px-2 py-1.5 text-sm" />
+                <Button variant="secondary" disabled={!mailTo.includes("@") || mailMut.isPending} onClick={() => mailMut.mutate(selected.id)}>
+                  {tx("E-mail receipt")}
+                </Button>
+                {selected.etims_receipt_no && <span className="text-xs text-gray-500">eTIMS {selected.etims_receipt_no}</span>}
+                {receiptMsg && <p className="w-full text-xs text-gray-600">{receiptMsg}</p>}
+              </div>
+            )}
             {(voidMut.isError || returnMut.isError) && (
               <p className="text-xs text-red-600">{((voidMut.error ?? returnMut.error) as Error).message}</p>
             )}

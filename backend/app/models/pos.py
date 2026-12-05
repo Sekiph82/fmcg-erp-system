@@ -4,7 +4,7 @@ from sqlalchemy import (
     Column, String, Text, Numeric, Integer, Boolean,
     ForeignKey, Enum, DateTime,
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import relationship
 
 from app.db.base import Base, TimestampMixin
@@ -79,6 +79,10 @@ class POSSale(Base, TimestampMixin):
     original_sale_id = Column(UUID(as_uuid=True), ForeignKey("pos_sales.id", ondelete="RESTRICT"), nullable=True, index=True)
     register_id      = Column(String(50), nullable=True)
     held_until       = Column(DateTime(timezone=True), nullable=True)
+    # M56.S02.T002 KRA eTIMS retail receipt (etims_connector; simulation until the provider is activated)
+    etims_status     = Column(String(20), nullable=True)
+    etims_receipt_no = Column(String(100), nullable=True)
+    etims_qr         = Column(String(500), nullable=True)
 
     session  = relationship("POSSession", back_populates="sales")
     cashier  = relationship("User", foreign_keys=[cashier_id])
@@ -122,3 +126,32 @@ class POSPayment(Base, TimestampMixin):
                                   nullable=True, unique=True)
 
     sale = relationship("POSSale", back_populates="payments")
+
+
+class POSCashMovement(Base, TimestampMixin):
+    """M56.S02.T002 cash taken out of the drawer during a shift: a DROP to the safe or a PAYOUT (petty expense)."""
+    __tablename__ = "pos_cash_movements"
+
+    id         = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    session_id = Column(UUID(as_uuid=True), ForeignKey("pos_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    kind       = Column(String(10), nullable=False)   # DROP | PAYOUT
+    amount     = Column(Numeric(14, 2), nullable=False)
+    reason     = Column(String(200), nullable=True)
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class POSSessionReport(Base, TimestampMixin):
+    """M56.S02.T002 X (mid-shift) or Z (close) report. Totals are computed by the server only; a Z whose variance is over
+    POS_CASHUP_VARIANCE_LIMIT waits for a second person with pos.cashup_approve."""
+    __tablename__ = "pos_session_reports"
+
+    id          = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    session_id  = Column(UUID(as_uuid=True), ForeignKey("pos_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    kind        = Column(String(1), nullable=False)    # X | Z
+    report_no   = Column(String(50), nullable=False)
+    status      = Column(String(20), nullable=False, default="FINAL")   # FINAL | PENDING_APPROVAL | APPROVED
+    totals      = Column(JSONB, nullable=False)
+    variance    = Column(Numeric(14, 2), nullable=True)   # largest absolute tender variance (Z only)
+    created_by  = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    approved_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    approved_at = Column(DateTime(timezone=True), nullable=True)
