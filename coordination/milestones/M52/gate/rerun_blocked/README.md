@@ -194,3 +194,7 @@ Remaining 84 by reason:
 - By design, the control is not on that screen: quotes `esign.admin` 12 (ProviderConfig lives on Documents > E-sign, where `esign.admin` PASSES), documents `esign.request` 18 (the Providers tab lists envelopes and has no send form; send is in the quote Share dialog, where it PASSES).
 - By design, as in step 3h: `inventory.delete` 18, maintenance create 6 and review_prediction 6 (nested guard), `/portal` 6 and `/kb/members` 6 (portal session), van_stock P03 6 (flow not scripted).
 - Open, not investigated: supplier `quality.view|quality.view_all` 6, all S.read_only_auditor (every other persona passes); the CAPA section is not shown to the auditor on the suppliers screen.
+
+## Step 3j (supplier CAPA cells for S.read_only_auditor), 2026-12-05
+
+Investigated, no code change: the read-only auditor holds `quality.view_own_scope`, not `quality.view`/`quality.view_all`. The suppliers screen shows the CAPA button and section only for `quality.view|quality.view_all` (`procurement/suppliers/page.tsx` canViewCapa), and the API agrees: `GET /qms/corrective-actions` with a supplier filter needs `quality.view` or `quality.view_all` and otherwise returns only non-supplier CAPAs (`qms.py` list_corrective_actions). Screen and API are consistent; the matrix generator counted `view_own_scope` as holding `quality.view`, so these 6 cells expect ALLOW where the product correctly denies. Classified by design (expectation mismatch). All 84 remaining BLOCKED cells are now by design: none is a product defect or a driver gap.
