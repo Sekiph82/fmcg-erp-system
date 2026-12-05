@@ -149,6 +149,7 @@ const BYPASS_PREFIX_REDIRECT = new Set([
   "/dashboard/knowledge-base/articles/new",
   "/dashboard/fixed-assets/assets/new",
   "/dashboard/expenses/claims/new",
+  "/dashboard/expenses/receipt-ocr",           // M56.S03.T001 receipt OCR review page
   "/dashboard/recruitment/requisitions/new",
   "/dashboard/appraisals/records/new",
   "/dashboard/marketing/campaigns/new",

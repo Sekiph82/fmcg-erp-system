@@ -90,7 +90,7 @@ function CloseSessionModal({ sessionId, onClose }: { sessionId: string; onClose:
   const num = (v: string) => (v.trim() === "" ? undefined : parseFloat(v) || 0);
   const mut = useMutation({
     mutationFn: () => posApi.closeSession(sessionId, parseFloat(cash) || 0, notes || undefined, num(mpesa), num(card)),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["pos-session"] }); onClose(); },
+    onSuccess: () => { for (const k of ["pos-session", "pos-sessions", "pos-reports"]) qc.invalidateQueries({ queryKey: [k] }); onClose(); },
   });
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">

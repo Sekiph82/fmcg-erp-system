@@ -200,6 +200,9 @@ async def dial(db: AsyncSession, attempt_id: uuid.UUID) -> bool:
         if r.status_code >= 400:
             raise RuntimeError(f"LiveKit SIP {r.status_code}: {r.json().get('code', '') if 'json' in r.headers.get('content-type', '') else ''}")
         a.provider_ref = (r.json().get("sip_call_id") or "")[:120]
+    except httpx.TimeoutException:                                      # the call may have been placed: never ring twice
+        a.status, a.ended_at, a.error = "FAILED", _now(), "dial timeout (not retried)"
+        ct.state, ct.outcome = "EXHAUSTED", "DIAL_TIMEOUT"
     except (httpx.HTTPError, RuntimeError, ValueError) as e:
         await _unanswered(db, a, ct, "FAILED", str(e)[:300])
     await db.flush()
@@ -233,8 +236,27 @@ async def report(db: AsyncSession, attempt_id, status: str) -> VoiceCampaignAtte
     return a
 
 
+STUCK_MINUTES = 10   # a ring the worker never reported, or an answer it never opened, frees its slot after this
+
+
+async def sweep_stuck(db: AsyncSession) -> int:
+    """M56 gate fix: a lost worker report must not hold a dial slot forever. DIALING -> NO_ANSWER (retried as usual);
+    ANSWERED without a session -> FAILED (retried as usual)."""
+    cut = _now() - timedelta(minutes=STUCK_MINUTES)
+    stuck = (await db.execute(select(VoiceCampaignAttempt).where(
+        ((VoiceCampaignAttempt.status == "DIALING") & (VoiceCampaignAttempt.dialed_at < cut))
+        | ((VoiceCampaignAttempt.status == "ANSWERED") & VoiceCampaignAttempt.session_id.is_(None) & (VoiceCampaignAttempt.answered_at < cut)))
+        .with_for_update(skip_locked=True))).scalars().all()
+    for a in stuck:
+        await _unanswered(db, a, await db.get(VoiceCampaignContact, a.contact_id), "NO_ANSWER" if a.status == "DIALING" else "FAILED",
+                          "no result from the voice worker")
+    await db.flush()
+    return len(stuck)
+
+
 async def tick(db: AsyncSession) -> int:
-    """Hub job: queue what may be dialled now (committed first), then dial each attempt."""
+    """Hub job: free stuck slots, queue what may be dialled now (committed first), then dial each attempt."""
+    await sweep_stuck(db)
     ids = await plan(db)
     await db.commit()
     for i in ids:

@@ -51,8 +51,11 @@ function Designer() {
       const plugins = { text: s.text, multiVariableText: s.multiVariableText, table: s.table, image: s.image, line: s.line,
         rectangle: s.rectangle, qrcode: s.barcodes.qrcode, code128: s.barcodes.code128, ean13: s.barcodes.ean13,
         gs1datamatrix: s.barcodes.gs1datamatrix };
-      const font = { NotoSans: { data: "/fonts/noto-sans/NotoSans-Regular.ttf", fallback: true },
-        NotoSansBold: { data: "/fonts/noto-sans/NotoSans-Bold.ttf" } };
+      // pdfme only fetches absolute http(s) URLs; a relative path reached fontkit as text ("Unknown font format")
+      const ttf = async (f: string) => (await fetch(`/fonts/noto-sans/${f}`)).arrayBuffer();
+      const [reg, bold] = await Promise.all([ttf("NotoSans-Regular.ttf"), ttf("NotoSans-Bold.ttf")]);
+      if (gone || !box.current) return;
+      const font = { NotoSans: { data: reg, fallback: true }, NotoSansBold: { data: bold } };
       designer.current = new D({ domContainer: box.current, template: tpl, plugins, options: { font } }) as unknown as Designer;
     })().catch((e) => setMsg(errText(e)));
     return () => { gone = true; };

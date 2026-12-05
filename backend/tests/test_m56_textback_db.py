@@ -258,7 +258,7 @@ async def test_carrier_failure_keeps_callback_and_retries_with_backoff(world, si
     q = await queue(w)
     phone = num()
     await missed(w["A"], q["id"], phone)
-    await sim_fault(sim, 503, "timeout", 500, 500)
+    await sim_fault(sim, 503, 502, 500, 500)            # a read timeout is not retried (the carrier may have sent it): see test_m56_sms_sender
     t0 = datetime.now(timezone.utc)
     await tick(w["A"])
     r = (await textbacks(phone))[0]
@@ -266,7 +266,7 @@ async def test_carrier_failure_keeps_callback_and_retries_with_backoff(world, si
     assert (await _sql("SELECT state FROM voice_callbacks WHERE phone_number = :p", p=phone))[0][0] == "PENDING"
     await tick(w["A"])                                                    # not due yet: no new attempt
     assert (await textbacks(phone))[0].attempts == 1
-    await tick(w["A"], t0 + timedelta(minutes=2))                         # timeout -> retry in 5 min
+    await tick(w["A"], t0 + timedelta(minutes=2))                         # 502 -> retry in 5 min
     r = (await textbacks(phone))[0]
     assert r.status == "PENDING" and r.attempts == 2 and r.next_attempt_at - t0 > timedelta(minutes=4)
     await tick(w["A"], t0 + timedelta(minutes=10))                        # third failure: FAILED, callback still open

@@ -54,7 +54,7 @@ async def test_errors_say_whether_a_retry_helps(sim):
     await fault(app, "timeout")
     with pytest.raises(sms_sender.SmsError) as e:
         await sms_sender.send_text("+254711000002", "x")
-    assert e.value.retry is True and "unreachable" in str(e.value)
+    assert e.value.retry is False and "timed out" in str(e.value)     # M56 gate: it may have been sent; no second text
     with pytest.raises(sms_sender.SmsError) as e:                       # Twilio 21211: bad number, no retry
         await sms_sender.send_text("0711", "x")
     assert e.value.retry is False

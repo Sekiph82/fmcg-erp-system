@@ -82,7 +82,7 @@ async def _setup():
         soap = Product(sku=f"POVU-DISH-500-{s}", name="POVU Safi dish soap 500 ml", category=ProductCategory.HOUSEHOLD,
                        barcode=f"61640{uuid.uuid4().int % 10 ** 8:08d}", selling_price=Decimal("100"))
         floor = Product(sku=f"POVU-FLOOR-1L-{s}", name="POVU Usafi floor cleaner 1 l", category=ProductCategory.HOUSEHOLD,
-                        selling_price=Decimal("500"))
+                        selling_price=Decimal("500"), etims_tax_type="A")      # exempt: the server takes VAT from here
         till, rev, vat = (ChartOfAccount(code=f"TIL{s}", name="Till", account_type=AccountType.ASSET, currency="KES"),
                           ChartOfAccount(code=f"REV{s}", name="Counter sales", account_type=AccountType.REVENUE, currency="KES"),
                           ChartOfAccount(code=f"VAT{s}", name="Output VAT", account_type=AccountType.LIABILITY, currency="KES"))
@@ -203,6 +203,9 @@ async def test_return_restores_stock_and_reverses_the_gl_once(world):
         part = r.json()
         r = await c.post(f"/api/v1/pos/sales/{sale['id']}/return", json={"lines": [{"line_id": line_id, "qty": "4"}]})
         assert r.status_code == 409
+        r = await c.post(f"/api/v1/pos/sales/{sale['id']}/return", json={"lines": [{"line_id": line_id, "qty": "2"},
+                                                                                   {"line_id": line_id, "qty": "2"}]})
+        assert r.status_code == 422, "the same line twice in one return would refund it twice (M56 gate finding 1)"
     gl = await _sql("SELECT l.account_id, l.debit, l.credit FROM journal_entries e JOIN journal_lines l ON l.entry_id = e.id "
                     "WHERE e.source_event = 'POS_RETURN' AND e.source_id = :i", i=part["id"])
     assert {(a, d, cr) for a, d, cr in gl} == {
@@ -302,6 +305,19 @@ async def test_split_tender_sixty_forty_and_change_on_cash_only(world):
         assert r.status_code == 201 and D(r.json()["change_given"]) == D("100.00")
         r = await c.post("/api/v1/pos/sales", json={"lines": lines, "payments": [{"method": "CASH", "amount": "999.99"}]})
         assert r.status_code == 422
+    from app.core.tenant_context import company_context        # M56 gate finding 5: a pay-link M-Pesa payment is no POS tender
+    from app.db.session import AsyncSessionLocal
+    from app.models.integrations import IntegrationMpesaTransaction
+    async with client(w["cashier"]) as c:
+        other = await _paid_stk(c, 1000)
+    with company_context(w["A"]):
+        async with AsyncSessionLocal() as db:
+            (await db.get(IntegrationMpesaTransaction, uuid.UUID(other))).related_entity_type = "payment_link"
+            await db.commit()
+    async with client(w["cashier"]) as c:
+        r = await c.post("/api/v1/pos/sales", json={"lines": lines, "payments": [
+            {"method": "MPESA", "amount": "1000", "mpesa_transaction_id": other}]})
+        assert r.status_code == 422 and "not taken at a POS register" in r.text
 
 
 @DB
@@ -322,6 +338,11 @@ async def test_discount_above_threshold_needs_override(world):
         assert r.status_code == 201 and D(r.json()["sale_total"]) == D("98.60")
         r = await c.post("/api/v1/pos/sales", json={"lines": [_line(w["soap"], 1, 100, discount_amount=101)], "amount_paid": "1"})
         assert r.status_code == 422
+    async with client(w["cashier"]) as c:                       # M56 gate finding 4: price and VAT are the server's
+        r = await c.post("/api/v1/pos/sales", json={"lines": [_line(w["soap"], 1, 1)], "amount_paid": "116"})
+        assert r.status_code == 403, "a price under the list price is a discount and needs the override"
+        r = await c.post("/api/v1/pos/sales", json={"lines": [_line(w["soap"], 1, 100, tax_rate=0)], "amount_paid": "116"})
+        assert r.status_code == 201 and D(r.json()["tax_total"]) == D("16.00") and D(r.json()["sale_total"]) == D("116.00")
 
 
 @DB
@@ -345,9 +366,12 @@ async def test_close_session_counts_cash_tenders_less_change_and_refunds(world):
     w = world
     async with client(w["cashier2"]) as c:
         sess = await _open(c, w)
+        r = await c.post("/api/v1/pos/sales", json={"lines": [_line(w["soap"], 5, 100)], "amount_paid": "1000"})
+        assert r.status_code == 201 and D(r.json()["change_given"]) == D("420.00")
         r = await c.post(f"/api/v1/pos/sessions/{sess['id']}/close", json={"closing_cash": "0"})
         assert r.status_code == 200
         exp = D(r.json()["expected_cash"]).quantize(Decimal("0.01"))
+        assert exp >= Decimal("680.00"), "float 100 + the 580 sale stays in the drawer, change not taken twice (finding 2)"
     rows = await _sql("""
         SELECT coalesce(sum(p.amount) FILTER (WHERE s.sale_type = 'SALE'), 0) - coalesce(sum(p.amount) FILTER (WHERE s.sale_type = 'RETURN'), 0)
         FROM pos_payments p JOIN pos_sales s ON s.id = p.sale_id

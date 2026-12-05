@@ -67,7 +67,7 @@ def _out(a: SocialAutomation, stats: Optional[dict] = None) -> dict:
 
 
 async def _get(db: AsyncSession, aid: uuid.UUID) -> SocialAutomation:
-    a = await db.get(SocialAutomation, aid)
+    a = await db.get(SocialAutomation, aid, with_for_update=True)   # M56 gate: an edit and an approval never interleave
     if a is None:
         raise HTTPException(404, "Automation not found")
     return a

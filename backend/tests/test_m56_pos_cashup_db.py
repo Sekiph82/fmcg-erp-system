@@ -233,7 +233,7 @@ async def test_z_report_equals_tender_sums_and_tampered_totals_are_recomputed(wo
         assert D(r.json()["expected_cash"]) == expected_cash and D(r.json()["cash_difference"]) == 0
         reps = (await c.get(f"/api/v1/pos/sessions/{s['id']}/reports")).json()
     z = next(r for r in reps if r["kind"] == "Z")
-    assert z["status"] == "FINAL" and D(z["variance"]) == 0 and [r["kind"] for r in reps] == ["X", "Z"]
+    assert z["status"] == "PENDING_APPROVAL" and D(z["variance"]) == 0 and [r["kind"] for r in reps] == ["X", "Z"]   # own drop/paid-out: a second person checks (M56 gate finding 3)
     db_sum = dict(await _sql("""SELECT p.method, sum(CASE WHEN s.sale_type = 'RETURN' THEN -p.amount ELSE p.amount END)
                                 FROM pos_payments p JOIN pos_sales s ON s.id = p.sale_id
                                 WHERE s.session_id = :s AND s.status = 'COMPLETED' GROUP BY p.method""", s=s["id"]))
@@ -273,6 +273,12 @@ async def test_variance_over_the_limit_needs_a_second_approver(world):
         await _sale(c, w, [{"method": "CASH", "amount": "348"}])
         await c.post(f"/api/v1/pos/sessions/{s['id']}/close", json={"closing_cash": "300"})
         assert (await c.get(f"/api/v1/pos/sessions/{s['id']}/reports")).json()[0]["status"] == "FINAL"
+        s = await _session(c, w, "REG-V", "0")                          # M56 gate finding 3: a self-recorded paid-out
+        await _sale(c, w, [{"method": "CASH", "amount": "348"}])
+        r = await c.post(f"/api/v1/pos/sessions/{s['id']}/cash-movements", json={"kind": "PAYOUT", "amount": "300", "reason": "supplier"})
+        assert r.status_code == 201, r.text[:300]
+        await c.post(f"/api/v1/pos/sessions/{s['id']}/close", json={"closing_cash": "48"})   # counted = expected, variance 0
+        assert (await c.get(f"/api/v1/pos/sessions/{s['id']}/reports")).json()[0]["status"] == "PENDING_APPROVAL"
 
 
 @DB

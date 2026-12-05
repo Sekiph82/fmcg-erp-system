@@ -17,6 +17,7 @@ COLS = (("doc_kind", "varchar(20)"), ("engine", "varchar(60)"), ("fields", "json
 
 def upgrade() -> None:
     op.execute("ALTER TABLE receipt_ocr_records " + ", ".join(f"ADD COLUMN IF NOT EXISTS {c} {t}" for c, t in COLS))
+    op.execute("ALTER TABLE receipt_ocr_records DROP CONSTRAINT IF EXISTS ck_receipt_ocr_review_status")   # re-runnable (M52 stamp+upgrade)
     op.execute("ALTER TABLE receipt_ocr_records ADD CONSTRAINT ck_receipt_ocr_review_status "
                "CHECK (review_status IS NULL OR review_status IN ('DRAFT', 'REVIEWED'))")
 

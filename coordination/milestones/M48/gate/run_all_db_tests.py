@@ -41,13 +41,13 @@ except ImportError:  # pragma: no cover
 REPO = Path(__file__).resolve().parents[4]
 BACKEND = REPO / "backend"
 TESTS = BACKEND / "tests"
-OUT_DIR = Path(__file__).resolve().parent / "db_results"
+OUT_DIR = Path(os.environ.get("GATE_OUT_DIR") or Path(__file__).resolve().parent / "db_results")   # GATE_OUT_DIR: per-milestone gate
 
 CONTAINER = os.environ.get("GATE_PG", "m49-gate-pg")
 HOST, PORT, USER = "127.0.0.1", 25432, "postgres"
 
 LEGACY_FLAG_RE = re.compile(r"[\"']([A-Z][A-Z0-9_]*_DISPOSABLE_TEST_DATABASE)(?:_NAME)?[\"']")
-NEW_FLAG_RE = re.compile(r"[\"'](M\d+[A-Z0-9_]*_DB)[\"']")
+NEW_FLAG_RE = re.compile(r"[\"'](M\d+[A-Z0-9_]*_DB|ECO_DB)[\"']")   # ECO_DB: M53+ ecosystem / M56 files
 REGEX_LIT_RE = re.compile(r"r?([\"'])(\^?fmcg_[^\"'\n]*?)\1")
 STARTSWITH_RE = re.compile(r"startswith\(\s*[\"'](fmcg_[a-z0-9_]+)[\"']")
 URL_GATE_RE = re.compile(r"[\"']postgresql[\"'] not in str\(settings\.DATABASE_URL\)")
@@ -220,7 +220,7 @@ def url(db: str) -> str:
 
 def child_env(extra: dict) -> dict:
     env = {k: v for k, v in os.environ.items()
-           if not (k == "DATABASE_URL" or "DISPOSABLE_TEST_DATABASE" in k or re.fullmatch(r"M\d+[A-Z0-9_]*_DB(2_URL)?", k)
+           if not (k == "DATABASE_URL" or "DISPOSABLE_TEST_DATABASE" in k or re.fullmatch(r"(M\d+[A-Z0-9_]*|ECO)_DB(2_URL)?", k)
                    or "_LEGACY_" in k)}
     env.update(extra)
     env["PYTHONIOENCODING"] = "utf-8"

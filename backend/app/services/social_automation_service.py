@@ -23,6 +23,7 @@ lead (source detail "IG comment") after a sent reply. Sends go through provider_
 """
 from __future__ import annotations
 
+import logging
 import re
 import secrets
 import unicodedata
@@ -40,6 +41,7 @@ from app.core.provider_http import provider_client
 from app.models.crm import SocialChannel
 from app.models.social_automation import SocialAutomation, SocialDMLog
 
+logger = logging.getLogger(__name__)
 KIND = "SOCIAL_DM"
 WINDOW = timedelta(days=7)                       # Meta: a private reply only within 7 days of the comment
 BACKOFF = (timedelta(minutes=5), timedelta(minutes=15), timedelta(minutes=45))
@@ -293,8 +295,15 @@ async def send_one(db: AsyncSession, log: SocialDMLog, a: SocialAutomation, ch: 
     if code is None:
         log.status, log.next_attempt_at, log.error = "SENT", None, None
         log.sent_at = now
-        log.message_id = str((r.json() or {}).get("message_id") or "")[:120] or None
-        await _lead(db, log, a)
+        try:
+            log.message_id = str((r.json() or {}).get("message_id") or "")[:120] or None
+        except ValueError:
+            log.message_id = None
+        try:                                    # M56 gate: the DM is out; a lead failure must not roll the SENT state back
+            async with db.begin_nested():
+                await _lead(db, log, a)
+        except Exception:                       # noqa: BLE001
+            logger.exception("lead for sent DM %s not created", log.id)
         return "sent"
     await release(ch)
     if code in TOKEN_ERRORS:

@@ -1,0 +1,63 @@
+M56 gate click-through 2026-12-05T12:23:36.421Z (synthetic POVU data, PROVIDER_EGRESS=local, ETIMS simulation)
+PASS [setup] alice and bob signed in through the real /login page
+PASS [a] designer opens with the built-in Sales invoice layout (field list rendered)
+PASS [a] a field is dragged on the canvas - drag at canvas offset (275,150); effect verified by the saved position diff below
+PASS [a] Preview PDF renders (200, %PDF) and shows in the iframe - status 200, 12778 bytes
+PASS [a] Save draft returns 201 and the UI says draft saved - status 201 Draft v1 saved | 
+PASS [a] the moved field's position differs from the built-in layout in the saved draft
+PASS [a] author cannot approve own draft (error shown, status still DRAFT) - msg "A template must be approved by someone other than the person who drafted it | ", status DRAFT
+FAIL [a] designer runs without JavaScript page errors - alice pageerror: TypeError: Cannot read properties of undefined (reading 'borderColor') || alice pageerror: Error: Unknown font format
+PASS [a] second user approves the draft (status APPROVED) - status APPROVED, msg "Approved |  | "
+PASS [b] register session opened on the finished-goods warehouse
+PASS [b] barcode scan adds POVU Safi dish soap 500 ml to the cart
+PASS [b] product tile adds the second POVU product
+PASS [b] held cart resumes with both lines
+PASS [b] 10 % line discount shows in the totals - Subtotal Ksh 600.00 Discount -Ksh 10.00 Tax (VAT) Ksh 94.40 Total Ksh 684.40
+PASS [b] split tender (cash 300 + card remainder) completes the sale - status 201, tenders CARD+CASH, card amount 384.4, total 684.4
+PASS [b] receipt PDF (80 mm) renders with the eTIMS simulation QR - status 200, 13634 bytes, QR https://etims-sim.povu-demo.example.com/...
+PASS [b] partial return of 1 unit accepted (RETURN sale created) - status 201, total 104.4
+PASS [b] cash drop of 20 recorded - status 201
+PASS [b] cash paid-out of 5 recorded - status 201
+PASS [b] X report taken by the supervisor (totals card shown) - status 201
+PASS [b] blind-count close succeeds and produces a Z report - status 200 {"id":"2a042750-bef6-4874-a5d9-899d3ab41ddb","session_no":"SES-20261205-0001","cashier_id":"eb042ba7-226a-4dea-85d7-8d42f4cb0a6a","cashier_name":"POVU Alice","r
+FAIL [b] Sessions tab shows the just-closed session as CLOSED without a page reload - row: SES-20261205-0001 REGISTER-1 POVU Alice OPEN Ksh 100.00 Ksh 684.40 1 05 Dec 2026, 15:24 —
+PASS [b] Z report with a large variance waits for second-person approval
+PASS [b] the closing user cannot approve their own Z (error shown, still waiting) - A second person approves the cash-up
+PASS [b] second user approves the Z (cash-up approved) - status 200
+FAIL [c] /dashboard/expenses/receipt-ocr opens the scan page - final URL /dashboard/hr?tab=expenses
+FAIL [c] the 'Scan Receipt' link on HR > Expenses opens the scan page - after clicking "Scan Receipt" the URL is /dashboard/hr?tab=expenses
+  (info) UI unreachable; exercising the same backend API the page calls (multipart upload + review) as supplementary evidence
+PASS [c] [API] synthetic POVU receipt scanned, draft extraction returned - status 201, engine rapidocr  + onnxruntime 1.20.1, fields {"vendor":"POVU DEMO DUKA LIMITED","kra_pin":"P051234567Z","document_no":"RC-20261204-77","date":"2026-12-04","mpesa_codes":"QK12ABC34D","subtotal":"800.00","vat_amount":"128.00","vat_rate":"16%","tot
+PASS [c] [API] edited values saved, scan marked REVIEWED - status 200 REVIEWED
+PASS [d] automation draft created (DRAFT row listed)
+PASS [d] draft sent for approval (Waiting for approval)
+PASS [d] author cannot approve own automation (error shown, still waiting) - msg "Channel added. | A second editor must approve."
+PASS [d] second user approves; automation goes Live
+PASS [d] log list opens (empty-state or rows)
+PASS [e] availability preset IN_MEETING set - status 200
+PASS [e] board shows the preset against the agent
+PASS [e] queue saved with text-back language Swahili - status 201 {"id":"83f3a426-27df-48d3-92e0-f74d616021dc","name":"POVU Sales Line","direction":"INBOUND","strategy":"LONGEST_IDLE","member_user_ids":[],"
+PASS [e] 'Missed-call texts' log section is shown (empty state, no real SMS)
+
+Console/HTTP-5xx errors noted per flow:
+  -: 2 unique - alice: Failed to load resource: the server responded with a status of 401 (Unauthorized) || bob: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  templates: 5 unique - alice pageerror: TypeError: Cannot read properties of undefined (reading 'borderColor') || alice pageerror: Error: Unknown font format || alice: Failed to load resource: the server responded with a status of 409 (Conflict) || bob pageerror: TypeError: Cannot read properties of undefined (reading 'borderColor') || bob pageerror: Error: Unknown font format
+  pos: 2 unique - alice: Failed to load resource: the server responded with a status of 409 (Conflict) || alice: [MutationCache] Error: A second person approves the cash-up
+    at req (http://localhost:3254/_next/static/chunks/src_0l-nq3o01fymb._.js:3065:15)
+  dm: 1 unique - alice: Failed to load resource: the server responded with a status of 403 (Forbidden)
+
+34/38 checks passed
+
+=== RETEST after remediation 2026-12-05T12:32:09.399Z ===
+PASS [a] built-in sales_invoice designer: zero page errors
+PASS [a] sales_invoice preview still 200 %PDF - status 200
+PASS [a] built-in pos_receipt designer: zero page errors
+PASS [a] pos_receipt preview 200 - status 200
+PASS [b] one sale completed - status 201
+PASS [b] register closed - status 200
+PASS [b] Sessions tab shows CLOSED without reload - SES-20261205-0001 REGISTER-1 POVU Alice CLOSED Ksh 100.00 Ksh 116.00 1 05 Dec 2026, 15:32 05 Dec 2026, 15:32
+PASS [c] /dashboard/expenses/receipt-ocr opens the scan page - URL /dashboard/expenses/receipt-ocr
+PASS [c] upload through the UI returns an OCR draft - status 201 vendor "POVU DEMO DUKA LIMITED"
+PASS [c] edited field saved, scan REVIEWED - status 200
+PASS [c] HR > Expenses 'Scan Receipt' link reaches the scan page - URL /dashboard/expenses/receipt-ocr
+11/11 retest checks passed

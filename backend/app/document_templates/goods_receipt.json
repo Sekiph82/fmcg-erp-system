@@ -206,7 +206,11 @@
       "left": 2
      }
     },
-    "repeatHead": true
+    "repeatHead": true,
+    "tableStyles": {
+     "borderColor": "#000000",
+     "borderWidth": 0
+    }
    },
    {
     "name": "received_by",

@@ -320,3 +320,25 @@ async def test_wrapup_needs_a_finished_call(world, sim):
     async with staff(world["ed1"]) as c1:
         r = await c1.post(f"/api/v1/voice-campaigns/attempts/{aid}/wrapup", json={})
         assert r.status_code == 409
+
+
+async def test_lost_worker_result_frees_the_slot_and_a_dial_timeout_never_rings_twice(world, sim):
+    """M56 gate finding 6."""
+    from datetime import timedelta
+    p9, p0 = phone(world, 9), phone(world, 0)
+    cid = await campaign(world, [{"phone": p9}, {"phone": p0}], max_concurrent=1)
+    await tick(world)
+    first = (await attempts(cid))[0]
+    await _sql("UPDATE voice_campaign_attempts SET dialed_at = :t WHERE id = :a", t=MONDAY - timedelta(minutes=11), a=first.id)
+    await tick(world)                                                        # no result for 11 min: the slot is freed
+    rows = await attempts(cid)
+    assert rows[0].status == "NO_ANSWER" and len(rows) == 2 and rows[1].status == "DIALING"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=sim), base_url="http://livekit.test") as c:
+        await c.post("/_control", json={"faults": ["timeout"]})
+    await _sql("UPDATE voice_campaign_attempts SET status = 'FAILED' WHERE campaign_id = :c", c=cid)   # free the slot
+    await _sql("UPDATE voice_campaign_contacts SET state = 'PENDING', next_attempt_at = NULL WHERE campaign_id = :c AND phone = :p",
+               c=cid, p=rows[1].phone)
+    await tick(world)
+    last = (await _sql("SELECT a.status, a.error, c.state FROM voice_campaign_attempts a JOIN voice_campaign_contacts c ON c.id = "
+                       "a.contact_id WHERE a.campaign_id = :c ORDER BY a.created_at DESC LIMIT 1", c=cid))[0]
+    assert last.status == "FAILED" and "timeout" in last.error and last.state == "EXHAUSTED"

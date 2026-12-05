@@ -75,6 +75,8 @@ async def send_text(to: str, body: str) -> dict:
                 resp = await client.post(
                     f"{settings.SMS_TWILIO_BASE_URL.rstrip('/')}/2010-04-01/Accounts/{settings.SMS_ACCOUNT_SID}/Messages.json",
                     data={"From": settings.SMS_SENDER_ID, "To": to, "Body": body}, auth=(settings.SMS_ACCOUNT_SID, settings.SMS_AUTH_TOKEN))
+    except (httpx.ReadTimeout, httpx.WriteTimeout) as e:   # M56 gate: the carrier may have taken it; never send the same text twice
+        raise SmsError(f"SMS provider timed out: {type(e).__name__}", retry=False) from None
     except httpx.HTTPError as e:
         raise SmsError(f"SMS provider unreachable: {type(e).__name__}") from None
     if resp.status_code >= 400:

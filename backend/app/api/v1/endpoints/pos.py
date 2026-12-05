@@ -271,7 +271,10 @@ async def close_session(
     s.expected_cash = Decimal(totals["tenders"]["CASH"]["expected"])
     s.cash_difference = body.closing_cash - s.expected_cash
     s.notes = body.notes
-    over = worst is not None and worst > Decimal(str(settings.POS_CASHUP_VARIANCE_LIMIT))
+    from app.models.pos import POSCashMovement
+    self_moved = (await db.execute(select(POSCashMovement.id).where(POSCashMovement.session_id == s.id,
+                                                                    POSCashMovement.created_by == s.cashier_id).limit(1))).first()
+    over = (worst is not None and worst > Decimal(str(settings.POS_CASHUP_VARIANCE_LIMIT))) or self_moved is not None
     db.add(POSSessionReport(session_id=s.id, kind="Z", report_no=await _next_no(db, POSSessionReport.report_no, "Z"),
                             status="PENDING_APPROVAL" if over else "FINAL", totals=totals, variance=worst, created_by=current_user.id))
     await db.commit()
@@ -415,6 +418,23 @@ async def _open_session_for(db: AsyncSession, user: User) -> POSSession:
     return session
 
 
+async def _server_prices(db: AsyncSession, lines) -> None:
+    """M56 gate fix: the tax rate comes from the product's eTIMS tax type and a price under the product's selling price is a
+    discount (so the override rule applies); a client cannot lower the price or the VAT by sending its own figures."""
+    from app.models.master import Product
+    ids = {lc.product_id for lc in lines}
+    products = {p.id: p for p in (await db.execute(select(Product).where(Product.id.in_(ids)))).scalars()} if ids else {}
+    for lc in lines:
+        p = products.get(lc.product_id)
+        if p is None:
+            raise HTTPException(422, "Unknown product")
+        lc.tax_rate = _VAT.get(p.etims_tax_type or "B", Decimal("16"))
+        listed = Decimal(p.selling_price or 0)   # ponytail: an unpriced product (0) keeps the cashier's price
+        if listed > 0 and lc.unit_price < listed:
+            lc.discount_amount = lc.discount_amount + (listed - lc.unit_price) * lc.qty
+            lc.unit_price = listed
+
+
 def _priced_lines(lines, user: User):
     """Per line: gross, discount (percent + fixed), tax and total. A discount above POS_DISCOUNT_OVERRIDE_PCT of the line
     needs pos.discount_override."""
@@ -470,7 +490,8 @@ async def _tenders(db: AsyncSession, body: POSSaleCreate, sale_total: Decimal):
             raise HTTPException(422, "The tenders do not cover the sale total")
         if change and body.payment_method != POSPaymentMethod.CASH:
             raise HTTPException(422, "Change is paid on cash only")
-        rows = [(body.payment_method.value, sale_total, body.mpesa_ref, None)] if sale_total > 0 else []
+        handed = paid if (paid is not None and body.payment_method == POSPaymentMethod.CASH) else sale_total
+        rows = [(body.payment_method.value, handed, body.mpesa_ref, None)] if sale_total > 0 else []
         return rows, paid, change, body.payment_method
     from app.models.integrations import IntegrationMpesaTransaction, MpesaTxStatus
     rows, paid, non_cash = [], Decimal("0"), Decimal("0")
@@ -483,6 +504,8 @@ async def _tenders(db: AsyncSession, body: POSSaleCreate, sale_total: Decimal):
                 IntegrationMpesaTransaction.id == p.mpesa_transaction_id).with_for_update())).scalar_one_or_none()
             if tx is None or tx.status != MpesaTxStatus.SUCCESS:
                 raise HTTPException(422, "The M-Pesa payment is not confirmed yet")
+            if tx.related_entity_type != "pos_session":
+                raise HTTPException(422, "This M-Pesa payment was not taken at a POS register")
             if Decimal(tx.amount).quantize(CENT) != p.amount.quantize(CENT):
                 raise HTTPException(422, "The M-Pesa payment amount does not match the tender")
             if (await db.execute(select(POSPayment.id).where(POSPayment.mpesa_transaction_id == tx.id))).first():
@@ -524,6 +547,10 @@ async def create_sale(
                 lc.unit_price = h.unit_price
     if not body.lines:
         raise HTTPException(422, "Sale must have at least one line")
+    if held is None:
+        await _server_prices(db, body.lines)
+    else:   # a held cart was priced when it was held; only lines added since get the server price
+        await _server_prices(db, [lc for lc in body.lines if lc.product_id not in prices])
 
     priced = _priced_lines(body.lines, current_user)
     subtotal = sum((g for _, g, _, _, _ in priced), Decimal("0"))
@@ -575,6 +602,7 @@ async def hold_sale(body: POSHoldCreate, db: AsyncSession = Depends(get_db), cur
     session = await _open_session_for(db, current_user)
     if not body.lines:
         raise HTTPException(422, "Sale must have at least one line")
+    await _server_prices(db, body.lines)
     priced = _priced_lines(body.lines, current_user)
     subtotal = sum((g for _, g, _, _, _ in priced), Decimal("0"))
     disc = sum((d for _, _, d, _, _ in priced), Decimal("0"))
@@ -658,6 +686,8 @@ async def return_sale(sale_id: uuid.UUID, body: POSReturnCreate, db: AsyncSessio
             raise HTTPException(409, "This sale was already returned")
     else:
         wanted = []
+        if len({rl.line_id for rl in body.lines}) != len(body.lines):
+            raise HTTPException(422, "Each line can appear once in a return")
         for rl in body.lines:
             line = by_id.get(rl.line_id)
             if line is None:
@@ -838,6 +868,7 @@ async def pos_dashboard(db: AsyncSession = Depends(get_db), _: User = Depends(ge
 async def _etims_submit(db: AsyncSession, s: POSSale) -> None:
     """Send a completed sale to KRA eTIMS once (etims_connector: simulation until the provider is activated; whether retail
     receipts need OSCU/VSCU or eTIMS Lite is verified at activation). Stores the control-unit receipt number and QR data."""
+    await db.refresh(s, attribute_names=["etims_status", "status"], with_for_update=True)   # two prints at once submit once
     if s.etims_status == "ACCEPTED" or s.status != POSSaleStatus.COMPLETED or s.sale_type != "SALE":
         return
     from types import SimpleNamespace as NS
