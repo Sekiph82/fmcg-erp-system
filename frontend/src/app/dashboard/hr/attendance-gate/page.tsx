@@ -9,7 +9,7 @@ import { hrApi } from "@/lib/hr";
 import { tx } from "@/lib/i18n/core";
 import { apiErrorMessage } from "@/lib/qa-enterprise";
 
-const iso = (d: Date) => d.toISOString().slice(0, 10);
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;   // local day, not UTC
 const hm = (m?: number) => (m ? `${Math.floor(m / 60)}h ${m % 60}m` : "—");
 const input = "border rounded px-2 py-1 bg-white text-gray-900";
 
@@ -55,7 +55,7 @@ function Exceptions() {
   const emps = useQuery({ queryKey: ["hr-employees-active"], queryFn: () => hrApi.listEmployees({ status: "ACTIVE" }) });
   const sites = useQuery({ queryKey: ["gate-sites"], queryFn: gateApi.sites });
   const [f, setF] = useState({ employee_id: "", site_id: "", direction: "IN", at: "", reason: "" });
-  const done = () => { qc.invalidateQueries({ queryKey: ["gate-exceptions"] }); qc.invalidateQueries({ queryKey: ["gate-report"] }); };
+  const done = () => { qc.invalidateQueries({ queryKey: ["gate-exceptions"] }); qc.invalidateQueries({ queryKey: ["gate-report"] }); qc.invalidateQueries({ queryKey: ["gate-punches"] }); };
   const add = useMutation({
     mutationFn: () => gateApi.requestException({ kind: "ADD", employee_id: f.employee_id, site_id: f.site_id, direction: f.direction,
                                                   punched_at: new Date(f.at).toISOString(), reason: f.reason }),
@@ -64,6 +64,12 @@ function Exceptions() {
   const decide = useMutation({ mutationFn: ({ id, d }: { id: string; d: "approve" | "reject" }) => gateApi.decide(id, d),
                                onSuccess: done, onError: (e) => setMsg(apiErrorMessage(e)) });
   const name = (id: string) => emps.data?.find((e) => e.id === id)?.full_name ?? id.slice(0, 8);
+  const punches = useQuery({ queryKey: ["gate-punches", f.employee_id], enabled: !!f.employee_id,
+                             queryFn: () => gateApi.punches(f.employee_id, iso(new Date(Date.now() - 7 * 864e5)), iso(new Date())) });
+  const voidP = useMutation({
+    mutationFn: (punchId: string) => gateApi.requestException({ kind: "VOID", employee_id: f.employee_id, punch_id: punchId, reason: f.reason }),
+    onSuccess: () => { setMsg(tx("Sent for approval.")); done(); }, onError: (e) => setMsg(apiErrorMessage(e)),
+  });
   return (
     <section className="bg-white text-gray-900 border rounded-lg p-4 space-y-3">
       <h2 className="font-semibold">{tx("Exceptions")}</h2>
@@ -85,6 +91,14 @@ function Exceptions() {
                onChange={(e) => setF({ ...f, reason: e.target.value })} className={`${input} flex-1 min-w-[12rem]`} required />
         <button className="px-3 py-1.5 rounded bg-indigo-600 text-white text-sm" disabled={add.isPending}>{tx("Request manual punch")}</button>
       </form>
+      {f.employee_id && (punches.data ?? []).length > 0 && (
+        <ul className="text-sm border rounded divide-y">{(punches.data ?? []).map((p) => (
+          <li key={p.id} className="flex justify-between px-2 py-1">
+            <span className={p.voided ? "line-through text-slate-400" : ""}>{`${p.direction === "IN" ? tx("Entry") : tx("Exit")} ${new Date(p.punched_at).toLocaleString()}`}</span>
+            {!p.voided && <button type="button" className="text-red-700" disabled={voidP.isPending || f.reason.trim().length < 5}
+                                  title={tx("Reason")} onClick={() => voidP.mutate(p.id)}>{tx("Void punch")}</button>}
+          </li>))}
+        </ul>)}
       {msg && <p className="text-sm text-slate-700" role="status">{msg}</p>}
       <table className="w-full text-sm">
         <thead><tr className="text-left text-slate-500"><th className="py-1">{tx("Employee")}</th><th>{tx("Type")}</th><th>{tx("Time")}</th><th>{tx("Reason")}</th><th>{tx("Status")}</th><th /></tr></thead>

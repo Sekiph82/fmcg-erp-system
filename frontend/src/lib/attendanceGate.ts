@@ -31,5 +31,7 @@ export const gateApi = {
   exceptions: (status?: string) => fx<GateException[]>(`${G}/exceptions${status ? `?status=${status}` : ""}`),
   requestException: (b: Record<string, unknown>) => fpost<GateException>(`${G}/exceptions`, b),
   decide: (id: string, d: "approve" | "reject") => fpost<GateException>(`${G}/exceptions/${id}/${d}`, {}),
+  punches: (employeeId: string, start: string, end: string) =>
+    fx<{ id: string; direction: "IN" | "OUT"; punched_at: string; source: string; voided: boolean }[]>(`${G}/punches?employee_id=${employeeId}&start=${start}&end=${end}`),
   fillTimesheet: (id: string) => fpost<{ lines_added: number }>(`${G}/timesheets/${id}/fill`, {}),
 };

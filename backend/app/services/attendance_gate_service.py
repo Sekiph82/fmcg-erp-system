@@ -17,7 +17,7 @@ from typing import Optional
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import HTTPException
-from sqlalchemy import and_, or_, select, text
+from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -132,8 +132,14 @@ async def day_punches(db: AsyncSession, employee_id, d: date) -> list[Attendance
         AttendancePunch.employee_id == employee_id, AttendancePunch.work_date == d))).scalars())
 
 
+async def punch_zone(db: AsyncSession, punches: list[AttendancePunch], fallback: ZoneInfo) -> ZoneInfo:
+    """The time zone of the site where the day was punched (each site has its own); the fallback without punches."""
+    return tz(await db.get(AttendanceSite, punches[0].site_id)) if punches else fallback
+
+
 async def day_summary(db: AsyncSession, employee_id, d: date, zone: ZoneInfo) -> dict:
-    return summarize(await day_punches(db, employee_id, d), await shift_for(db, employee_id, d), d, zone)
+    ps = await day_punches(db, employee_id, d)
+    return summarize(ps, await shift_for(db, employee_id, d), d, await punch_zone(db, ps, zone))
 
 
 async def reconcile_day(db: AsyncSession, employee_id, d: date, zone: ZoneInfo, actor_id) -> dict:
@@ -144,14 +150,18 @@ async def reconcile_day(db: AsyncSession, employee_id, d: date, zone: ZoneInfo, 
 
     sm = await day_summary(db, employee_id, d, zone)
     fi, lo = sm["_first_in"], sm["_last_out"]
+    mine = (lambda r: r is not None and (r.notes or "").startswith("gate:"))
     note = (f"gate: {sm['punches']} punches, worked {sm['worked_minutes']} min, breaks {sm['break_minutes']} min, "
             f"late {sm['late_minutes']} min, early {sm['early_minutes']} min" + (f", {' '.join(sm['flags'])}" if sm["flags"] else ""))
     rec = (await db.execute(select(AttendanceRecord).where(AttendanceRecord.employee_id == employee_id,
                                                            AttendanceRecord.attendance_date == d))).scalar_one_or_none()
-    if rec is None:
-        rec = AttendanceRecord(employee_id=employee_id, attendance_date=d, status=AttendanceStatus.PRESENT)
-        db.add(rec)
-    if rec.status != AttendanceStatus.LEAVE:
+    if sm["punches"] == 0:                 # e.g. the only punch was voided: the gate's row goes, a manual row stays
+        if mine(rec):
+            await db.delete(rec)
+    elif rec is None or mine(rec):         # a row HR wrote by hand (leave, half day, absent, notes) is never overwritten
+        if rec is None:
+            rec = AttendanceRecord(employee_id=employee_id, attendance_date=d, status=AttendanceStatus.PRESENT)
+            db.add(rec)
         rec.status = AttendanceStatus.LATE if sm["late_minutes"] > 0 else AttendanceStatus.PRESENT
         rec.clock_in = fi.astimezone(zone).time().replace(microsecond=0) if fi else None
         rec.clock_out = lo.astimezone(zone).time().replace(microsecond=0) if lo else None
@@ -161,10 +171,13 @@ async def reconcile_day(db: AsyncSession, employee_id, d: date, zone: ZoneInfo, 
     if acc is not None:
         er = (await db.execute(select(ESSAttendanceRecord).where(ESSAttendanceRecord.employee_id == acc.employee_id,
                                                                  ESSAttendanceRecord.attendance_date == d))).scalar_one_or_none()
-        if er is None:
-            er = ESSAttendanceRecord(employee_id=acc.employee_id, attendance_date=d)
-            db.add(er)
-        if er.status != EssStatus.ON_LEAVE:
+        if sm["punches"] == 0:
+            if mine(er):
+                await db.delete(er)
+        elif er is None or mine(er):
+            if er is None:
+                er = ESSAttendanceRecord(employee_id=acc.employee_id, attendance_date=d)
+                db.add(er)
             er.check_in = fi.astimezone(zone).replace(tzinfo=None, microsecond=0) if fi else None
             er.check_out = lo.astimezone(zone).replace(tzinfo=None, microsecond=0) if lo else None
             er.hours_worked = Decimal(min(sm["worked_minutes"], 5999)) / 60
@@ -192,11 +205,16 @@ async def record_location(db: AsyncSession, emp, lat: float, lng: float, accurac
         raise HTTPException(422, "Your location is not accurate enough. Move outdoors or wait a moment, then try again.")
     await db.execute(text("DELETE FROM attendance_location_checks WHERE created_at < now() - make_interval(days => :d)"),
                      {"d": RETENTION_DAYS})
+    last = (await db.execute(select(func.max(AttendanceLocationCheck.fix_at)).where(
+        AttendanceLocationCheck.employee_id == emp.id))).scalar()
+    if last is not None and fix_at <= last:
+        raise HTTPException(422, "This location is not fresh. Please try again.")   # the same fix cannot mint a second check
     await db.execute(text("DELETE FROM attendance_location_checks WHERE employee_id = :e AND consumed_at IS NULL"), {"e": emp.id})
     ev = AttendanceLocationCheck(employee_id=emp.id, site_id=site.id, lat=lat, lng=lng, accuracy_m=round(accuracy_m, 1),
-                                 distance_m=round(dist, 1), fix_at=fix_at, expires_at=now + EVIDENCE_TTL)
+                                 distance_m=round(dist, 1), fix_at=fix_at, expires_at=func.now() + EVIDENCE_TTL)
     db.add(ev)
     await db.flush()
+    await db.refresh(ev, attribute_names=["expires_at"])
     return {"site": site.name, "expires_at": ev.expires_at.isoformat(), "seconds": int(EVIDENCE_TTL.total_seconds())}
 
 
@@ -221,6 +239,8 @@ async def scan(db: AsyncSession, terminal_id, code: str, request_id: Optional[st
     if not term.is_active or site is None or not site.is_active:
         raise HTTPException(409, "This reader is switched off")
     if request_id:
+        # two copies of the same request (double tap, retry) queue here, so the second one sees the first one's punch
+        await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"gate:{term.id}:{request_id}"})
         p = (await db.execute(select(AttendancePunch).where(AttendancePunch.terminal_id == term.id,
                                                             AttendancePunch.request_id == request_id))).scalar_one_or_none()
         if p is not None:
@@ -263,8 +283,12 @@ async def request_exception(db: AsyncSession, user, *, kind: str, employee_id, r
                             punched_at: Optional[datetime] = None, punch_id=None) -> AttendanceException:
     from app.models.hr import Employee
 
-    if await db.get(Employee, employee_id) is None:
+    emp = await db.get(Employee, employee_id)
+    if emp is None:
         raise HTTPException(404, "Unknown employee")
+    from app.services.business_card_service import closed
+    if kind == "ADD" and closed(emp):
+        raise HTTPException(409, "This employee has left; attendance cannot be added")
     if kind == "ADD":
         if site_id is None or direction not in ("IN", "OUT") or punched_at is None or punched_at.tzinfo is None:
             raise HTTPException(422, "A manual punch needs a site, a direction and a time with a time zone")
@@ -290,7 +314,10 @@ async def request_exception(db: AsyncSession, user, *, kind: str, employee_id, r
 async def decide_exception(db: AsyncSession, x: AttendanceException, user, approve: bool) -> AttendanceException:
     if x.status != "PENDING":
         raise HTTPException(409, "This exception is already decided")
-    if x.requested_by == user.id:
+    from app.models.hr import Employee
+
+    emp = await db.get(Employee, x.employee_id)
+    if x.requested_by == user.id or (emp is not None and emp.user_id == user.id):
         raise HTTPException(403, "A second person must approve an attendance exception")
     now = datetime.now(timezone.utc)
     x.status, x.decided_by, x.decided_at = ("APPROVED" if approve else "REJECTED"), user.id, now
@@ -340,10 +367,12 @@ async def report(db: AsyncSession, start: date, end: date, employee_id=None) -> 
         q, a = q.where(AttendancePunch.employee_id == employee_id), a.where(EmployeeShiftAssignment.employee_id == employee_id)
     punches = list((await db.execute(q)).scalars())
     emps = {p.employee_id for p in punches} | set((await db.execute(a)).scalars())
-    today = datetime.now(zone).date()
     out = []
+    from app.models.hr import EmployeeStatus
+
     for eid in emps:
         emp = await db.get(Employee, eid)
+        current = emp is not None and emp.status in (EmployeeStatus.ACTIVE, EmployeeStatus.ON_LEAVE) and emp.archived_at is None
         leaves = list((await db.execute(select(LeaveRequest).where(
             LeaveRequest.employee_id == eid, LeaveRequest.approval_status == ApprovalStatus.APPROVED,
             LeaveRequest.start_date <= end, LeaveRequest.end_date >= start))).scalars())
@@ -353,8 +382,8 @@ async def report(db: AsyncSession, start: date, end: date, employee_id=None) -> 
             sh = await shift_for(db, eid, d)
             row = {"employee_id": str(eid), "employee": emp.full_name if emp else None}
             if mine:
-                out.append({**row, **_public(summarize(mine, sh, d, zone)), "status": "WORKED"})
-            elif sh is not None and d <= today:
+                out.append({**row, **_public(summarize(mine, sh, d, await punch_zone(db, mine, zone))), "status": "WORKED"})
+            elif sh is not None and current and shift_window(sh, d, zone)[1] <= datetime.now(zone):
                 on_leave = any(lv.start_date <= d <= lv.end_date for lv in leaves)
                 out.append({**row, "work_date": d.isoformat(), "shift": sh.name, "status": "LEAVE" if on_leave else "ABSENT"})
             d += timedelta(days=1)
@@ -365,7 +394,7 @@ async def fill_timesheet(db: AsyncSession, ts, user) -> int:
     """Gate hours into a DRAFT timesheet of the same employee: regular hours and a separate overtime line, which counts only
     after the existing timesheet approval. Earlier gate lines are replaced (idempotent)."""
     from app.models.timesheets import ActivityType, TimesheetLine, TimesheetStatus
-    from app.services.timesheets_service import _recalc_totals
+    from app.services.timesheets_service import MAX_DAILY_HOURS, _recalc_totals
 
     if ts.hr_employee_id is None:
         raise HTTPException(422, "This timesheet is not linked to an employee")
@@ -374,11 +403,18 @@ async def fill_timesheet(db: AsyncSession, ts, user) -> int:
     zone = await default_zone(db)
     await db.execute(TimesheetLine.__table__.delete().where(and_(TimesheetLine.timesheet_id == ts.timesheet_id,
                                                                  TimesheetLine.notes.like("[gate]%"))))
+    manual = set((await db.execute(select(TimesheetLine.work_date).where(
+        TimesheetLine.timesheet_id == ts.timesheet_id, or_(TimesheetLine.notes.is_(None), ~TimesheetLine.notes.like("[gate]%"))))).scalars())
+    cap = int(MAX_DAILY_HOURS * 60)
     n, d = 0, ts.period_start
     while d <= ts.period_end:
+        if d in manual:                    # hours typed by hand for that day win; gate hours are not added on top
+            d += timedelta(days=1)
+            continue
         sm = await day_summary(db, ts.hr_employee_id, d, zone)
-        ot = sm["overtime_candidate_minutes"]
-        reg = sm["worked_minutes"] - ot
+        worked = min(sm["worked_minutes"], cap)
+        ot = min(sm["overtime_candidate_minutes"], worked)
+        reg = worked - ot
         if reg > 0:
             db.add(TimesheetLine(timesheet_id=ts.timesheet_id, work_date=d, activity_type=ActivityType.REGULAR,
                                  hours_worked=(Decimal(reg) / 60).quantize(Decimal("0.01")), notes="[gate] attendance"))

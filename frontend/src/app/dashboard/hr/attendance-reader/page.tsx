@@ -20,6 +20,7 @@ function Reader() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const box = useRef<HTMLInputElement>(null);
+  const pend = useRef<{ code: string; ref: string } | null>(null);
 
   useEffect(() => { setTerminal(localStorage.getItem(KEY) ?? ""); }, []);
   useEffect(() => { box.current?.focus(); }, [terminal, last, err]);
@@ -27,9 +28,13 @@ function Reader() {
   async function submit(text: string) {
     if (!terminal || !text.trim() || busy) return;
     setBusy(true); setErr(null); setLast(null);
+    const c = text.trim();
+    if (pend.current?.code !== c) pend.current = { code: c, ref: newRef() };   // a resend of the same card after a lost answer reuses its key
     try {
-      setLast(await gateApi.scan({ terminal_id: terminal, code: text.trim(), request_id: newRef() }));
+      setLast(await gateApi.scan({ terminal_id: terminal, code: c, request_id: pend.current.ref }));
+      pend.current = null;
     } catch (e) {
+      if ((e as { response?: unknown }).response) pend.current = null;     // the server answered: the next scan is a new punch
       setErr(apiErrorMessage(e));
     } finally {
       setBusy(false); setCode("");

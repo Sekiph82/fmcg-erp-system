@@ -354,3 +354,50 @@ async def test_exceptions_overnight_repeated_breaks_report_and_payroll(world):
         inp = (await c.get("/api/v1/timesheets/payroll-input", params={"period_start": "2026-11-02", "period_end": "2026-11-08"})).json()
     row = [x for x in inp if x["employee_id"] == f"M58-alice-{w['s']}"][0]
     assert (row["regular_hours"], row["overtime_hours"], row["total_hours"]) == (9.0, round(20 / 60, 2), round(9 + 20 / 60, 2))
+
+
+@DB
+async def test_review_fixes_void_manual_rows_fix_reuse_approver_and_timesheet(world):
+    """M58.S01.T002 review fixes: a voided day loses the gate's HR row; a row HR wrote by hand is never overwritten; one GPS fix
+    cannot mint two checks; the employee concerned never approves; a closed employee gets no manual punch; timesheet fill leaves
+    hand-entered days alone."""
+    w = await _gate(world)
+    site = w["site"]
+    # void: the gate-written HR row for the day goes away with its only punch (11-05 was voided in the test above)
+    assert await _sql("SELECT 1 FROM hr_attendance WHERE employee_id = :e AND attendance_date = '2026-11-05'", e=w["e_alice"]) == []
+    # a manual HR row (half day) is kept as HR wrote it when a gate punch lands on that day
+    async with client(w["hr1"]) as c:
+        r = await c.post("/api/v1/hr/attendance/", json={"employee_id": str(w["e_bob"]), "attendance_date": "2026-11-06",
+                                                         "status": "HALF_DAY", "notes": "clinic visit, approved by supervisor"})
+        assert r.status_code == 201, r.text
+    await _exc(w, kind="ADD", emp=w["e_bob"], site_id=site, direction="IN", punched_at="2026-11-06T22:00:00+03:00")
+    assert await _sql("SELECT status, notes FROM hr_attendance WHERE employee_id = :e AND attendance_date = '2026-11-06'",
+                      e=w["e_bob"]) == [("HALF_DAY", "clinic visit, approved by supervisor")]
+    # the same fix (same fix time) cannot be sent twice
+    fix = {"lat": SITE[0], "lng": SITE[1], "accuracy_m": 12, "fix_at": _now(1)}
+    async with client(w["alice"]) as c:
+        assert (await c.post(f"{G}/me/location", json=fix)).status_code == 200
+        r = await c.post(f"{G}/me/location", json=fix)
+        assert r.status_code == 422 and "not fresh" in r.json()["detail"]
+    # the approver may not be the employee the exception is about
+    async with client(w["hr1"]) as c:
+        x = (await c.post(f"{G}/exceptions", json={"kind": "ADD", "employee_id": str(w["e_bob"]), "reason": "Phone left at home",
+                                                  "site_id": site, "direction": "IN", "punched_at": "2026-11-09T22:00:00+03:00"})).json()
+        # Tess left (terminated above): no manual punch for her
+        r = await c.post(f"{G}/exceptions", json={"kind": "ADD", "employee_id": str(w["e_tess"]), "reason": "Forgot the phone",
+                                                  "site_id": site, "direction": "IN", "punched_at": "2026-11-09T08:00:00+03:00"})
+        assert r.status_code == 409, r.text
+    await _sql("UPDATE hr_employees SET user_id = :u WHERE id = :e", u=w["hr2"], e=w["e_bob"])
+    try:
+        async with client(w["hr2"]) as c:
+            assert (await c.post(f"{G}/exceptions/{x['id']}/approve")).status_code == 403
+    finally:
+        await _sql("UPDATE hr_employees SET user_id = :u WHERE id = :e", u=w["bob"], e=w["e_bob"])
+    # timesheet fill skips a day that already has hand-entered hours (no double count)
+    async with client(w["hr1"]) as c:
+        r = await c.post("/api/v1/timesheets/", json={"employee_id": f"M58-bob-{w['s']}", "hr_employee_id": str(w["e_bob"]),
+                                                     "employee_name": "POVU Bob", "period_start": "2026-11-02", "period_end": "2026-11-02"})
+        tid = r.json()["timesheet_id"]
+        assert (await c.post(f"/api/v1/timesheets/{tid}/lines", json={"work_date": "2026-11-02", "hours_worked": "8",
+                                                                     "notes": "typed by supervisor"})).status_code == 201
+        assert (await c.post(f"{G}/timesheets/{tid}/fill")).json() == {"lines_added": 0}

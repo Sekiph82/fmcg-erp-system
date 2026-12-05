@@ -1,0 +1,125 @@
+{
+  "sha": "4b1d050bcad2fffd5916f55e2a79b26809bd70ed",
+  "template": "m58_tmpl",
+  "totals": {
+    "PASS": 5
+  },
+  "results": [
+    {
+      "file": "test_m38_s04_ess_self_db.py",
+      "flags": [
+        "M38_S04_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M38_S04_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m38_s04_1071752595acd3005357228f",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m38_s04_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed, 105 warnings in 39.55s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m42_business_cards_db.py",
+      "flags": [
+        "M42_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M42_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m42_3f618742185c4c8df8bb00b4",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m42_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "2 passed, 1 warning in 9.94s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t006_authz_db.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_5264c5fa929df7e0fd1e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "8 passed, 84 warnings in 41.62s",
+      "counts": {
+        "passed": 8
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_10e2a7d7a4274f09c394",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "45 passed, 131 warnings in 300.30s (0:05:00)",
+      "counts": {
+        "passed": 45
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m58_attendance_gate_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_afde2b1ad58e833778ad",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 112 warnings in 56.94s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

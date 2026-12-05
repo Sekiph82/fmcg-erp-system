@@ -29,7 +29,7 @@ export function AttendanceCheck() {
 
   async function verify() {
     setBusy(true); setMsg(null);
-    const f = await positionFix();
+    const f = await positionFix(0);
     if ("error" in f) {
       setBusy(false);
       setMsg(f.error === "denied" ? tx("Location is blocked. Allow location for this site in your browser, or ask HR for an exception.")

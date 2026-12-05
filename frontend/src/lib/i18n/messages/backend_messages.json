@@ -3735,7 +3735,8 @@
   "Unknown site": "Unknown site",
   "You are not at a registered attendance site.": "You are not at a registered attendance site.",
   "Your card is not valid for attendance. Please contact HR.": "Your card is not valid for attendance. Please contact HR.",
-  "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Your location is not accurate enough. Move outdoors or wait a moment, then try again."
+  "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Your location is not accurate enough. Move outdoors or wait a moment, then try again.",
+  "This employee has left; attendance cannot be added": "This employee has left; attendance cannot be added"
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7473,7 +7474,8 @@
   "Unknown site": "Eneo halijulikani",
   "You are not at a registered attendance site.": "Hauko katika eneo lililosajiliwa la mahudhurio.",
   "Your card is not valid for attendance. Please contact HR.": "Kadi yako si halali kwa mahudhurio. Tafadhali wasiliana na HR.",
-  "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Mahali pako si sahihi vya kutosha. Toka nje au subiri kidogo, kisha jaribu tena."
+  "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Mahali pako si sahihi vya kutosha. Toka nje au subiri kidogo, kisha jaribu tena.",
+  "This employee has left; attendance cannot be added": "Mfanyakazi huyu ameondoka; mahudhurio hayawezi kuongezwa"
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11211,6 +11213,7 @@
   "Unknown site": "Bilinmeyen saha",
   "You are not at a registered attendance site.": "Kayıtlı bir devam sahasında değilsiniz.",
   "Your card is not valid for attendance. Please contact HR.": "Kartınız devam için geçerli değil. Lütfen İK ile iletişime geçin.",
-  "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Konumunuz yeterince hassas değil. Açık alana çıkın veya biraz bekleyin, sonra tekrar deneyin."
+  "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Konumunuz yeterince hassas değil. Açık alana çıkın veya biraz bekleyin, sonra tekrar deneyin.",
+  "This employee has left; attendance cannot be added": "Bu çalışan ayrıldı; devam kaydı eklenemez"
  }
 }

@@ -1009,6 +1009,11 @@ ROLE_DEFINITIONS = {
         ],
     },
 
+    "gate_reader": {
+        "description": "Gate reader device or guard: scans attendance at a registered reader and nothing else",
+        "permissions": ["hr.attendance_scan"],
+    },
+
     "company_admin": {
         "description": "Company administrator with company-scoped administrative authority",
         "permissions": [
