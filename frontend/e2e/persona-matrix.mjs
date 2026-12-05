@@ -951,6 +951,14 @@ async function fieldRow(page, spec, r, ctx) {
       const n = await page.locator("main nav[aria-label] button").count();
       return { status: n <= order.length ? "PASS" : "FAIL", why: [`the ${sid === "act:record_collection" ? "collect" : sid === "act:mpesa_stk" ? "route and collect" : "trips"} tab is absent (${n} tabs, ${order.length} expected), so its actions are unreachable`], ms: Date.now() - t0 };
     }
+    if (r.expect === "DENY" && sid === "act:van_stock") {   // van load/sell is the van-sales POS: opened directly it must redirect or show the denial
+      const url = "/dashboard/van-sales/pos";
+      await page.goto(BASE + url, { waitUntil: "domcontentloaded" }); await settle(page);
+      const left = () => !page.url().includes(url) || /\/login/.test(page.url());
+      const d = await decided(page, 20000, left);
+      const ok = left() || d.denied || isBlank(d.txt);
+      return { status: ok ? "PASS" : "FAIL", why: [ok ? "van-sales POS refused (redirected or access denied)" : "van-sales POS rendered for a DENY row: " + d.txt.slice(0, 120)], ms: Date.now() - t0 };
+    }
     if (sid === "act:mpesa_stk" || sid === "act:van_stock" || sid === "act:start_trip" || sid === "act:pod" || sid === "act:record_collection")
       return { status: "BLOCKED", why: ["a DENY row here is asserted by the tab being absent (above); nothing to submit"], ms: 0 };
   }

@@ -140,3 +140,10 @@ quality gate container hint on quality and gates (32); `my-hr hr.view` (12); `/p
 maintenance nested guard (12, by design, step 3c); supplier quality section (6); substitutes approve (5, disabled until a reason is typed);
 provider keys (2); campaign approve (1). None is a FAIL; the seed-dependent ones need `backend/scripts/seed_personas.py` records (shipment with local costs,
 approved quote snapshot), which is left unchanged here.
+
+## Step 3e (van_stock DENY via the van-sales POS), 2026-12-05
+
+The 42 van_stock DENY cells are now checked directly: a DENY persona opening `/dashboard/van-sales/pos` must be redirected or shown
+the access denial (`frontend/e2e/persona-matrix.mjs`, `act:van_stock` DENY branch). `run_24_van_deny.log`: 6 personas x 3 locales x
+2 viewports = 36 PASS (P01, P02, P04-P07). The 6 cells of P03 (ALLOW, flow not scripted) stay BLOCKED. `audit_step3e.log`:
+PASS 66113, BLOCKED 277, ACTION_VISIBLE_ONLY 126, FAIL 0.
