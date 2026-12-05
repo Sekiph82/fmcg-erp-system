@@ -699,6 +699,13 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   if (isTid) {
     const t = await mainText(page);
     if (await page.getByTestId("access-denied").count() || isBlank(t)) return base("BLOCKED", "the screen did not render for this persona, so the absence of the control proves nothing");
+  } else if (!SEEN[screenKey] && screenKey === "nav:my-hr|AI Insights") {   // no persona with hr.view may open My HR, so no ALLOW sighting can exist: prove the guarded page itself
+    const url = "/dashboard/ess/ai";
+    if (await page.getByRole("link", { name: label }).count()) return base("FAIL", `"${label}" link shown without hr.view`);
+    await page.goto(BASE + url, { waitUntil: "domcontentloaded" }); await settle(page);
+    const d = await decided(page);   // the old path redirects to the HR workspace, which must itself refuse this persona
+    const ok = /\/login/.test(page.url()) || d.denied || isBlank(d.txt);
+    return base(ok ? "PASS" : "FAIL", ok ? `no "${label}" link, and ${url} (now ${new URL(page.url()).pathname}) shows the access denial` : `${url} rendered without hr.view at ${page.url()}: ${d.txt.slice(0, 120)}`);
   } else if (!SEEN[screenKey]) return base("BLOCKED", "no ALLOW run has shown this label yet, so absence proves nothing (run an ALLOW persona of the same screen first)");
   if (s.enabled) {
     const same = isTid ? [] : sameWord(locale, label, hint);
@@ -954,10 +961,9 @@ async function fieldRow(page, spec, r, ctx) {
     if (r.expect === "DENY" && sid === "act:van_stock") {   // van load/sell is the van-sales POS: opened directly it must redirect or show the denial
       const url = "/dashboard/van-sales/pos";
       await page.goto(BASE + url, { waitUntil: "domcontentloaded" }); await settle(page);
-      const left = () => !page.url().includes(url) || /\/login/.test(page.url());
-      const d = await decided(page, 20000, left);
-      const ok = left() || d.denied || isBlank(d.txt);
-      return { status: ok ? "PASS" : "FAIL", why: [ok ? "van-sales POS refused (redirected or access denied)" : "van-sales POS rendered for a DENY row: " + d.txt.slice(0, 120)], ms: Date.now() - t0 };
+      const d = await decided(page);   // the old path redirects to Sales > Van Sales, which must itself refuse this persona
+      const ok = /\/login/.test(page.url()) || d.denied || isBlank(d.txt);
+      return { status: ok ? "PASS" : "FAIL", why: [ok ? `van-sales POS (now ${new URL(page.url()).pathname}) shows the access denial` : `van-sales POS rendered for a DENY row at ${page.url()}: ` + d.txt.slice(0, 120)], ms: Date.now() - t0 };
     }
     if (sid === "act:mpesa_stk" || sid === "act:van_stock" || sid === "act:start_trip" || sid === "act:pod" || sid === "act:record_collection")
       return { status: "BLOCKED", why: ["a DENY row here is asserted by the tab being absent (above); nothing to submit"], ms: 0 };

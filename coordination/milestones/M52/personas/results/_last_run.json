@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T04:04:01.097Z",
+ "at": "2026-12-05T04:09:28.212Z",
  "args": [
   "--persona",
   "M52.S02.T045.P01,M52.S02.T045.P02,M52.S02.T045.P04,M52.S02.T045.P05,M52.S02.T045.P06,M52.S02.T045.P07",
@@ -11,20 +11,13 @@
   "desktop,mobile",
   "--workers",
   "3",
-  "--retry",
+  "--force",
   "--no-shots"
  ],
  "summary": [
   {
    "pid": "M52.S02.T045.P01",
    "locale": "en",
-   "vpName": "mobile",
-   "ran": 1,
-   "PASS": 1
-  },
-  {
-   "pid": "M52.S02.T045.P01",
-   "locale": "en",
    "vpName": "desktop",
    "ran": 1,
    "PASS": 1
@@ -38,8 +31,22 @@
   },
   {
    "pid": "M52.S02.T045.P01",
+   "locale": "en",
+   "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P01",
    "locale": "sw",
    "vpName": "mobile",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P01",
+   "locale": "tr",
+   "vpName": "desktop",
    "ran": 1,
    "PASS": 1
   },
@@ -51,9 +58,9 @@
    "PASS": 1
   },
   {
-   "pid": "M52.S02.T045.P01",
-   "locale": "tr",
-   "vpName": "desktop",
+   "pid": "M52.S02.T045.P02",
+   "locale": "en",
+   "vpName": "mobile",
    "ran": 1,
    "PASS": 1
   },
@@ -73,14 +80,14 @@
   },
   {
    "pid": "M52.S02.T045.P02",
-   "locale": "en",
+   "locale": "tr",
    "vpName": "mobile",
    "ran": 1,
    "PASS": 1
   },
   {
    "pid": "M52.S02.T045.P02",
-   "locale": "tr",
+   "locale": "sw",
    "vpName": "mobile",
    "ran": 1,
    "PASS": 1
@@ -89,13 +96,6 @@
    "pid": "M52.S02.T045.P02",
    "locale": "tr",
    "vpName": "desktop",
-   "ran": 1,
-   "PASS": 1
-  },
-  {
-   "pid": "M52.S02.T045.P02",
-   "locale": "sw",
-   "vpName": "mobile",
    "ran": 1,
    "PASS": 1
   },
@@ -129,15 +129,15 @@
   },
   {
    "pid": "M52.S02.T045.P04",
-   "locale": "tr",
-   "vpName": "desktop",
+   "locale": "sw",
+   "vpName": "mobile",
    "ran": 1,
    "PASS": 1
   },
   {
    "pid": "M52.S02.T045.P04",
-   "locale": "sw",
-   "vpName": "mobile",
+   "locale": "tr",
+   "vpName": "desktop",
    "ran": 1,
    "PASS": 1
   },
@@ -186,14 +186,14 @@
   {
    "pid": "M52.S02.T045.P06",
    "locale": "en",
-   "vpName": "mobile",
+   "vpName": "desktop",
    "ran": 1,
    "PASS": 1
   },
   {
    "pid": "M52.S02.T045.P06",
    "locale": "en",
-   "vpName": "desktop",
+   "vpName": "mobile",
    "ran": 1,
    "PASS": 1
   },
@@ -248,13 +248,6 @@
   },
   {
    "pid": "M52.S02.T045.P07",
-   "locale": "tr",
-   "vpName": "mobile",
-   "ran": 1,
-   "PASS": 1
-  },
-  {
-   "pid": "M52.S02.T045.P07",
    "locale": "sw",
    "vpName": "mobile",
    "ran": 1,
@@ -264,6 +257,13 @@
    "pid": "M52.S02.T045.P07",
    "locale": "tr",
    "vpName": "desktop",
+   "ran": 1,
+   "PASS": 1
+  },
+  {
+   "pid": "M52.S02.T045.P07",
+   "locale": "tr",
+   "vpName": "mobile",
    "ran": 1,
    "PASS": 1
   }

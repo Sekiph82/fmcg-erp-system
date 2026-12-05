@@ -145,5 +145,12 @@ approved quote snapshot), which is left unchanged here.
 
 The 42 van_stock DENY cells are now checked directly: a DENY persona opening `/dashboard/van-sales/pos` must be redirected or shown
 the access denial (`frontend/e2e/persona-matrix.mjs`, `act:van_stock` DENY branch). `run_24_van_deny.log`: 6 personas x 3 locales x
-2 viewports = 36 PASS (P01, P02, P04-P07). The 6 cells of P03 (ALLOW, flow not scripted) stay BLOCKED. `audit_step3e.log`:
+2 viewports = 36 PASS (P01, P02, P04-P07); re-run with `--force` after tightening the check so a redirect alone does not count: the denial must show. The 6 cells of P03 (ALLOW, flow not scripted) stay BLOCKED. `audit_step3e.log`:
 PASS 66113, BLOCKED 277, ACTION_VISIBLE_ONLY 126, FAIL 0.
+
+## Step 3f (My HR "AI Insights" DENY via the guarded page), 2026-12-05
+
+No persona with `hr.view` may open My HR, so the label can never be seen by an ALLOW run. The DENY row is now checked on the guarded
+page itself: no "AI Insights" link on `/dashboard/ess`, and `/dashboard/ess/ai` shows the access denial (`persona-matrix.mjs`,
+`nav:my-hr|AI Insights`). `run_25_myhr_deny.log`: P05 and P09 x 3 locales x 2 viewports = 12 PASS. `audit_step3f.log`:
+PASS 66125, BLOCKED 265, ACTION_VISIBLE_ONLY 126, FAIL 0.
