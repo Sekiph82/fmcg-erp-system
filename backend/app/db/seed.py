@@ -231,6 +231,7 @@ PERMISSIONS = [
     ("hr",          "approve","Approve HR",            "Approve leave requests and payroll",       False),
     ("hr",          "export", "Export HR",             "Export HR and payroll reports",            False),
     ("hr",          "cards_manage", "Manage Business Cards", "Employee digital business cards: photo, visibility, QR, revoke", False),
+    ("hr",          "attendance_scan", "Attendance Gate Reader", "Operate a registered attendance reader (scan employee cards at the gate)", False),
 
     # Documents
     ("documents",   "view",   "View Documents",        "View document repository",                 False),
@@ -999,7 +1000,7 @@ ROLE_DEFINITIONS = {
     "hr_manager": {
         "description": "HR operations — employees, attendance, leave and payroll",
         "permissions": [
-            "hr.view", "hr.create", "hr.edit", "hr.approve", "hr.export", "hr.cards_manage",
+            "hr.view", "hr.create", "hr.edit", "hr.approve", "hr.export", "hr.cards_manage", "hr.attendance_scan",
             "payroll_ke.view", "payroll_ke.create", "payroll_ke.approve", "payroll_ke.export",
             "users.view",
             "documents.view", "documents.create", "knowledge_base.view", "esign.sign",

@@ -21,12 +21,12 @@ export const fpost = <T,>(path: string, data: unknown) => fx<T>(path, { method: 
 export const newRef = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
 /** A GPS fix with its accuracy radius (metres), or why there is none ("denied" = the user/browser blocked location). */
-export type Fix = { lat: number; lng: number; accuracy: number } | { error: "denied" | "unavailable" };
+export type Fix = { lat: number; lng: number; accuracy: number; at: number } | { error: "denied" | "unavailable" };   // at = fix time (ms)
 export function positionFix(): Promise<Fix> {
   return new Promise((resolve) => {
     if (typeof navigator === "undefined" || !navigator.geolocation) return resolve({ error: "unavailable" });
     navigator.geolocation.getCurrentPosition(
-      (p) => resolve({ lat: +p.coords.latitude.toFixed(7), lng: +p.coords.longitude.toFixed(7), accuracy: Math.round(p.coords.accuracy * 10) / 10 }),
+      (p) => resolve({ lat: +p.coords.latitude.toFixed(7), lng: +p.coords.longitude.toFixed(7), accuracy: Math.round(p.coords.accuracy * 10) / 10, at: p.timestamp }),
       (e) => resolve({ error: e.code === e.PERMISSION_DENIED ? "denied" : "unavailable" }), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   });
 }

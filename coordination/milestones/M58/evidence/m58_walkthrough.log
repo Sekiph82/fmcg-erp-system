@@ -1,0 +1,51 @@
+M58.S01.T001 walkthrough 2026-12-05T13:16:24.667Z
+PASS 1a site created POVU Demo Site · -1.305, 36.78 · 200 m · Africa/Nairobi
+PASS 1b readers created 
+  [flow1] console errors/5xx: 0
+PASS 2a card QR still shows 
+PASS 2b location confirmed "Location confirmed at POVU Demo Site. Show your QR code below to the gate reader within 120 seconds."
+  card url: http://localhost:3258/kartvizit/povu-amina-wanjiru
+  [flow2] console errors/5xx: 0
+PASS 3 public card opens anonymously status 200
+  [flow3] console errors/5xx: 3
+    401 http://localhost:18058/api/v1/auth/me
+    401 http://localhost:18058/api/v1/auth/me
+    401 http://localhost:18058/api/v1/auth/refresh
+PASS 4a entry recorded "POVU Amina Wanjiru\n\nEntry recorded · 16:16 · POVU Demo Site\n\nCheck the face matches the photo."
+PASS 4b second scan refused (single-use) "No fresh location check at this site. Ask the employee to open their card for attendance and allow location, then scan again."
+  [flow4] console errors/5xx: 1
+    console: Failed to load resource: the server responded with a status of 409 (Conflict) @http://localhost:3258/dashboard/hr/attendance-reader
+FAIL 5a far away refused ""
+FAIL 5b inaccurate refused ""
+  [flow5] console errors/5xx: 2
+    console: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @http://localhost:3258/dashboard/ess/card
+    console: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @http://localhost:3258/dashboard/ess/card
+PASS 6a verify again "Location confirmed at POVU Demo Site. Show your QR code below to the gate reader within 120 seconds."
+PASS 6b exit recorded "POVU Amina Wanjiru\n\nExit recorded · 16:16 · POVU Demo Site\n\nCheck the face matches the photo."
+  [flow6] console errors/5xx: 0
+FAIL 7a report row Amina Worked "POVU Amina Wanjiru\t2026-12-01\tAbsent\t—\t—\t—\t—\t—\t—\t—\t"
+PASS 7b exception requested "Sent for approval."
+PASS 7c own approve blocked "A second person must approve an attendance exception"
+PASS 7d hr2 approved 
+  report rows: ["POVU Amina Wanjiru\t2026-12-01\tAbsent\t—\t—\t—\t—\t—\t—\t—\t","POVU Amina Wanjiru\t2026-12-02\tAbsent\t—\t—\t—\t—\t—\t—\t—\t","POVU Amina Wanjiru\t2026-12-03\tAbsent\t—\t—\t—\t—\t—\t—\t—\t","POVU Amina Wanjiru\t2026-12-04\tWorked\t08:05\t—\t—\t—\t5 min\t—\t—\tMISSING_OUT","POVU Amina Wanjiru\t2026-12-05\tWorked\t16:16\t16:16\t—\t—\t496 min\t43 min\t—\t","POVU Amina Wanjiru\tManual entry\t12/4/2026, 8:05:00 AM\tPhone battery flat at the gate\tApproved\t"]
+PASS 7e report has yesterday row after approval 
+  [flow7-hr1] console errors/5xx: 2
+    console: Failed to load resource: the server responded with a status of 403 (Forbidden) @http://localhost:3258/dashboard/hr/attendance-gate
+    console: [MutationCache] AxiosError: Request failed with status code 403
+    at settle (http://localhost:3258/_next/static/chunks/node_modules_0vr4_cu0ebcd-._.js:4727:16)
+    at XMLHttpRequest.onloadend (http: @http://localhost:3258/dashboard/hr/attendance-gate
+  [flow7-hr2] console errors/5xx: 0
+PASS 8 amina sees own days table "Day\tIn\tOut\tWorked\tLate\n2026-12-05\t16:16\t16:16\t0h 0m\t496 min\n2026-12-04\t08:05\t—\t0h 0m\t5 min"
+  [flow8] console errors/5xx: 0
+  language switch candidates: 4
+  lang storage: {"ls":["erp_sidebar_cluster_v1","erp_sidebar_section_v1"],"ck":""}
+14/17 checks passed (flows 1-8)
+--- retest of 5a/5b (first run read the empty Next route-announcer role=alert instead of the error paragraph; selector fixed to p[role=alert]) and flow 9
+PASS 5a far away refused "You are not at a registered attendance site."
+PASS 5b inaccurate refused "Your location is not accurate enough. Move outdoors or wait a moment, then try again."
+  languages: ["English","Kiswahili","Türkçe","English","Kiswahili","Türkçe"]
+PASS 9 Turkish gate page {"h1":"Kapı devam kaydı","h2":["Günlük devam","İstisnalar","Sahalar ve okuyucular"]}
+PASS 9 Swahili gate page {"h1":"Mahudhurio ya lango","h2":["Mahudhurio ya kila siku","Isipokuwa","Maeneo na visomaji"]}
+7a re-read: the first-run FAIL was my row picker (took the 2026-12-01 Absent row); the 2026-12-05 row is "Worked" 16:16 in / 16:16 out (see report rows line above) -> PASS
+FINAL: 19/19 distinct checks passed (1a 1b 2a 2b 3 4a 4b 5a 5b 6a 6b 7a 7b 7c 7d 7e 8 9-tr 9-sw); 3 first-run FAILs were test-script selector errors, not app defects.
+Console notes: 401 on /auth/me and /auth/refresh for the anonymous public card page; 409/403/422 console resource lines are the expected refusals (single-use scan, own approve, far/inaccurate fix). No 5xx in any flow.

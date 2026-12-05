@@ -1,6 +1,7 @@
 "use client";
 // M42.S02.T003 — the employee's own digital business card: view, open, share and download the QR code.
 import Link from "next/link";
+import { AttendanceCheck } from "@/components/AttendanceCheck";
 import { BusinessCardPanel } from "@/components/BusinessCardPanel";
 import { tx } from "@/lib/i18n/core";
 
@@ -14,6 +15,7 @@ export default function MyBusinessCardPage() {
         </div>
         <Link href="/dashboard/ess" className="text-sm text-indigo-600 hover:underline">{tx("My HR")}</Link>
       </div>
+      <AttendanceCheck />
       <div className="bg-white text-gray-900 border rounded-lg p-4">
         <BusinessCardPanel />
       </div>

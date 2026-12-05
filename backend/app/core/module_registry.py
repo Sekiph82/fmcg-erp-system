@@ -522,6 +522,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="meetings_public", route_prefix="/public/calendar", import_path="app.api.v1.endpoints.meetings_public", tags=('meetings',)),
     EndpointRouteDefinition(key="documents_public", route_prefix="/public/documents", import_path="app.api.v1.endpoints.documents_public", tags=('quotes',)),
     EndpointRouteDefinition(key="business_cards", route_prefix="/hr", import_path="app.api.v1.endpoints.business_cards", tags=('hr',)),
+    EndpointRouteDefinition(key="attendance_gate", route_prefix="/attendance-gate", import_path="app.api.v1.endpoints.attendance_gate", tags=('hr',)),  # M58.S01.T001
     EndpointRouteDefinition(key="business_cards_public", route_prefix="/public/cards", import_path="app.api.v1.endpoints.business_cards_public", tags=('hr',)),
     EndpointRouteDefinition(key="crm_tracking_public", route_prefix="/public/t", import_path="app.api.v1.endpoints.crm_tracking_public", tags=('crm',)),
     EndpointRouteDefinition(key="crm_engagement", route_prefix="/crm-engagement", import_path="app.api.v1.endpoints.crm_engagement", tags=('crm',)),

@@ -35,8 +35,7 @@ async def create_timesheet(db: AsyncSession, data: TimesheetCreate) -> Timesheet
     ts = TimesheetHeader(**data.model_dump())
     db.add(ts)
     await db.commit()
-    await db.refresh(ts)
-    return ts
+    return await get_timesheet(db, ts.timesheet_id)   # lines/logs loaded for the response (was a 500)
 
 
 async def list_timesheets(
