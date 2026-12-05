@@ -296,9 +296,33 @@ def create_ads_app() -> FastAPI:
 
     # Google Ads (M48): <service>:mutate for campaignBudgets / campaigns / adGroups / adGroupAds (create + update with
     # updateMask), googleAds:mutate with temporary ids, validateOnly (never stores), partialFailure, googleAds:search.
-    G_COLL = {"campaignBudgets": "campaign_budget", "campaigns": "campaign", "adGroups": "ad_group", "adGroupAds": "ad_group_ad"}
+    # M52: Performance Max (assets + assetGroups + assetGroupAssets in ONE googleAds:mutate, temporary ids) and YouTube
+    # video assets (assets:mutate youtubeVideoAsset) that Demand Gen video ads must reference.
+    G_COLL = {"campaignBudgets": "campaign_budget", "campaigns": "campaign", "adGroups": "ad_group", "adGroupAds": "ad_group_ad",
+              "assets": "asset", "assetGroups": "asset_group", "assetGroupAssets": "asset_group_asset"}
     G_OPS = {"campaignBudgetOperation": "campaignBudgets", "campaignOperation": "campaigns",
-             "adGroupOperation": "adGroups", "adGroupAdOperation": "adGroupAds"}
+             "adGroupOperation": "adGroups", "adGroupAdOperation": "adGroupAds", "assetOperation": "assets",
+             "assetGroupOperation": "assetGroups", "assetGroupAssetOperation": "assetGroupAssets"}
+    G_RESULT = {"campaignBudgets": "campaignBudgetResult", "campaigns": "campaignResult", "adGroups": "adGroupResult",
+                "adGroupAds": "adGroupAdResult", "assets": "assetResult", "assetGroups": "assetGroupResult",
+                "assetGroupAssets": "assetGroupAssetResult"}
+    PMAX_TEXT = {"HEADLINE": 30, "LONG_HEADLINE": 90, "DESCRIPTION": 90, "BUSINESS_NAME": 25}
+    PMAX_MIN = {"HEADLINE": 3, "LONG_HEADLINE": 1, "DESCRIPTION": 2, "BUSINESS_NAME": 1, "MARKETING_IMAGE": 1,
+                "SQUARE_MARKETING_IMAGE": 1, "LOGO": 1}
+
+    def g_pmax_complete(pending: dict) -> Optional[str]:
+        """An asset group is accepted only with its minimum assets in the same request."""
+        for rn, o in pending.items():
+            if o["kind"] != "asset_group":
+                continue
+            n = {}
+            for a in pending.values():
+                if a["kind"] == "asset_group_asset" and a.get("assetGroup") == rn:
+                    n[a["fieldType"]] = n.get(a["fieldType"], 0) + 1
+            short = [f for f, m in PMAX_MIN.items() if n.get(f, 0) < m]
+            if short:
+                return f"NOT_ENOUGH_{short[0]}_ASSET"
+        return None
 
     def g_check(kind: str, r: dict, cid: str, pending: dict) -> Optional[str]:
         def exists(rn, k):
@@ -306,13 +330,39 @@ def create_ads_app() -> FastAPI:
             return bool(o) and o["kind"] == k and rn.startswith(f"customers/{cid}/")
         if kind == "campaign_budget":
             return None if int(r.get("amountMicros") or 0) >= 1_000_000 else "Budget amount too small"
+        if kind == "asset":
+            if "textAsset" in r:
+                return None if str(r["textAsset"].get("text") or "").strip() else "Text asset is empty"
+            if "youtubeVideoAsset" in r:
+                ok = re.fullmatch(r"[A-Za-z0-9_-]{11}", str(r["youtubeVideoAsset"].get("youtubeVideoId", "")))
+                return None if ok and r.get("type") == "YOUTUBE_VIDEO" else "YouTube video id is not valid"
+            return "Unsupported asset"
+        if kind == "asset_group_asset":
+            if not exists(r.get("assetGroup", ""), "asset_group"):
+                return "Resource was not found: assetGroup"
+            ft, a = r.get("fieldType"), str(r.get("asset", ""))
+            if ft not in PMAX_MIN:
+                return "Unsupported field type"
+            if ft in PMAX_TEXT:
+                o = pending.get(a) or st["objs"].get(a) or {}
+                t = str((o.get("textAsset") or {}).get("text") or "")
+                return None if 0 < len(t) <= PMAX_TEXT[ft] else f"{ft} text asset is missing or too long"
+            return None if re.fullmatch(r"customers/\d+/assets/\d+", a) else f"{ft} needs an image asset"
         if r.get("status") not in ("PAUSED", "ENABLED"):
             return "status must be PAUSED or ENABLED"
+        if kind == "asset_group":
+            camp = pending.get(r.get("campaign", "")) or st["objs"].get(r.get("campaign", "")) or {}
+            if not exists(r.get("campaign", ""), "campaign") or camp.get("advertisingChannelType") != "PERFORMANCE_MAX":
+                return "Asset groups need a PERFORMANCE_MAX campaign"
+            return None if (r.get("finalUrls") or [""])[0].startswith("https://") and r.get("name") else "Asset group is not valid"
         if kind == "campaign":
             if not exists(r.get("campaignBudget", ""), "campaign_budget"):
                 return "Resource was not found: campaignBudget"
             ch = r.get("advertisingChannelType")
-            if ch not in ("SEARCH", "DISPLAY", "DEMAND_GEN") or (ch == "DEMAND_GEN") != ("targetSpend" in r) \
+            if ch == "PERFORMANCE_MAX":
+                if "maximizeConversions" not in r or "manualCpc" in r:
+                    return "Performance Max needs a maximize-conversions bidding strategy"
+            elif ch not in ("SEARCH", "DISPLAY", "DEMAND_GEN") or (ch == "DEMAND_GEN") != ("targetSpend" in r) \
                     or (ch != "DEMAND_GEN" and "manualCpc" not in r):
                 return "Unsupported campaign settings"
             if any(o["kind"] == "campaign" and o.get("name") == r.get("name") for o in [*st["objs"].values(), *pending.values()]):
@@ -339,6 +389,18 @@ def create_ads_app() -> FastAPI:
                         and all(asset(a) for a in d["marketingImages"] + d["squareMarketingImages"])
                         and all(len(h["text"]) <= 30 for h in d["headlines"])):
                     return "Responsive display ad is not valid"
+            elif "demandGenVideoResponsiveAd" in ad:
+                if ch != "DEMAND_GEN":
+                    return "Demand Gen video ads need a DEMAND_GEN campaign"
+                d = ad["demandGenVideoResponsiveAd"]
+                vids = [str(v.get("asset", "")) for v in d.get("videos") or []]
+                if not vids or any((st["objs"].get(v) or {}).get("type") != "YOUTUBE_VIDEO" for v in vids):
+                    return "Demand Gen video ads need a YouTube video asset that exists in this account"
+                if not (1 <= len(d.get("headlines") or []) <= 5 and 1 <= len(d.get("longHeadlines") or []) <= 5
+                        and 1 <= len(d.get("descriptions") or []) <= 5 and all(asset(a) for a in d.get("logoImages") or [None])
+                        and 0 < len((d.get("businessName") or {}).get("text", "")) <= 25
+                        and all(len(h["text"]) <= 40 for h in d["headlines"]) and all(len(h["text"]) <= 90 for h in d["longHeadlines"])):
+                    return "Demand Gen video ad is not valid"
             elif "demandGenCarouselAd" in ad:
                 if ch != "DEMAND_GEN":
                     return "Demand Gen carousel ads need a DEMAND_GEN campaign"
@@ -372,9 +434,7 @@ def create_ads_app() -> FastAPI:
         body = await request.json()
         st["calls"].append({"provider": "google", "service": svc, "body": body})
         validate, partial = bool(body.get("validateOnly")), bool(body.get("partialFailure"))
-        if svc == "googleAds":       # GoogleAdsService.Mutate: mutateOperations, temporary ids resolved in order
-            if not validate:
-                return g_err(400, "INVALID_ARGUMENT", "This simulator models googleAds:mutate with validateOnly only.")
+        if svc == "googleAds":       # GoogleAdsService.Mutate: mutateOperations, atomic, temporary ids resolved in order
             ops = [(G_OPS[k], v) for op in body.get("mutateOperations") or [] for k, v in op.items()]
         elif svc in G_COLL:
             ops = [(svc, op) for op in body.get("operations") or []]
@@ -383,7 +443,7 @@ def create_ads_app() -> FastAPI:
         f = fault("google")
         if f == "lost":
             return g_err(503, "UNAVAILABLE", "The service is currently unavailable.")
-        pending, results, errors = {}, [], []
+        pending, results, errors, temp = {}, [], [], {}
         for i, (coll, op) in enumerate(ops):
             kind = G_COLL[coll]
             if "create" in op:
@@ -392,8 +452,10 @@ def create_ads_app() -> FastAPI:
                 if not bad:
                     rn = r.pop("resourceName", None) if svc == "googleAds" else None
                     real = g_rn(cid, coll, r)
+                    if rn:
+                        temp[rn] = real
                     pending[rn or real] = {"kind": kind, "provider": "google", **r}
-                    results.append({"resourceName": real})
+                    results.append({G_RESULT[coll]: {"resourceName": real}} if svc == "googleAds" else {"resourceName": real})
             elif "update" in op:
                 r = op["update"]
                 o = st["objs"].get(r.get("resourceName", ""))
@@ -412,13 +474,16 @@ def create_ads_app() -> FastAPI:
                 if not partial or svc == "googleAds":
                     return g_err(400, "INVALID_ARGUMENT", bad)
                 results.append({})
-        if not validate:
-            st["objs"].update({k: v for k, v in pending.items() if not k.split("/")[-1].startswith("-")})
+        if not errors and (bad := g_pmax_complete(pending)):
+            return g_err(400, "INVALID_ARGUMENT", bad)
+        if not validate:     # temporary ids become the real resource names, also where later operations referenced them
+            st["objs"].update({temp.get(k, k): {f: temp.get(v, v) if isinstance(v, str) else v for f, v in o.items()}
+                               for k, o in pending.items()})
         if f == "unknown":
             return g_err(500, "INTERNAL", "Internal error encountered.")
         if validate:
             return {"partialFailureError": {"code": 3, "message": errors[0]["message"], "details": [{"errors": errors}]}} if errors else {}
-        out = {"results": results}
+        out = {"mutateOperationResponses": results} if svc == "googleAds" else {"results": results}
         if errors:
             out["partialFailureError"] = {"code": 3, "message": errors[0]["message"], "details": [{"errors": errors}]}
         return out
@@ -431,7 +496,8 @@ def create_ads_app() -> FastAPI:
             return err
         q = (await request.json())["query"]
         res = re.search(r"FROM (\w+)", q).group(1)
-        key = {"campaign_budget": "campaignBudget", "campaign": "campaign", "ad_group": "adGroup", "ad_group_ad": "adGroupAd"}[res]
+        key = {"campaign_budget": "campaignBudget", "campaign": "campaign", "ad_group": "adGroup", "ad_group_ad": "adGroupAd",
+               "asset_group": "assetGroup", "asset": "asset"}[res]
         rows = [(rn, o) for rn, o in st["objs"].items() if o.get("provider") == "google" and o["kind"] == res
                 and rn.startswith(f"customers/{cid}/")]
         if m := re.search(r"\.resource_name = '([^']+)'", q):
@@ -448,6 +514,8 @@ def create_ads_app() -> FastAPI:
             v.update({k: o[k] for k in ("startDateTime", "endDateTime") if o.get(k)})     # M49 schedule read-back
             if res == "campaign_budget":
                 v["amountMicros"] = str(o["amountMicros"])
+            if res == "asset":
+                v["type"] = o.get("type", "TEXT")
             out.append({key: v})
         return {"results": out, "fieldMask": "status"}
 

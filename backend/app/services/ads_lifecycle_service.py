@@ -51,7 +51,7 @@ NOT_EDITABLE = {"linkedin": "LinkedIn runSchedule.start is immutable (only the e
 REPORT_LEVEL = {"meta": "CAMPAIGN", "google": "CAMPAIGN", "linkedin": "ADSET", "tiktok": "CAMPAIGN"}
 WIZARD_NOT_OFFERED = {
     "meta": "Sales, Leads, App and Engagement objectives need a pixel, catalog, lead form or app: not offered.",
-    "google": "YouTube video campaigns, Performance Max (asset groups) and Demand Gen video ads are not offered; RSA, RDA and Demand Gen carousel are (see the creative formats list).",
+    "google": "YouTube video (VIDEO channel) campaigns, Shopping and App campaigns are not offered; RSA, RDA, Demand Gen carousel and video, and Performance Max asset groups are (see the creative formats list).",
     "linkedin": "Lead-gen, message and conversation ads need forms or sender consent: not offered; carousel and single-video are built from a sponsored post (creative formats list).",
     "tiktok": "Sales, App and Lead objectives need pixels or apps (legacy manual flow ends 2027-01-01): not offered."}
 FIELDS = {
@@ -112,7 +112,7 @@ def edit_req(provider: str, level: str, pid: str, fields: dict, node: AdCampaign
         b = BUILDERS["google"]
         res = {"resourceName": pid, **{k: v for k, v in {"name": name, "startDateTime": f"{st} 00:00:00" if st else None,
                                                          "endDateTime": f"{en} 23:59:59" if en else None}.items() if v}}
-        return Req("POST", ads.ADAPTERS["google"]._url(f"customers/{b._cid(x)}/{b.SVC[level]}:mutate"), json={"operations": [
+        return Req("POST", ads.ADAPTERS["google"]._url(f"customers/{b._cid(x)}/{b._svc(level, x)[0]}:mutate"), json={"operations": [
             {"update": res, "updateMask": ",".join(k for k in res if k != "resourceName")}], "partialFailure": True})
     if provider == "linkedin":
         s = {k: v for k, v in {"name": name}.items() if v}
@@ -135,7 +135,7 @@ def read_req(provider: str, level: str, pid: str, x: dict) -> Req:
         return Req("GET", ADAPTERS["meta"]._url(pid), params={"fields": f})
     if provider == "google":
         b = BUILDERS["google"]
-        r = b.GAQL[level]
+        r = b._svc(level, x)[1]
         extra = f", {r}.start_date_time, {r}.end_date_time" if level == "CAMPAIGN" else ""
         return b._search(x, f"SELECT {r}.resource_name, {r}.name{extra} FROM {r} WHERE {r}.resource_name = '{pid}'")
     return BUILDERS[provider].read(level, pid, x)

@@ -749,7 +749,7 @@ export const STORE_STATUS_COLORS: Record<StoreStatus, string> = {
 
 export type AdProvider = "meta" | "google" | "linkedin" | "tiktok";
 export interface AdFormatInfo { key: string; label: string; official: string; built: boolean; reason: string | null; default: boolean }
-export type AdAssetKind = "meta_video" | "tiktok_video" | "tiktok_image" | "linkedin_post";
+export type AdAssetKind = "meta_video" | "tiktok_video" | "tiktok_image" | "linkedin_post" | "google_youtube_video";
 export interface AdAssetResult { kind: AdAssetKind; ref: string; state: "READY" | "PROCESSING" | "FAILED"; simulated?: boolean; detail?: string | null; mode?: string }
 export interface AdProviderInfo {
   formats: AdFormatInfo[]; asset_kinds: AdAssetKind[];

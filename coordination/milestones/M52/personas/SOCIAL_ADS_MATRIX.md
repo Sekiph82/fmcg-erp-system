@@ -17,20 +17,20 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 
 ## Totals
 
-3198 cells: BLOCKED 2, NOT_BUILT_DISABLED 26, PASS 1972, PENDING 1198
+3228 cells: BLOCKED 2, NOT_BUILT_DISABLED 14, PASS 1987, PENDING 1225
 
 ## Cells per platform and domain
 
 | Domain | Platform | Rows | Cells | BLOCKED | NOT_BUILT_DISABLED | PASS | PENDING |
 |---|---|---|---|---|---|---|---|
-| ads | google | 29 | 174 | 0 | 4 | 92 | 78 |
+| ads | google | 34 | 204 | 0 | 0 | 99 | 105 |
 | ads | linkedin | 29 | 174 | 0 | 2 | 94 | 78 |
 | ads | meta | 30 | 180 | 0 | 2 | 94 | 84 |
 | ads | tiktok | 28 | 168 | 0 | 2 | 90 | 76 |
 | audience | google | 15 | 90 | 0 | 0 | 60 | 30 |
-| audience | linkedin | 15 | 90 | 0 | 8 | 52 | 30 |
+| audience | linkedin | 15 | 90 | 0 | 4 | 56 | 30 |
 | audience | meta | 15 | 90 | 0 | 0 | 60 | 30 |
-| audience | tiktok | 16 | 96 | 0 | 8 | 56 | 32 |
+| audience | tiktok | 16 | 96 | 0 | 4 | 60 | 32 |
 | social | facebook | 77 | 462 | 0 | 0 | 306 | 156 |
 | social | instagram | 63 | 378 | 0 | 0 | 250 | 128 |
 | social | linkedin | 71 | 426 | 0 | 0 | 248 | 178 |
@@ -50,22 +50,27 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PENDING PASS PASS PENDING |
 | campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PENDING PASS PASS PENDING |
 | campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PENDING PASS PASS PENDING |
+| campaign | asset_google_youtube_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PENDING PENDING PENDING PENDING PENDING PENDING |
 | campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PENDING PASS PASS PENDING |
 | campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PENDING PASS PASS PENDING |
 | campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PENDING PASS PASS PENDING |
 | campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | format_demand_gen_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_demand_gen_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=demand_gen_carousel | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_demand_gen_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_demand_gen_video_disabled_in_ui | marketer | DISABLED_WITH_REASON (Needs a YouTube video asset that already exists on a linked channel; video asset linking i) | GET /providers formats[].built=false | NOT_BUILT_DISABLED PENDING PENDING NOT_BUILT_DISABLED PENDING PENDING |
-| campaign | format_pmax_disabled_in_ui | marketer | DISABLED_WITH_REASON (Performance Max has no ad-group ads: it is built from asset groups (assetGroups + assetGro) | GET /providers formats[].built=false | NOT_BUILT_DISABLED PENDING PENDING NOT_BUILT_DISABLED PENDING PENDING |
-| campaign | format_rda_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_rda_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=rda | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_rda_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | format_demand_gen_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PENDING PASS PENDING PENDING |
+| campaign | format_demand_gen_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=demand_gen_carousel | PASS PASS PENDING PASS PENDING PENDING |
+| campaign | format_demand_gen_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PENDING PASS PENDING PENDING |
+| campaign | format_demand_gen_video_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PENDING PENDING PENDING PENDING PENDING PENDING |
+| campaign | format_demand_gen_video_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=demand_gen_video | PENDING PENDING PENDING PENDING PENDING PENDING |
+| campaign | format_demand_gen_video_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PENDING PENDING PENDING PENDING PENDING PENDING |
+| campaign | format_pmax_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PENDING PENDING PENDING PENDING PENDING PENDING |
+| campaign | format_pmax_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=pmax | PENDING PENDING PENDING PENDING PENDING PENDING |
+| campaign | format_pmax_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PENDING PENDING PENDING PENDING PENDING PENDING |
+| campaign | format_rda_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PENDING PASS PENDING PENDING |
+| campaign | format_rda_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=rda | PASS PASS PENDING PASS PENDING PENDING |
+| campaign | format_rda_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PENDING PASS PENDING PENDING |
 | campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PENDING PASS PASS PENDING |
 | campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PENDING PASS PASS PENDING |
 | campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PENDING PASS PASS PENDING |
-| campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PASS PENDING PASS PENDING PENDING |
 | campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS PENDING PASS PASS PENDING |
 | campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PENDING PASS PASS PENDING |
@@ -204,12 +209,12 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 |---|---|---|---|---|---|
 | segment | approve_by_second_person | approver | ALLOW | POST /{sid}/decide | PASS PASS PENDING PASS PASS PENDING |
 | segment | consent_withdrawal_removes_member | marketer | ALLOW | POST /consent-withdrawal | PASS PASS PENDING PASS PASS PENDING |
-| conversions | conversion_upload | marketer | DISABLED_WITH_REASON (No lookalike or conversion upload is implemented (conversions API details UNVERIFIED).) | UI button disabled | NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING |
+| conversions | conversion_upload | marketer | ALLOW | POST /audiences/conversion-uploads/{provider} | PASS PASS PENDING PASS PASS PENDING |
 | segment | create_sync_draft | marketer | ALLOW | POST /audience-sync | PASS PASS PENDING PASS PASS PENDING |
 | segment | create_sync_draft | restricted | DENY | write needs marketing.edit | PASS PASS PENDING PASS PASS PENDING |
 | segment | delete_remote_audience | marketer | ALLOW | DELETE /{sid} | PASS PASS PENDING PASS PASS PENDING |
 | segment | no_raw_pii_in_provider_calls | marketer | ALLOW | simulator GET /_control/calls: only SHA-256 hashes | PASS PASS PENDING PASS PASS PENDING |
-| segment | platform_lookalike | marketer | DISABLED_WITH_REASON (No lookalike or conversion upload is implemented (conversions API details UNVERIFIED).) | GET /capabilities operations.lookalike=false | NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING |
+| segment | platform_lookalike | marketer | DISABLED_WITH_REASON (No lookalike is implemented. Conversions go to the Conversions API (SHA256_EMAIL; simulato) | GET /capabilities operations.lookalike=false | NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING |
 | segment | poll_status | marketer | ALLOW | POST /{sid}/poll | PASS PASS PENDING PASS PASS PENDING |
 | segment | preview_members | marketer | ALLOW | GET /{sid}/preview (hashed, consent only) | PASS PASS PENDING PASS PASS PENDING |
 | segment | reconcile_after_failure | marketer | ALLOW | POST /{sid}/reconcile (failure injection first) | PASS PASS PENDING PASS PASS PENDING |
@@ -245,12 +250,12 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | segment | approve_by_second_person | approver | ALLOW | POST /{sid}/decide | PASS PASS PENDING PASS PASS PENDING |
 | segment | below_minimum_list_size_refused | marketer | DENY | blocking minimum | PASS PASS PENDING PASS PASS PENDING |
 | segment | consent_withdrawal_removes_member | marketer | ALLOW | POST /consent-withdrawal | PASS PASS PENDING PASS PASS PENDING |
-| conversions | conversion_upload | marketer | DISABLED_WITH_REASON (No lookalike is implemented (API UNVERIFIED); conversion events (/event/track/) are not im) | UI button disabled | NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING |
+| conversions | conversion_upload | marketer | ALLOW | POST /audiences/conversion-uploads/{provider} | PASS PASS PENDING PASS PASS PENDING |
 | segment | create_sync_draft | marketer | ALLOW | POST /audience-sync | PASS PASS PENDING PASS PASS PENDING |
 | segment | create_sync_draft | restricted | DENY | write needs marketing.edit | PASS PASS PENDING PASS PASS PENDING |
 | segment | delete_remote_audience | marketer | ALLOW | DELETE /{sid} | PASS PASS PENDING PASS PASS PENDING |
 | segment | no_raw_pii_in_provider_calls | marketer | ALLOW | simulator GET /_control/calls: only SHA-256 hashes | PASS PASS PENDING PASS PASS PENDING |
-| segment | platform_lookalike | marketer | DISABLED_WITH_REASON (No lookalike is implemented (API UNVERIFIED); conversion events (/event/track/) are not im) | GET /capabilities operations.lookalike=false | NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING |
+| segment | platform_lookalike | marketer | DISABLED_WITH_REASON (No lookalike is implemented (API UNVERIFIED). Conversions go to Events API /event/track/ () | GET /capabilities operations.lookalike=false | NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING NOT_BUILT_DISABLED NOT_BUILT_DISABLED PENDING |
 | segment | poll_status | marketer | ALLOW | POST /{sid}/poll | PASS PASS PENDING PASS PASS PENDING |
 | segment | preview_members | marketer | ALLOW | GET /{sid}/preview (hashed, consent only) | PASS PASS PENDING PASS PASS PENDING |
 | segment | reconcile_after_failure | marketer | ALLOW | POST /{sid}/reconcile (failure injection first) | PASS PASS PENDING PASS PASS PENDING |

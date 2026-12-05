@@ -16238,7 +16238,14 @@
   "Switch on": "Switch on",
   "Gate attendance": "Gate attendance",
   "Employees verify their location on their phone and show their business card QR at the gate reader.": "Employees verify their location on their phone and show their business card QR at the gate reader.",
-  "Gate Reader": "Gate Reader"
+  "Gate Reader": "Gate Reader",
+  "Descriptions (2–5, one per line, ≤90 chars)": "Descriptions (2–5, one per line, ≤90 chars)",
+  "Google: link a YouTube video": "Google: link a YouTube video",
+  "Headlines (1–5, one per line, ≤40 chars)": "Headlines (1–5, one per line, ≤40 chars)",
+  "Logo image assets (customers/…/assets/…, one per line)": "Logo image assets (customers/…/assets/…, one per line)",
+  "Long headlines (1–5, one per line, ≤90 chars)": "Long headlines (1–5, one per line, ≤90 chars)",
+  "YouTube video assets (link them under Creative assets first, one per line)": "YouTube video assets (link them under Creative assets first, one per line)",
+  "YouTube video id (11 characters)": "YouTube video id (11 characters)"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32479,7 +32486,14 @@
   "Switch on": "Washa",
   "Gate attendance": "Mahudhurio ya lango",
   "Employees verify their location on their phone and show their business card QR at the gate reader.": "Wafanyakazi huthibitisha mahali kwenye simu zao na kuonyesha QR ya kadi ya biashara kwenye kisomaji cha lango.",
-  "Gate Reader": "Kisomaji cha Lango"
+  "Gate Reader": "Kisomaji cha Lango",
+  "Descriptions (2–5, one per line, ≤90 chars)": "Maelezo (2–5, moja kwa kila mstari, herufi ≤90)",
+  "Google: link a YouTube video": "Google: unganisha video ya YouTube",
+  "Headlines (1–5, one per line, ≤40 chars)": "Vichwa (1–5, kimoja kwa kila mstari, herufi ≤40)",
+  "Logo image assets (customers/…/assets/…, one per line)": "Picha za nembo (customers/…/assets/…, moja kwa kila mstari)",
+  "Long headlines (1–5, one per line, ≤90 chars)": "Vichwa virefu (1–5, kimoja kwa kila mstari, herufi ≤90)",
+  "YouTube video assets (link them under Creative assets first, one per line)": "Video za YouTube (ziunganishe kwanza chini ya Rasilimali za matangazo, moja kwa kila mstari)",
+  "YouTube video id (11 characters)": "Kitambulisho cha video ya YouTube (herufi 11)"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48720,6 +48734,13 @@
   "Switch on": "Aç",
   "Gate attendance": "Kapı devam kaydı",
   "Employees verify their location on their phone and show their business card QR at the gate reader.": "Çalışanlar konumlarını telefonda doğrular ve kartvizit QR kodlarını kapı okuyucusuna gösterir.",
-  "Gate Reader": "Kapı Okuyucusu"
+  "Gate Reader": "Kapı Okuyucusu",
+  "Descriptions (2–5, one per line, ≤90 chars)": "Açıklamalar (2–5, her satıra bir tane, ≤90 karakter)",
+  "Google: link a YouTube video": "Google: YouTube videosu bağla",
+  "Headlines (1–5, one per line, ≤40 chars)": "Başlıklar (1–5, her satıra bir tane, ≤40 karakter)",
+  "Logo image assets (customers/…/assets/…, one per line)": "Logo görsel varlıkları (customers/…/assets/…, her satıra bir tane)",
+  "Long headlines (1–5, one per line, ≤90 chars)": "Uzun başlıklar (1–5, her satıra bir tane, ≤90 karakter)",
+  "YouTube video assets (link them under Creative assets first, one per line)": "YouTube video varlıkları (önce Kreatif varlıklar altında bağlayın, her satıra bir tane)",
+  "YouTube video id (11 characters)": "YouTube video kimliği (11 karakter)"
  }
 }

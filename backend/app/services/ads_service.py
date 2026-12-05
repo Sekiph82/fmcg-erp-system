@@ -100,7 +100,7 @@ from sqlalchemy import text
 
 from app.core.provider_http import EgressBlocked, egress_mode
 from app.models.m48_ads import AdAccountControl, AdApproval, AdCampaignNode, AdMutation
-from app.services.ads_adapters import (BUDGET_LEVEL, BUILDERS, budget_problems, LEVEL_LABEL, LEVELS, STATUS_LEVELS, check_spec,
+from app.services.ads_adapters import (BUDGET_LEVEL, BUILDERS, budget_problems, LEVEL_LABEL, LEVELS, STATUS_LEVELS, level_label, tree_levels, check_spec,
                                        find_created, send)
 
 COMMITTED = ("PENDING_APPROVAL", "APPROVED", "SUBMITTING", "PARTIAL", "UNKNOWN", "PAUSED", "ACTIVE", "RESUME_SENT")
@@ -207,14 +207,14 @@ async def create_tree(db: AsyncSession, acct: AdAccount, user, name: str, object
     if problems:
         raise Refused(422, " ".join(problems))
     check_guardrail(Decimal(budget))
-    root = AdCampaignNode(account_id=acct.id, level=LEVELS[acct.provider][0], position=0, idempotency_key=key, name=name,
+    root = AdCampaignNode(account_id=acct.id, level=tree_levels(acct.provider, spec)[0], position=0, idempotency_key=key, name=name,
                           objective=objective, spec=spec, daily_budget=budget, created_by=user.username)
     db.add(root)
     await db.flush()
     parent = root
-    for i, lv in enumerate(LEVELS[acct.provider][1:], start=1):
+    for i, lv in enumerate(tree_levels(acct.provider, spec)[1:], start=1):
         parent = AdCampaignNode(id=uuid.uuid4(), account_id=acct.id, root_id=root.id, parent_id=parent.id, level=lv,
-                                position=i, objective=objective, name=f"{name[:160]} – {LEVEL_LABEL[acct.provider][lv]}",
+                                position=i, objective=objective, name=f"{name[:160]} – {level_label(acct.provider, lv, spec)}",
                                 created_by=user.username)
         db.add(parent)
     audit(db, user, "ads.campaign.created", root.id, {"provider": acct.provider, "budget": str(budget)})
@@ -232,13 +232,15 @@ async def edit_tree(db: AsyncSession, root: AdCampaignNode, acct: AdAccount, use
     if any(n.provider_id for n in nodes):
         raise Refused(409, "Already on the provider: only the budget can be changed here (new version, re-approval).")
     spec = spec if spec is not None else root.spec
+    if tree_levels(acct.provider, spec) != tree_levels(acct.provider, root.spec):
+        raise Refused(422, "Performance Max has a different campaign structure: create a new campaign to switch to or from it.")
     problems = check_spec(acct.provider, root.objective, spec, Decimal(root.daily_budget), acct.currency)
     if problems:
         raise Refused(422, " ".join(problems))
     if name:
         root.name = name
         for n in nodes[1:]:
-            n.name = f"{name[:160]} – {LEVEL_LABEL[acct.provider][n.level]}"
+            n.name = f"{name[:160]} – {level_label(acct.provider, n.level, spec)}"
     root.spec, root.status = spec, "DRAFT"
     await _supersede(db, root, ("SUBMIT",))
     audit(db, user, "ads.campaign.edited", root.id, {})

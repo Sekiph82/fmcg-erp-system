@@ -55,10 +55,8 @@ FORMATS: dict[str, dict[str, dict]] = {
         "rsa": _fmt("Responsive search ad", "AdGroupAd.ad.responsive_search_ad"),
         "rda": _fmt("Responsive display ad", "AdGroupAd.ad.responsive_display_ad"),
         "demand_gen_carousel": _fmt("Demand Gen carousel ad", "AdGroupAd.ad.demand_gen_carousel_ad"),
-        "pmax": _fmt("Performance Max", "AssetGroup", "Performance Max has no ad-group ads: it is built from asset groups "
-                     "(assetGroups + assetGroupAssets) and conversion goals, which this tree builder does not create."),
-        "demand_gen_video": _fmt("Demand Gen video ad", "demand_gen_video_responsive_ad", "Needs a YouTube video asset that "
-                                 "already exists on a linked channel; video asset linking is not built."),
+        "pmax": _fmt("Performance Max (asset group)", "AssetGroup + AssetGroupAsset (one atomic googleAds:mutate)"),
+        "demand_gen_video": _fmt("Demand Gen video ad", "AdGroupAd.ad.demand_gen_video_responsive_ad (YouTube video asset)"),
     },
     "linkedin": {
         "existing_post": _fmt("Existing post (single image / text)", "creatives content.reference"),
@@ -75,7 +73,8 @@ FORMATS: dict[str, dict[str, dict]] = {
     },
 }
 DEFAULT_FORMAT = {"meta": "link", "google": "rsa", "linkedin": "existing_post", "tiktok": "single_video"}
-GOOGLE_OBJECTIVE = {"rsa": "SEARCH", "rda": "DISPLAY", "demand_gen_carousel": "DEMAND_GEN"}
+GOOGLE_OBJECTIVE = {"rsa": "SEARCH", "rda": "DISPLAY", "demand_gen_carousel": "DEMAND_GEN", "demand_gen_video": "DEMAND_GEN",
+                    "pmax": "PERFORMANCE_MAX"}
 ASSET_RE = re.compile(r"^customers/\d+/assets/\d+$")
 
 
@@ -167,6 +166,23 @@ def format_problems(provider: str, objective: str, spec: dict) -> list[str]:
                 p.append("A Demand Gen carousel needs a description of at most 90 characters.")
             if not 0 < len(str(spec.get("cta_text") or "")) <= 30:
                 p.append("A Demand Gen carousel needs call-to-action text of at most 30 characters.")
+        if fmt in ("pmax", "demand_gen_video"):
+            hmax, lbl = (30, "Performance Max") if fmt == "pmax" else (40, "A Demand Gen video ad")
+            lh = _lst(spec, "long_headlines")
+            if not (3 if fmt == "pmax" else 1) <= len(hs) <= (15 if fmt == "pmax" else 5) or any(not h or len(h) > hmax for h in hs):
+                p.append(f"{lbl} needs {'3–15' if fmt == 'pmax' else '1–5'} headlines of at most {hmax} characters.")
+            if not 1 <= len(lh) <= 5 or any(not h or len(h) > 90 for h in lh):
+                p.append(f"{lbl} needs 1–5 long headlines of at most 90 characters.")
+            if not (2 if fmt == "pmax" else 1) <= len(ds) <= 5 or any(not d or len(d) > 90 for d in ds):
+                p.append(f"{lbl} needs {'2–5' if fmt == 'pmax' else '1–5'} descriptions of at most 90 characters.")
+            if not 0 < len(str(spec.get("business_name") or "")) <= 25:
+                p.append(f"{lbl} needs a business name of at most 25 characters.")
+            need = ((("marketing_image_assets", "landscape image"), ("square_image_assets", "square image"), ("logo_assets", "logo"))
+                    if fmt == "pmax" else (("video_assets", "YouTube video"), ("logo_assets", "logo")))
+            for k, label in need:
+                v = _lst(spec, k)
+                if not v or len(v) > 5 or any(not ASSET_RE.match(str(a)) for a in v):
+                    p.append(f"{lbl} needs 1–5 {label} assets (customers/<id>/assets/<id>).")
     elif provider == "linkedin":
         if not re.fullmatch(r"urn:li:(share|ugcPost):\d+", str(spec.get("share_urn", ""))):
             p.append("LinkedIn creative needs an existing post URN (urn:li:share:… or urn:li:ugcPost:…); for a carousel or video "
@@ -219,6 +235,8 @@ def google_campaign_extra(x: dict) -> dict:
         return {"advertisingChannelType": "DISPLAY", "manualCpc": {}, "networkSettings": {"targetContentNetwork": True}}
     if obj == "DEMAND_GEN":
         return {"advertisingChannelType": "DEMAND_GEN", "targetSpend": {}}      # UNVERIFIED: maximize-clicks field name
+    if obj == "PERFORMANCE_MAX":     # UNVERIFIED live: brandGuidelinesEnabled off keeps business name/logo in the asset group
+        return {"advertisingChannelType": "PERFORMANCE_MAX", "maximizeConversions": {}, "brandGuidelinesEnabled": False}
     return {}
 
 
@@ -237,10 +255,37 @@ def google_ad(x: dict) -> dict:
             "squareMarketingImages": [{"asset": a} for a in _lst(s, "square_image_assets")],
             "headlines": [{"text": h} for h in _lst(s, "headlines")], "longHeadline": {"text": s.get("long_headline")},
             "descriptions": [{"text": d} for d in _lst(s, "descriptions")], "businessName": s.get("business_name")}}
+    if fmt == "demand_gen_video":
+        return {"finalUrls": [s.get("final_url")], "demandGenVideoResponsiveAd": {
+            "headlines": [{"text": h} for h in _lst(s, "headlines")], "longHeadlines": [{"text": h} for h in _lst(s, "long_headlines")],
+            "descriptions": [{"text": d} for d in _lst(s, "descriptions")], "videos": [{"asset": a} for a in _lst(s, "video_assets")],
+            "logoImages": [{"asset": a} for a in _lst(s, "logo_assets")], "businessName": {"text": s.get("business_name")}}}
     return {"finalUrls": [s.get("final_url")], "demandGenCarouselAd": {
         "businessName": s.get("business_name"), "logoImage": {"asset": s.get("logo_asset")}, "headline": s.get("headline"),
         "description": s.get("description"), "callToActionText": s.get("cta_text"),
         "carouselCards": [{"asset": a} for a in _lst(s, "carousel_card_assets")]}}
+
+
+def google_pmax_ops(x: dict, cid: str, campaign: str, first: int) -> list[dict]:
+    """Performance Max asset group: Google accepts an asset group only together with its minimum assets, so the text
+    assets (temporary ids -first, -first-1, …), the asset group and every asset link go in ONE googleAds:mutate (atomic).
+    Image assets are existing resource names (customers/<id>/assets/<id>)."""
+    s, n, ops, links = x["spec"], first, [], []
+    group = f"customers/{cid}/assetGroups/-{n}"
+    n += 1
+    texts = ([("HEADLINE", t) for t in _lst(s, "headlines")] + [("LONG_HEADLINE", t) for t in _lst(s, "long_headlines")]
+             + [("DESCRIPTION", t) for t in _lst(s, "descriptions")] + [("BUSINESS_NAME", s.get("business_name"))])
+    for ft, t in texts:
+        rn = f"customers/{cid}/assets/-{n}"
+        n += 1
+        ops.append({"assetOperation": {"create": {"resourceName": rn, "textAsset": {"text": t}}}})
+        links.append((ft, rn))
+    links += ([("MARKETING_IMAGE", a) for a in _lst(s, "marketing_image_assets")]
+              + [("SQUARE_MARKETING_IMAGE", a) for a in _lst(s, "square_image_assets")] + [("LOGO", a) for a in _lst(s, "logo_assets")])
+    ops.append({"assetGroupOperation": {"create": {"resourceName": group, "name": x["name"], "campaign": campaign,
+                                                   "finalUrls": [s.get("final_url")], "status": "PAUSED"}}})
+    ops += [{"assetGroupAssetOperation": {"create": {"assetGroup": group, "asset": a, "fieldType": ft}}} for ft, a in links]
+    return ops
 
 
 def tiktok_creative(x: dict) -> dict:
@@ -290,7 +335,8 @@ def review_of_node(provider_status: Optional[str], last_error: Optional[str]) ->
 
 # ── async creative assets (R-B9) ─────────────────────────────────────────────────────────────────
 
-ASSET_KINDS = {"meta_video": "meta", "tiktok_video": "tiktok", "tiktok_image": "tiktok", "linkedin_post": "linkedin"}
+ASSET_KINDS = {"meta_video": "meta", "tiktok_video": "tiktok", "tiktok_image": "tiktok", "linkedin_post": "linkedin",
+               "google_youtube_video": "google"}
 
 
 def asset_problems(kind: str, p: dict) -> list[str]:
@@ -299,7 +345,9 @@ def asset_problems(kind: str, p: dict) -> list[str]:
         out.append("The video must be a public https URL.")
     if kind == "tiktok_image" and not _https(p.get("url")):
         out.append("The image must be a public https URL.")
-    if kind in ("meta_video", "tiktok_video", "tiktok_image") and not 1 <= len(str(p.get("title") or "")) <= 100:
+    if kind == "google_youtube_video" and not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(p.get("youtube_video_id", ""))):
+        out.append("Give the 11-character id of a YouTube video on the linked channel.")
+    if kind in ("meta_video", "tiktok_video", "tiktok_image", "google_youtube_video") and not 1 <= len(str(p.get("title") or "")) <= 100:
         out.append("Give the asset a title of 1-100 characters.")
     if kind == "linkedin_post":
         if not re.fullmatch(r"urn:li:organization:\d+", str(p.get("organization_urn", ""))):
@@ -328,6 +376,9 @@ def _tt(path: str) -> str:
 
 
 def asset_create_req(kind: str, account: str, p: dict) -> Req:
+    if kind == "google_youtube_video":     # links an existing YouTube video as an asset (no upload through the Ads API)
+        return Req("POST", ADAPTERS["google"]._url(f"customers/{account.replace('-', '')}/assets:mutate"), json={"operations": [
+            {"create": {"name": p["title"], "type": "YOUTUBE_VIDEO", "youtubeVideoAsset": {"youtubeVideoId": p["youtube_video_id"]}}}]})
     if kind == "meta_video":
         return Req("POST", ADAPTERS["meta"]._url(f"act_{account}/advideos"), data={"file_url": p["url"], "title": p["title"]})
     if kind == "tiktok_video":
@@ -352,6 +403,8 @@ def asset_create_req(kind: str, account: str, p: dict) -> Req:
 def asset_ref(kind: str, body, headers) -> str:
     if kind == "meta_video":
         ref = (body or {}).get("id")
+    elif kind == "google_youtube_video":
+        ref = ((body or {}).get("results") or [{}])[0].get("resourceName")
     elif kind in ("tiktok_video", "tiktok_image"):
         row = body[0] if isinstance(body, list) and body else (body or {})
         ref = row.get("video_id" if kind == "tiktok_video" else "image_id")
@@ -363,6 +416,9 @@ def asset_ref(kind: str, body, headers) -> str:
 
 
 def asset_status_req(kind: str, account: str, ref: str) -> Req:
+    if kind == "google_youtube_video":
+        return Req("POST", ADAPTERS["google"]._url(f"customers/{account.replace('-', '')}/googleAds:search"),
+                   json={"query": f"SELECT asset.resource_name, asset.type FROM asset WHERE asset.resource_name = '{ref}'"})
     if kind == "meta_video":
         return Req("GET", ADAPTERS["meta"]._url(ref), params={"fields": "status"})
     if kind == "tiktok_video":
@@ -379,6 +435,8 @@ def asset_state(kind: str, body: dict) -> dict:
         return {"state": {"ready": "READY", "error": "FAILED"}.get(vs, "PROCESSING"), "detail": vs or None}
     if kind in ("tiktok_video", "tiktok_image"):
         return {"state": "READY" if (body or {}).get("list") else "PROCESSING", "detail": None}
+    if kind == "google_youtube_video":
+        return {"state": "READY" if (body or {}).get("results") else "FAILED", "detail": None}
     lc = str(body.get("lifecycleState") or "")
     return {"state": {"PUBLISHED": "READY", "PUBLISH_FAILED": "FAILED"}.get(lc, "PROCESSING"), "detail": lc or None}
 

@@ -1,0 +1,25 @@
+
+Running 20 tests using 1 worker
+
+  ok  1 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: Required permission is missing. (828ms)
+  ok  2 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: A second editor must approve. (651ms)
+  ok  3 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: A closed audit is immutable. (681ms)
+  ok  4 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: A verified CAPA is immutable. (668ms)
+  ok  5 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: A FEFO override needs inventory or quality approva (733ms)
+  ok  6 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: A product in the order is not available. (954ms)
+  ok  7 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: Not authenticated (728ms)
+  ok  8 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: Invalid token (693ms)
+  ok  9 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: Cannot process payroll for Asha Mwangi. Missing: K (731ms)
+  ok 10 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in sw › sw: This sign-in does not have the sales:write scope. (806ms)
+  ok 11 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: Required permission is missing. (700ms)
+  ok 12 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: A second editor must approve. (802ms)
+  ok 13 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: A closed audit is immutable. (730ms)
+  ok 14 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: A verified CAPA is immutable. (698ms)
+  ok 15 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: A FEFO override needs inventory or quality approva (814ms)
+  ok 16 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: A product in the order is not available. (818ms)
+  ok 17 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: Not authenticated (746ms)
+  ok 18 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: Invalid token (785ms)
+  ok 19 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: Cannot process payroll for Asha Mwangi. Missing: K (778ms)
+  ok 20 [chromium] › e2e\m52-backend-refusals-localized.mocked.spec.ts:35:11 › backend refusals in tr › tr: This sign-in does not have the sales:write scope. (914ms)
+
+  20 passed (16.4s)

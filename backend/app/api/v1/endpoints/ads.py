@@ -207,7 +207,7 @@ SPEC_KEYS = {"meta": {"page_id", "link", "message", "headline", "country", "star
                       "card_titles", "video_id", "thumbnail_url"},
              "google": {"final_url", "headlines", "descriptions", "cpc_bid", "start_date", "format", "long_headline",
                         "business_name", "marketing_image_assets", "square_image_assets", "logo_asset", "headline",
-                        "description", "cta_text", "carousel_card_assets"},
+                        "description", "cta_text", "carousel_card_assets", "long_headlines", "logo_assets", "video_assets"},
              "linkedin": {"share_urn", "geo_urn", "unit_cost", "start_date", "format"},
              "tiktok": {"location_ids", "video_id", "identity_id", "ad_text", "landing_page_url", "start_date", "format",
                         "image_ids", "music_id"}}
@@ -553,13 +553,14 @@ async def campaign_action(rid: uuid.UUID, action: str, db: AsyncSession = Depend
 
 
 class AssetIn(BaseModel):
-    kind: str = Field(pattern=r"^(meta_video|tiktok_video|tiktok_image|linkedin_post)$")
+    kind: str = Field(pattern=r"^(meta_video|tiktok_video|tiktok_image|linkedin_post|google_youtube_video)$")
     url: Optional[str] = Field(None, max_length=1000)
     title: Optional[str] = Field(None, max_length=100)
     organization_urn: Optional[str] = Field(None, max_length=100)
     commentary: Optional[str] = Field(None, max_length=600)
     type: Optional[str] = Field(None, pattern=r"^(carousel|video)$")
     video_urn: Optional[str] = Field(None, max_length=100)
+    youtube_video_id: Optional[str] = Field(None, max_length=20)
     cards: Optional[list[dict]] = Field(None, max_length=10)
 
 

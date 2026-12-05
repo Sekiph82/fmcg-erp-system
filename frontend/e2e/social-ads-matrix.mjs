@@ -583,7 +583,14 @@ async function adsReporting(m, provider, e, T, id) {
     const synced = /Synced the last 7 days/i.test(st) || st.includes(T("Synced the last 7 days."));
     const hasPerf = body.includes(T("Performance, last 30 days")) && (body.includes(T("No synced data.")) || body.includes(T("Impr.")));
     const filled = !/No synced data/i.test(body) && !body.includes(T("No synced data."));
-    record(rid, e, synced && hasPerf ? "PASS" : "FAIL", `status "${st.slice(0, 120)}"; performance section ${hasPerf ? (filled ? "has rows" : "shows the documented empty answer") : "missing"}`, { clicks: [...m.clicks], ui_status: st.slice(0, 200), shot: await m.shot(`${rid}-${e}`) });
+    // provider-specific: every campaign the API reports for THIS provider is a table row labelled with this provider
+    const perf = await (await m.page.request.get(`${API}/api/v1/ads/performance`)).json().catch(() => []);
+    const mine = (Array.isArray(perf) ? perf : []).filter((p) => p.provider === provider);
+    const rows = m.page.locator("section", { hasText: T("Performance, last 30 days") }).locator("tbody tr");
+    const missing = [];
+    for (const p of mine) if (!(await rows.filter({ hasText: p.campaign }).filter({ hasText: PROV_LABEL[provider] }).count())) missing.push(p.campaign);
+    const ok = synced && hasPerf && mine.length > 0 && missing.length === 0;
+    record(rid, e, ok ? "PASS" : "FAIL", `status "${st.slice(0, 120)}"; performance section ${hasPerf ? (filled ? "has rows" : "shows the documented empty answer") : "missing"}; ${mine.length} ${provider} campaign(s) from the sync${missing.length ? `, not shown as ${PROV_LABEL[provider]} rows: ${missing.join(", ").slice(0, 120)}` : ", each shown as a " + PROV_LABEL[provider] + " row"}`, { clicks: [...m.clicks], ui_status: st.slice(0, 200), provider_rows: mine.map((p) => p.campaign), shot: await m.shot(`${rid}-${e}`) });
   } catch (err) { record(rid, e, "FAIL", "driver exception: " + String(err.message).slice(0, 200)); }
 }
 
@@ -720,13 +727,21 @@ const FMT_SPEC = {   // extra labels per (provider, format); the common labels c
     "Landscape image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/11", "Square image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/12" },
     demand_gen_carousel: { "Business name (≤25 chars)": "POVU", "Logo image asset (customers/…/assets/…)": "customers/4445556666/assets/20", "Headline (≤40 chars)": "POVU dish soap",
       "Description (≤90 chars)": "Lemon dish soap made for Kenyan homes.", "Call-to-action text (≤30 chars)": "Shop now",
-      "Carousel card assets (2–10, one per line)": "customers/4445556666/assets/21\ncustomers/4445556666/assets/22" } },
+      "Carousel card assets (2–10, one per line)": "customers/4445556666/assets/21\ncustomers/4445556666/assets/22" } ,
+    pmax: { "Business name (≤25 chars)": "POVU", "Headlines (3–15, one per line, ≤30 chars)": "POVU dish soap\nCleaner dishes daily\nLemon fresh",
+      "Long headlines (1–5, one per line, ≤90 chars)": "POVU lemon dish soap made for Kenyan homes", "Descriptions (2–5, one per line, ≤90 chars)": "Lemon dish soap.\nMade for Kenyan homes.",
+      "Landscape image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/11", "Square image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/12",
+      "Logo image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/20" },
+    demand_gen_video: { "Business name (≤25 chars)": "POVU", "Headlines (1–5, one per line, ≤40 chars)": "POVU lemon dish soap",
+      "Long headlines (1–5, one per line, ≤90 chars)": "POVU lemon dish soap made for Kenyan homes", "Descriptions (1–5, one per line, ≤90 chars)": "Lemon dish soap made for Kenyan homes.",
+      "Logo image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/20" } },
   linkedin: { carousel: {}, single_video: {} },
   tiktok: { carousel_ads: { "Uploaded image ids (2–35, comma separated)": "i1,i2", "Music id (required for carousels)": "povu-music-1" } },
 };
 const ASSET_FILL = {   // asset kind -> [select label key, fields]
   meta_video: ["Meta video upload", { "File URL (https)": "https://povu-demo.example.com/v/dish-soap.mp4", "Title": "POVU dish soap" }],
   tiktok_video: ["TikTok video upload", { "File URL (https)": "https://povu-demo.example.com/v/dish-soap.mp4", "Title": "POVU dish soap" }],
+  google_youtube_video: ["Google: link a YouTube video", { "YouTube video id (11 characters)": "Pv0uDishSp1", "Title": "POVU dish soap 15s" }],
   tiktok_image: ["TikTok image upload", { "File URL (https)": "https://povu-demo.example.com/i/dish-soap-1.jpg", "Title": "POVU card 1" }],
   linkedin_post: ["LinkedIn sponsored carousel / video post", { "Type": "carousel", "Organization URN": "urn:li:organization:5001", "Post text": "POVU dish soap range",
     "Cards: image URN | landing page | title (one per line, 2–10)": "urn:li:image:C1 | https://povu-demo.example.com/a | Lemon\nurn:li:image:C2 | https://povu-demo.example.com/b | Refill" }],
@@ -786,7 +801,7 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
       const op = (s) => id(`format_${f.key}_${s}`, s === "two_person_approval_submit" ? "approver" : "marketer"); const name = `${tagBase} POVU ${provider} ${f.key}`;
       m.clicks.length = 0; a.clicks.length = 0;
       await openWizard(m, provider, T);
-      const need = { meta: { video: "meta_video" }, tiktok: { carousel_ads: "tiktok_image" }, linkedin: { carousel: "linkedin_post", single_video: "linkedin_post" } }[provider]?.[f.key];
+      const need = { meta: { video: "meta_video" }, tiktok: { carousel_ads: "tiktok_image" }, google: { demand_gen_video: "google_youtube_video" }, linkedin: { carousel: "linkedin_post", single_video: "linkedin_post" } }[provider]?.[f.key];
       if (need) {   // the format needs an uploaded asset: upload, wait for READY, then "Use in this campaign"
         await m.page.getByLabel(T("Creative format"), { exact: true }).selectOption(f.key);
         const r = await startAssetUi(m, need, T);

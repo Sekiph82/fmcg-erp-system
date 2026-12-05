@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { API_ORIGIN, apiClient } from "@/lib/api";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { useI18n } from "@/lib/i18n";
+import { enableTx, txApi, useI18n } from "@/lib/i18n";
 
 // Kept as a key/status (not text) so the message follows a language switch. A 403 detail is the server's own reason (e.g. account locked).
 type LoginError = { key: string; vars?: Record<string, string> } | { status: number } | { text: string };
@@ -16,6 +16,9 @@ type LoginError = { key: string; vars?: Record<string, string> } | { status: num
 export default function LoginPage() {
   const { login } = useAuth();
   const { t, err } = useI18n();
+  // backend refusal texts (txApi) follow the locale only once tx is live, as in the portal and staff shell
+  const [, setTxReady] = useState(false);
+  useEffect(() => { enableTx(); setTxReady(true); }, []);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<LoginError | null>(null);
@@ -92,7 +95,7 @@ export default function LoginPage() {
 
             {error && (
               <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700" data-testid="login-error">
-                {"text" in error ? error.text : "status" in error ? err(error.status) : t(error.key, error.vars)}
+                {"text" in error ? txApi(error.text) : "status" in error ? err(error.status) : t(error.key, error.vars)}
               </div>
             )}
 

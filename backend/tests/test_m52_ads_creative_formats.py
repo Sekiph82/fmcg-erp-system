@@ -11,7 +11,7 @@ import pytest
 
 from app.services import ads_adapters as ads
 from app.services import ads_creatives as cr
-from tests.m48_ads_support import ACCOUNTS, control, fault, sim  # noqa: F401
+from tests.m48_ads_support import ACCOUNTS, control, fault, sim, sim_objects  # noqa: F401
 
 CAROUSEL_IMG = [f"https://povu-demo.test/img/allclean-{i}.jpg" for i in range(3)]
 GA = {"final_url": "https://povu-demo.test/hand-wash", "cpc_bid": "12.50", "business_name": "POVU",
@@ -26,6 +26,17 @@ SPECS = {
                                                        "business_name": "POVU", "logo_asset": "customers/4445556666/assets/20", "headline": "POVU Hand Wash",
                                                        "description": "1 kg pouch for homes and shops.", "cta_text": "Shop now",
                                                        "carousel_card_assets": ["customers/4445556666/assets/21", "customers/4445556666/assets/22"]}),
+    ("google", "pmax"): ("PERFORMANCE_MAX", {"format": "pmax", "final_url": "https://povu-demo.test/hand-wash", "business_name": "POVU",
+                                             "headlines": ["POVU Hand Wash", "1 kg Pouch", "For Every Home"],
+                                             "long_headlines": ["POVU Hand Wash Powder 1 kg pouch for homes and shops"],
+                                             "descriptions": ["Clean hands, fair price.", "1 kg pouch value pack."],
+                                             "marketing_image_assets": ["customers/4445556666/assets/11"],
+                                             "square_image_assets": ["customers/4445556666/assets/12"], "logo_assets": ["customers/4445556666/assets/20"]}),
+    ("google", "demand_gen_video"): ("DEMAND_GEN", {"format": "demand_gen_video", "final_url": "https://povu-demo.test/hand-wash",
+                                                    "business_name": "POVU", "headlines": ["POVU Hand Wash 1 kg"],
+                                                    "long_headlines": ["POVU Hand Wash Powder for every home and shop"],
+                                                    "descriptions": ["1 kg pouch value pack."], "logo_assets": ["customers/4445556666/assets/20"],
+                                                    "video_assets": ["customers/4445556666/assets/999"]}),
     ("linkedin", "carousel"): ("WEBSITE_VISIT", {"format": "carousel", "share_urn": "urn:li:share:7001", "geo_urn": "urn:li:geo:100710459", "unit_cost": "4.00"}),
     ("linkedin", "single_video"): ("WEBSITE_VISIT", {"format": "single_video", "share_urn": "urn:li:share:7002", "geo_urn": "urn:li:geo:100710459", "unit_cost": "4.00"}),
     ("tiktok", "carousel_ads"): ("TRAFFIC", {"format": "carousel_ads", "location_ids": ["192950"], "identity_id": "povu-identity-1", "image_ids": ["i1", "i2", "i3"],
@@ -33,11 +44,11 @@ SPECS = {
 }
 
 
-async def build(provider: str, objective: str, spec: dict) -> dict:
+async def build(provider: str, objective: str, spec: dict, tag: str = "povu-t") -> dict:
     """Create the whole paused tree through the real builders (what ads_service._submit sends)."""
     b, a, ids = ads.BUILDERS[provider], ads.ADAPTERS[provider], {}
-    for lv in ads.LEVELS[provider]:
-        x = {"account": ACCOUNTS[provider][0], "name": f"POVU {lv} (povu-t)", "tag": "povu-t", "objective": objective,
+    for lv in ads.tree_levels(provider, spec):
+        x = {"account": ACCOUNTS[provider][0], "name": f"POVU {lv} ({tag})", "tag": tag, "objective": objective,
              "budget": Decimal("60"), "currency": ACCOUNTS[provider][1], "spec": spec, "ids": ids}
         body, headers = await ads.send(a, b.create(lv, x), safe=False)
         ids[lv] = b.parse_create(lv, body, headers)
@@ -56,12 +67,13 @@ def test_every_built_format_passes_local_checks_and_wrong_ones_do_not(key):
     obj, spec = SPECS[key]
     assert ads.check_spec(prov, obj, spec, Decimal("60"), ACCOUNTS[prov][1]) == []
     assert cr.FORMATS[prov][fmt]["built"]
-    broken = {k: v for k, v in spec.items() if k not in ("card_images", "marketing_image_assets", "carousel_card_assets", "image_ids", "share_urn")}
+    broken = {k: v for k, v in spec.items() if k not in ("card_images", "marketing_image_assets", "carousel_card_assets", "image_ids", "share_urn",
+                                                          "video_assets")}
     assert ads.check_spec(prov, obj, broken, Decimal("60"), ACCOUNTS[prov][1])
 
 
 def test_unbuilt_formats_are_listed_disabled_with_a_reason_and_refused():
-    for prov, fmt in (("meta", "collection"), ("google", "pmax"), ("google", "demand_gen_video"), ("linkedin", "message_ad"), ("tiktok", "spark_ads")):
+    for prov, fmt in (("meta", "collection"), ("linkedin", "message_ad"), ("tiktok", "spark_ads")):
         e = next(f for f in cr.catalogue(prov) if f["key"] == fmt)
         assert not e["built"] and len(e["reason"]) > 40
         probs = ads.check_spec(prov, ads.OBJECTIVES[prov][0], {"format": fmt}, Decimal("60"), "KES")
@@ -132,6 +144,66 @@ async def test_other_provider_formats_are_accepted_by_the_simulator(key, sim):
         assert c["ad_format"] == "CAROUSEL_ADS" and len(c["image_ids"]) == 3 and c["music_id"] and "video_id" not in c
     if prov == "linkedin":
         assert next(c for c in sent if c.get("collection") == "creatives")["json"]["content"]["reference"] == spec["share_urn"]
+
+
+@pytest.mark.asyncio
+async def test_performance_max_asset_group_is_created_atomically_with_its_assets(sim):
+    """PMax tree = budget, PERFORMANCE_MAX campaign, then ONE googleAds:mutate with text assets, the asset group and links."""
+    obj, spec = SPECS[("google", "pmax")]
+    assert ads.tree_levels("google", spec) == ("BUDGET", "CAMPAIGN", "ADSET") and ads.level_label("google", "ADSET", spec) == "Asset group with assets"
+    ids = await build("google", obj, spec)
+    assert "/assetGroups/" in ids["ADSET"] and "-" not in ids["ADSET"].rsplit("/", 1)[-1]
+    sent = [c for c in await calls() if c.get("provider") == "google"]
+    camp = next(c for c in sent if c.get("service") == "campaigns")["body"]["operations"][0]["create"]
+    assert camp["advertisingChannelType"] == "PERFORMANCE_MAX" and "maximizeConversions" in camp and "manualCpc" not in camp
+    ops = next(c for c in sent if c.get("service") == "googleAds")["body"]["mutateOperations"]
+    kinds = [next(iter(o)) for o in ops]
+    assert kinds.index("assetGroupOperation") > kinds.index("assetOperation") and kinds[-1] == "assetGroupAssetOperation"
+    fields = [o["assetGroupAssetOperation"]["create"]["fieldType"] for o in ops if "assetGroupAssetOperation" in o]
+    assert fields.count("HEADLINE") == 3 and {"LONG_HEADLINE", "DESCRIPTION", "BUSINESS_NAME", "MARKETING_IMAGE", "SQUARE_MARKETING_IMAGE", "LOGO"} <= set(fields)
+    objs = await sim_objects("google")
+    links = [o for o in objs.values() if o.get("kind") == "asset_group_asset"]
+    assert links and all(o["assetGroup"] == ids["ADSET"] and "/-" not in o["asset"] for o in links)    # temporary ids were resolved
+    b = ads.BUILDERS["google"]
+    x = {"account": ACCOUNTS["google"][0], "spec": spec, "ids": ids, "budget": Decimal("60")}
+    body, _ = await ads.send(ads.ADAPTERS["google"], b.read("ADSET", ids["ADSET"], x), safe=True)
+    assert b.parse_read("ADSET", body, x)["status"] == "PAUSED"                               # read back as an asset group
+
+
+@pytest.mark.asyncio
+async def test_performance_max_without_its_minimum_assets_is_refused_and_nothing_is_kept(sim):
+    obj, spec = SPECS[("google", "pmax")]
+    with pytest.raises(ads.AdsError) as e:
+        await build("google", obj, {**spec, "logo_assets": []})          # local checks are skipped here: the provider must refuse
+    assert "NOT_ENOUGH_LOGO_ASSET" in str(e.value)
+    assert not [o for o in (await sim_objects("google")).values() if o.get("kind") in ("asset_group", "asset_group_asset")]
+
+
+@pytest.mark.asyncio
+async def test_performance_max_validate_tree_checks_the_whole_tree(sim):
+    obj, spec = SPECS[("google", "pmax")]
+    names = {lv: f"POVU {lv} (povu-v)" for lv in ("BUDGET", "CAMPAIGN", "ADSET")}
+    x = {"account": ACCOUNTS["google"][0], "tag": "povu-v", "objective": obj, "budget": Decimal("60"), "currency": "KES", "spec": spec, "ids": {}}
+    b = ads.BUILDERS["google"]
+    body, _ = await ads.send(ads.ADAPTERS["google"], b.validate_tree(x, names), safe=True)
+    assert not body.get("partialFailureError") and not await sim_objects("google")
+    with pytest.raises(ads.AdsError):
+        await ads.send(ads.ADAPTERS["google"], b.validate_tree({**x, "spec": {**spec, "headlines": spec["headlines"][:2]}}, names), safe=True)
+
+
+@pytest.mark.asyncio
+async def test_demand_gen_video_needs_a_linked_youtube_video_asset(sim):
+    obj, spec = SPECS[("google", "demand_gen_video")]
+    with pytest.raises(ads.AdsError) as e:                                   # the video asset does not exist in the account
+        await build("google", obj, spec)
+    assert "YouTube video asset" in str(e.value)
+    assert cr.asset_problems("google_youtube_video", {"youtube_video_id": "short", "title": "POVU"})
+    ref = await cr.create_asset("google", "google_youtube_video", "444-555-6666", {"youtube_video_id": "dQw4w9WgXcQ", "title": "POVU Hand Wash 15s"})
+    assert ref.startswith("customers/4445556666/assets/")
+    assert (await cr.poll_asset("google", "google_youtube_video", "444-555-6666", ref, 1, 0))["state"] == "READY"
+    ids = await build("google", obj, {**spec, "video_assets": [ref]}, tag="povu-t2")   # the refused try left its campaign behind
+    ad = [c for c in await calls() if c.get("service") == "adGroupAds"][-1]["body"]["operations"][0]["create"]["ad"]
+    assert ad["demandGenVideoResponsiveAd"]["videos"] == [{"asset": ref}] and ids["AD"]
 
 
 @pytest.mark.asyncio
@@ -251,3 +323,11 @@ def test_endpoint_failure_body_and_header_both_carry_retry_after():
     with pytest.raises(HTTPException) as e:
         _fail(ads.AdsError("RATE_LIMIT", "Meta: slow down", retry_after=120, http_status=429))
     assert e.value.status_code == 429 and e.value.headers["Retry-After"] == "120" and e.value.detail["retry_after"] == 120
+
+
+@pytest.mark.parametrize("key", list(SPECS))
+def test_every_built_format_spec_passes_the_endpoint_whitelist(key):
+    """The API's SPEC_KEYS must accept every field a built format uses (PMax / Demand Gen video were refused there once)."""
+    from app.api.v1.endpoints.ads import _clean_spec
+    prov, _ = key
+    assert set(_clean_spec(prov, SPECS[key][1])) == set(SPECS[key][1])

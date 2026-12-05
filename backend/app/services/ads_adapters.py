@@ -722,7 +722,7 @@ LEVELS = {"meta": ("CAMPAIGN", "ADSET", "CREATIVE", "AD"), "google": ("BUDGET", 
 STATUS_LEVELS = ("CAMPAIGN", "ADSET", "AD")              # every provider: these carry a pause/active status
 BUDGET_LEVEL = {"meta": "CAMPAIGN", "google": "BUDGET", "linkedin": "ADSET", "tiktok": "CAMPAIGN"}
 # Only objectives whose full tree can be built from documented fields without pixels, apps or lead forms.
-OBJECTIVES = {"meta": ("OUTCOME_AWARENESS", "OUTCOME_TRAFFIC"), "google": ("SEARCH", "DISPLAY", "DEMAND_GEN"),
+OBJECTIVES = {"meta": ("OUTCOME_AWARENESS", "OUTCOME_TRAFFIC"), "google": ("SEARCH", "DISPLAY", "DEMAND_GEN", "PERFORMANCE_MAX"),
               "linkedin": ("BRAND_AWARENESS", "WEBSITE_VISIT"), "tiktok": ("REACH", "TRAFFIC")}
 LEVEL_LABEL = {"meta": {"CAMPAIGN": "Campaign", "ADSET": "Ad set", "CREATIVE": "Ad creative", "AD": "Ad"},
                "google": {"BUDGET": "Campaign budget", "CAMPAIGN": "Search campaign", "ADSET": "Ad group",
@@ -730,6 +730,19 @@ LEVEL_LABEL = {"meta": {"CAMPAIGN": "Campaign", "ADSET": "Ad set", "CREATIVE": "
                "linkedin": {"CAMPAIGN": "Campaign group", "ADSET": "Campaign", "AD": "Creative"},
                "tiktok": {"CAMPAIGN": "Campaign", "ADSET": "Ad group", "AD": "Ad"}}
 MAX_TRIES, BACKOFF = 3, 0.5          # tests set BACKOFF = 0
+
+
+def is_pmax(provider: str, spec: Optional[dict]) -> bool:
+    return provider == "google" and (spec or {}).get("format") == "pmax"
+
+
+def tree_levels(provider: str, spec: Optional[dict]) -> tuple:
+    """Performance Max has no ad groups or ads: budget, campaign, then one asset group created with its assets."""
+    return LEVELS[provider][:3] if is_pmax(provider, spec) else LEVELS[provider]
+
+
+def level_label(provider: str, level: str, spec: Optional[dict]) -> str:
+    return "Asset group with assets" if is_pmax(provider, spec) and level == "ADSET" else LEVEL_LABEL[provider][level]
 
 
 @dataclass
@@ -974,7 +987,21 @@ class GoogleBuild:
                 "headlines": [{"text": h} for h in s.get("headlines") or []],
                 "descriptions": [{"text": d} for d in s.get("descriptions") or []]}}}
 
+    @staticmethod
+    def _pmax_group(level: str, x: dict) -> bool:
+        return level == "ADSET" and is_pmax("google", x.get("spec"))
+
+    def _svc(self, level: str, x: dict) -> tuple:
+        """(service, GAQL resource, row key) of a level; a Performance Max tree's ADSET is an asset group."""
+        if self._pmax_group(level, x):
+            return "assetGroups", "asset_group", "assetGroup"
+        return self.SVC[level], self.GAQL[level], self.KEY[level]
+
     def create(self, level: str, x: dict) -> Req:
+        if self._pmax_group(level, x):
+            from app.services.ads_creatives import google_pmax_ops
+            return Req("POST", self.a._url(f"customers/{self._cid(x)}/googleAds:mutate"),
+                       json={"mutateOperations": google_pmax_ops(x, self._cid(x), x["ids"]["CAMPAIGN"], 1)})
         return Req("POST", self.a._url(f"customers/{self._cid(x)}/{self.SVC[level]}:mutate"),
                    json={"operations": [{"create": self.resource(level, x)}], "partialFailure": True})
 
@@ -984,6 +1011,12 @@ class GoogleBuild:
         cid = self._cid(x)
         ids = {lv: f"customers/{cid}/{self.SVC[lv]}/-{i + 1}" for i, lv in enumerate(("BUDGET", "CAMPAIGN", "ADSET"))}
         ops = []
+        if is_pmax("google", x.get("spec")):
+            from app.services.ads_creatives import google_pmax_ops
+            for lv in ("BUDGET", "CAMPAIGN"):
+                ops.append({self.OP[lv]: {"create": {**self.resource(lv, {**x, "ids": ids, "name": names[lv]}), "resourceName": ids[lv]}}})
+            ops += google_pmax_ops({**x, "name": names["ADSET"]}, cid, ids["CAMPAIGN"], 3)
+            return Req("POST", self.a._url(f"customers/{cid}/googleAds:mutate"), json={"mutateOperations": ops, "validateOnly": True})
         for lv in LEVELS["google"]:
             res = self.resource(lv, {**x, "ids": ids, "name": names[lv]})
             if lv in ids:
@@ -996,12 +1029,14 @@ class GoogleBuild:
         if pf:   # one operation per request: a partial failure means that operation failed and nothing was created
             raise AdsError("VALIDATION", f"Google Ads: {pf.get('message', 'operation failed')}")
         rn = ((body.get("results") or [{}])[0]).get("resourceName")
+        if "mutateOperationResponses" in body:     # Performance Max: the asset group is the node; its assets came with it
+            rn = next((r["assetGroupResult"]["resourceName"] for r in body["mutateOperationResponses"] if "assetGroupResult" in r), None)
         if not rn:
             raise AdsError("PROVIDER", "Google Ads did not return a resource name.")
         return rn
 
     def status(self, level: str, pid: str, active: bool, x: dict) -> Req:
-        return Req("POST", self.a._url(f"customers/{self._cid(x)}/{self.SVC[level]}:mutate"), json={"operations": [
+        return Req("POST", self.a._url(f"customers/{self._cid(x)}/{self._svc(level, x)[0]}:mutate"), json={"operations": [
             {"update": {"resourceName": pid, "status": "ENABLED" if active else "PAUSED"}, "updateMask": "status"}],
             "partialFailure": True})
 
@@ -1014,24 +1049,24 @@ class GoogleBuild:
         return Req("POST", self.a._url(f"customers/{self._cid(x)}/googleAds:search"), json={"query": q})
 
     def read(self, level: str, pid: str, x: dict) -> Req:
-        r = self.GAQL[level]
+        r = self._svc(level, x)[1]
         extra = ", campaign_budget.amount_micros" if level == "BUDGET" else ""
         return self._search(x, f"SELECT {r}.resource_name, {r}.status{extra} FROM {r} WHERE {r}.resource_name = '{pid}'")
 
     def parse_read(self, level: str, body: dict, x: dict) -> dict:
-        row = ((body.get("results") or [{}])[0]).get(self.KEY[level]) or {}
+        row = ((body.get("results") or [{}])[0]).get(self._svc(level, x)[2]) or {}
         m = row.get("amountMicros")
         return {"status": row.get("status"), "configured": row.get("status"),
                 "budget_ok": None if not m else str(m) == self._micros(x["budget"])}
 
     def find(self, level: str, x: dict) -> Req:
-        r = self.GAQL[level]
+        r = self._svc(level, x)[1]
         if level == "AD":     # responsive search ads carry no name: it is the only ad in our ad group
             return self._search(x, f"SELECT {r}.resource_name, {r}.status FROM {r} WHERE {r}.ad_group = '{x['ids']['ADSET']}'")
         return self._search(x, f"SELECT {r}.resource_name, {r}.name FROM {r} WHERE {r}.name LIKE '%{x['tag']}%'")
 
     def parse_find(self, level: str, body: dict, x: dict) -> Optional[str]:
-        rows = [(row.get(self.KEY[level]) or {}).get("resourceName") for row in body.get("results") or []]
+        rows = [(row.get(self._svc(level, x)[2]) or {}).get("resourceName") for row in body.get("results") or []]
         return next((r for r in rows if r), None)
 
 

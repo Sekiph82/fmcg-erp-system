@@ -1,0 +1,90 @@
+== ads formats google desktop.en
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer desktop.en - Asset customers/4445556666/assets/1001 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 45 s and try again after 11:59:39 PM."; expected 45 s
+== ads formats google desktop.tr
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer desktop.tr - Varlık customers/4445556666/assets/1035 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer desktop.tr - shown: "The platform is rate limiting this account. Wait 45 s and try again after 12:03:14 AM."; expected 45 s
+== ads formats google desktop.sw
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer desktop.sw - Mali customers/4445556666/assets/1069 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer desktop.sw - shown: "The platform is rate limiting this account. Wait 45 s and try again after 12:06:53 AM."; expected 45 s
+== ads formats google mobile.en
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer mobile.en - Asset customers/4445556666/assets/1103 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 45 s and try again after 12:09:10 AM."; expected 45 s
+== ads formats google mobile.tr
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer mobile.tr - Varlık customers/4445556666/assets/1137 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 45 s and try again after 12:12:53 AM."; expected 45 s
+== ads formats google mobile.sw
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer mobile.sw - Mali customers/4445556666/assets/1171 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer mobile.sw - shown: "The platform is rate limiting this account. Wait 45 s and try again after 12:16:37 AM."; expected 45 s

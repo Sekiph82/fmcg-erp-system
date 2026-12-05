@@ -40,6 +40,17 @@ const FORMAT_FIELDS: Record<AdProvider, Record<string, Field[]>> = lx(() => ({
     demand_gen_carousel: [{ k: "business_name", label: tx("Business name (≤25 chars)") }, { k: "logo_asset", label: tx("Logo image asset (customers/…/assets/…)") },
       { k: "headline", label: tx("Headline (≤40 chars)") }, { k: "description", label: tx("Description (≤90 chars)") }, { k: "cta_text", label: tx("Call-to-action text (≤30 chars)") },
       { k: "carousel_card_assets", label: tx("Carousel card assets (2–10, one per line)"), ...LINES }],
+    pmax: [{ k: "business_name", label: tx("Business name (≤25 chars)") }, { k: "headlines", label: tx("Headlines (3–15, one per line, ≤30 chars)"), ...LINES },
+      { k: "long_headlines", label: tx("Long headlines (1–5, one per line, ≤90 chars)"), ...LINES },
+      { k: "descriptions", label: tx("Descriptions (2–5, one per line, ≤90 chars)"), ...LINES },
+      { k: "marketing_image_assets", label: tx("Landscape image assets (customers/…/assets/…, one per line)"), ...LINES },
+      { k: "square_image_assets", label: tx("Square image assets (customers/…/assets/…, one per line)"), ...LINES },
+      { k: "logo_assets", label: tx("Logo image assets (customers/…/assets/…, one per line)"), ...LINES }],
+    demand_gen_video: [{ k: "business_name", label: tx("Business name (≤25 chars)") }, { k: "headlines", label: tx("Headlines (1–5, one per line, ≤40 chars)"), ...LINES },
+      { k: "long_headlines", label: tx("Long headlines (1–5, one per line, ≤90 chars)"), ...LINES },
+      { k: "descriptions", label: tx("Descriptions (1–5, one per line, ≤90 chars)"), ...LINES },
+      { k: "video_assets", label: tx("YouTube video assets (link them under Creative assets first, one per line)"), ...LINES },
+      { k: "logo_assets", label: tx("Logo image assets (customers/…/assets/…, one per line)"), ...LINES }],
   },
   linkedin: { existing_post: [], carousel: [], single_video: [] },
   tiktok: {
@@ -47,7 +58,7 @@ const FORMAT_FIELDS: Record<AdProvider, Record<string, Field[]>> = lx(() => ({
     carousel_ads: [{ k: "image_ids", label: tx("Uploaded image ids (2–35, comma separated)"), list: true }, { k: "music_id", label: tx("Music id (required for carousels)") }],
   },
 }));
-const GOOGLE_OBJECTIVE: Record<string, string> = { rsa: "SEARCH", rda: "DISPLAY", demand_gen_carousel: "DEMAND_GEN" };
+const GOOGLE_OBJECTIVE: Record<string, string> = { rsa: "SEARCH", rda: "DISPLAY", demand_gen_carousel: "DEMAND_GEN", demand_gen_video: "DEMAND_GEN", pmax: "PERFORMANCE_MAX" };
 const ACTION_LABEL: Partial<Record<AdTreeAction, string>> = lx(() => ({
   validate: tx("Validate"), request_submit: tx("Request approval"), submit: tx("Submit (paused)"), request_resume: tx("Request resume approval"),
   resume: tx("Resume"), pause: tx("Pause"), request_budget: tx("Request budget approval"), reconcile: tx("Reconcile"),
@@ -169,7 +180,7 @@ function AdminControls({ ctrl, isAdmin, busy, run, aid }: { ctrl: AdAccountContr
 
 const ASSET_LABEL: Record<AdAssetKind, string> = lx(() => ({
   meta_video: tx("Meta video upload"), tiktok_video: tx("TikTok video upload"), tiktok_image: tx("TikTok image upload"),
-  linkedin_post: tx("LinkedIn sponsored carousel / video post"),
+  linkedin_post: tx("LinkedIn sponsored carousel / video post"), google_youtube_video: tx("Google: link a YouTube video"),
 }));
 
 // Async creative assets: start (the provider answers with an id at once), then poll the status until READY or FAILED.
@@ -192,7 +203,7 @@ function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAsse
       ? { kind, type: f.type || "carousel", organization_urn: f.organization_urn, commentary: f.commentary, video_urn: f.video_urn,
           cards: (f.cards ?? "").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((c) => c[0])
             .map((c) => ({ image_urn: c[0], landing_page: c[1], title: c[2] ?? "" })) }
-      : { kind, url: f.url, title: f.title };
+      : kind === "google_youtube_video" ? { kind, youtube_video_id: f.youtube_video_id, title: f.title } : { kind, url: f.url, title: f.title };
     adCampaignsApi.startAsset(acct.id, body as { kind: AdAssetKind }).then((r) => setRes(r.data)).catch(fail);
   };
   return (
@@ -202,7 +213,10 @@ function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAsse
       <div className="flex flex-wrap gap-2 items-end">
         <label className="text-xs">{tx("Asset")}<select aria-label={tx("Asset")} className={`${input} block`} value={kind} onChange={(e) => { setKind(e.target.value as AdAssetKind); setRes(null); }}>
           {kinds.map((k) => <option key={k} value={k}>{ASSET_LABEL[k]}</option>)}</select></label>
-        {kind !== "linkedin_post" ? <>
+        {kind === "google_youtube_video" ? <>
+          <label className="text-xs">{tx("YouTube video id (11 characters)")}<input aria-label={tx("YouTube video id (11 characters)")} maxLength={11} className={`${input} w-40 block`} value={f.youtube_video_id ?? ""} onChange={(e) => set("youtube_video_id", e.target.value)} /></label>
+          <label className="text-xs">{tx("Title")}<input aria-label={tx("Title")} maxLength={100} className={`${input} w-48 block`} value={f.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label></>
+          : kind !== "linkedin_post" ? <>
           <label className="text-xs">{tx("File URL (https)")}<input aria-label={tx("File URL (https)")} className={`${input} w-72 block`} value={f.url ?? ""} onChange={(e) => set("url", e.target.value)} /></label>
           <label className="text-xs">{tx("Title")}<input aria-label={tx("Title")} maxLength={100} className={`${input} w-48 block`} value={f.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label></> : <>
           <label className="text-xs">{tx("Type")}<select aria-label={tx("Type")} className={`${input} block`} value={f.type ?? "carousel"} onChange={(e) => set("type", e.target.value)}>
@@ -248,7 +262,8 @@ function Wizard({ acct, prov, busy, run }: { acct: AdAccountInfo; prov: AdProvid
     return out;
   };
   const use = (kind: AdAssetKind, ref: string) => setSpec((o) => ({
-    ...o, ...(kind === "meta_video" || kind === "tiktok_video" ? { video_id: ref } : kind === "tiktok_image" ? { image_ids: [o.image_ids, ref].filter(Boolean).join(",") } : { share_urn: ref }) }));
+    ...o, ...(kind === "meta_video" || kind === "tiktok_video" ? { video_id: ref } : kind === "tiktok_image" ? { image_ids: [o.image_ids, ref].filter(Boolean).join(",") }
+      : kind === "google_youtube_video" ? { video_assets: [o.video_assets, ref].filter(Boolean).join("\n") } : { share_urn: ref }) }));
   return (
     <section className="border rounded p-3 bg-white text-gray-900 space-y-2">
       <h3 className="font-semibold">{tx("New")} {LABEL[acct.provider]} {tx("campaign")}</h3>
