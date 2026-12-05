@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-03T14:51:50.064Z",
+ "at": "2026-12-05T19:30:30.690Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 774,
+  "PASS": 786,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -44,6 +44,8 @@
   "AI-5",
   "DE-1",
   "CRM-6",
+  "CRM-6n",
+  "CRM-6r",
   "FI-1",
   "FI-3",
   "CMS-1",
@@ -150,7 +152,13 @@
   "VO-PRA@hr_manager",
   "LM-1",
   "LM-3",
-  "SE-1"
+  "SE-1",
+  "SE-A1",
+  "SE-A2",
+  "SE-A3",
+  "SE-A4",
+  "SE-A5",
+  "SV-A1"
  ],
  "flows_delegated": [
   "AD-1",

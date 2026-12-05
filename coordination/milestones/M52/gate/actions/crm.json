@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-12-03T14:51:50.058Z",
+ "updated": "2026-12-05T19:30:30.674Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -58,6 +58,40 @@
    "shots": {
     "before": "shots/VO-IN_cmo/desktop-en-before.jpg",
     "after": "shots/VO-IN_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6n|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "ms": 2924,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t09cwx5 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzt09cwx5nomatch",
+    "4. click \"Save profile\"",
+    "5. backend readback GET /api/v1/prospecting-agent/icps?limit=200 contains \"t09cwx5\"",
+    "6. select \"Choose a profile\" = M52 t09cwx5 no-match profile",
+    "7. click \"Run agent\"",
+    "8. see text \"No candidates matched this profile in the CRM\"",
+    "9. backend readback GET /api/v1/prospecting-agent/runs/ddfc99aa-6b54-4202-93c5-506642c24269 contains \"\"candidates\":[]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/prospecting-agent/icps",
+    "201 POST /api/v1/prospecting-agent/runs"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/prospecting-agent/runs/ddfc99aa-6b54-4202-93c5-506642c24269",
+    "contains": "\"candidates\":[]",
+    "bytes": 609
+   },
+   "shots": {
+    "before": "shots/CRM-6n/desktop-en-before.jpg",
+    "after": "shots/CRM-6n/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -120,6 +154,40 @@
    },
    "notes": []
   },
+  "CRM-6n|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "ms": 2751,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t0do420 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzt0do420nomatch",
+    "4. click \"Save profile\"",
+    "5. backend readback GET /api/v1/prospecting-agent/icps?limit=200 contains \"t0do420\"",
+    "6. select \"Choose a profile\" = M52 t0do420 no-match profile",
+    "7. click \"Run agent\"",
+    "8. see text \"No candidates matched this profile in the CRM\"",
+    "9. backend readback GET /api/v1/prospecting-agent/runs/67656b0a-8932-4cb1-8b5c-51818af67c78 contains \"\"candidates\":[]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/prospecting-agent/icps",
+    "201 POST /api/v1/prospecting-agent/runs"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/prospecting-agent/runs/67656b0a-8932-4cb1-8b5c-51818af67c78",
+    "contains": "\"candidates\":[]",
+    "bytes": 609
+   },
+   "shots": {
+    "before": "shots/CRM-6n/desktop-sw-before.jpg",
+    "after": "shots/CRM-6n/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "CRM-6|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -176,6 +244,40 @@
    "shots": {
     "before": "shots/VO-IN_cmo/desktop-tr-before.jpg",
     "after": "shots/VO-IN_cmo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6n|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "ms": 2720,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t0hre6m no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzt0hre6mnomatch",
+    "4. click \"Save profile\"",
+    "5. backend readback GET /api/v1/prospecting-agent/icps?limit=200 contains \"t0hre6m\"",
+    "6. select \"Choose a profile\" = M52 t0hre6m no-match profile",
+    "7. click \"Run agent\"",
+    "8. see text \"No candidates matched this profile in the CRM\"",
+    "9. backend readback GET /api/v1/prospecting-agent/runs/f2dfef2b-d89f-4a90-8afe-536d4e073b0a contains \"\"candidates\":[]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/prospecting-agent/icps",
+    "201 POST /api/v1/prospecting-agent/runs"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/prospecting-agent/runs/f2dfef2b-d89f-4a90-8afe-536d4e073b0a",
+    "contains": "\"candidates\":[]",
+    "bytes": 609
+   },
+   "shots": {
+    "before": "shots/CRM-6n/desktop-tr-before.jpg",
+    "after": "shots/CRM-6n/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -238,6 +340,40 @@
    },
    "notes": []
   },
+  "CRM-6n|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "ms": 2500,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t0lvs49 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzt0lvs49nomatch",
+    "4. click \"Save profile\"",
+    "5. backend readback GET /api/v1/prospecting-agent/icps?limit=200 contains \"t0lvs49\"",
+    "6. select \"Choose a profile\" = M52 t0lvs49 no-match profile",
+    "7. click \"Run agent\"",
+    "8. see text \"No candidates matched this profile in the CRM\"",
+    "9. backend readback GET /api/v1/prospecting-agent/runs/920e6331-0e44-4334-b55c-f06e63d03fc8 contains \"\"candidates\":[]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/prospecting-agent/icps",
+    "201 POST /api/v1/prospecting-agent/runs"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/prospecting-agent/runs/920e6331-0e44-4334-b55c-f06e63d03fc8",
+    "contains": "\"candidates\":[]",
+    "bytes": 609
+   },
+   "shots": {
+    "before": "shots/CRM-6n/mobile-en-before.jpg",
+    "after": "shots/CRM-6n/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "CRM-6|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -297,6 +433,40 @@
    },
    "notes": []
   },
+  "CRM-6n|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "ms": 2606,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t0pra4g no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzt0pra4gnomatch",
+    "4. click \"Save profile\"",
+    "5. backend readback GET /api/v1/prospecting-agent/icps?limit=200 contains \"t0pra4g\"",
+    "6. select \"Choose a profile\" = M52 t0pra4g no-match profile",
+    "7. click \"Run agent\"",
+    "8. see text \"No candidates matched this profile in the CRM\"",
+    "9. backend readback GET /api/v1/prospecting-agent/runs/a62496b9-47f9-4519-89c5-724fc28d8ed5 contains \"\"candidates\":[]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/prospecting-agent/icps",
+    "201 POST /api/v1/prospecting-agent/runs"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/prospecting-agent/runs/a62496b9-47f9-4519-89c5-724fc28d8ed5",
+    "contains": "\"candidates\":[]",
+    "bytes": 609
+   },
+   "shots": {
+    "before": "shots/CRM-6n/mobile-sw-before.jpg",
+    "after": "shots/CRM-6n/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "CRM-6|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -353,6 +523,40 @@
    "shots": {
     "before": "shots/VO-IN_cmo/mobile-tr-before.jpg",
     "after": "shots/VO-IN_cmo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6n|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "ms": 2678,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t0trm63 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzt0trm63nomatch",
+    "4. click \"Save profile\"",
+    "5. backend readback GET /api/v1/prospecting-agent/icps?limit=200 contains \"t0trm63\"",
+    "6. select \"Choose a profile\" = M52 t0trm63 no-match profile",
+    "7. click \"Run agent\"",
+    "8. see text \"No candidates matched this profile in the CRM\"",
+    "9. backend readback GET /api/v1/prospecting-agent/runs/0ebeb24d-7be4-40d1-a659-7e678b06b603 contains \"\"candidates\":[]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/prospecting-agent/icps",
+    "201 POST /api/v1/prospecting-agent/runs"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/prospecting-agent/runs/0ebeb24d-7be4-40d1-a659-7e678b06b603",
+    "contains": "\"candidates\":[]",
+    "bytes": 609
+   },
+   "shots": {
+    "before": "shots/CRM-6n/mobile-tr-before.jpg",
+    "after": "shots/CRM-6n/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -796,35 +1000,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 6203,
+   "ms": 6736,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup lhu3aky",
-    "3. fill \"E-mail\" = dup-lhu3aky@example.com",
+    "2. fill \"Full name\" = M52 Dup szgi93l",
+    "3. fill \"E-mail\" = dup-szgi93l@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup lhu3aky",
-    "6. fill \"E-mail\" = dup2-lhu3aky@example.com",
+    "5. fill \"Full name\" = M52 Dup szgi93l",
+    "6. fill \"E-mail\" = dup2-szgi93l@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Contacts",
-    "10. see text \"lhu3aky\"",
-    "11. click \"Keep first @ lhu3aky\"",
-    "12. click \"Merge\"",
-    "13. backend readback GET /api/v1/dedupe/merges contains \"1817a91b-cec0-412f-b920-85a7119a84dc\"",
-    "14. API GET /api/v1/crm-contacts?q=M52%20Dup%20lhu3aky&limit=50 -> 200 contains \"M52 Dup lhu3aky\""
+    "10. see text \"szgi93l\"",
+    "11. click \"Keep first @ szgi93l\"",
+    "12. fill \"Reason\" = M52 merge szgi93l",
+    "13. click \"Merge\"",
+    "14. backend readback GET /api/v1/dedupe/merges contains \"cafccdca-a295-4ed9-910c-f47d07c36516\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20szgi93l&limit=50 -> 200 contains \"M52 Dup szgi93l\"",
+    "16. click \"Undo @ M52 merge szgi93l\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20szgi93l&limit=50 -> 200"
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
-    "200 POST /api/v1/dedupe/merge"
+    "200 POST /api/v1/dedupe/merge",
+    "200 POST /api/v1/dedupe/merges/cafccdca-a295-4ed9-910c-f47d07c36516/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "1817a91b-cec0-412f-b920-85a7119a84dc",
-    "bytes": 25761
+    "contains": "cafccdca-a295-4ed9-910c-f47d07c36516",
+    "bytes": 27710
    },
    "shots": {
     "before": "shots/CRM-3/desktop-en-before.jpg",
@@ -1008,35 +1216,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 7871,
+   "ms": 7151,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup lp0bimp",
-    "3. fill \"E-mail\" = dup-lp0bimp@example.com",
+    "2. fill \"Full name\" = M52 Dup t4u1n1h",
+    "3. fill \"E-mail\" = dup-t4u1n1h@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup lp0bimp",
-    "6. fill \"E-mail\" = dup2-lp0bimp@example.com",
+    "5. fill \"Full name\" = M52 Dup t4u1n1h",
+    "6. fill \"E-mail\" = dup2-t4u1n1h@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Wawasiliani",
-    "10. see text \"lp0bimp\"",
-    "11. click \"Keep first @ lp0bimp\"",
-    "12. click \"Merge\"",
-    "13. backend readback GET /api/v1/dedupe/merges contains \"2c258e9d-9f03-40d0-aba6-b9a01c81bc53\"",
-    "14. API GET /api/v1/crm-contacts?q=M52%20Dup%20lp0bimp&limit=50 -> 200 contains \"M52 Dup lp0bimp\""
+    "10. see text \"t4u1n1h\"",
+    "11. click \"Keep first @ t4u1n1h\"",
+    "12. fill \"Reason\" = M52 merge t4u1n1h",
+    "13. click \"Merge\"",
+    "14. backend readback GET /api/v1/dedupe/merges contains \"3902cf77-2d55-495f-a837-f0d440b062af\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20t4u1n1h&limit=50 -> 200 contains \"M52 Dup t4u1n1h\"",
+    "16. click \"Undo @ M52 merge t4u1n1h\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20t4u1n1h&limit=50 -> 200"
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
-    "200 POST /api/v1/dedupe/merge"
+    "200 POST /api/v1/dedupe/merge",
+    "200 POST /api/v1/dedupe/merges/3902cf77-2d55-495f-a837-f0d440b062af/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "2c258e9d-9f03-40d0-aba6-b9a01c81bc53",
-    "bytes": 26083
+    "contains": "3902cf77-2d55-495f-a837-f0d440b062af",
+    "bytes": 29440
    },
    "shots": {
     "before": "shots/CRM-3/desktop-sw-before.jpg",
@@ -1220,35 +1432,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 7309,
+   "ms": 7670,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup lwewtoa",
-    "3. fill \"E-mail\" = dup-lwewtoa@example.com",
+    "2. fill \"Full name\" = M52 Dup t3ihsb5",
+    "3. fill \"E-mail\" = dup-t3ihsb5@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup lwewtoa",
-    "6. fill \"E-mail\" = dup2-lwewtoa@example.com",
+    "5. fill \"Full name\" = M52 Dup t3ihsb5",
+    "6. fill \"E-mail\" = dup2-t3ihsb5@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Kişiler",
-    "10. see text \"lwewtoa\"",
-    "11. click \"Keep first @ lwewtoa\"",
-    "12. click \"Merge\"",
-    "13. backend readback GET /api/v1/dedupe/merges contains \"17ce418a-2eef-45cc-b978-f05c5911eab6\"",
-    "14. API GET /api/v1/crm-contacts?q=M52%20Dup%20lwewtoa&limit=50 -> 200 contains \"M52 Dup lwewtoa\""
+    "10. see text \"t3ihsb5\"",
+    "11. click \"Keep first @ t3ihsb5\"",
+    "12. fill \"Reason\" = M52 merge t3ihsb5",
+    "13. click \"Merge\"",
+    "14. backend readback GET /api/v1/dedupe/merges contains \"6872245d-c23a-43d0-a114-3c33c87a63c4\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20t3ihsb5&limit=50 -> 200 contains \"M52 Dup t3ihsb5\"",
+    "16. click \"Undo @ M52 merge t3ihsb5\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20t3ihsb5&limit=50 -> 200"
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
-    "200 POST /api/v1/dedupe/merge"
+    "200 POST /api/v1/dedupe/merge",
+    "200 POST /api/v1/dedupe/merges/6872245d-c23a-43d0-a114-3c33c87a63c4/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "17ce418a-2eef-45cc-b978-f05c5911eab6",
-    "bytes": 26405
+    "contains": "6872245d-c23a-43d0-a114-3c33c87a63c4",
+    "bytes": 29094
    },
    "shots": {
     "before": "shots/CRM-3/desktop-tr-before.jpg",
@@ -1432,35 +1648,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 9573,
+   "ms": 6630,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup m428x3r",
-    "3. fill \"E-mail\" = dup-m428x3r@example.com",
+    "2. fill \"Full name\" = M52 Dup sznnwmt",
+    "3. fill \"E-mail\" = dup-sznnwmt@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup m428x3r",
-    "6. fill \"E-mail\" = dup2-m428x3r@example.com",
+    "5. fill \"Full name\" = M52 Dup sznnwmt",
+    "6. fill \"E-mail\" = dup2-sznnwmt@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Contacts",
-    "10. see text \"m428x3r\"",
-    "11. click \"Keep first @ m428x3r\"",
-    "12. click \"Merge\"",
-    "13. backend readback GET /api/v1/dedupe/merges contains \"54e621c1-83db-4064-ab59-379c95d793dc\"",
-    "14. API GET /api/v1/crm-contacts?q=M52%20Dup%20m428x3r&limit=50 -> 200 contains \"M52 Dup m428x3r\""
+    "10. see text \"sznnwmt\"",
+    "11. click \"Keep first @ sznnwmt\"",
+    "12. fill \"Reason\" = M52 merge sznnwmt",
+    "13. click \"Merge\"",
+    "14. backend readback GET /api/v1/dedupe/merges contains \"c1d727cd-8976-4956-a1bc-28815e14a586\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20sznnwmt&limit=50 -> 200 contains \"M52 Dup sznnwmt\"",
+    "16. click \"Undo @ M52 merge sznnwmt\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20sznnwmt&limit=50 -> 200"
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
-    "200 POST /api/v1/dedupe/merge"
+    "200 POST /api/v1/dedupe/merge",
+    "200 POST /api/v1/dedupe/merges/c1d727cd-8976-4956-a1bc-28815e14a586/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "54e621c1-83db-4064-ab59-379c95d793dc",
-    "bytes": 26727
+    "contains": "c1d727cd-8976-4956-a1bc-28815e14a586",
+    "bytes": 28056
    },
    "shots": {
     "before": "shots/CRM-3/mobile-en-before.jpg",
@@ -1644,35 +1864,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 5476,
+   "ms": 6655,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup mav1myl",
-    "3. fill \"E-mail\" = dup-mav1myl@example.com",
+    "2. fill \"Full name\" = M52 Dup szuqxen",
+    "3. fill \"E-mail\" = dup-szuqxen@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup mav1myl",
-    "6. fill \"E-mail\" = dup2-mav1myl@example.com",
+    "5. fill \"Full name\" = M52 Dup szuqxen",
+    "6. fill \"E-mail\" = dup2-szuqxen@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Wawasiliani",
-    "10. see text \"mav1myl\"",
-    "11. click \"Keep first @ mav1myl\"",
-    "12. click \"Merge\"",
-    "13. backend readback GET /api/v1/dedupe/merges contains \"2cdedfe9-887b-482b-8668-347a64b55a57\"",
-    "14. API GET /api/v1/crm-contacts?q=M52%20Dup%20mav1myl&limit=50 -> 200 contains \"M52 Dup mav1myl\""
+    "10. see text \"szuqxen\"",
+    "11. click \"Keep first @ szuqxen\"",
+    "12. fill \"Reason\" = M52 merge szuqxen",
+    "13. click \"Merge\"",
+    "14. backend readback GET /api/v1/dedupe/merges contains \"581c3494-e080-4155-8975-b65a13bf9c1e\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20szuqxen&limit=50 -> 200 contains \"M52 Dup szuqxen\"",
+    "16. click \"Undo @ M52 merge szuqxen\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20szuqxen&limit=50 -> 200"
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
-    "200 POST /api/v1/dedupe/merge"
+    "200 POST /api/v1/dedupe/merge",
+    "200 POST /api/v1/dedupe/merges/581c3494-e080-4155-8975-b65a13bf9c1e/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "2cdedfe9-887b-482b-8668-347a64b55a57",
-    "bytes": 27049
+    "contains": "581c3494-e080-4155-8975-b65a13bf9c1e",
+    "bytes": 28402
    },
    "shots": {
     "before": "shots/CRM-3/mobile-sw-before.jpg",
@@ -1856,35 +2080,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 5501,
+   "ms": 7141,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup mgqvs23",
-    "3. fill \"E-mail\" = dup-mgqvs23@example.com",
+    "2. fill \"Full name\" = M52 Dup t01ss6w",
+    "3. fill \"E-mail\" = dup-t01ss6w@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup mgqvs23",
-    "6. fill \"E-mail\" = dup2-mgqvs23@example.com",
+    "5. fill \"Full name\" = M52 Dup t01ss6w",
+    "6. fill \"E-mail\" = dup2-t01ss6w@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Kişiler",
-    "10. see text \"mgqvs23\"",
-    "11. click \"Keep first @ mgqvs23\"",
-    "12. click \"Merge\"",
-    "13. backend readback GET /api/v1/dedupe/merges contains \"2facff98-2826-4169-b76a-82c08acb361f\"",
-    "14. API GET /api/v1/crm-contacts?q=M52%20Dup%20mgqvs23&limit=50 -> 200 contains \"M52 Dup mgqvs23\""
+    "10. see text \"t01ss6w\"",
+    "11. click \"Keep first @ t01ss6w\"",
+    "12. fill \"Reason\" = M52 merge t01ss6w",
+    "13. click \"Merge\"",
+    "14. backend readback GET /api/v1/dedupe/merges contains \"1bbfb393-c9b0-4211-91a9-363800e72874\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20t01ss6w&limit=50 -> 200 contains \"M52 Dup t01ss6w\"",
+    "16. click \"Undo @ M52 merge t01ss6w\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20t01ss6w&limit=50 -> 200"
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
-    "200 POST /api/v1/dedupe/merge"
+    "200 POST /api/v1/dedupe/merge",
+    "200 POST /api/v1/dedupe/merges/1bbfb393-c9b0-4211-91a9-363800e72874/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "2facff98-2826-4169-b76a-82c08acb361f",
-    "bytes": 27371
+    "contains": "1bbfb393-c9b0-4211-91a9-363800e72874",
+    "bytes": 28748
    },
    "shots": {
     "before": "shots/CRM-3/mobile-tr-before.jpg",
@@ -2201,6 +2429,168 @@
    "shots": {
     "before": "shots/VO-IN_sales_manager/mobile-tr-before.jpg",
     "after": "shots/VO-IN_sales_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6r|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "ms": 2183,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t0xa5rz denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU",
+    "4. click \"Save profile\"",
+    "5. API GET /api/v1/prospecting-agent/icps -> 200"
+   ],
+   "xhr": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "whitelisted_4xx": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-6r/desktop-en-before.jpg",
+    "after": "shots/CRM-6r/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6r|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "ms": 2553,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t10dnbo denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU",
+    "4. click \"Save profile\"",
+    "5. API GET /api/v1/prospecting-agent/icps -> 200"
+   ],
+   "xhr": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "whitelisted_4xx": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-6r/desktop-sw-before.jpg",
+    "after": "shots/CRM-6r/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6r|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "ms": 2447,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t13ubnm denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU",
+    "4. click \"Save profile\"",
+    "5. API GET /api/v1/prospecting-agent/icps -> 200"
+   ],
+   "xhr": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "whitelisted_4xx": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-6r/desktop-tr-before.jpg",
+    "after": "shots/CRM-6r/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6r|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "ms": 2241,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t1762il denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU",
+    "4. click \"Save profile\"",
+    "5. API GET /api/v1/prospecting-agent/icps -> 200"
+   ],
+   "xhr": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "whitelisted_4xx": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-6r/mobile-en-before.jpg",
+    "after": "shots/CRM-6r/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6r|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "ms": 2367,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t1adka8 denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU",
+    "4. click \"Save profile\"",
+    "5. API GET /api/v1/prospecting-agent/icps -> 200"
+   ],
+   "xhr": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "whitelisted_4xx": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-6r/mobile-sw-before.jpg",
+    "after": "shots/CRM-6r/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CRM-6r|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "ms": 2422,
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 t1dn1lm denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU",
+    "4. click \"Save profile\"",
+    "5. API GET /api/v1/prospecting-agent/icps -> 200"
+   ],
+   "xhr": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "whitelisted_4xx": [
+    "403 POST /api/v1/prospecting-agent/icps"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CRM-6r/mobile-tr-before.jpg",
+    "after": "shots/CRM-6r/mobile-tr-after.jpg"
    },
    "notes": []
   },

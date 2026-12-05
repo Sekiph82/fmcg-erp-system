@@ -1,0 +1,19 @@
+{"flow":"CRM-3|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-3|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-3|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-6n|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-6n|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-6n|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-6n|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-6n|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-6n|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-6r|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-6r|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-6r|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-6r|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-6r|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-6r|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-3|desktop.sw","status":"PASS","reason":""}
+TOTAL {"PASS":786,"BLOCKED":6}

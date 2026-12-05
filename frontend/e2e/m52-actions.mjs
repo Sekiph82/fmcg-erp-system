@@ -520,9 +520,11 @@ flow("CRM-5", "crm", "Bulk edit: temperature and sales team set on all listed le
 flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
   ["goto", "/dashboard/crm/contacts"], ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
   ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup2-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
-  ["goto", "/dashboard/crm/duplicates"], ["select", "Record type", "Contacts"], ["expectText", "{u}", 45000], ["clickRow", "{u}", "Keep first"], ["submit", "Merge", { expect: "POST /api/v1/dedupe/merge" }],
+  ["goto", "/dashboard/crm/duplicates"], ["select", "Record type", "Contacts"], ["expectText", "{u}", 45000], ["clickRow", "{u}", "Keep first"], ["fill", "Reason", "M52 merge {u}"], ["submit", "Merge", { expect: "POST /api/v1/dedupe/merge" }],
   ["readback", { url: "/api/v1/dedupe/merges", contains: "$id" }],   // the merge log holds THIS merge_id
   ["api", "GET", "/api/v1/crm-contacts?q=M52%20Dup%20{u}&limit=50", { contains: "M52 Dup {u}", count: 1, countOf: "M52 Dup {u}" }],   // two contacts went in, one is left
+  ["clickRow", "M52 merge {u}", "Undo", { expect: "POST /api/v1/dedupe/merges/.*/undo" }],   // the history row carries this merge's reason
+  ["api", "GET", "/api/v1/crm-contacts?q=M52%20Dup%20{u}&limit=50", { count: 2, countOf: "M52 Dup {u}" }],   // undo brings the merged contact back
 ]);
 
 // 4.2 Sales / communication
@@ -634,6 +636,17 @@ flow("CRM-6", "crm", "Prospecting agent: save an ideal-customer profile and run 
   ["submit", "Save profile", { expect: "POST /api/v1/prospecting-agent/icps" }], ["readback"], ["expectText", "Target profile saved."], ["select", "Choose a profile", "M52 {u} POVU duka profile"],
   ["act", "Run agent", { expect: "POST /api/v1/prospecting-agent/runs" }], ["expectText", "POVU Demo Duka"], ["readback", { contains: "POVU Demo Duka" }],
 ], { persona: "cmo" });
+flow("CRM-6n", "crm", "Prospecting agent: a profile that matches nobody returns an empty run with guidance", [
+  ["goto", "/dashboard/crm/prospecting"], ["fill", "Name", "M52 {u} no-match profile"], ["fill", "Keywords, comma separated", "zz{u}nomatch"],
+  ["submit", "Save profile", { expect: "POST /api/v1/prospecting-agent/icps" }], ["readback"], ["select", "Choose a profile", "M52 {u} no-match profile"],
+  ["act", "Run agent", { expect: "POST /api/v1/prospecting-agent/runs" }], ["expectText", "No candidates matched this profile in the CRM"],
+  ["readback", { contains: "\"candidates\":[]" }],
+], { persona: "cmo" });
+flow("CRM-6r", "crm", "Prospecting agent: a CRM reader without edit rights is refused saving a profile", [
+  ["goto", "/dashboard/crm/prospecting"], ["fill", "Name", "M52 {u} denied profile"], ["fill", "Keywords, comma separated", "POVU"],
+  ["submit", "Save profile", { expect: "POST /api/v1/prospecting-agent/icps", allowStatus: [403] }],
+  ["api", "GET", "/api/v1/prospecting-agent/icps", { absent: "M52 {u} denied profile" }],
+], { persona: "sales_order_desk", allow: ["^403 POST /api/v1/prospecting-agent/icps"] });
 ns("AI-6", "ai", "Receipt OCR on a local fixture", "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.");
 
 // 4.11 CPQ / finance
@@ -857,12 +870,13 @@ flow("LM-3", "loc", "PWA manifest, service worker (no API caching), camera permi
 // 4.20 Security
 flow("SE-1", "sec", "SAML sign-in against the simulator IdP (public flow)", [["flowResult", "saml_sso_login"]]);
 
-// authentication pages for --a11y only (axe; the other modes skip them): login, 2FA challenge, 2FA enrolment, forced/own password change, security monitor
+// authentication and public pages for --a11y only (axe; the other modes skip them): login, 2FA challenge, 2FA enrolment, forced/own password change, security monitor, public chat
 flow("SE-A1", "sec", "Login page (signed out)", [["authPage", "login"]]);
 flow("SE-A2", "sec", "2FA challenge page after the password step", [["authPage", "challenge"]]);
 flow("SE-A3", "sec", "2FA enrolment page (signed in)", [["authPage", "/auth/2fa/enroll"]]);
 flow("SE-A4", "sec", "Change password page (signed in)", [["authPage", "/auth/change-password"]]);
 flow("SE-A5", "sec", "Security administration tab (signed in)", [["authPage", "/dashboard/security"]]);
+flow("SV-A1", "svc", "Public website chat widget (signed out)", [["authPage", "public:/chat"]]);
 
 export const FLOWS = F;
 
@@ -1071,7 +1085,7 @@ async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg) {
       own = await browser.newContext({ viewport: VPA[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
       await own.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
       p2 = await own.newPage(); p2.setDefaultTimeout(20000);
-      await p2.goto(env.BASE + "/login", { waitUntil: "load", timeout: 60000 }); await env.settle(p2);
+      await p2.goto(env.BASE + (what.startsWith("public:") ? what.slice(7) : "/login"), { waitUntil: "load", timeout: 60000 }); await env.settle(p2);   // "public:/path": a signed-out public page
       if (what === "challenge") {
         await p2.getByTestId("login-username").fill("m52_owner"); await p2.getByTestId("login-password").fill(process.env.M52_PERSONA_PASSWORD || "");
         await p2.getByTestId("login-submit").click(); await p2.waitForURL(/\/auth\/2fa/, { timeout: 60000 }); await env.settle(p2);

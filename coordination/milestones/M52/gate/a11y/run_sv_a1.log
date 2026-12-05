@@ -1,0 +1,7 @@
+{"a11y":"SV-A1|desktop.en","status":"PASS"}
+{"a11y":"SV-A1|mobile.en","status":"PASS"}
+{"a11y":"SV-A1|mobile.sw","status":"PASS"}
+{"a11y":"SV-A1|mobile.tr","status":"PASS"}
+{"a11y":"SV-A1|desktop.tr","status":"PASS"}
+{"a11y":"SV-A1|desktop.sw","status":"PASS"}
+TOTAL {"PASS":264,"BLOCKED":30}
