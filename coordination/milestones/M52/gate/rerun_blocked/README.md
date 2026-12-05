@@ -179,3 +179,18 @@ Remaining 128 by reason:
   `quality.approve` on substitutes 1 (disabled until a reason is typed and a substitute is in review); `campaigns.approve` 1 (needs a campaign in a state that shows Approve);
   supplier `quality.view|quality.view_all` section 6 (needs a supplier record with quality data).
 - Real driver gaps that are a small ROW_OPEN entry: none found; each remaining group needs seed data or a provider simulator, not a click path.
+
+## Step 3i (e-sign and seed-state cells), 2026-12-05
+
+Cause found by opening the screens: the quote e-sign panel was on screen but its Send button was disabled (no provider ready, no provider ticked, no signer), and no open envelope existed for Cancel.
+Seed (`backend/scripts/seed_personas.py`, step `g32_esign`, idempotent): simulated DocuSign config (local host 127.0.0.1:9450, synthetic key and secrets, nothing is ever sent), SENT quotation
+M52-Q-0003 with one POVU line, and one open SENT envelope `m52-sim-envelope-1` for it. Driver (`persona-matrix.mjs`, ROW_OPEN `check` and `fills`, run after the clicks): quotes `esign.request` ticks the
+provider radio and types a signer on M52-Q-0001; quotes `esign.cancel` opens M52-Q-0003 and types the cancel reason; documents `esign.cancel` types the reason (its input sat beyond the 12 inputs of the generic fill);
+supplier `quality.view|quality.view_all` first clicks the row's CAPA button; `campaigns.approve` cleared in the retry.
+Runs: `run_28_esign_seed.log` (ALLOW personas, PASS 23, BLOCKED 37, ACTION_VISIBLE_ONLY 17) and `run_29_deny_retry.log` (second pass once ALLOW sightings were recorded, PASS 1, BLOCKED 84).
+`audit_step3i.log`: PASS 66288, BLOCKED 84, ACTION_VISIBLE_ONLY 144, FAIL 0, without result 0 (before: PASS 66262, BLOCKED 128, ACTION_VISIBLE_ONLY 126). Documents e-sign cancel is ACTION_VISIBLE_ONLY (destructive label, not clicked).
+
+Remaining 84 by reason:
+- By design, the control is not on that screen: quotes `esign.admin` 12 (ProviderConfig lives on Documents > E-sign, where `esign.admin` PASSES), documents `esign.request` 18 (the Providers tab lists envelopes and has no send form; send is in the quote Share dialog, where it PASSES).
+- By design, as in step 3h: `inventory.delete` 18, maintenance create 6 and review_prediction 6 (nested guard), `/portal` 6 and `/kb/members` 6 (portal session), van_stock P03 6 (flow not scripted).
+- Open, not investigated: supplier `quality.view|quality.view_all` 6, all S.read_only_auditor (every other persona passes); the CAPA section is not shown to the auditor on the suppliers screen.

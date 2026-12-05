@@ -747,6 +747,25 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         conv = await ensure(db, M["CRMConversation"], {"source_ref": "m52-wa-0001"}, {"channel": "WHATSAPP", "status": "OPEN", "subject": "M52 duka asks for POVU price list"} )
         conv.status = "OPEN"
 
+    async def g32_esign():   # simulated DocuSign config (no live host, no real key) and one open envelope on a SENT quotation, so request and cancel controls show
+        from app.services import esign_provider_service as esp
+        from app.models.m48_esign import ESignEnvelope
+        from datetime import timedelta as _td2
+        await db.execute(text("SELECT set_config('app.company_id', :c, true)"), {"c": str(_PERSONA_COMPANY)})
+        class _Seed:
+            username = "m52-seed"
+        await esp.save_config(db, "DOCUSIGN", {"integration_key": "m52-sim-key", "user_id": "00000000-0000-4000-8000-0000000052e1", "auth_base": "http://127.0.0.1:9450"},
+                              {"private_key_pem": "-----BEGIN PRIVATE KEY-----\nM52SYNTHETIC\n-----END PRIVATE KEY-----", "connect_hmac_key": "m52-synthetic-hmac"}, None, _Seed)
+        q = await ensure(db, M["Quotation"], {"quote_no": "M52-Q-0003"}, {"customer_id": fx["shops"][0].id, "quote_date": today})
+        await ensure(db, M["QuotationLine"], {"quote_id": q.id, "line_no": 1}, {"description": "POVU lemon dish soap 750 ml", "qty": Decimal("6"), "unit_price": Decimal("280"), "line_total": Decimal("1680")})
+        q.status, q.total_amount, q.tax_amount, q.grand_total, q.valid_until = M["Quotation"].status.type.enum_class.SENT, Decimal("1680"), Decimal("0"), Decimal("1680"), today + _td2(days=30)
+        pdf = esp._pdf(["M52-Q-0003 v1", "POVU lemon dish soap 750 ml x 6 (synthetic)"])
+        now2 = datetime.now(timezone.utc)
+        await ensure(db, ESignEnvelope, {"idempotency_key": "m52-seed-envelope-1"}, {"provider": "DOCUSIGN", "mode": "SIMULATED", "source_type": "QUOTATION", "source_id": q.id, "source_ref": "M52-Q-0003 v1",
+                     "source_fingerprint": esp._sha(b"m52-q-0003"), "snapshot_pdf": pdf, "snapshot_sha256": esp._sha(pdf), "signer_name": "Mama Njeri", "signer_email": "signer@povu-demo.example.com",
+                     "expire_days": 30, "status": "SENT", "provider_ref": "m52-sim-envelope-1", "provider_status": "sent", "timeline": [{"at": now2.isoformat(), "status": "SENT", "via": "seed", "note": "synthetic open envelope"}],
+                     "provider_certified": False})
+
     async def g31_stock():   # a stock row in the main warehouse, and scope rows that allow adjust and transfer there (delete stays off: flow VO-MV@warehouse_operator proves that refusal)
         prod = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
         await ensure(db, M["Stock"], {"warehouse_id": fx["warehouse"].id, "product_id": prod.id} if "product_id" in M["Stock"].__table__.columns else {"warehouse_id": fx["warehouse"].id}, {})
@@ -760,7 +779,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
                      ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media),
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
-                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports)):
+                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign)):
         await step(name, fn)
     return ids, tokens, report
 

@@ -607,9 +607,11 @@ const ROW_OPEN = {
   "nav:quality::quality.view|quality.view_all|quality.gate_configure": { url: "/dashboard/quality?tab=gates" },
   "nav:quality::quality.view_all|quality.gate_configure": { url: "/dashboard/quality?tab=gates" },
   "nav:quality::quality.gate_configure": { url: "/dashboard/quality?tab=gates" },
-  "nav:sales#quotes::esign.view": { rowClick: ["M52-Q-0001", "Share"] }, "nav:sales#quotes::esign.request": { rowClick: ["M52-Q-0001", "Share"] },
-  "nav:sales#quotes::esign.cancel": { rowClick: ["M52-Q-0001", "Share"] },
-  "nav:documents#esign::esign.request": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.cancel": { clicks: ["DocuSign / Adobe Sign"] },
+  "nav:sales#quotes::esign.view": { rowClick: ["M52-Q-0001", "Share"] }, 
+  // request: M52-Q-0001 has no open envelope: pick the simulated provider and type a signer (nothing is sent: writes are aborted); cancel: M52-Q-0003 carries the seeded open envelope
+  "nav:sales#quotes::esign.request": { rowClick: ["M52-Q-0001", "Share"], check: ['input[name^="prov-"]'], fills: [["Signer name", "M52 Signer"], ["Signer e-mail", "signer@example.com"]] },
+  "nav:sales#quotes::esign.cancel": { rowClick: ["M52-Q-0003", "Share"], fills: [["Cancel reason", "M52 synthetic reason"]] },
+  "nav:documents#esign::esign.request": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.cancel": { clicks: ["DocuSign / Adobe Sign"], fills: [["Cancel reason", "M52 synthetic reason"]] },
   "nav:documents#esign::esign.view": { clicks: ["DocuSign / Adobe Sign"] }, "nav:documents#esign::esign.admin": { clicks: ["DocuSign / Adobe Sign"] },
   "nav:utility-management#iot::iot.ingest": { clicks: ["Ingest Data"] }, "nav:utility-management#iot::iot.configure": { clicks: ["+ Threshold"] },
   "page:/dashboard/quality/packaging-specs::quality.create": { clicks: ["M52-MAT-SLES"] }, "page:/dashboard/quality/packaging-specs::quality.approve": { clicks: ["M52-MAT-SLES"] },
@@ -617,6 +619,7 @@ const ROW_OPEN = {
   "nav:logistics#arrivals::logistics.view": { pickFirst: "#arrival-shipment-selector", clicks: ["Local Costs & Payments"] },
   "nav:logistics#arrivals::logistics.create": { pickFirst: "#arrival-shipment-selector", clicks: ["Customs Clearance (KRA)"] },
   "nav:logistics#shipments::logistics.create": { clicks: ["View POs & containers"] },
+  "nav:procurement#suppliers::quality.view|quality.view_all": { clicks: ["CAPA"] },   // the CAPA history section lives in the dialog opened by the row's CAPA button
   "nav:maintenance#predictive::maintenance.create": { select: ["REVIEWED"] }, "nav:maintenance#predictive::maintenance.review_prediction": { select: ["REVIEWED"] },
 };
 async function openRow(page, rowId, locale) {   // reads only: writes are aborted while the opening clicks run
@@ -628,6 +631,8 @@ async function openRow(page, rowId, locale) {   // reads only: writes are aborte
     if (o.pickFirst) { const sel = page.locator(o.pickFirst).first(); await sel.waitFor({ timeout: 15000 }).catch(() => {}); const v = await sel.evaluate((e) => [...e.options].find((x) => x.value && !x.disabled)?.value || "").catch(() => ""); if (v) await sel.selectOption(v).catch(() => {}); await sleep(900); }
     if (o.rowClick) { const row = page.locator("main tr, main li, main [role=row]").filter({ hasText: o.rowClick[0] }).first(); await row.locator("button, a").filter({ hasText: tr(locale, o.rowClick[1]) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
     for (const l of o.clicks || []) { await page.locator("main button, main [role=tab], main a").filter({ hasText: tr(locale, l) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
+    for (const sel of o.check || []) { await page.locator(sel).first().check({ timeout: 5000 }).catch(() => {}); await sleep(300); }
+    for (const [lab, val] of o.fills || []) { await page.getByLabel(tr(locale, lab)).first().fill(val, { timeout: 5000 }).catch(() => {}); await sleep(200); }
   } finally { await page.unroute(`${API}/**`, guard).catch(() => {}); }
 }
 
