@@ -143,7 +143,13 @@ async def _pos_holds(db) -> None:
     await release_expired_holds(db)
 
 
-JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds]
+async def _social_dm(db) -> None:
+    """M56.S04.T001: due comment-to-DM replies (requeued ones after their backoff)."""
+    from app.services import social_automation_service as sas
+    await sas.process_due(db)
+
+
+JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm]
 
 
 async def tick() -> None:

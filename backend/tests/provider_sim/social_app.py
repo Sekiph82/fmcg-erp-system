@@ -325,6 +325,31 @@ def create_social_app() -> FastAPI:
             lose_answer()
         return {"id": c["published"]}
 
+    # ── M56.S04.T001 Instagram private reply to a comment: POST /{ig-id}/messages {recipient: {comment_id}} ──
+    # One reply per comment (Meta refuses a second). Faults under "dm": auth → 190, rate → 4, perm → 10, 500, timeout.
+    @app.post("/meta/{ver}/{node}/messages")
+    async def ig_private_reply(ver: str, node: str, request: Request, authorization: Optional[str] = Header(None)):
+        err, f = page_gate(authorization, "dm")
+        if err:
+            return err
+        if f == "rate":
+            return meta_err(4, 400, "(#4) Application request limit reached")
+        if f == "perm":
+            return meta_err(10, 403, "(#10) Requires instagram_business_manage_messages permission")
+        body = await request.json()
+        cid = (body.get("recipient") or {}).get("comment_id")
+        text = (body.get("message") or {}).get("text") or ""
+        if not cid or not text or len(text) > 1000:
+            return meta_err(100, 400, "Invalid parameter")
+        replied = st.setdefault("ig_replied", {})
+        if cid in replied:
+            return meta_err(10900, 400, "Activity already replied to")
+        st["calls"].append({"provider": "instagram-dm", "node": node, "json": body})
+        replied[cid] = f"m_ig_{len(st['calls'])}"
+        if f == "timeout":
+            lose_answer()
+        return {"recipient_id": f"igsid-{cid}", "message_id": replied[cid]}
+
     # ── LinkedIn legacy text post (M48) is served by the M49 module together with Images / Videos / lifecycle ──
     m49.register(app, st, ctx=dict(fault=fault, lose_answer=lose_answer, meta_err=meta_err, page_gate=page_gate, tt_err=tt_err,
                                    tt_ok=tt_ok, tt_gate=tt_gate, run=run))

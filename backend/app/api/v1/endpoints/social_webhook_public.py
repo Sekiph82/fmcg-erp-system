@@ -43,5 +43,7 @@ async def receive(request: Request, db: AsyncSession = Depends(get_db)):
         return {"result": "replay", "stored": 0, "ignored": 0, "messages": 0}
     res = await ss.ingest_meta(db, payload)
     res["messages"] = (await ms.ingest_meta(db, payload))["stored"]   # Messenger / Instagram DMs (M44.S01.T013)
+    from app.services import social_automation_service as sas
+    res["dm_queued"] = await sas.on_meta(db, payload)               # M56.S04.T001 comment-to-DM automations
     await db.commit()
     return res

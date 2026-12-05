@@ -75,6 +75,7 @@ exact version, adds it to the SBOM outputs above and keeps the upstream licence 
 | Uptime Kuma 2 image (`louislam/uptime-kuma`) | MIT | M56.S05.T001 monitoring sidecar | upstream image pinned by digest, no code copied | not installed yet |
 | Noto Sans fonts (`@expo-google-fonts/noto-sans` 0.4.2, Regular + Bold TTF) | OFL-1.1 (package MIT AND OFL-1.1) | M56.S01.T001 PDF glyphs (Turkish/Swahili) | npm package, pinned | installed (sidecar only) |
 | `pdfjs-dist` 4.10.38, `@napi-rs/canvas` 0.1.80, `jsqr` 1.4.0 | Apache-2.0, MIT, Apache-2.0 | M56.S01.T001 sidecar tests only (read PDF text, decode the QR) | devDependencies, not in the image (`npm ci --omit=dev`) | installed (dev) |
+| CampaignCue (instagram-comment-to-dm, Copyright (c) 2026 Anish Raj) | MIT | M56.S04.T001 comment-to-DM (`services/social_automation_service.py`, `tests/test_m56_social_dm_matcher.py`) | keyword matcher, private-reply error map, DM worker state machine, Lua rate limiter and merge tags ported to Python; MIT notice kept in the module docstring; no package installed | ported |
 
 Sidecars are called only through `core/provider_http.internal_client()` (allow-list, service token, private-IP pinning; see
 `docs/INTEGRATION_HARNESS.md`). opensourcepos, missed-call-textback and auto-reply-calls contribute behaviours/ideas only (clean-room); no code or

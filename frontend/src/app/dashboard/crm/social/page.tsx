@@ -5,8 +5,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
 import { enumLabel } from "@/lib/enum-labels";
+import { DMAutomations } from "@/components/social/DMAutomations";
 
-interface Channel { id: string; network: string; name: string; external_id: string; time_zone: string; listen_enabled: boolean; publishing: string; mode: string; tiktok_audited?: boolean; options: Record<string, string | boolean> }
+interface Channel { id: string; network: string; name: string; external_id: string; time_zone: string; listen_enabled: boolean; publishing: string; mode: string; tiktok_audited?: boolean; dm_reauth_required?: boolean; options: Record<string, string | boolean> }
 interface Post { id: string; channel_id: string; network: string; channel: string; text: string; media: { url: string; kind: string; alt_text?: string; thumbnail_url?: string }[]; format: string | null; flow_phase: string | null;
   link: string | null; campaign_tag: string | null; scheduled_at: string | null; time_zone: string; status: string; version: number;
   approved: boolean; approved_by: string | null; error: string | null; route: string; problems: string[]; conflicts: string[];
@@ -166,7 +167,7 @@ function CapabilityTable({ caps }: { caps: Cap[] }) {
 }
 
 export default function SocialPage() {
-  const [tab, setTab] = useState<"calendar" | "inbox" | "channels" | "capabilities">("calendar");
+  const [tab, setTab] = useState<"calendar" | "inbox" | "automations" | "channels" | "capabilities">("calendar");
   const [channels, setChannels] = useState<Channel[]>([]);
   const [caps, setCaps] = useState<Cap[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
@@ -210,10 +211,11 @@ export default function SocialPage() {
   return (
     <div className="p-4 space-y-3 text-sm">
       <div className="flex flex-wrap gap-2 items-center"><h2 className="text-lg font-semibold mr-2">{tx("Social")}</h2>
-        {(["calendar", "inbox", "channels", "capabilities"] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={`text-xs px-2 py-1 rounded border ${tab === t ? "bg-indigo-600 text-white" : "bg-white"}`}>{t === "inbox" ? tx("Listening inbox") : t === "capabilities" ? tx("What each network allows") : t[0].toUpperCase() + t.slice(1)}</button>)}</div>
+        {(["calendar", "inbox", "automations", "channels", "capabilities"] as const).map((t) => <button key={t} onClick={() => setTab(t)} className={`text-xs px-2 py-1 rounded border ${tab === t ? "bg-indigo-600 text-white" : "bg-white"}`}>{t === "inbox" ? tx("Listening inbox") : t === "capabilities" ? tx("What each network allows") : t === "automations" ? tx("Comment-to-DM") : t[0].toUpperCase() + t.slice(1)}</button>)}</div>
       {msg && <p role="status" className="text-xs border rounded p-2 bg-gray-50">{msg}</p>}
 
       {tab === "capabilities" && <CapabilityTable caps={caps} />}
+      {tab === "automations" && <DMAutomations channels={channels} />}
 
       {tab === "channels" && <section className="border rounded p-3 bg-white space-y-2">
         <p className="text-xs text-gray-500">{tx("Publishing runs by API on Facebook, Instagram, LinkedIn, TikTok, YouTube and X only when the owner has enabled it and the token is set; everything else is exported and posted by hand. Listening stores comments only for channels you opt in, read through each network's official API (no scraping).")}</p>

@@ -62,13 +62,14 @@ class ChannelIn(BaseModel):
         return {k: (x if isinstance(x, bool) else str(x)[:64]) for k, x in v.items()}
 
 
-CHANNEL_OPTS = {"x_tier", "ig_login", "app_id", "youtube_project_verified"}
+CHANNEL_OPTS = {"x_tier", "ig_login", "app_id", "youtube_project_verified", "dm_hourly_cap"}
 
 
 def _ch(c: SocialChannel) -> dict:
     return {"id": str(c.id), "network": c.network, "external_id": c.external_id, "name": c.name, "time_zone": c.time_zone,
             "listen_enabled": c.listen_enabled, "publishing": ss.publish_route(c.network), "mode": ss.publish_mode(),
             "options": {k: v for k, v in (c.options or {}).items() if k in CHANNEL_OPTS},
+            "dm_reauth_required": bool((c.options or {}).get("reauth_required")),
             **({"tiktok_audited": ss.tiktok_audited()} if c.network == "tiktok" else {})}
 
 
@@ -481,3 +482,5 @@ async def suggest(iid: uuid.UUID, db: AsyncSession = Depends(get_db)):
 
 from app.api.v1.endpoints.social_m49 import router as _m49_router  # noqa: E402  (M49 T007-T010 routes)
 router.include_router(_m49_router)
+from app.api.v1.endpoints.social_automations import router as _dm_router  # noqa: E402  (M56.S04.T001 comment-to-DM)
+router.include_router(_dm_router)

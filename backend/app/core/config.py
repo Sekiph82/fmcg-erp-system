@@ -217,6 +217,9 @@ class Settings(BaseSettings):
     TIKTOK_ADS_APP_SECRET: str = ""
     # M44.S01.T006–T008 social: publishing stays off until the owner enables it; tokens per network (blank = manual export)
     SOCIAL_PUBLISHING_ENABLED: bool = False
+    # M56.S04.T001 Instagram comment-to-DM: off until Meta app review (instagram_business_manage_messages) and owner activation
+    SOCIAL_DM_AUTOMATION_ENABLED: bool = False
+    SOCIAL_DM_HOURLY_CAP: int = 190              # private replies per Instagram account per hour (Redis, atomic reserve)
     # M48: live provider actions stay off until owner activation (each also needs credentials + approval)
     TIKTOK_APP_AUDITED: bool = False             # unaudited TikTok apps may only post SELF_ONLY
     TIKTOK_VERIFIED_URL_PREFIXES: str = ""       # comma list of verified PULL_FROM_URL prefixes/domains

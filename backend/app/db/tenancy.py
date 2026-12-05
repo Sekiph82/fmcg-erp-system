@@ -96,6 +96,7 @@ RESOLVER_KEYS = (
     ("whatsapp_configs", "webhook_verify_token"), ("whatsapp_configs", "business_phone_id"), ("call_logs", "provider_session_id"),
     ("portal_users", "email"), ("portal_users", "id"), ("portal_users", "phone_e164"), ("sp_users", "email"), ("sp_users", "id"), ("sp_users", "phone_e164"), ("iot_devices", "device_code"),
     ("ecosystem_artifacts", "id"),   # M57.S03.T007 signed artifact download
+    ("social_automations", "link_slug"),   # M56.S04.T001 tracked link of a comment-to-DM reply
 )
 
 # Tables the application role may only READ (M52.S01.T018 R1): it must not extend the resolver allow-list or touch the schema version / audit log.
