@@ -119,15 +119,17 @@ async def decide(db: AsyncSession, call: CallLog, queue: VoiceQueue, *, can_hold
     entry.state, entry.resolved_at = "OVERFLOW", now()
     if queue.overflow == "VOICEMAIL" and can_voicemail:
         return Decision("VOICEMAIL")
-    await request_callback(db, call.phone_number, queue.id, call.id)
+    await request_callback(db, call.phone_number, queue.id, call.id, missed=True)
     call.follow_up_required = True
     return Decision("CALLBACK")
 
 
 # ── callbacks ─────────────────────────────────────────────────────────────────
 
-async def request_callback(db: AsyncSession, phone: str, queue_id: Optional[uuid.UUID], call_id: Optional[uuid.UUID]) -> tuple[VoiceCallback, bool]:
-    """Idempotent: one open callback per number. Returns (callback, created)."""
+async def request_callback(db: AsyncSession, phone: str, queue_id: Optional[uuid.UUID], call_id: Optional[uuid.UUID],
+                           missed: bool = False) -> tuple[VoiceCallback, bool]:
+    """Idempotent: one open callback per number. Returns (callback, created). missed=True (an inbound call nobody answered) also
+    queues the M56.S04.T002 text-back, at most one per number per window."""
     phone = digits(phone)
     if not phone:
         raise CCError("A phone number is required.", 422)
@@ -143,6 +145,7 @@ async def request_callback(db: AsyncSession, phone: str, queue_id: Optional[uuid
                 cb = VoiceCallback(phone_number=phone, queue_id=queue_id, source_call_id=call_id, state="PENDING")
                 db.add(cb)
                 await db.flush()
+            await _textback(db, phone, queue_id, call_id, cb.id, missed)
             return cb, True
         except IntegrityError:                          # a parallel request won the unique index
             cb = await _open()
@@ -151,7 +154,14 @@ async def request_callback(db: AsyncSession, phone: str, queue_id: Optional[uuid
     if call_id is None or cb.source_call_id != call_id:  # the same missed call re-sent does not count twice
         cb.missed_count += 1                             # ponytail: remembers only the latest call id, so an old replay recounts
         cb.source_call_id = call_id or cb.source_call_id
+    await _textback(db, phone, queue_id, call_id, cb.id, missed)
     return cb, False
+
+
+async def _textback(db: AsyncSession, phone: str, queue_id, call_id, callback_id, missed: bool) -> None:
+    if missed:
+        from app.services import textback_service
+        await textback_service.queue(db, phone, queue_id, call_id, callback_id)
 
 
 async def complete_callback(db: AsyncSession, cb: VoiceCallback, outcome: str, user_id: uuid.UUID) -> VoiceCallback:
@@ -220,7 +230,7 @@ def _menu_prompt(menu: VoiceIvrMenu) -> list[str]:
 async def _route(db: AsyncSession, call: CallLog, queue_id: Optional[str]) -> str:
     queue = await db.get(VoiceQueue, uuid.UUID(queue_id)) if queue_id else None
     if queue is None or not queue.is_active:
-        await request_callback(db, call.phone_number, None, call.id)
+        await request_callback(db, call.phone_number, None, call.id, missed=True)
         call.follow_up_required, call.outcome = True, "NO_ANSWER"     # missed: no agent took it
         return vc.twiml(vc.say("Nobody can take your call right now. We will call you back."), "<Hangup/>")
     d = await decide(db, call, queue, can_hold=True, can_voicemail=True)
@@ -289,7 +299,7 @@ async def handle_twilio(db: AsyncSession, step: str, form: dict, args: dict) -> 
                                     vc.webhook_url("recording", **q)))
         menu = await db.get(VoiceIvrMenu, call.ivr_menu_id) if call.ivr_menu_id else None
         if menu is None:
-            await request_callback(db, call.phone_number, None, call.id)
+            await request_callback(db, call.phone_number, None, call.id, missed=True)
             call.follow_up_required, call.outcome = True, "NO_ANSWER"     # missed: no agent took it
             return vc.twiml(vc.say("Thank you for calling POVU. Nobody can take your call right now. We will call you back."), "<Hangup/>")
         q = {"ref": call.call_ref}
@@ -322,7 +332,7 @@ async def handle_twilio(db: AsyncSession, step: str, form: dict, args: dict) -> 
             return await _route(db, call, opt["queue_id"])
         numbers = list(opt.get("phone_numbers") or [])
         if not numbers:
-            await request_callback(db, call.phone_number, None, call.id)
+            await request_callback(db, call.phone_number, None, call.id, missed=True)
             return vc.twiml(vc.say("Everyone in this team is busy. We will call you back."), "<Hangup/>")
         return vc.twiml(vc.dial(numbers, vc.webhook_url("dial_result", ref=call.call_ref), bool(call.recording_consent),
                                 vc.webhook_url("recording", ref=call.call_ref)))
@@ -335,7 +345,8 @@ async def handle_twilio(db: AsyncSession, step: str, form: dict, args: dict) -> 
         if st in ("no-answer", "busy", "failed", "canceled"):
             await release_agent(db, call)
             if call.direction == "INBOUND":
-                await request_callback(db, call.phone_number, uuid.UUID(args["queue"]) if args.get("queue") else None, call.id)
+                await request_callback(db, call.phone_number, uuid.UUID(args["queue"]) if args.get("queue") else None, call.id,
+                                       missed=True)
                 call.follow_up_required, call.outcome = True, "NO_ANSWER"
                 return vc.twiml(vc.say("Nobody could answer. We will call you back."), "<Hangup/>")
         return vc.twiml()

@@ -1,0 +1,68 @@
+........................................................................ [  2%]
+............................................s........................... [  4%]
+..s...s................................................................. [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+................................sssssssssssssss...sss...s............... [ 16%]
+........s.........s.ssssssssssssssssssssssssssssss.....sssssssssssssssss [ 18%]
+sss..................sss.ssss............ss.....ss.sssssssssss.sssssssss [ 20%]
+sss...................................................................ss [ 22%]
+.........ss..s..sssssssssssssss.s......................s........s.....s. [ 24%]
+......sss....................sssssssssssssssssssssssssssssssss.......... [ 26%]
+..............................................s...........ssssssssssssss [ 28%]
+sssssssssssssssssssssssssssssssss..................................s...s [ 30%]
+.......s.sssssssssssssss.sssssss..ssssss................................ [ 32%]
+..........................sssssss...........ss............s......ss..... [ 34%]
+.s.....ss.......ssss.....................................ss............. [ 36%]
+........................................................................ [ 38%]
+...............................................sss.s.s.s................ [ 40%]
+.sss......ss..s.........................................ss.............s [ 43%]
+............s........................................................... [ 45%]
+......ss..s...s..s..s..s..s.s..............s....ssssss.................. [ 47%]
+sssssssssssssssssssss.s.ss.............................................. [ 49%]
+................................................................ss...... [ 51%]
+.................................s.....ssssssssssssssssssssssssssssss.ss [ 53%]
+ssssssssssssss..sssssss.ssssssssssss.ssssssssssssssssssss.........ssssss [ 55%]
+.sssssssssssssss...sssssssss..ssss.s...ssssss................s....ss.s.s [ 57%]
+...s..ss..ss.s..s...ss.s..ss.ss..ss.sss.s.s.s.ss.s.ssss.s..s...ssss.ssss [ 59%]
+ssss...sssss.......ss......sssssssss..ssssss....sssss.sssssss....ssssss. [ 61%]
+.ss.s......sssssss.....ss....ss...ss.s..sssssssss....ss..........ss..... [ 63%]
+....s.......ssss.sssssssssssssssssss...ssss..sssssssss....ssssssssssssss [ 65%]
+sssssssssssssssssssssssssssssssssssssssssssssssssss.sssssssss.sssssss.ss [ 67%]
+ssssssss.sssssssssssssss.ssssss......sss.....ss.ss.ss....s.sss.......... [ 69%]
+..ssssss..sss..........sssss....sssssssssss....sssss...s..s..ss......... [ 71%]
+..ss....................s...sssss.sss.ss...ss........................... [ 73%]
+..................s.ssssss..sssss..sss....ss..sssssssss.sss....ssss...ss [ 75%]
+s.sss.ss......................................s......................... [ 77%]
+...ssF....s..s......ss..........s....................................... [ 79%]
+.ssss.s..s...........ssss.............................sss.ssss..sss....s [ 81%]
+sss...........ssss..sssss.....sssssssss...ssssss............ssssssss.... [ 83%]
+...ssssssss.ss.s......ssss.......ssssssssssssssss.ssssssssssssssss.sssss [ 86%]
+ssssssss...sssssssssssss.......ss.sssssssssssss.sssssss..ss.ssssssssssss [ 88%]
+ssssssssssssssssssss...........sssssss............ssssssss.s.sssss.sss.. [ 90%]
+........................................ssssss....sssss...s..sssss....s. [ 92%]
+......................sss.ssss.......................................... [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+.....................................................s......             [100%]
+================================== FAILURES ===================================
+_________________ test_every_backend_text_is_in_the_catalogue _________________
+
+    def test_every_backend_text_is_in_the_catalogue():
+        cat = inv.catalog()
+        missing = sorted(k for k in inv.inventory() if k not in cat["en"])
+>       assert not missing, f"{len(missing)} backend texts have no catalogue entry, e.g. {missing[:5]}"
+E       AssertionError: 7 backend texts have no catalogue entry, e.g. ['A text-back template is at most 300 characters.', 'Choose a status.', 'SMS provider unreachable: {__name__}', 'SMS rejected: {recipient}', 'The SMS was not sent: {e}']
+E       assert not ['A text-back template is at most 300 characters.', 'Choose a status.', 'SMS provider unreachable: {__name__}', 'SMS rejected: {recipient}', 'The SMS was not sent: {e}', 'This number replied STOP: no SMS is sent to it.', ...]
+
+tests\test_m52_backend_message_catalog.py:25: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+1 failed, 2449 passed, 1066 skipped in 206.22s (0:03:26)
+
+=== after adding the 7 missing backend catalogue entries: python -m pytest -q tests/test_m52_backend_message_catalog.py
+4 passed
+=== tests/test_m56_sms_sender.py (no DB, SMS simulator)
+2 passed

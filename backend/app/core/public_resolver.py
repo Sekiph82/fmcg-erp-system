@@ -262,6 +262,7 @@ async def _social(request, m, db):
 
 rule(r"^/public/social/(meta|tiktok)", _social, "page / account id in the webhook body (social_channels.external_id)")
 rule(r"^/public/social/r/([^/]+)", _path("social_automations", "link_slug"), "tracked link slug of a comment-to-DM reply (globally unique)")
+rule(r"^/public/sms/inbound/", _body("voice_textbacks", "phone_number", ("From", "from"), form=True), "sender phone of an inbound SMS (voice_textbacks)")
 
 
 async def _checkout(request, m, db):

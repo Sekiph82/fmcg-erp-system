@@ -25,6 +25,7 @@ from app.models.marketing import CRMProfile, CustomerInteraction, CustomerVisit
 from app.models.meetings import MeetingRecord
 from app.models.quotation import Quotation
 from app.models.sales import Invoice, Payment, SalesOrder
+from app.models.m49_voice import VoiceTextback
 from app.models.voip import CallLog
 
 FAR_FUTURE = datetime(9999, 1, 1, tzinfo=timezone.utc)
@@ -89,6 +90,10 @@ SOURCES = [
     Source("visit", "interactions", "crm", CustomerVisit.visit_date,
            lambda cid, u: select(CustomerVisit).where(CustomerVisit.customer_id == cid),
            lambda v: _render("visit", "Marketing visit", detail=_v(v.outcome))),
+    Source("sms", "calls_meetings", "crm", VoiceTextback.created_at,            # M56.S04.T002 missed-call text-back with its cost
+           lambda cid, u: select(VoiceTextback).where(VoiceTextback.customer_id == cid),
+           lambda t: _render("sms", "Missed-call text-back (SMS)", t.status, None, "/dashboard/calls",
+                             f"{t.body} (cost {t.cost})" if t.cost else t.body)),
     Source("call", "calls_meetings", "crm", CallLog.created_at,
            lambda cid, u: select(CallLog).where(CallLog.customer_id == cid),
            lambda c: _render("call", f"{(c.direction or 'call').title()} call", c.outcome, c.call_ref, "/dashboard/calls", c.notes)),

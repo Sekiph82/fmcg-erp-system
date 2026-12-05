@@ -20,6 +20,9 @@ class VoiceQueue(Base, TimestampMixin):
     strategy = Column(String(12), nullable=False, default="LONGEST_IDLE")       # LONGEST_IDLE | RING_ALL
     member_user_ids = Column(JSONB, nullable=False, default=list)
     max_wait_seconds = Column(Integer, nullable=False, default=60)
+    language = Column(String(2), nullable=False, default="en")                   # en | sw | tr: missed-call text-back wording
+    booking_page_id = Column(UUID(as_uuid=True), ForeignKey("booking_pages.id", ondelete="SET NULL"), nullable=True)
+    textback_templates = Column(JSONB, nullable=False, default=dict)            # {preset: text} overrides of the defaults
     overflow = Column(String(10), nullable=False, default="CALLBACK")           # CALLBACK | VOICEMAIL
     is_active = Column(Boolean, nullable=False, default=True)
 
@@ -45,6 +48,8 @@ class VoicePresence(Base):
     status = Column(String(10), nullable=False, default="OFFLINE")              # AVAILABLE | BUSY | AWAY | OFFLINE
     status_since = Column(DateTime(timezone=True), nullable=False)
     current_call_id = Column(UUID(as_uuid=True), nullable=True)
+    preset = Column(String(10), nullable=True)            # AVAILABLE | IN_MEETING | DRIVING | AT_LUNCH | CUSTOM (M56.S04.T002)
+    custom_text = Column(String(160), nullable=True)      # the CUSTOM preset's own words
 
 
 class VoiceCallback(Base, TimestampMixin):
@@ -152,3 +157,27 @@ class TranscriptEdit(Base):
     new_speaker = Column(String(20), nullable=True)
     editor_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     edited_at = Column(DateTime(timezone=True), nullable=False)
+
+
+class VoiceTextback(Base, TimestampMixin):
+    """M56.S04.T002 one transactional SMS to a caller whose inbound call nobody answered (one per phone per window)."""
+    __tablename__ = "voice_textbacks"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    phone_number = Column(String(50), nullable=False, index=True)
+    callback_id = Column(UUID(as_uuid=True), ForeignKey("voice_callbacks.id", ondelete="SET NULL"), nullable=True)
+    call_id = Column(UUID(as_uuid=True), ForeignKey("call_logs.id", ondelete="SET NULL"), nullable=True)
+    queue_id = Column(UUID(as_uuid=True), ForeignKey("voice_queues.id", ondelete="SET NULL"), nullable=True)
+    customer_id = Column(UUID(as_uuid=True), ForeignKey("customers.id", ondelete="SET NULL"), nullable=True, index=True)
+    language = Column(String(2), nullable=False, default="en")
+    preset = Column(String(10), nullable=False, default="AVAILABLE")
+    body = Column(Text, nullable=False)
+    status = Column(String(20), nullable=False, default="PENDING")   # PENDING | SENT | FAILED | SKIPPED_OPTED_OUT | NOT_CONFIGURED
+    missed_count = Column(Integer, nullable=False, default=1)
+    attempts = Column(Integer, nullable=False, default=0)
+    next_attempt_at = Column(DateTime(timezone=True), nullable=True, index=True)
+    provider = Column(String(16), nullable=True)
+    provider_message_id = Column(String(64), nullable=True)
+    cost = Column(String(32), nullable=True)                         # as the carrier reported it, e.g. "KES 0.8000"
+    error = Column(String(300), nullable=True)
+    sent_at = Column(DateTime(timezone=True), nullable=True)

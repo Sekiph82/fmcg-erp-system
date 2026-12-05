@@ -11,7 +11,7 @@ from datetime import datetime
 from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -20,7 +20,7 @@ from app.core.config import settings
 from app.core.deps import get_current_user, get_db
 from app.models.audit_log import AuditLog
 from app.models.m49_voice import (VoiceCallback, VoiceCallDisposition, VoicePresence, VoiceQueue, VoiceQueueEntry,
-                                  VoiceTransfer, VoiceVoicemail)
+                                  VoiceTextback, VoiceTransfer, VoiceVoicemail)
 from app.models.voip import CallLog, VoiceAgentProfile
 from app.services import contact_center_service as cc
 from app.services import voice_carrier as vc
@@ -88,11 +88,20 @@ async def capabilities(current_user=Depends(get_current_user)):
 
 
 class PresenceIn(BaseModel):
-    status: Literal["AVAILABLE", "AWAY", "OFFLINE"]       # BUSY is set only by a routed call
+    status: Optional[Literal["AVAILABLE", "AWAY", "OFFLINE"]] = None      # BUSY is set only by a routed call
+    # M56.S04.T002 availability preset: picks the missed-call text-back wording; IN_MEETING/DRIVING/AT_LUNCH/CUSTOM mean AWAY
+    preset: Optional[Literal["AVAILABLE", "IN_MEETING", "DRIVING", "AT_LUNCH", "CUSTOM"]] = None
+    custom_text: Optional[str] = Field(None, max_length=160)
 
 
 @router.put("/presence")
 async def my_presence(body: PresenceIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    if body.preset == "CUSTOM" and not (body.custom_text or "").strip():
+        raise HTTPException(422, "Write the custom status text.")
+    if body.preset:
+        body.status = "AVAILABLE" if body.preset == "AVAILABLE" else "AWAY"
+    if body.status is None:
+        raise HTTPException(422, "Choose a status.")
     cur = await db.get(VoicePresence, current_user.id)
     if cur is not None and cur.status == "BUSY":
         raise HTTPException(409, "You are on a call; finish it first.")
@@ -100,9 +109,11 @@ async def my_presence(body: PresenceIn, db: AsyncSession = Depends(get_db), curr
             body.status == "AVAILABLE" and not prof.phone_number:
         raise HTTPException(409, "Set your answering phone before going available.")
     p = await cc.set_presence(db, current_user.id, body.status)
-    _audit(db, current_user, "PRESENCE", "voice_presence", current_user.id, body.status)
+    p.preset = body.preset or ("AVAILABLE" if body.status == "AVAILABLE" else None)
+    p.custom_text = body.custom_text.strip() if body.preset == "CUSTOM" else None
+    _audit(db, current_user, "PRESENCE", "voice_presence", current_user.id, body.preset or body.status)
     await db.commit()
-    return {"status": p.status, "since": p.status_since.isoformat()}
+    return {"status": p.status, "since": p.status_since.isoformat(), "preset": p.preset, "custom_text": p.custom_text}
 
 
 @router.get("/board")
@@ -112,7 +123,8 @@ async def board(db: AsyncSession = Depends(get_db), current_user=Depends(get_cur
     q = select(VoicePresence, User.full_name).join(User, User.id == VoicePresence.user_id)
     if not _viewer(current_user):
         q = q.where(VoicePresence.user_id == current_user.id)
-    agents = [{"user_id": str(p.user_id), "name": n, "status": p.status, "since": p.status_since.isoformat(),
+    agents = [{"user_id": str(p.user_id), "name": n, "status": p.status, "since": p.status_since.isoformat(), "preset": p.preset,
+               "custom_text": p.custom_text,
                "call_id": str(p.current_call_id) if p.current_call_id else None} for p, n in (await db.execute(q)).all()]
     queues = []
     for qu in (await db.execute(select(VoiceQueue).order_by(VoiceQueue.name))).scalars():
@@ -133,12 +145,30 @@ class QueueIn(BaseModel):
     max_wait_seconds: int = Field(60, ge=0, le=600)
     overflow: Literal["CALLBACK", "VOICEMAIL"] = "CALLBACK"
     is_active: bool = True
+    language: Literal["en", "sw", "tr"] = "en"                       # M56.S04.T002 text-back wording
+    booking_page_id: Optional[uuid.UUID] = None                      # its public link goes into the text-back
+    textback_templates: dict[Literal["AVAILABLE", "IN_MEETING", "DRIVING", "AT_LUNCH", "CUSTOM"], str] = Field(default_factory=dict)
+
+    @field_validator("textback_templates")
+    @classmethod
+    def _short(cls, v: dict) -> dict:
+        v = {k: t.strip() for k, t in v.items() if t and t.strip()}
+        if any(len(t) > 300 for t in v.values()):
+            raise ValueError("A text-back template is at most 300 characters.")
+        return v
 
 
 def _queue_out(q: VoiceQueue) -> dict:
     return {"id": str(q.id), "name": q.name, "direction": q.direction, "strategy": q.strategy,
             "member_user_ids": q.member_user_ids, "max_wait_seconds": q.max_wait_seconds, "overflow": q.overflow,
-            "is_active": q.is_active}
+            "is_active": q.is_active, "language": q.language, "booking_page_id": str(q.booking_page_id) if q.booking_page_id else None,
+            "textback_templates": q.textback_templates or {}}
+
+
+async def _booking_ok(db: AsyncSession, body: QueueIn) -> None:
+    from app.models.meetings import BookingPage
+    if body.booking_page_id and await db.get(BookingPage, body.booking_page_id) is None:
+        raise HTTPException(422, "Booking page not found")
 
 
 @router.get("/queues")
@@ -154,6 +184,7 @@ async def create_queue(body: QueueIn, db: AsyncSession = Depends(get_db), curren
         raise HTTPException(422, "Voicemail overflow is not available on the active carrier: " + str(vc.matrix(voice.provider())["voicemail"][1]))
     if (await db.execute(select(VoiceQueue).where(VoiceQueue.name == body.name))).scalar_one_or_none():
         raise HTTPException(409, "A queue with this name exists.")
+    await _booking_ok(db, body)
     q = VoiceQueue(**{**body.model_dump(), "member_user_ids": [str(u) for u in body.member_user_ids]})
     db.add(q)
     await db.flush()
@@ -169,6 +200,7 @@ async def update_queue(queue_id: uuid.UUID, body: QueueIn, db: AsyncSession = De
     q = await db.get(VoiceQueue, queue_id)
     if q is None:
         raise HTTPException(404, "Queue not found")
+    await _booking_ok(db, body)
     for k, v in body.model_dump().items():
         setattr(q, k, [str(u) for u in v] if k == "member_user_ids" else v)
     _audit(db, current_user, "QUEUE_UPDATE", "voice_queue", q.id, q.name)
@@ -259,6 +291,20 @@ async def list_callbacks(state: str = Query("PENDING", pattern="^(PENDING|DONE|E
         mine = await _my_queue_ids(db, current_user)
         rows = [c for c in rows if c.queue_id in mine]
     return [_cb_out(c) for c in rows]
+
+
+@router.get("/textbacks")
+async def list_textbacks(db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    """M56.S04.T002 missed-call text-backs, newest first: viewers see all, queue members their queues' ones."""
+    rows = (await db.execute(select(VoiceTextback).order_by(VoiceTextback.created_at.desc()).limit(200))).scalars().all()
+    if not _viewer(current_user):
+        mine = await _my_queue_ids(db, current_user)
+        rows = [t for t in rows if t.queue_id in mine]
+    return [{"id": str(t.id), "phone_number": t.phone_number, "status": t.status, "language": t.language, "preset": t.preset,
+             "body": t.body, "missed_count": t.missed_count, "attempts": t.attempts, "cost": t.cost, "error": t.error,
+             "next_attempt_at": t.next_attempt_at.isoformat() if t.next_attempt_at else None,
+             "sent_at": t.sent_at.isoformat() if t.sent_at else None, "created_at": t.created_at.isoformat() if t.created_at else None}
+            for t in rows]
 
 
 @router.post("/callbacks", status_code=201)

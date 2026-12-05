@@ -97,6 +97,7 @@ RESOLVER_KEYS = (
     ("portal_users", "email"), ("portal_users", "id"), ("portal_users", "phone_e164"), ("sp_users", "email"), ("sp_users", "id"), ("sp_users", "phone_e164"), ("iot_devices", "device_code"),
     ("ecosystem_artifacts", "id"),   # M57.S03.T007 signed artifact download
     ("social_automations", "link_slug"),   # M56.S04.T001 tracked link of a comment-to-DM reply
+    ("voice_textbacks", "phone_number"),   # M56.S04.T002 an inbound SMS reply to a missed-call text-back
 )
 
 # Tables the application role may only READ (M52.S01.T018 R1): it must not extend the resolver allow-list or touch the schema version / audit log.

@@ -24,7 +24,7 @@ from app.core.provider_http import provider_client
 from app.models.crm import CRMChannelMessage, CustomChannel, SlackDelivery, SocialChannel
 
 logger = logging.getLogger(__name__)
-CHANNELS = ("MESSENGER", "INSTAGRAM", "CUSTOM")
+CHANNELS = ("MESSENGER", "INSTAGRAM", "CUSTOM", "SMS")   # SMS: missed-call text-back replies (M56.S04.T002)
 WINDOW = timedelta(hours=24)          # Meta standard messaging window after the customer's last message
 KEY_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,39}$")
 
@@ -90,6 +90,18 @@ async def reply(db: AsyncSession, channel: str, source_ref: str, body: str, agen
             raise MessagingError("This custom channel is disabled.")
         msg = CRMChannelMessage(channel=channel, account_id=acct, thread_id=tid, external_id=f"out-{secrets.token_hex(8)}",
                              direction="OUT", body=body, status="QUEUED", agent_id=agent_id, created_at=now)
+        db.add(msg)
+        return msg
+    if channel == "SMS":
+        from app.services import sms_consent, sms_sender
+        if await sms_consent.is_opted_out(db, tid):
+            raise MessagingError("This number replied STOP: no SMS is sent to it.")
+        try:
+            res = await sms_sender.send_text(tid, body)
+        except sms_sender.SmsError as e:
+            raise MessagingError(f"The SMS was not sent: {e}", 503 if "not set up" in str(e) else 502) from None
+        msg = CRMChannelMessage(channel=channel, account_id=acct, thread_id=tid, direction="OUT", body=body, status="SENT", agent_id=agent_id,
+                                external_id=f"{res['provider']}:{res['message_id']}"[:120] if res["message_id"] else None, created_at=now)
         db.add(msg)
         return msg
     if not settings.META_PAGE_ACCESS_TOKEN:

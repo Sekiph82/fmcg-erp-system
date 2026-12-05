@@ -16182,7 +16182,21 @@
   "by {who}": "by {who}",
   "whole word only": "whole word only",
   "{n} automation(s) paused.": "{n} automation(s) paused.",
-  "{username} becomes the commenter's name, {link} the tracked link.": "{username} becomes the commenter's name, {link} the tracked link."
+  "{username} becomes the commenter's name, {link} the tracked link.": "{username} becomes the commenter's name, {link} the tracked link.",
+  "In a meeting": "In a meeting",
+  "Driving": "Driving",
+  "At lunch": "At lunch",
+  "Custom": "Custom",
+  "SMS not set up": "SMS not set up",
+  "Turkish": "Turkish",
+  "Missed callers get the \"{p}\" text.": "Missed callers get the \"{p}\" text.",
+  "Custom status text": "Custom status text",
+  "Missed callers get your text.": "Missed callers get your text.",
+  "Text-back language": "Text-back language",
+  "Booking link in the text-back": "Booking link in the text-back",
+  "No booking link": "No booking link",
+  "Missed-call texts": "Missed-call texts",
+  "No missed-call texts yet.": "No missed-call texts yet."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32367,7 +32381,21 @@
   "by {who}": "na {who}",
   "whole word only": "neno zima tu",
   "{n} automation(s) paused.": "Otomatiki {n} zimesimamishwa.",
-  "{username} becomes the commenter's name, {link} the tracked link.": "{username} inakuwa jina la mtoa maoni, {link} kiungo kinachofuatiliwa."
+  "{username} becomes the commenter's name, {link} the tracked link.": "{username} inakuwa jina la mtoa maoni, {link} kiungo kinachofuatiliwa.",
+  "In a meeting": "Kwenye mkutano",
+  "Driving": "Naendesha gari",
+  "At lunch": "Kwenye chakula cha mchana",
+  "Custom": "Maalum",
+  "SMS not set up": "SMS haijawekwa",
+  "Turkish": "Kituruki",
+  "Missed callers get the \"{p}\" text.": "Waliopiga bila kupokelewa watapata ujumbe wa \"{p}\".",
+  "Custom status text": "Maandishi ya hali maalum",
+  "Missed callers get your text.": "Waliopiga bila kupokelewa watapata ujumbe wako.",
+  "Text-back language": "Lugha ya ujumbe wa kurudisha",
+  "Booking link in the text-back": "Kiungo cha kuweka miadi kwenye ujumbe",
+  "No booking link": "Hakuna kiungo cha miadi",
+  "Missed-call texts": "Ujumbe wa simu zisizopokelewa",
+  "No missed-call texts yet.": "Bado hakuna ujumbe wa simu zisizopokelewa."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48552,6 +48580,20 @@
   "by {who}": "{who} tarafından",
   "whole word only": "yalnızca tam kelime",
   "{n} automation(s) paused.": "{n} otomasyon duraklatıldı.",
-  "{username} becomes the commenter's name, {link} the tracked link.": "{username} yorum yapanın adı, {link} izlenen bağlantı olur."
+  "{username} becomes the commenter's name, {link} the tracked link.": "{username} yorum yapanın adı, {link} izlenen bağlantı olur.",
+  "In a meeting": "Toplantıda",
+  "Driving": "Araç kullanıyor",
+  "At lunch": "Öğle yemeğinde",
+  "Custom": "Özel",
+  "SMS not set up": "SMS ayarlı değil",
+  "Turkish": "Türkçe",
+  "Missed callers get the \"{p}\" text.": "Cevapsız arayanlar \"{p}\" mesajını alır.",
+  "Custom status text": "Özel durum metni",
+  "Missed callers get your text.": "Cevapsız arayanlar sizin metninizi alır.",
+  "Text-back language": "Geri SMS dili",
+  "Booking link in the text-back": "Geri SMS'teki randevu bağlantısı",
+  "No booking link": "Randevu bağlantısı yok",
+  "Missed-call texts": "Cevapsız arama SMS'leri",
+  "No missed-call texts yet.": "Henüz cevapsız arama SMS'i yok."
  }
 }

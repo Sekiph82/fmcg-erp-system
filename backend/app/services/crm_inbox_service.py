@@ -156,7 +156,7 @@ async def sync(db: AsyncSession) -> int:
                 func.max(case((cin_, CRMChannelMessage.sender))),
                 func.max(case((cin_, CRMChannelMessage.created_at))), func.max(case((~cin_, CRMChannelMessage.created_at))))
          .group_by(CRMChannelMessage.channel, CRMChannelMessage.account_id, CRMChannelMessage.thread_id))
-    labels = {"MESSENGER": "Messenger", "INSTAGRAM": "Instagram DM", "CUSTOM": "Channel"}
+    labels = {"MESSENGER": "Messenger", "INSTAGRAM": "Instagram DM", "CUSTOM": "Channel", "SMS": "SMS"}
     for ch, acct, tid, who, li, lo in (await db.execute(q)).all():
         rows.append(dict(channel=ch, source_ref=f"{acct}:{tid}", subject=f"{labels[ch]}: {who or tid}"[:500],
                          contact=(who or tid)[:255], customer_id=None, mailbox_owner_id=None,
@@ -193,7 +193,7 @@ def visible_clause(user: Any):
         return true()
     channel = or_(
         and_(CRMConversation.channel == "EMAIL", CRMConversation.mailbox_owner_id == user.id),
-        and_(CRMConversation.channel.in_(("WHATSAPP", "CHAT", "MESSENGER", "INSTAGRAM", "CUSTOM")), true() if _any(user, "crm.view", "crm.view_all") else false()),
+        and_(CRMConversation.channel.in_(("WHATSAPP", "CHAT", "MESSENGER", "INSTAGRAM", "CUSTOM", "SMS")), true() if _any(user, "crm.view", "crm.view_all") else false()),
         and_(CRMConversation.channel == "TICKET", true() if _any(user, "quality.view", "quality.view_all") else false()),
     )
     clause = or_(CRMConversation.assignee_id == user.id, channel)
@@ -216,7 +216,7 @@ def _link(c: CRMConversation) -> str:
         return f"/dashboard/crm/chats/{c.source_ref}"
     if c.channel == "TICKET":
         return "/dashboard/helpdesk"
-    if c.channel in ("MESSENGER", "INSTAGRAM", "CUSTOM"):
+    if c.channel in ("MESSENGER", "INSTAGRAM", "CUSTOM", "SMS"):
         return f"/dashboard/crm/messages/{c.id}"
     if c.channel == "WHATSAPP":
         return "/dashboard/whatsapp"

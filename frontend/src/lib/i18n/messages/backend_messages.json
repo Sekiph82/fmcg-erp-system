@@ -3676,7 +3676,14 @@
   "Automation not found": "Automation not found",
   "Comment-to-DM works on an Instagram channel of this company.": "Comment-to-DM works on an Instagram channel of this company.",
   "Only a live automation can be paused.": "Only a live automation can be paused.",
-  "Only a paused, approved automation can be resumed.": "Only a paused, approved automation can be resumed."
+  "Only a paused, approved automation can be resumed.": "Only a paused, approved automation can be resumed.",
+  "A text-back template is at most 300 characters.": "A text-back template is at most 300 characters.",
+  "Choose a status.": "Choose a status.",
+  "SMS provider unreachable: {__name__}": "SMS provider unreachable: {__name__}",
+  "SMS rejected: {recipient}": "SMS rejected: {recipient}",
+  "The SMS was not sent: {e}": "The SMS was not sent: {e}",
+  "This number replied STOP: no SMS is sent to it.": "This number replied STOP: no SMS is sent to it.",
+  "Write the custom status text.": "Write the custom status text."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7355,7 +7362,14 @@
   "Automation not found": "Otomatiki haikupatikana",
   "Comment-to-DM works on an Instagram channel of this company.": "Maoni-kwa-DM hufanya kazi kwenye chaneli ya Instagram ya kampuni hii.",
   "Only a live automation can be paused.": "Ni otomatiki iliyo hai tu inayoweza kusimamishwa.",
-  "Only a paused, approved automation can be resumed.": "Ni otomatiki iliyosimamishwa na kuidhinishwa tu inayoweza kuendelezwa."
+  "Only a paused, approved automation can be resumed.": "Ni otomatiki iliyosimamishwa na kuidhinishwa tu inayoweza kuendelezwa.",
+  "A text-back template is at most 300 characters.": "Kiolezo cha ujumbe wa kurudisha ni herufi 300 zaidi.",
+  "Choose a status.": "Chagua hali.",
+  "SMS provider unreachable: {__name__}": "Mtoa huduma wa SMS hapatikani: {__name__}",
+  "SMS rejected: {recipient}": "SMS imekataliwa: {recipient}",
+  "The SMS was not sent: {e}": "SMS haikutumwa: {e}",
+  "This number replied STOP: no SMS is sent to it.": "Nambari hii ilijibu STOP: haitumiwi SMS.",
+  "Write the custom status text.": "Andika maandishi ya hali maalum."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11034,6 +11048,13 @@
   "Automation not found": "Otomasyon bulunamadı",
   "Comment-to-DM works on an Instagram channel of this company.": "Yorumdan DM'e bu şirketin bir Instagram kanalında çalışır.",
   "Only a live automation can be paused.": "Yalnızca yayındaki bir otomasyon duraklatılabilir.",
-  "Only a paused, approved automation can be resumed.": "Yalnızca duraklatılmış, onaylı bir otomasyon sürdürülebilir."
+  "Only a paused, approved automation can be resumed.": "Yalnızca duraklatılmış, onaylı bir otomasyon sürdürülebilir.",
+  "A text-back template is at most 300 characters.": "Bir geri SMS şablonu en fazla 300 karakterdir.",
+  "Choose a status.": "Bir durum seçin.",
+  "SMS provider unreachable: {__name__}": "SMS sağlayıcısına ulaşılamıyor: {__name__}",
+  "SMS rejected: {recipient}": "SMS reddedildi: {recipient}",
+  "The SMS was not sent: {e}": "SMS gönderilmedi: {e}",
+  "This number replied STOP: no SMS is sent to it.": "Bu numara STOP yanıtı verdi: ona SMS gönderilmez.",
+  "Write the custom status text.": "Özel durum metnini yazın."
  }
 }

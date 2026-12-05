@@ -1,0 +1,82 @@
+=== ECO_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m56_textback_db.py
+......                                                                   [100%]
+6 passed in 39.36s
+=== M49_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m49_s01_t004_contact_center.py
+..............                                                           [100%]
+14 passed in 26.78s
+=== M49_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m49_s01_t013_review_fixes.py
+..........................                                               [100%]
+26 passed in 42.81s
+=== M44_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m44_s01_t013_messaging.py
+....                                                                     [100%]
+4 passed in 28.46s
+=== M52_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m52_rf_mk2_sms_optout.py
+...                                                                      [100%]
+3 passed in 6.76s
+=== M36_S01_T003_DISPOSABLE_TEST_DATABASE=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m36_s01_t003_inbox_db.py
+        now = datetime.now(timezone.utc)
+        async with AsyncSessionLocal() as db:
+            assert engine.url.host in {"127.0.0.1", "localhost", "::1"} and engine.url.password is None
+>           assert TASK_DB_PATTERN.fullmatch(os.environ.get(TASK_DB_NAME_ENV, ""))
+E           AssertionError: assert None
+E            +  where None = <built-in method fullmatch of re.Pattern object at 0x000001E762711590>('')
+E            +    where <built-in method fullmatch of re.Pattern object at 0x000001E762711590> = re.compile('fmcg_m36_s01_t003_[a-f0-9]{24}').fullmatch
+E            +    and   '' = get('M36_S01_T003_DISPOSABLE_TEST_DATABASE_NAME', '')
+E            +      where get = environ({'AI_AGENT': 'claude-code_2-1-334_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANDROID_HOME': 'C:\\Users\\se...TEST_CURRENT_TEST': 'tests/test_m36_s01_t003_inbox_db.py::test_inbox_ingests_dedupes_tracks_unread_and_scopes (call)'}).get
+E            +        where environ({'AI_AGENT': 'claude-code_2-1-334_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANDROID_HOME': 'C:\\Users\\se...TEST_CURRENT_TEST': 'tests/test_m36_s01_t003_inbox_db.py::test_inbox_ingests_dedupes_tracks_unread_and_scopes (call)'}) = os.environ
+
+tests\test_m36_s01_t003_inbox_db.py:56: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m36_s01_t003_inbox_db.py::test_inbox_ingests_dedupes_tracks_unread_and_scopes
+1 failed in 4.01s
+=== M36_S03_DISPOSABLE_TEST_DATABASE=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m36_s03_customer_timeline_db.py
+        t0 = datetime(2026, 10, 1, 9, 0, tzinfo=timezone.utc)
+        async with AsyncSessionLocal() as db:
+            assert engine.url.host in {"127.0.0.1", "localhost", "::1"} and engine.url.password is None
+>           assert TASK_DB_PATTERN.fullmatch(os.environ.get(TASK_DB_NAME_ENV, ""))
+E           AssertionError: assert None
+E            +  where None = <built-in method fullmatch of re.Pattern object at 0x000002482CB79D80>('')
+E            +    where <built-in method fullmatch of re.Pattern object at 0x000002482CB79D80> = re.compile('fmcg_m36_s03_[a-f0-9]{24}').fullmatch
+E            +    and   '' = get('M36_S03_DISPOSABLE_TEST_DATABASE_NAME', '')
+E            +      where get = environ({'AI_AGENT': 'claude-code_2-1-334_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANDROID_HOME': 'C:\\Users\\se...URRENT_TEST': 'tests/test_m36_s03_customer_timeline_db.py::test_timeline_orders_pages_and_hides_by_permission (call)'}).get
+E            +        where environ({'AI_AGENT': 'claude-code_2-1-334_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANDROID_HOME': 'C:\\Users\\se...URRENT_TEST': 'tests/test_m36_s03_customer_timeline_db.py::test_timeline_orders_pages_and_hides_by_permission (call)'}) = os.environ
+
+tests\test_m36_s03_customer_timeline_db.py:52: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m36_s03_customer_timeline_db.py::test_timeline_orders_pages_and_hides_by_permission
+1 failed in 4.09s
+=== M36_S03_T005_DISPOSABLE_TEST_DATABASE=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m36_s03_t005_live_chat_db.py
+        ip = f"41.90.{int(s[:2], 16)}.{int(s[2:4], 16)}"
+        async with AsyncSessionLocal() as db:
+            assert engine.url.host in {"127.0.0.1", "localhost", "::1"} and engine.url.password is None
+>           assert TASK_DB_PATTERN.fullmatch(os.environ.get(TASK_DB_NAME_ENV, ""))
+E           AssertionError: assert None
+E            +  where None = <built-in method fullmatch of re.Pattern object at 0x000001F7DF850040>('')
+E            +    where <built-in method fullmatch of re.Pattern object at 0x000001F7DF850040> = re.compile('fmcg_m36_s03_t005_[a-f0-9]{24}').fullmatch
+E            +    and   '' = get('M36_S03_T005_DISPOSABLE_TEST_DATABASE_NAME', '')
+E            +      where get = environ({'AI_AGENT': 'claude-code_2-1-334_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANDROID_HOME': 'C:\\Users\\se...'PYTEST_CURRENT_TEST': 'tests/test_m36_s03_t005_live_chat_db.py::test_live_chat_bot_handoff_lead_limits_purge (call)'}).get
+E            +        where environ({'AI_AGENT': 'claude-code_2-1-334_agent', 'ALLUSERSPROFILE': 'C:\\ProgramData', 'ANDROID_HOME': 'C:\\Users\\se...'PYTEST_CURRENT_TEST': 'tests/test_m36_s03_t005_live_chat_db.py::test_live_chat_bot_handoff_lead_limits_purge (call)'}) = os.environ
+
+tests\test_m36_s03_t005_live_chat_db.py:55: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m36_s03_t005_live_chat_db.py::test_live_chat_bot_handoff_lead_limits_purge
+1 failed in 7.11s
+=== M48_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m48_s01_t010_card_payments.py
+..........                                                               [100%]
+10 passed in 33.01s
+=== ECO_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m53_connect_phone_otp.py
+.......                                                                  [100%]
+7 passed in 24.17s
+=== M52_DB=1 (fresh disposable DB from m52_tmpl, alembic head 20261231_0136) python -m pytest -q tests/test_m52_s01_t003_job_claims.py
+......                                                                   [100%]
+6 passed in 6.90s
+DONE
+=== M36_S01_T003_DISPOSABLE_TEST_DATABASE=1 M36_S01_T003_DISPOSABLE_TEST_DATABASE_NAME=<fresh fmcg_m36_s01_t003_… from m52_tmpl, head 0136; harness-named rerun> python -m pytest -q tests/test_m36_s01_t003_inbox_db.py
+.                                                                        [100%]
+1 passed in 6.16s
+=== M36_S03_DISPOSABLE_TEST_DATABASE=1 M36_S03_DISPOSABLE_TEST_DATABASE_NAME=<fresh fmcg_m36_s03_… from m52_tmpl, head 0136; harness-named rerun> python -m pytest -q tests/test_m36_s03_customer_timeline_db.py
+.                                                                        [100%]
+1 passed in 7.15s
+=== M36_S03_T005_DISPOSABLE_TEST_DATABASE=1 M36_S03_T005_DISPOSABLE_TEST_DATABASE_NAME=<fresh fmcg_m36_s03_t005_… from m52_tmpl, head 0136; harness-named rerun> python -m pytest -q tests/test_m36_s03_t005_live_chat_db.py
+.                                                                        [100%]
+1 passed in 11.14s

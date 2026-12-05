@@ -334,6 +334,12 @@ class Settings(BaseSettings):
     SMS_ACCOUNT_SID: str = ""       # Twilio Account SID
     SMS_AUTH_TOKEN: str = ""        # Twilio Auth Token
     SMS_SENDER_ID: str = ""         # From number/sender ID
+    SMS_TWILIO_BASE_URL: str = "https://api.twilio.com"
+    SMS_AT_BASE_URL: str = ""       # blank = https://api[.sandbox].africastalking.com (Africa's Talking messaging)
+    SMS_INBOUND_TOKEN: str = ""     # secret path segment of /public/sms/inbound/{token}; blank = inbound SMS webhook off
+    # M56.S04.T002 missed-call text-back: one transactional SMS per caller per window
+    TEXTBACK_ENABLED: bool = True
+    TEXTBACK_WINDOW_MINUTES: int = 5
 
     # ── M-Pesa / Safaricom Daraja ──────────────────────────────────────────────
     MPESA_CONSUMER_KEY: str = ""

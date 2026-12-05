@@ -8,9 +8,6 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
-import httpx
-
-from app.core.provider_http import provider_client
 from app.core.config import settings
 
 log = logging.getLogger(__name__)
@@ -25,23 +22,8 @@ def channel() -> Optional[str]:
 
 
 async def send_sms(to: str, body: str) -> None:
-    async with provider_client(timeout=10) as client:
-        if settings.SMS_PROVIDER == "africastalking":
-            sandbox = settings.SMS_ACCOUNT_SID == "sandbox"
-            url = f"https://api.{'sandbox.' if sandbox else ''}africastalking.com/version1/messaging"
-            data = {"username": settings.SMS_ACCOUNT_SID, "to": to, "message": body}
-            if settings.SMS_SENDER_ID:
-                data["from"] = settings.SMS_SENDER_ID
-            resp = await client.post(url, data=data, headers={"apiKey": settings.SMS_AUTH_TOKEN, "Accept": "application/json"})
-        elif settings.SMS_PROVIDER == "twilio":
-            resp = await client.post(
-                f"https://api.twilio.com/2010-04-01/Accounts/{settings.SMS_ACCOUNT_SID}/Messages.json",
-                data={"From": settings.SMS_SENDER_ID, "To": to, "Body": body},
-                auth=(settings.SMS_ACCOUNT_SID, settings.SMS_AUTH_TOKEN))
-        else:
-            raise RuntimeError("SMS is not set up")
-    if resp.status_code >= 400:
-        raise RuntimeError(f"SMS provider answered HTTP {resp.status_code}")
+    from app.services.sms_sender import send_text
+    await send_text(to, body)
 
 
 async def send_whatsapp(to: str, body: str) -> None:

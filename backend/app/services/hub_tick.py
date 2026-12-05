@@ -149,7 +149,13 @@ async def _social_dm(db) -> None:
     await sas.process_due(db)
 
 
-JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm]
+async def _textbacks(db) -> None:
+    """M56.S04.T002: due missed-call text-backs (retries after their backoff)."""
+    from app.services import textback_service
+    await textback_service.process_due(db)
+
+
+JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks]
 
 
 async def tick() -> None:
