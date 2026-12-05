@@ -76,6 +76,20 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
     c.on(sdk.RoomEvent.Timeline, on);
     return () => { c.off(sdk.RoomEvent.Timeline, on); };
   }, [c]);
+  useEffect(() => {   // a tapped call notification (/?room=..&ring=1): show the incoming-call bar once the call is seen
+    const q = new URLSearchParams(window.location.search);
+    const rid = q.get("room");
+    if (!c || q.get("ring") !== "1" || !rid) return;
+    const look = () => {
+      const r = c.getRoom(rid), who = r ? callMembers(r).filter((u) => u !== c.getUserId()) : [];
+      if (!who.length) return;
+      setRing({ roomId: rid, sender: who[0] });
+      c.off(sdk.RoomStateEvent.Events, look); c.off(sdk.ClientEvent.Sync, look);
+    };
+    c.on(sdk.RoomStateEvent.Events, look); c.on(sdk.ClientEvent.Sync, look);
+    look();
+    return () => { c.off(sdk.RoomStateEvent.Events, look); c.off(sdk.ClientEvent.Sync, look); };
+  }, [c]);
   const me = c?.getUserId() ?? null;
   useEffect(() => {   // partners get their POVU Assistant chat (made by the ERP on first use, kept afterwards)
     if (!isPartner(me)) return;

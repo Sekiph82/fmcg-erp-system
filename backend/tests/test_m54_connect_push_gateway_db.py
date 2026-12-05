@@ -48,11 +48,11 @@ async def test_connect_push_gateway(monkeypatch):
     endpoint = f"https://push.povu-demo.test/connect-{s}"
     sub = {"endpoint": endpoint, "keys": {"p256dh": p256dh, "auth": auth}}
 
-    def note(token, event_id="$ev1", app_id=cp.APP_ID):
-        return {"notification": {"event_id": event_id, "room_id": "!duka:connect.povu-demo.test", "type": "m.room.message",
+    def note(token, event_id="$ev1", app_id=cp.APP_ID, type="m.room.message"):
+        return {"notification": {"event_id": event_id, "room_id": "!duka:connect.povu-demo.test", "type": type,
                                  "sender": "@juma:connect.povu-demo.test", "sender_display_name": "Juma", "room_name": "Duka Bora · POVU",
                                  "content": {"body": "40 cartons POVU Safi"}, "counts": {"unread": 3},
-                                 "devices": [{"app_id": app_id, "pushkey": endpoint, "data": {"povu_token": token, "format": "event_id_only"}}]}}
+                                 "devices": [{"app_id": app_id, "pushkey": endpoint, "data": {"povu_token": token}}]}}
 
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
         assert (await c.get(f"{API}/public-key")).json()["public_key"]
@@ -75,6 +75,11 @@ async def test_connect_push_gateway(monkeypatch):
         assert p["title"] == cp.TEXT["title"] and p["body"] == cp.TEXT["body"] and p["unread"] == 3
         assert p["url"] == "/?room=%21duka%3Aconnect.povu-demo.test"
         assert not any(x in json.dumps(p) for x in ("Juma", "Duka Bora", "cartons"))
+        # a call (MatrixRTC call notification, pushed by the app's call rule): generic call text, opens the room with the incoming-call bar
+        assert (await c.post("/_matrix/push/v1/notify", json=note(token, type="org.matrix.msc4075.rtc.notification"))).json() == {"rejected": []}
+        p = pushed.pop()
+        assert p["body"] == cp.CALL_TEXT["body"] and p["url"] == "/?room=%21duka%3Aconnect.povu-demo.test&ring=1"
+        assert p["tag"].endswith(":call") and not any(x in json.dumps(p) for x in ("Juma", "Duka Bora"))
         # badge-only update: nothing shown
         assert (await c.post("/_matrix/push/v1/notify", json=note(token, event_id=None))).json() == {"rejected": []} and len(pushed) == 1
         assert (await c.post("/_matrix/push/v1/notify", json={"x": 1})).status_code == 400

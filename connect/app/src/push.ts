@@ -1,5 +1,5 @@
 // Phone notifications for POVU CONNECT (M54.S01.T001): the browser subscribes with the ERP's VAPID key, the ERP push gateway keeps the
-// subscription (checked with this Matrix session), and Synapse gets an HTTP pusher pointing at that gateway (event_id_only: the
+// subscription (checked with this Matrix session), and Synapse gets an HTTP pusher pointing at that gateway (no content: the
 // homeserver sends no message text, the phone shows a generic notice).
 import { BASE_URL, getClient } from "./matrix";
 
@@ -39,8 +39,14 @@ export async function enablePush(lang: string): Promise<void> {
   const { token } = await r.json();
   await getClient()!.setPusher({
     kind: "http", app_id, pushkey: sub.endpoint, app_display_name: "POVU CONNECT", device_display_name: navigator.userAgent.slice(0, 60),
-    lang, append: false, data: { url: GATEWAY, format: "event_id_only", povu_token: token } as never,
+    lang, append: false, data: { url: GATEWAY, povu_token: token } as never,
   });
+  // calls: MatrixRTC call notifications push too (this Synapse has no default rule for them) and the ERP gateway sends the call text by
+  // their type; in encrypted chats the type is hidden and they push as an ordinary message.
+  await getClient()!.addPushRule("global", "override" as never, "povu.connect.call", {
+    conditions: [{ kind: "event_match", key: "type", pattern: "*.rtc.notification" }],
+    actions: ["notify", { set_tweak: "sound", value: "ring" }],
+  } as never).catch(() => undefined);
 }
 
 export async function disablePush(): Promise<void> {

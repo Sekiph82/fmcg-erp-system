@@ -3,7 +3,8 @@
 // (push_fixture.py, stands in for the browser vendor) -> the payload is handed to the real CONNECT service worker (CDP
 // ServiceWorker.deliverPushMessage, as the browser does after its push service) while B's app page is closed.
 // The subscription is registered and the pusher set exactly as src/push.ts does (the browser's own subscribe() needs the vendor's
-// push service, which this machine must not reach). Prints no secret.
+// push service, which this machine must not reach). M55.S01.T001: a call started by A while B's app is closed pushes the generic call
+// text (the app's call push rule, ring tweak) and the tapped link opens B's app with the incoming-call bar. Prints no secret.
 // Usage: node connect/app/e2e/push.mjs <staff A mxid> <staff B mxid> <fixture dir> <gateway url as Synapse reaches it> [evidence dir]
 import { existsSync, readFileSync } from "node:fs";
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
@@ -52,8 +53,10 @@ try {
   check("ERP accepts the subscription with the person's Matrix session", regd.status === 200 && !!regd.json.token);
   check("ERP refuses a registration without a Matrix session", (await api("not-a-token", "POST", "/erp-api/api/v1/public/matrix-push/register", fx, APP)).status === 401);
   pusher = { kind: "http", app_id, pushkey: fx.endpoint, app_display_name: "POVU CONNECT", device_display_name: "e2e", lang: "en",
-    data: { url: gateway, format: "event_id_only", povu_token: regd.json.token } };
+    data: { url: gateway, povu_token: regd.json.token } };
   check("Synapse accepts the pusher to the ERP gateway", (await api(b.accessToken, "POST", "/_matrix/client/v3/pushers/set", pusher)).status === 200);
+  check("call push rule set as the app does", (await api(b.accessToken, "PUT", "/_matrix/client/v3/pushrules/global/override/povu.connect.call",
+    { conditions: [{ kind: "event_match", key: "type", pattern: "*.rtc.notification" }], actions: ["notify", { set_tweak: "sound", value: "ring" }] })).status === 200);
 
   const viewer = await ctx.newPage();
   await page.close();   // B's app is closed: the message must arrive as a background push
@@ -79,6 +82,32 @@ try {
       JSON.stringify(shown, null, 1));
     await viewer.screenshot({ path: `${shots}/T001_connect_push.png` });
   }
+
+  // a call while B's app is closed: A joins (MatrixRTC membership) and rings, as Element Call does
+  await viewer.goto("about:blank");
+  const before = received().length;
+  await api(a.accessToken, "PUT", `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/state/org.matrix.msc3401.call.member/_${a.userId}_${a.deviceId}_m.call`,
+    { application: "m.call", call_id: "", scope: "m.room", device_id: a.deviceId, expires: 14400000, focus_active: { type: "livekit", focus_selection: "oldest_membership" },
+      foci_preferred: [{ type: "livekit", livekit_service_url: "http://localhost:8448/livekit/jwt" }] });
+  await api(a.accessToken, "PUT", `/_matrix/client/v3/rooms/${encodeURIComponent(roomId)}/send/org.matrix.msc4075.rtc.notification/c${s}`,
+    { notification_type: "ring", "m.mentions": { user_ids: [], room: true }, sender_ts: Date.now(), lifetime: 30000 });
+  let calls = [];
+  for (let i = 0; i < 30 && !calls.length; i++) { await viewer.waitForTimeout(1000); calls = received().slice(before).filter((x) => /call/i.test(x.payload?.body ?? "")); }
+  const cp = calls[0]?.payload ?? {};
+  check("call while the app is closed: one push with the generic call text", calls.length === 1 && cp.title === "POVU CONNECT" && /Incoming call/.test(cp.body));
+  const cq = new URLSearchParams((cp.url || "").split("?")[1]);
+  check("call push links to the room with the ring flag", cq.get("room") === roomId && cq.get("ring") === "1");
+  await c2.send("ServiceWorker.deliverPushMessage", { origin: APP, registrationId: reg.registrationId, data: JSON.stringify(cp) });
+  await viewer.goto(APP + "/");
+  const shownCall = await viewer.waitForFunction(async () => {
+    const n = await (await navigator.serviceWorker.ready).getNotifications();
+    return n.some((x) => /Incoming call/.test(x.body)) || false;
+  }, null, { timeout: 20000 }).then(() => true, () => false);
+  check("service worker shows the call notification", shownCall);
+  await viewer.goto(APP + cp.url);   // what the notification tap opens
+  const bar = viewer.getByRole("alertdialog", { name: "Incoming call" });
+  check("tapped call notification opens the app with the incoming-call bar", await bar.waitFor({ timeout: 60000 }).then(() => true, () => false));
+  if (shots) await viewer.screenshot({ path: `${shots}/S01_call_push_ring.png` });
 } catch (e) {
   check(`no exception (${String(e.message || e).split("\n")[0]})`, false);
 } finally {

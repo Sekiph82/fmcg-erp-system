@@ -6,8 +6,10 @@
   POST /_matrix/push/v1/notify          Matrix push gateway API at the ERP ROOT (Synapse requires exactly this path), `gateway` router
 
 The gateway sends only to registered subscriptions whose pusher data carries the subscription's token (so a third party cannot make
-the ERP push), and only a generic text (no sender, no message, no room name: Synapse is set to event_id_only by the app). Unknown or
-gone subscriptions are returned as `rejected`, and Synapse then removes the pusher.
+the ERP push), and only a generic text (no sender, no message, no room name). Synapse sends no message content
+(`push.include_content: false`); of what it does send the gateway reads only the room and the event type. A MatrixRTC call
+notification (pushed because of the app's call push rule, M55.S01.T001) gets the generic call text and opens the room with the
+incoming-call bar; in encrypted chats the type is hidden and the call pushes as a message. Unknown or gone subscriptions are returned as `rejected`, and Synapse then removes the pusher.
 """
 from __future__ import annotations
 
@@ -32,6 +34,8 @@ gateway = APIRouter()   # mounted by app.main at the root, with the shared publi
 log = logging.getLogger(__name__)
 APP_ID = "povu.connect.web"
 TEXT = {"title": "POVU CONNECT", "body": "You have a new message. Open POVU CONNECT to read it."}
+CALL_TEXT = {"title": "POVU CONNECT", "body": "Incoming call. Open POVU CONNECT to answer."}
+CALL_TYPES = {"org.matrix.msc4075.rtc.notification", "m.rtc.notification"}
 
 
 class Keys(BaseModel):
@@ -111,8 +115,10 @@ async def connect_push_notify(payload: dict, db: AsyncSession = Depends(get_db))
     now = datetime.now(timezone.utc)
     room = n.get("room_id") if isinstance(n.get("room_id"), str) else None
     unread = (n.get("counts") or {}).get("unread") if isinstance(n.get("counts"), dict) else None
-    msg = json.dumps({**TEXT, "url": "/" + (f"?room={quote(room, safe='')}" if room else ""), "tag": room or "povu-connect",
-                      "unread": unread if isinstance(unread, int) else None}).encode()
+    def msg(call: bool) -> bytes:
+        url = "/" + (f"?room={quote(room, safe='')}" + ("&ring=1" if call else "") if room else "")
+        return json.dumps({**(CALL_TEXT if call else TEXT), "url": url, "tag": (room or "povu-connect") + (":call" if call else ""),
+                           "unread": unread if isinstance(unread, int) else None}).encode()
     async with provider_client(timeout=10) as client:
         for dev in n["devices"][:20]:
             pushkey = dev.get("pushkey") if isinstance(dev, dict) else None
@@ -128,7 +134,7 @@ async def connect_push_notify(payload: dict, db: AsyncSession = Depends(get_db))
                 continue
             key = key or (await vapid_keys(db))[0]
             try:
-                r = await client.post(sub.endpoint, content=encrypt(msg, sub.p256dh, sub.auth), headers={
+                r = await client.post(sub.endpoint, content=encrypt(msg(n.get("type") in CALL_TYPES), sub.p256dh, sub.auth), headers={
                     "Authorization": vapid_header(sub.endpoint, key, _subject()), "TTL": str(TTL_SECONDS),
                     "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", "Urgency": "high"})
                 status = r.status_code
