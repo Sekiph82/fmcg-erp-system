@@ -61,6 +61,24 @@ Node (72 production packages): MIT 53, ISC 11, Apache-2.0 3, plus BSD-3-Clause, 
 
 No paid or unauthorised licence was found in the dependency set. AI providers (Anthropic, OpenAI, Google) are services with keys held by the owner; none is activated.
 
+## M56 open-source reuse register (NOTICE)
+
+Packages and images adopted by M56 (plan: `coordination/milestones/M56/REUSE_PLAN.md`). Each row is installed only by its own task, which pins the
+exact version, adds it to the SBOM outputs above and keeps the upstream licence text and attribution next to the service that uses it.
+
+| Component | Licence | Used by | How it is taken | Status |
+|---|---|---|---|---|
+| `@pdfme/common`, `@pdfme/schemas`, `@pdfme/generator` (pdfme) | MIT | M56.S01.T001 `pdf-render` sidecar | published npm packages, pinned; no source vendored | not installed yet |
+| `@pdfme/ui` (pdfme) | MIT | M56.S01.T002 template designer | published npm package, pinned | not installed yet |
+| LiveKit Agents (`livekit-agents`) | Apache-2.0 | M56.S06.T001 voice agent worker | published Python package, pinned, own process | not installed yet |
+| PaddleOCR models (ONNX exports) | Apache-2.0 | M56.S03.T001 OCR sidecar | model files with their licence and model card | not installed yet |
+| Uptime Kuma 2 image (`louislam/uptime-kuma`) | MIT | M56.S05.T001 monitoring sidecar | upstream image pinned by digest, no code copied | not installed yet |
+| Noto Sans fonts | OFL-1.1 | M56.S01.T001 PDF glyphs (Turkish/Swahili) | font files with OFL text | not installed yet |
+
+Sidecars are called only through `core/provider_http.internal_client()` (allow-list, service token, private-IP pinning; see
+`docs/INTEGRATION_HARNESS.md`). opensourcepos, missed-call-textback and auto-reply-calls contribute behaviours/ideas only (clean-room); no code or
+licence obligation is taken from them.
+
 ## Reproducible builds and update procedure
 
 1. Python: generate a constraints file from a clean resolve (`pip install -r requirements.txt && pip freeze > requirements.lock`) in the Linux image and install with `pip install -c requirements.lock -r requirements.txt`; commit it. Not done here because the resolve must happen on Linux/Python 3.12 for marker-only packages.

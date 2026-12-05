@@ -10,7 +10,7 @@ This root `TASKS.md` is the single authoritative current project-status tracker 
 
 - Current Milestone: M55 local acceptance done 2026-12-05 (M48, M49, M50 ACCEPTED 2026-11-26; M51 ACCEPTED 2026-11-27)
 - Current Sprint: M55.S02
-- Current Task: M55.S02.T001 [P] (local PASS, owner commissioning BLOCKED); next open rows in TASKS order
+- Current Task: M56.S00.T001 [v] (internal sidecar client); next M56.S01.T001 (pdfme render sidecar)
 - Current Task Status: M52 NOT DONE (2026-11-28). Software gates pass, but the independent rubric scoring (T014) and matrix closure (T047) FAIL. Remediation batch M52.S01.T019 is open (coordination/milestones/M52/gate/12_quality_scores.md, 13_matrix_closure.md).
 - Next Task/Action: Claude autonomously executes all 60 audit recommendations plus mandatory full persona/mobile acceptance, fixes any newly verified software defect and closes M48–M52 only through consolidated milestone gates. No real company accounts or factory needed. After M52 acceptance and synchronization, continue autonomously with M53–M55 POVU CONNECT.
 - Required Actor: CLAUDE (sole active autonomous task runner and tracker writer)
@@ -4266,7 +4266,8 @@ Sequencing: S00 first. S01, S02, S03, S04 and S05 are independent and run in par
 - Daraja and KRA eTIMS credentials.
 
 ## M56.S00
-- [ ] M56.S00.T001 — Internal service client and sidecar conventions
+- [v] M56.S00.T001 — Internal service client and sidecar conventions
+  - Done 2026-12-05: `core/provider_http.internal_client(base_url)` with settings INTERNAL_SERVICE_HOSTS (host:port allow-list), INTERNAL_SERVICE_TOKEN (sent as X-Internal-Token; no token = no client) and INTERNAL_SERVICE_MODE live|local|off (blank = live in production, local elsewhere); live pins the connection to private addresses of the allowed host+port (DNS flip to public/link-local refused at connect), local allows loopback/*.localhost/*.test only, a request to another origin on the same client is refused. Docs: docs/INTEGRATION_HARNESS.md (Internal sidecars row), docs/DEPENDENCIES_SBOM.md (M56 reuse register: pdfme MIT, LiveKit Agents Apache-2.0, PaddleOCR models Apache-2.0, Uptime Kuma MIT, Noto OFL; each installed and pinned by its own task). Tests: backend/tests/test_m56_s00_internal_client.py 10 passed (with the M43/M50 egress tests, 27 passed); no-DB suite 2436 passed, 1025 skipped. No table, no endpoint (none needed).
   - **Reuse and implementation:** New `core/provider_http.internal_client()`: `INTERNAL_SERVICE_HOSTS` allow-list, private-IP pinning, a service-token header, and live/local/off modes mirroring `provider_client`. Settings and docs. SBOM/NOTICE entries for every adopted package (pdfme, LiveKit Agents, PaddleOCR/ONNX models, Uptime Kuma image).
   - **Acceptance at milestone gate:** Calls to a non-allow-listed host and calls without a token are refused; private-IP pinning holds after a DNS change; each mode behaves as documented.
   - **Depends on:** none

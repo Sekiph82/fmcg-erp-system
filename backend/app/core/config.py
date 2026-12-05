@@ -296,6 +296,10 @@ class Settings(BaseSettings):
     # ── Provider egress + delegated OAuth (M43.S00.T004) ─────────────────────
     # PROVIDER_EGRESS: live | local | off; blank = live in production, local (simulators only) elsewhere.
     PROVIDER_EGRESS: str = ""
+    # M56.S00.T001 internal sidecars (core/provider_http.internal_client): host:port allow-list, shared service token, live|local|off
+    INTERNAL_SERVICE_HOSTS: str = ""
+    INTERNAL_SERVICE_TOKEN: str = ""
+    INTERNAL_SERVICE_MODE: str = ""
     OAUTH_REDIRECT_BASE_URL: str = ""          # blank = PUBLIC_API_URL; callback is /api/v1/integrations/oauth/callback
     GOOGLE_OAUTH_CLIENT_ID: str = ""
     GOOGLE_OAUTH_CLIENT_SECRET: str = ""

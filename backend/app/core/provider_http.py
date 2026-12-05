@@ -238,3 +238,56 @@ def provider_client(timeout: float = 20.0, allow_endpoint: Optional[str] = None,
     guard = [] if explicit_transport else [_make_guard(allowed, allow_plain_http) if allowed else _guard]
     hooks = {**hooks, "request": [*guard, _stamp_correlation, *hooks.get("request", [])]}
     return httpx.AsyncClient(timeout=timeout, follow_redirects=False, event_hooks=hooks, **kwargs)
+
+
+# ── Internal sidecars (M56.S00.T001) ─────────────────────────────────────────
+# Our own services on the private network (pdf-render, OCR, voice agent, monitoring). One client per service base URL:
+# - INTERNAL_SERVICE_HOSTS: comma-separated host:port allow-list; any other origin is refused before a socket is opened.
+# - INTERNAL_SERVICE_TOKEN: sent as X-Internal-Token on every call; no token configured = no call.
+# - INTERNAL_SERVICE_MODE: live | local | off (blank = live in production, local elsewhere), like PROVIDER_EGRESS:
+#   live pins the connection to PRIVATE addresses only (a DNS change to a public or link-local address is refused at connect time),
+#   local allows only loopback / *.localhost / *.test hosts, off refuses everything.
+INTERNAL_TOKEN_HEADER = "X-Internal-Token"
+
+
+def internal_mode() -> str:
+    mode = (getattr(settings, "INTERNAL_SERVICE_MODE", "") or "").strip().lower()
+    if mode in ("live", "local", "off"):
+        return mode
+    return "live" if settings.ENVIRONMENT == "production" else "local"
+
+
+def _internal_hosts() -> set[tuple[str, int]]:
+    out = set()
+    for item in (getattr(settings, "INTERNAL_SERVICE_HOSTS", "") or "").split(","):
+        host, _, port = item.strip().lower().rpartition(":")
+        if host and port.isdigit():
+            out.add((host.strip("[]"), int(port)))
+    return out
+
+
+def internal_client(base_url: str, timeout: float = 10.0) -> httpx.AsyncClient:
+    """Client for ONE allow-listed internal service. Raises EgressBlocked (nothing sent) when the service may not be called."""
+    mode = internal_mode()
+    origin = _origin_key(base_url)
+    if mode == "off":
+        raise EgressBlocked("Internal service calls are switched off (INTERNAL_SERVICE_MODE=off).")
+    if origin[0] not in ("http", "https") or (origin[1], origin[2]) not in _internal_hosts():
+        raise EgressBlocked(f"{origin[1]}:{origin[2]} is not in INTERNAL_SERVICE_HOSTS; refused.")
+    token = getattr(settings, "INTERNAL_SERVICE_TOKEN", "") or ""
+    if not token:
+        raise EgressBlocked("INTERNAL_SERVICE_TOKEN is not set; internal services refuse calls without it.")
+    if mode == "local" and not _is_local_host(origin[1]):
+        raise EgressBlocked(f"Only local services are allowed here; refused {origin[1]}.")
+
+    async def same_origin(request: httpx.Request) -> None:       # a redirect target or absolute URL elsewhere is refused
+        if _origin_key(str(request.url)) != origin:
+            raise EgressBlocked("Internal clients call their own service only.")
+
+    kwargs = {}
+    if _test_transport is not None:
+        kwargs["transport"] = _test_transport
+    elif mode == "live":
+        kwargs["transport"] = pinned_transport(origin[1], private_only=True, allow_port=origin[2])
+    return httpx.AsyncClient(base_url=base_url, timeout=timeout, follow_redirects=False, headers={INTERNAL_TOKEN_HEADER: token},
+                             event_hooks={"request": [same_origin, _stamp_correlation]}, **kwargs)
