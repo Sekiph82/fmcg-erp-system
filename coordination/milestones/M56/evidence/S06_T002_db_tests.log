@@ -1,0 +1,26 @@
+M56.S06.T002 covering DB tests, 2026-12-05, each file on its own fresh DB from m52_tmpl (m49-gate-pg:25432) at alembic head 20261231_0139, ECO_DB=1, app as non-superuser role
+== tests/test_m56_voice_campaign_db.py
+.......                                                                  [100%]
+7 passed in 24.29s
+== tests/test_m56_voice_ai_db.py
+........                                                                 [100%]
+8 passed in 19.13s
+== tests/test_m56_job_heartbeats_db.py
+...                                                                      [100%]
+3 passed in 17.45s
+== tests/test_m56_textback_db.py
+......                                                                   [100%]
+6 passed in 20.79s
+== tests/test_m52_s01_t017_tenancy_db.py
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\sekip\\AppData\\Local\\Temp\\claude\\f1dd17e88af255b2\\01ec6d4a-cc22-4238-9fe1-48b0... NULL OR review_status IN (\'DRAFT\', \'REVIEWED\'))]\n(Background on this error at: https://sqlalche.me/e/21/f405)\n').returncode
+
+tests\test_m52_s01_t017_tenancy_db.py:1019: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_m52_s01_t017_tenancy_db.py::test_migration_from_a_populated_0087_backfills_to_the_default_company_and_loses_nothing
+1 failed, 44 passed in 179.26s (0:02:59)
+
+tenancy: the populated_0087 failure is pre-existing (also failing at S05/S06.T001 and M57 T012/T016 evidence), unrelated to 0139.
+
+== migration round trip on a fresh DB: upgrade head -> downgrade 20261231_0138 -> upgrade head
+20261231_0139 (head)
+m52_resolver_keys has voice_campaign_attempts.id after re-upgrade: 1 row

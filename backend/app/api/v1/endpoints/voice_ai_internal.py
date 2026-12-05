@@ -41,6 +41,14 @@ class CallbackIn(BaseModel):
     phone: str = Field(..., max_length=20)
 
 
+class ResultIn(BaseModel):
+    status: str = Field(..., max_length=12)          # ANSWERED | NO_ANSWER | BUSY | VOICEMAIL | FAILED
+
+
+class OpenIn(BaseModel):
+    room: str = Field(..., max_length=120)
+
+
 class EndIn(BaseModel):
     recording_url: Optional[str] = Field(None, max_length=500)
 
@@ -79,3 +87,19 @@ async def callback(sid: str, body: CallbackIn, db: AsyncSession = Depends(get_db
 @router.post("/sessions/{sid}/end", dependencies=[Depends(_auth)])
 async def end(sid: str, body: EndIn, db: AsyncSession = Depends(get_db)):
     return await _run(db, va.end(db, sid, body.recording_url))
+
+
+# ── M56.S06.T002 outbound campaign calls (company from the attempt id) ───────
+
+@router.post("/attempts/{aid}/result", dependencies=[Depends(_auth)])
+async def attempt_result(aid: str, body: ResultIn, db: AsyncSession = Depends(get_db)):
+    from app.services import voice_campaign_service as vcs
+    a = await _run(db, vcs.report(db, aid, body.status))
+    return {"attempt_id": str(a.id), "status": a.status}
+
+
+@router.post("/attempts/{aid}/session", dependencies=[Depends(_auth)])
+async def attempt_session(aid: str, body: OpenIn, db: AsyncSession = Depends(get_db)):
+    from app.services import voice_campaign_service as vcs
+    s, opening = await _run(db, vcs.open_call(db, aid, body.room))
+    return {"session_id": str(s.id), "language": s.language, "status": s.status, "text": opening}

@@ -1,0 +1,4 @@
+M56.S06.T002 no-DB suite, 2026-12-05: env -u DATABASE_URL python -m pytest -q tests
+2469 passed, 1084 skipped in 162.29s (includes tests/test_m56_voice_flows.py 15 passed: strict loader rejects, flowsim-style scenarios for the 3 POVU seed flows)
+frontend npm run test:i18n: pass 5, fail 0 (18 new backend texts in EN/SW/TR)
+voice-agent tests (own venv, livekit-agents 1.8.10): 5 passed, 8 consecutive runs green after making test_refund_is_handed_to_a_person order-insensitive (it was flaky: the spoken line may come before or after the tool call)

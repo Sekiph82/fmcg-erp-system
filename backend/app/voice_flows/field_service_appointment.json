@@ -1,0 +1,76 @@
+{
+  "id": "field_service_appointment",
+  "specVersion": "povu-v1",
+  "purpose": "field_visit",
+  "initialNode": "greet",
+  "global": {
+    "rules": {
+      "en": "Book a POVU merchandiser visit (shelf check and restock) with a shop: a day Monday to Saturday, nothing sold on the call, a person on request.",
+      "sw": "Kupanga ziara ya mpangaji bidhaa wa POVU (kukagua rafu na kujaza) na duka: siku Jumatatu hadi Jumamosi, hakuna mauzo kwenye simu, mtu akiombwa.",
+      "tr": "Bir dükkânla POVU reyon görevlisi ziyareti ayarlama (raf kontrolü ve dolum): pazartesiden cumartesiye bir gün, telefonda satış yok, istenirse bir kişi."
+    },
+    "alwaysAllowedTools": ["transfer_to_agent", "hangup"],
+    "on": [
+      {"intent": "human", "tool": "transfer_to_agent"},
+      {"intent": "bye", "tool": "hangup"}
+    ],
+    "transitions": [
+      {"tool": "transfer_to_agent", "condition": {"slot": "result.ok", "op": "EQ", "value": 1}, "target": "finish_transfer"},
+      {"tool": "hangup", "target": "finish"}
+    ],
+    "maxTurns": 10,
+    "maxMisses": 2,
+    "maxDurationSec": 180,
+    "closingTarget": "finish",
+    "fallbackTarget": "finish_transfer"
+  },
+  "nodes": {
+    "greet": {
+      "announce": {
+        "en": "Hello, this is the POVU assistant. Our merchandiser would like to visit your shop to check and restock the POVU shelf. Which day suits you, Monday to Saturday?",
+        "sw": "Habari, huyu ni msaidizi wa POVU. Mpangaji bidhaa wetu angependa kutembelea duka lako kukagua na kujaza rafu ya POVU. Ni siku gani inakufaa, Jumatatu hadi Jumamosi?",
+        "tr": "Merhaba, POVU asistanı. Reyon görevlimiz POVU rafını kontrol edip doldurmak için dükkânınıza uğramak istiyor. Pazartesiden cumartesiye hangi gün uygun?"
+      },
+      "reprompt": {
+        "en": "Please say a day from Monday to Saturday, for example Thursday.",
+        "sw": "Tafadhali sema siku kati ya Jumatatu na Jumamosi, kwa mfano Alhamisi.",
+        "tr": "Lütfen pazartesiden cumartesiye bir gün söyleyin, örneğin perşembe."
+      },
+      "tools": ["visit_book"],
+      "on": [
+        {"intent": "no", "tool": "hangup"},
+        {"intent": "day", "tool": "visit_book", "arg": "day"}
+      ],
+      "transitions": [
+        {"tool": "visit_book", "condition": {"slot": "result.booked", "op": "EQ", "value": 1}, "target": "booked"}
+      ]
+    },
+    "booked": {
+      "announce": {
+        "en": "Thank you. Our merchandiser will visit on {slots.visit_book.args.date}. Goodbye.",
+        "sw": "Asante. Mpangaji bidhaa wetu atakutembelea {slots.visit_book.args.date}. Kwaheri.",
+        "tr": "Teşekkürler. Reyon görevlimiz {slots.visit_book.args.date} tarihinde uğrayacak. İyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "finish": {
+      "announce": {
+        "en": "Understood. Thank you, goodbye.",
+        "sw": "Sawa. Asante, kwaheri.",
+        "tr": "Anlaşıldı. Teşekkürler, iyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "finish_transfer": {
+      "announce": {
+        "en": "Certainly. A member of our team will call you back shortly. Goodbye.",
+        "sw": "Bila shaka. Mtu kutoka timu yetu atakupigia hivi karibuni. Kwaheri.",
+        "tr": "Elbette. Ekibimizden biri kısa süre içinde sizi arayacak. İyi günler."
+      },
+      "terminal": true,
+      "end": "transfer"
+    }
+  }
+}

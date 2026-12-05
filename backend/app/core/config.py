@@ -138,6 +138,11 @@ class Settings(BaseSettings):
     OPS_HEARTBEAT_TOKEN: str = ""                     # M56.S05.T001: bearer token of GET /api/v1/ops/job-heartbeats; blank = endpoint off (404)
     VOICE_AI_TOKEN: str = ""             # M56.S06.T001 voice-agent worker -> /api/v1/voice-ai (unset: API off)
     VOICE_AI_STALE_MINUTES: int = 10     # a call with no turn for this long is closed (crashed worker)
+    LIVEKIT_URL: str = ""                # M56.S06.T002 outbound campaign dials (Twirp CreateSIPParticipant); blank = dialer off
+    LIVEKIT_API_KEY: str = ""
+    LIVEKIT_API_SECRET: str = ""
+    LIVEKIT_SIP_OUTBOUND_TRUNK_ID: str = ""
+    VOICE_AGENT_NAME: str = "povu-voice"  # LiveKit agent dispatched into a campaign call room
     MEDIA_MAX_UPLOAD_BYTES: int = 209_715_200        # 200 MiB
     DOCUMENT_CLAMAV_HOST: str = ""
     DOCUMENT_CLAMAV_PORT: int = 3310

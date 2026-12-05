@@ -142,10 +142,18 @@ async def turn(db: AsyncSession, sid: str, text: str) -> dict:
     if not text:
         raise CCError("Nothing was said.", 422)
     call = await db.get(CallLog, s.call_id) if s.call_id else None
-    chat = await db.get(CRMChatSession, s.chat_session_id)
     t = _now()
     s.turns, s.last_turn_at = s.turns + 1, t
     _log(call, "Caller", service_agent.redact(text))
+    if s.flow_state is not None:                                     # M56.S06.T002 campaign call: the approved flow speaks
+        from app.services import voice_campaign_service
+        r = await voice_campaign_service.flow_turn(db, s, call, text)
+        _log(call, "Agent", r["text"])
+        await db.flush()
+        if r["action"] == "end":
+            await end(db, str(s.id))
+        return r
+    chat = await db.get(CRMChatSession, s.chat_session_id)
     if s.consent is None and (YES.match(text) or NO.match(text)):    # the answer to the greeting's consent question
         s.consent = bool(YES.match(text))
         if call is not None:
@@ -218,6 +226,9 @@ async def end(db: AsyncSession, sid: str, recording_url: Optional[str] = None, s
             call.duration_seconds = int((t - s.started_at).total_seconds())
             call.status, call.outcome = "COMPLETED", "ANSWERED"
             call.transcription_status = "DONE" if call.transcript else None
+    if s.attempt_id is not None:                                      # M56.S06.T002 campaign call: attempt, contact, wrap-up draft
+        from app.services import voice_campaign_service
+        await voice_campaign_service.finish_attempt(db, s, call)
     await db.flush()
     return {"text": _say(s, "bye"), "status": s.status, "recording_stored": stored}
 

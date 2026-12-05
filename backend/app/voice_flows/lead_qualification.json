@@ -1,0 +1,115 @@
+{
+  "id": "lead_qualification",
+  "specVersion": "povu-v1",
+  "purpose": "lead_qualification",
+  "initialNode": "greet",
+  "global": {
+    "rules": {
+      "en": "Qualify a shop that asked about POVU home-care products: two short questions, offer a sales rep visit, no prices or promises, a person on request.",
+      "sw": "Kuhakiki duka lililouliza kuhusu bidhaa za POVU: maswali mawili mafupi, kutoa ziara ya mwakilishi wa mauzo, hakuna bei wala ahadi, mtu akiombwa.",
+      "tr": "POVU ev bakım ürünlerini soran bir dükkânı değerlendirme: iki kısa soru, satış temsilcisi ziyareti önerisi, fiyat veya söz yok, istenirse bir kişi."
+    },
+    "alwaysAllowedTools": ["transfer_to_agent", "hangup"],
+    "on": [
+      {"intent": "human", "tool": "transfer_to_agent"},
+      {"intent": "bye", "tool": "hangup"}
+    ],
+    "transitions": [
+      {"tool": "transfer_to_agent", "condition": {"slot": "result.ok", "op": "EQ", "value": 1}, "target": "finish_transfer"},
+      {"tool": "hangup", "target": "finish"}
+    ],
+    "maxTurns": 12,
+    "maxMisses": 2,
+    "maxDurationSec": 240,
+    "closingTarget": "finish",
+    "fallbackTarget": "finish_transfer"
+  },
+  "nodes": {
+    "greet": {
+      "announce": {
+        "en": "Hello, this is the POVU assistant. You asked about POVU home-care products for your shop. Is now a good time for two quick questions?",
+        "sw": "Habari, huyu ni msaidizi wa POVU. Uliuliza kuhusu bidhaa za usafi za POVU kwa duka lako. Je, sasa ni wakati mzuri kwa maswali mawili mafupi?",
+        "tr": "Merhaba, POVU asistanı. Dükkânınız için POVU ev bakım ürünlerini sormuştunuz. İki kısa soru için uygun musunuz?"
+      },
+      "tools": ["lead_record"],
+      "on": [
+        {"intent": "no", "tool": "hangup"},
+        {"intent": "yes", "tool": "lead_record", "arg": "text"}
+      ],
+      "transitions": [
+        {"tool": "lead_record", "target": "ask_volume"}
+      ]
+    },
+    "ask_volume": {
+      "announce": {
+        "en": "Thank you. About how many cartons of cleaning products does your shop sell in a month?",
+        "sw": "Asante. Duka lako huuza takriban katoni ngapi za bidhaa za usafi kwa mwezi?",
+        "tr": "Teşekkürler. Dükkânınız ayda yaklaşık kaç koli temizlik ürünü satıyor?"
+      },
+      "tools": ["lead_record"],
+      "on": [
+        {"intent": "any", "tool": "lead_record", "arg": "text"}
+      ],
+      "transitions": [
+        {"tool": "lead_record", "target": "ask_visit"}
+      ]
+    },
+    "ask_visit": {
+      "announce": {
+        "en": "Would a visit from a POVU sales rep help? If so, say a day, for example Tuesday.",
+        "sw": "Je, ziara ya mwakilishi wa mauzo wa POVU itasaidia? Kama ndiyo, sema siku, kwa mfano Jumanne.",
+        "tr": "Bir POVU satış temsilcisinin ziyareti işinize yarar mı? Evetse bir gün söyleyin, örneğin salı."
+      },
+      "reprompt": {
+        "en": "Which day would suit a visit, Monday to Saturday?",
+        "sw": "Ni siku gani inafaa kwa ziara, Jumatatu hadi Jumamosi?",
+        "tr": "Ziyaret için hangi gün uygun, pazartesiden cumartesiye?"
+      },
+      "tools": ["visit_book"],
+      "on": [
+        {"intent": "no", "tool": "hangup"},
+        {"intent": "day", "tool": "visit_book", "arg": "day"}
+      ],
+      "transitions": [
+        {"tool": "visit_book", "condition": {"slot": "result.booked", "op": "EQ", "value": 1}, "target": "booked"},
+        {"tool": "hangup", "target": "thanks", "priority": 1}
+      ]
+    },
+    "booked": {
+      "announce": {
+        "en": "Thank you. A POVU sales rep will visit on {slots.visit_book.args.date}. Goodbye.",
+        "sw": "Asante. Mwakilishi wa mauzo wa POVU atakutembelea {slots.visit_book.args.date}. Kwaheri.",
+        "tr": "Teşekkürler. Bir POVU satış temsilcisi {slots.visit_book.args.date} tarihinde uğrayacak. İyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "thanks": {
+      "announce": {
+        "en": "Thank you for your time. You can reach POVU any time on this number. Goodbye.",
+        "sw": "Asante kwa muda wako. Unaweza kuwasiliana na POVU wakati wowote kwa nambari hii. Kwaheri.",
+        "tr": "Zaman ayırdığınız için teşekkürler. POVU'ya her zaman bu numaradan ulaşabilirsiniz. İyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "finish": {
+      "announce": {
+        "en": "Sorry to have bothered you. Thank you, goodbye.",
+        "sw": "Samahani kwa usumbufu. Asante, kwaheri.",
+        "tr": "Rahatsız ettiğim için özür dilerim. Teşekkürler, iyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "finish_transfer": {
+      "announce": {
+        "en": "Certainly. A member of our team will call you back shortly. Goodbye.",
+        "sw": "Bila shaka. Mtu kutoka timu yetu atakupigia hivi karibuni. Kwaheri.",
+        "tr": "Elbette. Ekibimizden biri kısa süre içinde sizi arayacak. İyi günler."
+      },
+      "terminal": true,
+      "end": "transfer"
+    }
+  }
+}

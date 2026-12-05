@@ -70,9 +70,8 @@ async def test_refund_is_handed_to_a_person(erp):
     async with _llm(erp) as llm, AgentSession(llm=llm) as sess:
         await sess.start(agent)
         result = await sess.run(user_input="I want a refund now")
-        result.expect.skip_next_event_if(type="message", role="assistant")
-        result.expect.next_event().is_function_call(name="transfer_to_human")
-        result.expect.next_event().is_function_call_output()
+        kinds = [(e.type, getattr(e.item, "name", None)) for e in result.events]   # the spoken line may land before or after the tool
+        assert ("function_call", "transfer_to_human") in kinds and any(k == "function_call_output" for k, _ in kinds)
     assert agent.transferred                                          # no TRANSFER_SIP_URI here: ERP queue only
 
 

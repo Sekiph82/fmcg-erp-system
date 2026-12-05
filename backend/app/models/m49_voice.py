@@ -203,3 +203,88 @@ class VoiceAiSession(Base, TimestampMixin):
     started_at = Column(DateTime(timezone=True), nullable=False)
     last_turn_at = Column(DateTime(timezone=True), nullable=False)
     ended_at = Column(DateTime(timezone=True), nullable=True)
+    flow_id = Column(UUID(as_uuid=True), ForeignKey("voice_ai_flows.id", ondelete="SET NULL"), nullable=True)   # M56.S06.T002
+    flow_state = Column(JSONB, nullable=True)                                    # voice_flow.Run state on a campaign call
+    attempt_id = Column(UUID(as_uuid=True), ForeignKey("voice_campaign_attempts.id", ondelete="SET NULL"), nullable=True)
+
+
+# ── M56.S06.T002 voice flows and outbound AI campaigns ───────────────────────
+
+class VoiceAiFlow(Base, TimestampMixin):
+    __tablename__ = "voice_ai_flows"
+    __table_args__ = (UniqueConstraint("key", "version"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    key = Column(String(60), nullable=False)
+    version = Column(Integer, nullable=False)
+    purpose = Column(String(20), nullable=False)
+    spec = Column(JSONB, nullable=False)
+    status = Column(String(10), nullable=False, default="DRAFT")                 # DRAFT | APPROVED | RETIRED
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    approved_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    approved_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class VoiceDnc(Base, TimestampMixin):
+    __tablename__ = "voice_dnc"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    phone = Column(String(20), nullable=False, unique=True)                       # E.164
+    reason = Column(String(200), nullable=True)
+    added_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class VoiceCampaign(Base, TimestampMixin):
+    __tablename__ = "voice_campaigns"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    name = Column(String(120), nullable=False)
+    flow_id = Column(UUID(as_uuid=True), ForeignKey("voice_ai_flows.id"), nullable=False)
+    queue_id = Column(UUID(as_uuid=True), ForeignKey("voice_queues.id", ondelete="SET NULL"), nullable=True)   # callbacks land here
+    language = Column(String(2), nullable=False, default="en")
+    status = Column(String(10), nullable=False, default="DRAFT")                 # DRAFT | RUNNING | PAUSED | DONE
+    consent_basis = Column(String(300), nullable=False)                          # why these people may be called (Kenya DPA)
+    window_start = Column(Integer, nullable=False, default=8)                    # EAT hours [start, end)
+    window_end = Column(Integer, nullable=False, default=19)
+    days = Column(String(7), nullable=False, default="012345")                   # Python weekdays; Sunday off by default
+    holidays = Column(JSONB, nullable=False, default=list)                       # extra ISO dates off
+    max_attempts = Column(Integer, nullable=False, default=3)
+    retry_minutes = Column(Integer, nullable=False, default=120)
+    max_concurrent = Column(Integer, nullable=False, default=2)                  # answered calls in progress
+    created_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+
+
+class VoiceCampaignContact(Base, TimestampMixin):
+    __tablename__ = "voice_campaign_contacts"
+    __table_args__ = (UniqueConstraint("campaign_id", "phone"),)
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id = Column(UUID(as_uuid=True), ForeignKey("voice_campaigns.id", ondelete="CASCADE"), nullable=False)
+    phone = Column(String(20), nullable=False)
+    customer_id = Column(UUID(as_uuid=True), ForeignKey("customers.id", ondelete="SET NULL"), nullable=True)
+    crm_record_id = Column(UUID(as_uuid=True), ForeignKey("crm_records.id", ondelete="SET NULL"), nullable=True)
+    dunning_case_id = Column(UUID(as_uuid=True), ForeignKey("dunning_cases.id", ondelete="SET NULL"), nullable=True)
+    state = Column(String(10), nullable=False, default="PENDING")                # PENDING|DIALING|IN_CALL|DONE|DNC|EXHAUSTED
+    attempts = Column(Integer, nullable=False, default=0)
+    next_attempt_at = Column(DateTime(timezone=True), nullable=True)
+    outcome = Column(String(20), nullable=True)
+    result = Column(JSONB, nullable=False, default=dict)
+
+
+class VoiceCampaignAttempt(Base, TimestampMixin):
+    """Written BEFORE the dial (write-ahead); its id is the idempotency key of the dial."""
+    __tablename__ = "voice_campaign_attempts"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    campaign_id = Column(UUID(as_uuid=True), ForeignKey("voice_campaigns.id", ondelete="CASCADE"), nullable=False)
+    contact_id = Column(UUID(as_uuid=True), ForeignKey("voice_campaign_contacts.id", ondelete="CASCADE"), nullable=False)
+    status = Column(String(12), nullable=False, default="QUEUED")  # QUEUED|DIALING|ANSWERED|NO_ANSWER|BUSY|VOICEMAIL|FAILED|COMPLETED
+    provider_ref = Column(String(120), nullable=True)
+    error = Column(String(300), nullable=True)
+    session_id = Column(UUID(as_uuid=True), ForeignKey("voice_ai_sessions.id", ondelete="SET NULL"), nullable=True)
+    dialed_at = Column(DateTime(timezone=True), nullable=True)
+    answered_at = Column(DateTime(timezone=True), nullable=True)
+    ended_at = Column(DateTime(timezone=True), nullable=True)
+    wrapup_draft = Column(Text, nullable=True)                                   # drafted from the call, confirmed by a person
+    wrapup_confirmed_by = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    wrapup_confirmed_at = Column(DateTime(timezone=True), nullable=True)

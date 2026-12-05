@@ -1,0 +1,137 @@
+{
+  "id": "early_collections",
+  "specVersion": "povu-v1",
+  "purpose": "collections",
+  "initialNode": "greet",
+  "global": {
+    "rules": {
+      "en": "Friendly reminder for slightly overdue POVU invoices. Bill details only after the account holder confirms; no threats or pressure; a dispute goes to a person; amounts come from the dunning case only.",
+      "sw": "Ukumbusho wa kirafiki kwa ankara za POVU zilizochelewa kidogo. Maelezo ya bili tu baada ya mwenye akaunti kuthibitisha; hakuna vitisho; malalamiko huenda kwa mtu; kiasi hutoka kwenye kesi ya madeni tu.",
+      "tr": "Az gecikmiş POVU faturaları için nazik hatırlatma. Fatura ayrıntıları yalnızca hesap sahibi onayladıktan sonra; tehdit veya baskı yok; itiraz bir kişiye gider; tutarlar yalnızca tahsilat dosyasından gelir."
+    },
+    "alwaysAllowedTools": ["transfer_to_agent", "hangup"],
+    "on": [
+      {"intent": "human", "tool": "transfer_to_agent"},
+      {"intent": "bye", "tool": "hangup"}
+    ],
+    "transitions": [
+      {"tool": "transfer_to_agent", "condition": {"slot": "result.ok", "op": "EQ", "value": 1}, "target": "finish_transfer"},
+      {"tool": "hangup", "target": "finish"}
+    ],
+    "maxTurns": 12,
+    "maxMisses": 2,
+    "maxDurationSec": 240,
+    "closingTarget": "finish",
+    "fallbackTarget": "need_transfer"
+  },
+  "nodes": {
+    "greet": {
+      "announce": {
+        "en": "Hello, this is the POVU accounts assistant calling for the account holder of the number ending {slots.contact.last4}. Am I speaking with the account holder?",
+        "sw": "Habari, huyu ni msaidizi wa hesabu wa POVU, ninampigia mwenye akaunti ya nambari inayoishia {slots.contact.last4}. Je, ninaongea na mwenye akaunti?",
+        "tr": "Merhaba, POVU muhasebe asistanı; {slots.contact.last4} ile biten numaranın hesap sahibini arıyorum. Hesap sahibiyle mi görüşüyorum?"
+      },
+      "reprompt": {
+        "en": "Sorry, am I speaking with the account holder? Please say yes or no.",
+        "sw": "Samahani, je, ninaongea na mwenye akaunti? Tafadhali sema ndiyo au hapana.",
+        "tr": "Affedersiniz, hesap sahibiyle mi görüşüyorum? Lütfen evet veya hayır deyin."
+      },
+      "tools": ["bill_lookup"],
+      "on": [
+        {"intent": "not_owner", "tool": "hangup"},
+        {"intent": "no", "tool": "hangup"},
+        {"intent": "yes", "tool": "bill_lookup"}
+      ],
+      "transitions": [
+        {"tool": "bill_lookup", "condition": {"slot": "result.found", "op": "EQ", "value": 1}, "target": "remind"},
+        {"tool": "bill_lookup", "condition": {"slot": "result.found", "op": "EQ", "value": 0}, "target": "no_bill", "priority": 1}
+      ]
+    },
+    "remind": {
+      "announce": {
+        "en": "Thank you. This is a friendly reminder: POVU invoices of KES {slots.bill_lookup.amount} are open, the oldest was due on {slots.bill_lookup.due_date}, {slots.bill_lookup.days_overdue} days ago. It may simply have been missed. When would it suit you to pay?",
+        "sw": "Asante. Huu ni ukumbusho wa kirafiki: ankara za POVU za KES {slots.bill_lookup.amount} bado hazijalipwa, ya zamani zaidi ilipaswa kulipwa {slots.bill_lookup.due_date}, siku {slots.bill_lookup.days_overdue} zilizopita. Huenda ilisahaulika tu. Ni lini itakufaa kulipa?",
+        "tr": "Teşekkürler. Nazik bir hatırlatma: KES {slots.bill_lookup.amount} tutarında açık POVU faturaları var, en eskisinin vadesi {slots.bill_lookup.due_date}, {slots.bill_lookup.days_overdue} gün önceydi. Belki gözden kaçmıştır. Ne zaman ödemeniz uygun olur?"
+      },
+      "reprompt": {
+        "en": "When would it suit you to pay? You can say a day, for example Friday.",
+        "sw": "Ni lini itakufaa kulipa? Unaweza kusema siku, kwa mfano Ijumaa.",
+        "tr": "Ne zaman ödemeniz uygun olur? Bir gün söyleyebilirsiniz, örneğin cuma."
+      },
+      "tools": ["promise_record", "dispute_record"],
+      "on": [
+        {"intent": "dispute", "tool": "dispute_record", "arg": "text"},
+        {"intent": "no", "tool": "hangup"},
+        {"intent": "date", "tool": "promise_record", "arg": "date"}
+      ],
+      "transitions": [
+        {"tool": "promise_record", "condition": {"slot": "result.recorded", "op": "EQ", "value": 1}, "target": "promised"},
+        {"tool": "dispute_record", "condition": {"slot": "result.recorded", "op": "EQ", "value": 1}, "target": "disputed"},
+        {"tool": "hangup", "target": "finish_declined", "priority": 1}
+      ]
+    },
+    "promised": {
+      "announce": {
+        "en": "Thank you, we have noted payment by {slots.promise_record.args.date}. You can pay by M-Pesa to the POVU paybill on your invoice. Goodbye.",
+        "sw": "Asante, tumeandika malipo kufikia {slots.promise_record.args.date}. Unaweza kulipa kwa M-Pesa kwa paybill ya POVU iliyo kwenye ankara yako. Kwaheri.",
+        "tr": "Teşekkürler, {slots.promise_record.args.date} tarihine kadar ödemeyi not ettik. Faturanızdaki POVU paybill numarasına M-Pesa ile ödeyebilirsiniz. İyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "disputed": {
+      "announce": {
+        "en": "Thank you, I have noted that. A member of our accounts team will call you back within one working day. Goodbye.",
+        "sw": "Asante, nimeandika hilo. Mtu kutoka timu yetu ya hesabu atakupigia ndani ya siku moja ya kazi. Kwaheri.",
+        "tr": "Teşekkürler, bunu not ettim. Muhasebe ekibimizden biri bir iş günü içinde sizi arayacak. İyi günler."
+      },
+      "terminal": true,
+      "end": "transfer"
+    },
+    "no_bill": {
+      "announce": {
+        "en": "Our records show nothing overdue on your account. Sorry for the trouble. Goodbye.",
+        "sw": "Kumbukumbu zetu hazionyeshi deni lolote lililochelewa kwenye akaunti yako. Samahani kwa usumbufu. Kwaheri.",
+        "tr": "Kayıtlarımızda hesabınızda gecikmiş bir tutar görünmüyor. Rahatsızlık için özür dileriz. İyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "finish": {
+      "announce": {
+        "en": "Sorry to have bothered you. Thank you, goodbye.",
+        "sw": "Samahani kwa usumbufu. Asante, kwaheri.",
+        "tr": "Rahatsız ettiğim için özür dilerim. Teşekkürler, iyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "finish_declined": {
+      "announce": {
+        "en": "Understood, we won't take more of your time. You can pay any time by M-Pesa to the POVU paybill on your invoice. Goodbye.",
+        "sw": "Sawa, hatutachukua muda wako zaidi. Unaweza kulipa wakati wowote kwa M-Pesa kwa paybill ya POVU iliyo kwenye ankara yako. Kwaheri.",
+        "tr": "Anlaşıldı, daha fazla vaktinizi almayalım. Faturanızdaki POVU paybill numarasına istediğiniz zaman M-Pesa ile ödeyebilirsiniz. İyi günler."
+      },
+      "terminal": true,
+      "end": "hangup"
+    },
+    "finish_transfer": {
+      "announce": {
+        "en": "Certainly. A member of our team will call you back shortly. Goodbye.",
+        "sw": "Bila shaka. Mtu kutoka timu yetu atakupigia hivi karibuni. Kwaheri.",
+        "tr": "Elbette. Ekibimizden biri kısa süre içinde sizi arayacak. İyi günler."
+      },
+      "terminal": true,
+      "end": "transfer"
+    },
+    "need_transfer": {
+      "announce": {
+        "en": "Sorry, I could not help with that. A member of our team will call you back. Goodbye.",
+        "sw": "Samahani, sikuweza kusaidia hilo. Mtu kutoka timu yetu atakupigia. Kwaheri.",
+        "tr": "Üzgünüm, buna yardımcı olamadım. Ekibimizden biri sizi arayacak. İyi günler."
+      },
+      "terminal": true,
+      "end": "transfer"
+    }
+  }
+}

@@ -265,6 +265,7 @@ rule(r"^/public/social/r/([^/]+)", _path("social_automations", "link_slug"), "tr
 rule(r"^/voice-ai/sessions$", _body("voice_queues", "did", ("did",), lambda v: "".join(c for c in str(v) if c.isdigit())),
      "dialled number of a voice-agent call (voice_queues.did)")
 rule(r"^/voice-ai/sessions/([^/]+)/", _path("voice_ai_sessions", "id"), "voice-agent session id (M56.S06.T001)")
+rule(r"^/voice-ai/attempts/([^/]+)/", _path("voice_campaign_attempts", "id"), "outbound campaign attempt id (M56.S06.T002)")
 rule(r"^/public/sms/inbound/", _body("voice_textbacks", "phone_number", ("From", "from"), form=True), "sender phone of an inbound SMS (voice_textbacks)")
 
 

@@ -162,8 +162,14 @@ async def _voice_ai_stale(db) -> None:
     await db.commit()
 
 
+async def _voice_campaigns(db) -> None:
+    """M56.S06.T002: outbound AI campaign dials (write-ahead, calling hours, DNC); commits itself."""
+    from app.services import voice_campaign_service
+    await voice_campaign_service.tick(db)
+
+
 JOBS = [_reconcile, _daily, _payment_attempts, _agents, _warehouse_exports, _sla, _data_sync, _pos_holds, _social_dm, _textbacks,
-        _voice_ai_stale]
+        _voice_ai_stale, _voice_campaigns]
 
 
 async def tick() -> None:

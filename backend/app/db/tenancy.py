@@ -101,6 +101,7 @@ RESOLVER_KEYS = (
     ("social_automations", "link_slug"),   # M56.S04.T001 tracked link of a comment-to-DM reply
     ("voice_textbacks", "phone_number"),   # M56.S04.T002 an inbound SMS reply to a missed-call text-back
     ("voice_queues", "did"), ("voice_ai_sessions", "id"),   # M56.S06.T001 voice-agent worker: dialled number, then session id
+    ("voice_campaign_attempts", "id"),   # M56.S06.T002 campaign dial result / answered call from the worker
 )
 
 # Tables the application role may only READ (M52.S01.T018 R1): it must not extend the resolver allow-list or touch the schema version / audit log.
