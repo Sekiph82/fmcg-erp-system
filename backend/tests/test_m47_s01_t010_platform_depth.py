@@ -263,6 +263,20 @@ async def test_form_shortening_and_smart_properties():
         assert props == {"last_order_date": ("2026-11-20", "SMART"), "preferred_channel": ("CALL", "SMART"),
                          "last_objection": ("shelf price of POVU WhiteCare 1 kg too high", "SMART")}
         assert await cs.recompute_smart_properties(db, [c.id]) == 0                 # idempotent
+        # M52 perf: batched per 1000 contacts. A second contact on the same record (no customer) and one with no links
+        # get their own values in the same batch, and the batch answer equals the single-contact answer.
+        c2 = CRMContact(full_name="Achieng POVU", email=f"a-{uuid.uuid4().hex[:6]}@povu-demo.example.com", source="manual")
+        c3 = CRMContact(full_name="Otieno POVU", email=f"o-{uuid.uuid4().hex[:6]}@povu-demo.example.com", source="manual")
+        db.add_all([c2, c3])
+        await db.flush()
+        await cs.associate(db, c2.id, "crm_record", rec.id)
+        await db.commit()
+        many = await cs.smart_values_many(db, [c.id, c2.id, c3.id])
+        assert many[c.id] == await cs.smart_values(db, c.id)
+        assert many[c2.id] == {"last_order_date": None, "preferred_channel": "CALL", "last_objection": "shelf price of POVU WhiteCare 1 kg too high"}
+        assert many[c3.id] == {"last_order_date": None, "preferred_channel": None, "last_objection": None}
+        assert await cs.recompute_smart_properties(db, [c.id, c2.id, c3.id]) == 2   # c2's channel and objection; c is unchanged, c3 has nothing
+        await db.commit()
         _ = now
 
 

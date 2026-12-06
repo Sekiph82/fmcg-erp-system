@@ -132,53 +132,78 @@ CHANNEL_TYPES = ("CALL", "EMAIL", "WHATSAPP", "MEETING", "VISIT")
 
 
 async def smart_values(db: AsyncSession, contact_id: UUID) -> dict[str, Optional[str]]:
+    return (await smart_values_many(db, [contact_id]))[contact_id]
+
+
+async def smart_values_many(db: AsyncSession, contact_ids: list[UUID]) -> dict[UUID, dict[str, Optional[str]]]:
+    """Smart values for a batch of contacts in four queries (was three or four per contact): last order date over the linked
+    customers, preferred channel and the newest #objection over the newest 500 activities of the linked CRM records."""
     import re
     from app.models.crm import CRMActivity, CRMActivityResult
     from app.models.sales import SalesOrder
-    links = (await db.execute(select(CRMContactAssociation.object_type, CRMContactAssociation.object_id).where(
-        CRMContactAssociation.contact_id == contact_id))).all()
-    customers = [i for t, i in links if t == "customer"]
-    records = [i for t, i in links if t == "crm_record"]
-    last_order = (await db.execute(select(func.max(SalesOrder.order_date)).where(SalesOrder.customer_id.in_(customers)))).scalar() \
-        if customers else None
-    channel = objection = None
-    if records:
-        acts = list((await db.execute(select(CRMActivity).where(CRMActivity.crm_record_id.in_(records))
-                                      .order_by(CRMActivity.created_at.desc()).limit(500))).scalars())
+    customers: dict[UUID, list[UUID]] = {c: [] for c in contact_ids}
+    records: dict[UUID, list[UUID]] = {c: [] for c in contact_ids}
+    for cid, t, oid in (await db.execute(select(CRMContactAssociation.contact_id, CRMContactAssociation.object_type, CRMContactAssociation.object_id)
+                                         .where(CRMContactAssociation.contact_id.in_(contact_ids)))).all():
+        if t == "customer":
+            customers[cid].append(oid)
+        elif t == "crm_record":
+            records[cid].append(oid)
+    all_customers = {i for v in customers.values() for i in v}
+    last_by_customer = dict((await db.execute(select(SalesOrder.customer_id, func.max(SalesOrder.order_date))
+                                              .where(SalesOrder.customer_id.in_(all_customers)).group_by(SalesOrder.customer_id))).all()) if all_customers else {}
+    acts: dict[UUID, list] = {c: [] for c in contact_ids}
+    if any(records.values()):
+        link = (select(CRMContactAssociation.contact_id.label("cid"), CRMContactAssociation.object_id.label("rid"))
+                .where(CRMContactAssociation.contact_id.in_(contact_ids), CRMContactAssociation.object_type == "crm_record").subquery())
+        rn = func.row_number().over(partition_by=link.c.cid, order_by=CRMActivity.created_at.desc()).label("rn")
+        ranked = (select(link.c.cid, CRMActivity.activity_type, CRMActivity.result_status, CRMActivity.notes, CRMActivity.description,
+                         CRMActivity.created_at, rn).join(CRMActivity, CRMActivity.crm_record_id == link.c.rid).subquery())
+        for cid, typ, res, notes, desc, _at, _rn in (await db.execute(select(ranked).where(ranked.c.rn <= 500)
+                                                                       .order_by(ranked.c.cid, ranked.c.rn))).all():
+            acts[cid].append((getattr(typ, "value", typ), res, notes, desc))
+    out = {}
+    for cid in contact_ids:
+        dates = [last_by_customer[c] for c in customers[cid] if last_by_customer.get(c)]
+        last_order = max(dates) if dates else None
+        channel = objection = None
         counts: dict[str, int] = {}
-        for a in acts:
-            t = getattr(a.activity_type, "value", a.activity_type)
-            if t in CHANNEL_TYPES and a.result_status == CRMActivityResult.COMPLETED:
+        for t, res, _n, _d in acts[cid]:
+            if t in CHANNEL_TYPES and res == CRMActivityResult.COMPLETED:
                 counts[t] = counts.get(t, 0) + 1
         if counts:
             best = max(counts.values())
-            channel = next(getattr(a.activity_type, "value", a.activity_type) for a in acts
-                           if counts.get(getattr(a.activity_type, "value", a.activity_type)) == best)
-        for a in acts:                       # newest first
-            m = re.search(r"#objection\b[:\s]*(.+)", f"{a.notes or ''}\n{a.description or ''}", re.I)
+            channel = next(t for t, *_ in acts[cid] if counts.get(t) == best)
+        for _t, _r, notes, desc in acts[cid]:                       # newest first
+            m = re.search(r"#objection\b[:\s]*(.+)", f"{notes or ''}\n{desc or ''}", re.I)
             if m:
                 objection = m.group(1).strip().splitlines()[0][:300] or None
                 break
-    return {"last_order_date": last_order.isoformat() if last_order else None, "preferred_channel": channel,
-            "last_objection": objection}
+        out[cid] = {"last_order_date": last_order.isoformat() if last_order else None, "preferred_channel": channel,
+                    "last_objection": objection}
+    return out
 
 
 async def recompute_smart_properties(db: AsyncSession, contact_ids: Optional[list[UUID]] = None) -> int:
-    """Recompute smart properties (all contacts, or the given ones). Does not commit. Returns changed values."""
+    """Recompute smart properties (all contacts, or the given ones). Does not commit. Returns changed values.
+    M52 perf: batches of 1000 contacts (four reads and one upsert per batch); was several queries per contact (409 s for 100,000)."""
     from sqlalchemy.dialects.postgresql import insert
     from app.models.m47_platform import CRMContactProperty
-    ids = contact_ids if contact_ids is not None else list((await db.execute(select(CRMContact.id))).scalars())
+    ids = contact_ids if contact_ids is not None else list((await db.execute(select(CRMContact.id).order_by(CRMContact.id))).scalars())
     changed = 0
-    for cid in ids:
-        new = await smart_values(db, cid)
-        old = {p.key: p.value for p in (await db.execute(select(CRMContactProperty).where(
-            CRMContactProperty.contact_id == cid, CRMContactProperty.key.in_(SMART_KEYS)))).scalars()}
-        for k, v in new.items():
-            if old.get(k) == v and (k in old or v is None):
-                continue
-            await db.execute(insert(CRMContactProperty).values(contact_id=cid, key=k, value=v, source="SMART",
-                                                               updated_at=datetime.now(timezone.utc))
-                             .on_conflict_do_update(index_elements=["contact_id", "key"],
-                                                    set_={"value": v, "source": "SMART", "updated_at": datetime.now(timezone.utc)}))
-            changed += 1
+    for i in range(0, len(ids), 1000):
+        chunk = ids[i:i + 1000]
+        values = await smart_values_many(db, chunk)
+        old: dict[UUID, dict] = {c: {} for c in chunk}
+        for p in (await db.execute(select(CRMContactProperty).where(CRMContactProperty.contact_id.in_(chunk),
+                                                                     CRMContactProperty.key.in_(SMART_KEYS)))).scalars():
+            old[p.contact_id][p.key] = p.value
+        now = datetime.now(timezone.utc)
+        rows = [{"contact_id": cid, "key": k, "value": v, "source": "SMART", "updated_at": now}
+                for cid in chunk for k, v in values[cid].items() if not (old[cid].get(k) == v and (k in old[cid] or v is None))]
+        if rows:
+            stmt = insert(CRMContactProperty).values(rows)
+            await db.execute(stmt.on_conflict_do_update(index_elements=["contact_id", "key"],
+                                                        set_={"value": stmt.excluded.value, "source": "SMART", "updated_at": stmt.excluded.updated_at}))
+            changed += len(rows)
     return changed

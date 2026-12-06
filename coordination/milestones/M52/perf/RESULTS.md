@@ -785,3 +785,33 @@ Verdicts for run 16:
 - Tests after the fix: DB tests for data sync and all M52 files, 38 of 38 files passed (db_tests_after_reconcile_fix.md); no-DB suite 2304 passed.
 
 Not done: production-class server measurement (owner, open); the 100-user budgets with two workers; stock reconciliation not optimised.
+
+## Runs 17 and 18 (2026-12-06, HEAD 28d08538 + batching fix): web tier and background worker apart
+
+Run 17 repeated run 16's shipped settings on the current HEAD (2 web workers, background loops inside the web workers): **nominal 4 of 8
+classes failed, backend CPU 186%.** Cause: the daily jobs ran inside the web processes and restarted their per-customer/per-contact loops
+(N+1 queries) on every process start. Two of them dominated:
+
+- `customer_intel_service._run_batch` (intent/health per customer, several queries per customer): 332 s for 25,000 customers -> **20 s**
+  (`signals_many`: five queries per batch of customers; today's snapshots read once per batch).
+- `crm_contact_service.recompute_smart_properties` (three or four queries per contact): 409 s for 100,000 contacts -> **1.6 s**
+  (`smart_values_many`: four reads per 1,000 contacts, one multi-row upsert).
+- Tests: both changed services keep one-at-a-time results equal to the batched ones (test_m45_s01_t004_t006_customer_intel,
+  test_m47_s01_t010_platform_depth); 13 of 13 DB test files that touch the two services passed; no-DB suite 2484 passed.
+
+Run 18 is the layout shipped in docker-compose.prod.yml: web with `RUN_BACKGROUND_JOBS_IN_WEB=false` (2 workers) plus the separate `worker`
+service (`python -m app.worker`), heavy endpoints included, restricted application role.
+
+| run | layout | 25 users: classes inside budget | 25 users: errors | backend CPU max at 25 users |
+|---|---|---|---|---|
+| 17 | loops inside web workers | 4 of 8 | 0 | 186% |
+| 18 | web + separate worker, after the fix | **8 of 8** | 0 | 92% |
+
+Verdicts for run 18 (full tables: run_18_head_shipped_web_plus_worker.md):
+- **25 users: 8 of 8 classes inside budget, 0 errors** (sync p95 792 ms of 1500, write 789 of 800).
+- **100 users: 2 errors in 2506 (0.08%), budgets not met** for 6 of 8 classes; both web workers at 100% CPU. Same limit as run 16: process
+  count, not host (host CPU 77%).
+- **250 users: 6 errors in 2049 (0.3%)**, budget <= 5%. Recovery: 0 errors.
+- Integrity after runs 17-18: 28 of 28 checks (457 driver writes, none lost): integrity_after_runs_17_18.json.
+
+Not done: production-class server measurement (owner, open); 100-user budgets on two web workers.

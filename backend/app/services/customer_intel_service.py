@@ -137,35 +137,55 @@ class Signal:
 
 async def signals(db: AsyncSession, customer_id: uuid.UUID, since: datetime, cfg: dict,
                   emails: Optional[set[str]] = None) -> list[Signal]:
+    if emails is None:
+        emails = (await customer_emails(db, [customer_id])).get(customer_id, set())
+    return (await signals_many(db, [customer_id], since, cfg, {customer_id: emails}))[customer_id]
+
+
+async def signals_many(db: AsyncSession, ids: list, since: datetime, cfg: dict, emails: dict) -> dict:
+    """Intent signals for a batch of customers in five queries (was up to five per customer). Per customer the order is the same
+    as before: website events (oldest first, at most 2000 over its visitors), e-mail clicks, quote views, orders."""
     from app.models.crm import (CRMDocumentLink, CRMDocumentView, CRMEmailEvent, CRMOutboundMessage, WebEvent,
                                 WebIdentity)
     from app.models.quotation import Quotation
-    out: list[Signal] = []
-    if emails is None:
-        emails = (await customer_emails(db, [customer_id])).get(customer_id, set())
-    if emails:   # website: only visitors linked with marketing consent (web_identities)
-        vhs = list((await db.execute(select(WebIdentity.visitor_hash).where(WebIdentity.email.in_(emails)))).scalars())
-        if vhs:
-            for e in (await db.execute(select(WebEvent).where(WebEvent.visitor_hash.in_(vhs), WebEvent.occurred_at >= since)
-                                       .order_by(WebEvent.occurred_at).limit(2000))).scalars():
-                kind = e.kind
-                if kind == "PAGE" and any(e.path.startswith(p) for p in cfg["pricing_paths"]):
-                    kind = "PRICING_PAGE"
-                out.append(Signal(kind, e.occurred_at, f"{e.kind}{':' + e.name if e.name else ''} {e.path}"))
-    for at, url in (await db.execute(select(CRMEmailEvent.occurred_at, CRMEmailEvent.url)
-                                     .join(CRMOutboundMessage, CRMOutboundMessage.id == CRMEmailEvent.message_id)
-                                     .where(CRMOutboundMessage.customer_id == customer_id, CRMEmailEvent.kind == "CLICK",
-                                            CRMEmailEvent.is_machine.is_(False), CRMEmailEvent.occurred_at >= since))).all():
-        out.append(Signal("EMAIL_CLICK", at, f"clicked {url or 'a link'}"))
-    for at, qno in (await db.execute(select(CRMDocumentView.viewed_at, Quotation.quote_no)
-                                     .join(CRMDocumentLink, CRMDocumentLink.id == CRMDocumentView.link_id)
-                                     .join(Quotation, Quotation.id == CRMDocumentLink.quotation_id)
-                                     .where(Quotation.customer_id == customer_id, CRMDocumentView.viewed_at >= since))).all():
-        out.append(Signal("QUOTE_VIEW", at, f"opened quote {qno}"))
-    for d, no in (await db.execute(select(SalesOrder.order_date, SalesOrder.order_no).where(
-            SalesOrder.customer_id == customer_id, SalesOrder.status != SOStatus.CANCELLED,
+    out: dict = {cid: [] for cid in ids}
+    by_email: dict = {}
+    for cid in ids:   # website: only visitors linked with marketing consent (web_identities)
+        for e in emails.get(cid) or ():
+            by_email.setdefault(e, []).append(cid)
+    if by_email:
+        vh_cust: dict = {}
+        for vh, em in (await db.execute(select(WebIdentity.visitor_hash, WebIdentity.email).where(WebIdentity.email.in_(list(by_email))))).all():
+            for cid in by_email.get(em, ()):
+                vh_cust.setdefault(vh, set()).add(cid)
+        if vh_cust:
+            # each customer's first 2000 events over its visitors are among each visitor's own first 2000
+            rn = func.row_number().over(partition_by=WebEvent.visitor_hash, order_by=WebEvent.occurred_at).label("rn")
+            ev = (select(WebEvent.visitor_hash, WebEvent.kind, WebEvent.name, WebEvent.path, WebEvent.occurred_at, rn)
+                  .where(WebEvent.visitor_hash.in_(list(vh_cust)), WebEvent.occurred_at >= since).subquery())
+            web: dict = {}
+            for vh, kind0, name, path, at, _rn in (await db.execute(select(ev).where(ev.c.rn <= 2000))).all():
+                for cid in vh_cust[vh]:
+                    web.setdefault(cid, []).append((at, kind0, name, path))
+            for cid, evs in web.items():
+                evs.sort(key=lambda x: x[0])
+                for at, kind0, name, path in evs[:2000]:
+                    kind = "PRICING_PAGE" if kind0 == "PAGE" and any(path.startswith(p) for p in cfg["pricing_paths"]) else kind0
+                    out[cid].append(Signal(kind, at, f"{kind0}{':' + name if name else ''} {path}"))
+    for cid, at, url in (await db.execute(select(CRMOutboundMessage.customer_id, CRMEmailEvent.occurred_at, CRMEmailEvent.url)
+                                          .join(CRMOutboundMessage, CRMOutboundMessage.id == CRMEmailEvent.message_id)
+                                          .where(CRMOutboundMessage.customer_id.in_(ids), CRMEmailEvent.kind == "CLICK",
+                                                 CRMEmailEvent.is_machine.is_(False), CRMEmailEvent.occurred_at >= since))).all():
+        out[cid].append(Signal("EMAIL_CLICK", at, f"clicked {url or 'a link'}"))
+    for cid, at, qno in (await db.execute(select(Quotation.customer_id, CRMDocumentView.viewed_at, Quotation.quote_no)
+                                          .join(CRMDocumentLink, CRMDocumentLink.id == CRMDocumentView.link_id)
+                                          .join(Quotation, Quotation.id == CRMDocumentLink.quotation_id)
+                                          .where(Quotation.customer_id.in_(ids), CRMDocumentView.viewed_at >= since))).all():
+        out[cid].append(Signal("QUOTE_VIEW", at, f"opened quote {qno}"))
+    for cid, d, no in (await db.execute(select(SalesOrder.customer_id, SalesOrder.order_date, SalesOrder.order_no).where(
+            SalesOrder.customer_id.in_(ids), SalesOrder.status != SOStatus.CANCELLED,
             SalesOrder.order_date >= since.date()))).all():
-        out.append(Signal("ORDER", datetime(d.year, d.month, d.day, tzinfo=timezone.utc), f"order {no}"))
+        out[cid].append(Signal("ORDER", datetime(d.year, d.month, d.day, tzinfo=timezone.utc), f"order {no}"))
     return out
 
 
@@ -575,12 +595,14 @@ async def _run_batch(db: AsyncSession, ids: list, now: datetime) -> int:
     hcfg, icfg, ccfg = await settings_for(db, "health"), await settings_for(db, "intent"), await settings_for(db, "churn")
     hs, cs, own = await health(db, ids, today), await churn(db, ids, today), await owners(db, ids)
     emails = await customer_emails(db, ids)
+    # M52 perf: one query per batch for today's snapshots and for the intent signals (was several per customer: 332 s for 25,000)
+    have = set((await db.execute(select(CIHealthSnapshot.customer_id).where(CIHealthSnapshot.customer_id.in_(ids),
+                                                                            CIHealthSnapshot.day == today))).scalars())
+    sig_all = await signals_many(db, ids, now - timedelta(days=icfg["window_days"]), icfg, emails)
     alerts = 0
     for cid in ids:
         h = hs[cid]
-        exists = (await db.execute(select(CIHealthSnapshot.id).where(CIHealthSnapshot.customer_id == cid,
-                                                                     CIHealthSnapshot.day == today))).scalar_one_or_none()
-        if exists is None:
+        if cid not in have:
             db.add(CIHealthSnapshot(customer_id=cid, day=today, score=h["score"], components=h["components"]))
         if h["score"] is not None and h["score"] < hcfg["threshold"]:
             alerts += await _alert(db, "HEALTH", cid, h["score"], [f"score {h['score']}"] + hcfg["playbook"],
@@ -589,7 +611,7 @@ async def _run_batch(db: AsyncSession, ids: list, now: datetime) -> int:
         if p is not None and p >= ccfg["alert_probability"]:
             alerts += await _alert(db, "CHURN", cid, p, [f"{f['feature']} {f['effect']}" for f in cs[cid].get("factors", [])],
                                    own.get(cid), 30, now)
-        sigs = await signals(db, cid, now - timedelta(days=icfg["window_days"]), icfg, emails.get(cid, set()))
+        sigs = sig_all[cid]
         total, ranked = score_signals(sigs, icfg, now)
         if total >= icfg["threshold"]:
             alerts += await _alert(db, "INTENT", cid, total, [f"{s.detail} (+{s.points})" for s in ranked[:5]],

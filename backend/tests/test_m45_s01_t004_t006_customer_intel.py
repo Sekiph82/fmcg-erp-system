@@ -147,4 +147,20 @@ async def test_intent_from_quote_views_and_orders():
         await db.flush()
         out = await ci.intent(db, c.id)
         assert out["score"] > 0 and out["explanation"][0]["kind"] == "ORDER" and out["external_feed"] == "NOT_CONFIGURED"
+        # M52 perf: the batched signals give each customer its own signals, the same as one customer at a time
+        from app.models.crm import WebEvent, WebIdentity
+        from datetime import datetime, timezone
+        c2 = Customer(code=f"SYN-{uuid.uuid4().hex[:8]}", name="POVU quiet outlet", currency="KES")
+        db.add(c2)
+        mail = f"duka-{uuid.uuid4().hex[:6]}@povu-demo.example.com"
+        vh = uuid.uuid4().hex
+        db.add(WebIdentity(visitor_hash=vh, email=mail, linked_at=datetime.now(timezone.utc)))
+        db.add(WebEvent(visitor_hash=vh, session_id=vh[:16], event_id=vh[:20], kind="PAGE", path="/pricing", occurred_at=datetime.now(timezone.utc)))
+        await db.flush()
+        cfg, since = await ci.settings_for(db, "intent"), datetime.now(timezone.utc) - timedelta(days=30)
+        many = await ci.signals_many(db, [c.id, c2.id], since, cfg, {c.id: {mail}, c2.id: set()})
+        one = await ci.signals(db, c.id, since, cfg, {mail})
+        assert [(s.kind, s.detail) for s in many[c.id]] == [(s.kind, s.detail) for s in one]
+        kinds = {s.kind for s in one}
+        assert "ORDER" in kinds and kinds & {"PAGE", "PRICING_PAGE"} and many[c2.id] == []   # the website visit counts through the linked e-mail
         await db.rollback()
