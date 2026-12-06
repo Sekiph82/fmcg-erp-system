@@ -96,7 +96,9 @@ async def public_view(db: AsyncSession, link: PaymentLink) -> dict:
             "amount_due": str(await open_balance(db, inv)), "status": link.status, "allow_partial": link.allow_partial,
             "expires_at": link.expires_at.isoformat(),
             "providers": {"mpesa": "LIVE" if settings.MPESA_CONFIGURED else "SIMULATED (no real money)", "card": cards.mode(await cards.config(db, provider=card_provider)),
-                          "card_provider": card_provider},
+                          "card_provider": card_provider,
+                          "card_providers": [p for p in cards.CARD_PROVIDERS   # every usable one, so the payer can pick
+                                             if cards.mode(await cards.config(db, provider=p)) in ("LIVE", "SIMULATED")]},
             "receipts": [{"receipt": r, "amount": str(a), "test": s == "TEST_SETTLED"} for r, a, s in receipts]}
 
 

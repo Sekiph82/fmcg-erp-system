@@ -2,6 +2,7 @@
 // M45.S01.T021 payment links on an invoice: create (URL shown once), status, attempts, revoke.
 // M48.S01.T010 card payments: Pesapal hosted checkout per link, status refresh, refund request + second-person
 // decision, reconciliation (collection / ledger / credit), provider set-up with disabled reasons.
+// M52 T019: Pesapal or Flutterwave set-up (provider picker); live switch per provider, second finance approver.
 import { useCallback, useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
@@ -21,7 +22,9 @@ const low = (s: string) => s.toLowerCase().replace(/_/g, " ");
 
 export function PaymentLinks({ invoiceId, open }: { invoiceId: string; open: boolean }) {
   const [links, setLinks] = useState<Link[]>([]);
-  const [cfg, setCfg] = useState<Cfg | null>(null);
+  const [prov, setProv] = useState("PESAPAL");
+  const [cfgs, setCfgs] = useState<Record<string, Cfg>>({});
+  const cfg = cfgs[prov] ?? null;
   const [rec, setRec] = useState<Rec | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [checkout, setCheckout] = useState<string | null>(null);
@@ -33,7 +36,8 @@ export function PaymentLinks({ invoiceId, open }: { invoiceId: string; open: boo
 
   const load = useCallback(() => {
     apiClient.get("/api/v1/payment-links", { params: { invoice_id: invoiceId } }).then((r) => setLinks(r.data)).catch(() => setLinks([]));
-    apiClient.get("/api/v1/payment-links/card/config").then((r) => setCfg(r.data)).catch(() => setCfg(null));
+    for (const p of ["PESAPAL", "FLUTTERWAVE"])
+      apiClient.get("/api/v1/payment-links/card/config", { params: { provider: p } }).then((r) => setCfgs((c) => ({ ...c, [p]: r.data }))).catch(() => {});
     apiClient.get("/api/v1/payment-links/reconciliation", { params: { invoice_id: invoiceId } }).then((r) => setRec(r.data)).catch(() => setRec(null));
   }, [invoiceId]);
   useEffect(() => { load(); }, [load]);
@@ -59,13 +63,16 @@ export function PaymentLinks({ invoiceId, open }: { invoiceId: string; open: boo
     if (r.data.message) setMsg(tx("Provider: {message}", { message: r.data.message }));
   });
   const saveSetup = () => setup && act(async () => {
-    await apiClient.put("/api/v1/payment-links/card/config", { ...setup, base_url: setup.base_url?.trim() || null }); setSetup(null);
+    const base_url = setup.base_url?.trim() || null;
+    if (prov === "FLUTTERWAVE") await apiClient.put("/api/v1/payment-links/card/flutterwave/config", { environment: setup.environment, public_key: setup.consumer_key, secret_key: setup.consumer_secret, base_url });
+    else await apiClient.put("/api/v1/payment-links/card/config", { ...setup, base_url });
+    setSetup(null);
   });
-  const cfgAction = (a: string) => act(() => apiClient.post(`/api/v1/payment-links/card/config/${a}`));
+  const cfgAction = (a: string) => act(() => apiClient.post(`/api/v1/payment-links/card/config/${a}`, null, { params: { provider: prov } }));
 
-  const cardOff = !cfg || cfg.mode === "NOT_CONFIGURED" || cfg.mode === "BLOCKED";
+  const cardOff = !Object.values(cfgs).some((c) => c.mode === "LIVE" || c.mode === "SIMULATED");
   const cardReason = (l: Link) => l.status !== "ACTIVE" ? tx("The link is not open for payment.") :
-    cardOff ? (cfg?.disabled_reasons.join(" ") || tx("Card payments are not set up.")) : "";
+    cardOff ? (Object.values(cfgs).flatMap((c) => c.disabled_reasons).join(" ") || tx("Card payments are not set up.")) : "";
 
   return (
     <div className="bg-white rounded-lg border">
@@ -74,21 +81,21 @@ export function PaymentLinks({ invoiceId, open }: { invoiceId: string; open: boo
       <div className="px-6 py-3 space-y-2 text-sm">
         {msg && <p role="alert" className="text-red-600 text-xs">{msg}</p>}
         {url && <p className="text-xs break-all bg-amber-50 border rounded p-2">{tx("Send this to the customer (shown once):")} <b>{url}</b> <button className="underline" onClick={() => navigator.clipboard?.writeText(url)}>{tx("copy")}</button></p>}
-        {checkout && <p className="text-xs break-all bg-blue-50 border rounded p-2">{tx("Hosted card checkout (the card is typed on Pesapal's page, never here):")} <a className="underline" href={checkout} target="_blank" rel="noopener noreferrer">{checkout}</a> <button className="underline" onClick={() => navigator.clipboard?.writeText(checkout)}>{tx("copy")}</button></p>}
+        {checkout && <p className="text-xs break-all bg-blue-50 border rounded p-2">{tx("Hosted card checkout (the card is typed on the provider's page, never here):")} <a className="underline" href={checkout} target="_blank" rel="noopener noreferrer">{checkout}</a> <button className="underline" onClick={() => navigator.clipboard?.writeText(checkout)}>{tx("copy")}</button></p>}
 
         <div className="text-xs border rounded p-2 bg-gray-50">
-          <b>{tx("Card payments (Pesapal):")}</b> {cfg ? low(cfg.mode) : tx("unknown")}{cfg?.environment ? ` · ${low(cfg.environment)}` : ""}
+          <b>{tx("Card payments:")}</b> <select aria-label={tx("Card provider")} className="border rounded px-1" value={prov} onChange={(e) => { setProv(e.target.value); setSetup(null); }}>{Object.entries({ PESAPAL: "Pesapal", FLUTTERWAVE: "Flutterwave" }).map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select> {cfg ? low(cfg.mode) : tx("unknown")}{cfg?.environment ? ` · ${low(cfg.environment)}` : ""}
           {cfg?.disabled_reasons.map((r) => <div key={r} className="text-gray-600">• {r}</div>)}
           <div className="flex flex-wrap gap-2 mt-1">
             <button className="underline" onClick={() => setSetup(setup ? null : { environment: "SANDBOX", consumer_key: "", consumer_secret: "" })}>{setup ? tx("Close set-up") : tx("Set up provider")}</button>
-            <button className="underline disabled:opacity-40" disabled={busy || !cfg?.consumer_key_set} title={cfg?.consumer_key_set ? "" : tx("Save credentials first.")} onClick={() => cfgAction("register-ipn")}>{tx("Register IPN URL")}</button>
+            {prov === "PESAPAL" && <button className="underline disabled:opacity-40" disabled={busy || !cfg?.consumer_key_set} title={cfg?.consumer_key_set ? "" : tx("Save credentials first.")} onClick={() => cfgAction("register-ipn")}>{tx("Register IPN URL")}</button>}
             <button className="underline disabled:opacity-40" disabled={busy || cfg?.environment !== "LIVE" || !cfg?.ipn_registered || cfg?.live_active} title={cfg?.environment !== "LIVE" ? tx("Needs LIVE credentials.") : ""} onClick={() => cfgAction("request-live")}>{tx("Request live")}</button>
             <button className="underline disabled:opacity-40" disabled={busy || !cfg?.live_requested || cfg?.live_active} title={cfg?.live_requested ? tx("A different finance approver must approve.") : tx("Nobody has requested live payments.")} onClick={() => cfgAction("approve-live")}>{tx("Approve live")}</button>
           </div>
           {setup && <div className="mt-2 grid gap-1 sm:grid-cols-4">
             <select aria-label={tx("Environment")} className="border rounded px-1" value={setup.environment} onChange={(e) => setSetup({ ...setup, environment: e.target.value })}><option value="SANDBOX">{tx("Sandbox")}</option><option value="LIVE">{tx("Live")}</option></select>
-            <input aria-label={tx("Consumer key")} className="border rounded px-1" placeholder={tx("Consumer key")} value={setup.consumer_key} onChange={(e) => setSetup({ ...setup, consumer_key: e.target.value })} />
-            <input aria-label={tx("Consumer secret")} type="password" autoComplete="off" className="border rounded px-1" placeholder={tx("Consumer secret")} value={setup.consumer_secret} onChange={(e) => setSetup({ ...setup, consumer_secret: e.target.value })} />
+            <input aria-label={prov === "FLUTTERWAVE" ? tx("Public key") : tx("Consumer key")} className="border rounded px-1" placeholder={prov === "FLUTTERWAVE" ? tx("Public key") : tx("Consumer key")} value={setup.consumer_key} onChange={(e) => setSetup({ ...setup, consumer_key: e.target.value })} />
+            <input aria-label={prov === "FLUTTERWAVE" ? tx("Secret key") : tx("Consumer secret")} type="password" autoComplete="off" className="border rounded px-1" placeholder={prov === "FLUTTERWAVE" ? tx("Secret key") : tx("Consumer secret")} value={setup.consumer_secret} onChange={(e) => setSetup({ ...setup, consumer_secret: e.target.value })} />
             <input aria-label={tx("API URL override")} className="border rounded px-1 sm:col-span-4" placeholder={tx("API URL override (optional; local simulator only, never in live egress)")} value={setup.base_url ?? ""} onChange={(e) => setSetup({ ...setup, base_url: e.target.value })} />
             <button className="border rounded px-2 disabled:opacity-40" disabled={busy || setup.consumer_key.length < 8 || setup.consumer_secret.length < 8} onClick={saveSetup}>{tx("Save (encrypted)")}</button>
           </div>}

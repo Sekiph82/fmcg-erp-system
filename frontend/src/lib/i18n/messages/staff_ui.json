@@ -16247,7 +16247,12 @@
   "YouTube video assets (link them under Creative assets first, one per line)": "YouTube video assets (link them under Creative assets first, one per line)",
   "YouTube video id (11 characters)": "YouTube video id (11 characters)",
   "Save limits": "Save limits",
-  "parquet": "parquet"
+  "parquet": "parquet",
+  "Card payments:": "Card payments:",
+  "Card provider": "Card provider",
+  "Public key": "Public key",
+  "Secret key": "Secret key",
+  "Hosted card checkout (the card is typed on the provider's page, never here):": "Hosted card checkout (the card is typed on the provider's page, never here):"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32497,7 +32502,12 @@
   "YouTube video assets (link them under Creative assets first, one per line)": "Video za YouTube (ziunganishe kwanza chini ya Rasilimali za matangazo, moja kwa kila mstari)",
   "YouTube video id (11 characters)": "Kitambulisho cha video ya YouTube (herufi 11)",
   "Save limits": "Hifadhi vikomo",
-  "parquet": "parquet"
+  "parquet": "parquet",
+  "Card payments:": "Malipo ya kadi:",
+  "Card provider": "Mtoa huduma wa kadi",
+  "Public key": "Ufunguo wa umma",
+  "Secret key": "Ufunguo wa siri",
+  "Hosted card checkout (the card is typed on the provider's page, never here):": "Malipo ya kadi kwenye ukurasa wa mtoa huduma (kadi huandikwa huko, si hapa):"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48747,6 +48757,11 @@
   "YouTube video assets (link them under Creative assets first, one per line)": "YouTube video varlıkları (önce Kreatif varlıklar altında bağlayın, her satıra bir tane)",
   "YouTube video id (11 characters)": "YouTube video kimliği (11 karakter)",
   "Save limits": "Limitleri kaydet",
-  "parquet": "parquet"
+  "parquet": "parquet",
+  "Card payments:": "Kart ödemeleri:",
+  "Card provider": "Kart sağlayıcısı",
+  "Public key": "Açık anahtar",
+  "Secret key": "Gizli anahtar",
+  "Hosted card checkout (the card is typed on the provider's page, never here):": "Barındırılan kart ödemesi (kart burada değil, sağlayıcının sayfasında girilir):"
  }
 }

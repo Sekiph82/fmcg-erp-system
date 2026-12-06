@@ -296,3 +296,48 @@ async def test_public_card_checkout_starts_flutterwave_when_it_is_the_configured
     async with AsyncSessionLocal() as db:
         view = await pl.pls.public_view(db, await pl.pls.resolve(db, w.token))
     assert view["providers"]["card_provider"] == "FLUTTERWAVE" and view["providers"]["card"] == "LIVE"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_staff_set_up_flutterwave_through_the_api_and_the_payer_sees_both_providers(sim):
+    """M52 T019: Flutterwave credentials are saved through the staff API (not only the service), its live switch needs a second
+    finance approver like Pesapal's, and the public page lists every usable card provider so the payer can pick one."""
+    from fastapi import HTTPException
+    from app.api.v1.endpoints import payment_links as pl
+    from app.db.session import AsyncSessionLocal
+    from app.models.m48_payments import CardProviderConfig
+    from app.services import card_payment_service as cards
+    from tests.test_m48_s01_t010_card_payments import _world
+    w = await _world()
+    fin1, fin2 = SimpleNamespace(id=w.fin1, email="fin1@example.com", full_name="POVU Finance Officer"), SimpleNamespace(id=w.fin2, email="fin2@example.com", full_name="POVU Finance Manager")
+    async with AsyncSessionLocal() as db:
+        await db.execute(CardProviderConfig.__table__.delete())
+        await db.commit()
+        assert (await pl.card_config("FLUTTERWAVE", db))["disabled_reasons"] == ["No Flutterwave credentials saved yet."]
+        v = await pl.save_flutterwave_config(pl.FlutterwaveConfigIn(environment="SANDBOX", public_key=SIM_PUBLIC, secret_key=SIM_SECRET, base_url=BASE), db, fin1)
+        assert v["provider"] == "FLUTTERWAVE" and v["mode"] == "SIMULATED" and v["consumer_key_set"] and v["ipn_registered"]
+        assert (await pl.card_config("FLUTTERWAVE", db))["provider"] == "FLUTTERWAVE" and (await pl.card_config("PESAPAL", db))["mode"] == "NOT_CONFIGURED"
+        with pytest.raises(HTTPException) as e:
+            await pl.save_flutterwave_config(pl.FlutterwaveConfigIn(environment="LIVE", public_key=SIM_PUBLIC, secret_key=SIM_SECRET, base_url="https://evil.example.com/v3"), db, fin1)
+        assert e.value.status_code == 422                                          # only the official host or a local simulator
+        with pytest.raises(HTTPException) as e:
+            await pl.card_config_action("register-ipn", "FLUTTERWAVE", db, fin1)  # webhooks are set in the Flutterwave dashboard
+        assert e.value.status_code == 404
+        await pl.save_flutterwave_config(pl.FlutterwaveConfigIn(environment="LIVE", public_key=SIM_PUBLIC, secret_key=SIM_SECRET, base_url=BASE), db, fin1)
+        assert (await pl.card_config_action("request-live", "FLUTTERWAVE", db, fin1))["live_requested"]
+        with pytest.raises(HTTPException) as e:
+            await pl.card_config_action("approve-live", "FLUTTERWAVE", db, fin1)  # the requester cannot approve
+        assert e.value.status_code == 403
+        v = await pl.card_config_action("approve-live", "FLUTTERWAVE", db, fin2)
+        assert v["provider"] == "FLUTTERWAVE" and v["live_active"] and v["mode"] == "LIVE"
+        assert (await cards.config(db, provider="PESAPAL")) is None                # Pesapal untouched
+        await cards.save_config(db, fin1, "SANDBOX", "povu-pesapal-key", "povu-pesapal-secret")
+        (await cards.config(db)).ipn_id = "povu-ipn"
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        view = await pl.pls.public_view(db, await pl.pls.resolve(db, w.token))
+    assert view["providers"]["card_providers"] == ["PESAPAL", "FLUTTERWAVE"] and view["providers"]["card_provider"] == "PESAPAL"
+    async with AsyncSessionLocal() as db:
+        out = await pl.card(w.token, pl.CardIn(provider="FLUTTERWAVE"), db)    # the payer's pick is honoured
+    assert out["redirect_url"].startswith("https://checkout.flutterwave.com/")

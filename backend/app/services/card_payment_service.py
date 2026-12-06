@@ -231,9 +231,12 @@ def mode(cfg: Optional[CardProviderConfig]) -> str:
     return "LIVE" if is_live(cfg) else "BLOCKED"
 
 
-def disabled_reasons(cfg: Optional[CardProviderConfig]) -> list[str]:
+NAMES = {"PESAPAL": "Pesapal", "FLUTTERWAVE": "Flutterwave"}
+
+
+def disabled_reasons(cfg: Optional[CardProviderConfig], name: str = "PESAPAL") -> list[str]:
     if cfg is None:
-        return ["No Pesapal credentials saved yet."]
+        return [f"No {NAMES[name]} credentials saved yet."]
     out = []
     if not cfg.ipn_id:
         out.append("The payment-notification (IPN) URL is not registered with Pesapal yet.")
@@ -258,8 +261,9 @@ def provider(cfg: CardProviderConfig):
     return Pesapal(cfg.base_url, cfg.consumer_key, _read_webhook_secret(cfg.consumer_secret_stored) or "", cfg.ipn_id)
 
 
-def view(cfg: Optional[CardProviderConfig]) -> dict:
-    return {"provider": "PESAPAL", "mode": mode(cfg), "disabled_reasons": disabled_reasons(cfg),
+def view(cfg: Optional[CardProviderConfig], name: str = "PESAPAL") -> dict:
+    name = cfg.provider if cfg else name
+    return {"provider": name, "mode": mode(cfg), "disabled_reasons": disabled_reasons(cfg, name),
             "environment": cfg.environment if cfg else None, "base_url": cfg.base_url if cfg else None,
             "consumer_key_set": bool(cfg and cfg.consumer_key), "ipn_registered": bool(cfg and cfg.ipn_id),
             "ipn_url": cfg.ipn_url if cfg else None, "live_requested": bool(cfg and cfg.live_requested_by_id),
@@ -326,25 +330,25 @@ async def register_ipn(db: AsyncSession, user) -> CardProviderConfig:
     return cfg
 
 
-async def request_live(db: AsyncSession, user) -> CardProviderConfig:
-    cfg = await config(db, lock=True)
+async def request_live(db: AsyncSession, user, name: str = "PESAPAL") -> CardProviderConfig:
+    cfg = await config(db, lock=True, provider=name)
     if cfg is None or cfg.environment != "LIVE" or not cfg.ipn_id:
         raise CardError(409, "Save LIVE credentials and register the IPN URL first.")
     if not _live_flag():
         raise CardError(409, "Live card payments are switched off on this server (CARD_PAYMENTS_LIVE_ENABLED).")
     cfg.live_requested_by_id, cfg.live_active = user.id, False
-    _audit(db, user, "CARD_LIVE_REQUESTED", "card_provider", "PESAPAL", {})
+    _audit(db, user, "CARD_LIVE_REQUESTED", "card_provider", name, {})
     return cfg
 
 
-async def approve_live(db: AsyncSession, user) -> CardProviderConfig:
-    cfg = await config(db, lock=True)
+async def approve_live(db: AsyncSession, user, name: str = "PESAPAL") -> CardProviderConfig:
+    cfg = await config(db, lock=True, provider=name)
     if cfg is None or not cfg.live_requested_by_id:
         raise CardError(409, "Nobody has requested live card payments.")
     if cfg.live_requested_by_id == user.id:
         raise CardError(403, "You requested live card payments; another finance approver must approve.")
     cfg.live_approved_by_id, cfg.live_active = user.id, True
-    _audit(db, user, "CARD_LIVE_APPROVED", "card_provider", "PESAPAL", {})
+    _audit(db, user, "CARD_LIVE_APPROVED", "card_provider", name, {})
     return cfg
 
 

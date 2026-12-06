@@ -85,9 +85,12 @@ class CardConfigIn(BaseModel):
     base_url: Optional[str] = Field(None, max_length=200, pattern=r"^https?://")
 
 
+Provider = Literal["PESAPAL", "FLUTTERWAVE"]
+
+
 @router.get("/card/config")
-async def card_config(db: AsyncSession = Depends(get_db)):
-    return cards.view(await cards.config(db))
+async def card_config(provider: Provider = "PESAPAL", db: AsyncSession = Depends(get_db)):
+    return cards.view(await cards.config(db, provider=provider), provider)
 
 
 @router.put("/card/config", dependencies=[Depends(require_any_permission(FIN_APPROVE))])
@@ -101,13 +104,31 @@ async def save_card_config(body: CardConfigIn, db: AsyncSession = Depends(get_db
     return cards.view(cfg)
 
 
+class FlutterwaveConfigIn(BaseModel):
+    environment: str = Field(pattern=r"^(SANDBOX|LIVE)$")
+    public_key: str = Field(min_length=8, max_length=200)
+    secret_key: str = Field(min_length=8, max_length=200)
+    base_url: Optional[str] = Field(None, max_length=200, pattern=r"^https?://")
+
+
+@router.put("/card/flutterwave/config", dependencies=[Depends(require_any_permission(FIN_APPROVE))])
+async def save_flutterwave_config(body: FlutterwaveConfigIn, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+    try:
+        cfg = await cards.save_flutterwave_config(db, current_user, body.environment, body.public_key, body.secret_key, body.base_url)
+    except cards.CardError as e:
+        await db.rollback()
+        _fail(e)
+    await db.commit()
+    return cards.view(cfg)
+
+
 @router.post("/card/config/{action}", dependencies=[Depends(require_any_permission(FIN_APPROVE))])
-async def card_config_action(action: str, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
+async def card_config_action(action: str, provider: Provider = "PESAPAL", db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     fn = {"register-ipn": cards.register_ipn, "request-live": cards.request_live, "approve-live": cards.approve_live}.get(action)
-    if fn is None:
+    if fn is None or (action == "register-ipn" and provider != "PESAPAL"):   # Flutterwave webhooks are set in its dashboard
         raise HTTPException(404, "Unknown action")
     try:
-        cfg = await fn(db, current_user)
+        cfg = await (fn(db, current_user) if action == "register-ipn" else fn(db, current_user, provider))
     except cards.CardError as e:
         await db.rollback()
         _fail(e)

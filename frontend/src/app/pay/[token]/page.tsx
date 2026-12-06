@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 type Page = { invoice_no: string; customer: string | null; currency: string; amount_due: string; status: string; allow_partial: boolean; expires_at: string;
-  providers: { mpesa: string; card: string }; receipts: { receipt: string | null; amount: string; test: boolean }[] };
+  providers: { mpesa: string; card: string; card_provider?: string; card_providers?: string[] }; receipts: { receipt: string | null; amount: string; test: boolean }[] };
 
 export default function PayPage() {
   const { t, f, err } = useI18n();
@@ -19,6 +19,7 @@ export default function PayPage() {
   const [amount, setAmount] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [email, setEmail] = useState("");
+  const [cardProv, setCardProv] = useState("");
   const load = useCallback(() => fetch(url).then(async (r) => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) setGone(r.status === 404 ? t("public.pay.invalid") : err(r.status)); else { setP(j); setAmount(j.amount_due); }
@@ -33,7 +34,7 @@ export default function PayPage() {
   };
   const payCard = async () => {
     setMsg(null);
-    const r = await fetch(`${url}/card`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ amount: amount || null, email: email || null, phone: phone || null }) }).catch(() => null);
+    const r = await fetch(`${url}/card`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ amount: amount || null, email: email || null, phone: phone || null, provider: cardProv || null }) }).catch(() => null);
     const j = r?.ok ? await r.json().catch(() => ({})) : {};
     if (r?.ok && j.redirect_url) window.location.href = j.redirect_url; else setMsg(err(r?.status));
   };
@@ -50,6 +51,7 @@ export default function PayPage() {
             {p.allow_partial && <label className="block text-xs">{t("common.amount")}<input aria-label={t("common.amount")} inputMode="decimal" className="border rounded px-2 py-2 w-full" value={amount} onChange={(e) => setAmount(e.target.value)} /></label>}
             <button className="w-full bg-green-600 text-white rounded py-2 font-semibold disabled:opacity-50" disabled={phone.length < 9} onClick={pay}>{t("public.pay.payMpesa")}</button>
             {(p.providers.card === "LIVE" || p.providers.card === "SIMULATED") && <>
+              {(p.providers.card_providers?.length ?? 0) > 1 && <label className="block text-xs">{t("public.pay.cardProvider")}<select aria-label={t("public.pay.cardProvider")} className="border rounded px-2 py-2 w-full" value={cardProv || p.providers.card_provider} onChange={(e) => setCardProv(e.target.value)}>{p.providers.card_providers!.map((c) => <option key={c} value={c}>{c === "FLUTTERWAVE" ? "Flutterwave" : "Pesapal"}</option>)}</select></label>}
               <label className="block text-xs">{t("public.pay.cardEmail")}<input aria-label={t("public.pay.cardEmail")} type="email" className="border rounded px-2 py-2 w-full" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
               <button className="w-full bg-blue-600 text-white rounded py-2 font-semibold disabled:opacity-50" disabled={!email && phone.length < 9} onClick={payCard}>{t("public.pay.payCard")}</button>
             </>}
