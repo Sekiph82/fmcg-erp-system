@@ -897,7 +897,8 @@ async function fieldAct(page, sid, ctx) {
       const rb = page.getByLabel(rxOf("Received by")).first();
       for (const b of await page.locator("main button[aria-expanded]").all()) { if (await rb.isVisible().catch(() => false)) break; await b.click().catch(() => {}); await sleep(400); }
       await rb.waitFor({ state: "visible", timeout: 8000 }); await rb.fill("Wanjiku Test"); L("received by Wanjiku Test");
-      const cv = page.locator("canvas").first(); const bb = await cv.boundingBox(); if (!bb) throw new Error("no signature canvas");
+      const cv = page.locator("canvas").first(); await cv.scrollIntoViewIfNeeded(); const bb = await cv.boundingBox();   // sw/tr and mobile push the pad below the fold: strokes off-screen leave Confirm disabled
+      if (!bb) throw new Error("no signature canvas");
       await page.mouse.move(bb.x + 30, bb.y + 40); await page.mouse.down(); await page.mouse.move(bb.x + 140, bb.y + 90, { steps: 8 }); await page.mouse.move(bb.x + 220, bb.y + 50, { steps: 8 }); await page.mouse.up(); L("draw the signature");
       const w = await write("click Confirm delivery", () => page.getByRole("button", { name: rxOf("Confirm delivery") }).click(), /\/trip-orders\/.*\/deliver$/);
       await readback("/api/v1/field/trips", ["DELIVERED"]); return out(true, "");
