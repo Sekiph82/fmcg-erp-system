@@ -188,6 +188,10 @@ async def seed_scopes(db: AsyncSession, user: User, role: str, fx: dict):
     await db.flush()
 
 
+def trip_nos(key: str) -> list[str]:
+    return [f"M52-TRIP-{key}"] + [f"M52-TRIP-{key}-{n}" for n in range(2, 13)]
+
+
 async def link_staff(db: AsyncSession, ep: dict, user: User, fx: dict):
     login = ep["login"]
     kind, link = login.get("kind"), login.get("link")
@@ -202,9 +206,10 @@ async def link_staff(db: AsyncSession, ep: dict, user: User, fx: dict):
             await get_or_create(db, Van, {"van_code": f"M52-VAN-{key}"}, {"plate_number": "KDD 052V", "driver_id": user.id, "route_id": route.id,
                                                                              "warehouse_id": fx["warehouse"].id, "capacity_kg": Decimal("800")})
     elif kind == "staff_link" and link == "driver_trip":
-        await get_or_create(db, DeliveryTrip, {"trip_no": f"M52-TRIP-{key}"}, {"trip_date": date.today(), "vehicle_plate": "KDD 052T", "vehicle_type": "3-TON TRUCK",
-                            "driver_name": user.full_name, "driver_phone": "+254700200200", "warehouse_id": fx["warehouse"].id,
-                            "driver_user_id": user.id, "status": TripStatus.PLANNED, "created_by_id": user.id})
+        for tno in trip_nos(key):   # one trip per matrix cell that starts one (start_trip, pod: 2 actions x 3 locales x 2 viewports)
+            await get_or_create(db, DeliveryTrip, {"trip_no": tno}, {"trip_date": date.today(), "vehicle_plate": "KDD 052T", "vehicle_type": "3-TON TRUCK",
+                                "driver_name": user.full_name, "driver_phone": "+254700200200", "warehouse_id": fx["warehouse"].id,
+                                "driver_user_id": user.id, "status": TripStatus.PLANNED, "created_by_id": user.id})
         if login.get("fleet_record"):
             emp = await get_or_create(db, Employee, {"employee_code": f"M52-EMP-{key}"}, {"full_name": user.full_name, "department": "Logistics", "role": "Driver",
                                       "hire_date": date(2025, 1, 6), "status": EmployeeStatus.ACTIVE, "user_id": user.id, "company_id": fx["company"].id})
@@ -230,7 +235,7 @@ async def link_staff(db: AsyncSession, ep: dict, user: User, fx: dict):
     from sqlalchemy import text
     cid = fx["company"].id
     for tbl, col, val in (("sales_reps", "code", f"M52-REP-{key}"), ("sales_routes", "code", f"M52-RT-{key}"), ("vans", "van_code", f"M52-VAN-{key}"),
-                          ("delivery_trips", "trip_no", f"M52-TRIP-{key}"), ("dunning_cases", "case_no", f"M52-CASE-{key}"),
+                          *(("delivery_trips", "trip_no", t) for t in trip_nos(key)), ("dunning_cases", "case_no", f"M52-CASE-{key}"),
                           ("fleet_drivers", "driver_code", f"M52-DRV-{key}")):
         await db.execute(text(f"UPDATE {tbl} SET company_id = :c WHERE {col} = :v"), {"c": cid, "v": val})
     await db.execute(text("UPDATE route_stops SET company_id = :c WHERE route_id IN (SELECT id FROM sales_routes WHERE code = :v)"), {"c": cid, "v": f"M52-RT-{key}"})
@@ -601,12 +606,13 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
 
     async def trip_stops():
         """one trip stop (shipment on the driver's trip) per driver login, so the field app has a stop to deliver and prove (POD)"""
-        for key in ("delivery_driver", "fleet_driver"):
-            trip = (await db.execute(select(M["DeliveryTrip"]).filter_by(trip_no=f"M52-TRIP-{key}"))).scalars().first()
+        for key, tno in ((k, t) for k in ("delivery_driver", "fleet_driver") for t in trip_nos(k)):
+            trip = (await db.execute(select(M["DeliveryTrip"]).filter_by(trip_no=tno))).scalars().first()
             if trip is None:
                 continue
-            so = await ensure(db, M["SalesOrder"], {"order_no": f"M52-SO-TRIP-{key}"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
-            shp = await ensure(db, M["Shipment"], {"shipment_no": f"M52-SHP-{key}"}, {"so_id": so.id, "warehouse_id": fx["warehouse"].id, "scheduled_date": today})
+            sfx = tno.removeprefix(f"M52-TRIP-{key}")
+            so = await ensure(db, M["SalesOrder"], {"order_no": f"M52-SO-TRIP-{key}{sfx}"}, {"customer_id": fx["shops"][0].id, "order_date": today, "requested_delivery_date": today})
+            shp = await ensure(db, M["Shipment"], {"shipment_no": f"M52-SHP-{key}{sfx}"}, {"so_id": so.id, "warehouse_id": fx["warehouse"].id, "scheduled_date": today})
             to = await ensure(db, M["TripOrder"], {"trip_id": trip.id, "shipment_id": shp.id}, {"delivery_sequence": 1})
             # the driver walk consumes its stop (trip started, proof of delivery saved): put trip and stop back so the walk can be repeated
             from app.models.delivery import ProofOfDelivery, TripOrderStatus
@@ -819,6 +825,8 @@ async def main():
             elif needs_2fa:
                 out["twofa_missing_seed"] += 1
             out["staff"] += 1
+        clash = {ep["key"] for ep in pm.EXTERNAL_PERSONAS} & set(ROLE_DEFINITIONS)   # both log in as m52_<key>: one would overwrite the other
+        assert not clash, f"external persona keys reuse staff role names: {clash}"
         for ep in pm.EXTERNAL_PERSONAS:
             kind = ep["login"]["kind"]
             if kind == "anonymous":   # walkthrough_fixture (mcp_client) gets a role-less login too: its shell and DENY rows run as that user

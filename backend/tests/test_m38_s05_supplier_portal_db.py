@@ -3,6 +3,7 @@ supplier realm sign-in, only own released POs, acknowledge/ETA/document upload b
 unauthenticated password reset, and staff permission gate."""
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 import uuid
@@ -120,8 +121,10 @@ async def test_supplier_portal_end_to_end(tmp_path, monkeypatch):
         assert detail["lines"][0]["item"] == "LABSA 50 kg drum" and detail["acknowledgment"] is None
         assert (await c.post(f"{API}/purchase-orders/{pos['other']}/acknowledge", json={"response_status": "ACCEPTED"})).status_code == 404
         assert (await c.post(f"{API}/purchase-orders/{pos['open']}/acknowledge", json={"response_status": "REJECTED"})).status_code == 422
-        assert (await c.post(f"{API}/purchase-orders/{pos['open']}/acknowledge",
-                             json={"response_status": "ACCEPTED", "supplier_comment": "OK"})).json()["status"] == "ACCEPTED"
+        # two answers at once (double click, two tabs): the PO row lock makes the second update the first, no unique-key 500
+        both = await asyncio.gather(*(c.post(f"{API}/purchase-orders/{pos['open']}/acknowledge",
+                                             json={"response_status": "ACCEPTED", "supplier_comment": "OK"}) for _ in range(2)))
+        assert [r.status_code for r in both] == [200, 200] and {r.json()["status"] for r in both} == {"ACCEPTED"}
         eta = {"proposed_date": (date.today() + timedelta(days=9)).isoformat(), "supplier_reason": "Port congestion"}
         assert (await c.post(f"{API}/purchase-orders/{pos['other']}/eta", json=eta)).status_code == 404
         assert (await c.post(f"{API}/purchase-orders/{pos['open']}/eta", json=eta)).json()["revision_no"] == 1

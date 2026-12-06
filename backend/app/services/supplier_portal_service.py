@@ -271,7 +271,7 @@ async def acknowledge_po(
             PurchaseOrder.id == po_id,
             PurchaseOrder.supplier_id == account.supplier_id,
             PurchaseOrder.status.in_(RELEASED_PO_STATUSES),
-        )
+        ).with_for_update()   # answers to one PO queue here, so a second one updates the first instead of hitting uq_sp_po_response
     )).scalar_one_or_none()
     if not po:
         raise ValueError("PO not found or not belonging to your supplier account")

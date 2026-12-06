@@ -435,6 +435,9 @@ async def login_verify_2fa(
 
     await tfa_crud.mark_session_verified(db, session)
 
+    # lock the user row (FOR UPDATE, inside issue_auth_token_pair) before the audit insert takes its foreign-key share lock:
+    # two 2FA sign-ins of one account at once deadlocked the other way round (same fix as the password login)
+    token_pair = await issue_auth_token_pair(db, user_id)
     await audit_crud.log_event(
         db,
         event_type=AuditEvent.TWO_FA_SUCCESS,
@@ -444,7 +447,6 @@ async def login_verify_2fa(
         details={"method": session.method},
         ip_address=_ip(request),
     )
-    token_pair = await issue_auth_token_pair(db, user_id)
     await db.commit()
 
     set_auth_cookie(response, token_pair.access_token)
@@ -539,6 +541,7 @@ async def use_recovery_code(
         raise HTTPException(status_code=401, detail="Invalid or already used recovery code")
 
     session.status = TwoFASessionStatus.VERIFIED
+    token_pair = await issue_auth_token_pair(db, user_id)   # user row lock before the audit insert (see login_verify_2fa)
     await audit_crud.log_event(
         db,
         event_type=AuditEvent.TWO_FA_RECOVERY_USED,
@@ -547,7 +550,6 @@ async def use_recovery_code(
         target_id=str(user_id),
         ip_address=_ip(request),
     )
-    token_pair = await issue_auth_token_pair(db, user_id)
     await db.commit()
 
     set_auth_cookie(response, token_pair.access_token)

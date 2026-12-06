@@ -20,7 +20,9 @@ const EMPTY = { name: "", subject: "", body: "", segment_id: "", company_id: "",
 export default function CRMEmailCampaignsPage() {
   const [items, setItems] = useState<EmailCampaign[]>([]);
   const [segments, setSegments] = useState<{ id: string; name: string; members: number }[]>([]);
-  const { hasPermission } = useAuth();
+  const { hasPermission, hasExactPermission } = useAuth();
+  // the designs API takes marketing.view/edit or crm.view_all/edit_all (email_designs.READ); without them the picker stays empty, no refused call
+  const canReadDesigns = ["marketing.view", "marketing.edit", "crm.view_all", "crm.edit_all"].some((c) => hasExactPermission(c));
   const canAuthor = hasPermission("crm.edit_all");  // creating a campaign is company-wide CRM configuration
   const [companies, setCompanies] = useState<{ id: string; name: string }[]>([]);
   const [draft, setDraft] = useState({ ...EMPTY, company_id: getActiveCompanyId() ?? "" });
@@ -29,7 +31,7 @@ export default function CRMEmailCampaignsPage() {
   const [info, setInfo] = useState<string | null>(null);
   const [templates, setTemplates] = useState<EmailTemplate[]>([]);
   const [designs, setDesigns] = useState<{ id: string; name: string; version: number; status: string }[]>([]);
-  useEffect(() => { apiClient.get("/api/v1/email-designs").then((r) => setDesigns(r.data.filter((d: { status: string }) => d.status === "PUBLISHED"))).catch(() => setDesigns([])); }, []);
+  useEffect(() => { if (!canReadDesigns) return; apiClient.get("/api/v1/email-designs").then((r) => setDesigns(r.data.filter((d: { status: string }) => d.status === "PUBLISHED"))).catch(() => setDesigns([])); }, [canReadDesigns]);
   const loadTemplates = useCallback(() => emailApi.listTemplates("crm_campaign").then(setTemplates).catch(() => setTemplates([])), []);
 
   const load = useCallback(async () => {

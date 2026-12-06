@@ -585,10 +585,10 @@ def _ext():
         dedupe="Shelf check is a stop mode (Check in / Shelf / Order / Collect) of every rep, so the screens equal field_rep_foot. "
                "There is no merchandiser role (M48 inventory gap 3). Own login kept for a merchandising-only route fixture.",
         staff={"flags": ["field_app"]})
-    add("pos_cashier", "POS cashier (till session)", "special", "field", {"pos"},
+    add("till_cashier", "POS cashier (till session)", "special", "field", {"pos"},
         {"kind": "staff_perms"}, ["backend/app/api/v1/endpoints/pos.py:116"],
-        notes="No seeded cashier role: the persona holds sales.view/sales.create only (least privilege). Whether a POS role "
-              "must be added is a defect candidate for the gate.", staff={"perms": ["sales.view", "sales.create"]})
+        notes="Least-privilege till login (sales.view/sales.create only); the seeded pos_cashier role is covered by S.pos_cashier. "
+              "Key differs from that role so the two logins (m52_<key>) never share a user.", staff={"perms": ["sales.view", "sales.create"]})
     add("ess_employee", "Employee self-service (My HR, payslips, leave, business card)", "ess", "ess", {"employee"},
         {"kind": "staff_link", "link": "employee"}, ["backend/app/api/v1/endpoints/ess_self.py:99"], staff={"flags": ["my_hr"]})
     # --- staff special identities --------------------------------------------------------------
@@ -727,7 +727,7 @@ SPECIAL_ROWS = {
     "company_member_user": [("act:write_in_company", "any", "Write inside own company", "ALLOW"), ("deny:manage_company_access", "/dashboard/admin?tab=companies", "Cannot grant access", "DENY"), ("deny:other_company", "any", "Other company's records refused", "DENY")],
     "company_member_viewer": [("act:view_in_company", "any", "Read inside own company", "ALLOW"), ("deny:write_in_company", "any", "Write refused (VIEWER)", "DENY"), ("deny:other_company", "any", "Other company's records refused", "DENY")],
     "addin_user": [("route:authorize", "/addin/authorize", "Add-in authorize page", "ALLOW"), ("act:log_email_to_crm", "add-in task pane", "Log an e-mail to a CRM record", "ALLOW"), ("deny:no_crm_right", "/api/v1/crm-addin", "Refused without crm rights", "DENY")],
-    "pos_cashier": [("route:pos", "/dashboard/pos", "POS workspace (nav needs sales.view)", "ALLOW"), ("act:open_session", "/dashboard/pos", "Open till session", "ALLOW"), ("act:sell_and_close", "/dashboard/pos", "Sell, take payment, close session", "ALLOW"),
+    "till_cashier": [("route:pos", "/dashboard/pos", "POS workspace (nav needs sales.view)", "ALLOW"), ("act:open_session", "/dashboard/pos", "Open till session", "ALLOW"), ("act:sell_and_close", "/dashboard/pos", "Sell, take payment, close session", "ALLOW"),
                     ("deny:finance", "/dashboard/finance", "Finance workspace", "DENY")],
 }
 # public personas: persona key -> [(route, label, expect, note)]
@@ -909,6 +909,9 @@ def staff_rows(p: Persona, catalog, defects):
 DATA_GATES = {
     ("app/dashboard/crm/landing/page.tsx", "crm.view"): "/api/v1/crm/lead-forms",
     ("app/dashboard/crm/landing/page.tsx", "crm.view_all"): "/api/v1/crm/lead-forms",
+    ("app/dashboard/crm/landing/page.tsx", "crm.view|crm.view_all"): "/api/v1/crm/lead-forms",   # guards_in joins an OR of exact checks
+    ("app/dashboard/security/ecosystem-sync/page.tsx", "users.view"): "/api/v1/identity/sync-health",
+    ("app/dashboard/pos/sessions/page.tsx", "pos.cashup_approve"): "/api/v1/pos/reports/pending",
     ("app/dashboard/crm/messaging-channels/page.tsx", "crm.edit_all"): "/api/v1/crm-channels/custom-channels",
     ("app/dashboard/finance/page.tsx", "finance.export"): "/api/v1/finance/reports/cash-position",
     ("app/dashboard/payroll/profiles/page.tsx", "hr.view"): "/api/v1/hr/employees/?limit=1",
@@ -1383,7 +1386,7 @@ def write_md(out, personas, ext_personas, defects, unguarded, orphan, m40, owner
 # ====================================================================== role inventory (T001)
 M48_REFS = {  # persona key -> identity ids of coordination/milestones/M48/PERSONA_INVENTORY.md
     "field_rep_foot": ["F01"], "field_moto_rider": ["F02"], "field_van_seller": ["F03"], "delivery_driver": ["F04"], "fleet_driver": ["F05"],
-    "collector": ["F06"], "merchandiser": ["F09"], "pos_cashier": ["F13"], "ess_employee": ["F14"], "impersonating_admin": ["X01"],
+    "collector": ["F06"], "merchandiser": ["F09"], "till_cashier": ["F13"], "ess_employee": ["F14"], "impersonating_admin": ["X01"],
     "sso_user": ["X02"], "api_client_pat": ["X03"], "mcp_client": ["X04"], "company_member_admin": ["X05"], "company_member_user": ["X05"],
     "company_member_viewer": ["X05"], "addin_user": ["X08"], "shop_signup_applicant": ["P13"],
     "portal_customer_owner": ["P01", "P07"], "portal_customer_finance": ["P02"], "portal_customer_buyer": ["P03"], "portal_customer_logistics": ["P04"],

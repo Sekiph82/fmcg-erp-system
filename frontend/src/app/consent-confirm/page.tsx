@@ -17,10 +17,11 @@ function ConsentConfirm() {
   const url = `${API_ORIGIN}/api/v1/public/consent-confirm?t=${encodeURIComponent(token)}`;
 
   useEffect(() => {
+    if (!token) { setState({ error: "public.consent.invalid" }); return; }   // no link token: nothing to ask the API
     fetch(url)
       .then(async (r) => setState(r.ok ? await r.json() : { error: "public.consent.invalid" }))
       .catch(() => setState({ error: "public.mail.retry" }));
-  }, [url]);
+  }, [url, token]);
 
   async function confirm() {
     setBusy(true);

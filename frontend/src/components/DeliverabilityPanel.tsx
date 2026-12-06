@@ -3,11 +3,19 @@
 import { useEffect, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx } from "@/lib/i18n/core";
+import { useAuth } from "@/context/AuthContext";
 
 interface Summary { events: Record<string, number>; unmatched_ignored: number; suppressed: Record<string, number>; providers: Record<string, boolean> }
 interface Rec { type: string; host: string; value: string; purpose: string }
 
 export function DeliverabilityPanel() {
+  const { hasExactPermission } = useAuth();
+  // the deliverability API takes marketing.view/edit or crm.view_all (deliverability.py router); others see no panel instead of refused calls
+  const allowed = ["marketing.view", "marketing.edit", "crm.view_all"].some((c) => hasExactPermission(c));
+  return allowed ? <Panel /> : null;
+}
+
+function Panel() {
   const [s, setS] = useState<Summary | null>(null);
   const [domain, setDomain] = useState("");
   const [relay, setRelay] = useState("");

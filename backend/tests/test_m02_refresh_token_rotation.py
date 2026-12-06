@@ -317,6 +317,22 @@ async def test_two_factor_login_issues_refresh_only_after_successful_verificatio
                     AuthRefreshToken.user_id == user.id,
                 ))
                 assert refresh_row is not None
+
+        # one device finishes 2FA while another signs in to the same account (a new login expires the older pending challenge):
+        # never a 500. The verify used to take the user row lock after its audit insert and deadlocked with the login.
+        form = {"username": user.username, "password": "M02-Refresh-Test-Password9!"}
+        for _ in range(6):
+            a = AsyncClient(transport=ASGITransport(app=client_app), base_url="http://m02-auth.test")
+            b = AsyncClient(transport=ASGITransport(app=client_app), base_url="http://m02-auth.test")
+            try:
+                token = (await a.post("/api/v1/auth/login", data=form)).json()["session_token"]
+                verify, login = await asyncio.gather(
+                    a.post("/api/v1/auth/2fa/login-verify", json={"session_token": token, "code": pyotp.TOTP(secret).now()}),
+                    b.post("/api/v1/auth/login", data=form))
+                assert verify.status_code in (200, 401) and login.status_code == 200, (verify.text, login.text)
+            finally:
+                await a.aclose()
+                await b.aclose()
     finally:
         client_app.dependency_overrides.clear()
         await _delete_user(user.id)

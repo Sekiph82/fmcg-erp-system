@@ -13,6 +13,7 @@ function Unsubscribe() {
   const [state, setState] = useState<{ email?: string; unsubscribed?: boolean; error?: string } | null>(null);
 
   useEffect(() => {
+    if (!token) { setState({ error: "public.unsub.invalid" }); return; }   // no link token: nothing to ask the API
     fetch(`${API_ORIGIN}/api/v1/public/unsubscribe?t=${encodeURIComponent(token)}`)
       .then(async (r) => setState(r.ok ? await r.json() : { error: "public.unsub.invalid" }))
       .catch(() => setState({ error: "public.mail.retry" }));

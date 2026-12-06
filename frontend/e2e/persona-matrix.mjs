@@ -98,7 +98,16 @@ const SKIP_RE = /(delete|remove|archive|reject|approve|submit|send|publish|post\
 
 
 
-async function login(page, spec) {
+// A new sign-in of an account expires its older pending 2FA challenge (auth.py expire_old_sessions), so parallel jobs of one
+// persona refused each other's codes (run 30: 3 of 6 owner jobs BLOCKED). Sign-ins of one account run one at a time, password to session.
+const LOGIN_Q = new Map();
+function login(page, spec) {
+  const key = spec.username || spec.email; if (!key) return loginOnce(page, spec);
+  const run = (LOGIN_Q.get(key) || Promise.resolve()).then(() => loginOnce(page, spec));
+  LOGIN_Q.set(key, run.catch(() => {}));
+  return run;
+}
+async function loginOnce(page, spec) {
   if (spec.kind === "none") return { ok: true, note: "anonymous" };
   if (spec.kind === "staff") {
     await page.goto(`${BASE}/login`, { waitUntil: "load", timeout: 120000 });
@@ -324,7 +333,7 @@ async function partnerAction(page, realm, sid, ctx) {
     if (realm === "portal") {
       await open();
       if (sid === "act:change_password") {
-        // changes the password through the form, then changes it back the same way. A change signs the login's other sessions out: run portal personas with --workers 1.
+        // changes the password through the form, then changes it back the same way. A change signs the login's other sessions out: the worker pool never runs two jobs of one portal/supplier login at once.
         const temp = "M52-Temp-" + Date.now().toString(36) + "-aA1"; const rx = /-self\/password$/;
         const change = async (cur, nw, what) => {
           const f = page.locator("form").filter({ has: page.locator('input[autocomplete="current-password"]') }).first(); const pw = f.locator('input[type="password"]');
@@ -853,8 +862,12 @@ async function fieldAct(page, sid, ctx) {
       await openTab("My route"); await openStop(); await mode(2);
       const s = page.getByLabel(rxOf("Search products")).first(); await s.fill("POVU"); await sleep(900); L("search products: POVU");
       const q = page.locator("input[type=number]:visible").first(); await q.fill("2"); L("quantity 2 on the first product");
-      const w = await write("click Send order", () => page.getByRole("button", { name: rxOf("Send order") }).click(), /\/field\/orders$/);
-      await readback("/api/v1/sales/orders?limit=20", [w.body.order_no, w.body.id]); return out(true, "");
+      // a rep holds no sales.view, so the readback is the rep's own day: today's sold amount grows by the order
+      const sold = async () => (await (await page.request.get(API + "/api/v1/field/today")).json()).sold_today;
+      const before = await sold();
+      const w = await write("click Send order", () => page.getByRole("button", { name: rxOf("Send order · {kes}") }).click(), /\/field\/orders$/);
+      const after = await sold(); L(`backend readback GET /api/v1/field/today sold_today ${before} -> ${after} (order ${w.body.order_no})`);
+      return out(!!w.body.order_no && after > before, `order ${w.body.order_no}: sold_today ${before} -> ${after}`);
     }
     if (sid === "act:collect_at_stop" || sid === "act:record_collection") {
       if (sid === "act:collect_at_stop") { await openTab("My route"); await openStop(); await mode(3); } else { await openTab("My collections"); await openStop(); }
@@ -912,10 +925,12 @@ async function fieldRow(page, spec, r, ctx) {
         await sel.selectOption({ index: 1 });
         const d = new Date(Date.now() + (30 + Math.floor(Math.random() * 3000)) * 864e5); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); const iso = d.toISOString().slice(0, 10);
         await form.locator("input[type=date]").nth(0).fill(iso); await form.locator("input[type=date]").nth(1).fill(iso); await form.locator("textarea").fill(tag);
-        await form.getByRole("button", { name: name("Submit Request") }).click();
-        const ok = page.getByText(tr(loc, "Leave request submitted")); const bad = page.locator("[role=alert]");
-        await Promise.race([ok.waitFor({ timeout: 20000 }), bad.waitFor({ timeout: 20000 })]).catch(() => null);
-        if (!(await ok.count())) return fail("not submitted: " + ((await bad.allInnerTexts().catch(() => [])).join(" | ") || "no message").slice(0, 400));
+        const [resp] = await Promise.all([page.waitForResponse((x) => /\/ess-self\/leave$/.test(x.url()) && x.request().method() === "POST", { timeout: 20000 }).catch(() => null),
+          form.getByRole("button", { name: name("Submit Request") }).click()]);
+        if (!resp) return fail(`no POST /ess-self/leave after Submit (leave type ${await sel.inputValue()}, dates ${iso})`);
+        if (resp.status() >= 400) return fail(`POST /ess-self/leave answered ${resp.status()}: ${(await resp.text()).slice(0, 300)}`);
+        const ok = page.getByText(tr(loc, "Leave request submitted")); await ok.first().waitFor({ timeout: 20000 }).catch(() => null);
+        if (!(await ok.count())) return fail("saved, but no confirmation shown");
         return await page.locator("tbody tr").filter({ hasText: iso }).count() ? { status: "PASS", why: [], ms: Date.now() - t0 } : fail("submitted but the row is not in the history");
       }
       await page.goto(BASE + "/dashboard/ess/requests", { waitUntil: "domcontentloaded" }); await settle(page);
@@ -1075,7 +1090,7 @@ async function tokenRow(page, spec, r, ctx) {
     if (sid === "deny:other_company") { const x = await call("GET", `/api/v1/companies/${B}`, {}); const y = await call("PATCH", `/api/v1/companies/${B}`, hdr, { website: "https://povu-demo.example.com" }); return out(x.status() === 403 && y.status() === 403, `other company: read ${x.status()}, write ${y.status()}`); }
   }
 
-  if (key === "pos_cashier") {
+  if (key === "till_cashier") {
     if (sid === "route:pos") return await checkAllow(page, ctx.pid, r, "/dashboard/pos", ctx, { sweep: true });
     if (sid === "act:open_session" || sid === "act:sell_and_close") {   // leaves the till closed so reruns work
       const loc = ctx.locale, name = (k) => new RegExp("^" + tr(loc, k).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i");
@@ -1484,11 +1499,21 @@ async function main() {
   const summary = [];
   let next = 0;
   const lock = {}; // one results object per persona, jobs of the same persona share it (single JS thread, so no races)
+  // jobs of one external login never overlap: a portal/supplier password change signs its other sessions out (pwf fingerprint),
+  // and field/POS cells consume shared state (the next planned trip, the one till register)
+  const busy = new Set();
+  const loginKey = (pid) => { if (pid.startsWith("S.")) return null; const s = loginSpec(pid); return s.email || s.username || null; };
   async function worker() {
     while (next < jobs.length) {
+      const i = jobs.findIndex((j, n) => n >= next && !busy.has(loginKey(j[0])));
+      if (i < 0) { await sleep(500); continue; }
+      [jobs[next], jobs[i]] = [jobs[i], jobs[next]];
       const [pid, l, v] = jobs[next++];
-      const r = await runJob(browser, pid, l, v, results[pid], lock);
-      summary.push(r); console.log(JSON.stringify(r));
+      const key = loginKey(pid); if (key) busy.add(key);
+      try {
+        const r = await runJob(browser, pid, l, v, results[pid], lock);
+        summary.push(r); console.log(JSON.stringify(r));
+      } finally { if (key) busy.delete(key); }
     }
   }
   await Promise.all(Array.from({ length: Math.max(1, WORKERS) }, worker));
