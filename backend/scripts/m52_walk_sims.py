@@ -139,17 +139,4 @@ if phase == "web":
                 ov.setdefault(k, v)
     _pc.apply = _apply_with_sim_keys
 from app.main import app  # noqa: E402
-if phase == "web":
-    # The app has no staff endpoint or screen for Flutterwave credentials (Pesapal has PUT /payment-links/card/config), so the walk saves the
-    # simulator's SANDBOX credentials for the caller's company through the app's own service, as a harness-only route (this launcher only).
-    from fastapi import Depends
-    from app.core.deps import get_current_user, get_db
-    from app.services import card_payment_service as _cards
-    from tests.provider_sim.flutterwave_app import SIM_PUBLIC as FLW_PUB, SIM_SECRET as FLW_SEC
-
-    @app.post("/api/v1/_m52/flutterwave-config")
-    async def _m52_flutterwave_config(db=Depends(get_db), user=Depends(get_current_user)):
-        cfg = await _cards.save_flutterwave_config(db, user, "SANDBOX", FLW_PUB, FLW_SEC, base_url=f"{SIM}/flw/v3")
-        await db.commit()
-        return {"provider": cfg.provider, "mode": _cards.mode(cfg)}
 uvicorn.run(app, host="127.0.0.1", port=PORT)

@@ -1,0 +1,19 @@
+{"flow":"FI-2a@cfo|desktop.en","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|desktop.en","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|desktop.en","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|desktop.sw","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|desktop.sw","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|desktop.sw","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|desktop.tr","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|desktop.tr","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|desktop.tr","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.tr","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|mobile.tr","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":918,"BLOCKED":6}

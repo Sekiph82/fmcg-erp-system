@@ -486,6 +486,8 @@ class Run {
         const ok = await post(hook.headers); if (ok.status !== 200) throw new Error(`webhook answered ${ok.status}: ${(await ok.text()).slice(0, 160)}`);
         this.L(`Flutterwave webhook for ${this.x(a)}: forged hash 401, real hash 200`); return;
       }
+      // the payer picks the card provider on /pay/[token] (public.json labels are not in the staff catalogue, so match the select by its option): ["payProvider", value]
+      case "payProvider": { await p.locator("select").filter({ has: p.locator(`option[value=${a}]`) }).first().selectOption(a); this.L(`card provider ${a}`); return; }
       // the payer's side of /pay/[token] (kept link path): e-mail, amount, "Pay by card" -> the POST /card answer (the redirect then leaves the app): ["payCard", email, amount]
       case "payCard": {
         await p.locator("input[type=email]").first().fill(this.x(a)); if (b) await p.locator("[inputmode=decimal]").first().fill(String(b));
@@ -960,7 +962,8 @@ flow("FI-1", "fin", "E-signature request created for a quote or contract", [
   ["type", "Search users by name...", "M52"], ["pickFirstOption"], ["submit", "Send for Signature", { expect: "POST /api/v1/esign" }], ["readback"],
 ]);
 // FI-2: card checkout against the payment simulators (SANDBOX = test money: TEST_SETTLED, never a collection). The seeded invoice M52-INV-0001 gets one new payment link per cell.
-//   a: Pesapal (UI on the public /pay page, IPN GET, staff screen)   b: Flutterwave hosted payment (public API: its hosted link is an external host the browser must not open) + webhook
+//   a: Pesapal (UI on the public /pay page, IPN GET, staff screen)   b: Flutterwave set up in the staff UI, picked on the public /pay page, hosted payment
+//      (public API: its hosted link is an external host the browser must not open) + webhook
 //   c: refund asked in the staff UI, approved by a second finance person, status read back
 const FI2_REC = "GET /api/v1/payment-links/reconciliation?invoice_id={k:inv}";
 const FI2_LINK = [
@@ -971,8 +974,9 @@ const FI2_PESAPAL = [   // the second finance person saves the sandbox credentia
   ["api", "PUT", "/api/v1/payment-links/card/config", { body: { environment: "SANDBOX", consumer_key: "povu-sim-consumer-key", consumer_secret: "povu-sim-consumer-secret", base_url: SIM_BASE + "/pesapal/pesapalv3" }, contains: "\"consumer_key_set\":true" }],
   ["api", "POST", "/api/v1/payment-links/card/config/register-ipn", { contains: "\"mode\":\"SIMULATED\"" }],
 ];
-const FI2_FLW = [   // harness-only route of m52_walk_sims.py: the app has no staff endpoint for Flutterwave credentials
-  ["api", "POST", "/api/v1/_m52/flutterwave-config", { status: 200, contains: "\"mode\":\"SIMULATED\"" }],
+const FLW_KEYS = { public_key: "FLWPUBK_TEST-povu-sim", secret_key: "FLWSECK_TEST-povu-sim" };   // the Flutterwave simulator's synthetic test keys
+const FI2_FLW = [   // the second finance person saves the sandbox credentials through the staff API (FI-2b does it in the UI)
+  ["api", "PUT", "/api/v1/payment-links/card/flutterwave/config", { body: { environment: "SANDBOX", ...FLW_KEYS, base_url: SIM_BASE + "/flw/v3" }, contains: "\"mode\":\"SIMULATED\"" }],
 ];
 // a Flutterwave payment paid on the simulator and confirmed by its webhook
 const FI2_FLW_PAID = [
@@ -989,10 +993,14 @@ flow("FI-2a", "fin", "Card payment link paid through the Pesapal simulator: paye
   ["apiAt", FI2_REC, "card_payments.0.status", "COMPLETED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "TEST_SETTLED"], ["apiAt", FI2_REC, "card_payments.0.simulated", "true"],
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
 ], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
-flow("FI-2b", "fin", "Flutterwave hosted payment confirmed by its webhook (forged hash refused), test settlement, staff screen", [
+flow("FI-2b", "fin", "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement", [
+  ["goto", "/dashboard/sales/invoices/{k:inv}"], ["select", "Card provider", "FLUTTERWAVE"], ["click", "Set up provider"],
+  ["fill", "Public key", FLW_KEYS.public_key], ["fill", "Secret key", FLW_KEYS.secret_key], ["fill", "API URL override", SIM_BASE + "/flw/v3"],
+  ["act", "Save (encrypted)", { expect: "PUT /api/v1/payment-links/card/flutterwave/config" }], ["expectLast", "\"provider\":\"FLUTTERWAVE\""], ["expectLast", "\"mode\":\"SIMULATED\""],
+  ["goto", "{k:lnk}"], ["payProvider", "FLUTTERWAVE"],   // Pesapal and Flutterwave both usable: the payer picks one
   ...FI2_FLW_PAID,
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
-], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_FLW, ...FI2_LINK] });
+], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
 flow("FI-2c", "fin", "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened", [
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["click", "Request refund"], ["fill", "Refund reason", "Damaged POVU AllClean 1 L {u}"],
   ["act", "Send for approval", { expect: "POST /api/v1/payment-links/card-payments/.*/refund" }],
