@@ -52,7 +52,7 @@ export function EnvelopeCard({ env, onChanged }: { env: ProviderEnvelope; onChan
         <button className="border rounded px-2" onClick={() => file("snapshot")}>{tx("Download sent snapshot")}</button>
         <button className="border rounded px-2 disabled:opacity-50" disabled={!env.signed_sha256} title={env.signed_sha256 ? "" : tx("Available once the provider completed and the signed copy was downloaded")} onClick={() => file("signed")}>{tx("Download signed document")}</button>
         <button className="border rounded px-2 disabled:opacity-50" disabled={!env.evidence_sha256} title={env.evidence_sha256 ? "" : tx("Available after completion")} onClick={() => file("evidence")}>{tx("Download evidence")}</button>
-        {env.can_reconcile && <button className="border rounded px-2 disabled:opacity-50" disabled={busy || !canReconcile} title={canReconcile ? "" : tx("Needs esign.request")}
+        {env.can_reconcile && <button data-testid="m52-esign-request" className="border rounded px-2 disabled:opacity-50" disabled={busy || !canReconcile} title={canReconcile ? "" : tx("Needs esign.request")}
           onClick={() => run(providerSignApi.reconcile(env.id), tx("Status read back from the provider."))}>{tx("Refresh / reconcile")}</button>}
         {env.can_cancel && <>
           <input aria-label={tx("Cancel reason")} className="border rounded px-1" placeholder={tx("Reason to cancel")} value={reason} onChange={(e) => setReason(e.target.value)} />

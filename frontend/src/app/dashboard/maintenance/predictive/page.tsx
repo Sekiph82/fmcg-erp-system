@@ -277,7 +277,7 @@ export default function PredictiveMaintenancePage() {
 
                   {prediction.status === "OPEN" && (
                     <PermissionGuard permission="maintenance.review_prediction">
-                    <div className="flex flex-col lg:flex-row gap-2">
+                    <div data-testid="m52-maintenance-review-prediction" className="flex flex-col lg:flex-row gap-2">
                       <input
                         value={reviewNotes[prediction.id] ?? ""}
                         onChange={(event) => setReviewNotes((prev) => ({ ...prev, [prediction.id]: event.target.value }))}

@@ -36,7 +36,7 @@ export default function SupplierEvaluationPage() {
   const qc = useQueryClient();
   const router = useRouter();
   const { toasts, toast, dismiss } = useToast();
-  const { hasAnyPermission } = useAuth();
+  const { hasExactPermission } = useAuth();
   const [evalOpen, setEvalOpen] = useState(false);
   const [capaOpen, setCapaOpen] = useState(false);
   const [selectedSupplier, setSelectedSupplier] = useState<SupplierDashboardRow | null>(null);
@@ -68,8 +68,9 @@ export default function SupplierEvaluationPage() {
     onError: (e) => toast("error", tx("Failed"), extractApiError(e)),
   });
 
-  const canViewCapa = hasAnyPermission(["quality.view", "quality.view_all"]);
-  const canCreateCapa = hasAnyPermission(["quality.create", "quality.create_all"]);
+  // exact codes, like the backend (_require_supplier_capa_permission): an own-scope quality right does not open supplier CAPAs
+  const canViewCapa = hasExactPermission("quality.view") || hasExactPermission("quality.view_all");
+  const canCreateCapa = hasExactPermission("quality.create") || hasExactPermission("quality.create_all");
   const supplierCapas = useQuery({
     queryKey: ["supplier-capas", selectedSupplier?.supplier_id],
     queryFn: () => qmsApi.listCAs({ supplier_id: selectedSupplier!.supplier_id }),

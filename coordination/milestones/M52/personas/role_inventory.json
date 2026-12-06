@@ -1,13 +1,16 @@
 {
  "generated_by": "backend/scripts/persona_matrix.py",
  "summary": {
-  "current_staff_roles": 42,
+  "current_staff_roles": 44,
   "historical_staff_roles": 42,
   "unchanged": 42,
   "renamed": 0,
   "merged": 0,
   "missing": 0,
-  "new_since_M40": [],
+  "new_since_M40": [
+   "gate_reader",
+   "pos_cashier"
+  ],
   "external_and_operational_personas": 49,
   "external_with_individual_login_seeded": 34,
   "external_walkthrough_fixture_only": 15,
@@ -38,7 +41,7 @@
    "username": "m52_owner",
    "email": "owner@povu-demo.example.com",
    "description": "Full system access — owner/executive",
-   "permission_count": 484,
+   "permission_count": 491,
    "feature_flags_unlinked": {
     "field_app": true,
     "my_hr": false,
@@ -48,10 +51,11 @@
    },
    "needs_2fa": true,
    "scope_variants": [],
-   "sidebar_entries": 37,
+   "sidebar_entries": 38,
    "menu_drift_since_M40": {
     "historical_only": [],
     "current_only": [
+     "Gate Reader",
      "My Approvals"
     ]
    }
@@ -67,7 +71,7 @@
    "username": "m52_admin",
    "email": "admin@povu-demo.example.com",
    "description": "User and role lifecycle management — plus destructive ERP data operations",
-   "permission_count": 109,
+   "permission_count": 112,
    "feature_flags_unlinked": {
     "field_app": false,
     "my_hr": false,
@@ -304,7 +308,7 @@
    "username": "m52_sales_manager",
    "email": "sales_manager@povu-demo.example.com",
    "description": "Sales operations and limited payment initiation",
-   "permission_count": 25,
+   "permission_count": 28,
    "feature_flags_unlinked": {
     "field_app": false,
     "my_hr": false,
@@ -520,7 +524,7 @@
    "username": "m52_hr_manager",
    "email": "hr_manager@povu-demo.example.com",
    "description": "HR operations — employees, attendance, leave and payroll",
-   "permission_count": 17,
+   "permission_count": 18,
    "feature_flags_unlinked": {
     "field_app": false,
     "my_hr": false,
@@ -530,10 +534,11 @@
    },
    "needs_2fa": false,
    "scope_variants": [],
-   "sidebar_entries": 8,
+   "sidebar_entries": 9,
    "menu_drift_since_M40": {
     "historical_only": [],
     "current_only": [
+     "Gate Reader",
      "My Approvals"
     ]
    }

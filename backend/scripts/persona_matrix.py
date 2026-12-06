@@ -74,6 +74,8 @@ def has_perm(perms: set, flags: dict, code: str) -> bool:
 
 
 def has_exact(perms: set, code: str) -> bool:
+    if "|" in code:   # hasExactPermission("a") || hasExactPermission("b"): one exact guard, either code
+        return any(has_exact(perms, c) for c in code.split("|"))
     if "&" in code:
         return all(has_exact(perms, c) for c in code.split("&"))
     return code in perms or f"{code}_all" in perms
@@ -230,12 +232,36 @@ NOT_RENDERED = {
 }
 
 
+# Same, one permission only: sales#quotes renders ProviderSignaturePanel (esign.view / esign.request) inside a quote, but ProviderConfig
+# (esign.admin) only exists on the e-signature page's provider tab (documents#esign), so the quotes screen has no esign.admin control.
+NOT_RENDERED_PERM = {
+    ("nav:sales#quotes", "components/esign/ProviderSignature.tsx", "esign.admin"),
+}
+
+# A control inside nested guards shows only for a persona holding EVERY one of them (testid -> permissions). A persona holding just one
+# of them has the control hidden by design, so it is not an ALLOW sighting for either permission alone.
+AND_GATED = {
+    ("app/dashboard/maintenance/predictive/page.tsx", "m52-maintenance-create"): {"maintenance.review_prediction", "maintenance.create"},
+}
+
+
+# Controls that also need a scope row (inventory page: hasPermission && canPerformInScope("warehouse", id, "delete")). The seed gives only
+# these roles a warehouse scope with can_delete (seed_personas.py WAREHOUSE_DELETE_ROLES); every other holder of the right has the control hidden.
+SCOPE_GATED = {("nav:inventory", "inventory.delete")}
+SCOPE_DELETE_GRANTED = {"owner"}
+
+
 def guards_in(text: str):
     """(kind, permission-or-expr, line, label hint)"""
     res = []
     for m in re.finditer(r'<(RequirePermission|PermissionGuard)\b[^>]*?permission=(?:"([^"]+)"|\{([^}]*)\})', text):
         res.append((m.group(1), m.group(2) or m.group(3).strip(), text.count("\n", 0, m.start()) + 1, m.end()))
+    ors = list(re.finditer(r'hasExactPermission\(\s*"([^"]+)"\s*\)(?:\s*\|\|\s*hasExactPermission\(\s*"([^"]+)"\s*\))+', text))
+    for m in ors:   # an OR of exact rights is one guard (the screen shows the control for either), like hasAnyPermission without the aliases
+        res.append(("fn:hasExactPermission", "|".join(re.findall(r'"([^"]+)"', m.group(0))), text.count("\n", 0, m.start()) + 1, m.end()))
     for m in re.finditer(r'\b(hasPermission|hasExactPermission|can|hasPerm)\(\s*"([^"]+)"\s*\)', text):
+        if any(o.start() <= m.start() < o.end() for o in ors):
+            continue
         res.append(("fn:" + m.group(1), m.group(2), text.count("\n", 0, m.start()) + 1, m.end()))
     for m in re.finditer(r'hasAnyPermission\(\s*\[([^\]]*)\]\s*\)', text):
         res.append(("fn:hasAnyPermission", "|".join(re.findall(r'"([^"]+)"', m.group(1))), text.count("\n", 0, m.start()) + 1, m.end()))
@@ -772,6 +798,15 @@ def add_action_row(p, sid, perm, acts, hp):
     ok = (has_exact(p.perms, perm) if exact else hp(perm)) if "expr:" not in perm else None
     ex = "ALLOW" if ok else ("DENY" if ok is False else "CHECK")
     why = ("holds " if ok else "lacks ") + perm
+    if ok and (sid, perm) in SCOPE_GATED and p.label not in SCOPE_DELETE_GRANTED:
+        ex, why = "DENY", f"holds {perm} but the control also needs a warehouse scope row with can_delete, which the seed gives this role none of; hidden by design"
+    need = lambda c: AND_GATED.get((c["file"], (c.get("hint") or "").removeprefix("testid:")), set())
+    gated = [c for c in acts or [] if not all(hp(x) for x in need(c))]
+    if ok and gated:   # the control needs a sibling right this persona lacks: drop it from the ALLOW row, or expect it hidden when it was the only control
+        acts = [c for c in acts if c not in gated]
+        if not acts:
+            miss = sorted(x for x in need(gated[0]) if not hp(x))
+            ex, why, acts = "DENY", f"holds {perm} but the control sits inside nested guards that also need {', '.join(miss)}; hidden by design", gated
     if ex == "DENY" and or_group_member(perm, p.perms, p.flags):
         ex, why = "NOT_APPLICABLE", f"lacks {perm} but holds a sibling right that the same flag ORs in (the control is rightly shown)"
     p.add(f"{sid}::{perm}", sid, "action", ex, why, {"permission": perm, "controls": acts})
@@ -1077,7 +1112,7 @@ def main():
     nav, screens, unguarded, redirected_pages, redirects, ws_routes = build_catalog()
     orphan = attach_subpages(screens, nav, unguarded)
     for s in screens.values():
-        s["actions"] = [a for a in s.pop("_actions_raw", []) if (s["id"], a["file"]) not in NOT_RENDERED]
+        s["actions"] = [a for a in s.pop("_actions_raw", []) if (s["id"], a["file"]) not in NOT_RENDERED and (s["id"], a["file"], a["permission"]) not in NOT_RENDERED_PERM]
     guards = route_guards(screens)
     write_route_guards(guards)
     # features

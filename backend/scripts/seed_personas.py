@@ -173,7 +173,10 @@ SCOPES = {   # staff role -> user-level scope rows (scope_type, scope_id, name)
     "warehouse_manager": [("warehouse", "{warehouse}", "POVU Demo Main Warehouse")],
     "warehouse_operator": [("warehouse", "{warehouse}", "POVU Demo Main Warehouse")],
     "warehouse_picker": [("warehouse", "{warehouse}", "POVU Demo Main Warehouse")],
+    "read_only_auditor": [("department", "M52-AUDIT", "Audit review department")],   # own_scope procurement view: a supplier shows on the dashboard only through a record in a scope the user holds (g33_audit_supplier)
+    "owner": [("warehouse", "ALL", "All warehouses")],   # the inventory page shows Delete only with a warehouse scope row that has can_delete (AuthContext.canPerformInScope ignores the role's global scope); persona_matrix.py SCOPE_DELETE_GRANTED mirrors this
 }
+WAREHOUSE_DELETE_ROLES = {"owner"}   # every other warehouse-scoped role keeps can_delete off: flow VO-MV@warehouse_operator proves that refusal
 
 
 async def seed_scopes(db: AsyncSession, user: User, role: str, fx: dict):
@@ -181,7 +184,7 @@ async def seed_scopes(db: AsyncSession, user: User, role: str, fx: dict):
     for st, sid, nm in SCOPES.get(role, []):
         sid = sid.format(company=fx["company"].id, warehouse=fx["warehouse"].id)
         db.add(AccessScope(user_id=user.id, scope_type=st, scope_id=sid, scope_name=nm, can_view=True, can_create=True, can_edit=True,
-                           can_receive=st == "warehouse", can_dispatch=st == "warehouse", is_active=True))
+                           can_receive=st == "warehouse", can_dispatch=st == "warehouse", can_delete=st == "warehouse" and role in WAREHOUSE_DELETE_ROLES, is_active=True))
     await db.flush()
 
 
@@ -766,6 +769,13 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
                      "expire_days": 30, "status": "SENT", "provider_ref": "m52-sim-envelope-1", "provider_status": "sent", "timeline": [{"at": now2.isoformat(), "status": "SENT", "via": "seed", "note": "synthetic open envelope"}],
                      "provider_certified": False})
 
+    async def g33_audit_supplier():   # a supplier evaluation in department M52-AUDIT: the read-only auditor (own_scope views, scope row for that department) then sees the supplier row and its CAPA control
+        sup = await ensure(db, M["Supplier"], {"code": "M52-AUD-SUP"}, {"name": "POVU Demo Audit Supplier", "email": "audit-supplier@povu-demo.example.com", "phone": "+254700400401",
+                                                                       "city": "Nairobi", "country": "Kenya", "supplier_category": "Packaging", "is_active": True})
+        sup.is_active = True
+        await ensure(db, M["SupplierEvaluation"], {"supplier_id": sup.id, "department": "M52-AUDIT"}, {"evaluation_date": today, "on_time_delivery_score": Decimal("80"), "quality_score": Decimal("85"),
+                     "price_competitiveness_score": Decimal("75"), "responsiveness_score": Decimal("90"), "overall_score": Decimal("82.5"), "notes": "POVU bottle supplier review (synthetic)"})
+
     async def g31_stock():   # a stock row in the main warehouse, and scope rows that allow adjust and transfer there (delete stays off: flow VO-MV@warehouse_operator proves that refusal)
         prod = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
         await ensure(db, M["Stock"], {"warehouse_id": fx["warehouse"].id, "product_id": prod.id} if "product_id" in M["Stock"].__table__.columns else {"warehouse_id": fx["warehouse"].id}, {})
@@ -779,7 +789,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
                      ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media),
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
-                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign)):
+                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign), ("g33_audit_supplier", g33_audit_supplier)):
         await step(name, fn)
     return ids, tokens, report
 
