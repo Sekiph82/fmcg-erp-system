@@ -249,7 +249,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     c = card(m, tag); const after = await simCalls("social");
     const creates = after.slice(before).filter((x) => /POST|PUT/.test(x.method || x.m || "")).length;
     const subTxt = await textOf(c); await axeScan(m, "calendar-submitted");
-    record(id("submit", "marketer"), e, /SUBMIT|PROCESS|publish|yay|gönder|imetumwa|submitted|PUBLISHED/i.test(subTxt + (await m.status())) ? "PASS" : "FAIL", "", { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
+    record(id("submit", "marketer"), e, /SUBMIT|PROCESS|publish|yay|gönder|imetumwa|imewasilishwa|submitted|PUBLISHED/i.test(subTxt + (await m.status())) ? "PASS" : "FAIL", "", { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
       requests: { provider_calls_after_double_click: after.length - before, post_or_put_calls: creates } });
     // poll until final
     let final = "", seen = new Set(); let ttEarly = false, ttFinal = "", ttText = "";
@@ -1167,7 +1167,7 @@ async function main() {
           if (flag("limit") && n >= Number(opt("limit", "99"))) break;
           const fcap = { ...f, kinds: f.kinds, media_min: f.media[0], media_max: f.media[1], link: (await (async () => f.link)()) };
           console.log(`== ${net}/${key} ${vp}.${loc}`);
-          await socialFormat(M, S2, loc, vp, net, key, { ...f, media_min: f.media[0], media_max: f.media[1], link: f.link ?? "no" }, (tagBase + vp[0]));
+          await socialFormat(M, S2, loc, vp, net, key, { ...f, media_min: f.media[0], media_max: f.media[1], link: f.link ?? "no" }, (tagBase + vp[0] + loc[0] + loc[1]));
           n++;
         }
         await M.go("/dashboard/crm?tab=social"); await axeScan(M, "posts-" + net);   // the screen with this network's posts listed

@@ -101,7 +101,10 @@ elif phase == "audience":
 elif phase == "social":
     vals.update(social_sim_settings(f"{SIM}/social"), **m49_sim_settings(f"{SIM}/social"),
                 TIKTOK_VERIFIED_URL_PREFIXES=os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/",
-                SOCIAL_PUBLISHING_ENABLED=True, SOCIAL_STATUS_BACKOFF_SECONDS=0.0, SOCIAL_STATUS_POLL_SECONDS=0)
+                SOCIAL_PUBLISHING_ENABLED=True, SOCIAL_STATUS_BACKOFF_SECONDS=0.0, SOCIAL_STATUS_POLL_SECONDS=0,
+                # the X matrix publishes 5 posts per locale x viewport (30 a pass) against the simulator; the app's own 17/day
+                # tweets.create guard (X free tier) is covered by its unit tests, so the walk lifts it rather than spreading over days
+                X_POSTS_PER_DAY=int(os.environ.get("M52_X_POSTS_PER_DAY", "500")))
 elif phase == "web":
     from tests.provider_sim.app import sim_settings as base_sim
     from tests.provider_sim.seo_m51_app import sim_settings as seo_sim

@@ -1,0 +1,521 @@
+  PASS    social.x.(network).channel_add.marketer desktop.en 
+== x/text desktop.en
+  PASS    social.x.text.create_draft.marketer desktop.en 
+  PASS    social.x.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer desktop.en 
+  PASS    social.x.text.self_approval_refused.marketer desktop.en 
+  PASS    social.x.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.text.submit.marketer desktop.en 
+  PASS    social.x.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer desktop.en - the network confirmed the delete; the card shows DELETED
+== x/link desktop.en
+  PASS    social.x.link.create_draft.marketer desktop.en 
+  PASS    social.x.link.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer desktop.en 
+  PASS    social.x.link.self_approval_refused.marketer desktop.en 
+  PASS    social.x.link.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.link.submit.marketer desktop.en 
+  PASS    social.x.link.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x/image desktop.en
+  PASS    social.x.image.create_draft.marketer desktop.en 
+  PASS    social.x.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer desktop.en 
+  PASS    social.x.image.self_approval_refused.marketer desktop.en 
+  PASS    social.x.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.image.submit.marketer desktop.en 
+  PASS    social.x.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x/gif desktop.en
+  PASS    social.x.gif.create_draft.marketer desktop.en 
+  PASS    social.x.gif.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer desktop.en 
+  PASS    social.x.gif.self_approval_refused.marketer desktop.en 
+  PASS    social.x.gif.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.gif.submit.marketer desktop.en 
+  PASS    social.x.gif.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x/video desktop.en
+  PASS    social.x.video.create_draft.marketer desktop.en 
+  PASS    social.x.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer desktop.en 
+  PASS    social.x.video.self_approval_refused.marketer desktop.en 
+  PASS    social.x.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.video.submit.marketer desktop.en 
+  PASS    social.x.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+== x network-level operations desktop.en
+  PASS    social.x.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.x.(network).retry_after_failure.marketer desktop.en 
+  PASS    social.x.(network).edit_after_approval_new_version.marketer desktop.en 
+  PASS    social.x.(network).cancel.marketer desktop.en 
+  PASS    social.x.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.x.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.(network).publish_quota_stated.marketer desktop.en - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer desktop.en - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer desktop.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer desktop.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer desktop.en - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer desktop.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer desktop.sw 
+== x/text desktop.sw
+  PASS    social.x.text.create_draft.marketer desktop.sw 
+  PASS    social.x.text.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer desktop.sw 
+  PASS    social.x.text.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.text.approve_by_second_editor.second_editor desktop.sw 
+  FAIL    social.x.text.submit.marketer desktop.sw 
+  PASS    social.x.text.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer desktop.sw - the network confirmed the delete; the card shows DELETED
+== x/link desktop.sw
+  PASS    social.x.link.create_draft.marketer desktop.sw 
+  PASS    social.x.link.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer desktop.sw 
+  PASS    social.x.link.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.link.approve_by_second_editor.second_editor desktop.sw 
+  FAIL    social.x.link.submit.marketer desktop.sw 
+  PASS    social.x.link.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x/image desktop.sw
+  PASS    social.x.image.create_draft.marketer desktop.sw 
+  PASS    social.x.image.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer desktop.sw 
+  PASS    social.x.image.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.image.approve_by_second_editor.second_editor desktop.sw 
+  FAIL    social.x.image.submit.marketer desktop.sw 
+  PASS    social.x.image.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x/gif desktop.sw
+  PASS    social.x.gif.create_draft.marketer desktop.sw 
+  PASS    social.x.gif.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer desktop.sw 
+  PASS    social.x.gif.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.gif.approve_by_second_editor.second_editor desktop.sw 
+  FAIL    social.x.gif.submit.marketer desktop.sw 
+  PASS    social.x.gif.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x/video desktop.sw
+  PASS    social.x.video.create_draft.marketer desktop.sw 
+  PASS    social.x.video.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer desktop.sw 
+  PASS    social.x.video.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.video.approve_by_second_editor.second_editor desktop.sw 
+  FAIL    social.x.video.submit.marketer desktop.sw 
+  PASS    social.x.video.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x network-level operations desktop.sw
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M525dyixd-x-fail' }).first().getByRole('button', { name: 'Omba idhini', exact: true })[22m
+
+  PASS    social.x.(network).publish_quota_stated.marketer desktop.sw - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer desktop.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer desktop.sw - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer desktop.sw - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer desktop.sw - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer desktop.sw - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer desktop.sw - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer desktop.tr 
+== x/text desktop.tr
+  PASS    social.x.text.create_draft.marketer desktop.tr 
+  PASS    social.x.text.schedule.marketer desktop.tr - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer desktop.tr 
+  PASS    social.x.text.self_approval_refused.marketer desktop.tr 
+  PASS    social.x.text.approve_by_second_editor.second_editor desktop.tr 
+  PASS    social.x.text.submit.marketer desktop.tr 
+  PASS    social.x.text.poll_confirm.marketer desktop.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.tr - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer desktop.tr - the network confirmed the delete; the card shows DELETED
+== x/link desktop.tr
+  PASS    social.x.link.create_draft.marketer desktop.tr 
+  PASS    social.x.link.schedule.marketer desktop.tr - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer desktop.tr 
+  PASS    social.x.link.self_approval_refused.marketer desktop.tr 
+  PASS    social.x.link.approve_by_second_editor.second_editor desktop.tr 
+  PASS    social.x.link.submit.marketer desktop.tr 
+  PASS    social.x.link.poll_confirm.marketer desktop.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.tr - no LIVE badge; simulated wording present: true
+== x/image desktop.tr
+  PASS    social.x.image.create_draft.marketer desktop.tr 
+  PASS    social.x.image.schedule.marketer desktop.tr - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer desktop.tr 
+  PASS    social.x.image.self_approval_refused.marketer desktop.tr 
+  PASS    social.x.image.approve_by_second_editor.second_editor desktop.tr 
+  PASS    social.x.image.submit.marketer desktop.tr 
+  PASS    social.x.image.poll_confirm.marketer desktop.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.tr - no LIVE badge; simulated wording present: true
+== x/gif desktop.tr
+  PASS    social.x.gif.create_draft.marketer desktop.tr 
+  PASS    social.x.gif.schedule.marketer desktop.tr - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer desktop.tr 
+  PASS    social.x.gif.self_approval_refused.marketer desktop.tr 
+  PASS    social.x.gif.approve_by_second_editor.second_editor desktop.tr 
+  PASS    social.x.gif.submit.marketer desktop.tr 
+  PASS    social.x.gif.poll_confirm.marketer desktop.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.tr - no LIVE badge; simulated wording present: true
+== x/video desktop.tr
+  PASS    social.x.video.create_draft.marketer desktop.tr 
+  PASS    social.x.video.schedule.marketer desktop.tr - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer desktop.tr 
+  PASS    social.x.video.self_approval_refused.marketer desktop.tr 
+  PASS    social.x.video.approve_by_second_editor.second_editor desktop.tr 
+  PASS    social.x.video.submit.marketer desktop.tr 
+  PASS    social.x.video.poll_confirm.marketer desktop.tr - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer desktop.tr - no LIVE badge; simulated wording present: true
+== x network-level operations desktop.tr
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M525dyixd-x-fail' }).first().getByRole('button', { name: 'Onay iste', exact: true })[22m
+
+  PASS    social.x.(network).publish_quota_stated.marketer desktop.tr - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer desktop.tr - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer desktop.tr - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer desktop.tr - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer desktop.tr - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer desktop.tr - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer desktop.tr - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted desktop.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted desktop.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted desktop.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted desktop.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted desktop.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer mobile.en 
+== x/text mobile.en
+  PASS    social.x.text.create_draft.marketer mobile.en 
+  PASS    social.x.text.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.en 
+  PASS    social.x.text.self_approval_refused.marketer mobile.en 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.text.submit.marketer mobile.en 
+  PASS    social.x.text.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer mobile.en - the network confirmed the delete; the card shows DELETED
+== x/link mobile.en
+  PASS    social.x.link.create_draft.marketer mobile.en 
+  PASS    social.x.link.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer mobile.en 
+  PASS    social.x.link.self_approval_refused.marketer mobile.en 
+  PASS    social.x.link.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.link.submit.marketer mobile.en 
+  PASS    social.x.link.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== x/image mobile.en
+  PASS    social.x.image.create_draft.marketer mobile.en 
+  PASS    social.x.image.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer mobile.en 
+  PASS    social.x.image.self_approval_refused.marketer mobile.en 
+  PASS    social.x.image.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.image.submit.marketer mobile.en 
+  PASS    social.x.image.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== x/gif mobile.en
+  PASS    social.x.gif.create_draft.marketer mobile.en 
+  PASS    social.x.gif.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer mobile.en 
+  PASS    social.x.gif.self_approval_refused.marketer mobile.en 
+  PASS    social.x.gif.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.gif.submit.marketer mobile.en 
+  PASS    social.x.gif.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== x/video mobile.en
+  PASS    social.x.video.create_draft.marketer mobile.en 
+  PASS    social.x.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer mobile.en 
+  PASS    social.x.video.self_approval_refused.marketer mobile.en 
+  PASS    social.x.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.video.submit.marketer mobile.en 
+  PASS    social.x.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+== x network-level operations mobile.en
+  PASS    social.x.(network).failure_injection_failed.marketer mobile.en 
+  PASS    social.x.(network).retry_after_failure.marketer mobile.en 
+  PASS    social.x.(network).edit_after_approval_new_version.marketer mobile.en 
+  PASS    social.x.(network).cancel.marketer mobile.en 
+  PASS    social.x.(network).double_click_submit_no_duplicate.marketer mobile.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.x.text.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.(network).publish_quota_stated.marketer mobile.en - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.en - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer mobile.en - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer mobile.en - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer mobile.en - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.en - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer mobile.sw 
+== x/text mobile.sw
+  PASS    social.x.text.create_draft.marketer mobile.sw 
+  PASS    social.x.text.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.sw 
+  PASS    social.x.text.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.sw 
+  FAIL    social.x.text.submit.marketer mobile.sw 
+  PASS    social.x.text.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer mobile.sw - the network confirmed the delete; the card shows DELETED
+== x/link mobile.sw
+  PASS    social.x.link.create_draft.marketer mobile.sw 
+  PASS    social.x.link.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer mobile.sw 
+  PASS    social.x.link.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.link.approve_by_second_editor.second_editor mobile.sw 
+  FAIL    social.x.link.submit.marketer mobile.sw 
+  PASS    social.x.link.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/image mobile.sw
+  PASS    social.x.image.create_draft.marketer mobile.sw 
+  PASS    social.x.image.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer mobile.sw 
+  PASS    social.x.image.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.image.approve_by_second_editor.second_editor mobile.sw 
+  FAIL    social.x.image.submit.marketer mobile.sw 
+  PASS    social.x.image.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/gif mobile.sw
+  PASS    social.x.gif.create_draft.marketer mobile.sw 
+  PASS    social.x.gif.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer mobile.sw 
+  PASS    social.x.gif.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.gif.approve_by_second_editor.second_editor mobile.sw 
+  FAIL    social.x.gif.submit.marketer mobile.sw 
+  PASS    social.x.gif.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/video mobile.sw
+  PASS    social.x.video.create_draft.marketer mobile.sw 
+  PASS    social.x.video.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer mobile.sw 
+  PASS    social.x.video.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.video.approve_by_second_editor.second_editor mobile.sw 
+  FAIL    social.x.video.submit.marketer mobile.sw 
+  PASS    social.x.video.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x network-level operations mobile.sw
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M525dyixm-x-fail' }).first().getByRole('button', { name: 'Omba idhini', exact: true })[22m
+
+  PASS    social.x.(network).publish_quota_stated.marketer mobile.sw - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.sw - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer mobile.sw - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer mobile.sw - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer mobile.sw - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.sw - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer mobile.tr 
+== x/text mobile.tr
+  PASS    social.x.text.create_draft.marketer mobile.tr 
+  PASS    social.x.text.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.tr 
+  PASS    social.x.text.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.text.submit.marketer mobile.tr 
+  PASS    social.x.text.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer mobile.tr - the network confirmed the delete; the card shows DELETED
+== x/link mobile.tr
+  PASS    social.x.link.create_draft.marketer mobile.tr 
+  PASS    social.x.link.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer mobile.tr 
+  PASS    social.x.link.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.link.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.link.submit.marketer mobile.tr 
+  PASS    social.x.link.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x/image mobile.tr
+  PASS    social.x.image.create_draft.marketer mobile.tr 
+  PASS    social.x.image.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer mobile.tr 
+  PASS    social.x.image.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.image.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.image.submit.marketer mobile.tr 
+  PASS    social.x.image.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x/gif mobile.tr
+  PASS    social.x.gif.create_draft.marketer mobile.tr 
+  PASS    social.x.gif.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer mobile.tr 
+  PASS    social.x.gif.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.gif.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.gif.submit.marketer mobile.tr 
+  PASS    social.x.gif.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x/video mobile.tr
+  PASS    social.x.video.create_draft.marketer mobile.tr 
+  PASS    social.x.video.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer mobile.tr 
+  PASS    social.x.video.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.video.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.video.submit.marketer mobile.tr 
+  PASS    social.x.video.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x network-level operations mobile.tr
+  network-ops exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('li').filter({ hasText: 'M525dyixm-x-fail' }).first().getByRole('button', { name: 'Onay iste', exact: true })[22m
+
+  PASS    social.x.(network).publish_quota_stated.marketer mobile.tr - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer mobile.tr - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.tr - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer mobile.tr - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer mobile.tr - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer mobile.tr - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.tr - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+=== RERUN sw only after submit-regex fix (imewasilishwa) ===
+  PASS    social.x.(network).channel_add.marketer desktop.sw 
+== x/text desktop.sw
+  PASS    social.x.text.create_draft.marketer desktop.sw 
+  PASS    social.x.text.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer desktop.sw 
+  PASS    social.x.text.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.text.approve_by_second_editor.second_editor desktop.sw 
+  PASS    social.x.text.submit.marketer desktop.sw 
+  PASS    social.x.text.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer desktop.sw - the network confirmed the delete; the card shows DELETED
+== x/link desktop.sw
+  PASS    social.x.link.create_draft.marketer desktop.sw 
+  PASS    social.x.link.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer desktop.sw 
+  PASS    social.x.link.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.link.approve_by_second_editor.second_editor desktop.sw 
+  PASS    social.x.link.submit.marketer desktop.sw 
+  PASS    social.x.link.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x/image desktop.sw
+  PASS    social.x.image.create_draft.marketer desktop.sw 
+  PASS    social.x.image.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer desktop.sw 
+  PASS    social.x.image.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.image.approve_by_second_editor.second_editor desktop.sw 
+  PASS    social.x.image.submit.marketer desktop.sw 
+  PASS    social.x.image.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x/gif desktop.sw
+  PASS    social.x.gif.create_draft.marketer desktop.sw 
+  PASS    social.x.gif.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer desktop.sw 
+  PASS    social.x.gif.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.gif.approve_by_second_editor.second_editor desktop.sw 
+  PASS    social.x.gif.submit.marketer desktop.sw 
+  PASS    social.x.gif.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x/video desktop.sw
+  PASS    social.x.video.create_draft.marketer desktop.sw 
+  PASS    social.x.video.schedule.marketer desktop.sw - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer desktop.sw 
+  PASS    social.x.video.self_approval_refused.marketer desktop.sw 
+  PASS    social.x.video.approve_by_second_editor.second_editor desktop.sw 
+  PASS    social.x.video.submit.marketer desktop.sw 
+  PASS    social.x.video.poll_confirm.marketer desktop.sw - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer desktop.sw - no LIVE badge; simulated wording present: true
+== x network-level operations desktop.sw
+  PASS    social.x.(network).failure_injection_failed.marketer desktop.sw 
+  PASS    social.x.(network).retry_after_failure.marketer desktop.sw 
+  PASS    social.x.(network).edit_after_approval_new_version.marketer desktop.sw 
+  PASS    social.x.(network).cancel.marketer desktop.sw 
+  PASS    social.x.(network).double_click_submit_no_duplicate.marketer desktop.sw - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.x.text.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.(network).publish_quota_stated.marketer desktop.sw - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer desktop.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer desktop.sw - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer desktop.sw - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer desktop.sw - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer desktop.sw - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer desktop.sw - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.(network).channel_add.marketer mobile.sw 
+== x/text mobile.sw
+  PASS    social.x.text.create_draft.marketer mobile.sw 
+  PASS    social.x.text.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.sw 
+  PASS    social.x.text.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.text.submit.marketer mobile.sw 
+  PASS    social.x.text.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer mobile.sw - the network confirmed the delete; the card shows DELETED
+== x/link mobile.sw
+  PASS    social.x.link.create_draft.marketer mobile.sw 
+  PASS    social.x.link.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer mobile.sw 
+  PASS    social.x.link.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.link.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.link.submit.marketer mobile.sw 
+  PASS    social.x.link.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/image mobile.sw
+  PASS    social.x.image.create_draft.marketer mobile.sw 
+  PASS    social.x.image.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer mobile.sw 
+  PASS    social.x.image.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.image.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.image.submit.marketer mobile.sw 
+  PASS    social.x.image.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/gif mobile.sw
+  PASS    social.x.gif.create_draft.marketer mobile.sw 
+  PASS    social.x.gif.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer mobile.sw 
+  PASS    social.x.gif.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.gif.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.gif.submit.marketer mobile.sw 
+  PASS    social.x.gif.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/video mobile.sw
+  PASS    social.x.video.create_draft.marketer mobile.sw 
+  PASS    social.x.video.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer mobile.sw 
+  PASS    social.x.video.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.video.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.video.submit.marketer mobile.sw 
+  PASS    social.x.video.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=processing,published
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x network-level operations mobile.sw
+  PASS    social.x.(network).failure_injection_failed.marketer mobile.sw 
+  PASS    social.x.(network).retry_after_failure.marketer mobile.sw 
+  PASS    social.x.(network).edit_after_approval_new_version.marketer mobile.sw 
+  PASS    social.x.(network).cancel.marketer mobile.sw 
+  PASS    social.x.(network).double_click_submit_no_duplicate.marketer mobile.sw - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.x.text.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.(network).publish_quota_stated.marketer mobile.sw - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.sw - Poll now answered: "Polled."
+  BLOCKED social.x.(comments).moderate_reply.marketer mobile.sw - capability table says "reply yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those s
+  BLOCKED social.x.(comments).moderate_hide.marketer mobile.sw - capability table says "hide yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those si
+  PASS    social.x.(comments).moderate_delete.marketer mobile.sw - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.sw - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
