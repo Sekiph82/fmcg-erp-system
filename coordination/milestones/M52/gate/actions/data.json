@@ -1,6 +1,6 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-05T23:40:43.766Z",
+ "updated": "2026-12-06T00:02:33.461Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
@@ -350,25 +350,923 @@
     "soft step act unverify: control \"unverify\" not found or disabled (2 satır içe aktarıldı; 0 not. | Sil | )"
    ]
   },
-  "DI-1|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "Snowflake writer through SQL API v2"
+  "DI-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "ms": 3418,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2scj7yd snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_2scj7yd",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\nEjtujnxuYRRQC2XVSdreFwil\n-----END PRIVATE KEY-----\n",
+    "13. click \"Add\"",
+    "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "15. select \"Job target\" = M52 2scj7yd snowflake (SNOWFLAKE)",
+    "16. click \"Add job\"",
+    "17. click \"Sync now @ M52 2scj7yd snowflake\"",
+    "18. last response has \"status\":\"DONE\"",
+    "19. last response has \"mode\":\"SIMULATED\"",
+    "20. simulator GET /wh/_control/state holds ERP_M52_2scj7yd | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/7a4edb50-107b-4a23-b72a-875d49b57120/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-1/desktop-en-before.jpg",
+    "after": "shots/DI-1/desktop-en-after.jpg"
+   },
+   "notes": []
   },
-  "DI-2|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "BigQuery writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "BigQuery writer"
+  "DI-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "ms": 2857,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2sf7c5k bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_2sf7c5k",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\\nEjtujnxuYRRQC2XVSdreFwil\\n-----END PRIVATE KEY-----\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 2sf7c5k bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 2sf7c5k bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_2sf7c5k | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/acc9f358-a3f7-4117-ad6c-cda72c62bd37/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-2/desktop-en-before.jpg",
+    "after": "shots/DI-2/desktop-en-after.jpg"
+   },
+   "notes": []
   },
-  "DI-3|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "pyarrow export writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "Parquet export with schema evolution"
+  "DI-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "ms": 3471,
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2shg1yw",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2shg1yw parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2shg1yw",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 2shg1yw parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 2shg1yw parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261206T000045-8796ae22-part0000.parquet (10342 bytes) holds Mama Njeri Duka | updated_at"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/46a8eaf3-912e-424d-8f67-afb042381eb4/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-3/desktop-en-before.jpg",
+    "after": "shots/DI-3/desktop-en-after.jpg"
+   },
+   "notes": []
   },
-  "DI-4|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "Search Console writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "Search Console pull (paging past 25 000 rows)"
+  "DI-4|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "ms": 6851,
+   "click_log": [
+    "1. found oc \"\"purpose\":\"searchconsole\"\" in GET /api/v1/integrations/oauth/connections",
+    "2. API DELETE /api/v1/integrations/oauth/connections/a6e88713-b018-4768-b04a-9601462aec71 -> 204",
+    "3. simulator POST /seo/_control gsc_bulk_rows",
+    "4. open /dashboard/marketing/seo-pro",
+    "5. click \"Connect (read-only)\"",
+    "6. click \"Allow\"",
+    "7. open /dashboard/marketing/seo-pro",
+    "8. see text \"Connected as\"",
+    "9. click \"Load properties\"",
+    "10. select \"Property\" = https://povu-demo.test/",
+    "11. fill \"Start date\" = 2026-11-01",
+    "12. fill \"End date\" = 2026-11-30",
+    "13. click \"Fetch / refresh\"",
+    "14. last response has \"row_count\":26000",
+    "15. see text \"26000\"",
+    "16. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "17. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-4/desktop-en-before.jpg",
+    "after": "shots/DI-4/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "ms": 3917,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2srciqz snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_2srciqz",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\nEjtujnxuYRRQC2XVSdreFwil\n-----END PRIVATE KEY-----\n",
+    "13. click \"Add\"",
+    "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "15. select \"Job target\" = M52 2srciqz snowflake (SNOWFLAKE)",
+    "16. click \"Add job\"",
+    "17. click \"Sync now @ M52 2srciqz snowflake\"",
+    "18. last response has \"status\":\"DONE\"",
+    "19. last response has \"mode\":\"SIMULATED\"",
+    "20. simulator GET /wh/_control/state holds ERP_M52_2srciqz | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/2d73c877-dddc-4cf6-a5bb-d65b19d0ee89/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-1/desktop-sw-before.jpg",
+    "after": "shots/DI-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "ms": 2886,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2suep07 bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_2suep07",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\\nEjtujnxuYRRQC2XVSdreFwil\\n-----END PRIVATE KEY-----\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 2suep07 bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 2suep07 bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_2suep07 | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/4d726418-04f1-4465-8408-df0912aba9a9/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-2/desktop-sw-before.jpg",
+    "after": "shots/DI-2/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "ms": 3436,
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2swo6nh",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2swo6nh parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2swo6nh",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 2swo6nh parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 2swo6nh parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261206T000105-fa3b40f5-part0000.parquet (10342 bytes) holds Mama Njeri Duka | updated_at"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/8d26f266-4a57-4506-aeee-67ff84fdf88e/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-3/desktop-sw-before.jpg",
+    "after": "shots/DI-3/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-4|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "ms": 7416,
+   "click_log": [
+    "1. found oc \"\"purpose\":\"searchconsole\"\" in GET /api/v1/integrations/oauth/connections",
+    "2. API DELETE /api/v1/integrations/oauth/connections/a6e88713-b018-4768-b04a-9601462aec71 -> 204",
+    "3. simulator POST /seo/_control gsc_bulk_rows",
+    "4. open /dashboard/marketing/seo-pro",
+    "5. click \"Connect (read-only)\"",
+    "6. click \"Allow\"",
+    "7. open /dashboard/marketing/seo-pro",
+    "8. see text \"Connected as\"",
+    "9. click \"Load properties\"",
+    "10. select \"Property\" = https://povu-demo.test/",
+    "11. fill \"Start date\" = 2026-11-01",
+    "12. fill \"End date\" = 2026-11-30",
+    "13. click \"Fetch / refresh\"",
+    "14. last response has \"row_count\":26000",
+    "15. see text \"26000\"",
+    "16. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "17. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-4/desktop-sw-before.jpg",
+    "after": "shots/DI-4/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "ms": 3405,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2t6ywz7 snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_2t6ywz7",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\nEjtujnxuYRRQC2XVSdreFwil\n-----END PRIVATE KEY-----\n",
+    "13. click \"Add\"",
+    "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "15. select \"Job target\" = M52 2t6ywz7 snowflake (SNOWFLAKE)",
+    "16. click \"Add job\"",
+    "17. click \"Sync now @ M52 2t6ywz7 snowflake\"",
+    "18. last response has \"status\":\"DONE\"",
+    "19. last response has \"mode\":\"SIMULATED\"",
+    "20. simulator GET /wh/_control/state holds ERP_M52_2t6ywz7 | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/07208c6a-8fc6-4885-ae75-37f8f7268eaa/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-1/desktop-tr-before.jpg",
+    "after": "shots/DI-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "ms": 3541,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2t9mnb4 bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_2t9mnb4",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\\nEjtujnxuYRRQC2XVSdreFwil\\n-----END PRIVATE KEY-----\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 2t9mnb4 bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 2t9mnb4 bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_2t9mnb4 | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/e472c43a-023b-4e32-90e6-ca4267bceb37/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-2/desktop-tr-before.jpg",
+    "after": "shots/DI-2/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "ms": 3373,
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2tce8oh",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2tce8oh parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2tce8oh",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 2tce8oh parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 2tce8oh parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261206T000125-3e450de3-part0000.parquet (10342 bytes) holds Mama Njeri Duka | updated_at"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/cb3bbde0-5607-44e1-a01c-0a419dcd7beb/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-3/desktop-tr-before.jpg",
+    "after": "shots/DI-3/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-4|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "ms": 7669,
+   "click_log": [
+    "1. found oc \"\"purpose\":\"searchconsole\"\" in GET /api/v1/integrations/oauth/connections",
+    "2. API DELETE /api/v1/integrations/oauth/connections/a6e88713-b018-4768-b04a-9601462aec71 -> 204",
+    "3. simulator POST /seo/_control gsc_bulk_rows",
+    "4. open /dashboard/marketing/seo-pro",
+    "5. click \"Connect (read-only)\"",
+    "6. click \"Allow\"",
+    "7. open /dashboard/marketing/seo-pro",
+    "8. see text \"Connected as\"",
+    "9. click \"Load properties\"",
+    "10. select \"Property\" = https://povu-demo.test/",
+    "11. fill \"Start date\" = 2026-11-01",
+    "12. fill \"End date\" = 2026-11-30",
+    "13. click \"Fetch / refresh\"",
+    "14. last response has \"row_count\":26000",
+    "15. see text \"26000\"",
+    "16. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "17. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-4/desktop-tr-before.jpg",
+    "after": "shots/DI-4/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "ms": 3142,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2tmtgse snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_2tmtgse",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\nEjtujnxuYRRQC2XVSdreFwil\n-----END PRIVATE KEY-----\n",
+    "13. click \"Add\"",
+    "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "15. select \"Job target\" = M52 2tmtgse snowflake (SNOWFLAKE)",
+    "16. click \"Add job\"",
+    "17. click \"Sync now @ M52 2tmtgse snowflake\"",
+    "18. last response has \"status\":\"DONE\"",
+    "19. last response has \"mode\":\"SIMULATED\"",
+    "20. simulator GET /wh/_control/state holds ERP_M52_2tmtgse | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/77cdfbb4-4aa3-4c35-b924-b1f75b83c8c9/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-1/mobile-en-before.jpg",
+    "after": "shots/DI-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "ms": 2821,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2tp9xg8 bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_2tp9xg8",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\\nEjtujnxuYRRQC2XVSdreFwil\\n-----END PRIVATE KEY-----\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 2tp9xg8 bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 2tp9xg8 bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_2tp9xg8 | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/4c926adb-1265-4de2-86a8-14887109face/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-2/mobile-en-before.jpg",
+    "after": "shots/DI-2/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "ms": 3139,
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2trhhiq",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2trhhiq parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2trhhiq",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 2trhhiq parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 2trhhiq parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261206T000145-0bace09f-part0000.parquet (10342 bytes) holds Mama Njeri Duka | updated_at"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/56ee6963-7125-4336-9ca5-c8d88dfb15bd/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-3/mobile-en-before.jpg",
+    "after": "shots/DI-3/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-4|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "ms": 7291,
+   "click_log": [
+    "1. found oc \"\"purpose\":\"searchconsole\"\" in GET /api/v1/integrations/oauth/connections",
+    "2. API DELETE /api/v1/integrations/oauth/connections/a6e88713-b018-4768-b04a-9601462aec71 -> 204",
+    "3. simulator POST /seo/_control gsc_bulk_rows",
+    "4. open /dashboard/marketing/seo-pro",
+    "5. click \"Connect (read-only)\"",
+    "6. click \"Allow\"",
+    "7. open /dashboard/marketing/seo-pro",
+    "8. see text \"Connected as\"",
+    "9. click \"Load properties\"",
+    "10. select \"Property\" = https://povu-demo.test/",
+    "11. fill \"Start date\" = 2026-11-01",
+    "12. fill \"End date\" = 2026-11-30",
+    "13. click \"Fetch / refresh\"",
+    "14. last response has \"row_count\":26000",
+    "15. see text \"26000\"",
+    "16. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "17. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-4/mobile-en-before.jpg",
+    "after": "shots/DI-4/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "ms": 3505,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2u1h83w snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_2u1h83w",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\nEjtujnxuYRRQC2XVSdreFwil\n-----END PRIVATE KEY-----\n",
+    "13. click \"Add\"",
+    "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "15. select \"Job target\" = M52 2u1h83w snowflake (SNOWFLAKE)",
+    "16. click \"Add job\"",
+    "17. click \"Sync now @ M52 2u1h83w snowflake\"",
+    "18. last response has \"status\":\"DONE\"",
+    "19. last response has \"mode\":\"SIMULATED\"",
+    "20. simulator GET /wh/_control/state holds ERP_M52_2u1h83w | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/e7859d26-a6cb-461f-b4f0-cae8a9e21e46/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-1/mobile-sw-before.jpg",
+    "after": "shots/DI-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "ms": 3119,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2u47xok bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_2u47xok",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\\nEjtujnxuYRRQC2XVSdreFwil\\n-----END PRIVATE KEY-----\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 2u47xok bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 2u47xok bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_2u47xok | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/2195a76e-0145-4a4b-98d2-b1cc83626676/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-2/mobile-sw-before.jpg",
+    "after": "shots/DI-2/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "ms": 3238,
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2u6ntp7",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2u6ntp7 parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2u6ntp7",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 2u6ntp7 parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 2u6ntp7 parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261206T000204-c89591b8-part0000.parquet (10342 bytes) holds Mama Njeri Duka | updated_at"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/a77cd55b-9185-44b0-8510-e85cc8ccd73e/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-3/mobile-sw-before.jpg",
+    "after": "shots/DI-3/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-4|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "ms": 7508,
+   "click_log": [
+    "1. found oc \"\"purpose\":\"searchconsole\"\" in GET /api/v1/integrations/oauth/connections",
+    "2. API DELETE /api/v1/integrations/oauth/connections/a6e88713-b018-4768-b04a-9601462aec71 -> 204",
+    "3. simulator POST /seo/_control gsc_bulk_rows",
+    "4. open /dashboard/marketing/seo-pro",
+    "5. click \"Connect (read-only)\"",
+    "6. click \"Allow\"",
+    "7. open /dashboard/marketing/seo-pro",
+    "8. see text \"Connected as\"",
+    "9. click \"Load properties\"",
+    "10. select \"Property\" = https://povu-demo.test/",
+    "11. fill \"Start date\" = 2026-11-01",
+    "12. fill \"End date\" = 2026-11-30",
+    "13. click \"Fetch / refresh\"",
+    "14. last response has \"row_count\":26000",
+    "15. see text \"26000\"",
+    "16. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "17. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-4/mobile-sw-before.jpg",
+    "after": "shots/DI-4/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "ms": 3577,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2ugx2n1 snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_2ugx2n1",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\nEjtujnxuYRRQC2XVSdreFwil\n-----END PRIVATE KEY-----\n",
+    "13. click \"Add\"",
+    "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "15. select \"Job target\" = M52 2ugx2n1 snowflake (SNOWFLAKE)",
+    "16. click \"Add job\"",
+    "17. click \"Sync now @ M52 2ugx2n1 snowflake\"",
+    "18. last response has \"status\":\"DONE\"",
+    "19. last response has \"mode\":\"SIMULATED\"",
+    "20. simulator GET /wh/_control/state holds ERP_M52_2ugx2n1 | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/774fab10-7f84-4c87-b4c7-66054cb94add/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-1/mobile-tr-before.jpg",
+    "after": "shots/DI-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "ms": 2973,
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2ujpos2 bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_2ujpos2",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"-----BEGIN PRIVATE KEY-----\\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCkxnQa787Pr8ce\\n2CLS+Kg2VXppTwAEdo98QIA2ILAoEe3JJQ/XX1hqMejLcwYT9CjXaiW5bVCggKIa\\nywvs4xnTEQlF7OdO10+9ttu2eCTROSJ8ofuQaWtSFF8Gztz/x3BJTL4FMWs5iMti\\nU3kpFw5skpPHHPZ/IU6UKSgC+lYX77rNsVOSydxfgsmkVRCech2dJUV+d+8TiOpi\\nERgFpgWOxP+ZR7c6nr5dvHMlnEZCjhc1N3EgCOIQ0CA3Y0ba8n5hDf3X0lWdwOHl\\npkXiS8SvCG8rfG9y/7nzeOgMtzub+BBQvFqryFC6yG96scD+/ZQimQ7CJiRKZjWL\\nC+HoQdVVAgMBAAECggEAAf5bBBgVK5BFS439Y985d8jSeD40skPLSiCkpyL/m/Mq\\n6kADdaK0GOV9hc1LNvLBYL5/x4Mh/S3OkvOUc3Cu92MGy/IJErw0/TGzwvzSozZl\\nVgExYDv/nf4G7/fmQXD6CTpUt+QzF36HHsDYSoM6e91NIj+rNXq4xD74Oor+qipJ\\nxCuREqx07/nhHdjgSGf6QqOXBzkCN28q1L8fl4WLJxmevBPaawB7f3tmGzVb8YL1\\n5YDfLeI/U42G/BF+QIX+9LF6mzwmMqXdGD7XNGeyR26FYc/nvAIOO7K2swIFcpQP\\n/1l4sYX3KX0/HBG/7i/VfcuSEptqCjdFmXN3qOnmkQKBgQDoNrDRYIW0+Yeh9jNW\\nxc1L765vpb7pz2ZqqqHOVXMN6vkRpOE2vgEnKEATfCoUZW0sBzBEmObNTMc5U+Uv\\n/BpnlVzYFZBu8tkiXmN9IXa/GXJwE8uNHTShpEFd70UIeM8jpS4zO3J3zvMQ0nEp\\n6DZbuwQlxfFKIYeNknJYYLOeBQKBgQC1p1VXhz/JToZ+DW5jy0TLqsSrxiV+aQ8R\\nkZ8D9TF8LkTJKmyHsLVtreRAeK29dg9hJHiLxPUVBMLpApoMNfZ4qxq0y/7EpQUo\\nV2r/BZRBkVh/iVogs6bNl+d6D95fLOVsLIU8E5jA9q3Cv8I+szLWDW4n6YMEaYCT\\nWAKC3lurEQKBgQDV9XZsJTRtcLFhMPlSzYSAoEIoix5iTn/+bmQSOrd9LnD5qeL9\\nToq/ap3HllMrYdz6gVEfE4ctyL2T+9IjqXUm1f+q9guTvt0EhtXCeO/x2l+QFx0p\\nU6yn9zFnfMwtpyqsnEj6WZ7590wMxuoQA+76DFIg/8Z4WHaOok4LUmaNhQKBgBnT\\nGTHhW3MeA8bF2Ay96CDgPSeCevAWtXq07htc71UNKuBCdL1xpMlb8FguD90gfJ09\\n1xlfvcvoKmF/6jCUN17+TESpv6VrJGmQy/hHbcVIiYFQII0HnU4bK2BSAzYapt8T\\nETnyO0QrjZZjNpU9WpvNuvxXmTW2Xf4Ug/7g571RAoGBAMzaMGIsyKX5VpQaO72U\\naDaqZgj3nlU67vSQ9qzaGGu2XyOJYRMYPBZOktXQ112N5hxNf+tLII1OefMr6wZp\\n/KYn7YNu04+q9ekTib7Po1u9imR6b5eWH/nirTWmK3tzNcsoVKUKNzwFOFWgeUIO\\nEjtujnxuYRRQC2XVSdreFwil\\n-----END PRIVATE KEY-----\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 2ujpos2 bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 2ujpos2 bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_2ujpos2 | Mama Njeri Duka"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/6779962f-4039-4488-9265-02875ff42dff/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-2/mobile-tr-before.jpg",
+    "after": "shots/DI-2/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-3|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "ms": 3258,
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2um1edx",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 2um1edx parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-2um1edx",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 2um1edx parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 2um1edx parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261206T000224-70c1f509-part0000.parquet (10342 bytes) holds Mama Njeri Duka | updated_at"
+   ],
+   "xhr": [
+    "201 POST /api/v1/warehouse-exports/targets",
+    "201 POST /api/v1/warehouse-exports/jobs",
+    "200 POST /api/v1/warehouse-exports/jobs/8f0cb743-04a8-4370-9597-6ab2e4c3b29a/run"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-3/mobile-tr-before.jpg",
+    "after": "shots/DI-3/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-4|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "ms": 7521,
+   "click_log": [
+    "1. found oc \"\"purpose\":\"searchconsole\"\" in GET /api/v1/integrations/oauth/connections",
+    "2. API DELETE /api/v1/integrations/oauth/connections/a6e88713-b018-4768-b04a-9601462aec71 -> 204",
+    "3. simulator POST /seo/_control gsc_bulk_rows",
+    "4. open /dashboard/marketing/seo-pro",
+    "5. click \"Connect (read-only)\"",
+    "6. click \"Allow\"",
+    "7. open /dashboard/marketing/seo-pro",
+    "8. see text \"Connected as\"",
+    "9. click \"Load properties\"",
+    "10. select \"Property\" = https://povu-demo.test/",
+    "11. fill \"Start date\" = 2026-11-01",
+    "12. fill \"End date\" = 2026-11-30",
+    "13. click \"Fetch / refresh\"",
+    "14. last response has \"row_count\":26000",
+    "15. see text \"26000\"",
+    "16. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "17. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-4/mobile-tr-before.jpg",
+    "after": "shots/DI-4/mobile-tr-after.jpg"
+   },
+   "notes": []
   }
  }
 }

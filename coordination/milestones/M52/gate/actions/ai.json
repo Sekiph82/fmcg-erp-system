@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-05T23:40:43.766Z",
+ "updated": "2026-12-06T00:02:33.460Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -308,6 +308,42 @@
    },
    "notes": []
   },
+  "AB-1@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "ms": 12571,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 3677e061-275d-44cc-b235-9df6b47da640",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640/versions/1/request -> 200 contains \"M52 2bxgudr approval agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 2bxgudr approval agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640/run -> id c41c2550-70f9-4557-b723-f9fd4cd3d733",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2bxgudr: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Approve @ M52 2bxgudr: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640 -> 200 contains \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640 -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/0f99d164-32f2-48d7-a93b-ad12d7d948d8/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-1_cto/desktop-en-before.jpg",
+    "after": "shots/AB-1_cto/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "AI-3|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -377,6 +413,42 @@
    "shots": {
     "before": "shots/AI-5/desktop-sw-before.jpg",
     "after": "shots/AI-5/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-1@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "ms": 16819,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 8cccb492-6939-4f1f-a1c6-bd5529768ac7",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7/versions/1/request -> 200 contains \"M52 2cb3mxn approval agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 2cb3mxn approval agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7/run -> id ed985a65-4077-4dbb-a196-0016767610e5",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2cb3mxn: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Approve @ M52 2cb3mxn: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7 -> 200 contains \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7 -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/c2b43e08-7ec3-44e8-a094-1d882c90dfd9/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-1_cto/desktop-sw-before.jpg",
+    "after": "shots/AB-1_cto/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -452,6 +524,42 @@
    },
    "notes": []
   },
+  "AB-1@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "ms": 15155,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7be2e327-5dfd-453b-9ccb-459c1afc3fad",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad/versions/1/request -> 200 contains \"M52 2crygqu approval agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 2crygqu approval agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad/run -> id 36f265a3-4d4d-47f6-bfd0-ec95a1ecf4a8",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2crygqu: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Approve @ M52 2crygqu: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad -> 200 contains \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/05b6f74d-8aa7-408e-8711-21abba87900d/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-1_cto/desktop-tr-before.jpg",
+    "after": "shots/AB-1_cto/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "AI-3|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -521,6 +629,42 @@
    "shots": {
     "before": "shots/AI-5/mobile-en-before.jpg",
     "after": "shots/AI-5/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-1@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "ms": 16328,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 4f08977c-69e3-4b76-bf49-d6a120bf5293",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293/versions/1/request -> 200 contains \"M52 2d7ffw5 approval agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 2d7ffw5 approval agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293/run -> id c62d7a2c-e932-4b45-b41d-df18f22cf957",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2d7ffw5: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Approve @ M52 2d7ffw5: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293 -> 200 contains \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293 -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/beda2200-86f7-4384-8f2e-1283f481d32d/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-1_cto/mobile-en-before.jpg",
+    "after": "shots/AB-1_cto/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -596,6 +740,42 @@
    },
    "notes": []
   },
+  "AB-1@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "ms": 16443,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 440b83e6-780c-4212-ae9b-52df8ba1f136",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136/versions/1/request -> 200 contains \"M52 2dnsc93 approval agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 2dnsc93 approval agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136/run -> id 89bc5f2a-6e4a-423a-849b-e74ea719ec04",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2dnsc93: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Approve @ M52 2dnsc93: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136 -> 200 contains \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136 -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/9f8eca07-cb89-46b1-97c4-177ce1bac588/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-1_cto/mobile-sw-before.jpg",
+    "after": "shots/AB-1_cto/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "AI-3|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -665,6 +845,42 @@
    "shots": {
     "before": "shots/AI-5/mobile-tr-before.jpg",
     "after": "shots/AI-5/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-1@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "ms": 14861,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id b10c985b-2a61-43ba-813d-32944a595b8c",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c/versions/1/request -> 200 contains \"M52 2e49s5h approval agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 2e49s5h approval agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c/run -> id 133ba018-6227-4d9e-8fe7-e9911bf12525",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2e49s5h: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Approve @ M52 2e49s5h: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c -> 200 contains \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c -> 200"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/1dfb8454-0df2-4cca-82e1-33f27fed8070/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-1_cto/mobile-tr-before.jpg",
+    "after": "shots/AB-1_cto/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -795,6 +1011,44 @@
    },
    "notes": []
   },
+  "AI-4b@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "ms": 4815,
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id de5c7e07-fb99-493b-aa50-ce65b7a398e6",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 5900cf76-a0e1-418e-86e6-048ab6c00c54",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/5900cf76-a0e1-418e-86e6-048ab6c00c54/submit -> 200 contains \"IN_REVIEW\"",
+    "5. API POST /api/v1/cms/sites -> id 9a301765-162b-4f1c-9c49-b59d8dc176ae",
+    "6. API POST /api/v1/cms/pages -> id 46e1134b-e387-45f5-904d-5abd60798526",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 2kyuxr5\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"5900cf76-a0e1-418e-86e6-048ab6c00c54\"",
+    "13. fill \"Website page id\" = 46e1134b-e387-45f5-904d-5abd60798526",
+    "14. click \"Add to page draft\"",
+    "15. last response has \"page_id\":\"{k:pg}\"",
+    "16. API GET /api/v1/cms/pages/46e1134b-e387-45f5-904d-5abd60798526 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/46e1134b-e387-45f5-904d-5abd60798526 -> 200 contains \"\"type\":\"text\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/content-studio/drafts/5900cf76-a0e1-418e-86e6-048ab6c00c54/decide",
+    "200 POST /api/v1/content-studio/drafts/5900cf76-a0e1-418e-86e6-048ab6c00c54/to-page"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-4b_owner/desktop-en-before.jpg",
+    "after": "shots/AI-4b_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "AI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -919,6 +1173,44 @@
    "shots": {
     "before": "shots/AI-6/desktop-sw-before.jpg",
     "after": "shots/AI-6/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-4b@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "ms": 4778,
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 32daa4c1-8a4d-4874-8a8d-542b85a5666c",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 26158434-89ac-4adc-b47e-a839a6d61858",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/26158434-89ac-4adc-b47e-a839a6d61858/submit -> 200 contains \"IN_REVIEW\"",
+    "5. API POST /api/v1/cms/sites -> id 62ad068a-a2bf-4c01-a8c9-b31b9c9439b7",
+    "6. API POST /api/v1/cms/pages -> id 383485de-7f88-433f-966e-88cda506d35b",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 2l6puyg\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"26158434-89ac-4adc-b47e-a839a6d61858\"",
+    "13. fill \"Website page id\" = 383485de-7f88-433f-966e-88cda506d35b",
+    "14. click \"Add to page draft\"",
+    "15. last response has \"page_id\":\"{k:pg}\"",
+    "16. API GET /api/v1/cms/pages/383485de-7f88-433f-966e-88cda506d35b -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/383485de-7f88-433f-966e-88cda506d35b -> 200 contains \"\"type\":\"text\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/content-studio/drafts/26158434-89ac-4adc-b47e-a839a6d61858/decide",
+    "200 POST /api/v1/content-studio/drafts/26158434-89ac-4adc-b47e-a839a6d61858/to-page"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-4b_owner/desktop-sw-before.jpg",
+    "after": "shots/AI-4b_owner/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -1049,6 +1341,44 @@
    },
    "notes": []
   },
+  "AI-4b@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "ms": 4639,
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 9ce3d16b-e10a-4022-a6c4-42cad604d601",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id dd3fe8f0-db32-45c7-96cf-382895b4fd3c",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/dd3fe8f0-db32-45c7-96cf-382895b4fd3c/submit -> 200 contains \"IN_REVIEW\"",
+    "5. API POST /api/v1/cms/sites -> id 8998ec97-83a0-4a0f-8eff-1bcdffc18914",
+    "6. API POST /api/v1/cms/pages -> id 897c8196-2637-46cd-a2ca-018bf5717cc5",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 2le62md\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"dd3fe8f0-db32-45c7-96cf-382895b4fd3c\"",
+    "13. fill \"Website page id\" = 897c8196-2637-46cd-a2ca-018bf5717cc5",
+    "14. click \"Add to page draft\"",
+    "15. last response has \"page_id\":\"{k:pg}\"",
+    "16. API GET /api/v1/cms/pages/897c8196-2637-46cd-a2ca-018bf5717cc5 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/897c8196-2637-46cd-a2ca-018bf5717cc5 -> 200 contains \"\"type\":\"text\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/content-studio/drafts/dd3fe8f0-db32-45c7-96cf-382895b4fd3c/decide",
+    "200 POST /api/v1/content-studio/drafts/dd3fe8f0-db32-45c7-96cf-382895b4fd3c/to-page"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-4b_owner/desktop-tr-before.jpg",
+    "after": "shots/AI-4b_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "AI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1173,6 +1503,44 @@
    "shots": {
     "before": "shots/AI-6/mobile-en-before.jpg",
     "after": "shots/AI-6/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-4b@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "ms": 4456,
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 0e688007-e46c-49fe-93ca-a6b6175af963",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78/submit -> 200 contains \"IN_REVIEW\"",
+    "5. API POST /api/v1/cms/sites -> id 4a3234d6-be65-4530-bb4d-9ecc40670ceb",
+    "6. API POST /api/v1/cms/pages -> id 85ca08eb-4f94-41e8-a59e-d5c41abe368d",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 2lljhir\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78\"",
+    "13. fill \"Website page id\" = 85ca08eb-4f94-41e8-a59e-d5c41abe368d",
+    "14. click \"Add to page draft\"",
+    "15. last response has \"page_id\":\"{k:pg}\"",
+    "16. API GET /api/v1/cms/pages/85ca08eb-4f94-41e8-a59e-d5c41abe368d -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/85ca08eb-4f94-41e8-a59e-d5c41abe368d -> 200 contains \"\"type\":\"text\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/content-studio/drafts/b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78/decide",
+    "200 POST /api/v1/content-studio/drafts/b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78/to-page"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-4b_owner/mobile-en-before.jpg",
+    "after": "shots/AI-4b_owner/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -1303,6 +1671,44 @@
    },
    "notes": []
   },
+  "AI-4b@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "ms": 5249,
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 174916e9-e7ba-4af6-8971-27881345f1bd",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id a400d971-4ff2-427b-893a-fb81bab1d4c6",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/a400d971-4ff2-427b-893a-fb81bab1d4c6/submit -> 200 contains \"IN_REVIEW\"",
+    "5. API POST /api/v1/cms/sites -> id 1481c084-6c77-41fd-a93a-57d88c50b430",
+    "6. API POST /api/v1/cms/pages -> id 2c61c383-a1b8-49b1-90b6-1c37694cc712",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 2lsrvf5\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"a400d971-4ff2-427b-893a-fb81bab1d4c6\"",
+    "13. fill \"Website page id\" = 2c61c383-a1b8-49b1-90b6-1c37694cc712",
+    "14. click \"Add to page draft\"",
+    "15. last response has \"page_id\":\"{k:pg}\"",
+    "16. API GET /api/v1/cms/pages/2c61c383-a1b8-49b1-90b6-1c37694cc712 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/2c61c383-a1b8-49b1-90b6-1c37694cc712 -> 200 contains \"\"type\":\"text\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/content-studio/drafts/a400d971-4ff2-427b-893a-fb81bab1d4c6/decide",
+    "200 POST /api/v1/content-studio/drafts/a400d971-4ff2-427b-893a-fb81bab1d4c6/to-page"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-4b_owner/mobile-sw-before.jpg",
+    "after": "shots/AI-4b_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "AI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1427,6 +1833,44 @@
    "shots": {
     "before": "shots/AI-6/mobile-tr-before.jpg",
     "after": "shots/AI-6/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-4b@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "ms": 4596,
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 238dfd58-00b2-4f67-a95d-d6c9fae7ea23",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id d977a23d-ede5-4266-b785-b53cbd39a2aa",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/d977a23d-ede5-4266-b785-b53cbd39a2aa/submit -> 200 contains \"IN_REVIEW\"",
+    "5. API POST /api/v1/cms/sites -> id a33ca113-cca4-4b55-81a6-f07e780a7075",
+    "6. API POST /api/v1/cms/pages -> id e32f2e94-cbc5-4c02-a3de-c21e8a71a524",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 2m0lw60\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"d977a23d-ede5-4266-b785-b53cbd39a2aa\"",
+    "13. fill \"Website page id\" = e32f2e94-cbc5-4c02-a3de-c21e8a71a524",
+    "14. click \"Add to page draft\"",
+    "15. last response has \"page_id\":\"{k:pg}\"",
+    "16. API GET /api/v1/cms/pages/e32f2e94-cbc5-4c02-a3de-c21e8a71a524 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/e32f2e94-cbc5-4c02-a3de-c21e8a71a524 -> 200 contains \"\"type\":\"text\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/content-studio/drafts/d977a23d-ede5-4266-b785-b53cbd39a2aa/decide",
+    "200 POST /api/v1/content-studio/drafts/d977a23d-ede5-4266-b785-b53cbd39a2aa/to-page"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-4b_owner/mobile-tr-before.jpg",
+    "after": "shots/AI-4b_owner/mobile-tr-after.jpg"
    },
    "notes": []
   }

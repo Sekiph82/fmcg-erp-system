@@ -5,7 +5,7 @@
     python backend/scripts/m52_walk_sims.py https-media         the same simulators over TLS on :8766 (media files the app downloads); backend needs SSL_CERT_FILE=<cert>
     python backend/scripts/m52_walk_sims.py backend <phase>      ERP backend on :8262; phase = ads | audience | social | web
       web: Google/Microsoft OAuth + Gmail/Graph/Calendar (base simulator), Search Console/CrUX (/seo), LLM HTTP (/llm, AI_PROVIDER=anthropic),
-           Twilio voice + OpenAI transcription (/voice2)
+           Twilio voice + OpenAI transcription (/voice2); Snowflake/BigQuery warehouse targets point at /wh in the UI (override URLs)
 Env: DATABASE_URL (postgresql+asyncpg, disposable DB), M52_BACKEND_PORT (8262), M52_FRONTEND_ORIGIN (http://localhost:3252),
      M52_SIM_BASE (http://127.0.0.1:8765), M52_SMTP (web phase, optional: host:port of a local Mailpit SMTP side for campaign mail).
 The provider URL settings are shared between simulators (Meta/Google/LinkedIn/TikTok ads vs. audience sync), so the backend is
@@ -40,11 +40,12 @@ if sys.argv[1] == "sims":
     from tests.provider_sim.seo_m51_app import create_app as create_seo_app
     from tests.provider_sim.llm_app import make_app as create_llm_app
     from tests.provider_sim.voice2_app import create_app as create_voice2_app
+    from tests.provider_sim.warehouse_app import create_warehouse_app
     # TikTok PULL_FROM_URL ownership: the simulator verifies this prefix; the walk serves its clip files from the https-media simulator
     from tests.provider_sim import social_app as _sa, social_m49_app as _sm
     _sa.VERIFIED_PREFIX = _sm.VERIFIED = os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/"
     app = create_app()
-    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app()), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app())):
+    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app()), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app())):
         app.mount(prefix, prefixed(prefix, sub))
     uvicorn.run(app, host="127.0.0.1", port=int(SIM.rsplit(":", 1)[1]))
     sys.exit()

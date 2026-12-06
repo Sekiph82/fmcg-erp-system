@@ -12,6 +12,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { execFileSync } from "node:child_process";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -442,6 +443,46 @@ class Run {
       case "expectLast": { const t = JSON.stringify(this.last?.body ?? null); if (!t.includes(this.x(a))) throw new Error(`last response lacks ${a}: ${t.slice(0, 160)}`); this.L(`last response has ${a}`); return; }
       case "readback": return void (await this.readback(a));
       case "api": { await this.apiCheck(a, b, c); return; }
+      // GET a simulator JSON and keep values by dotted path (objects kept as JSON text): ["simKeep", "/wh/_control/demo-credentials", {name: "a.b"}]
+      case "simKeep": {
+        const j = await (await fetch(SIM_BASE + this.x(a))).json();
+        for (const [k, pth] of Object.entries(b)) { const v = pth.split(".").reduce((o, x) => o?.[x], j); if (v === undefined) throw new Error(`simKeep: ${pth} missing`); this.kept[k] = typeof v === "string" ? v : JSON.stringify(v); }
+        this.L(`simulator GET ${this.x(a)}: kept ${Object.keys(b).join(", ")}`); return;
+      }
+      // a simulator GET answers with every text: ["simCheck", "/wh/_control/state", ["text", ...]]
+      case "simCheck": {
+        const t = await (await fetch(SIM_BASE + this.x(a))).text();
+        for (const x of b) if (!t.toLowerCase().includes(this.x(x).toLowerCase())) throw new Error(`simulator GET ${this.x(a)} lacks "${this.x(x)}"`);
+        this.L(`simulator GET ${this.x(a)} holds ${b.map((x) => this.x(x)).join(" | ")}`); return;
+      }
+      // a fresh local folder for a LOCAL_DIR export target (same machine as the backend): ["tmpDir", name]
+      case "tmpDir": { const d = path.join(os.tmpdir(), `m52-dw-${this.u}`); fs.mkdirSync(d, { recursive: true }); this.kept[a] = d; this.L(`folder ${d}`); return; }
+      // the kept folder holds a Parquet file (PAR1 magic at both ends) whose bytes contain each text; the folder is removed afterwards
+      case "parquetFile": {
+        const d = this.kept[a]; const files = fs.readdirSync(d, { recursive: true }).map(String).filter((f) => f.endsWith(".parquet"));
+        if (!files.length) throw new Error(`no .parquet file under ${d}`);
+        const buf = fs.readFileSync(path.join(d, files[0]));
+        if (buf.subarray(0, 4).toString() !== "PAR1" || buf.subarray(-4).toString() !== "PAR1") throw new Error(`${files[0]} is not a Parquet file`);
+        // the file is zstd-compressed: decode it with pyarrow (the backend's own parquet library) and look in column names and values
+        const py = "import sys,pyarrow.parquet as pq;t=pq.read_table(sys.argv[1]);s=' '.join(t.column_names)+str(t.to_pylist());sys.exit(0 if all(x in s for x in sys.argv[2:]) else 3)";
+        const want = (b || []).map((x) => this.x(x));
+        try { execFileSync("python", ["-c", py, path.join(d, files[0]), ...want], { stdio: "pipe" }); } catch (e) { throw new Error(`${files[0]} lacks one of ${JSON.stringify(want)}: ${String(e.stderr || e.message).slice(0, 150)}`); }
+        fs.rmSync(d, { recursive: true, force: true });
+        this.L(`Parquet file ${files[0]} (${buf.length} bytes) holds ${(b || []).map((x) => this.x(x)).join(" | ")}`); return;
+      }
+      // poll until the API answers with the text (background worker ticks): ["apiWait", "/url", {contains, seconds}]
+      case "apiWait": {
+        const until = Date.now() + 1000 * (b.seconds || 60); let txt = "";
+        while (Date.now() < until) { txt = await (await this.page.request.get(this.env.API + this.x(a))).text(); if (txt.includes(this.x(b.contains))) break; await sleep(2000); }
+        if (!txt.includes(this.x(b.contains))) throw new Error(`GET ${this.x(a)} did not show "${this.x(b.contains)}" within ${b.seconds || 60} s`);
+        this.L(`API GET ${this.x(a)} shows "${this.x(b.contains)}"`); return;
+      }
+      // one step done by the setup persona in the middle of the flow (a second person's part of a two-person rule): ["other", step]
+      case "other": {
+        if (!this.other) throw new Error("other: the flow has no setup persona");
+        Object.assign(this.other.kept, this.kept); await this.other.step(a); Object.assign(this.kept, this.other.kept);
+        this.L(`as m52_${this.flow.setupAs || "owner"}: ${this.other.log[this.other.log.length - 1] || a[0]}`); return;
+      }
       // provider simulator control (backend phase "web" of m52_walk_sims.py): ["sim", "/_control", {json with {u}}]; b.mail = {provider, subject} delivers an inbound RFC 822 message
       case "sim": {
         const body = JSON.parse(this.x(JSON.stringify(b || {})));
@@ -708,8 +749,37 @@ flow("SV-2", "svc", "Knowledge-base article drafted", [   // the editor's labels
 flow("SV-3", "svc", "Website chat answers and hands off (public flow)", [["flowResult", "public_chat"]]);
 
 // 4.9 Data / integration
-for (const [id, t, r] of [["DI-1", "Snowflake writer through SQL API v2", "Snowflake"], ["DI-2", "BigQuery writer", "BigQuery"], ["DI-3", "Parquet export with schema evolution", "pyarrow export"], ["DI-4", "Search Console pull (paging past 25 000 rows)", "Search Console"]])
-  ns(id, "data", t, `${r} writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).`);
+// DI-1/DI-2: a Snowflake / BigQuery target added in the UI with the warehouse simulator's synthetic demo credential (endpoint
+// override honoured only under PROVIDER_EGRESS=local), a customers job synced, the rows read back from the simulator's tables.
+const DW = (id, kind, title, fields, check) => flow(id, "data", title, [
+  ["simKeep", "/wh/_control/demo-credentials", kind === "SNOWFLAKE" ? { acct: "snowflake.account", usr: "snowflake.user", key: "snowflake.private_key" } : { key: "bigquery", proj: "bigquery.project_id" }],
+  ["goto", "/dashboard/security/warehouse-exports"], ["fill", "Target name", "M52 {u} " + kind.toLowerCase()], ["select", "Target kind", kind],
+  ...fields.map(([l, v]) => ["fill", l, v]), ["fill", "Credential", "{k:key}"],
+  ["act", "Add", { expect: "POST /api/v1/warehouse-exports/targets" }], ["keep", "tgt"], ["api", "GET", "/api/v1/warehouse-exports", { contains: "\"configured\":true" }],   // the last response is the credential PUT (fingerprint only)
+  ["select", "Job target", "M52 {u} " + kind.toLowerCase()], ["act", "Add job", { expect: "POST /api/v1/warehouse-exports/jobs" }],
+  ["clickRow", "M52 {u} " + kind.toLowerCase(), "Sync now", { expect: "POST /api/v1/warehouse-exports/jobs/.*/run" }], ["expectLast", "\"status\":\"DONE\""], ["expectLast", "\"mode\":\"SIMULATED\""],
+  ["simCheck", "/wh/_control/state", check],
+]);
+DW("DI-1", "SNOWFLAKE", "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse", [
+  ["Account identifier", "{k:acct}"], ["Loader user", "{k:usr}"], ["Role (least privilege)", "ERP_LOADER"], ["Warehouse", "LOAD_WH"], ["Database", "POVU_DW"], ["Schema", "ERP_M52_{u}"],
+  ["API URL override (optional)", SIM_BASE + "/wh/snowflake"]], ["ERP_M52_{u}", "Mama Njeri Duka"]);
+DW("DI-2", "BIGQUERY", "BigQuery writer: target, service-account credential, load job, rows in the dataset", [
+  ["Project id", "{k:proj}"], ["Dataset", "erp_m52_{u}"], ["Location", "US"], ["API URL override (optional)", SIM_BASE + "/wh/bq"], ["Token URL override (optional)", SIM_BASE + "/wh/oauth2/token"]],
+  ["erp_m52_{u}", "Mama Njeri Duka"]);
+flow("DI-3", "data", "Parquet export to a folder: target, job, run, the Parquet file read back", [
+  ["tmpDir", "dir"], ["goto", "/dashboard/security/warehouse-exports"], ["fill", "Target name", "M52 {u} parquet"], ["select", "Target kind", "LOCAL_DIR"], ["fill", "Folder", "{k:dir}"],
+  ["act", "Add", { expect: "POST /api/v1/warehouse-exports/targets" }], ["select", "Job target", "M52 {u} parquet"], ["select", "Format", "parquet"],
+  ["act", "Add job", { expect: "POST /api/v1/warehouse-exports/jobs" }], ["clickRow", "M52 {u} parquet", "Run now", { expect: "POST /api/v1/warehouse-exports/jobs/.*/run" }],
+  ["expectLast", "\"status\":\"DONE\""], ["parquetFile", "dir", ["Mama Njeri Duka", "updated_at"]],
+]);   // schema evolution (columns added between runs of one job) stays in the backend tests: the UI has no way to add a column
+flow("DI-4", "data", "Search Console pull pages past the 25 000-row call limit and stores every row", [
+  ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_rows: 26000 }],
+  ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
+  ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-11-01"], ["fill", "End date", "2026-11-30"],
+  ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics" }], ["expectLast", "\"row_count\":26000"], ["expectText", "26000"],
+  ["api", "GET", "/api/v1/seo-pro/gsc/snapshots", { contains: "\"rows\":26000" }],
+  ["sim", "/seo/_control", { gsc_bulk_rows: 0 }],   // back to the fixture rows for the other Search Console flows
+]);
 
 // 4.10 AI
 flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible notice", [
@@ -735,6 +805,24 @@ flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, valida
   ["fill", "Prompt", "Answer only from the quote. M52 {u}"], ["expectText", "Definition is valid (loops capped at"],
   ["submit", "Save as new version", { expect: "POST /api/v1/ai-agents/.*/versions$" }], ["readback"], ["expectText", "Saved as a new draft version."],
 ], { persona: "cto" });
+// AB-1: two-person rules end to end. The owner builds an agent whose run stops at an approval step and asks to publish it;
+// the CTO publishes it in the UI; the owner runs it; the CTO (not the runner) approves the parked step in the UI; the next
+// worker tick finishes the run and its trace shows the approved branch.
+flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path", [
+  ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} approval agent"], ["expectText", "pending"],
+  ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }], ["expectLast", "\"current_version\":1"],
+  ["other", ["apiKeep", "job", "POST /api/v1/ai-agents/{k:ag}/run", { input: {} }]],
+  ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
+  ["goto", "/dashboard/ai/agents"], ["clickRow", "M52 {u}: send the POVU", "Approve", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }], ["expectLast", "\"status\":\"QUEUED\""],
+  ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
+  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s2\"" }], ["api", "GET", "/api/v1/ai-agents/{k:ag}", { absent: "\"step\":\"s3\"" }],
+], { personas: ["cto"], setup: [
+  ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} approval agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
+    { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
+    { id: "s2", type: "llm", prompt: "Confirm the note.", template: "M52 {u} note approved and sent." },
+    { id: "s3", type: "llm", prompt: "Say it was denied.", template: "M52 {u} note denied." }] } }],
+  ["api", "POST", "/api/v1/ai-agents/{k:ag}/versions/1/request", { contains: "M52 {u} approval agent" }],
+] });
 flow("AI-4", "ai", "Content studio: generate a draft from a brief with a brand profile and submit it for approval", [
   ["goto", "/dashboard/marketing/content-studio"], ["wait", 1500], ["select", "Brand profile", "New profile…"], ["fill", "Profile name", "M52 {u} POVU AllClean voice"], ["fill", "Voice and style", "Plain, friendly, short sentences for shop owners."],
   ["submit", "Save profile", { expect: "POST /api/v1/content-studio/profiles" }], ["readback"], ["expectText", "Brand profile saved."],
@@ -742,6 +830,21 @@ flow("AI-4", "ai", "Content studio: generate a draft from a brief with a brand p
   ["submit", "Write draft", { expect: "POST /api/v1/content-studio/drafts" }], ["readback", { contains: "$id" }],
   ["act", "Submit for approval", { expect: "POST /api/v1/content-studio/drafts/.*/submit" }], ["readback", { url: "/api/v1/content-studio/drafts?status=IN_REVIEW", contains: "$id" }],
 ], { persona: "cmo" });
+// AI-4b: the CMO writes and submits a draft (setup); a second role (owner) approves it in the UI and hands it to a website page draft.
+flow("AI-4b", "ai", "Content studio: a second role approves the submitted draft and hands it off to a website page draft", [
+  ["apiKeep", "site", "POST /api/v1/cms/sites", { key: "m52-cs-{u}", name: "M52 {u} content site" }],
+  ["apiKeep", "pg", "POST /api/v1/cms/pages", { site_id: "{k:site}", title: "M52 {u} AllClean launch", slug: "m52-cs-{u}" }],   // the website page the approved text goes to
+  ["goto", "/dashboard/marketing/content-studio"], ["wait", 1500], ["click", "M52 {u}"], ["expectText", "IN_REVIEW"],
+  ["clickIn", "section.p-3", "Approve", { expect: "POST /api/v1/content-studio/drafts/.*/decide" }], ["expectLast", "\"status\":\"APPROVED\""],
+  ["api", "GET", "/api/v1/content-studio/drafts?status=APPROVED", { contains: "{k:dr}" }],
+  ["fill", "Website page id", "{k:pg}"], ["act", "Add to page draft", { expect: "POST /api/v1/content-studio/drafts/.*/to-page" }], ["expectLast", "\"page_id\":\"{k:pg}\""],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "Nairobi shops" }], ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"type\":\"text\"" }],
+], { personas: ["owner"], setupAs: "cmo", setup: [
+  ["sim", "/llm/_control/reply", { text: "M52 {u}: POVU AllClean 1 L is now in Nairobi shops." }],
+  ["apiKeep", "prof", "POST /api/v1/content-studio/profiles", { name: "M52 {u} POVU voice", voice: "Plain, friendly, short sentences for shop owners." }],
+  ["apiKeep", "dr", "POST /api/v1/content-studio/drafts", { profile_id: "{k:prof}", channel: "web", template: "product_launch", brief: "M52 {u}: launch POVU AllClean 1 L for Nairobi shops" }],
+  ["api", "POST", "/api/v1/content-studio/drafts/{k:dr}/submit", { contains: "IN_REVIEW" }],
+] });
 flow("AI-5", "ai", "AI governance and cost: budget/usage dashboard shows spend, change a limit, see it saved", [   // typed limits are kept until the explicit "Save limits"; the original default (5) is put back at the end
   ["goto", "/dashboard/ai/governance"], ["expectText", "AI Agent Governance"],
   ["goto", "/dashboard/ai/agents"], ["click", "Budgets, reservations and recovery"], ["expectText", "Cap / day"], ["expectText", "Spent"], ["fill", "company_cost_per_day", "7.25"],
@@ -1120,7 +1223,7 @@ async function runFlow(page, env, flow, vpName, locale, setupPage = null) {
     if (flow.setup) {   // same marker {u}, kept ids handed to the acting persona
       const sr = new Run(setupPage || page, env, flow, vpName, locale); sr.u = run.u;
       for (const st of flow.setup) if (!(await sr.extra(st[0], st[1]))) await sr.step(st);
-      Object.assign(run.kept, sr.kept); run.log.push(...sr.log.map((l) => `setup (m52_${flow.setupAs || "owner"}): ${l}`));
+      Object.assign(run.kept, sr.kept); run.other = sr; run.log.push(...sr.log.map((l) => `setup (m52_${flow.setupAs || "owner"}): ${l}`));
     }
     for (let i = 0; i < flow.steps.length; i++) {
       const st = flow.steps[i];

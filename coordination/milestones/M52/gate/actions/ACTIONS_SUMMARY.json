@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-05T23:40:43.773Z",
+ "at": "2026-12-06T00:02:33.468Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 852,
+  "PASS": 888,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -45,11 +45,17 @@
   "SV-1",
   "SV-2",
   "SV-3",
+  "DI-1",
+  "DI-2",
+  "DI-3",
+  "DI-4",
   "AI-1",
   "AI-1p",
   "AI-2",
   "AI-3",
+  "AB-1@cto",
   "AI-4",
+  "AI-4b@owner",
   "AI-5",
   "DE-1",
   "CRM-6",
@@ -184,22 +190,6 @@
   "SO-3"
  ],
  "flows_not_scripted": [
-  {
-   "id": "DI-1",
-   "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
-  {
-   "id": "DI-2",
-   "reason": "BigQuery writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
-  {
-   "id": "DI-3",
-   "reason": "pyarrow export writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
-  {
-   "id": "DI-4",
-   "reason": "Search Console writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
   {
    "id": "FI-2",
    "reason": "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests."
