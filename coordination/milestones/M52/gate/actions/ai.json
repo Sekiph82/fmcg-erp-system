@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-06T00:02:33.460Z",
+ "updated": "2026-12-06T00:24:04.698Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -344,6 +344,53 @@
    },
    "notes": []
   },
+  "AI-5b@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "ms": 4585,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id a59bd7fe-96b9-478e-a102-fc92c179b235",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/a59bd7fe-96b9-478e-a102-fc92c179b235/versions/1/request -> 200 contains \"M52 341052s budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 341052s budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. click \"Run published v\"",
+    "8. last response has \"status\":\"DONE\"",
+    "9. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"a59bd7fe-96b9-478e-a102-fc92c179b235\"\"",
+    "10. click \"Budgets, reservations and recovery\"",
+    "11. see text \"Spent\"",
+    "12. fill \"user_cost_per_day\" = 0.000001",
+    "13. click \"Save limits\"",
+    "14. click \"Run published v\"",
+    "15. last response has \"status\":\"BLOCKED\"",
+    "16. last response has AI budget for today would be exceeded.",
+    "17. fill \"user_cost_per_day\" = 2",
+    "18. click \"Save limits\"",
+    "19. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/a59bd7fe-96b9-478e-a102-fc92c179b235/versions/1/approve",
+    "200 POST /api/v1/ai-agents/a59bd7fe-96b9-478e-a102-fc92c179b235/run",
+    "200 PUT /api/v1/ai-agents/settings/governance",
+    "200 POST /api/v1/ai-agents/a59bd7fe-96b9-478e-a102-fc92c179b235/run",
+    "200 PUT /api/v1/ai-agents/settings/governance"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/ai-agents",
+    "contains": "\"user_cost_per_day\":2",
+    "bytes": 29342
+   },
+   "shots": {
+    "before": "shots/AI-5b_cto/desktop-en-before.jpg",
+    "after": "shots/AI-5b_cto/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "AI-3|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -449,6 +496,53 @@
    "shots": {
     "before": "shots/AB-1_cto/desktop-sw-before.jpg",
     "after": "shots/AB-1_cto/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-5b@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "ms": 4772,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id f3394818-1432-4e2f-b2eb-c503ab968b78",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/f3394818-1432-4e2f-b2eb-c503ab968b78/versions/1/request -> 200 contains \"M52 348db17 budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 348db17 budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. click \"Run published v\"",
+    "8. last response has \"status\":\"DONE\"",
+    "9. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"f3394818-1432-4e2f-b2eb-c503ab968b78\"\"",
+    "10. click \"Budgets, reservations and recovery\"",
+    "11. see text \"Spent\"",
+    "12. fill \"user_cost_per_day\" = 0.000001",
+    "13. click \"Save limits\"",
+    "14. click \"Run published v\"",
+    "15. last response has \"status\":\"BLOCKED\"",
+    "16. last response has AI budget for today would be exceeded.",
+    "17. fill \"user_cost_per_day\" = 2",
+    "18. click \"Save limits\"",
+    "19. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/f3394818-1432-4e2f-b2eb-c503ab968b78/versions/1/approve",
+    "200 POST /api/v1/ai-agents/f3394818-1432-4e2f-b2eb-c503ab968b78/run",
+    "200 PUT /api/v1/ai-agents/settings/governance",
+    "200 POST /api/v1/ai-agents/f3394818-1432-4e2f-b2eb-c503ab968b78/run",
+    "200 PUT /api/v1/ai-agents/settings/governance"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/ai-agents",
+    "contains": "\"user_cost_per_day\":2",
+    "bytes": 29684
+   },
+   "shots": {
+    "before": "shots/AI-5b_cto/desktop-sw-before.jpg",
+    "after": "shots/AI-5b_cto/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -560,6 +654,53 @@
    },
    "notes": []
   },
+  "AI-5b@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "ms": 4614,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 8c94e3fb-d179-47c7-a697-7cac594a2aa0",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/8c94e3fb-d179-47c7-a697-7cac594a2aa0/versions/1/request -> 200 contains \"M52 34fu0rf budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 34fu0rf budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. click \"Run published v\"",
+    "8. last response has \"status\":\"DONE\"",
+    "9. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"8c94e3fb-d179-47c7-a697-7cac594a2aa0\"\"",
+    "10. click \"Budgets, reservations and recovery\"",
+    "11. see text \"Spent\"",
+    "12. fill \"user_cost_per_day\" = 0.000001",
+    "13. click \"Save limits\"",
+    "14. click \"Run published v\"",
+    "15. last response has \"status\":\"BLOCKED\"",
+    "16. last response has AI budget for today would be exceeded.",
+    "17. fill \"user_cost_per_day\" = 2",
+    "18. click \"Save limits\"",
+    "19. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/8c94e3fb-d179-47c7-a697-7cac594a2aa0/versions/1/approve",
+    "200 POST /api/v1/ai-agents/8c94e3fb-d179-47c7-a697-7cac594a2aa0/run",
+    "200 PUT /api/v1/ai-agents/settings/governance",
+    "200 POST /api/v1/ai-agents/8c94e3fb-d179-47c7-a697-7cac594a2aa0/run",
+    "200 PUT /api/v1/ai-agents/settings/governance"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/ai-agents",
+    "contains": "\"user_cost_per_day\":2",
+    "bytes": 30026
+   },
+   "shots": {
+    "before": "shots/AI-5b_cto/desktop-tr-before.jpg",
+    "after": "shots/AI-5b_cto/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "AI-3|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -665,6 +806,53 @@
    "shots": {
     "before": "shots/AB-1_cto/mobile-en-before.jpg",
     "after": "shots/AB-1_cto/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-5b@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "ms": 5308,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 280de394-19ec-4eba-893a-81fe6a976ead",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/280de394-19ec-4eba-893a-81fe6a976ead/versions/1/request -> 200 contains \"M52 34n5ctf budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 34n5ctf budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. click \"Run published v\"",
+    "8. last response has \"status\":\"DONE\"",
+    "9. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"280de394-19ec-4eba-893a-81fe6a976ead\"\"",
+    "10. click \"Budgets, reservations and recovery\"",
+    "11. see text \"Spent\"",
+    "12. fill \"user_cost_per_day\" = 0.000001",
+    "13. click \"Save limits\"",
+    "14. click \"Run published v\"",
+    "15. last response has \"status\":\"BLOCKED\"",
+    "16. last response has AI budget for today would be exceeded.",
+    "17. fill \"user_cost_per_day\" = 2",
+    "18. click \"Save limits\"",
+    "19. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/280de394-19ec-4eba-893a-81fe6a976ead/versions/1/approve",
+    "200 POST /api/v1/ai-agents/280de394-19ec-4eba-893a-81fe6a976ead/run",
+    "200 PUT /api/v1/ai-agents/settings/governance",
+    "200 POST /api/v1/ai-agents/280de394-19ec-4eba-893a-81fe6a976ead/run",
+    "200 PUT /api/v1/ai-agents/settings/governance"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/ai-agents",
+    "contains": "\"user_cost_per_day\":2",
+    "bytes": 30368
+   },
+   "shots": {
+    "before": "shots/AI-5b_cto/mobile-en-before.jpg",
+    "after": "shots/AI-5b_cto/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -776,6 +964,53 @@
    },
    "notes": []
   },
+  "AI-5b@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "ms": 4491,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id e2dc5f84-213d-4429-8f7b-0a7731e866a1",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/e2dc5f84-213d-4429-8f7b-0a7731e866a1/versions/1/request -> 200 contains \"M52 34v0oya budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 34v0oya budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. click \"Run published v\"",
+    "8. last response has \"status\":\"DONE\"",
+    "9. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"e2dc5f84-213d-4429-8f7b-0a7731e866a1\"\"",
+    "10. click \"Budgets, reservations and recovery\"",
+    "11. see text \"Spent\"",
+    "12. fill \"user_cost_per_day\" = 0.000001",
+    "13. click \"Save limits\"",
+    "14. click \"Run published v\"",
+    "15. last response has \"status\":\"BLOCKED\"",
+    "16. last response has AI budget for today would be exceeded.",
+    "17. fill \"user_cost_per_day\" = 2",
+    "18. click \"Save limits\"",
+    "19. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/e2dc5f84-213d-4429-8f7b-0a7731e866a1/versions/1/approve",
+    "200 POST /api/v1/ai-agents/e2dc5f84-213d-4429-8f7b-0a7731e866a1/run",
+    "200 PUT /api/v1/ai-agents/settings/governance",
+    "200 POST /api/v1/ai-agents/e2dc5f84-213d-4429-8f7b-0a7731e866a1/run",
+    "200 PUT /api/v1/ai-agents/settings/governance"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/ai-agents",
+    "contains": "\"user_cost_per_day\":2",
+    "bytes": 30710
+   },
+   "shots": {
+    "before": "shots/AI-5b_cto/mobile-sw-before.jpg",
+    "after": "shots/AI-5b_cto/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "AI-3|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -881,6 +1116,53 @@
    "shots": {
     "before": "shots/AB-1_cto/mobile-tr-before.jpg",
     "after": "shots/AB-1_cto/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-5b@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "ms": 4670,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id a2eeb657-c99e-45f7-ae2c-1d56092a0e94",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/a2eeb657-c99e-45f7-ae2c-1d56092a0e94/versions/1/request -> 200 contains \"M52 352824l budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 352824l budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. click \"Run published v\"",
+    "8. last response has \"status\":\"DONE\"",
+    "9. API GET /api/v1/ai-agents/budget/usage -> 200 contains \"\"scope\":\"AGENT\",\"id\":\"a2eeb657-c99e-45f7-ae2c-1d56092a0e94\"\"",
+    "10. click \"Budgets, reservations and recovery\"",
+    "11. see text \"Spent\"",
+    "12. fill \"user_cost_per_day\" = 0.000001",
+    "13. click \"Save limits\"",
+    "14. click \"Run published v\"",
+    "15. last response has \"status\":\"BLOCKED\"",
+    "16. last response has AI budget for today would be exceeded.",
+    "17. fill \"user_cost_per_day\" = 2",
+    "18. click \"Save limits\"",
+    "19. backend readback GET /api/v1/ai-agents contains \"\"user_cost_per_day\":2\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/a2eeb657-c99e-45f7-ae2c-1d56092a0e94/versions/1/approve",
+    "200 POST /api/v1/ai-agents/a2eeb657-c99e-45f7-ae2c-1d56092a0e94/run",
+    "200 PUT /api/v1/ai-agents/settings/governance",
+    "200 POST /api/v1/ai-agents/a2eeb657-c99e-45f7-ae2c-1d56092a0e94/run",
+    "200 PUT /api/v1/ai-agents/settings/governance"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/ai-agents",
+    "contains": "\"user_cost_per_day\":2",
+    "bytes": 31052
+   },
+   "shots": {
+    "before": "shots/AI-5b_cto/mobile-tr-before.jpg",
+    "after": "shots/AI-5b_cto/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1016,29 +1298,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
-   "ms": 4815,
+   "ms": 5391,
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id de5c7e07-fb99-493b-aa50-ce65b7a398e6",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 5900cf76-a0e1-418e-86e6-048ab6c00c54",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/5900cf76-a0e1-418e-86e6-048ab6c00c54/submit -> 200 contains \"IN_REVIEW\"",
-    "5. API POST /api/v1/cms/sites -> id 9a301765-162b-4f1c-9c49-b59d8dc176ae",
-    "6. API POST /api/v1/cms/pages -> id 46e1134b-e387-45f5-904d-5abd60798526",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 9ffee427-9206-43ee-ad1a-8eb1e38d9d2a",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 824e198c-334b-4205-88ca-0378a0ddfce4",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/824e198c-334b-4205-88ca-0378a0ddfce4/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id 0eb77cce-766b-4ab9-92fe-248cd3f14046",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 2kyuxr5\"",
+    "8. click \"M52 38cmwhh\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"5900cf76-a0e1-418e-86e6-048ab6c00c54\"",
-    "13. fill \"Website page id\" = 46e1134b-e387-45f5-904d-5abd60798526",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"824e198c-334b-4205-88ca-0378a0ddfce4\"",
+    "13. fill \"Website page id\" = 0eb77cce-766b-4ab9-92fe-248cd3f14046",
     "14. click \"Add to page draft\"",
     "15. last response has \"page_id\":\"{k:pg}\"",
-    "16. API GET /api/v1/cms/pages/46e1134b-e387-45f5-904d-5abd60798526 -> 200 contains \"Nairobi shops\"",
-    "17. API GET /api/v1/cms/pages/46e1134b-e387-45f5-904d-5abd60798526 -> 200 contains \"\"type\":\"text\"\""
+    "16. API GET /api/v1/cms/pages/0eb77cce-766b-4ab9-92fe-248cd3f14046 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/0eb77cce-766b-4ab9-92fe-248cd3f14046 -> 200 contains \"\"type\":\"text\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/content-studio/drafts/5900cf76-a0e1-418e-86e6-048ab6c00c54/decide",
-    "200 POST /api/v1/content-studio/drafts/5900cf76-a0e1-418e-86e6-048ab6c00c54/to-page"
+    "200 POST /api/v1/content-studio/drafts/824e198c-334b-4205-88ca-0378a0ddfce4/decide",
+    "200 POST /api/v1/content-studio/drafts/824e198c-334b-4205-88ca-0378a0ddfce4/to-page"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1181,29 +1463,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
-   "ms": 4778,
+   "ms": 4969,
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 32daa4c1-8a4d-4874-8a8d-542b85a5666c",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 26158434-89ac-4adc-b47e-a839a6d61858",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/26158434-89ac-4adc-b47e-a839a6d61858/submit -> 200 contains \"IN_REVIEW\"",
-    "5. API POST /api/v1/cms/sites -> id 62ad068a-a2bf-4c01-a8c9-b31b9c9439b7",
-    "6. API POST /api/v1/cms/pages -> id 383485de-7f88-433f-966e-88cda506d35b",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 65cb809a-2005-48a7-9a70-e306db87e64e",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 067f6ec9-a981-4e09-96fc-0443ed59c794",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/067f6ec9-a981-4e09-96fc-0443ed59c794/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id a978507c-3a9a-4813-871f-00566586a2cd",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 2l6puyg\"",
+    "8. click \"M52 38odruu\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"26158434-89ac-4adc-b47e-a839a6d61858\"",
-    "13. fill \"Website page id\" = 383485de-7f88-433f-966e-88cda506d35b",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"067f6ec9-a981-4e09-96fc-0443ed59c794\"",
+    "13. fill \"Website page id\" = a978507c-3a9a-4813-871f-00566586a2cd",
     "14. click \"Add to page draft\"",
     "15. last response has \"page_id\":\"{k:pg}\"",
-    "16. API GET /api/v1/cms/pages/383485de-7f88-433f-966e-88cda506d35b -> 200 contains \"Nairobi shops\"",
-    "17. API GET /api/v1/cms/pages/383485de-7f88-433f-966e-88cda506d35b -> 200 contains \"\"type\":\"text\"\""
+    "16. API GET /api/v1/cms/pages/a978507c-3a9a-4813-871f-00566586a2cd -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/a978507c-3a9a-4813-871f-00566586a2cd -> 200 contains \"\"type\":\"text\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/content-studio/drafts/26158434-89ac-4adc-b47e-a839a6d61858/decide",
-    "200 POST /api/v1/content-studio/drafts/26158434-89ac-4adc-b47e-a839a6d61858/to-page"
+    "200 POST /api/v1/content-studio/drafts/067f6ec9-a981-4e09-96fc-0443ed59c794/decide",
+    "200 POST /api/v1/content-studio/drafts/067f6ec9-a981-4e09-96fc-0443ed59c794/to-page"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1346,29 +1628,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
-   "ms": 4639,
+   "ms": 4878,
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 9ce3d16b-e10a-4022-a6c4-42cad604d601",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id dd3fe8f0-db32-45c7-96cf-382895b4fd3c",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/dd3fe8f0-db32-45c7-96cf-382895b4fd3c/submit -> 200 contains \"IN_REVIEW\"",
-    "5. API POST /api/v1/cms/sites -> id 8998ec97-83a0-4a0f-8eff-1bcdffc18914",
-    "6. API POST /api/v1/cms/pages -> id 897c8196-2637-46cd-a2ca-018bf5717cc5",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 74f70939-a3f1-4dcb-a42b-28e17c76c425",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id cc91e366-9e72-4934-b5d7-9c19cc539721",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/cc91e366-9e72-4934-b5d7-9c19cc539721/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id 9425ec52-4f2a-40f4-a2de-47ba8f5cd7e4",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 2le62md\"",
+    "8. click \"M52 3901xfz\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"dd3fe8f0-db32-45c7-96cf-382895b4fd3c\"",
-    "13. fill \"Website page id\" = 897c8196-2637-46cd-a2ca-018bf5717cc5",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"cc91e366-9e72-4934-b5d7-9c19cc539721\"",
+    "13. fill \"Website page id\" = 9425ec52-4f2a-40f4-a2de-47ba8f5cd7e4",
     "14. click \"Add to page draft\"",
     "15. last response has \"page_id\":\"{k:pg}\"",
-    "16. API GET /api/v1/cms/pages/897c8196-2637-46cd-a2ca-018bf5717cc5 -> 200 contains \"Nairobi shops\"",
-    "17. API GET /api/v1/cms/pages/897c8196-2637-46cd-a2ca-018bf5717cc5 -> 200 contains \"\"type\":\"text\"\""
+    "16. API GET /api/v1/cms/pages/9425ec52-4f2a-40f4-a2de-47ba8f5cd7e4 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/9425ec52-4f2a-40f4-a2de-47ba8f5cd7e4 -> 200 contains \"\"type\":\"text\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/content-studio/drafts/dd3fe8f0-db32-45c7-96cf-382895b4fd3c/decide",
-    "200 POST /api/v1/content-studio/drafts/dd3fe8f0-db32-45c7-96cf-382895b4fd3c/to-page"
+    "200 POST /api/v1/content-studio/drafts/cc91e366-9e72-4934-b5d7-9c19cc539721/decide",
+    "200 POST /api/v1/content-studio/drafts/cc91e366-9e72-4934-b5d7-9c19cc539721/to-page"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1511,29 +1793,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
-   "ms": 4456,
+   "ms": 4686,
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 0e688007-e46c-49fe-93ca-a6b6175af963",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78/submit -> 200 contains \"IN_REVIEW\"",
-    "5. API POST /api/v1/cms/sites -> id 4a3234d6-be65-4530-bb4d-9ecc40670ceb",
-    "6. API POST /api/v1/cms/pages -> id 85ca08eb-4f94-41e8-a59e-d5c41abe368d",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id cb1e350f-772b-4d5f-99d8-6a3d5cd5ae5b",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id bf2a9603-3808-4f6c-a438-4c6aafebe92e",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/bf2a9603-3808-4f6c-a438-4c6aafebe92e/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id 79749b9d-6b5f-4e34-b0e4-0edc40f33bf6",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 2lljhir\"",
+    "8. click \"M52 39br5ow\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78\"",
-    "13. fill \"Website page id\" = 85ca08eb-4f94-41e8-a59e-d5c41abe368d",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"bf2a9603-3808-4f6c-a438-4c6aafebe92e\"",
+    "13. fill \"Website page id\" = 79749b9d-6b5f-4e34-b0e4-0edc40f33bf6",
     "14. click \"Add to page draft\"",
     "15. last response has \"page_id\":\"{k:pg}\"",
-    "16. API GET /api/v1/cms/pages/85ca08eb-4f94-41e8-a59e-d5c41abe368d -> 200 contains \"Nairobi shops\"",
-    "17. API GET /api/v1/cms/pages/85ca08eb-4f94-41e8-a59e-d5c41abe368d -> 200 contains \"\"type\":\"text\"\""
+    "16. API GET /api/v1/cms/pages/79749b9d-6b5f-4e34-b0e4-0edc40f33bf6 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/79749b9d-6b5f-4e34-b0e4-0edc40f33bf6 -> 200 contains \"\"type\":\"text\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/content-studio/drafts/b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78/decide",
-    "200 POST /api/v1/content-studio/drafts/b4a5433c-e3cf-40f6-b6a0-bd9b4acb9c78/to-page"
+    "200 POST /api/v1/content-studio/drafts/bf2a9603-3808-4f6c-a438-4c6aafebe92e/decide",
+    "200 POST /api/v1/content-studio/drafts/bf2a9603-3808-4f6c-a438-4c6aafebe92e/to-page"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1676,29 +1958,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
-   "ms": 5249,
+   "ms": 4926,
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 174916e9-e7ba-4af6-8971-27881345f1bd",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id a400d971-4ff2-427b-893a-fb81bab1d4c6",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/a400d971-4ff2-427b-893a-fb81bab1d4c6/submit -> 200 contains \"IN_REVIEW\"",
-    "5. API POST /api/v1/cms/sites -> id 1481c084-6c77-41fd-a93a-57d88c50b430",
-    "6. API POST /api/v1/cms/pages -> id 2c61c383-a1b8-49b1-90b6-1c37694cc712",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 7b14d672-2c3a-4b2b-ab23-9935385d02eb",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 2b16f85c-e001-4466-b5e3-2a84d03e98c2",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/2b16f85c-e001-4466-b5e3-2a84d03e98c2/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id f41b403b-c121-457a-9b37-7ec5e88e55ac",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 2lsrvf5\"",
+    "8. click \"M52 39mpe0u\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"a400d971-4ff2-427b-893a-fb81bab1d4c6\"",
-    "13. fill \"Website page id\" = 2c61c383-a1b8-49b1-90b6-1c37694cc712",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"2b16f85c-e001-4466-b5e3-2a84d03e98c2\"",
+    "13. fill \"Website page id\" = f41b403b-c121-457a-9b37-7ec5e88e55ac",
     "14. click \"Add to page draft\"",
     "15. last response has \"page_id\":\"{k:pg}\"",
-    "16. API GET /api/v1/cms/pages/2c61c383-a1b8-49b1-90b6-1c37694cc712 -> 200 contains \"Nairobi shops\"",
-    "17. API GET /api/v1/cms/pages/2c61c383-a1b8-49b1-90b6-1c37694cc712 -> 200 contains \"\"type\":\"text\"\""
+    "16. API GET /api/v1/cms/pages/f41b403b-c121-457a-9b37-7ec5e88e55ac -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/f41b403b-c121-457a-9b37-7ec5e88e55ac -> 200 contains \"\"type\":\"text\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/content-studio/drafts/a400d971-4ff2-427b-893a-fb81bab1d4c6/decide",
-    "200 POST /api/v1/content-studio/drafts/a400d971-4ff2-427b-893a-fb81bab1d4c6/to-page"
+    "200 POST /api/v1/content-studio/drafts/2b16f85c-e001-4466-b5e3-2a84d03e98c2/decide",
+    "200 POST /api/v1/content-studio/drafts/2b16f85c-e001-4466-b5e3-2a84d03e98c2/to-page"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1841,29 +2123,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
-   "ms": 4596,
+   "ms": 4791,
    "click_log": [
     "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
-    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 238dfd58-00b2-4f67-a95d-d6c9fae7ea23",
-    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id d977a23d-ede5-4266-b785-b53cbd39a2aa",
-    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/d977a23d-ede5-4266-b785-b53cbd39a2aa/submit -> 200 contains \"IN_REVIEW\"",
-    "5. API POST /api/v1/cms/sites -> id a33ca113-cca4-4b55-81a6-f07e780a7075",
-    "6. API POST /api/v1/cms/pages -> id e32f2e94-cbc5-4c02-a3de-c21e8a71a524",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id cf34684b-1704-4959-b294-273e8b5e7e42",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id cc0822c6-d39c-4485-8d97-54849f4ecdf8",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/cc0822c6-d39c-4485-8d97-54849f4ecdf8/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id b4fbc227-6775-45b7-8411-17bfec5835d5",
     "7. open /dashboard/marketing/content-studio",
-    "8. click \"M52 2m0lw60\"",
+    "8. click \"M52 39vtos1\"",
     "9. see text \"IN_REVIEW\"",
     "10. click \"Approve\"",
     "11. last response has \"status\":\"APPROVED\"",
-    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"d977a23d-ede5-4266-b785-b53cbd39a2aa\"",
-    "13. fill \"Website page id\" = e32f2e94-cbc5-4c02-a3de-c21e8a71a524",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"cc0822c6-d39c-4485-8d97-54849f4ecdf8\"",
+    "13. fill \"Website page id\" = b4fbc227-6775-45b7-8411-17bfec5835d5",
     "14. click \"Add to page draft\"",
     "15. last response has \"page_id\":\"{k:pg}\"",
-    "16. API GET /api/v1/cms/pages/e32f2e94-cbc5-4c02-a3de-c21e8a71a524 -> 200 contains \"Nairobi shops\"",
-    "17. API GET /api/v1/cms/pages/e32f2e94-cbc5-4c02-a3de-c21e8a71a524 -> 200 contains \"\"type\":\"text\"\""
+    "16. API GET /api/v1/cms/pages/b4fbc227-6775-45b7-8411-17bfec5835d5 -> 200 contains \"Nairobi shops\"",
+    "17. API GET /api/v1/cms/pages/b4fbc227-6775-45b7-8411-17bfec5835d5 -> 200 contains \"\"type\":\"text\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/content-studio/drafts/d977a23d-ede5-4266-b785-b53cbd39a2aa/decide",
-    "200 POST /api/v1/content-studio/drafts/d977a23d-ede5-4266-b785-b53cbd39a2aa/to-page"
+    "200 POST /api/v1/content-studio/drafts/cc0822c6-d39c-4485-8d97-54849f4ecdf8/decide",
+    "200 POST /api/v1/content-studio/drafts/cc0822c6-d39c-4485-8d97-54849f4ecdf8/to-page"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],

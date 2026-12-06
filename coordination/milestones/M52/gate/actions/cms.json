@@ -1,6 +1,6 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-05T23:40:43.770Z",
+ "updated": "2026-12-06T00:24:04.702Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
@@ -106,6 +106,49 @@
    "shots": {
     "before": "shots/BL-1/desktop-en-before.jpg",
     "after": "shots/BL-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 5329,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 3an7h0f refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-3an7h0f",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 3an7h0f POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 3an7h0f to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/a184831a-a61a-4bc3-8e48-1fd5e774048f -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/a184831a-a61a-4bc3-8e48-1fd5e774048f -> 200 contains \"M52 3an7h0f POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/a184831a-a61a-4bc3-8e48-1fd5e774048f -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-3an7h0f -> 200, holds M52 3an7h0f POVU refill stations | Bring your bottle 3an7h0f to any POVU duka.",
+    "21. public page order: Bring your bottle 3an7h0f < M52 3an7h0f POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/a184831a-a61a-4bc3-8e48-1fd5e774048f",
+    "200 POST /api/v1/cms/pages/a184831a-a61a-4bc3-8e48-1fd5e774048f/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1/desktop-en-before.jpg",
+    "after": "shots/VS-1/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -216,6 +259,49 @@
    },
    "notes": []
   },
+  "VS-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 6081,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 3at81yu refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-3at81yu",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 3at81yu POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 3at81yu to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/9a3eb3d2-c083-4ebd-87c1-7f1adabd1e5b -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/9a3eb3d2-c083-4ebd-87c1-7f1adabd1e5b -> 200 contains \"M52 3at81yu POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/9a3eb3d2-c083-4ebd-87c1-7f1adabd1e5b -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-3at81yu -> 200, holds M52 3at81yu POVU refill stations | Bring your bottle 3at81yu to any POVU duka.",
+    "21. public page order: Bring your bottle 3at81yu < M52 3at81yu POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/9a3eb3d2-c083-4ebd-87c1-7f1adabd1e5b",
+    "200 POST /api/v1/cms/pages/9a3eb3d2-c083-4ebd-87c1-7f1adabd1e5b/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1/desktop-sw-before.jpg",
+    "after": "shots/VS-1/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "CMS-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -320,6 +406,49 @@
    "shots": {
     "before": "shots/BL-1/desktop-tr-before.jpg",
     "after": "shots/BL-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 5740,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 3aztpib refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-3aztpib",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 3aztpib POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 3aztpib to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/f4be75f6-a8a1-4fb1-a3a0-2ff67b822816 -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/f4be75f6-a8a1-4fb1-a3a0-2ff67b822816 -> 200 contains \"M52 3aztpib POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/f4be75f6-a8a1-4fb1-a3a0-2ff67b822816 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-3aztpib -> 200, holds M52 3aztpib POVU refill stations | Bring your bottle 3aztpib to any POVU duka.",
+    "21. public page order: Bring your bottle 3aztpib < M52 3aztpib POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/f4be75f6-a8a1-4fb1-a3a0-2ff67b822816",
+    "200 POST /api/v1/cms/pages/f4be75f6-a8a1-4fb1-a3a0-2ff67b822816/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1/desktop-tr-before.jpg",
+    "after": "shots/VS-1/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -430,6 +559,49 @@
    },
    "notes": []
   },
+  "VS-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 5091,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 3b63t02 refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-3b63t02",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 3b63t02 POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 3b63t02 to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/278a0942-aa40-4452-9391-1996bb673bfc -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/278a0942-aa40-4452-9391-1996bb673bfc -> 200 contains \"M52 3b63t02 POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/278a0942-aa40-4452-9391-1996bb673bfc -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-3b63t02 -> 200, holds M52 3b63t02 POVU refill stations | Bring your bottle 3b63t02 to any POVU duka.",
+    "21. public page order: Bring your bottle 3b63t02 < M52 3b63t02 POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/278a0942-aa40-4452-9391-1996bb673bfc",
+    "200 POST /api/v1/cms/pages/278a0942-aa40-4452-9391-1996bb673bfc/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1/mobile-en-before.jpg",
+    "after": "shots/VS-1/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "CMS-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -537,6 +709,49 @@
    },
    "notes": []
   },
+  "VS-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 6055,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 3bbx48a refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-3bbx48a",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 3bbx48a POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 3bbx48a to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/91cb485a-c883-49aa-b05d-481ba2478532 -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/91cb485a-c883-49aa-b05d-481ba2478532 -> 200 contains \"M52 3bbx48a POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/91cb485a-c883-49aa-b05d-481ba2478532 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-3bbx48a -> 200, holds M52 3bbx48a POVU refill stations | Bring your bottle 3bbx48a to any POVU duka.",
+    "21. public page order: Bring your bottle 3bbx48a < M52 3bbx48a POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/91cb485a-c883-49aa-b05d-481ba2478532",
+    "200 POST /api/v1/cms/pages/91cb485a-c883-49aa-b05d-481ba2478532/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1/mobile-sw-before.jpg",
+    "after": "shots/VS-1/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "CMS-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -641,6 +856,49 @@
    "shots": {
     "before": "shots/BL-1/mobile-tr-before.jpg",
     "after": "shots/BL-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 5538,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 3bij35u refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-3bij35u",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 3bij35u POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 3bij35u to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/91cb7ea3-161f-420b-8abc-4d42096f272f -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/91cb7ea3-161f-420b-8abc-4d42096f272f -> 200 contains \"M52 3bij35u POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/91cb7ea3-161f-420b-8abc-4d42096f272f -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-3bij35u -> 200, holds M52 3bij35u POVU refill stations | Bring your bottle 3bij35u to any POVU duka.",
+    "21. public page order: Bring your bottle 3bij35u < M52 3bij35u POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/91cb7ea3-161f-420b-8abc-4d42096f272f",
+    "200 POST /api/v1/cms/pages/91cb7ea3-161f-420b-8abc-4d42096f272f/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1/mobile-tr-before.jpg",
+    "after": "shots/VS-1/mobile-tr-after.jpg"
    },
    "notes": []
   }

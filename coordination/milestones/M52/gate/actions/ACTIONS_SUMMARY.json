@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-06T00:02:33.468Z",
+ "at": "2026-12-06T00:24:04.704Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 888,
+  "PASS": 918,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -57,13 +57,18 @@
   "AI-4",
   "AI-4b@owner",
   "AI-5",
+  "AI-5b@cto",
   "DE-1",
   "CRM-6",
   "CRM-6n",
   "CRM-6r",
   "AI-6",
   "FI-1",
+  "FI-2a@cfo",
+  "FI-2b@cfo",
+  "FI-2c@cfo",
   "FI-3",
+  "VS-1",
   "CMS-1",
   "CMS-2",
   "BL-1",
@@ -189,12 +194,7 @@
   "SO-2",
   "SO-3"
  ],
- "flows_not_scripted": [
-  {
-   "id": "FI-2",
-   "reason": "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests."
-  }
- ],
+ "flows_not_scripted": [],
  "delegated_results": {
   "ads": {
    "desktop.en": {

@@ -319,7 +319,7 @@ class Run {
   }
 
   async step(st) {
-    const [name, a, b, c] = st; const p = this.page;
+    const [name, a, b, c, d] = st; const p = this.page;
     switch (name) {
       case "goto": {
         this.L(`open ${this.x(a)}`);
@@ -455,6 +455,44 @@ class Run {
         for (const x of b) if (!t.toLowerCase().includes(this.x(x).toLowerCase())) throw new Error(`simulator GET ${this.x(a)} lacks "${this.x(x)}"`);
         this.L(`simulator GET ${this.x(a)} holds ${b.map((x) => this.x(x)).join(" | ")}`); return;
       }
+      // FI-2 (payments). ["apiKeepAt", name, "GET /url", body|null, "a.0.b"]: keep a value of the answer by dotted path (a URL is kept as its path, its last segment as {k:nameTail})
+      case "apiKeepAt": {
+        const [m, u] = b.split(" "); const j = await this.apiJson(m, u, c || undefined);
+        let v = String(d).split(".").reduce((o, k) => (o == null ? o : o[k]), j); if (v === undefined || v === null || v === "") throw new Error(`apiKeepAt ${a}: ${d} missing in the answer of ${m} ${this.x(u)}`);
+        if (/^https?:\/\//.test(v)) v = new URL(v).pathname; this.kept[a] = String(v); this.kept[a + "Tail"] = String(v).split("/").pop(); this.L(`API ${m} ${this.x(u)}: kept ${a} from ${d}`); return;
+      }
+      // ["apiAt", "GET /url", "a.0.b", "expected"]: the value at the path equals the text
+      case "apiAt": {
+        const [m, u] = a.split(" "); const j = await this.apiJson(m, u); const v = String(b).split(".").reduce((o, k) => (o == null ? o : o[k]), j);
+        if (String(v) !== this.x(c)) throw new Error(`${m} ${this.x(u)}: ${b} is ${JSON.stringify(v)}, expected ${JSON.stringify(this.x(c))}`);
+        this.L(`API ${m} ${this.x(u)}: ${b} = ${this.x(c)}`); return;
+      }
+      // a call with no session (a provider notification, the payer's browser): ["publicCall", "GET|POST", "/api/v1/...", body|null, {status, contains, keep: {name: "a.b"}, headers}]
+      case "publicCall": {
+        const o = d || {}; let r, txt;   // o.wait: seconds to retry (the hub tick polls open payments too; an IPN inside its 5 s re-query window is answered 500 so the provider retries)
+        for (const until = Date.now() + 1000 * (o.wait || 0); ; await sleep(2000)) {
+          r = await fetch(this.env.API + this.x(b), { method: a, headers: { "Content-Type": "application/json", ...(o.headers || {}) }, body: c ? JSON.stringify(this.xo(c)) : undefined }); txt = await r.text();
+          if ((r.status === (o.status || 200) && (o.contains === undefined || txt.includes(this.x(o.contains)))) || Date.now() > until) break;
+        } if (r.status !== (o.status || 200)) throw new Error(`${a} ${this.x(b)} answered ${r.status}, expected ${o.status || 200}: ${txt.slice(0, 160)}`);
+        if (o.contains !== undefined && !txt.includes(this.x(o.contains))) throw new Error(`${a} ${this.x(b)} lacks "${this.x(o.contains)}": ${txt.slice(0, 160)}`);
+        for (const [k, pth] of Object.entries(o.keep || {})) this.kept[k] = String(pth.split(".").reduce((x, y) => (x == null ? x : x[y]), JSON.parse(txt)));
+        this.L(`public ${a} ${this.x(b)} -> ${r.status}`); return;
+      }
+      // the Flutterwave webhook the simulator would send for a tx_ref: a forged verif-hash is refused (401), the real one accepted: ["simHook", "{k:ref}"]
+      case "simHook": {
+        const hook = await (await fetch(`${SIM_BASE}/flw/_sim/webhook/${this.x(a)}`)).json(); const url = this.env.API + "/api/v1/public/card-ipn/flutterwave";
+        const post = (h) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...h }, body: JSON.stringify(hook.body) });
+        const bad = await post({ "verif-hash": "forged" }); if (bad.status !== 401) throw new Error(`webhook with a forged verif-hash answered ${bad.status}, expected 401`);
+        const ok = await post(hook.headers); if (ok.status !== 200) throw new Error(`webhook answered ${ok.status}: ${(await ok.text()).slice(0, 160)}`);
+        this.L(`Flutterwave webhook for ${this.x(a)}: forged hash 401, real hash 200`); return;
+      }
+      // the payer's side of /pay/[token] (kept link path): e-mail, amount, "Pay by card" -> the POST /card answer (the redirect then leaves the app): ["payCard", email, amount]
+      case "payCard": {
+        await p.locator("input[type=email]").first().fill(this.x(a)); if (b) await p.locator("[inputmode=decimal]").first().fill(String(b));
+        const [r] = await Promise.all([p.waitForResponse((x) => /\/pay\/[^/]+\/card$/.test(x.url()) && x.request().method() === "POST", { timeout: 20000 }), p.locator("button.bg-blue-600").first().click()]);
+        if (r.status() !== 200) throw new Error(`Pay by card answered ${r.status()}: ${(await r.text()).slice(0, 160)}`);
+        this.L(`Pay by card -> ${r.status()}`); await sleep(800); return;
+      }
       // a fresh local folder for a LOCAL_DIR export target (same machine as the backend): ["tmpDir", name]
       case "tmpDir": { const d = path.join(os.tmpdir(), `m52-dw-${this.u}`); fs.mkdirSync(d, { recursive: true }); this.kept[a] = d; this.L(`folder ${d}`); return; }
       // the kept folder holds a Parquet file (PAR1 magic at both ends) whose bytes contain each text; the folder is removed afterwards
@@ -499,6 +537,14 @@ class Run {
         if (r.status !== 200) throw new Error(`public ${url.replace(this.env.BASE, "")} answered ${r.status}`);
         for (const t of [b?.contains, ...(b?.html || [])].filter(Boolean)) if (!html.includes(this.x(t))) throw new Error(`public ${url.replace(this.env.BASE, "")} lacks ${this.x(t)}`);
         this.L(`public ${url.replace(this.env.BASE, "")} -> 200, holds ${[b?.contains, ...(b?.html || [])].filter(Boolean).map((t) => this.x(t)).join(" | ")}`); return;
+      }
+      // the public page shows the texts in this order: ["publicOrder", keptPageId, [first, second, ...]]
+      case "publicOrder": {
+        const pg = await this.apiJson("GET", `/api/v1/cms/pages/${this.kept[a]}`); const sites = await this.apiJson("GET", "/api/v1/cms/sites");
+        const site = (Array.isArray(sites) ? sites : sites?.items || []).find((x) => x.id === pg.site_id);
+        const html = await (await fetch(`${this.env.BASE}/site/${site.key}/${pg.locale}${pg.live_path || pg.path}`)).text();
+        const at = b.map((t) => html.indexOf(this.x(t))); if (at.some((i) => i < 0) || at.some((i, n) => n && i < at[n - 1])) throw new Error(`public page order ${JSON.stringify(at)} for ${b.map((t) => this.x(t)).join(" < ")}`);
+        this.L(`public page order: ${b.map((t) => this.x(t)).join(" < ")}`); return;
       }
       case "simSent": {   // the simulator received an outbound message whose MIME text holds b: ["simSent", "google", "subject"]
         const j = await (await fetch(`${SIM_BASE}/_control/sent/${a}`)).json(); const all = (j.sent || []).map((x) => Buffer.from(x, "base64").toString("utf8"));
@@ -832,7 +878,7 @@ flow("AI-4", "ai", "Content studio: generate a draft from a brief with a brand p
 ], { persona: "cmo" });
 // AI-4b: the CMO writes and submits a draft (setup); a second role (owner) approves it in the UI and hands it to a website page draft.
 flow("AI-4b", "ai", "Content studio: a second role approves the submitted draft and hands it off to a website page draft", [
-  ["apiKeep", "site", "POST /api/v1/cms/sites", { key: "m52-cs-{u}", name: "M52 {u} content site" }],
+  ["apiFind", "site", "/api/v1/cms/sites", "POVU"],   // the seeded POVU site (a site made here would sort first and capture the page list of the CMS flows)
   ["apiKeep", "pg", "POST /api/v1/cms/pages", { site_id: "{k:site}", title: "M52 {u} AllClean launch", slug: "m52-cs-{u}" }],   // the website page the approved text goes to
   ["goto", "/dashboard/marketing/content-studio"], ["wait", 1500], ["click", "M52 {u}"], ["expectText", "IN_REVIEW"],
   ["clickIn", "section.p-3", "Approve", { expect: "POST /api/v1/content-studio/drafts/.*/decide" }], ["expectLast", "\"status\":\"APPROVED\""],
@@ -851,6 +897,23 @@ flow("AI-5", "ai", "AI governance and cost: budget/usage dashboard shows spend, 
   ["act", "Save limits", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["expectText", "Governance setting saved."], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":7.25" }],
   ["fill", "company_cost_per_day", "5"], ["act", "Save limits", { expect: "PUT /api/v1/ai-agents/settings/governance" }], ["readback", { url: "/api/v1/ai-agents", contains: "\"company_cost_per_day\":5," }],
 ], { persona: "cto" });
+// AI-5b: a published agent's run reserves and spends budget (AGENT counter), then a per-user cap below one run's reservation
+// makes the next run BLOCKED with the budget reason; the cap is put back to its default (2).
+flow("AI-5b", "ai", "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored", [
+  ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} budget agent"], ["expectText", "pending"],
+  ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }],
+  ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }], ["expectLast", "\"status\":\"DONE\""],
+  ["api", "GET", "/api/v1/ai-agents/budget/usage", { contains: "\"scope\":\"AGENT\",\"id\":\"{k:ag}\"" }],   // the run's spend is counted for this agent today
+  ["click", "Budgets, reservations and recovery"], ["expectText", "Spent"], ["fill", "user_cost_per_day", "0.000001"],
+  ["act", "Save limits", { expect: "PUT /api/v1/ai-agents/settings/governance" }],
+  ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }], ["expectLast", "\"status\":\"BLOCKED\""], ["expectLast", "AI budget for today would be exceeded."],
+  ["fill", "user_cost_per_day", "2"], ["act", "Save limits", { expect: "PUT /api/v1/ai-agents/settings/governance" }],
+  ["readback", { url: "/api/v1/ai-agents", contains: "\"user_cost_per_day\":2" }],
+], { personas: ["cto"], setup: [
+  ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} budget agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
+    { id: "s1", type: "llm", prompt: "Summarise POVU stock for the week.", template: "M52 {u} weekly POVU stock summary." }] } }],
+  ["api", "POST", "/api/v1/ai-agents/{k:ag}/versions/1/request", { contains: "M52 {u} budget agent" }],
+] });
 flow("DE-1", "data", "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied", [   // two rows of one authorized source disagree on the phone: shown as a conflict; a verified field is then refused an overwrite (409)
   ["goto", "/dashboard/crm/data-hub"], ["fill", "Source name", "M52 {u} trade list"], ["fill", "Licence note", "Synthetic POVU test list {u}, internal use"],
   ["fill", "CSV", "company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R{u},,,,a{u}@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R{u},,,,b{u}@povu-demo.example.com,+254711000002\n"],
@@ -896,10 +959,66 @@ flow("FI-1", "fin", "E-signature request created for a quote or contract", [
   ["goto", "/dashboard/esign"], ["click", "+ New Request"], ["fill", "Document Reference", "M52-{u}"], ["fill", "Subject", "Please sign M52 {u}"],
   ["type", "Search users by name...", "M52"], ["pickFirstOption"], ["submit", "Send for Signature", { expect: "POST /api/v1/esign" }], ["readback"],
 ]);
-ns("FI-2", "fin", "Card/hosted checkout through Pesapal/Flutterwave/M-Pesa simulators", "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests.");
+// FI-2: card checkout against the payment simulators (SANDBOX = test money: TEST_SETTLED, never a collection). The seeded invoice M52-INV-0001 gets one new payment link per cell.
+//   a: Pesapal (UI on the public /pay page, IPN GET, staff screen)   b: Flutterwave hosted payment (public API: its hosted link is an external host the browser must not open) + webhook
+//   c: refund asked in the staff UI, approved by a second finance person, status read back
+const FI2_REC = "GET /api/v1/payment-links/reconciliation?invoice_id={k:inv}";
+const FI2_LINK = [
+  ["apiFind", "inv", "/api/v1/sales/invoices/", "M52-INV-0001"],
+  ["apiKeepAt", "lnk", "POST /api/v1/payment-links", { invoice_id: "{k:inv}", days: 14, allow_partial: true }, "url"],
+];
+const FI2_PESAPAL = [   // the second finance person saves the sandbox credentials and registers the IPN URL (Pesapal has a staff API for it)
+  ["api", "PUT", "/api/v1/payment-links/card/config", { body: { environment: "SANDBOX", consumer_key: "povu-sim-consumer-key", consumer_secret: "povu-sim-consumer-secret", base_url: SIM_BASE + "/pesapal/pesapalv3" }, contains: "\"consumer_key_set\":true" }],
+  ["api", "POST", "/api/v1/payment-links/card/config/register-ipn", { contains: "\"mode\":\"SIMULATED\"" }],
+];
+const FI2_FLW = [   // harness-only route of m52_walk_sims.py: the app has no staff endpoint for Flutterwave credentials
+  ["api", "POST", "/api/v1/_m52/flutterwave-config", { status: 200, contains: "\"mode\":\"SIMULATED\"" }],
+];
+// a Flutterwave payment paid on the simulator and confirmed by its webhook
+const FI2_FLW_PAID = [
+  ["publicCall", "POST", "/api/v1/public/pay/{k:lnkTail}/card", { email: "duka-{u}@povu-demo.example.com", provider: "FLUTTERWAVE", amount: "500" }, { contains: "checkout.flutterwave.com", keep: { rurl: "redirect_url" } }],
+  ["apiKeepAt", "ref", FI2_REC, null, "card_payments.0.tracking_id"], ["apiAt", FI2_REC, "card_payments.0.status", "PENDING"],
+  ["sim", "/flw/_sim/pay", { tx_ref: "{k:ref}", outcome: "successful" }], ["simHook", "{k:ref}"],
+  ["apiAt", FI2_REC, "card_payments.0.status", "COMPLETED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "TEST_SETTLED"],
+];
+flow("FI-2a", "fin", "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen", [
+  ["goto", "{k:lnk}"], ["payCard", "duka-{u}@povu-demo.example.com", "500"],
+  ["apiKeepAt", "trk", FI2_REC, null, "card_payments.0.tracking_id"], ["apiAt", FI2_REC, "card_payments.0.status", "PENDING"],
+  ["sim", "/pesapal/pesapalv3/_sim/pay", { order_tracking_id: "{k:trk}", outcome: "completed" }],
+  ["publicCall", "GET", "/api/v1/public/card-ipn/pesapal?OrderTrackingId={k:trk}&OrderNotificationType=IPNCHANGE", null, { contains: "\"status\":200", wait: 20 }],
+  ["apiAt", FI2_REC, "card_payments.0.status", "COMPLETED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "TEST_SETTLED"], ["apiAt", FI2_REC, "card_payments.0.simulated", "true"],
+  ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
+], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
+flow("FI-2b", "fin", "Flutterwave hosted payment confirmed by its webhook (forged hash refused), test settlement, staff screen", [
+  ...FI2_FLW_PAID,
+  ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
+], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_FLW, ...FI2_LINK] });
+flow("FI-2c", "fin", "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened", [
+  ["goto", "/dashboard/sales/invoices/{k:inv}"], ["click", "Request refund"], ["fill", "Refund reason", "Damaged POVU AllClean 1 L {u}"],
+  ["act", "Send for approval", { expect: "POST /api/v1/payment-links/card-payments/.*/refund" }],
+  ["apiKeepAt", "rid", FI2_REC, null, "card_payments.0.refund.id"], ["apiAt", FI2_REC, "card_payments.0.refund.status", "REQUESTED"],
+  ["other", ["api", "POST", "/api/v1/payment-links/card-refunds/{k:rid}/approve", { contains: "COMPLETED" }]],
+  ["apiAt", FI2_REC, "card_payments.0.status", "REVERSED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "REFUNDED"], ["apiAt", FI2_REC, "card_payments.0.refund.status", "COMPLETED"],
+  ["publicCall", "GET", "/api/v1/public/pay/{k:lnkTail}", null, { contains: "\"status\":\"ACTIVE\"" }],   // the refunded test money reopens the link
+  ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "reversed"],
+], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_FLW, ...FI2_LINK, ...FI2_FLW_PAID] });
 flow("FI-3", "fin", "Order created (KES) and listed", NEW("+ New Order", "/dashboard/sales/orders", [], "Create|Save|Place", "POST /api/v1/sales"));
 
 // 4.12 CMS
+// VS-1: the visual block editor builds the layout (section > heading + text, text moved above the heading), the page is saved,
+// published, and the anonymous public page serves both blocks with the text first.
+flow("VS-1", "cms", "Visual editor: section with heading and text built and reordered, saved, published, served publicly", [
+  ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill stations"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"], ["fill", "Slug", "m52-vs-{u}"],
+  ["select", "Block type", "section"], ["click", "Add block"],
+  ["select", "Block type", "heading"], ["click", "Add block"], ["fill", "Text", "M52 {u} POVU refill stations"],
+  ["select", "Block type", "text"], ["click", "Add block"], ["fill", "Text (**bold**, [label](/path))", "Bring your bottle {u} to any POVU duka."], ["click", "Move up"],
+  ["submit", "Save draft", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"type\":\"section\"" }], ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "M52 {u} POVU refill stations" }],
+  ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"status\":\"PUBLISHED\"" }],
+  ["publicPage", "pg", { html: ["M52 {u} POVU refill stations", "Bring your bottle {u} to any POVU duka."] }],
+  ["publicOrder", "pg", ["Bring your bottle {u}", "M52 {u} POVU refill stations"]],   // the reorder done in the editor is what visitors get
+]);
 flow("CMS-1", "cms", "Page draft saved, then published", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill guide"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
   ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],   // only the editor's action bar: the page list above has buttons whose (untranslated) text says "published" and would be matched by "Publish"

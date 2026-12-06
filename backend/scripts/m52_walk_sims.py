@@ -41,11 +41,13 @@ if sys.argv[1] == "sims":
     from tests.provider_sim.llm_app import make_app as create_llm_app
     from tests.provider_sim.voice2_app import create_app as create_voice2_app
     from tests.provider_sim.warehouse_app import create_warehouse_app
+    from tests.provider_sim.card_app import create_card_app
+    from tests.provider_sim.flutterwave_app import create_flutterwave_app
     # TikTok PULL_FROM_URL ownership: the simulator verifies this prefix; the walk serves its clip files from the https-media simulator
     from tests.provider_sim import social_app as _sa, social_m49_app as _sm
     _sa.VERIFIED_PREFIX = _sm.VERIFIED = os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/"
     app = create_app()
-    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app()), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app())):
+    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app()), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app()), ("/pesapal", create_card_app()), ("/flw", create_flutterwave_app())):
         app.mount(prefix, prefixed(prefix, sub))
     uvicorn.run(app, host="127.0.0.1", port=int(SIM.rsplit(":", 1)[1]))
     sys.exit()
@@ -107,6 +109,8 @@ elif phase == "web":
     from tests.provider_sim.voice2_app import sim_settings as voice2_sim
     vals.update(base_sim(SIM), **seo_sim(f"{SIM}/seo"), **llm_sim(f"{SIM}/llm"), AI_PROVIDER="anthropic")
     vals.update({k: v for k, v in voice2_sim(f"{SIM}/voice2").items() if k != "PUBLIC_API_URL"})   # Twilio voice (click-to-call); keeps this backend's own public URL
+    from tests.provider_sim.flutterwave_app import SIM_HASH as FLW_HASH   # FI-2: webhook verif-hash the Flutterwave simulator sends
+    vals.update(FLUTTERWAVE_SECRET_HASH=FLW_HASH)
     if os.environ.get("M52_SMTP"):   # MK-1/MK-2: campaign mail goes to a local Mailpit (host:port of its SMTP side), no auth, no TLS
         host, port = os.environ["M52_SMTP"].rsplit(":", 1)
         vals.update(CRM_OUTBOUND_EMAIL_ENABLED=True, SMTP_HOST=host, SMTP_PORT=int(port), SMTP_USE_TLS=False, SMTP_USERNAME="")
@@ -135,4 +139,17 @@ if phase == "web":
                 ov.setdefault(k, v)
     _pc.apply = _apply_with_sim_keys
 from app.main import app  # noqa: E402
+if phase == "web":
+    # The app has no staff endpoint or screen for Flutterwave credentials (Pesapal has PUT /payment-links/card/config), so the walk saves the
+    # simulator's SANDBOX credentials for the caller's company through the app's own service, as a harness-only route (this launcher only).
+    from fastapi import Depends
+    from app.core.deps import get_current_user, get_db
+    from app.services import card_payment_service as _cards
+    from tests.provider_sim.flutterwave_app import SIM_PUBLIC as FLW_PUB, SIM_SECRET as FLW_SEC
+
+    @app.post("/api/v1/_m52/flutterwave-config")
+    async def _m52_flutterwave_config(db=Depends(get_db), user=Depends(get_current_user)):
+        cfg = await _cards.save_flutterwave_config(db, user, "SANDBOX", FLW_PUB, FLW_SEC, base_url=f"{SIM}/flw/v3")
+        await db.commit()
+        return {"provider": cfg.provider, "mode": _cards.mode(cfg)}
 uvicorn.run(app, host="127.0.0.1", port=PORT)
