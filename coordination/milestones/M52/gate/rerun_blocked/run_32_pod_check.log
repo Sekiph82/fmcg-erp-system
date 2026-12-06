@@ -1,0 +1,13 @@
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"desktop","ran":115,"PASS":115}
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"desktop","ran":116,"PASS":116}
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"mobile","ran":116,"PASS":116}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"desktop","ran":115,"PASS":115}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"desktop","ran":116,"PASS":116}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"mobile","ran":115,"PASS":115}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"mobile","ran":116,"PASS":116}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"mobile","ran":115,"PASS":115}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"mobile","ran":115,"PASS":115}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"desktop","ran":116,"PASS":116}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"desktop","ran":115,"PASS":115}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"mobile","ran":116,"PASS":116}
+TOTAL {"PASS":1386}

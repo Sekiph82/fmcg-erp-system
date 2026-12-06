@@ -1,0 +1,7 @@
+# frontend checks, HEAD c282d3dc, 2026-12-06T22:44:10+03:00
+$ npx tsc --noEmit -p tsconfig.json
+exit=0
+$ npx eslint (files changed for run 30)
+exit=0
+$ node --check e2e/persona-matrix.mjs
+exit=0

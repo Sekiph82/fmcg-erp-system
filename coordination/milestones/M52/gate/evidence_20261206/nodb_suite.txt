@@ -1,0 +1,5 @@
+# no-DB suite, HEAD c282d3dc, 2026-12-06T22:39:48+03:00
+$ env -u DATABASE_URL python -m pytest -q -p no:cacheprovider -W ignore tests
+........................................................................ [ 98%]
+........................................s......                          [100%]
+2484 passed, 1091 skipped in 239.41s (0:03:59)
