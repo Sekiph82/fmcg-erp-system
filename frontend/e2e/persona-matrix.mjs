@@ -324,7 +324,7 @@ async function partnerAction(page, realm, sid, ctx) {
   try {
     if (sid === "act:sign_out") {
       await open();
-      await write("click Sign out", () => page.locator("header button, button").filter({ hasText: /sign ?out|log ?out|toka|ondoka|çıkış/i }).first().click(), /\/auth\/logout/);
+      await write("click Sign out", () => page.locator("header button, button").filter({ hasText: /^\s*(sign ?out|log ?out|toka|ondoka|çıkış( yap)?)\s*$/i }).first().click(), /\/auth\/logout/);
       await page.waitForURL(/\/login/, { timeout: 15000 });
       await page.goto(BASE + home, { waitUntil: "domcontentloaded" }); await settle(page); await sleep(1500);
       const me = await page.request.get(API + apiBase + "/me");
@@ -791,7 +791,7 @@ async function logoutCheck(page, vpName, spec, locale) {
   if (spec.kind === "staff") {
     if (vpName === "mobile") await page.locator("button[aria-label*=enu], header button").first().click({ timeout: 3000 }).catch(() => {});
     const btn = page.locator("[data-testid=sidebar] button[aria-label], [data-testid=sidebar] button[title]").filter({ has: page.locator("svg") }).last();
-    const out = page.locator("button, a").filter({ hasText: /sign ?out|log ?out|toka|ondoka|çıkış/i });
+    const out = page.locator("button, a").filter({ hasText: /^\s*(sign ?out|log ?out|toka|ondoka|çıkış( yap)?)\s*$/i });
     const target = (await out.count()) ? out.first() : btn;
     await target.click({ timeout: 5000 }).catch(() => {});
   } else {

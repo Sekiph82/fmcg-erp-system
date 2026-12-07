@@ -1640,12 +1640,12 @@
   },
   {
    "id": "M52.S02.T045.P08",
-   "key": "pos_cashier",
+   "key": "till_cashier",
    "name": "POS cashier (till session)",
    "realm": "special",
    "group": "field",
-   "username": "m52_pos_cashier",
-   "email": "pos-cashier@povu-demo.example.com",
+   "username": "m52_till_cashier",
+   "email": "till-cashier@povu-demo.example.com",
    "login": {
     "kind": "staff_perms"
    },
@@ -1657,7 +1657,7 @@
    ],
    "covered_by": null,
    "dedupe_evidence": null,
-   "notes": "No seeded cashier role: the persona holds sales.view/sales.create only (least privilege). Whether a POS role must be added is a defect candidate for the gate.",
+   "notes": "Least-privilege till login (sales.view/sales.create only); the seeded pos_cashier role is covered by S.pos_cashier. Key differs from that role so the two logins (m52_<key>) never share a user.",
    "evidence": [
     "backend/app/api/v1/endpoints/pos.py:116"
    ]

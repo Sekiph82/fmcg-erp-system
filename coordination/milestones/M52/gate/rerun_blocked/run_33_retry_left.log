@@ -1,0 +1,14 @@
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":4,"BLOCKED":3,"PASS":1}
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":4,"BLOCKED":3,"PASS":1}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":4,"BLOCKED":3,"PASS":1}
+{"pid":"M52.S02.T045.P25","locale":"en","vpName":"desktop","ran":0}
+{"pid":"M52.S02.T045.P25","locale":"en","vpName":"mobile","ran":0}
+{"pid":"M52.S02.T045.P25","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"M52.S02.T045.P25","locale":"sw","vpName":"mobile","ran":0}
+{"pid":"M52.S02.T045.P25","locale":"tr","vpName":"desktop","ran":0}
+{"pid":"M52.S02.T045.P25","locale":"tr","vpName":"mobile","ran":0}
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":5,"BLOCKED":3,"PASS":2}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":5,"BLOCKED":3,"PASS":2}
+{"pid":"S.owner","locale":"tr","vpName":"mobile","ran":5,"BLOCKED":3,"PASS":2}
+TOTAL {"BLOCKED":18,"PASS":10}
+matrix.json updated
