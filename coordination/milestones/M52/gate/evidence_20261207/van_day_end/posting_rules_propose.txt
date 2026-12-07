@@ -1,0 +1,103 @@
+proposed 23
+[
+ {
+  "module": "van_sales",
+  "event": "VAN_DAY_END",
+  "name": "Van day end - sales",
+  "purpose": "Approved van day end: Dr cash handed in, Dr M-Pesa clearing (collections carry the van code), Cr sales revenue and VAT output.",
+  "rule_id": "8fbf33e9-3a97-4093-978f-ea69396233c1",
+  "status": "proposed",
+  "debit": {
+   "id": "b4594795-92eb-4b3e-b5ae-3b97c15d64ea",
+   "code": "1020",
+   "name": "Cash on Hand / Till"
+  },
+  "credit": {
+   "id": "3b75b3ff-56b6-4e76-843d-e9a2770247d8",
+   "code": "4100",
+   "name": "Product Sales Revenue"
+  },
+  "tax": {
+   "id": "b3be2435-8ca7-4dd0-9eba-c34aa6f5b2ab",
+   "code": "2200",
+   "name": "VAT Output Payable"
+  },
+  "clearing": {
+   "id": "2c412cf0-d258-4023-b06f-d86576dc0be6",
+   "code": "1030",
+   "name": "M-Pesa Clearing"
+  }
+ },
+ {
+  "module": "van_sales",
+  "event": "VAN_CREDIT_SALES",
+  "name": "Van day end - credit sales",
+  "purpose": "What named customers did not pay at the van: Dr receivables (part of the van day-end journal).",
+  "rule_id": "dbbd5557-b5ea-4371-8d36-9575e9929269",
+  "status": "proposed",
+  "debit": {
+   "id": "c5dfdafe-f721-49ea-b852-3f0ff108ba8f",
+   "code": "1100",
+   "name": "Trade Receivables"
+  },
+  "credit": null,
+  "tax": null,
+  "clearing": null
+ },
+ {
+  "module": "van_sales",
+  "event": "VAN_COGS",
+  "name": "Van day end - cost of goods sold",
+  "purpose": "Sold = loaded - remaining, at FIFO cost: Dr cost of goods sold, Cr finished-goods stock.",
+  "rule_id": "2cf776a3-c7a8-4d15-bd9b-03d09aba078b",
+  "status": "proposed",
+  "debit": {
+   "id": "9b124787-2954-4ef7-ae6b-d7f462bd8b8d",
+   "code": "5100",
+   "name": "Cost of Goods Sold"
+  },
+  "credit": {
+   "id": "51d2f073-34fd-4f8e-bc55-2e28737ba46a",
+   "code": "1220",
+   "name": "Finished Goods Inventory"
+  },
+  "tax": null,
+  "clearing": null
+ },
+ {
+  "module": "van_sales",
+  "event": "VAN_STOCK_SHORTAGE",
+  "name": "Van day end - missing stock",
+  "purpose": "Book stock not counted back at day end: Dr shrinkage, Cr finished-goods stock.",
+  "rule_id": "30757965-5ae0-4192-8988-e15043a213f5",
+  "status": "proposed",
+  "debit": {
+   "id": "ce84adc9-cfa6-4ffa-bdbc-9ab0bbf145a7",
+   "code": "5410",
+   "name": "Stock Adjustments and Shrinkage"
+  },
+  "credit": {
+   "id": "51d2f073-34fd-4f8e-bc55-2e28737ba46a",
+   "code": "1220",
+   "name": "Finished Goods Inventory"
+  },
+  "tax": null,
+  "clearing": null
+ },
+ {
+  "module": "van_sales",
+  "event": "VAN_CASH_DIFFERENCE",
+  "name": "Van day end - cash short/over",
+  "purpose": "Cash counted minus cash due on the driver's staff account: a shortage is Dr (owed by the driver), an overage Cr.",
+  "rule_id": "38c2ea3d-83f8-420e-a03b-89798517f1b9",
+  "status": "proposed",
+  "debit": {
+   "id": "9f489522-6aad-47b8-ae08-031db15a86ca",
+   "code": "2320",
+   "name": "Employee Expense Claims Payable"
+  },
+  "credit": null,
+  "tax": null,
+  "clearing": null
+ }
+]
