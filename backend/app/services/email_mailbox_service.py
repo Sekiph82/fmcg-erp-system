@@ -556,23 +556,24 @@ async def sync_all(db: AsyncSession) -> dict:
     from sqlalchemy import and_, or_
 
     from app.models.oauth_connection import OAuthConnection
-    accounts = (await db.execute(select(EmailAccount).outerjoin(
+    ids = (await db.execute(select(EmailAccount.id).outerjoin(
         OAuthConnection, OAuthConnection.id == EmailAccount.oauth_connection_id).where(
         EmailAccount.is_active.is_(True), EmailAccount.sync_enabled.is_(True),
         or_(and_(EmailAccount.secret_enc.is_not(None), EmailAccount.imap_host.is_not(None)),
             OAuthConnection.status == "CONNECTED")))).scalars().all()
-    result = {"accounts": len(accounts), "imported": 0, "failed": 0}
-    for acc in accounts:
+    result = {"accounts": len(ids), "imported": 0, "failed": 0}
+    for acc_id in ids:   # by id: a rollback after one account's failure expires every loaded account
         try:
+            acc = await db.get(EmailAccount, acc_id)
             r = await asyncio.wait_for(sync_account(db, acc), ACCOUNT_SYNC_TIMEOUT)
             await db.commit()
             result["imported"] += r["imported"]
         except Exception as e:
             await db.rollback()
             result["failed"] += 1
-            log.warning("mailbox sync failed for account %s", acc.id, exc_info=True)
+            log.warning("mailbox sync failed for account %s", acc_id, exc_info=True)
             try:  # keep the error visible on the account
-                fresh = await db.get(EmailAccount, acc.id)
+                fresh = await db.get(EmailAccount, acc_id)
                 fresh.sync_error = (str(e) if isinstance(e, MailboxError) else "Sync failed; check the mailbox settings.")[:1000]
                 await db.commit()
             except Exception:

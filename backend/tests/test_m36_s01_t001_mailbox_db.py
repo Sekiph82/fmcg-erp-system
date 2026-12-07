@@ -220,3 +220,27 @@ async def test_mailbox_connect_import_send_disconnect(monkeypatch):
         with pytest.raises(HTTPException) as e:
             await api.send_email(req, db, me)
         assert e.value.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_sync_all_keeps_going_after_one_account_fails(monkeypatch):
+    """A failing mailbox (revoked grant) is recorded on that account and the next mailbox still syncs: the rollback after the
+    failure used to expire the loaded accounts, so logging acc.id raised MissingGreenlet and stopped the whole run."""
+    s = uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        bad, good = (EmailAccount(provider=EmailProvider.SMTP, email_address=f"{k}-{s}@povu-demo.example.com", imap_host="imap.test",
+                                  secret_enc="x") for k in ("bad", "good"))
+        db.add_all([bad, good])
+        await db.commit()
+        bad_id, good_id = bad.id, good.id
+        synced = []
+
+        async def fake_sync(db_, acc):
+            if acc.id == bad_id:
+                raise mbx.MailboxError("The provider refused the stored grant; reconnect the account.")
+            synced.append(acc.id)
+            return {"imported": 1 if acc.id == good_id else 0}
+        monkeypatch.setattr(mbx, "sync_account", fake_sync)
+        r = await mbx.sync_all(db)
+        assert r["failed"] == 1 and good_id in synced and r["imported"] >= 1
+        assert (await db.get(EmailAccount, bad_id)).sync_error.startswith("The provider refused")
