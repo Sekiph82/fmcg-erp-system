@@ -182,6 +182,38 @@ async def load_stock(van_id: UUID, payload: StockLoadRequest, db: AsyncSession =
         return await svc.load_stock(db, v, payload, user_id=user.id)
 
 
+# ── POS pick lists: the van's driver sells without a sales right, so the POS picks from the van, not the sales module ──
+
+@router.get("/vans/{van_id}/pick/product")
+async def pick_product(van_id: UUID, search: Optional[str] = Query(None, max_length=100), limit: int = Query(20, ge=1, le=50),
+                       db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """Products on this van now (what can be sold from it), in the record-picker shape."""
+    from app.models.master import Product
+    from app.models.van_sales import VanStock
+    await _van_for_actor(db, user, van_id)
+    q = (select(Product).join(VanStock, VanStock.item_id == Product.id)
+         .where(VanStock.van_id == van_id, VanStock.quantity > 0).distinct())
+    if search and search.strip():
+        like = f"%{search.strip()}%"
+        q = q.where((Product.name.ilike(like)) | (Product.sku.ilike(like)) | (Product.barcode.ilike(like)))
+    rows = (await db.execute(q.order_by(Product.name).limit(limit))).scalars().all()
+    return [{"id": str(p.id), "label": p.name, "sub": p.sku} for p in rows]
+
+
+@router.get("/vans/{van_id}/pick/customer")
+async def pick_customer(van_id: UUID, search: Optional[str] = Query(None, max_length=100), limit: int = Query(20, ge=1, le=50),
+                        db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """Active customers by name or code (id, name and code only), for a sale from this van."""
+    from app.models.sales import Customer
+    await _van_for_actor(db, user, van_id)
+    q = select(Customer).where(Customer.is_active.is_(True))
+    if search and search.strip():
+        like = f"%{search.strip()}%"
+        q = q.where((Customer.name.ilike(like)) | (Customer.code.ilike(like)))
+    rows = (await db.execute(q.order_by(Customer.name).limit(limit))).scalars().all()
+    return [{"id": str(c.id), "label": c.name, "sub": c.code} for c in rows]
+
+
 # ── Visits ────────────────────────────────────────────────────────────────────
 
 @router.get("/vans/{van_id}/visits", response_model=List[VisitOut])

@@ -69,6 +69,7 @@ PERMS = {
     "field_only": ("field.view",), "sales_view": ("sales.view",),
     "cal1": ("company.view",), "cal2": ("company.view",), "caladm": ("company.edit",),
     "datasync_view": ("sales.view",), "crm_admin": ("crm.view_all",),
+    "bare": (),   # a van driver with no module right at all
 }
 
 
@@ -189,6 +190,50 @@ async def test_van_data_admin_reports_and_ai_are_limited_and_audited():
         assert {x.event_type for x in mine} >= {"VAN_UPDATED", "VAN_CREATED"}
         upd = next(x for x in mine if x.event_type == "VAN_UPDATED")
         assert upd.target_id == str(d.van) and upd.actor_id is not None and upd.details == {"fields": ["notes"], "outcome": "SUCCESS"}
+
+
+@pytest.mark.asyncio
+async def test_van_driver_without_module_rights_sells_from_own_van_only():
+    """Owner 2026-12-07: a van driver uses their own van (stock, sale, payment, day-end) with no sales right; loading,
+    other vans and fleet reports stay closed. The Field app flag van_driver opens the POS screen."""
+    from app.api.v1.endpoints.auth import _work_links
+    from app.main import app
+    from app.models.van_sales import Van, VanStock
+    d = await _setup()
+    async with AsyncSessionLocal() as db:
+        own = Van(van_code=f"VAN3-{d.s}", driver_id=d.U["bare"].id)
+        db.add(own)
+        await db.flush()
+        db.add(VanStock(van_id=own.id, item_id=d.product, quantity=Decimal("5")))
+        await db.commit()
+        own_id = own.id
+        flags = await _work_links(db, d.U["bare"])
+        assert flags["van_driver"] is True and flags["field_app"] is True
+        assert (await _work_links(db, d.U["nobody"]))["van_driver"] is False
+    V = "/api/v1/van-sales"
+    sale = {"customer_id": str(d.cust_id), "txn_type": "SALE", "txn_datetime": "2026-12-07T09:00:00.000Z",
+            "offline_id": f"bare-{d.s}", "lines": [{"item_id": str(d.product), "quantity": "1", "unit_price": "120"}]}
+    async with _Client(app, d.U) as k:
+        c = k.who("bare")
+        assert [v["id"] for v in (await c.get(f"{V}/vans")).json()] == [str(own_id)]
+        assert (await c.get(f"{V}/vans/{own_id}/stock")).status_code == 200
+        # the POS picks from the van: its customers by name/code (no sales list right needed), products on the van only
+        assert (await c.get("/api/v1/sales/customers/", params={"search": d.s})).status_code == 403
+        picked = (await c.get(f"{V}/vans/{own_id}/pick/customer", params={"search": f"C-{d.s}"})).json()
+        assert picked == [{"id": str(d.cust_id), "label": d.cust, "sub": f"C-{d.s}"}]
+        assert [p["sub"] for p in (await c.get(f"{V}/vans/{own_id}/pick/product")).json()] == [f"POVU-DISH-500-{d.s}"]
+        assert (await c.get(f"{V}/vans/{d.van}/pick/customer")).status_code == 403     # someone else's van
+        assert (await c.get(f"{V}/vans/{d.van}/pick/product")).status_code == 403
+        r = await c.post(f"{V}/vans/{own_id}/transactions", json=sale)
+        assert r.status_code == 201, r.text
+        pay = {"method": "MPESA", "amount": "120", "collected_at": "2026-12-07T09:05:00Z", "offline_id": f"bpay-{d.s}"}
+        assert (await c.post(f"{V}/transactions/{r.json()['id']}/payments", json=pay)).status_code == 201
+        assert (await c.post(f"{V}/vans/{own_id}/reconciliations", json={"route_date": "2026-12-07"})).status_code == 201
+        assert (await c.get(f"{V}/vans/{d.van}/stock")).status_code == 403          # someone else's van
+        assert (await c.post(f"{V}/vans/{d.van}/transactions", json={**sale, "offline_id": f"x-{d.s}"})).status_code == 403
+        assert (await c.post(f"{V}/vans/{own_id}/stock/load", json={"lines": []})).status_code == 403   # loading is a supervisor task
+        assert (await c.get(f"{V}/reports/route-performance")).status_code == 403
+        assert (await k.who("nobody").get(f"{V}/vans/{own_id}/stock")).status_code == 403
 
 
 @pytest.mark.asyncio

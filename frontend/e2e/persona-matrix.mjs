@@ -926,8 +926,8 @@ async function fieldAct(page, sid, ctx) {
       const rows0 = await stock(); const before = qty(rows0); if (!(before > 0)) throw new Error("no stock loaded on the van (seed step g34_van_stock)");
       await page.goto(BASE + "/dashboard/van-sales/stock", { waitUntil: "domcontentloaded" }); await settle(page); L("open /dashboard/van-sales/stock");
       await page.locator("main select").first().selectOption(van.id); L("select the van");
-      await page.locator("main tbody tr").first().waitFor({ timeout: 15000 });
-      if (!(await page.locator("main tbody").innerText()).includes(String(Number(rows0[0].quantity)))) throw new Error("the stock table does not show the loaded quantity");
+      const shown = await page.locator("main tbody tr", { hasText: String(Number(rows0[0].quantity)) }).first().waitFor({ timeout: 15000 }).then(() => true, () => false);   // the table fills after the van's stock query answers
+      if (!shown) throw new Error(`the stock table does not show the loaded quantity (${rows0[0].quantity}); table: ${(await page.locator("main").innerText()).slice(0, 300)}`);
       L(`stock table shows the loaded stock (${before} units)`);
       // loading stock is for supervisors and logistics managers: the seller's attempt is refused by the server
       await page.getByRole("button", { name: rxOf("+ Load Stock") }).click(); L("click + Load Stock");

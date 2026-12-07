@@ -1,0 +1,7 @@
+[1/5] PASS             test_m38_s02_field_app_db.py: 1 passed, 96 warnings in 21.18s
+[2/5] PASS             test_m40_s01_t002_technician_jobs_db.py: 1 passed, 1 warning in 9.90s
+[3/5] PASS             test_m40_s02_t001_route_guard_db.py: 2 passed, 76 warnings in 27.94s
+[4/5] PASS             test_m48_s01_t024_field_persona.py: 4 passed, 87 warnings in 23.55s
+[5/5] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 24.79s
+TOTAL files=5 PASS=5
+report: ..\coordination\milestones\M52\gate\evidence_20261207\db_van_driver\db_results_20261207_121037.md

@@ -3,8 +3,14 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { vanSalesApi, RECON_STATUS_COLORS } from "@/lib/van_sales";
 import { tx } from "@/lib/i18n/core";
+import { RequirePermission } from "@/components/PermissionGuard";
 
+// a van's driver sees their own van's stock and closes their day without a sales right; the API limits them to their own van
 export default function ReconciliationPage() {
+  return <RequirePermission permission="sales.view|self.van_driver"><ReconciliationPageScreen /></RequirePermission>;
+}
+
+function ReconciliationPageScreen() {
   const qc = useQueryClient();
   const today = new Date().toISOString().split("T")[0];
   const [selectedVanId, setSelectedVanId] = useState("");

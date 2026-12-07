@@ -32,13 +32,15 @@ export type EntityKind = keyof typeof ENTITY_KINDS;
 
 const rowsOf = (d: unknown): Row[] => (Array.isArray(d) ? d : ((d as { items?: Row[] })?.items ?? [])) as Row[];
 
-export function EntityPicker({ kind, value, onChange, placeholder, required, label, className, params, scan }: {
+export function EntityPicker({ kind, value, onChange, placeholder, required, label, className, params, scan, url }: {
   kind: EntityKind; value: string; onChange: (id: string) => void; placeholder?: string; required?: boolean;
   label?: string; className?: string; params?: Record<string, string>;
   /** show a camera scan button; hardware scanners (code + Enter) work on every picker */
   scan?: boolean;
+  /** a scoped search route in the lookup shape (id, label, sub), e.g. the van's own products at the van POS */
+  url?: string;
 }) {
-  const cfg: Kind = ENTITY_KINDS[kind];
+  const cfg: Kind = url ? { url, label: (r) => s(r.label), sub: (r) => s(r.sub) } : ENTITY_KINDS[kind];
   const [q, setQ] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
   const [open, setOpen] = useState(false);
@@ -58,11 +60,11 @@ export function EntityPicker({ kind, value, onChange, placeholder, required, lab
     if (!open) return;
     const t = setTimeout(() => {
       // module list routes are declared with a trailing slash (no redirect across origins); lookup routes are not
-      apiClient.get(cfg.url.includes("/lookup/") ? cfg.url : `${cfg.url}/`, { params: { search: q || undefined, limit: 20, ...params } })
+      apiClient.get(url || cfg.url.includes("/lookup/") ? cfg.url : `${cfg.url}/`, { params: { search: q || undefined, limit: 20, ...params } })
         .then((r) => setRows(rowsOf(r.data))).catch(() => setRows([]));
     }, 250);
     return () => clearTimeout(t);
-  }, [q, open, cfg.url, params]);
+  }, [q, open, cfg.url, url, params]);
 
   useEffect(() => {
     const close = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };

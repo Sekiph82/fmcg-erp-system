@@ -1,0 +1,31 @@
+{
+ "staff_personas": 44,
+ "external_personas": 49,
+ "screens": 393,
+ "staff_rows": 9285,
+ "external_rows": 2474,
+ "staff_cells": 55710,
+ "external_cells": 14844,
+ "total_cells": 70554,
+ "staff_rows_by_expect": {
+  "ALLOW": 4835,
+  "DENY": 4337,
+  "CHECK": 8,
+  "NOT_APPLICABLE": 105
+ },
+ "external_rows_by_expect": {
+  "ALLOW": 716,
+  "NOT_APPLICABLE": 27,
+  "DENY": 1731
+ },
+ "staff_cells_by_status": {
+  "PENDING": 55080,
+  "NOT_APPLICABLE": 630
+ },
+ "external_cells_by_status": {
+  "PENDING": 14682,
+  "NOT_APPLICABLE": 162
+ },
+ "applicable_cells": 69762
+}
+{'self_screen_without_page_guard': 0, 'nav_gated_page_without_guard': 0, 'unguarded_not_in_route_guard': 0, 'action_guards_without_label_or_testid': 0, 'routeguard_regression_candidates': 0} unmapped features 0 owner_only 0

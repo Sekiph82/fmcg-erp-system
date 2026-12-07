@@ -1,0 +1,2 @@
+applicable 70494; with result 70494; WITHOUT result 0; orphan result keys 0; statuses {"PASS":70317,"ACTION_VISIBLE_ONLY":177}
+closure target: without_result = 0, orphan_result_keys = 0

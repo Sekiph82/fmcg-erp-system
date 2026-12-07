@@ -114,7 +114,7 @@ def work_link_flags(role_perms: set) -> dict:
         approvals = False
         print("can_decide_any failed:", exc, file=sys.stderr)
     return {"field_app": has_perm(role_perms, {}, "field.audit") or has_perm(role_perms, {}, "field.supervise"),
-            "my_hr": False,
+            "my_hr": False, "van_driver": False,
             "my_jobs": has_perm(role_perms, {}, "maintenance.edit"),
             "my_approvals": approvals, "superuser": False}
 
@@ -566,7 +566,7 @@ def _ext():
         ["backend/app/models/field_sales.py:14", "backend/app/api/v1/endpoints/moto_sales.py:62"], staff={"flags": ["field_app"]})
     add("field_van_seller", "Van seller (van stock, van sales)", "field", "field", {"rep", "van", "offline"},
         {"kind": "staff_link", "link": "sales_rep", "vehicle": "VAN"},
-        ["backend/app/models/van_sales.py:98", "backend/app/api/v1/endpoints/van_sales.py:35"], staff={"flags": ["field_app"]})
+        ["backend/app/models/van_sales.py:98", "backend/app/api/v1/endpoints/van_sales.py:35"], staff={"flags": ["field_app", "van_driver"]})
     add("delivery_driver", "Delivery driver (my trip, proof of delivery)", "field", "field", {"driver", "offline"},
         {"kind": "staff_link", "link": "driver_trip"},
         ["backend/app/models/delivery.py:43", "backend/app/api/v1/endpoints/field_app.py:220"], staff={"flags": ["field_app"]})

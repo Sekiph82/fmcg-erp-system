@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { vanSalesApi, readOutbox, writeOutbox, isOffline, setOutboxUser } from "@/lib/van_sales";
 import { useAuth } from "@/context/AuthContext";
+import { RequirePermission } from "@/components/PermissionGuard";
 import { newRef } from "@/lib/field";
 import { VanOutbox } from "@/components/van-sales/VanOutbox";
 import { useSearchParams } from "next/navigation";
@@ -26,7 +27,12 @@ function calcLine(l: PosLine) {
   return { gross, disc, tax, total: taxable + tax };
 }
 
+// a van's driver sells from their own van without a sales right; the API limits them to their own van
 export default function POSPage() {
+  return <RequirePermission permission="sales.view|self.van_driver"><POSScreen /></RequirePermission>;
+}
+
+function POSScreen() {
   const { user: authUser } = useAuth();
   setOutboxUser(authUser?.id);
   const sp = useSearchParams();
@@ -145,7 +151,7 @@ export default function POSPage() {
           {/* Customer */}
           <div>
             <label className="text-xs text-slate-400 mb-1 block">{tx("Customer")}</label>
-            <EntityPicker kind="customer" label={tx("Customer")} value={customerId} onChange={setCustomerId} />
+            <EntityPicker kind="customer" url={selectedVan ? `/api/v1/van-sales/vans/${selectedVan}/pick/customer` : undefined} label={tx("Customer")} value={customerId} onChange={setCustomerId} />
           </div>
 
           {/* Lines */}
@@ -159,7 +165,7 @@ export default function POSPage() {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="text-[10px] text-slate-500">{tx("Product")}</label>
-                    <EntityPicker kind="product" label={tx("Product")} value={l.item_id} onChange={(id) => updateLine(i, "item_id", id)} />
+                    <EntityPicker kind="product" url={selectedVan ? `/api/v1/van-sales/vans/${selectedVan}/pick/product` : undefined} label={tx("Product")} value={l.item_id} onChange={(id) => updateLine(i, "item_id", id)} />
                   </div>
                   <div>
                     <label className="text-[10px] text-slate-500">UOM</label>

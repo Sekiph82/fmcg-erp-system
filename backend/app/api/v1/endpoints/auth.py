@@ -360,7 +360,9 @@ async def _work_links(db: AsyncSession, user) -> dict[str, bool]:
     from app.models.hr import Employee
 
     open_case = [DunningCaseStatus(x) for x in ("OPEN", "ON_HOLD", "DISPUTED", "PROMISE_TO_PAY", "ESCALATED")]  # as field_app.OPEN_CASE
-    field = has_permission(user, "field.audit") or has_permission(user, "field.supervise") or bool((await db.execute(select(
+    from app.models.van_sales import Van
+    van_driver = bool((await db.execute(select(exists().where(Van.driver_id == user.id)))).scalar())
+    field = van_driver or has_permission(user, "field.audit") or has_permission(user, "field.supervise") or bool((await db.execute(select(
         exists().where(SalesRep.user_id == user.id, SalesRep.is_active.is_(True))
         | exists().where(DeliveryTrip.driver_user_id == user.id)
         | exists().where(DunningCase.assigned_collector_id == user.id, DunningCase.case_status.in_(open_case))))).scalar())
@@ -370,5 +372,5 @@ async def _work_links(db: AsyncSession, user) -> dict[str, bool]:
         exists().where(PMWorkOrder.technician_id == user.id)
         | exists().where(BreakdownRecord.assigned_to_id == user.id)))).scalar())   # technicians (M40.S01.T002)
     from app.services.approval_inbox_service import can_decide_any
-    return {"field_app": field, "my_hr": employee, "my_jobs": my_jobs, "my_approvals": can_decide_any(user),
+    return {"field_app": field, "van_driver": van_driver, "my_hr": employee, "my_jobs": my_jobs, "my_approvals": can_decide_any(user),
             "superuser": bool(user.is_superuser)}

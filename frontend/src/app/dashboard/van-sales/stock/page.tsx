@@ -3,10 +3,16 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { vanSalesApi } from "@/lib/van_sales";
 import { tx } from "@/lib/i18n/core";
+import { RequirePermission } from "@/components/PermissionGuard";
 
 interface LoadLine { item_id: string; quantity: number; uom: string; unit_cost: string; }
 
+// a van's driver sees their own van's stock and closes their day without a sales right; the API limits them to their own van
 export default function VanStockPage() {
+  return <RequirePermission permission="sales.view|self.van_driver"><VanStockPageScreen /></RequirePermission>;
+}
+
+function VanStockPageScreen() {
   const qc = useQueryClient();
   const [selectedVanId, setSelectedVanId] = useState("");
   const [loadLines, setLoadLines] = useState<LoadLine[]>([]);
