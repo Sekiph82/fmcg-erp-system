@@ -1,0 +1,29 @@
+== audience tiktok desktop.en
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns 
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns#account-selected 
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-desktop-en-tiktok@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  a11y PASS desktop.en /dashboard/crm/audiences/sync 
+  PASS    audience.tiktok.segment.create_sync_draft.restricted desktop.en - restricted API create answered 403; Create sync button disabled
+  PASS    audience.tiktok.segment.create_sync_draft.marketer desktop.en - status "Sync draft created. Preview it next."
+  PASS    audience.tiktok.segment.preview_members.marketer desktop.en - preview says it would add 6; examples are masked
+  PASS    audience.tiktok.segment.suppression_count.marketer desktop.en - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.tiktok.segment.below_minimum_list_size_refused.marketer desktop.en - eligibility shows the minimum is not met and blocks the sync
+  PASS    audience.tiktok.segment.request_approval.marketer desktop.en - approval is pending
+  PASS    audience.tiktok.segment.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled
+  PASS    audience.tiktok.segment.approve_by_second_person.approver desktop.en - Approved.
+  PASS    audience.tiktok.segment.sync.marketer desktop.en - card after Sync: POVU M52 desktop.enr2 main PROCESSING SIMULATED TikTok · POVU TikTok demo advertiser · in sync 6 Segment: M52 desktop.enr2 
+  PASS    audience.tiktok.segment.poll_status.marketer desktop.en - status "Status read from the platform."
+  PASS    audience.tiktok.segment.platform_lookalike.marketer desktop.en - button disabled=true; reason: Not available: No lookalike is implemented (API UNVERIFIED). Conversions go to Events API /event/track/ (simul
+  PASS    audience.tiktok.conversions.conversion_upload.marketer desktop.en - status "TikTok conversions uploaded (consented, hashed, once per source)."; stored upload rows for tiktok: UPLOADED 2
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer desktop.en - status "Consent withdrawn."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated this ad accou
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer desktop.en - provider call log: 40338 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer desktop.en - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer desktop.en - status "Audience deleted."

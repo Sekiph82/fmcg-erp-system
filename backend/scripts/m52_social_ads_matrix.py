@@ -240,12 +240,13 @@ def merge(cells):
     if not res.exists():
         return 0
     allres = {}
-    def order(f):   # runs restricted to one network (…-<nets>.json) are targeted re-runs: they replace the broad runs, then the newest wins
-        rest = f.stem.split("-")[3:]
-        return (any(x != "ops" for x in rest), json.loads(f.read_text(encoding="utf-8")).get("updated", ""))
-    docs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(res.glob("*.json"), key=order)]
-    for d in docs:    # a later targeted run of the same cell replaces an earlier one
-        allres.update(d.get("cells", {}))
+    for f in res.glob("*.json"):   # the newest result per cell wins: by the cell's own timestamp ("at"), else the file's "updated"
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for k, v in d.get("cells", {}).items():
+            at = v.get("at") or d.get("updated", "")
+            if k not in allres or at >= allres[k][0]:
+                allres[k] = (at, v)
+    allres = {k: v for k, (_, v) in allres.items()}
     for c in cells:
         for e in ENVS:
             r = allres.get(f"{c['id']}|{e}")

@@ -1,0 +1,6 @@
+[1/4] PASS             test_m44_s01_t010_audiences_db.py: 2 passed, 1 warning in 13.98s
+[2/4] PASS             test_m47_s01_t010_platform_depth.py: 11 passed, 89 warnings in 64.94s (0:01:04)
+[3/4] PASS             test_m49_s01_t011_audience_lifecycle.py: 7 passed, 91 warnings in 78.49s (0:01:18)
+[4/4] PASS             test_m52_ads_creative_formats.py: 43 passed in 9.69s
+TOTAL files=4 PASS=4
+report: ..\coordination\milestones\M52\gate\evidence_20261207\social_ads\db\db_results_20261207_112613.md

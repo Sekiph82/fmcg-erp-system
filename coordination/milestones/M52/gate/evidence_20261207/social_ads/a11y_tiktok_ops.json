@@ -1,0 +1,84 @@
+{
+ "updated": "2026-12-07T08:51:38.736Z",
+ "domain": "social",
+ "pages": {
+  "desktop.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "desktop.en /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#channels-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#posts-tiktok": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-failed": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-editing": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#calendar-cancelled": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#capabilities-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  },
+  "mobile.en /dashboard/crm?tab=social#automations-tab": {
+   "status": "PASS",
+   "persona": "marketer",
+   "serious_critical": [],
+   "minor_moderate": []
+  }
+ }
+}

@@ -17,27 +17,27 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 
 ## Totals
 
-3228 cells: BLOCKED 2, NOT_BUILT_DISABLED 14, PASS 1987, PENDING 1225
+3228 cells: BLOCKED 17, FAIL 39, NOT_BUILT_DISABLED 14, PASS 2272, PENDING 886
 
 ## Cells per platform and domain
 
-| Domain | Platform | Rows | Cells | BLOCKED | NOT_BUILT_DISABLED | PASS | PENDING |
-|---|---|---|---|---|---|---|---|
-| ads | google | 34 | 204 | 0 | 0 | 99 | 105 |
-| ads | linkedin | 29 | 174 | 0 | 2 | 94 | 78 |
-| ads | meta | 30 | 180 | 0 | 2 | 94 | 84 |
-| ads | tiktok | 28 | 168 | 0 | 2 | 90 | 76 |
-| audience | google | 15 | 90 | 0 | 0 | 60 | 30 |
-| audience | linkedin | 15 | 90 | 0 | 4 | 56 | 30 |
-| audience | meta | 15 | 90 | 0 | 0 | 60 | 30 |
-| audience | tiktok | 16 | 96 | 0 | 4 | 60 | 32 |
-| social | facebook | 77 | 462 | 0 | 0 | 306 | 156 |
-| social | instagram | 63 | 378 | 0 | 0 | 250 | 128 |
-| social | linkedin | 71 | 426 | 0 | 0 | 248 | 178 |
-| social | tiktok | 51 | 306 | 2 | 0 | 200 | 104 |
-| social | x | 55 | 330 | 0 | 0 | 216 | 114 |
-| social | youtube | 32 | 192 | 0 | 0 | 126 | 66 |
-| studio | marketing_studio | 7 | 42 | 0 | 0 | 28 | 14 |
+| Domain | Platform | Rows | Cells | BLOCKED | FAIL | NOT_BUILT_DISABLED | PASS | PENDING |
+|---|---|---|---|---|---|---|---|---|
+| ads | google | 34 | 204 | 0 | 6 | 0 | 198 | 0 |
+| ads | linkedin | 29 | 174 | 0 | 6 | 2 | 128 | 38 |
+| ads | meta | 30 | 180 | 0 | 4 | 2 | 130 | 44 |
+| ads | tiktok | 28 | 168 | 0 | 6 | 2 | 124 | 36 |
+| audience | google | 15 | 90 | 0 | 0 | 0 | 60 | 30 |
+| audience | linkedin | 15 | 90 | 0 | 0 | 4 | 56 | 30 |
+| audience | meta | 15 | 90 | 0 | 0 | 0 | 60 | 30 |
+| audience | tiktok | 16 | 96 | 0 | 0 | 4 | 60 | 32 |
+| social | facebook | 77 | 462 | 0 | 12 | 0 | 294 | 156 |
+| social | instagram | 63 | 378 | 0 | 0 | 0 | 250 | 128 |
+| social | linkedin | 71 | 426 | 0 | 0 | 0 | 248 | 178 |
+| social | tiktok | 51 | 306 | 6 | 2 | 0 | 194 | 104 |
+| social | x | 55 | 330 | 10 | 2 | 0 | 318 | 0 |
+| social | youtube | 32 | 192 | 1 | 1 | 0 | 124 | 66 |
+| studio | marketing_studio | 7 | 42 | 0 | 0 | 0 | 28 | 14 |
 
 ## Platform x operation (rows; each row has 4 environment cells)
 
@@ -46,54 +46,54 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 
 | Subject | Operation | Persona | Expect | Source | Status (d.en d.tr d.sw m.en m.tr m.sw) |
 |---|---|---|---|---|---|
-| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PENDING PASS PASS PENDING |
-| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PENDING PASS PASS PENDING |
-| campaign | asset_google_youtube_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PENDING PENDING PENDING PENDING PENDING PENDING |
-| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PENDING PASS PASS PENDING |
-| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PENDING PASS PASS PENDING |
-| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | format_demand_gen_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PENDING PASS PENDING PENDING |
-| campaign | format_demand_gen_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=demand_gen_carousel | PASS PASS PENDING PASS PENDING PENDING |
-| campaign | format_demand_gen_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PENDING PASS PENDING PENDING |
-| campaign | format_demand_gen_video_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PENDING PENDING PENDING PENDING PENDING PENDING |
-| campaign | format_demand_gen_video_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=demand_gen_video | PENDING PENDING PENDING PENDING PENDING PENDING |
-| campaign | format_demand_gen_video_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PENDING PENDING PENDING PENDING PENDING PENDING |
-| campaign | format_pmax_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PENDING PENDING PENDING PENDING PENDING PENDING |
-| campaign | format_pmax_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=pmax | PENDING PENDING PENDING PENDING PENDING PENDING |
-| campaign | format_pmax_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PENDING PENDING PENDING PENDING PENDING PENDING |
-| campaign | format_rda_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PENDING PASS PENDING PENDING |
-| campaign | format_rda_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=rda | PASS PASS PENDING PASS PENDING PENDING |
-| campaign | format_rda_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PENDING PASS PENDING PENDING |
-| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PENDING PASS PASS PENDING |
-| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PENDING PASS PASS PENDING |
-| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PENDING PASS PASS PENDING |
-| campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PASS PENDING PASS PENDING PENDING |
-| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS PENDING PASS PASS PENDING |
-| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PENDING PASS PASS PENDING |
-| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PENDING PASS PASS PENDING |
-| campaign | validate_only | marketer | ALLOW | adapter.supports_validate_only | PASS PASS PENDING PASS PASS PENDING |
+| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PASS PASS PASS PASS |
+| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PASS PASS PASS PASS |
+| campaign | asset_google_youtube_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PASS PASS PASS PASS PASS |
+| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PASS PASS PASS PASS |
+| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PASS PASS PASS PASS |
+| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PASS PASS PASS PASS |
+| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PASS PASS PASS PASS |
+| campaign | format_demand_gen_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PASS PASS PASS PASS |
+| campaign | format_demand_gen_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=demand_gen_carousel | PASS PASS PASS PASS PASS PASS |
+| campaign | format_demand_gen_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PASS PASS PASS PASS |
+| campaign | format_demand_gen_video_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PASS PASS PASS PASS |
+| campaign | format_demand_gen_video_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=demand_gen_video | PASS PASS PASS PASS PASS PASS |
+| campaign | format_demand_gen_video_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PASS PASS PASS PASS |
+| campaign | format_pmax_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PASS PASS PASS PASS |
+| campaign | format_pmax_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=pmax | PASS PASS PASS PASS PASS PASS |
+| campaign | format_pmax_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PASS PASS PASS PASS |
+| campaign | format_rda_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PASS PASS PASS PASS PASS |
+| campaign | format_rda_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=rda | PASS PASS PASS PASS PASS PASS |
+| campaign | format_rda_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PASS PASS PASS PASS PASS |
+| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PASS PASS PASS PASS |
+| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PASS PASS PASS PASS |
+| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PASS PASS PASS PASS |
+| campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PASS PASS PASS PASS PASS |
+| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS FAIL PASS PASS FAIL |
+| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PASS PASS PASS PASS PASS |
+| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PASS PASS PASS PASS |
+| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PASS PASS PASS PASS |
+| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS PASS PASS PASS PASS |
+| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PASS PASS PASS PASS |
+| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PASS PASS PASS PASS |
+| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PASS PASS PASS PASS |
+| campaign | validate_only | marketer | ALLOW | adapter.supports_validate_only | PASS FAIL FAIL PASS FAIL FAIL |
 
 ### ads / linkedin
 
 | Subject | Operation | Persona | Expect | Source | Status (d.en d.tr d.sw m.en m.tr m.sw) |
 |---|---|---|---|---|---|
-| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PENDING PASS PASS PENDING |
-| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PENDING PASS PASS PENDING |
+| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PASS PASS PASS PASS |
+| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PASS PASS PASS PASS |
 | campaign | asset_linkedin_post_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PENDING PASS PASS PENDING |
-| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PENDING PASS PASS PENDING |
-| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PENDING PASS PASS PENDING |
+| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PASS PASS PASS PASS |
+| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PASS PASS PASS PASS |
+| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PASS PASS PASS PASS |
+| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PASS PASS PASS PASS |
 | campaign | format_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=carousel | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
@@ -101,33 +101,33 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | format_single_video_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_single_video_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=single_video | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_single_video_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PENDING PASS PASS PENDING |
-| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PENDING PASS PASS PENDING |
-| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PENDING PASS PASS PENDING |
+| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PASS PASS PASS PASS |
+| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PASS PASS PASS PASS |
+| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PASS PASS PASS PASS |
 | campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS PENDING PASS PASS PENDING |
-| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PENDING PASS PASS PENDING |
-| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PENDING PASS PASS PENDING |
+| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS FAIL PASS PASS FAIL |
+| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PASS PASS PASS FAIL FAIL |
+| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PASS PASS PASS PASS |
+| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PASS PASS PASS PASS |
+| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS FAIL PASS PASS FAIL |
+| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PASS PASS PASS PASS |
+| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PASS PASS PASS PASS |
+| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PASS PASS PASS PASS |
 | campaign | write_below_standard_tier | marketer | DISABLED_WITH_REASON (LinkedIn Marketing API write access needs the Standard tier (development tier is read-only) | GET /providers write_tier_ok=false | PASS PASS PENDING PASS PASS PENDING |
 
 ### ads / meta
 
 | Subject | Operation | Persona | Expect | Source | Status (d.en d.tr d.sw m.en m.tr m.sw) |
 |---|---|---|---|---|---|
-| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PENDING PASS PASS PENDING |
-| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PENDING PASS PASS PENDING |
+| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PASS PASS PASS PASS |
+| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PASS PASS PASS PASS |
 | campaign | asset_meta_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PENDING PASS PASS PENDING |
-| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PENDING PASS PASS PENDING |
-| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PENDING PASS PASS PENDING |
+| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PASS PASS PASS PASS |
+| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PASS PASS PASS PASS |
+| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PASS PASS PASS PASS |
+| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PASS PASS PASS PASS |
 | campaign | format_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=carousel | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
@@ -135,53 +135,53 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | format_video_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_video_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=video | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_video_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PENDING PASS PASS PENDING |
-| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PENDING PASS PASS PENDING |
-| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PENDING PASS PASS PENDING |
+| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PASS PASS PASS PASS |
+| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PASS PASS PASS PASS |
+| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PASS PASS PASS PASS |
 | campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS PENDING PASS PASS PENDING |
-| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS PENDING PASS PASS PENDING |
+| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS FAIL PASS PASS FAIL |
+| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PASS PASS PASS FAIL FAIL |
+| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PASS PASS PASS PASS |
+| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PASS PASS PASS PASS |
+| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS PASS PASS PASS PASS |
 | campaign | review_pending_then_final | marketer | ALLOW | POST /campaigns/{rid}/review: pending, then a final state | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | review_rejection_reason_shown | marketer | ALLOW | the provider's rejection reason is shown on the ad node | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PENDING PASS PASS PENDING |
-| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PENDING PASS PASS PENDING |
+| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PASS PASS PASS PASS |
+| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PASS PASS PASS PASS |
+| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PASS PASS PASS PASS |
 
 ### ads / tiktok
 
 | Subject | Operation | Persona | Expect | Source | Status (d.en d.tr d.sw m.en m.tr m.sw) |
 |---|---|---|---|---|---|
-| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PENDING PASS PASS PENDING |
-| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PENDING PASS PASS PENDING |
+| campaign | account_add | marketer | ALLOW | POST /accounts | PASS PASS PASS PASS PASS PASS |
+| campaign | account_controls_and_activation | admin | ALLOW | PUT /accounts/{aid}/controls, POST /accounts/{aid}/activation | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PASS PASS PASS PASS |
+| campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PASS PASS PASS PASS |
 | campaign | asset_tiktok_image_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | asset_tiktok_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PENDING PASS PASS PENDING |
-| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PENDING PASS PASS PENDING |
-| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PENDING PASS PASS PENDING |
+| campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PASS PASS PASS PASS |
+| campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PASS PASS PASS PASS |
+| campaign | edit_budget_new_version | marketer | ALLOW | POST /campaigns/{rid}/budget -> new version needs approval | PASS PASS PASS PASS PASS PASS |
+| campaign | failure_injection_then_retry | marketer | ALLOW | simulator POST /_control faults (rate|auth|perm|unknown|lost|partial) | PASS PASS PASS PASS PASS PASS |
 | campaign | format_carousel_ads_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_ads_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=carousel_ads | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_ads_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_spark_ads_disabled_in_ui | marketer | DISABLED_WITH_REASON (Spark Ads promote an organic TikTok post and need an authorization code that the post's cr) | GET /providers formats[].built=false | NOT_BUILT_DISABLED PENDING PENDING NOT_BUILT_DISABLED PENDING PENDING |
-| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PENDING PASS PASS PENDING |
-| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PENDING PASS PASS PENDING |
-| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PENDING PASS PASS PENDING |
+| campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PASS PASS PASS PASS |
+| campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PASS PASS PASS PASS |
+| campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PASS PASS PASS PASS |
 | campaign | rate_limit_retry_time_shown | marketer | ALLOW | 429: the wait the provider asked for is shown (seconds and clock time) | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS PENDING PASS PASS PENDING |
-| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PENDING PASS PASS PENDING |
-| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS PENDING PASS PASS PENDING |
+| campaign | reconcile | marketer | ALLOW | POST /campaigns/{rid}/reconcile | PASS PASS FAIL PASS PASS FAIL |
+| campaign | reporting_sync_shown | marketer | ALLOW | POST /accounts/{aid}/sync, then the Performance table on /dashboard/cr | PASS PASS FAIL PASS FAIL PASS |
+| campaign | request_resume_approval | marketer | ALLOW | POST /approvals {RESUME} | PASS PASS PASS PASS PASS PASS |
+| campaign | request_submit_approval | marketer | ALLOW | POST /campaigns/{rid}/approvals {SUBMIT} | PASS PASS PASS PASS PASS PASS |
+| campaign | resume | marketer | ALLOW | POST /campaigns/{rid}/resume (needs its own approval) | PASS PASS FAIL PASS PASS FAIL |
 | campaign | review_pending_then_final | marketer | ALLOW | POST /campaigns/{rid}/review: pending, then a final state | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | review_rejection_reason_shown | marketer | ALLOW | the provider's rejection reason is shown on the ad node | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PENDING PASS PASS PENDING |
-| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PENDING PASS PASS PENDING |
-| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PENDING PASS PASS PENDING |
+| campaign | self_approval_refused | marketer | DENY | decide needs marketing.approve and a person other than the requester | PASS PASS PASS PASS PASS PASS |
+| campaign | submit_mutation | marketer | ALLOW | POST /campaigns/{rid}/submit (claim-first ledger, SIMULATED) | PASS PASS PASS PASS PASS PASS |
+| campaign | validate | marketer | ALLOW | POST /campaigns/{rid}/validate | PASS PASS PASS PASS PASS PASS |
 
 ### audience / google
 
@@ -304,13 +304,13 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | (comments) | moderate_read | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS PASS PENDING PASS PASS PENDING |
 | (comments) | moderate_reply | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS PASS PENDING PASS PASS PENDING |
 | (network) | never_live_badge | marketer | ALLOW | badge SIMULATED, never LIVE, in local mode | PASS PASS PENDING PASS PASS PENDING |
-| text | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| link | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| photo | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| photos | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| video | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| reel | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| story_photo | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
+| text | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS FAIL PENDING PASS PASS PENDING |
+| link | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS FAIL PENDING PASS FAIL PENDING |
+| photo | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS FAIL PENDING PASS FAIL PENDING |
+| photos | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS FAIL PENDING PASS FAIL PENDING |
+| video | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS FAIL PENDING PASS FAIL PENDING |
+| reel | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS FAIL PENDING PASS FAIL PENDING |
+| story_photo | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS FAIL PENDING PASS PASS PENDING |
 | story_video | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
 | text | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
 | link | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
@@ -508,7 +508,7 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | photo | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PENDING PASS PASS PENDING |
 | photo_inbox | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PENDING PASS PASS PENDING |
 | photo_inbox | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PENDING PASS PASS PENDING |
-| (network) | creator_options_loaded | marketer | ALLOW | GET /channels/{cid}/tiktok/creator-info | PASS PASS PENDING PASS PASS PENDING |
+| (network) | creator_options_loaded | marketer | ALLOW | GET /channels/{cid}/tiktok/creator-info | PASS BLOCKED PENDING PASS BLOCKED PENDING |
 | (network) | delete_published | marketer | DISABLED_WITH_REASON (TikTok's Content Posting API has no call that deletes a published video: delete it in the ) | POST /posts/{pid}/delete (409 with the official reason) | PASS PENDING PENDING PASS PENDING PENDING |
 | text | disabled_in_ui | marketer | DISABLED_WITH_REASON (TikTok has no text-only endpoint.) | GET /capabilities | PASS PASS PENDING PASS PASS PENDING |
 | link | disabled_in_ui | marketer | DISABLED_WITH_REASON (TikTok has no link-post type.) | GET /capabilities | PASS PASS PENDING PASS PASS PENDING |
@@ -527,12 +527,12 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | video_inbox | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
 | photo | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
 | photo_inbox | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| (network) | privacy_and_consent_required | marketer | ALLOW | PUT /posts/{pid}/tiktok-options (disabled until consent) | PASS PASS PENDING PASS PASS PENDING |
+| (network) | privacy_and_consent_required | marketer | ALLOW | PUT /posts/{pid}/tiktok-options (disabled until consent) | PASS BLOCKED PENDING PASS BLOCKED PENDING |
 | video | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
 | video_inbox | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
 | photo | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
 | photo_inbox | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
-| (network) | retry_after_failure | marketer | ALLOW | POST /posts/{pid}/retry (approved posts only) | PASS PASS PENDING PASS PASS PENDING |
+| (network) | retry_after_failure | marketer | ALLOW | POST /posts/{pid}/retry (approved posts only) | PASS FAIL PENDING PASS FAIL PENDING |
 | video | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
 | video_inbox | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
 | photo | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
@@ -550,61 +550,61 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 
 | Subject | Operation | Persona | Expect | Source | Status (d.en d.tr d.sw m.en m.tr m.sw) |
 |---|---|---|---|---|---|
-| text | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PENDING PASS PASS PENDING |
-| link | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PENDING PASS PASS PENDING |
-| image | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PENDING PASS PASS PENDING |
-| gif | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PENDING PASS PASS PENDING |
-| video | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PENDING PASS PASS PENDING |
-| (network) | cancel | marketer | ALLOW | POST /posts/{pid}/cancel | PASS PASS PENDING PASS PASS PENDING |
-| (network) | channel_add | marketer | ALLOW | POST /channels | PASS PASS PENDING PASS PASS PENDING |
-| text | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PENDING PASS PASS PENDING |
-| text | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PENDING PASS PASS PENDING |
-| link | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PENDING PASS PASS PENDING |
-| link | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PENDING PASS PASS PENDING |
-| image | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PENDING PASS PASS PENDING |
-| image | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PENDING PASS PASS PENDING |
-| gif | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PENDING PASS PASS PENDING |
-| gif | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PENDING PASS PASS PENDING |
-| video | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PENDING PASS PASS PENDING |
-| video | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PENDING PASS PASS PENDING |
-| (network) | delete_published | marketer | ALLOW | POST /posts/{pid}/delete (network DELETE call, then status DELETED) | PASS PENDING PENDING PASS PENDING PENDING |
-| story | disabled_in_ui | marketer | DISABLED_WITH_REASON (X has no Stories product or endpoint.) | GET /capabilities | PASS PASS PENDING PASS PASS PENDING |
-| (network) | double_click_submit_no_duplicate | marketer | ALLOW | claim-first publish: one provider call per post | PASS PASS PENDING PASS PASS PENDING |
-| (network) | edit_after_approval_new_version | marketer | ALLOW | PUT /posts/{pid}: text/media change needs approval again | PASS PASS PENDING PASS PASS PENDING |
-| (network) | failure_injection_failed | marketer | ALLOW | simulator POST /_control next_outcome/faults | PASS PASS PENDING PASS PASS PENDING |
-| (network) | insights_refresh | marketer | ALLOW | POST /posts/{pid}/insights/refresh | PASS PASS PENDING PASS PASS PENDING |
-| (comments) | moderate_delete | marketer | DISABLED_WITH_REASON | POST /inbox/{iid}/moderate|reply | PASS PASS PENDING PASS PASS PENDING |
-| (comments) | moderate_hide | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS PASS PENDING PASS PASS PENDING |
-| (comments) | moderate_read | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS PASS PENDING PASS PASS PENDING |
-| (comments) | moderate_reply | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS PASS PENDING PASS PASS PENDING |
-| (network) | never_live_badge | marketer | ALLOW | badge SIMULATED, never LIVE, in local mode | PASS PASS PENDING PASS PASS PENDING |
-| text | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| link | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| image | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| gif | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| video | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
-| (network) | publish_quota_stated | marketer | ALLOW | GET /capabilities notes: our daily limit and the provider headers / 42 | PASS PENDING PENDING PASS PENDING PENDING |
-| text | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
-| link | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
-| image | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
-| gif | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
-| video | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
-| (network) | retry_after_failure | marketer | ALLOW | POST /posts/{pid}/retry (approved posts only) | PASS PASS PENDING PASS PASS PENDING |
-| text | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
-| link | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
-| image | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
-| gif | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
-| video | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
-| text | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PENDING PASS PASS PENDING |
-| link | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PENDING PASS PASS PENDING |
-| image | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PENDING PASS PASS PENDING |
-| gif | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PENDING PASS PASS PENDING |
-| video | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PENDING PASS PASS PENDING |
-| text | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PENDING PASS PASS PENDING |
-| link | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PENDING PASS PASS PENDING |
-| image | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PENDING PASS PASS PENDING |
-| gif | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PENDING PASS PASS PENDING |
-| video | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PENDING PASS PASS PENDING |
+| text | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
+| link | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
+| image | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
+| gif | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
+| video | approve_by_second_editor | second_editor | ALLOW | POST /posts/{pid}/approve (a second editor) | PASS PASS PASS PASS PASS PASS |
+| (network) | cancel | marketer | ALLOW | POST /posts/{pid}/cancel | PASS PASS PASS PASS PASS PASS |
+| (network) | channel_add | marketer | ALLOW | POST /channels | PASS PASS PASS PASS PASS PASS |
+| text | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
+| text | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
+| link | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
+| link | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
+| image | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
+| image | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
+| gif | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
+| gif | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
+| video | create_draft | marketer | ALLOW | POST /posts (+ PUT /posts/{pid} to edit) | PASS PASS PASS PASS PASS PASS |
+| video | create_draft | restricted | DENY | POST /posts needs marketing.edit (read-only user) | PASS PASS PASS PASS PASS PASS |
+| (network) | delete_published | marketer | ALLOW | POST /posts/{pid}/delete (network DELETE call, then status DELETED) | PASS PASS PASS PASS PASS PASS |
+| story | disabled_in_ui | marketer | DISABLED_WITH_REASON (X has no Stories product or endpoint.) | GET /capabilities | PASS PASS PASS PASS PASS PASS |
+| (network) | double_click_submit_no_duplicate | marketer | ALLOW | claim-first publish: one provider call per post | PASS PASS PASS PASS PASS PASS |
+| (network) | edit_after_approval_new_version | marketer | ALLOW | PUT /posts/{pid}: text/media change needs approval again | PASS PASS PASS PASS PASS PASS |
+| (network) | failure_injection_failed | marketer | ALLOW | simulator POST /_control next_outcome/faults | PASS FAIL PASS PASS FAIL PASS |
+| (network) | insights_refresh | marketer | ALLOW | POST /posts/{pid}/insights/refresh | PASS PASS PASS PASS PASS PASS |
+| (comments) | moderate_delete | marketer | DISABLED_WITH_REASON | POST /inbox/{iid}/moderate|reply | PASS PASS PASS PASS PASS PASS |
+| (comments) | moderate_hide | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS BLOCKED BLOCKED PASS BLOCKED BLOCKED |
+| (comments) | moderate_read | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS PASS PASS PASS PASS PASS |
+| (comments) | moderate_reply | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS BLOCKED BLOCKED PASS BLOCKED BLOCKED |
+| (network) | never_live_badge | marketer | ALLOW | badge SIMULATED, never LIVE, in local mode | PASS PASS PASS PASS PASS PASS |
+| text | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PASS PASS PASS PASS |
+| link | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PASS PASS PASS PASS |
+| image | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PASS PASS PASS PASS |
+| gif | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PASS PASS PASS PASS |
+| video | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PASS PASS PASS PASS |
+| (network) | publish_quota_stated | marketer | ALLOW | GET /capabilities notes: our daily limit and the provider headers / 42 | PASS PASS PASS PASS PASS PASS |
+| text | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
+| link | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
+| image | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
+| gif | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
+| video | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PASS PASS PASS PASS |
+| (network) | retry_after_failure | marketer | ALLOW | POST /posts/{pid}/retry (approved posts only) | PASS BLOCKED PASS PASS BLOCKED PASS |
+| text | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
+| link | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
+| image | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
+| gif | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
+| video | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PASS PASS PASS PASS |
+| text | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |
+| link | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |
+| image | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |
+| gif | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |
+| video | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PASS PASS PASS PASS |
+| text | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PASS PASS PASS PASS |
+| link | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PASS PASS PASS PASS |
+| image | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PASS PASS PASS PASS |
+| gif | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PASS PASS PASS PASS |
+| video | submit | marketer | ALLOW | POST /posts/{pid}/submit (only an approved, unchanged version) | PASS PASS PASS PASS PASS PASS |
 
 ### social / youtube
 
@@ -623,7 +623,7 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | image | disabled_in_ui | marketer | DISABLED_WITH_REASON (Only available through the posts-resource pilot; not generally usable.) | GET /capabilities | PASS PASS PENDING PASS PASS PENDING |
 | story | disabled_in_ui | marketer | DISABLED_WITH_REASON (YouTube has no Stories API.) | GET /capabilities | PASS PASS PENDING PASS PASS PENDING |
 | (network) | double_click_submit_no_duplicate | marketer | ALLOW | claim-first publish: one provider call per post | PASS PASS PENDING PASS PASS PENDING |
-| (network) | edit_after_approval_new_version | marketer | ALLOW | PUT /posts/{pid}: text/media change needs approval again | PASS PASS PENDING PASS PASS PENDING |
+| (network) | edit_after_approval_new_version | marketer | ALLOW | PUT /posts/{pid}: text/media change needs approval again | PASS PASS PENDING PASS FAIL PENDING |
 | (network) | failure_injection_failed | marketer | ALLOW | simulator POST /_control next_outcome/faults | PASS PASS PENDING PASS PASS PENDING |
 | (network) | insights_refresh | marketer | ALLOW | POST /posts/{pid}/insights/refresh | PASS PASS PENDING PASS PASS PENDING |
 | (comments) | moderate_delete | marketer | ALLOW | POST /inbox/{iid}/moderate|reply | PASS PASS PENDING PASS PASS PENDING |
@@ -635,7 +635,7 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | short | poll_confirm | marketer | ALLOW | POST /posts/{pid}/refresh (reads the final provider state) | PASS PASS PENDING PASS PASS PENDING |
 | video | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
 | short | request_approval | marketer | ALLOW | POST /posts/{pid}/request | PASS PASS PENDING PASS PASS PENDING |
-| (network) | retry_after_failure | marketer | ALLOW | POST /posts/{pid}/retry (approved posts only) | PASS PASS PENDING PASS PASS PENDING |
+| (network) | retry_after_failure | marketer | ALLOW | POST /posts/{pid}/retry (approved posts only) | PASS PASS PENDING PASS BLOCKED PENDING |
 | video | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
 | short | schedule | marketer | ALLOW | scheduled_at / native schedule fields on the draft | PASS PASS PENDING PASS PASS PENDING |
 | video | self_approval_refused | marketer | DENY | POST /posts/{pid}/approve: 'A second editor must approve.' | PASS PASS PENDING PASS PASS PENDING |

@@ -1,0 +1,154 @@
+  a11y PASS desktop.en /dashboard/crm?tab=social 
+  a11y PASS desktop.en /dashboard/crm?tab=social#channels-tab 
+  PASS    social.facebook.(network).channel_add.marketer desktop.en 
+== facebook/text (post for moderation) desktop.en
+  PASS    social.facebook.text.create_draft.marketer desktop.en 
+  PASS    social.facebook.text.schedule.marketer desktop.en - scheduled time shown on the card
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-draft 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-pending 
+  PASS    social.facebook.text.request_approval.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-self-approval-refused 
+  PASS    social.facebook.text.self_approval_refused.marketer desktop.en 
+  PASS    social.facebook.text.approve_by_second_editor.second_editor desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-approved 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-submitted 
+  PASS    social.facebook.text.submit.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-published 
+  PASS    social.facebook.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 30 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  a11y PASS desktop.en /dashboard/crm?tab=social#listening-inbox 
+  PASS    social.facebook.(comments).moderate_reply.marketer desktop.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.facebook.(comments).moderate_hide.marketer desktop.en - status "Hidden on the network."
+  PASS    social.facebook.(comments).moderate_delete.marketer desktop.en - status "Deleted on the network."
+  PASS    social.instagram.(network).channel_add.marketer desktop.en 
+== instagram/image (post for moderation) desktop.en
+  PASS    social.instagram.image.create_draft.marketer desktop.en 
+  PASS    social.instagram.image.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.instagram.image.request_approval.marketer desktop.en 
+  PASS    social.instagram.image.self_approval_refused.marketer desktop.en 
+  PASS    social.instagram.image.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.instagram.image.submit.marketer desktop.en 
+  PASS    social.instagram.image.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 31 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.instagram.(comments).moderate_reply.marketer desktop.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.instagram.(comments).moderate_hide.marketer desktop.en - status "Hidden on the network."
+  PASS    social.instagram.(comments).moderate_delete.marketer desktop.en - status "Deleted on the network."
+  PASS    social.linkedin.(network).channel_add.marketer desktop.en 
+== linkedin/text (post for moderation) desktop.en
+  PASS    social.linkedin.text.create_draft.marketer desktop.en 
+  PASS    social.linkedin.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.linkedin.text.request_approval.marketer desktop.en 
+  PASS    social.linkedin.text.self_approval_refused.marketer desktop.en 
+  PASS    social.linkedin.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.linkedin.text.submit.marketer desktop.en 
+  PASS    social.linkedin.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 32 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.linkedin.(comments).moderate_reply.marketer desktop.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.linkedin.(comments).moderate_delete.marketer desktop.en - status "Deleted on the network."
+  PASS    social.x.(network).channel_add.marketer desktop.en 
+== x/text (post for moderation) desktop.en
+  PASS    social.x.text.create_draft.marketer desktop.en 
+  PASS    social.x.text.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer desktop.en 
+  PASS    social.x.text.self_approval_refused.marketer desktop.en 
+  PASS    social.x.text.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.x.text.submit.marketer desktop.en 
+  PASS    social.x.text.poll_confirm.marketer desktop.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 33 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.x.(comments).moderate_reply.marketer desktop.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.x.(comments).moderate_hide.marketer desktop.en - status "Hidden on the network."
+  PASS    social.youtube.(network).channel_add.marketer desktop.en 
+== youtube/video (post for moderation) desktop.en
+  PASS    social.youtube.video.create_draft.marketer desktop.en 
+  PASS    social.youtube.video.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.youtube.video.request_approval.marketer desktop.en 
+  PASS    social.youtube.video.self_approval_refused.marketer desktop.en 
+  PASS    social.youtube.video.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.youtube.video.submit.marketer desktop.en 
+  PASS    social.youtube.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.youtube.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 34 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.youtube.(comments).moderate_reply.marketer desktop.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.youtube.(comments).moderate_hide.marketer desktop.en - status "Hidden on the network."
+  PASS    social.youtube.(comments).moderate_delete.marketer desktop.en - status "Deleted on the network."
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+  a11y PASS mobile.en /dashboard/crm?tab=social#channels-tab 
+  PASS    social.facebook.(network).channel_add.marketer mobile.en 
+== facebook/text (post for moderation) mobile.en
+  PASS    social.facebook.text.create_draft.marketer mobile.en 
+  PASS    social.facebook.text.schedule.marketer mobile.en - scheduled time shown on the card
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-draft 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-pending 
+  PASS    social.facebook.text.request_approval.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-self-approval-refused 
+  PASS    social.facebook.text.self_approval_refused.marketer mobile.en 
+  PASS    social.facebook.text.approve_by_second_editor.second_editor mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-approved 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-submitted 
+  PASS    social.facebook.text.submit.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-published 
+  PASS    social.facebook.text.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 35 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  a11y PASS mobile.en /dashboard/crm?tab=social#listening-inbox 
+  PASS    social.facebook.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.facebook.(comments).moderate_hide.marketer mobile.en - status "Hidden on the network."
+  PASS    social.facebook.(comments).moderate_delete.marketer mobile.en - status "Deleted on the network."
+  PASS    social.instagram.(network).channel_add.marketer mobile.en 
+== instagram/image (post for moderation) mobile.en
+  PASS    social.instagram.image.create_draft.marketer mobile.en 
+  PASS    social.instagram.image.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.instagram.image.request_approval.marketer mobile.en 
+  PASS    social.instagram.image.self_approval_refused.marketer mobile.en 
+  PASS    social.instagram.image.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.instagram.image.submit.marketer mobile.en 
+  PASS    social.instagram.image.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.instagram.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 36 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.instagram.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.instagram.(comments).moderate_hide.marketer mobile.en - status "Hidden on the network."
+  PASS    social.instagram.(comments).moderate_delete.marketer mobile.en - status "Deleted on the network."
+  PASS    social.linkedin.(network).channel_add.marketer mobile.en 
+== linkedin/text (post for moderation) mobile.en
+  PASS    social.linkedin.text.create_draft.marketer mobile.en 
+  PASS    social.linkedin.text.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.linkedin.text.request_approval.marketer mobile.en 
+  PASS    social.linkedin.text.self_approval_refused.marketer mobile.en 
+  PASS    social.linkedin.text.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.linkedin.text.submit.marketer mobile.en 
+  PASS    social.linkedin.text.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 37 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.linkedin.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.linkedin.(comments).moderate_delete.marketer mobile.en - status "Deleted on the network."
+  PASS    social.x.(network).channel_add.marketer mobile.en 
+== x/text (post for moderation) mobile.en
+  PASS    social.x.text.create_draft.marketer mobile.en 
+  PASS    social.x.text.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.en 
+  PASS    social.x.text.self_approval_refused.marketer mobile.en 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.x.text.submit.marketer mobile.en 
+  PASS    social.x.text.poll_confirm.marketer mobile.en - final=PUBLISHED seen=published
+  PASS    social.x.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 38 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.x.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.x.(comments).moderate_hide.marketer mobile.en - status "Hidden on the network."
+  PASS    social.youtube.(network).channel_add.marketer mobile.en 
+== youtube/video (post for moderation) mobile.en
+  PASS    social.youtube.video.create_draft.marketer mobile.en 
+  PASS    social.youtube.video.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.youtube.video.request_approval.marketer mobile.en 
+  PASS    social.youtube.video.self_approval_refused.marketer mobile.en 
+  PASS    social.youtube.video.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.youtube.video.submit.marketer mobile.en 
+  PASS    social.youtube.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.youtube.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 2 of 39 posts; sample: Another post on this channel at 2026-12-16T02:57:00+00:00 (within 30 minutes).
+  PASS    social.youtube.(comments).moderate_reply.marketer mobile.en - reply flow: draft, second-person approval, send; status "Reply sent."
+  PASS    social.youtube.(comments).moderate_hide.marketer mobile.en - status "Hidden on the network."
+  PASS    social.youtube.(comments).moderate_delete.marketer mobile.en - status "Deleted on the network."

@@ -46,8 +46,11 @@ if sys.argv[1] == "sims":
     # TikTok PULL_FROM_URL ownership: the simulator verifies this prefix; the walk serves its clip files from the https-media simulator
     from tests.provider_sim import social_app as _sa, social_m49_app as _sm
     _sa.VERIFIED_PREFIX = _sm.VERIFIED = os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/"
+    from tests.provider_sim.ads_lists_app import create_lists_app
+    _aud = create_audience_sync_app()
+    _aud.mount("/", create_lists_app())   # conversion upload endpoints (Meta CAPI, Google uploadClickConversions, LinkedIn conversionEvents, TikTok event/track) answer under /aud too
     app = create_app()
-    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", create_audience_sync_app()), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app()), ("/pesapal", create_card_app()), ("/flw", create_flutterwave_app())):
+    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", _aud), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app()), ("/pesapal", create_card_app()), ("/flw", create_flutterwave_app())):
         app.mount(prefix, prefixed(prefix, sub))
     uvicorn.run(app, host="127.0.0.1", port=int(SIM.rsplit(":", 1)[1]))
     sys.exit()
@@ -124,7 +127,7 @@ for k, v in vals.items():
         setattr(settings, k, v)
     else:
         settings.__dict__[k] = v
-if phase == "web":
+if phase in ("web", "ads", "audience"):   # several companies (persona seed): a company without stored keys would not inherit the simulator keys
     # With several active companies (the persona seed adds two) a company without stored provider keys never inherits the .env keys
     # (config.py N3), so the simulator keys would be invisible to every persona: give each company's overlay the simulator values.
     from app.services import provider_credentials as _pc

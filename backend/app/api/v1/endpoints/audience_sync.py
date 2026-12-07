@@ -220,7 +220,7 @@ async def suppression_count(db: AsyncSession = Depends(get_db)):
 
 @router.get("/conversions/overview")
 async def conversions(db: AsyncSession = Depends(get_db)):
-    """Conversion uploads per provider (upload itself: POST /api/v1/audiences/conversion-uploads/{provider}; Meta and
-    Google only; consented, hashed, once per source)."""
+    """Conversion uploads per provider (upload itself: POST /api/v1/audiences/conversion-uploads/{provider}; Meta, Google, LinkedIn and TikTok;
+    consented, hashed, once per source)."""
     return {"export_enabled": settings.AUDIENCE_EXPORT_ENABLED, "rows": await sv.conversions_overview(db),
             "providers": {p: ad.CAPS[p]["conversions"] for p in ad.CAPS}}

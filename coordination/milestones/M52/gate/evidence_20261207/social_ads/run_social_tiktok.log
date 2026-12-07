@@ -1,0 +1,166 @@
+  a11y PASS desktop.en /dashboard/crm?tab=social 
+  a11y PASS desktop.en /dashboard/crm?tab=social#channels-tab 
+  PASS    social.tiktok.(network).channel_add.marketer desktop.en 
+== tiktok/video desktop.en
+  PASS    social.tiktok.video.create_draft.marketer desktop.en 
+  PASS    social.tiktok.video.schedule.marketer desktop.en - scheduled time shown on the card
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-draft 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-pending 
+  PASS    social.tiktok.video.request_approval.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-self-approval-refused 
+  PASS    social.tiktok.video.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.video.approve_by_second_editor.second_editor desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-approved 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-submitted 
+  PASS    social.tiktok.video.submit.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-published 
+  PASS    social.tiktok.video.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+== tiktok/video_inbox desktop.en
+  PASS    social.tiktok.video_inbox.create_draft.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.video_inbox.request_approval.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.video_inbox.submit.marketer desktop.en 
+  PASS    social.tiktok.video_inbox.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU tiktok (M52 
+== tiktok/photo desktop.en
+  PASS    social.tiktok.photo.create_draft.marketer desktop.en 
+  PASS    social.tiktok.photo.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.photo.request_approval.marketer desktop.en 
+  PASS    social.tiktok.photo.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.photo.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.photo.submit.marketer desktop.en 
+  PASS    social.tiktok.photo.poll_confirm.marketer desktop.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).delete_published.marketer desktop.en - disabled with reason: "TikTok has no call that deletes a published video: delete it in the TikTok app."
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+== tiktok/photo_inbox desktop.en
+  PASS    social.tiktok.photo_inbox.create_draft.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.schedule.marketer desktop.en - scheduled time shown on the card
+  PASS    social.tiktok.photo_inbox.request_approval.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.self_approval_refused.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.approve_by_second_editor.second_editor desktop.en 
+  PASS    social.tiktok.photo_inbox.submit.marketer desktop.en 
+  PASS    social.tiktok.photo_inbox.poll_confirm.marketer desktop.en - final=PUBLISHED seen=submitted,processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer desktop.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer desktop.en - card showed processing states (submitted, processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU t
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-tiktok 
+== tiktok network-level operations desktop.en
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-failed 
+  PASS    social.tiktok.(network).failure_injection_failed.marketer desktop.en 
+  FAIL    social.tiktok.(network).retry_after_failure.marketer desktop.en - after Retry: POVU tiktok (M52 sim)
+tiktok · photo
+01:12 PM
+processing at the network — not live yet · v1 · approved
+SIMULATED
+#m52-sim
+API
+
+
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-editing 
+  PASS    social.tiktok.(network).edit_after_approval_new_version.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-cancelled 
+  PASS    social.tiktok.(network).cancel.marketer desktop.en 
+  PASS    social.tiktok.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.tiktok.photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).creator_options_loaded.marketer desktop.en 
+  PASS    social.tiktok.(network).privacy_and_consent_required.marketer desktop.en - disabled before choosing privacy+consent: true; enabled after: true
+  a11y PASS desktop.en /dashboard/crm?tab=social#capabilities-tab 
+  a11y PASS desktop.en /dashboard/crm?tab=social#automations-tab 
+  PASS    social.tiktok.text.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.link.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.story.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.(comments).moderate_read.marketer desktop.en - capability table says "read NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_reply.marketer desktop.en - capability table says "reply NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_hide.marketer desktop.en - capability table says "hide NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_delete.marketer desktop.en - capability table says "delete NO" with the official reason
+  PASS    social.tiktok.(network).insights_refresh.marketer desktop.en - the card states the documented reason (no public post id for a private post); nothing estimated
+  PASS    social.tiktok.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.video_inbox.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo_inbox.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  a11y PASS mobile.en /dashboard/crm?tab=social 
+  a11y PASS mobile.en /dashboard/crm?tab=social#channels-tab 
+  PASS    social.tiktok.(network).channel_add.marketer mobile.en 
+== tiktok/video mobile.en
+  PASS    social.tiktok.video.create_draft.marketer mobile.en 
+  PASS    social.tiktok.video.schedule.marketer mobile.en - scheduled time shown on the card
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-draft 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-pending 
+  PASS    social.tiktok.video.request_approval.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-self-approval-refused 
+  PASS    social.tiktok.video.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.video.approve_by_second_editor.second_editor mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-approved 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-submitted 
+  PASS    social.tiktok.video.submit.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-published 
+  PASS    social.tiktok.video.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+== tiktok/video_inbox mobile.en
+  PASS    social.tiktok.video_inbox.create_draft.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.tiktok.video_inbox.request_approval.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.tiktok.video_inbox.submit.marketer mobile.en 
+  PASS    social.tiktok.video_inbox.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU tiktok (M52 
+== tiktok/photo mobile.en
+  PASS    social.tiktok.photo.create_draft.marketer mobile.en 
+  PASS    social.tiktok.photo.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.tiktok.photo.request_approval.marketer mobile.en 
+  PASS    social.tiktok.photo.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.photo.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.tiktok.photo.submit.marketer mobile.en 
+  PASS    social.tiktok.photo.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).delete_published.marketer mobile.en - disabled with reason: "TikTok has no call that deletes a published video: delete it in the TikTok app."
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported PUBLISH_COMPLETE (card: POVU tiktok (M52 si
+== tiktok/photo_inbox mobile.en
+  PASS    social.tiktok.photo_inbox.create_draft.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.schedule.marketer mobile.en - scheduled time shown on the card
+  PASS    social.tiktok.photo_inbox.request_approval.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.self_approval_refused.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.approve_by_second_editor.second_editor mobile.en 
+  PASS    social.tiktok.photo_inbox.submit.marketer mobile.en 
+  PASS    social.tiktok.photo_inbox.poll_confirm.marketer mobile.en - final=PUBLISHED seen=processing,published
+  PASS    social.tiktok.(network).never_live_badge.marketer mobile.en - no LIVE badge; simulated wording present: true
+  PASS    social.tiktok.(network).not_published_until_final_state.marketer mobile.en - card showed processing states (processing, published) and "published" only once the API reported SEND_TO_USER_INBOX (card: POVU tiktok (M52 
+  a11y PASS mobile.en /dashboard/crm?tab=social#posts-tiktok 
+== tiktok network-level operations mobile.en
+  FAIL    social.tiktok.(network).failure_injection_failed.marketer mobile.en - card never showed FAILED: POVU tiktok (M52 sim)
+tiktok · photo
+07:06 PM
+processing at the network — not live yet · v1 · approved
+SIMULATED
+#
+  PASS    social.tiktok.(network).retry_after_failure.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-editing 
+  PASS    social.tiktok.(network).edit_after_approval_new_version.marketer mobile.en 
+  a11y PASS mobile.en /dashboard/crm?tab=social#calendar-cancelled 
+  PASS    social.tiktok.(network).cancel.marketer mobile.en 
+  PASS    social.tiktok.(network).double_click_submit_no_duplicate.marketer mobile.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.tiktok.photo.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).creator_options_loaded.marketer mobile.en 
+  PASS    social.tiktok.(network).privacy_and_consent_required.marketer mobile.en - disabled before choosing privacy+consent: true; enabled after: true
+  a11y PASS mobile.en /dashboard/crm?tab=social#capabilities-tab 
+  a11y PASS mobile.en /dashboard/crm?tab=social#automations-tab 
+  PASS    social.tiktok.text.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.link.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.story.disabled_in_ui.marketer mobile.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.(comments).moderate_read.marketer mobile.en - capability table says "read NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_reply.marketer mobile.en - capability table says "reply NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_hide.marketer mobile.en - capability table says "hide NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_delete.marketer mobile.en - capability table says "delete NO" with the official reason
+  PASS    social.tiktok.(network).insights_refresh.marketer mobile.en - the card states the documented reason (no public post id for a private post); nothing estimated
+  PASS    social.tiktok.video.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.video_inbox.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo_inbox.create_draft.restricted mobile.en - status "Marketing editors only."; posts created by the restricted user: 0

@@ -1,0 +1,30 @@
+  a11y PASS desktop.en /dashboard/crm?tab=social 
+  a11y PASS desktop.en /dashboard/crm?tab=social#channels-tab 
+  PASS    social.tiktok.(network).channel_add.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#posts-tiktok 
+== tiktok network-level operations desktop.en
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-failed 
+  PASS    social.tiktok.(network).failure_injection_failed.marketer desktop.en 
+  PASS    social.tiktok.(network).retry_after_failure.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-editing 
+  PASS    social.tiktok.(network).edit_after_approval_new_version.marketer desktop.en 
+  a11y PASS desktop.en /dashboard/crm?tab=social#calendar-cancelled 
+  PASS    social.tiktok.(network).cancel.marketer desktop.en 
+  PASS    social.tiktok.(network).double_click_submit_no_duplicate.marketer desktop.en - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.tiktok.photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).creator_options_loaded.marketer desktop.en 
+  PASS    social.tiktok.(network).privacy_and_consent_required.marketer desktop.en - disabled before choosing privacy+consent: true; enabled after: true
+  a11y PASS desktop.en /dashboard/crm?tab=social#capabilities-tab 
+  a11y PASS desktop.en /dashboard/crm?tab=social#automations-tab 
+  PASS    social.tiktok.text.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.link.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.story.disabled_in_ui.marketer desktop.en - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.(comments).moderate_read.marketer desktop.en - capability table says "read NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_reply.marketer desktop.en - capability table says "reply NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_hide.marketer desktop.en - capability table says "hide NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_delete.marketer desktop.en - capability table says "delete NO" with the official reason
+  PASS    social.tiktok.(network).insights_refresh.marketer desktop.en - the card states the documented reason (no public post id for a private post); nothing estimated
+  PASS    social.tiktok.video.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.video_inbox.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo_inbox.create_draft.restricted desktop.en - status "Marketing editors only."; posts created by the restricted user: 0

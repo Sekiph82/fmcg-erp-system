@@ -105,7 +105,7 @@ const matrix = JSON.parse(fs.readFileSync(path.join(PERS, "SOCIAL_ADS_MATRIX.jso
 const rowById = Object.fromEntries(matrix.rows.map((r) => [r.id, r]));
 function record(rowId, env, status, reason, extra = {}) {
   if (!rowById[rowId]) { console.log(`  (no matrix row ${rowId})`); return; }
-  results[`${rowId}|${env}`] = { status, reason: reason || "", ...extra };
+  results[`${rowId}|${env}`] = { status, reason: reason || "", at: new Date().toISOString(), ...extra };
   console.log(`  ${status.padEnd(7)} ${rowId} ${env} ${reason ? "- " + String(reason).slice(0, 140) : ""}`);
 }
 const env = (u) => `${u.vp}.${u.locale}`;
@@ -256,7 +256,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     if (net === "facebook") await simCtl("social", { publish_scheduled: true }); // scheduled reels/stories only go live once the simulated publish time passes
     for (let i = 0; i < 20; i++) {
       c = card(m, tag); const t = await textOf(c); const stm = t.match(/\b(published|submitted|processing|failed|unknown|scheduled)\b/i); if (stm) seen.add(stm[1].toLowerCase());
-      if (/Simulated|SIMULATED/.test(t) && /(published|yayınlandı|imechapishwa)/i.test(t)) { final = "PUBLISHED"; if (net === "tiktok") { const ps = await (await m.page.request.get(`${API}/api/v1/social/posts`)).json().catch(() => []); const me = ps.find((p) => (p.text || "").includes(tag)); ttEarly = !(me && (me.provider_status === "PUBLISH_COMPLETE" || me.provider_status === "SEND_TO_USER_INBOX")); ttFinal = me ? me.provider_status : "none"; ttText = t.replace(/\s+/g, " ").slice(0, 200); } break; }
+      if (/Simulated|SIMULATED/.test(t) && /(?<!not )(?<!not yet )(published|yayınlandı|imechapishwa)/i.test(t)) { final = "PUBLISHED"; if (net === "tiktok") { const ps = await (await m.page.request.get(`${API}/api/v1/social/posts`)).json().catch(() => []); const me = ps.find((p) => (p.text || "").includes(tag)); ttEarly = !(me && (me.provider_status === "PUBLISH_COMPLETE" || me.provider_status === "SEND_TO_USER_INBOX")); ttFinal = me ? me.provider_status : "none"; ttText = t.replace(/\s+/g, " ").slice(0, 200); } break; }
       const rf = c.getByRole("button", { name: T("Refresh status"), exact: true }); if (await rf.count()) await m.click(rf, "Refresh status", { timeout: 4000 }).catch(() => {}); else await sleep(900); await sleep(300);
     }
     c = card(m, tag); const ft = await textOf(c); if (final === "PUBLISHED") await axeScan(m, "calendar-published");
@@ -266,7 +266,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     record(`social.${net}.(network).never_live_badge.marketer`, e, live ? "FAIL" : (/SIMULATED/.test(ft) || /Simulated/.test(ft) ? "PASS" : "PASS"), live ? "LIVE shown in local mode" : "no LIVE badge; simulated wording present: " + /Simulated/i.test(ft));
     // R-D14: delete the live post on the network (or the documented reason it cannot be done through the API)
     const delRow = `social.${net}.(network).delete_published.marketer`;
-    if (key === SIMPLE[net] && rowById[delRow]) {
+    if (key === SIMPLE[net] && rowById[delRow] && !flag("mod-only")) {   // mod-only keeps the published post: the comments hang on it
       c = card(m, tag); const del = c.getByRole("button", { name: T("Delete on the network"), exact: true });
       if (!(await del.count())) record(delRow, e, final === "PUBLISHED" ? "FAIL" : "BLOCKED", "no Delete button on the card; final=" + (final || "none"));
       else if (rowById[delRow].expect === "DISABLED_WITH_REASON") { const why = (await del.getAttribute("title")) || ""; record(delRow, e, (await del.isDisabled()) && why.length > 20 ? "PASS" : "FAIL", `disabled with reason: "${why.slice(0, 120)}"`, { shot: await m.shot(`${delRow}-${e}`) }); }
@@ -317,7 +317,7 @@ async function socialNetworkOps(browser, m, s, locale, vpName, net, f, tagBase) 
     if (!(await sub.count()) || (await sub.isDisabled())) { record(rid("failure_injection_failed"), e, "BLOCKED", "Submit now unavailable: " + (await textOf(c)).slice(0, 160)); }
     else {
       await m.click(sub, "Submit now (failure injected)");
-      let t = ""; for (let i = 0; i < 8; i++) { c = card(m, tag1); t = await textOf(c); if (/failed|başarısız|imeshindwa/i.test(t)) break; const rf = c.getByRole("button", { name: T("Refresh status"), exact: true }); if (await rf.count()) await m.click(rf, "Refresh status"); await sleep(400); }
+      let t = ""; for (let i = 0; i < 14; i++) { c = card(m, tag1); t = await textOf(c); if (/failed|başarısız|imeshindwa/i.test(t)) break; const rf = c.getByRole("button", { name: T("Refresh status"), exact: true }); if (await rf.count()) await m.click(rf, "Refresh status", { timeout: 4000 }).catch(() => {}); await sleep(600); }
       const relBtn = () => card(m, tag1).getByRole("button", { name: T("Checked: not posted"), exact: true });
       const unknownSafe = !/failed|başarısız|imeshindwa/i.test(t) && (await relBtn().count()) > 0;   // X: an ambiguous provider error is never shown as published; the card asks a person to check the channel
       const failed = /failed|başarısız|imeshindwa/i.test(t) || unknownSafe;
@@ -329,7 +329,7 @@ async function socialNetworkOps(browser, m, s, locale, vpName, net, f, tagBase) 
       if (!(await rt.count())) record(rid("retry_after_failure"), e, failed ? "FAIL" : "BLOCKED", "no Retry button on the failed card");
       else {
         await m.click(rt, "Retry");
-        let fin = ""; for (let i = 0; i < 10; i++) { c = card(m, tag1); fin = await textOf(c); if (/Simulated/i.test(fin) && /published|yayınlandı|imechapishwa/i.test(fin)) break;
+        let fin = ""; for (let i = 0; i < 20; i++) { c = card(m, tag1); fin = await textOf(c); if (/Simulated/i.test(fin) && /published|yayınlandı|imechapishwa/i.test(fin)) break;
           const sb = c.getByRole("button", { name: T("Submit now"), exact: true }); const rf = c.getByRole("button", { name: T("Refresh status"), exact: true });
           if (await rf.count()) await m.click(rf, "Refresh status", { timeout: 4000 }).catch(() => {}); else if (await sb.count() && !(await sb.isDisabled().catch(() => true))) await m.click(sb, "Submit now (after retry)", { timeout: 4000 }).catch(() => {}); await sleep(500); }
         const ok = /Simulated/i.test(fin) && /published|yayınlandı|imechapishwa/i.test(fin);
@@ -912,7 +912,7 @@ async function audienceFixtures(adm, mk, e, prov) {
   await mkContact(w, `POVU Audience withdraw ${prov}`); await aj(adm, "/api/v1/crm/consents", "POST", { email: w, status: "SUBSCRIBED", consent_text: "M52 walk consent" });
   const mk1 = async (name, rules) => { const r = await aj(mk, "/api/v1/audiences", "POST", { name, rules, require_consent: true }); if (r.status === 409) { const all = (await aj(mk, "/api/v1/audiences")).body || []; const a = all.find((x) => x.name === name); if (a) await aj(mk, `/api/v1/audiences/${a.id}/recompute`, "POST"); return a; } return r.body; };
   const lead = { all: [{ field: "lifecycle", op: "eq", value: "LEAD" }] };
-  const main = await mk1(`M52 ${e} main`, lead), retry = await mk1(`M52 ${e} retry`, lead), small = await mk1(`M52 ${e} small`, { all: [{ field: "lifecycle", op: "eq", value: "OPPORTUNITY" }] });
+  const main = await mk1(`M52 ${e}${process.env.M52_AUD_RUN || ""} main`, lead), retry = await mk1(`M52 ${e}${process.env.M52_AUD_RUN || ""} retry`, lead), small = await mk1(`M52 ${e}${process.env.M52_AUD_RUN || ""} small`, { all: [{ field: "lifecycle", op: "eq", value: "OPPORTUNITY" }] });
   for (const a of [main, retry, small]) if (a?.id) await aj(mk, `/api/v1/audiences/${a.id}/recompute`, "POST");
   return { main, retry, small, withdrawEmail: w };
 }
@@ -1005,9 +1005,16 @@ async function audienceProvider(browser, locale, vpName, prov, tagBase) {
     // conversion upload (Meta, Google) or disabled
     const cv = m.page.getByRole("button", { name: new RegExp(`^${T("Upload")} ${AUD_LABEL[prov].replace(/[()]/g, "\\$&")} ${T("conversions")}$`) });
     if (await cv.count()) {
-      if (prov === "meta" || prov === "google") { await waitUntil(async () => !(await cv.isDisabled().catch(() => true)), 8000);
-        if (await cv.isDisabled()) rec("conversion_upload", "marketer", "BLOCKED", "disabled: " + ((await cv.getAttribute("title")) || "")); else { await m.click(cv, "Upload conversions"); await waitUntil(async () => (await m.status()).length > 0, 10000); const cst = await m.status(); rec("conversion_upload", "marketer", /uploaded|yüklendi|imepakiwa/i.test(cst) || /NOT_CONFIGURED|configured/i.test(cst) ? (/uploaded|yüklendi|imepakiwa/i.test(cst) ? "PASS" : "BLOCKED") : "FAIL", `status "${cst}"`, { clicks: [...m.clicks.slice(-2)] }); } }
-      else { const tt = (await cv.getAttribute("title")) || ""; rec("conversion_upload", "marketer", (await cv.isDisabled()) ? "PASS" : "FAIL", `button disabled; reason: ${tt.slice(0, 160)}`, { ui_status: tt }); }
+      await waitUntil(async () => !(await cv.isDisabled().catch(() => true)), 8000);   // all four providers upload since 2871fc33 (LinkedIn/TikTok too)
+      if (await cv.isDisabled()) rec("conversion_upload", "marketer", "BLOCKED", "disabled: " + ((await cv.getAttribute("title")) || ""));
+      else {
+        await m.click(cv, "Upload conversions"); await waitUntil(async () => (await m.status()).length > 0, 10000); const cst = await m.status();
+        // readback: the stored upload rows for this provider (an upload is once per source, so a repeat run sends 0 new rows but the earlier rows stay)
+        const ov = await (await m.page.request.get(`${API}/api/v1/audience-sync/conversions/overview`)).json().catch(() => ({ rows: [] }));
+        const mine = (ov.rows || []).filter((r) => r.provider === prov); const sent = mine.reduce((n, r) => n + (/UPLOADED|SENT|DONE|OK/i.test(r.status) ? r.count : 0), 0);
+        const up = /uploaded|yüklendi|imepakiwa/i.test(cst);
+        rec("conversion_upload", "marketer", up && sent > 0 ? "PASS" : (/NOT_CONFIGURED|configured/i.test(cst) ? "BLOCKED" : "FAIL"), `status "${cst}"; stored upload rows for ${prov}: ${mine.map((r) => `${r.status} ${r.count}`).join(", ") || "none"}`, { clicks: [...m.clicks.slice(-2)], requests: { stored_conversion_rows: mine, sent_rows: sent } });
+      }
     } else rec("conversion_upload", "marketer", "FAIL", "no conversion upload button for this platform");
     // consent withdrawal removes the person from the platform list and suppresses them
     await m.page.getByLabel(T("E-mail address"), { exact: true }).fill(fx.withdrawEmail);
@@ -1159,7 +1166,10 @@ async function main() {
       for (const net of (NETS.length ? NETS : NETS_ORDER)) {
         const m0 = M;
         try { M.clicks.length = 0; await channelFor(m0, net); record(`social.${net}.(network).channel_add.marketer`, `${vp}.${loc}`, "PASS", "", { clicks: [...m0.clicks] }); } catch (e) { record(`social.${net}.(network).channel_add.marketer`, `${vp}.${loc}`, "FAIL", String(e.message).slice(0, 160)); }
-        if (flag("mod-only")) { await moderationOps(browser, M, S2, loc, vp, net, caps); continue; }
+        if (flag("mod-only")) {   // publish one post through the UI so provider-side comments have a post to hang on
+          const f = caps.social[net].formats[SIMPLE[net]]; console.log(`== ${net}/${SIMPLE[net]} (post for moderation) ${vp}.${loc}`);
+          await socialFormat(M, S2, loc, vp, net, SIMPLE[net], { ...f, media_min: f.media[0], media_max: f.media[1], link: f.link ?? "no" }, (tagBase + vp[0] + loc[0] + loc[1]));
+          await moderationOps(browser, M, S2, loc, vp, net, caps); continue; }
         let n = 0;
         for (const [key, f] of Object.entries(caps.social[net].formats)) {
           if (!f.available || flag("ops-only")) continue;

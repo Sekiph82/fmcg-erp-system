@@ -1,0 +1,21 @@
+{
+ "english_cells": {
+  "PASS": 1066,
+  "NOT_BUILT_DISABLED": 10
+ },
+ "sw_tr_cells": {
+  "PASS": 1206,
+  "PENDING": 886,
+  "FAIL": 39,
+  "BLOCKED": 17,
+  "NOT_BUILT_DISABLED": 4
+ },
+ "all": {
+  "PASS": 2272,
+  "PENDING": 886,
+  "FAIL": 39,
+  "BLOCKED": 17,
+  "NOT_BUILT_DISABLED": 14
+ },
+ "cell_count": 3228
+}
