@@ -451,6 +451,8 @@ async function partnerRow(page, spec, row, ctx) {
       if (tabIdx !== undefined) { const tabs = page.locator("main nav[aria-label] button"); if ((await tabs.count()) > tabIdx) { await tabs.nth(tabIdx).click(); await settle(page); } }
       if (realm === "portal" && (sid === "act:reorder" || sid === "act:pay_mpesa")) {   // both buttons live inside an opened order: open the seeded M-Pesa order first, else absence proves nothing
         const ord = page.locator("button[aria-expanded]", { hasText: "M52-SO-" }).first();
+        await ord.waitFor({ timeout: 15000 }).catch(() => {});   // the orders list loads after the tab opens
+        if (!(await ord.count()) && process.env.M52_DEBUG) console.error("portal orders page:", (await mainText(page)).replace(/\s+/g, " ").slice(0, 400));
         if (!(await ord.count())) return { status: "BLOCKED", why: ["no seeded M52-SO- order in this account's list to open, so the absence of the button proves nothing"], ms: Date.now() - t0 };
         await ord.click(); await settle(page);
       }
@@ -505,6 +507,7 @@ const SEEN = shared.read("_actions_seen.json", {}); // "screen|hint|viewport" ->
 const TOKENS = shared.read("_tokens.json", {});     // public route pattern -> concrete path (written by seed_personas.py)
 const flushShared = () => { shared.write("_ids.json", IDS); shared.write("_actions_seen.json", SEEN); };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const FIXED_TOKENS = { "/book/manage/[token]": "/book/manage/m52-booking-manage-token-0001" };   // seed_personas.py g34_booking_manage (synthetic digest-stored manage token, not a secret)
 const FAKE_ID = "00000000-0000-4000-8000-000000000001";
 
 // ---------------------------------------------------------------- dynamic [id] routes
@@ -669,7 +672,12 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   await openRow(page, r.id, locale);
   const isTid = hint.startsWith("testid:");
   const label = isTid ? hint.slice(7) : tr(locale, hint);
-  const mkLoc = () => (isTid ? page.locator(`[data-testid="${label}"]`) : page.locator("main, [role=dialog], [aria-modal=true]").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }));
+  // a guarded text field (input/textarea/select) is named by its aria-label, not by inner text
+  const mkLoc = () => {
+    if (isTid) return page.locator(`[data-testid="${label}"]`);
+    const scope = page.locator("main, [role=dialog], [aria-modal=true]"); const q = label.replace(/(["\\])/g, "\\$1");
+    return scope.locator("button, [role=button], a, [role=tab], summary").filter({ hasText: label }).or(scope.locator(`input[aria-label="${q}"], textarea[aria-label="${q}"], select[aria-label="${q}"]`));
+  };
   const scan = async () => {
     // a control whose whole text is the label wins over one that only contains it (sw "Usimamizi" is also the start of 50 "Usimamizi wa ..." labels)
     const exact = isTid ? null : page.locator("main, [role=dialog], [aria-modal=true]").locator("button, [role=button], a, [role=tab], summary").filter({ hasText: new RegExp(`^\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`) });
@@ -685,6 +693,7 @@ async function actionRow(page, pid, r, url, locale, vpName) {
   };
   let s = await scan();
   if (r.expect === "ALLOW") {
+    for (let i = 0; i < 6 && !s.visible; i++) { await sleep(2500); s = await scan(); }   // a list the control hangs on may still be loading under load
     if (!s.enabled) { const rv = await revealControl(page, scan, url); if (rv) s = rv; }
     if (!s.enabled && s.visible) {   // a control disabled until its form is filled: fill the empty inputs with synthetic values (nothing is sent: writes are aborted)
       const guard = (route) => (["GET", "HEAD", "OPTIONS"].includes(route.request().method()) ? route.continue() : route.abort());
@@ -705,6 +714,8 @@ async function actionRow(page, pid, r, url, locale, vpName) {
     const notProven = fp ? ` Flow ${fp.flow} is ${fp.status}${fp.reason ? ": " + String(fp.reason).slice(0, 120) : ""}.` : "";
     // a test id on a section, form or text (not a control): the permission shows or hides content, which the scan above has proven
     const tag = isTid ? await s.loc.nth(s.firstEnabled).evaluate((e) => (e.matches("button, a, input, select, textarea, summary, [role=button], [role=tab], [onclick]") ? "" : e.tagName.toLowerCase())).catch(() => "") : "";
+    const field = !isTid ? await s.loc.nth(s.firstEnabled).evaluate((e) => (/^(input|textarea|select)$/i.test(e.tagName) ? e.tagName.toLowerCase() : "")).catch(() => "") : "";
+    if (field) return base("PASS", `guarded <${field}> "${label}" is shown and enabled for this persona; a text field has nothing of its own to click`);
     if (tag) return base("PASS", `guarded <${tag}> is shown to this persona; it is a container or text, not a control, so there is nothing of its own to click`);
     // decided on the English source label, so every locale treats the same control the same way (the Turkish "kaydet" is in "+ Log ..." buttons too)
     if (!isTid && SKIP_RE.test(hint)) return base("ACTION_VISIBLE_ONLY", "visible and enabled; label is destructive/external so it was never clicked here and no scripted flow of this persona proves its effect." + notProven);
@@ -903,7 +914,43 @@ async function fieldAct(page, sid, ctx) {
       const w = await write("click Confirm delivery", () => page.getByRole("button", { name: rxOf("Confirm delivery") }).click(), /\/trip-orders\/.*\/deliver$/);
       await readback("/api/v1/field/trips", ["DELIVERED"]); return out(true, "");
     }
-    if (sid === "act:van_stock") return { status: "BLOCKED", why: ["van load/sell runs on /dashboard/van-sales (stock load, POS sale): its flow is not scripted in this driver"], clicks };
+    if (sid === "act:van_stock") {   // the seller sees the stock a supervisor loaded (seed g34_van_stock), cannot load more herself (supervisor-only), and sells from it at the POS
+      const V = "/api/v1/van-sales";
+      const vr = await page.request.get(API + V + "/vans");
+      if (vr.status() === 403) return { status: "BLOCKED", why: ["owner decision: this link-only seller holds no sales/field/logistics right, so the /van-sales module guard (route_guard.py, asserted by test_m52_s01_t006_authz_db and test_m48_s01_t024_field_persona) answers 403 to GET /van-sales/vans although the Field app links to the van POS. The flow below is scripted and runs once the persona holds a sales right (e.g. staff perms sales.create) or the guard exempts the van driver; stock is already seeded (g34_van_stock)."], clicks };
+      const vans = await vr.json();
+      const van = (Array.isArray(vans) ? vans : []).find((v) => /field_van_seller/.test(v.van_code)) || (Array.isArray(vans) ? vans[0] : null);
+      if (!van) throw new Error(`no van visible to the seller (GET vans answered ${JSON.stringify(vans).slice(0, 160)})`);
+      const stock = async () => { const r = await page.request.get(API + `${V}/vans/${van.id}/stock`); if (r.status() !== 200) throw new Error(`GET stock answered ${r.status()}`); return await r.json(); };
+      const qty = (rows) => rows.reduce((a, x) => a + Number(x.quantity), 0);
+      const rows0 = await stock(); const before = qty(rows0); if (!(before > 0)) throw new Error("no stock loaded on the van (seed step g34_van_stock)");
+      await page.goto(BASE + "/dashboard/van-sales/stock", { waitUntil: "domcontentloaded" }); await settle(page); L("open /dashboard/van-sales/stock");
+      await page.locator("main select").first().selectOption(van.id); L("select the van");
+      await page.locator("main tbody tr").first().waitFor({ timeout: 15000 });
+      if (!(await page.locator("main tbody").innerText()).includes(String(Number(rows0[0].quantity)))) throw new Error("the stock table does not show the loaded quantity");
+      L(`stock table shows the loaded stock (${before} units)`);
+      // loading stock is for supervisors and logistics managers: the seller's attempt is refused by the server
+      await page.getByRole("button", { name: rxOf("+ Load Stock") }).click(); L("click + Load Stock");
+      await page.getByRole("button", { name: rxOf("+ Add Item") }).click();
+      const inputs = page.locator("main input:visible"); await inputs.nth(0).fill(rows0[0].item_id); await inputs.nth(2).fill("1");
+      const lw = page.waitForResponse((r) => /\/stock\/load$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }).catch(() => null);
+      await page.getByRole("button", { name: rxOf("Confirm Load") }).click(); L("click Confirm Load as the seller");
+      const lr = await lw; if (!lr || lr.status() !== 403) throw new Error(`a seller's stock load answered ${lr ? lr.status() : "nothing"}, expected 403`);
+      L("server refused the load with 403 (supervisor only)");
+      if (qty(await stock()) !== before) throw new Error("the refused load changed the van stock");
+      // POS sale
+      await page.goto(BASE + `/dashboard/van-sales/pos?van_id=${van.id}`, { waitUntil: "domcontentloaded" }); await settle(page); L("open the Mobile POS for the van");
+      const pick = async (name, term) => { const cb = page.getByRole("combobox", { name: rxOf(name) }).first(); await cb.click(); await cb.fill(term); await page.locator("[role=option]:not([aria-disabled=true])").first().waitFor({ timeout: 12000 }).catch(() => { throw new Error(`no ${name} found for "${term}"`); }); await page.locator("[role=option]:not([aria-disabled=true])").first().click(); L(`pick the ${name} "${term}"`); };
+      await pick("Customer", "M52-SHOP");
+      await page.getByRole("button", { name: rxOf("+ Add Item") }).click();
+      await pick("Product", "M52-DS-750");
+      const nums = page.locator("main input[type=number]"); await nums.nth(0).fill("1"); await nums.nth(1).fill("280"); L("quantity 1 at price 280");
+      const sale = await write("click Confirm Sale", () => page.getByRole("button", { name: rxOf("Confirm Sale") }).click(), /\/vans\/[^/]+\/transactions$/);
+      const pay = await write("click Collect", () => page.getByRole("button", { name: rxOf("Collect KES {total_amount}") }).click(), /\/transactions\/[^/]+\/payments$/);
+      const after = qty(await stock()); L(`backend readback stock ${before} -> ${after}`);
+      await readback(`${V}/vans/${van.id}/transactions`, [sale.body.txn_no, sale.body.id]);
+      return out(!!sale.body.txn_no && after === before - 1 && pay.status === 201, `sale ${sale.body.txn_no}: stock ${before} -> ${after}, payment ${pay.status}`);
+    }
   } catch (e) { return { status: "FAIL", why: [String(e.message).slice(0, 300)], clicks }; }
   return null;
 }
@@ -998,15 +1045,56 @@ async function fieldRow(page, spec, r, ctx) {
 }
 
 // ---------------------------------------------------------------- public personas
+/** /portal (known web identity) and /kb/members (members-only reader): both need a signed-in portal account. Anonymous: the page asks to sign in and shows no
+ *  member data. Signed in as the seeded shop owner (on the seeded members access list): /portal opens, /kb/members lists and reads the seeded article. */
+async function memberVisit(browser, route, locale, vpName, t0) {
+  const ARTICLE = "M52 POVU shop members guide";
+  const owner = Object.values(extDefs).find((d) => d.key === "portal_customer_owner");
+  if (!owner) return { status: "BLOCKED", why: ["no portal_customer_owner persona to sign in with"], ms: 0 };
+  const fresh = async () => {
+    const c = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
+    await c.addInitScript((l) => { try { localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
+    return c;
+  };
+  const why = []; let status = "PASS";
+  const ca = await fresh(); const pa = await ca.newPage();
+  try {
+    await pa.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(pa);
+    for (let i = 0; i < 25 && !(await pa.locator("input[type=password], a[href='/portal/login']").count()); i++) await sleep(400);
+    const body = await pa.evaluate(() => document.body.innerText || "");
+    if (!(await pa.locator("input[type=password], a[href='/portal/login']").count())) { status = "FAIL"; why.push("anonymous visit shows no sign-in"); }
+    if (body.includes(ARTICLE)) { status = "FAIL"; why.push("anonymous visit shows member data"); }
+  } catch (e) { status = "FAIL"; why.push("anonymous: " + String(e.message).slice(0, 120)); }
+  await ca.close();
+  const cb = await fresh(); const pb = await cb.newPage();
+  try {
+    const lg = await login(pb, { kind: "portal", email: owner.email });
+    if (!lg.ok) { await cb.close(); return { status: "BLOCKED", why: ["portal sign-in failed: " + lg.note], ms: Date.now() - t0 }; }
+    if (route === "/portal") {
+      const res = await checkAllow(pb, "pub", { id: `pub:${route}` }, route, { sweepEnabled: false }, { sweep: false });
+      if (res.status !== "PASS") { status = "FAIL"; why.push(...res.why); }
+      if (/\/portal\/login/.test(pb.url())) { status = "FAIL"; why.push("signed-in shop user was sent to the sign-in page"); }
+    } else {
+      await pb.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 60000 }); await settle(pb);
+      const art = pb.getByRole("button", { name: ARTICLE });
+      await art.waitFor({ timeout: 20000 }).catch(() => {});
+      if (!(await art.count())) { status = "FAIL"; why.push("the member on the access list does not see the members-only article"); }
+      else { await art.click(); await pb.getByRole("heading", { name: ARTICLE }).waitFor({ timeout: 10000 }).catch(() => {}); if (!(await pb.locator("article").count())) { status = "FAIL"; why.push("the member could not open the article"); } }
+    }
+  } catch (e) { status = "FAIL"; why.push("signed in: " + String(e.message).slice(0, 120)); }
+  await cb.close();
+  return { status, why: status === "PASS" ? ["anonymous visit asks to sign in and shows no member data; the signed-in portal account on the access list sees the page"] : why, ms: Date.now() - t0 };
+}
+
 async function publicRow(browser, r, locale, vpName) {
   const m = /\|pub:(.*)$/.exec(r.id); if (!m) return null; const t0 = Date.now();
   let route = m[1].replace(/\s*\(.*\)\s*$/, "");
-  if (r.expect === "ALLOW" && (route === "/portal" || route === "/kb/members")) return { status: "BLOCKED", why: [`${route} needs a signed-in portal session: covered by the portal personas`], ms: 0 };
+  if (r.expect === "ALLOW" && (route === "/portal" || route === "/kb/members")) return await memberVisit(browser, route, locale, vpName, t0);
   const c = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
   await c.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
   const page = await c.newPage(); let res;
   try {
-    if (/\[[^\]]+\]/.test(route)) { const t = TOKENS[route.replace(/\/\[\[?\.\.\.[^\]]+\]\]?/, "")] || TOKENS[route]; if (!t) { await c.close(); return { status: "BLOCKED", why: [`no synthetic token/slug for ${route} (seeded: /kb, /nps, /survey, /forms, /book, /site; not seeded: document/quote links, deal plans, payment links, pack QR codes, business cards, landing pages)`], ms: 0 }; } route = t; }
+    if (/\[[^\]]+\]/.test(route)) { const t = TOKENS[route.replace(/\/\[\[?\.\.\.[^\]]+\]\]?/, "")] || TOKENS[route] || FIXED_TOKENS[route]; if (!t) { await c.close(); return { status: "BLOCKED", why: [`no synthetic token/slug for ${route} (seeded: /kb, /nps, /survey, /forms, /book, /site; not seeded: document/quote links, deal plans, payment links, pack QR codes, business cards, landing pages)`], ms: 0 }; } route = t; }
     if (r.expect === "ALLOW") res = await checkAllow(page, "pub", r, route, { sweepEnabled: false }, { sweep: false });
     else {
       route = route.replace(/<[^>]+>/g, "m52-no-such-token");

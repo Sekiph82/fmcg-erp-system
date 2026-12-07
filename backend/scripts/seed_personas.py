@@ -27,7 +27,7 @@ import os
 import re
 import sys
 import uuid
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from urllib.parse import urlparse
@@ -353,6 +353,8 @@ async def ensure(db: AsyncSession, model, marker: dict, values: dict | None = No
 
 
 _PERSONA_COMPANY = None   # set by fixtures()
+ONLY = {x for x in os.environ.get("M52_SEED_ONLY", "").split(",") if x}
+BOOKING_MANAGE_TOKEN = "m52-booking-manage-token-0001"   # synthetic, not a secret: the driver falls back to the same value
 
 
 async def seed_saml(db: AsyncSession) -> str:
@@ -386,6 +388,8 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     next_year = date(today.year + 1, today.month, 1)
 
     async def step(name, fn):
+        if ONLY and name not in ONLY:   # M52_SEED_ONLY=g34_a,g34_b runs just those steps (no full reseed)
+            return
         try:
             async with db.begin_nested():
                 await fn()
@@ -787,6 +791,50 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         await ensure(db, M["Stock"], {"warehouse_id": fx["warehouse"].id, "product_id": prod.id} if "product_id" in M["Stock"].__table__.columns else {"warehouse_id": fx["warehouse"].id}, {})
         await db.execute(text("UPDATE access_scopes SET can_adjust = true, can_transfer = true WHERE scope_type = 'warehouse' AND scope_id = :w"), {"w": str(fx["warehouse"].id)})
 
+    async def g34_whatsapp():   # inbox rows come from messages: sync() drops an index row whose source is gone, so seed a real inbound WhatsApp message
+        from app.models.whatsapp import WhatsAppConfig, WhatsAppMessage, WAMessageDirection
+        cfg = await ensure(db, WhatsAppConfig, {"display_name": "M52 POVU WhatsApp (synthetic)"}, {"business_phone_no": "+254700000900", "provider": "META", "is_active": True, "is_demo_mode": True})
+        await ensure(db, WhatsAppMessage, {"external_msg_id": "m52-wa-msg-0001"}, {"config_id": cfg.id, "direction": WAMessageDirection.INBOUND, "phone": "+254700000001",
+                     "contact_name": "Mama Njeri", "body": "Habari, please send the POVU price list."})
+
+    async def g34_movement():   # the movement history shows Edit on every row: it needs one row
+        from app.models.inventory import MovementType, StockType, StockMovement
+        prod = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
+        await ensure(db, StockMovement, {"reference_number": "M52-MOV-0001"}, {"movement_type": MovementType.RECEIPT, "stock_type": StockType.PRODUCT, "movement_date": today,
+                     "product_id": prod.id, "destination_warehouse_id": fx["warehouse"].id, "quantity": Decimal("10"), "notes": "POVU lemon dish soap 750 ml opening receipt (synthetic)"})
+
+    async def g34_doc_template():   # the designer lists DRAFT versions of the default document (sales invoice, en) with Approve beside each
+        from app.models.document_template import DocumentTemplate
+        t = await ensure(db, DocumentTemplate, {"company_id": fx["company"].id, "doc_type": "SALES_INVOICE", "locale": "en", "version": 1},
+                         {"status": "DRAFT", "name": "POVU invoice layout (synthetic)", "template_json": {"basePdf": {"width": 210, "height": 297, "padding": [10, 10, 10, 10]}, "schemas": [[]]}})
+        t.status = "DRAFT"
+
+    async def g34_kb_members():   # /kb/members lists the articles a signed-in portal account may read: one members-only article, the shop owner account on its list
+        from app.models.cms import CmsAccessList
+        pa = (await db.execute(select(M["PortalAccount"]).where(M["PortalAccount"].account_code == "M52-portal_customer_owner"))).scalars().first()
+        acl = await ensure(db, CmsAccessList, {"name": "M52 shop members"}, {"account_ids": [str(pa.id)] if pa else [], "account_types": []})
+        await ensure(db, KBArticle, {"slug": "m52-members-guide"}, {"title": "M52 POVU shop members guide", "summary": "Synthetic members-only article", "content_md": "# POVU shop members  Order before 15:00 for next-day delivery.", "status": "PUBLISHED", "is_internal_only": False, "access_level": "all", "access_list_id": acl.id, "tags": ["povu"]})
+
+    async def g34_van_stock():   # a supervisor loads stock on the van seller's van (loading is supervisor-only); the seller then sells it from the POS
+        from app.models.van_sales import Van, VanStock
+        van = (await db.execute(select(Van).where(Van.van_code == "M52-VAN-field_van_seller"))).scalars().first()
+        prod = await ensure(db, M["Product"], {"sku": "M52-DS-750"}, {"name": "POVU lemon dish soap 750 ml", "category": "HOUSEHOLD"})
+        if van is not None:
+            vs = await ensure(db, VanStock, {"van_id": van.id, "item_id": prod.id}, {"quantity": Decimal("500"), "uom": "PCS", "unit_cost": Decimal("180")})
+            if vs.quantity < 100:
+                vs.quantity = Decimal("500")
+
+    async def g34_booking_manage():   # a booking with a known manage token (stored as a digest, like the public booking flow does)
+        from app.models.meetings import Booking, MeetingRecord
+        from app.services.booking_service import digest
+        pg = await ensure(db, M["BookingPage"], {"slug": "m52-povu-demo"}, {})
+        when = datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(days=3)
+        m = await ensure(db, MeetingRecord, {"title": "POVU distributor intro call - M52 Test Distributor"}, {"platform": "other", "host_id": admin.id if admin else None, "scheduled_at": when, "duration_minutes": 30,
+                         "status": "SCHEDULED", "time_zone": "Africa/Nairobi", "attendees": [{"name": "M52 Test Distributor", "email": "book-m52@example.com"}]})
+        await ensure(db, Booking, {"manage_token_hash": digest(BOOKING_MANAGE_TOKEN)}, {"page_id": pg.id, "meeting_id": m.id, "host_id": admin.id if admin else None,
+                     "visitor_name": "M52 Test Distributor", "visitor_email": "book-m52@example.com"})
+        tokens["/book/manage/[token]"] = f"/book/manage/{BOOKING_MANAGE_TOKEN}"
+
     tokens["company:a"], tokens["company:b"] = str(fx["company"].id), str(fx["company_b"].id)
     for name, fn in (("povu_products", povu_products), ("trip_stops", trip_stops), ("partner_orders", partner_orders), ("video_message", video_message), ("esign_ready_quote", esign_ready_quote),
                      ("quote_link", quote_link), ("deal_plan", deal_plan), ("landing_page", landing_page), ("business_card", business_card),
@@ -795,7 +843,8 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     for name, fn in (("bom", bom), ("documents", documents), ("npd", npd), ("payroll_run", payroll), ("marketing_records", marketing), ("recipe", recipe),
                      ("lead_form", lead_form), ("leave_type", leave_type), ("booking_page", booking), ("cms_site_page", cms), ("survey_token", survey), ("signed_media", media),
                      ("g31_bom", g31_bom), ("g31_recipe_draft", g31_recipe_draft), ("g31_npd", g31_npd), ("g31_states", g31_states), ("g31_quality", g31_quality),
-                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign), ("g33_audit_supplier", g33_audit_supplier)):
+                     ("g31_maintenance", g31_maintenance), ("g31_finance", g31_finance), ("g31_logistics_crm", g31_logistics_crm), ("g31_stock", g31_stock), ("g31_imports", g31_imports), ("g32_esign", g32_esign), ("g33_audit_supplier", g33_audit_supplier),
+                     ("g34_whatsapp", g34_whatsapp), ("g34_movement", g34_movement), ("g34_doc_template", g34_doc_template), ("g34_kb_members", g34_kb_members), ("g34_booking_manage", g34_booking_manage), ("g34_van_stock", g34_van_stock)):
         await step(name, fn)
     return ids, tokens, report
 
@@ -804,6 +853,15 @@ async def main():
     engine = create_async_engine(DB_URL)
     Session = async_sessionmaker(engine, expire_on_commit=False)
     out = {"staff": 0, "external_login": 0, "external_walkthrough": 0, "twofa": 0, "twofa_missing_seed": 0}
+    if ONLY:   # M52_SEED_ONLY: run just the named fixture steps against the existing seed; no users, no token/id files
+        async with Session() as db:
+            fx = await fixtures(db)
+            _, tk, report = await seed_data_fixtures(db, fx, {"owner": await one(db, User, username="m52_owner")})
+            await db.commit()
+        for k, v in report.items():
+            print(f"fixture {k}: {v}")
+        await engine.dispose()
+        return
     async with Session() as db:
         n_roles = (await db.execute(select(func.count()).select_from(Role).where(Role.name == "owner"))).scalar_one()
         if n_roles == 0:

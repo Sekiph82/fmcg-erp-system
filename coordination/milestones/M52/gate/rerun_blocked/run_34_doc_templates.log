@@ -1,0 +1,14 @@
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":3,"PASS":2,"BLOCKED":1}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.admin","locale":"sw","vpName":"desktop","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.owner","locale":"tr","vpName":"mobile","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.admin","locale":"en","vpName":"desktop","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.admin","locale":"en","vpName":"mobile","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.admin","locale":"sw","vpName":"mobile","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.admin","locale":"tr","vpName":"desktop","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+{"pid":"S.admin","locale":"tr","vpName":"mobile","ran":3,"PASS":2,"ACTION_VISIBLE_ONLY":1}
+TOTAL {"PASS":24,"ACTION_VISIBLE_ONLY":11,"BLOCKED":1}
+matrix.json updated

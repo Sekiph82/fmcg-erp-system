@@ -1,0 +1,20 @@
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.owner","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.coo","locale":"en","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.coo","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.coo","locale":"sw","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.coo","locale":"sw","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.coo","locale":"tr","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.coo","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.warehouse_operator","locale":"en","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.warehouse_operator","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.warehouse_operator","locale":"sw","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.warehouse_operator","locale":"sw","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"S.warehouse_operator","locale":"tr","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"S.warehouse_operator","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+TOTAL {"PASS":36}
+matrix.json updated
