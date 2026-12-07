@@ -260,7 +260,7 @@ export default function InvoiceDetailPage() {
         <div className="px-6 py-4 border-b">
           <h2 className="font-semibold text-gray-900">{tx("Invoice Lines")}</h2>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} aria-label={tx("Invoice Lines")}>
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
@@ -449,7 +449,7 @@ export default function InvoiceDetailPage() {
                   {etims.request_payload && (
                     <details className="mt-1">
                       <summary className="cursor-pointer text-gray-400 select-none">{tx("Request payload")}</summary>
-                      <pre className="mt-1 bg-gray-50 rounded p-2 overflow-x-auto">
+                      <pre className="mt-1 bg-gray-50 rounded p-2 overflow-x-auto" tabIndex={0}>
                         {JSON.stringify(etims.request_payload, null, 2)}
                       </pre>
                     </details>
@@ -457,7 +457,7 @@ export default function InvoiceDetailPage() {
                   {etims.response_payload && (
                     <details className="mt-1">
                       <summary className="cursor-pointer text-gray-400 select-none">{tx("Response payload")}</summary>
-                      <pre className="mt-1 bg-gray-50 rounded p-2 overflow-x-auto">
+                      <pre className="mt-1 bg-gray-50 rounded p-2 overflow-x-auto" tabIndex={0}>
                         {JSON.stringify(etims.response_payload, null, 2)}
                       </pre>
                     </details>

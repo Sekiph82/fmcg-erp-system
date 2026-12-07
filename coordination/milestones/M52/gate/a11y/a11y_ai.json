@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-05T19:35:35.123Z",
+ "updated": "2026-12-07T11:36:25.811Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -559,11 +559,6 @@
     "3. press Tab",
     "4. press Enter"
    ]
-  },
-  "AI-6|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API.",
-   "flow": "Receipt OCR on a local fixture"
   }
  }
 }

@@ -136,7 +136,7 @@ function Editor({ id, site, pages, acls, tables, reload, say }: { id: string; si
             <p className="text-gray-500">{tx("Search Console:")} {audit.search_console.status.replace("_", " ").toLowerCase()} — {audit.search_console.detail}</p></div>}
         </Panel>
         <Panel title={tx("Answer-engine readiness (AEO)")}>
-          <button className="border rounded px-2 py-1 text-xs" onClick={() => apiClient.get(`/api/v1/cms/pages/${id}/aeo-audit`).then((r) => setAeo(r.data)).catch((e) => say(err(e)))}>{tx("Run AEO check")}</button>
+          <button className="border rounded px-2 py-1 text-xs" onClick={() => apiClient.post(`/api/v1/cms/pages/${id}/aeo-audit`).then((r) => setAeo(r.data)).catch((e) => say(err(e)))}>{tx("Run AEO check")}</button>
           {aeo && <div className="text-xs space-y-1"><p>{aeo.ready}/{aeo.total} {tx("checks met")}</p>
             <ul>{aeo.checks.map((c: any) => <li key={c.code}>{c.ok ? "✓" : "✗"} {c.message}</li>)}</ul>
             <p className="text-gray-500">{tx("Visibility in answer engines:")} {aeo.visibility.status.replace("_", " ").toLowerCase()} — {aeo.visibility.detail}</p></div>}

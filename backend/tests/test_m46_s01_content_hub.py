@@ -239,6 +239,16 @@ async def test_cms_staging_approval_publish_rollback_seo():
         assert "/missing" in str(audit["findings"]) and "/company/team" not in str([f for f in audit["findings"] if f["code"] == "broken_link"])
         aeo = (await ca.get(f"/api/v1/cms/pages/{post['id']}/aeo-audit")).json()
         assert aeo["visibility"]["status"] == "NOT_AVAILABLE" and {c["code"]: c["ok"] for c in aeo["checks"]}["faq_schema"]
+        # the audit is stored and read back; once a measured run of this language exists the visibility is MEASURED (never estimated before)
+        assert (await ca.post(f"/api/v1/cms/pages/{post['id']}/aeo-audit")).json()["ready"] == aeo["ready"]
+        lat = (await ca.get(f"/api/v1/cms/pages/{post['id']}/aeo-audit/latest")).json()
+        assert lat["result"]["ready"] == aeo["ready"] and lat["result"]["visibility"]["status"] == "NOT_AVAILABLE" and lat["audited_at"]
+        sset = (await ca.post("/api/v1/seo-pro/aeo/sets", json={"name": "T46 set", "locale": "en", "prompts": ["Which POVU product cleans best?"], "brand_terms": ["POVU"],
+                                                                 "provider": "simulator", "samples_per_prompt": 2, "consent_confirmed": True})).json()
+        assert (await ca.post(f"/api/v1/seo-pro/aeo/sets/{sset['id']}/run")).status_code == 201
+        vis = (await ca.post(f"/api/v1/cms/pages/{post['id']}/aeo-audit")).json()["visibility"]
+        assert vis["status"] == "MEASURED" and vis["source"] == "SIMULATED" and vis["samples"] == 2
+        assert (await ca.get(f"/api/v1/cms/pages/{post['id']}/aeo-audit/latest")).json()["result"]["visibility"]["run_id"] == vis["run_id"]
         await ca.post(f"/api/v1/cms/pages/{post['id']}/submit")
         await _publish(cb, post["id"])
         bl = (await pub.get(f"/api/v1/public/cms/site/{key}/blog")).json()

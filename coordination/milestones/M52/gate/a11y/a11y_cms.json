@@ -1,6 +1,6 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-05T19:35:35.134Z",
+ "updated": "2026-12-07T11:36:25.814Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
@@ -23,7 +23,7 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "AEO audit of a page returns JSON-LD checks",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
    "url": "/dashboard/marketing/website",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
@@ -32,8 +32,46 @@
     "a11y": "shots/CMS-2/desktop-en-a11y.jpg"
    },
    "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. API POST /api/v1/seo-pro/aeo/sets -> id 4eb3f69e-6637-4dce-8e85-28ce4c54e6a8",
+    "3. API POST /api/v1/seo-pro/aeo/sets/4eb3f69e-6637-4dce-8e85-28ce4c54e6a8/run -> 201 contains \"\"status\":\"DONE\"\"",
+    "4. open /dashboard/marketing/website",
+    "5. open row \"POVU\""
+   ]
+  },
+  "VS-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. open row \"POVU\""
+    "2. fill \"New page title\" = M52 6tope3j refill stations"
+   ]
+  },
+  "BL-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 6tt61j7 refill tips",
+    "3. select \"Page kind\" = Blog post"
    ]
   },
   "CMS-1|desktop.sw": {
@@ -57,7 +95,7 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "AEO audit of a page returns JSON-LD checks",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
    "url": "/dashboard/marketing/website",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
@@ -66,8 +104,46 @@
     "a11y": "shots/CMS-2/desktop-sw-a11y.jpg"
    },
    "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. API POST /api/v1/seo-pro/aeo/sets -> id 468f0341-ea38-4d1d-934b-e5aad5468fa4",
+    "3. API POST /api/v1/seo-pro/aeo/sets/468f0341-ea38-4d1d-934b-e5aad5468fa4/run -> 201 contains \"\"status\":\"DONE\"\"",
+    "4. open /dashboard/marketing/website",
+    "5. open row \"POVU\""
+   ]
+  },
+  "VS-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. open row \"POVU\""
+    "2. fill \"New page title\" = M52 6uj91m0 refill stations"
+   ]
+  },
+  "BL-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 6unzbjf refill tips",
+    "3. select \"Page kind\" = Chapisho la blogu"
    ]
   },
   "CMS-1|desktop.tr": {
@@ -91,7 +167,7 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "AEO audit of a page returns JSON-LD checks",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
    "url": "/dashboard/marketing/website",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
@@ -100,8 +176,46 @@
     "a11y": "shots/CMS-2/desktop-tr-a11y.jpg"
    },
    "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. API POST /api/v1/seo-pro/aeo/sets -> id c8a91196-d9f6-48a8-8d4a-e9669d64b67b",
+    "3. API POST /api/v1/seo-pro/aeo/sets/c8a91196-d9f6-48a8-8d4a-e9669d64b67b/run -> 201 contains \"\"status\":\"DONE\"\"",
+    "4. open /dashboard/marketing/website",
+    "5. open row \"POVU\""
+   ]
+  },
+  "VS-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. open row \"POVU\""
+    "2. fill \"New page title\" = M52 6vd924l refill stations"
+   ]
+  },
+  "BL-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 6viffhd refill tips",
+    "3. select \"Page kind\" = Blog yazısı"
    ]
   },
   "CMS-1|mobile.en": {
@@ -125,7 +239,7 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "AEO audit of a page returns JSON-LD checks",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
    "url": "/dashboard/marketing/website",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
@@ -134,8 +248,46 @@
     "a11y": "shots/CMS-2/mobile-en-a11y.jpg"
    },
    "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. API POST /api/v1/seo-pro/aeo/sets -> id 12719c12-b410-4141-9937-ac40d58c619d",
+    "3. API POST /api/v1/seo-pro/aeo/sets/12719c12-b410-4141-9937-ac40d58c619d/run -> 201 contains \"\"status\":\"DONE\"\"",
+    "4. open /dashboard/marketing/website",
+    "5. open row \"POVU\""
+   ]
+  },
+  "VS-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. open row \"POVU\""
+    "2. fill \"New page title\" = M52 6w5s0qa refill stations"
+   ]
+  },
+  "BL-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 6wa4v7j refill tips",
+    "3. select \"Page kind\" = Blog post"
    ]
   },
   "CMS-1|mobile.sw": {
@@ -159,7 +311,7 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "AEO audit of a page returns JSON-LD checks",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
    "url": "/dashboard/marketing/website",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
@@ -168,8 +320,46 @@
     "a11y": "shots/CMS-2/mobile-sw-a11y.jpg"
    },
    "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. API POST /api/v1/seo-pro/aeo/sets -> id 7b92631a-4681-438b-8582-ead6b069567c",
+    "3. API POST /api/v1/seo-pro/aeo/sets/7b92631a-4681-438b-8582-ead6b069567c/run -> 201 contains \"\"status\":\"DONE\"\"",
+    "4. open /dashboard/marketing/website",
+    "5. open row \"POVU\""
+   ]
+  },
+  "VS-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. open row \"POVU\""
+    "2. fill \"New page title\" = M52 6wz4gl9 refill stations"
+   ]
+  },
+  "BL-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 6x3r3zs refill tips",
+    "3. select \"Page kind\" = Chapisho la blogu"
    ]
   },
   "CMS-1|mobile.tr": {
@@ -193,7 +383,7 @@
    "status": "PASS",
    "reason": "",
    "persona": "owner",
-   "flow": "AEO audit of a page returns JSON-LD checks",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
    "url": "/dashboard/marketing/website",
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
@@ -202,8 +392,46 @@
     "a11y": "shots/CMS-2/mobile-tr-a11y.jpg"
    },
    "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. API POST /api/v1/seo-pro/aeo/sets -> id 60667003-a897-4b24-b04d-2fddbae7b1d0",
+    "3. API POST /api/v1/seo-pro/aeo/sets/60667003-a897-4b24-b04d-2fddbae7b1d0/run -> 201 contains \"\"status\":\"DONE\"\"",
+    "4. open /dashboard/marketing/website",
+    "5. open row \"POVU\""
+   ]
+  },
+  "VS-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. open row \"POVU\""
+    "2. fill \"New page title\" = M52 6xsyaud refill stations"
+   ]
+  },
+  "BL-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 6xxhulq refill tips",
+    "3. select \"Page kind\" = Blog yazısı"
    ]
   }
  }

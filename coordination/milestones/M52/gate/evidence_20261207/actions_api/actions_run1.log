@@ -1,0 +1,19 @@
+{"flow":"COM-1|desktop.en","status":"PASS","reason":""}
+{"flow":"WA-1|desktop.en","status":"PASS","reason":""}
+{"flow":"DI-4|desktop.en","status":"PASS","reason":""}
+{"flow":"COM-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"WA-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"DI-4|desktop.sw","status":"PASS","reason":""}
+{"flow":"COM-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"WA-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"DI-4|desktop.tr","status":"PASS","reason":""}
+{"flow":"COM-1|mobile.en","status":"PASS","reason":""}
+{"flow":"WA-1|mobile.en","status":"PASS","reason":""}
+{"flow":"DI-4|mobile.en","status":"PASS","reason":""}
+{"flow":"COM-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"WA-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"DI-4|mobile.sw","status":"PASS","reason":""}
+{"flow":"COM-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"WA-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"DI-4|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":916,"FAIL":3,"BLOCKED":6}

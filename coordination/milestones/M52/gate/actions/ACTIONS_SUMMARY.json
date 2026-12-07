@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-06T00:43:51.692Z",
+ "at": "2026-12-07T11:28:34.733Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 918,
+  "PASS": 924,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -54,6 +54,7 @@
   "AI-2",
   "AI-3",
   "AB-1@cto",
+  "AB-2@cto",
   "AI-4",
   "AI-4b@owner",
   "AI-5",
@@ -230,8 +231,8 @@
   },
   "audience": {
    "desktop.en": {
-    "PASS": 122,
-    "FAIL": 0,
+    "PASS": 136,
+    "FAIL": 2,
     "BLOCKED": 0
    },
    "mobile.en": {
@@ -252,24 +253,34 @@
   },
   "social": {
    "desktop.en": {
-    "PASS": 1160,
-    "FAIL": 29,
-    "BLOCKED": 38
+    "PASS": 1336,
+    "FAIL": 30,
+    "BLOCKED": 51
    },
    "mobile.en": {
-    "PASS": 1368,
-    "FAIL": 26,
-    "BLOCKED": 49
+    "PASS": 1538,
+    "FAIL": 27,
+    "BLOCKED": 64
+   },
+   "desktop.sw": {
+    "PASS": 96,
+    "FAIL": 5,
+    "BLOCKED": 4
    },
    "desktop.tr": {
-    "PASS": 722,
-    "FAIL": 25,
-    "BLOCKED": 18
-   },
-   "mobile.tr": {
-    "PASS": 722,
+    "PASS": 770,
     "FAIL": 25,
     "BLOCKED": 20
+   },
+   "mobile.sw": {
+    "PASS": 96,
+    "FAIL": 5,
+    "BLOCKED": 4
+   },
+   "mobile.tr": {
+    "PASS": 770,
+    "FAIL": 25,
+    "BLOCKED": 22
    }
   },
   "studio": {

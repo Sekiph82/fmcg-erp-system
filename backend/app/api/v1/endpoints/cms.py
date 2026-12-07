@@ -384,6 +384,32 @@ async def aeo_audit(page_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
         _fail(e)
 
 
+@router.post("/pages/{page_id}/aeo-audit")
+async def aeo_audit_store(page_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """Run the AEO audit and keep the result in the audit trail (read it back with GET .../aeo-audit/latest)."""
+    if not (user.is_superuser or has_any_permission(user, ("marketing.edit",))):
+        raise HTTPException(403, "Marketing edit permission is required.")
+    p = await _get(db, CmsPage, page_id)
+    try:
+        res = await cms.aeo_audit(db, p)
+    except cms.CmsError as e:
+        _fail(e)
+    cms.audit(db, user, "cms.page.aeo_audited", "cms_page", p.id, res)
+    await db.commit()
+    return res
+
+
+@router.get("/pages/{page_id}/aeo-audit/latest")
+async def aeo_audit_latest(page_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    from app.models.audit_log import AuditLog
+    p = await _get(db, CmsPage, page_id)
+    row = (await db.execute(select(AuditLog).where(AuditLog.event_type == "cms.page.aeo_audited", AuditLog.target_id == str(p.id))
+                            .order_by(AuditLog.created_at.desc()).limit(1))).scalar_one_or_none()
+    if row is None:
+        raise HTTPException(404, "No stored AEO audit for this page")
+    return {"page_id": str(p.id), "audited_at": row.created_at.isoformat(), "audited_by": row.actor_name or row.actor_email, "result": row.details}
+
+
 class TranslateIn(BaseModel):
     locale: str
     ai: bool = False                            # machine-translate with a content-studio brand profile's AI budget

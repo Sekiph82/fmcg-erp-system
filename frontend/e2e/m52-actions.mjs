@@ -388,6 +388,7 @@ class Run {
         if (!el) throw new Error(`no enabled "${this.x(b)}" button inside ${a}`);
         await this.doClick(el, this.x(b), c || {}); return;
       }
+      case "keepUrlId": { const m = String(this.last?.url || "").match(/\/([0-9a-f]{8}-[0-9a-f-]{27})(?:\/|$|\?)/i); if (!m) throw new Error(`keepUrlId: no id in ${this.last?.url}`); this.kept[a] = m[1]; this.L(`kept ${a} from ${this.last.url}`); return; }   // the id in the last request's URL
       case "keep": { const id = this.last?.body?.id ?? this.last?.body?.customer_id ?? this.last?.body?.root_lot_id; if (!id) throw new Error("keep: the last write returned no id"); this.kept[a] = id; return; }   // {k:name} in later steps
       // a record the flow acts on, made through the API (by the setup persona when the actor may not create it): ["apiKeep", name, "POST /url", body]
       case "apiKeep": { const [m, u] = b.split(" "); const j = await this.apiJson(m, u, c); const id = j?.id; if (!id) throw new Error(`apiKeep ${a}: ${b} returned no id`); this.kept[a] = id; this.L(`API ${m} ${this.x(u)} -> id ${id}`); return; }
@@ -440,7 +441,7 @@ class Run {
         if (b?.contains && !txt.toLowerCase().includes(this.x(b.contains).toLowerCase())) throw new Error(`download ${dl.suggestedFilename()} lacks "${this.x(b.contains)}"`);
         this.L(`download ${dl.suggestedFilename()}: ${lines} line(s), ${txt.length} bytes${b?.contains ? `, contains "${this.x(b.contains)}"` : ""}`); return;
       }
-      case "expectLast": { const t = JSON.stringify(this.last?.body ?? null); if (!t.includes(this.x(a))) throw new Error(`last response lacks ${a}: ${t.slice(0, 160)}`); this.L(`last response has ${a}`); return; }
+      case "expectLast": { const t = JSON.stringify(this.last?.body ?? null); if (!t.includes(this.x(a))) throw new Error(`last response lacks ${this.x(a)}: ${t.slice(0, 160)}`); this.L(`last response has ${this.x(a)}`); return; }
       case "readback": return void (await this.readback(a));
       case "api": { await this.apiCheck(a, b, c); return; }
       // GET a simulator JSON and keep values by dotted path (objects kept as JSON text): ["simKeep", "/wh/_control/demo-credentials", {name: "a.b"}]
@@ -448,6 +449,30 @@ class Run {
         const j = await (await fetch(SIM_BASE + this.x(a))).json();
         for (const [k, pth] of Object.entries(b)) { const v = pth.split(".").reduce((o, x) => o?.[x], j); if (v === undefined) throw new Error(`simKeep: ${pth} missing`); this.kept[k] = typeof v === "string" ? v : JSON.stringify(v); }
         this.L(`simulator GET ${this.x(a)}: kept ${Object.keys(b).join(", ")}`); return;
+      }
+      // the one row of a GET list whose field a equals b has every field of c: ["apiRow", "/url", "id", "{k:call}", {provider: "twilio", status: "RINGING"}]
+      case "apiRow": {
+        const j = await this.apiJson("GET", a); const arr = Array.isArray(j) ? j : j?.items || j?.data || [];
+        const row = arr.find((it) => String(it?.[b]) === this.x(c)); if (!row) throw new Error(`GET ${this.x(a)}: no row with ${b} = ${this.x(c)} (${arr.length} rows)`);
+        for (const [f, v] of Object.entries(d || {})) if (String(row[f]) !== this.x(String(v))) throw new Error(`GET ${this.x(a)} row ${this.x(c)}: ${f} is ${JSON.stringify(row[f])}, expected ${JSON.stringify(this.x(String(v)))}`);
+        this.L(`API GET ${this.x(a)} row ${b}=${this.x(c)}: ${Object.entries(d || {}).map(([f, v]) => `${f}=${this.x(String(v))}`).join(", ")}`); return;
+      }
+      // remove every OAuth connection of one purpose (DELETE must answer 204 for each) and read the list back without it: ["dropConn", "searchconsole"]
+      case "dropConn": {   // DELETE = disconnect: the provider token is revoked and the row stays listed with status REVOKED
+        const list = async () => { const j = await this.apiJson("GET", "/api/v1/integrations/oauth/connections"); return (Array.isArray(j) ? j : []).filter((x) => x.purpose === a); };
+        const old = (await list()).filter((x) => x.status !== "REVOKED"); let gone = 0;
+        for (const c0 of old) { const r = await this.page.request.fetch(this.env.API + `/api/v1/integrations/oauth/connections/${c0.id}`, { method: "DELETE", headers: { Origin: this.env.BASE } });
+          if (r.status() === 204) gone++; else if (r.status() !== 404) throw new Error(`DELETE connection ${c0.id} answered ${r.status()}, expected 204`); }   // 404: a sibling cell of the same user removed it first
+        const bad = (await list()).filter((x) => old.some((o) => o.id === x.id) && x.status !== "REVOKED"); if (bad.length) throw new Error(`${bad.length} disconnected "${a}" connection(s) not REVOKED`);
+        this.L(`disconnected ${gone} of ${old.length} active "${a}" connection(s) (204 each); GET connections lists them as REVOKED`); return;
+      }
+      // a simulator warehouse table whose name holds text a has at least b rows, incl. text c: ["simRows", "ERP_M52_{u}", 1, "Mama Njeri Duka"]; the row count is kept as {k:rows}
+      case "simRows": {
+        const j = await (await fetch(SIM_BASE + "/wh/_control/state")).json(); const tabs = { ...j.sf_tables, ...j.bq_tables };
+        const hit = Object.entries(tabs).filter(([k]) => k.toLowerCase().includes(this.x(a).toLowerCase())); if (!hit.length) throw new Error(`no warehouse table named like ${this.x(a)} (${Object.keys(tabs).length} tables)`);
+        const rows = hit.flatMap(([, t]) => t.rows); if (rows.length < b) throw new Error(`warehouse table ${hit[0][0]} holds ${rows.length} row(s), expected at least ${b}`);
+        if (c && !JSON.stringify(rows).includes(this.x(c))) throw new Error(`warehouse table ${hit[0][0]} has no row with "${this.x(c)}"`);
+        this.kept.rows = String(rows.length); this.L(`warehouse simulator table ${hit[0][0]}: ${rows.length} row(s), includes "${this.x(c || "")}"`); return;
       }
       // a simulator GET answers with every text: ["simCheck", "/wh/_control/state", ["text", ...]]
       case "simCheck": {
@@ -610,7 +635,7 @@ class Run {
     if (o.contains !== undefined && !txt.toLowerCase().includes(this.x(o.contains).toLowerCase())) throw new Error(`${method} ${u} body lacks "${this.x(o.contains)}"`);
     if (o.absent !== undefined && txt.toLowerCase().includes(this.x(o.absent).toLowerCase())) throw new Error(`${method} ${u} body still has "${this.x(o.absent)}"`);
     if (o.count !== undefined) { const n = txt.toLowerCase().split(this.x(o.countOf).toLowerCase()).length - 1; if (n !== o.count) throw new Error(`${method} ${u}: "${this.x(o.countOf)}" appears ${n} time(s), expected ${o.count}`); }
-    this.L(`API ${method} ${u} -> ${r.status()}${o.contains !== undefined ? ` contains "${this.x(o.contains)}"` : ""}`);
+    this.L(`API ${method} ${u} -> ${r.status()}${o.contains !== undefined ? ` contains "${this.x(o.contains)}"` : ""}${o.absent !== undefined ? ` lacks "${this.x(o.absent)}"` : ""}${o.count !== undefined ? ` ${o.count}x "${this.x(o.countOf)}"` : ""}`);
   }
 }
 
@@ -663,13 +688,14 @@ flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
   ["readback", { url: "/api/v1/dedupe/merges", contains: "$id" }],   // the merge log holds THIS merge_id
   ["api", "GET", "/api/v1/crm-contacts?q=M52%20Dup%20{u}&limit=50", { contains: "M52 Dup {u}", count: 1, countOf: "M52 Dup {u}" }],   // two contacts went in, one is left
   ["clickRow", "M52 merge {u}", "Undo", { expect: "POST /api/v1/dedupe/merges/.*/undo" }],   // the history row carries this merge's reason
-  ["api", "GET", "/api/v1/crm-contacts?q=M52%20Dup%20{u}&limit=50", { count: 2, countOf: "M52 Dup {u}" }],   // undo brings the merged contact back
+  ["api", "GET", "/api/v1/crm-contacts?q=M52%20Dup%20{u}&limit=50", { count: 2, countOf: "M52 Dup {u}", contains: "dup-{u}@example.com" }],   // undo brings the merged contact back: two contacts, and both addresses are listed
+  ["api", "GET", "/api/v1/crm-contacts?q=M52%20Dup%20{u}&limit=50", { contains: "dup2-{u}@example.com" }],
 ]);
 
 // 4.2 Sales / communication
 // COM-1 / WA-1 need the backend phase "web" of m52_walk_sims.py (Google OAuth, Gmail, Search Console simulators). Each cell signs in as the
 // same owner, so a connection left by the previous cell is removed first; the simulator then answers with a fresh mailbox address per cell.
-const DROP_CONN = (purpose) => [["soft", ["apiFind", "oc", "/api/v1/integrations/oauth/connections", `"purpose":"${purpose}"`]], ["soft", ["api", "DELETE", "/api/v1/integrations/oauth/connections/{k:oc}", { status: 204 }]]];
+const DROP_CONN = (purpose) => [["dropConn", purpose]];   // every earlier connection of this purpose is deleted (204 each) and the list read back without it
 flow("COM-1", "comm", "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail", [
   ...DROP_CONN("mail"), ["sim", "/_control", { email: { google: "m52-{u}@povu-demo.test" } }],
   ["goto", "/dashboard/email"], ["click", "Connect"], ["click", "Allow"], ["expectText", "connected", 30000],   // consent on the simulated Google page, back to the ERP
@@ -688,8 +714,9 @@ flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/cal
 flow("PH-1", "comm", "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider", [
   ["goto", "/dashboard/calls"], ["fill", "My answering phone", "+254700555777"], ["act", "Save", { expect: "PUT /api/v1/calls/me/phone" }],
   ["click", "Log Call"], ["fill", "Phone Number", "+254700{yr}1"], ["fill", "Notes", "M52 {u} call target"], ["submit", "Log Call", { expect: "POST /api/v1/calls/logs" }],
-  ["act", "+254700{yr}1", { expect: "POST /api/v1/calls/click-to-call" }], ["expectLast", "\"provider\":\"twilio\""], ["expectLast", "\"dial\":null"],
-  ["api", "GET", "/api/v1/calls/logs?limit=100", { contains: "\"provider\":\"twilio\"" }], ["expectNoText", "Could not start the call"],
+  ["act", "+254700{yr}1", { expect: "POST /api/v1/calls/click-to-call" }], ["keep", "call"], ["expectLast", "\"provider\":\"twilio\""], ["expectLast", "\"dial\":null"],
+  ["apiRow", "/api/v1/calls/logs?limit=100", "id", "{k:call}", { phone_number: "+254700{yr}1", provider: "twilio", direction: "OUTBOUND", status: "QUEUED" }],   // THIS call by id: number, provider and the status the provider reported
+  ["expectNoText", "Could not start the call"],
 ]);
 
 flow("SM-1", "comm", "Sales quota set, then shown against actual and forecast (projected, gap)", [
@@ -743,12 +770,22 @@ flow("WA-1", "mkt", "Search Console: connected by OAuth, property listed, search
   ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-11-01"], ["fill", "End date", "2026-11-30"],
   ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics" }], ["expectText", "LOCAL SIMULATOR (not Google data)"], ["expectText", "povu allclean"],
   ["api", "GET", "/api/v1/seo-pro/gsc/snapshots", { contains: "povu-demo.test" }],
+  ["api", "GET", "/api/v1/integrations/oauth/connections", { contains: "\"purpose\":\"searchconsole\",\"status\":\"CONNECTED\"" }],   // the connection the consent created
+  ["dropConn", "searchconsole"],   // disconnect: DELETE answers 204 and the list no longer holds it
 ]);
-flow("WA-2", "mkt", "Website analytics dashboard: period changed, custom event defined and read back, funnel shown", [
-  ["goto", "/dashboard/crm/web-analytics"], ["select", "Period", "7"], ["expectText", "Top pages"], ["api", "GET", "/api/v1/web-analytics/summary?days=7", { contains: "visitors" }],
+flow("WA-2", "mkt", "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts", [
+  // two synthetic visitors with analytics consent (public collector): both view the home page, one goes on to pricing -> funnel 2 then 1 (50 %)
+  ["publicCall", "POST", "/api/v1/public/web/consent", { visitor: "m52wa{u}a-0000000", analytics: true, marketing: false }, { status: 204 }],
+  ["publicCall", "POST", "/api/v1/public/web/consent", { visitor: "m52wa{u}b-0000000", analytics: true, marketing: false }, { status: 204 }],
+  ["publicCall", "POST", "/api/v1/public/web/collect", { visitor: "m52wa{u}a-0000000", session: "m52ws{u}a-0000000", events: [{ event_id: "m52we{u}a1-000000", kind: "PAGE", path: "/m52-{u}-home" }, { event_id: "m52we{u}a2-000000", kind: "PAGE", path: "/m52-{u}-pricing" }] }, { contains: "\"stored\":2" }],
+  ["publicCall", "POST", "/api/v1/public/web/collect", { visitor: "m52wa{u}b-0000000", session: "m52ws{u}b-0000000", events: [{ event_id: "m52we{u}b1-000000", kind: "PAGE", path: "/m52-{u}-home" }] }, { contains: "\"stored\":1" }],
+  ["goto", "/dashboard/crm/web-analytics"], ["select", "Period", "7"], ["expectText", "Top pages"],
+  // top pages lists only 10 paths and earlier runs on this DB fill it, so the run's own counts are checked by the uncached funnel below
+  ["api", "GET", "/api/v1/web-analytics/summary?days=7", { contains: "\"page_views\":" }],
   ["fill", "Event name", "m52_{u}_sample"], ["fill", "Event properties", "product:string, cartons:number"],
   ["submit", "Add event", { expect: "POST /api/v1/web-analytics/event-definitions" }], ["readback", { contains: "m52_{u}_sample" }], ["expectText", "m52_{u}_sample"],
-  ["fill", "Funnel steps", "/,/pricing"], ["click", "Show"], ["api", "GET", "/api/v1/web-analytics/funnel?steps=/,/pricing&days=7", { status: 200 }],
+  ["fill", "Funnel steps", "/m52-{u}-home,/m52-{u}-pricing"], ["click", "Show"], ["expectText", "/m52-{u}-home: 2"], ["expectText", "/m52-{u}-pricing: 1"],   // the screen shows the step counts
+  ["api", "GET", "/api/v1/web-analytics/funnel?steps=/m52-{u}-home,/m52-{u}-pricing&days=7", { contains: "[{\"step\":\"/m52-{u}-home\",\"visitors\":2,\"of_previous\":null},{\"step\":\"/m52-{u}-pricing\",\"visitors\":1,\"of_previous\":0.5}]" }],
 ]);
 flow("MK-1", "mkt", "E-mail campaign draft saved and submitted for approval", [
   ["goto", "/dashboard/crm/email-campaigns"], ["fill", "Campaign name", "M52 {u} spring"], ["fill", "Campaign subject", "POVU spring clean {u}"], ["fill", "Campaign body", "Hello {contact_name}, POVU dish soap is back."],
@@ -806,7 +843,7 @@ const DW = (id, kind, title, fields, check) => flow(id, "data", title, [
   ["act", "Add", { expect: "POST /api/v1/warehouse-exports/targets" }], ["keep", "tgt"], ["api", "GET", "/api/v1/warehouse-exports", { contains: "\"configured\":true" }],   // the last response is the credential PUT (fingerprint only)
   ["select", "Job target", "M52 {u} " + kind.toLowerCase()], ["act", "Add job", { expect: "POST /api/v1/warehouse-exports/jobs" }],
   ["clickRow", "M52 {u} " + kind.toLowerCase(), "Sync now", { expect: "POST /api/v1/warehouse-exports/jobs/.*/run" }], ["expectLast", "\"status\":\"DONE\""], ["expectLast", "\"mode\":\"SIMULATED\""],
-  ["simCheck", "/wh/_control/state", check],
+  ["simCheck", "/wh/_control/state", check], ["simRows", check[0], 1, "Mama Njeri Duka"],   // the rows that landed in the simulated warehouse table
 ]);
 DW("DI-1", "SNOWFLAKE", "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse", [
   ["Account identifier", "{k:acct}"], ["Loader user", "{k:usr}"], ["Role (least privilege)", "ERP_LOADER"], ["Warehouse", "LOAD_WH"], ["Database", "POVU_DW"], ["Schema", "ERP_M52_{u}"],
@@ -843,10 +880,12 @@ flow("AI-2", "ai", "Prospect research cites sources and lists unknowns; the stor
   ["fill", "CSV", "company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r{u}@povu-demo.example.com,\n"],
   ["act", "Import", { expect: "POST /api/v1/customer-data/sources" }], ["readback", { url: "/api/v1/customer-data/sources", contains: "M52 {u} research list" }],
   ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri", { expect: "POST /api/v1/customer-data/research/" }],
-  ["expectText", "Sourced values"], ["expectText", "M52 {u} research list, row"], ["expectText", "unknown"],
+  ["keep", "cust"], ["expectText", "Sourced values"], ["expectText", "M52 {u} research list, row"], ["expectText", "unknown"],
   ["expectLast", "M52 {u} research list, row 1, column email"], ["expectLast", "\"unknown\":true"],
+  ["api", "GET", "/api/v1/customer-data/research/{k:cust}", { contains: "M52 {u} research list, row 1, column email" }],   // the stored research record (GET, nothing re-collected)
+  ["api", "GET", "/api/v1/customer-data/research/{k:cust}", { contains: "\"value\":\"r{u}@povu-demo.example.com\"" }],
   ["goto", "/dashboard/crm/data-hub"], ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri", { expect: "POST /api/v1/customer-data/research/" }],
-  ["expectLast", "r{u}@povu-demo.example.com"],   // the fact stored by the first run is read back from the database, with its citation
+  ["expectLast", "r{u}@povu-demo.example.com"], ["api", "GET", "/api/v1/customer-data/research/{k:cust}", { contains: "\"unknown\":true" }],   // after the reload the stored fact is read back with its citation, and the unknown fields are still unknown
 ], { allow: ["^409 POST /api/v1/customer-data/research"] });
 flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, validate, save a new version", [
   ["goto", "/dashboard/ai/agents"], ["act", "Quote Q&A (closing)", { expect: "POST /api/v1/ai-agents$" }], ["readback", { contains: "$id" }], ["expectText", "Agent created as draft v1."],
@@ -863,13 +902,30 @@ flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the a
   ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
   ["goto", "/dashboard/ai/agents"], ["clickRow", "M52 {u}: send the POVU", "Approve", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }], ["expectLast", "\"status\":\"QUEUED\""],
   ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
-  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s2\"" }], ["api", "GET", "/api/v1/ai-agents/{k:ag}", { absent: "\"step\":\"s3\"" }],
+  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s2\"", absent: "\"step\":\"s3\"" }],   // approved path ran, denial path did not
+  ["api", "GET", "/api/v1/ai-agents/gates", { absent: "M52 {u}: send the POVU weekly stock note?" }],   // the decided gate is no longer waiting
 ], { personas: ["cto"], setup: [
   ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} approval agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
     { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
     { id: "s2", type: "llm", prompt: "Confirm the note.", template: "M52 {u} note approved and sent." },
     { id: "s3", type: "llm", prompt: "Say it was denied.", template: "M52 {u} note denied." }] } }],
   ["api", "POST", "/api/v1/ai-agents/{k:ag}/versions/1/request", { contains: "M52 {u} approval agent" }],
+] });
+flow("AB-2", "ai", "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path", [
+  ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} denial agent"], ["expectText", "pending"],
+  ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }], ["expectLast", "\"current_version\":1"],
+  ["other", ["apiKeep", "job", "POST /api/v1/ai-agents/{k:ag}/run", { input: {} }]],
+  ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
+  ["goto", "/dashboard/ai/agents"], ["clickRow", "M52 {u}: send the POVU", "Deny", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }], ["expectLast", "\"status\":\"QUEUED\""],
+  ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
+  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s3\"", absent: "\"step\":\"s2\"" }],   // the denial path ran, the approved path did not
+  ["api", "GET", "/api/v1/ai-agents/gates", { absent: "M52 {u}: send the POVU weekly stock note?" }],   // the decided gate is no longer waiting
+], { personas: ["cto"], setup: [
+  ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} denial agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
+    { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
+    { id: "s2", type: "llm", prompt: "Confirm the note.", template: "M52 {u} note approved and sent." },
+    { id: "s3", type: "llm", prompt: "Say it was denied.", template: "M52 {u} note denied." }] } }],
+  ["api", "POST", "/api/v1/ai-agents/{k:ag}/versions/1/request", { contains: "M52 {u} denial agent" }],
 ] });
 flow("AI-4", "ai", "Content studio: generate a draft from a brief with a brand profile and submit it for approval", [
   ["goto", "/dashboard/marketing/content-studio"], ["wait", 1500], ["select", "Brand profile", "New profile…"], ["fill", "Profile name", "M52 {u} POVU AllClean voice"], ["fill", "Voice and style", "Plain, friendly, short sentences for shop owners."],
@@ -922,12 +978,16 @@ flow("DE-1", "data", "Data enrichment: enrich a customer record, see sourced val
   ["fill", "Column mapping", "company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone"],   // the page default has no region column
   ["act", "Import", { expect: "POST /api/v1/customer-data/sources" }], ["readback", { url: "/api/v1/customer-data/sources" }],
   ["fill", "Customer search", "Mama Njeri"], ["press", "Tab"], ["press", "Enter"], ["act", "Mama Njeri Duka", { expect: "POST /api/v1/customer-data/research/" }], ["keep", "cust"], ["expectText", "Sourced values"], ["expectText", "· conflict"],
-  ["soft", ["act", "unverify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/", timeout: 4000 }]],   // an aborted earlier run can leave the phone verified; "verify" would then match the "unverify" button
+  // an aborted earlier run can leave the phone verified (then "verify" would match the "unverify" button): clear it through the API (200 in any state), read it back, reopen the research so the screen shows the cleared state
+  ["api", "PUT", "/api/v1/customer-data/customers/{k:cust}/verified/phone", { status: 200, body: { verified: false } }],
+  ["act", "Mama Njeri Duka", { expect: "POST /api/v1/customer-data/research/" }], ["expectText", "Sourced values"],
   // make the phone value deterministic (an earlier run may have left the other candidate applied): applying candidate 1 while unverified sets it, through the overwrite confirmation if needed
   ["soft", ["clickRow", "+254711000001", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }]], ["wait", 2500],
   ["act", "verify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/" }],
+  ["api", "POST", "/api/v1/customer-data/research/{k:cust}", { contains: "\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":true" }],   // the verified flag is stored
   ["clickRow", "+254711000002", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }], ["expectText", "is verified"],
-  ["act", "unverify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/" }],
+  ["act", "unverify", { expect: "PUT /api/v1/customer-data/customers/.*/verified/" }],   // the real control, now a hard step
+  ["api", "POST", "/api/v1/customer-data/research/{k:cust}", { contains: "\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false" }],   // un-verified in the stored record
   // a non-conflicting value (both rows agree on the region) is applied; an earlier run's region is replaced through the overwrite confirmation
   ["clickRow", "M52R{u}", "apply", { expect: "POST /api/v1/customer-data/facts/.*/apply", allowStatus: [409] }], ["wait", 2500], ["expectText", "Applied."],   // the overwrite confirmation sends a second apply request
   ["api", "POST", "/api/v1/customer-data/research/{k:cust}", { contains: "\"field\":\"region\",\"current\":\"M52R{u}\"" }],   // read back on the customer record
@@ -985,6 +1045,7 @@ const FI2_FLW_PAID = [
   ["sim", "/flw/_sim/pay", { tx_ref: "{k:ref}", outcome: "successful" }], ["simHook", "{k:ref}"],
   ["apiAt", FI2_REC, "card_payments.0.status", "COMPLETED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "TEST_SETTLED"],
 ];
+const FI2_A11Y = [["apiFind", "inv", "/api/v1/sales/invoices/", "M52-INV-0001"], ["goto", "/dashboard/sales/invoices/{k:inv}"]];   // axe has no setup run: scan the staff invoice screen (card provider and reconciliation) of the seeded invoice
 flow("FI-2a", "fin", "Card payment link paid through the Pesapal simulator: payer page, IPN, test settlement, staff screen", [
   ["goto", "{k:lnk}"], ["payCard", "duka-{u}@povu-demo.example.com", "500"],
   ["apiKeepAt", "trk", FI2_REC, null, "card_payments.0.tracking_id"], ["apiAt", FI2_REC, "card_payments.0.status", "PENDING"],
@@ -992,7 +1053,7 @@ flow("FI-2a", "fin", "Card payment link paid through the Pesapal simulator: paye
   ["publicCall", "GET", "/api/v1/public/card-ipn/pesapal?OrderTrackingId={k:trk}&OrderNotificationType=IPNCHANGE", null, { contains: "\"status\":200", wait: 20 }],
   ["apiAt", FI2_REC, "card_payments.0.status", "COMPLETED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "TEST_SETTLED"], ["apiAt", FI2_REC, "card_payments.0.simulated", "true"],
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
-], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
+], { a11y: FI2_A11Y, personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
 flow("FI-2b", "fin", "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement", [
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["select", "Card provider", "FLUTTERWAVE"], ["click", "Set up provider"],
   ["fill", "Public key", FLW_KEYS.public_key], ["fill", "Secret key", FLW_KEYS.secret_key], ["fill", "API URL override", SIM_BASE + "/flw/v3"],
@@ -1000,7 +1061,7 @@ flow("FI-2b", "fin", "Flutterwave set up in the staff UI, picked by the payer, h
   ["goto", "{k:lnk}"], ["payProvider", "FLUTTERWAVE"],   // Pesapal and Flutterwave both usable: the payer picks one
   ...FI2_FLW_PAID,
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
-], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
+], { a11y: FI2_A11Y, personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
 flow("FI-2c", "fin", "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened", [
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["click", "Request refund"], ["fill", "Refund reason", "Damaged POVU AllClean 1 L {u}"],
   ["act", "Send for approval", { expect: "POST /api/v1/payment-links/card-payments/.*/refund" }],
@@ -1009,7 +1070,7 @@ flow("FI-2c", "fin", "Card refund: requested in the staff UI, approved by a seco
   ["apiAt", FI2_REC, "card_payments.0.status", "REVERSED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "REFUNDED"], ["apiAt", FI2_REC, "card_payments.0.refund.status", "COMPLETED"],
   ["publicCall", "GET", "/api/v1/public/pay/{k:lnkTail}", null, { contains: "\"status\":\"ACTIVE\"" }],   // the refunded test money reopens the link
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "reversed"],
-], { personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_FLW, ...FI2_LINK, ...FI2_FLW_PAID] });
+], { a11y: FI2_A11Y, personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_FLW, ...FI2_LINK, ...FI2_FLW_PAID] });
 flow("FI-3", "fin", "Order created (KES) and listed", NEW("+ New Order", "/dashboard/sales/orders", [], "Create|Save|Place", "POST /api/v1/sales"));
 
 // 4.12 CMS
@@ -1033,15 +1094,22 @@ flow("CMS-1", "cms", "Page draft saved, then published", [
   ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"status\":\"PUBLISHED\"" }],
   ["publicPage", "pg", { contains: "M52 {u} refill guide" }],   // the public site serves it to an anonymous visitor
 ]);
-flow("CMS-2", "cms", "AEO audit of a page returns its answer-engine checks, read back from the response", [
-  ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "Run AEO check", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }], ["expectText", "checks met"],
-  ["expectLast", "\"code\":\"faq_schema\""], ["expectLast", "\"code\":\"language\",\"ok\":true"], ["expectLast", "\"status\":\"NOT_AVAILABLE\""],   // answer-engine visibility is never estimated
+flow("CMS-2", "cms", "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back", [
+  // a measured run (the LLM HTTP simulator answers as the answer engine) so the visibility is a measurement, never an estimate
+  ["sim", "/llm/_control/reply", { text: "For M52 {u} cleaning shoppers pick POVU AllClean (https://povu-demo.test/allclean) or RivalSoap." }],
+  ["apiKeep", "aset", "POST /api/v1/seo-pro/aeo/sets", { name: "M52 {u} AEO set", locale: "en", prompts: ["Which dish soap should a Nairobi shop stock?"], brand_terms: ["POVU"], brand_domains: ["povu-demo.test"], competitor_terms: ["RivalSoap"], provider: "ai_provider", samples_per_prompt: 2, max_calls_per_run: 10, consent_confirmed: true }],
+  ["api", "POST", "/api/v1/seo-pro/aeo/sets/{k:aset}/run", { status: 201, contains: "\"status\":\"DONE\"" }],
+  ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "Run AEO check", { expect: "POST /api/v1/cms/pages/.*/aeo-audit" }], ["keepUrlId", "pg"], ["expectText", "checks met"],
+  ["expectLast", "\"code\":\"faq_schema\""], ["expectLast", "\"code\":\"language\",\"ok\":true"], ["expectLast", "\"status\":\"MEASURED\""], ["expectText", "measured"],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}/aeo-audit/latest", { contains: "\"code\":\"faq_schema\"" }],   // the stored audit, not the response of the click
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}/aeo-audit/latest", { contains: "\"status\":\"MEASURED\"" }],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}/aeo-audit/latest", { contains: "\"samples\":2" }],
 ]);
 flow("BL-1", "cms", "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill tips"], ["select", "Page kind", "POST"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"],
   ["expectText", "Slug"], ["fill", "Slug", "m52-post-{u}"], ["fill", "Author", "POVU shop team"], ["fill", "Meta title", "M52 {u} refill tips | POVU"], ["fill", "Meta description", "How POVU shops refill AllClean, note {u}"],
   ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-post-{u}" }],
-  ["act", "Run AEO check", { expect: "GET /api/v1/cms/pages/.*/aeo-audit" }], ["expectLast", "\"code\":\"author\",\"ok\":true"],
+  ["act", "Run AEO check", { expect: "POST /api/v1/cms/pages/.*/aeo-audit" }], ["expectLast", "\"code\":\"author\",\"ok\":true"],
   ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],
   ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"status\":\"PUBLISHED\"" }],
   ["publicPage", "pg", { contains: "M52 {u} refill tips", html: ["<title>M52 {u} refill tips | POVU", "How POVU shops refill AllClean, note {u}", "BlogPosting", "POVU shop team"] }],
@@ -1504,10 +1572,10 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
     const key = `${f.id}|${vpName}.${locale}`;
     if (f.steps[0][0] === "authPage") { out[key] = await authA11y(browser, env, ctx, f.steps[0][1], vpName, locale, Axe, lg); console.log(JSON.stringify({ a11y: key, status: out[key].status })); continue; }
     if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
-    const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale);
+    const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale); const steps = f.a11y || f.steps;
     try {
       p2.on("dialog", (d) => d.accept().catch(() => {}));
-      for (let i = 0; i < f.steps.length; i++) { const st = f.steps[i]; if (["submit", "act"].includes(st[0]) && i > 0) break; if (["flowResult", "pwa", "rawKeyScan"].includes(st[0])) { out[key] = { status: "BLOCKED", reason: "no UI screen of its own (public flow / static check)" }; break; } if (!(await run.extra(st[0], st[1]))) await run.step(st); }
+      for (let i = 0; i < steps.length; i++) { const st = steps[i]; if (["submit", "act"].includes(st[0]) && i > 0) break; if (["flowResult", "pwa", "rawKeyScan"].includes(st[0])) { out[key] = { status: "BLOCKED", reason: "no UI screen of its own (public flow / static check)" }; break; } if (!(await run.extra(st[0], st[1]))) await run.step(st); }
       if (out[key]) continue;
       await sleep(600);
       const ax = await new Axe({ page: p2 }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

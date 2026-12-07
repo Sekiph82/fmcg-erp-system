@@ -132,6 +132,16 @@ async def outreach(rid: uuid.UUID, body: OutreachIn, db: AsyncSession = Depends(
     return {"approval_request_id": str(req.id), "status": "PENDING"}
 
 
+@router.get("/research/{cid}")
+async def research_stored(cid: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    """The stored research for a customer (facts, citations, verified flags) exactly as saved; nothing is collected."""
+    from app.models.sales import Customer
+    c = await db.get(Customer, cid)
+    if c is None:
+        raise HTTPException(404, "Customer not found")
+    return await cds.view(db, c)
+
+
 @router.post("/research/{cid}")
 async def research(cid: uuid.UUID, db: AsyncSession = Depends(get_db), current_user=Depends(get_current_user)):
     try:

@@ -1,6 +1,6 @@
 {
  "mode": "a11y",
- "at": "2026-12-05T19:35:35.141Z",
+ "at": "2026-12-07T11:36:42.017Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 264,
+  "PASS": 336,
   "BLOCKED": 30
  },
  "flows_scripted": [
@@ -26,30 +26,53 @@
   "CRM-2b",
   "CRM-5",
   "CRM-3",
+  "COM-1",
   "COM-2",
   "COM-3",
+  "PH-1",
+  "SM-1",
+  "SM-2",
   "SA-1",
   "SA-2",
   "SA-3",
+  "WA-1",
+  "WA-2",
   "MK-1",
+  "MK-1s@cmo",
+  "MK-2@cmo",
   "MK-3",
   "MK-C",
   "SV-1",
   "SV-2",
   "SV-3",
+  "DI-1",
+  "DI-2",
+  "DI-3",
+  "DI-4",
   "AI-1",
+  "AI-1p",
   "AI-2",
   "AI-3",
+  "AB-1@cto",
+  "AB-2@cto",
   "AI-4",
+  "AI-4b@owner",
   "AI-5",
+  "AI-5b@cto",
   "DE-1",
   "CRM-6",
   "CRM-6n",
   "CRM-6r",
+  "AI-6",
   "FI-1",
+  "FI-2a@cfo",
+  "FI-2b@cfo",
+  "FI-2c@cfo",
   "FI-3",
+  "VS-1",
   "CMS-1",
   "CMS-2",
+  "BL-1",
   "MF-1",
   "MF-2",
   "WH-1",
@@ -172,67 +195,44 @@
   "SO-2",
   "SO-3"
  ],
- "flows_not_scripted": [
-  {
-   "id": "COM-1",
-   "reason": "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only."
-  },
-  {
-   "id": "MK-2",
-   "reason": "the unsubscribe token is minted per sent mail; it needs MK-1 to send through the Mailpit simulator, which this stack run does not start. Backend test only."
-  },
-  {
-   "id": "DI-1",
-   "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
-  {
-   "id": "DI-2",
-   "reason": "BigQuery writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
-  {
-   "id": "DI-3",
-   "reason": "pyarrow export writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
-  {
-   "id": "DI-4",
-   "reason": "Search Console writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files)."
-  },
-  {
-   "id": "AI-6",
-   "reason": "product gap: /dashboard/expenses/receipt-ocr only redirects to the HR Expenses tab and no screen of the frontend has a receipt upload control (no input[type=file] in expenses/hr pages); POST /api/v1/receipt-ocr/ exists in the backend but is reachable only through the API."
-  },
-  {
-   "id": "FI-2",
-   "reason": "the public /pay/[token] M-Pesa step is driven by the --flows run (pay_link_mpesa); card and Flutterwave need the payment simulators in the backend phase and are covered by backend tests."
-  }
- ],
+ "flows_not_scripted": [],
  "delegated_results": {
   "ads": {
    "desktop.en": {
-    "PASS": 287,
+    "PASS": 378,
     "FAIL": 4,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 285,
+    "PASS": 376,
     "FAIL": 6,
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 174,
-    "FAIL": 11,
+    "PASS": 264,
+    "FAIL": 12,
+    "BLOCKED": 0
+   },
+   "desktop.sw": {
+    "PASS": 83,
+    "FAIL": 8,
     "BLOCKED": 0
    },
    "mobile.tr": {
-    "PASS": 158,
-    "FAIL": 8,
+    "PASS": 245,
+    "FAIL": 12,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 82,
+    "FAIL": 9,
     "BLOCKED": 0
    }
   },
   "audience": {
    "desktop.en": {
-    "PASS": 122,
-    "FAIL": 0,
+    "PASS": 136,
+    "FAIL": 2,
     "BLOCKED": 0
    },
    "mobile.en": {
@@ -253,24 +253,34 @@
   },
   "social": {
    "desktop.en": {
-    "PASS": 1161,
-    "FAIL": 26,
-    "BLOCKED": 38
+    "PASS": 1336,
+    "FAIL": 30,
+    "BLOCKED": 51
    },
    "mobile.en": {
-    "PASS": 1175,
-    "FAIL": 52,
-    "BLOCKED": 48
+    "PASS": 1538,
+    "FAIL": 27,
+    "BLOCKED": 64
+   },
+   "desktop.sw": {
+    "PASS": 96,
+    "FAIL": 5,
+    "BLOCKED": 4
    },
    "desktop.tr": {
-    "PASS": 722,
-    "FAIL": 25,
-    "BLOCKED": 18
-   },
-   "mobile.tr": {
-    "PASS": 722,
+    "PASS": 770,
     "FAIL": 25,
     "BLOCKED": 20
+   },
+   "mobile.sw": {
+    "PASS": 96,
+    "FAIL": 5,
+    "BLOCKED": 4
+   },
+   "mobile.tr": {
+    "PASS": 770,
+    "FAIL": 25,
+    "BLOCKED": 22
    }
   },
   "studio": {

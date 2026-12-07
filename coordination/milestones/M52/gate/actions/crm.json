@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-12-05T19:30:30.674Z",
+ "updated": "2026-12-07T11:28:34.726Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -1000,39 +1000,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 6736,
+   "ms": 8117,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup szgi93l",
-    "3. fill \"E-mail\" = dup-szgi93l@example.com",
+    "2. fill \"Full name\" = M52 Dup 6jzwg8k",
+    "3. fill \"E-mail\" = dup-6jzwg8k@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup szgi93l",
-    "6. fill \"E-mail\" = dup2-szgi93l@example.com",
+    "5. fill \"Full name\" = M52 Dup 6jzwg8k",
+    "6. fill \"E-mail\" = dup2-6jzwg8k@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Contacts",
-    "10. see text \"szgi93l\"",
-    "11. click \"Keep first @ szgi93l\"",
-    "12. fill \"Reason\" = M52 merge szgi93l",
+    "10. see text \"6jzwg8k\"",
+    "11. click \"Keep first @ 6jzwg8k\"",
+    "12. fill \"Reason\" = M52 merge 6jzwg8k",
     "13. click \"Merge\"",
-    "14. backend readback GET /api/v1/dedupe/merges contains \"cafccdca-a295-4ed9-910c-f47d07c36516\"",
-    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20szgi93l&limit=50 -> 200 contains \"M52 Dup szgi93l\"",
-    "16. click \"Undo @ M52 merge szgi93l\"",
-    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20szgi93l&limit=50 -> 200"
+    "14. backend readback GET /api/v1/dedupe/merges contains \"8ddbbf92-7bce-46cd-82a5-6d99c689b557\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%206jzwg8k&limit=50 -> 200 contains \"M52 Dup 6jzwg8k\" 1x \"M52 Dup 6jzwg8k\"",
+    "16. click \"Undo @ M52 merge 6jzwg8k\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%206jzwg8k&limit=50 -> 200 contains \"dup-6jzwg8k@example.com\" 2x \"M52 Dup 6jzwg8k\"",
+    "18. API GET /api/v1/crm-contacts?q=M52%20Dup%206jzwg8k&limit=50 -> 200 contains \"dup2-6jzwg8k@example.com\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
     "200 POST /api/v1/dedupe/merge",
-    "200 POST /api/v1/dedupe/merges/cafccdca-a295-4ed9-910c-f47d07c36516/undo"
+    "200 POST /api/v1/dedupe/merges/8ddbbf92-7bce-46cd-82a5-6d99c689b557/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "cafccdca-a295-4ed9-910c-f47d07c36516",
-    "bytes": 27710
+    "contains": "8ddbbf92-7bce-46cd-82a5-6d99c689b557",
+    "bytes": 2070
    },
    "shots": {
     "before": "shots/CRM-3/desktop-en-before.jpg",
@@ -1216,39 +1217,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 7151,
+   "ms": 8164,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup t4u1n1h",
-    "3. fill \"E-mail\" = dup-t4u1n1h@example.com",
+    "2. fill \"Full name\" = M52 Dup 6k1v6re",
+    "3. fill \"E-mail\" = dup-6k1v6re@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup t4u1n1h",
-    "6. fill \"E-mail\" = dup2-t4u1n1h@example.com",
+    "5. fill \"Full name\" = M52 Dup 6k1v6re",
+    "6. fill \"E-mail\" = dup2-6k1v6re@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Wawasiliani",
-    "10. see text \"t4u1n1h\"",
-    "11. click \"Keep first @ t4u1n1h\"",
-    "12. fill \"Reason\" = M52 merge t4u1n1h",
+    "10. see text \"6k1v6re\"",
+    "11. click \"Keep first @ 6k1v6re\"",
+    "12. fill \"Reason\" = M52 merge 6k1v6re",
     "13. click \"Merge\"",
-    "14. backend readback GET /api/v1/dedupe/merges contains \"3902cf77-2d55-495f-a837-f0d440b062af\"",
-    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20t4u1n1h&limit=50 -> 200 contains \"M52 Dup t4u1n1h\"",
-    "16. click \"Undo @ M52 merge t4u1n1h\"",
-    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20t4u1n1h&limit=50 -> 200"
+    "14. backend readback GET /api/v1/dedupe/merges contains \"9fb2464c-7a34-40a5-aabb-f7bdfa4f6205\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%206k1v6re&limit=50 -> 200 contains \"M52 Dup 6k1v6re\" 1x \"M52 Dup 6k1v6re\"",
+    "16. click \"Undo @ M52 merge 6k1v6re\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%206k1v6re&limit=50 -> 200 contains \"dup-6k1v6re@example.com\" 2x \"M52 Dup 6k1v6re\"",
+    "18. API GET /api/v1/crm-contacts?q=M52%20Dup%206k1v6re&limit=50 -> 200 contains \"dup2-6k1v6re@example.com\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
     "200 POST /api/v1/dedupe/merge",
-    "200 POST /api/v1/dedupe/merges/3902cf77-2d55-495f-a837-f0d440b062af/undo"
+    "200 POST /api/v1/dedupe/merges/9fb2464c-7a34-40a5-aabb-f7bdfa4f6205/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "3902cf77-2d55-495f-a837-f0d440b062af",
-    "bytes": 29440
+    "contains": "9fb2464c-7a34-40a5-aabb-f7bdfa4f6205",
+    "bytes": 2416
    },
    "shots": {
     "before": "shots/CRM-3/desktop-sw-before.jpg",
@@ -1432,39 +1434,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 7670,
+   "ms": 7998,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup t3ihsb5",
-    "3. fill \"E-mail\" = dup-t3ihsb5@example.com",
+    "2. fill \"Full name\" = M52 Dup 6k470ri",
+    "3. fill \"E-mail\" = dup-6k470ri@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup t3ihsb5",
-    "6. fill \"E-mail\" = dup2-t3ihsb5@example.com",
+    "5. fill \"Full name\" = M52 Dup 6k470ri",
+    "6. fill \"E-mail\" = dup2-6k470ri@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Kişiler",
-    "10. see text \"t3ihsb5\"",
-    "11. click \"Keep first @ t3ihsb5\"",
-    "12. fill \"Reason\" = M52 merge t3ihsb5",
+    "10. see text \"6k470ri\"",
+    "11. click \"Keep first @ 6k470ri\"",
+    "12. fill \"Reason\" = M52 merge 6k470ri",
     "13. click \"Merge\"",
-    "14. backend readback GET /api/v1/dedupe/merges contains \"6872245d-c23a-43d0-a114-3c33c87a63c4\"",
-    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20t3ihsb5&limit=50 -> 200 contains \"M52 Dup t3ihsb5\"",
-    "16. click \"Undo @ M52 merge t3ihsb5\"",
-    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20t3ihsb5&limit=50 -> 200"
+    "14. backend readback GET /api/v1/dedupe/merges contains \"39c66bab-94ce-414a-af35-988e84a3e387\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%206k470ri&limit=50 -> 200 contains \"M52 Dup 6k470ri\" 1x \"M52 Dup 6k470ri\"",
+    "16. click \"Undo @ M52 merge 6k470ri\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%206k470ri&limit=50 -> 200 contains \"dup-6k470ri@example.com\" 2x \"M52 Dup 6k470ri\"",
+    "18. API GET /api/v1/crm-contacts?q=M52%20Dup%206k470ri&limit=50 -> 200 contains \"dup2-6k470ri@example.com\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
     "200 POST /api/v1/dedupe/merge",
-    "200 POST /api/v1/dedupe/merges/6872245d-c23a-43d0-a114-3c33c87a63c4/undo"
+    "200 POST /api/v1/dedupe/merges/39c66bab-94ce-414a-af35-988e84a3e387/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "6872245d-c23a-43d0-a114-3c33c87a63c4",
-    "bytes": 29094
+    "contains": "39c66bab-94ce-414a-af35-988e84a3e387",
+    "bytes": 2762
    },
    "shots": {
     "before": "shots/CRM-3/desktop-tr-before.jpg",
@@ -1648,39 +1651,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 6630,
+   "ms": 7519,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup sznnwmt",
-    "3. fill \"E-mail\" = dup-sznnwmt@example.com",
+    "2. fill \"Full name\" = M52 Dup 6lrjisw",
+    "3. fill \"E-mail\" = dup-6lrjisw@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup sznnwmt",
-    "6. fill \"E-mail\" = dup2-sznnwmt@example.com",
+    "5. fill \"Full name\" = M52 Dup 6lrjisw",
+    "6. fill \"E-mail\" = dup2-6lrjisw@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Contacts",
-    "10. see text \"sznnwmt\"",
-    "11. click \"Keep first @ sznnwmt\"",
-    "12. fill \"Reason\" = M52 merge sznnwmt",
+    "10. see text \"6lrjisw\"",
+    "11. click \"Keep first @ 6lrjisw\"",
+    "12. fill \"Reason\" = M52 merge 6lrjisw",
     "13. click \"Merge\"",
-    "14. backend readback GET /api/v1/dedupe/merges contains \"c1d727cd-8976-4956-a1bc-28815e14a586\"",
-    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20sznnwmt&limit=50 -> 200 contains \"M52 Dup sznnwmt\"",
-    "16. click \"Undo @ M52 merge sznnwmt\"",
-    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20sznnwmt&limit=50 -> 200"
+    "14. backend readback GET /api/v1/dedupe/merges contains \"42ea5d17-e7b4-46a2-b1b0-d375aa2bb912\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%206lrjisw&limit=50 -> 200 contains \"M52 Dup 6lrjisw\" 1x \"M52 Dup 6lrjisw\"",
+    "16. click \"Undo @ M52 merge 6lrjisw\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%206lrjisw&limit=50 -> 200 contains \"dup-6lrjisw@example.com\" 2x \"M52 Dup 6lrjisw\"",
+    "18. API GET /api/v1/crm-contacts?q=M52%20Dup%206lrjisw&limit=50 -> 200 contains \"dup2-6lrjisw@example.com\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
     "200 POST /api/v1/dedupe/merge",
-    "200 POST /api/v1/dedupe/merges/c1d727cd-8976-4956-a1bc-28815e14a586/undo"
+    "200 POST /api/v1/dedupe/merges/42ea5d17-e7b4-46a2-b1b0-d375aa2bb912/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "c1d727cd-8976-4956-a1bc-28815e14a586",
-    "bytes": 28056
+    "contains": "42ea5d17-e7b4-46a2-b1b0-d375aa2bb912",
+    "bytes": 3108
    },
    "shots": {
     "before": "shots/CRM-3/mobile-en-before.jpg",
@@ -1864,39 +1868,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 6655,
+   "ms": 8751,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup szuqxen",
-    "3. fill \"E-mail\" = dup-szuqxen@example.com",
+    "2. fill \"Full name\" = M52 Dup 6lv1xsl",
+    "3. fill \"E-mail\" = dup-6lv1xsl@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup szuqxen",
-    "6. fill \"E-mail\" = dup2-szuqxen@example.com",
+    "5. fill \"Full name\" = M52 Dup 6lv1xsl",
+    "6. fill \"E-mail\" = dup2-6lv1xsl@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Wawasiliani",
-    "10. see text \"szuqxen\"",
-    "11. click \"Keep first @ szuqxen\"",
-    "12. fill \"Reason\" = M52 merge szuqxen",
+    "10. see text \"6lv1xsl\"",
+    "11. click \"Keep first @ 6lv1xsl\"",
+    "12. fill \"Reason\" = M52 merge 6lv1xsl",
     "13. click \"Merge\"",
-    "14. backend readback GET /api/v1/dedupe/merges contains \"581c3494-e080-4155-8975-b65a13bf9c1e\"",
-    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20szuqxen&limit=50 -> 200 contains \"M52 Dup szuqxen\"",
-    "16. click \"Undo @ M52 merge szuqxen\"",
-    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20szuqxen&limit=50 -> 200"
+    "14. backend readback GET /api/v1/dedupe/merges contains \"909fd4f9-6eb0-4ac3-b8c6-43c9e649e9f7\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%206lv1xsl&limit=50 -> 200 contains \"M52 Dup 6lv1xsl\" 1x \"M52 Dup 6lv1xsl\"",
+    "16. click \"Undo @ M52 merge 6lv1xsl\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%206lv1xsl&limit=50 -> 200 contains \"dup-6lv1xsl@example.com\" 2x \"M52 Dup 6lv1xsl\"",
+    "18. API GET /api/v1/crm-contacts?q=M52%20Dup%206lv1xsl&limit=50 -> 200 contains \"dup2-6lv1xsl@example.com\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
     "200 POST /api/v1/dedupe/merge",
-    "200 POST /api/v1/dedupe/merges/581c3494-e080-4155-8975-b65a13bf9c1e/undo"
+    "200 POST /api/v1/dedupe/merges/909fd4f9-6eb0-4ac3-b8c6-43c9e649e9f7/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "581c3494-e080-4155-8975-b65a13bf9c1e",
-    "bytes": 28402
+    "contains": "909fd4f9-6eb0-4ac3-b8c6-43c9e649e9f7",
+    "bytes": 3454
    },
    "shots": {
     "before": "shots/CRM-3/mobile-sw-before.jpg",
@@ -2080,39 +2085,40 @@
    "reason": "",
    "persona": "owner",
    "flow": "Duplicate contacts merged, merge logged and undoable",
-   "ms": 7141,
+   "ms": 7728,
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup t01ss6w",
-    "3. fill \"E-mail\" = dup-t01ss6w@example.com",
+    "2. fill \"Full name\" = M52 Dup 6lx43ha",
+    "3. fill \"E-mail\" = dup-6lx43ha@example.com",
     "4. click \"Add contact\"",
-    "5. fill \"Full name\" = M52 Dup t01ss6w",
-    "6. fill \"E-mail\" = dup2-t01ss6w@example.com",
+    "5. fill \"Full name\" = M52 Dup 6lx43ha",
+    "6. fill \"E-mail\" = dup2-6lx43ha@example.com",
     "7. click \"Add contact\"",
     "8. open /dashboard/crm/duplicates",
     "9. select \"Record type\" = Kişiler",
-    "10. see text \"t01ss6w\"",
-    "11. click \"Keep first @ t01ss6w\"",
-    "12. fill \"Reason\" = M52 merge t01ss6w",
+    "10. see text \"6lx43ha\"",
+    "11. click \"Keep first @ 6lx43ha\"",
+    "12. fill \"Reason\" = M52 merge 6lx43ha",
     "13. click \"Merge\"",
-    "14. backend readback GET /api/v1/dedupe/merges contains \"1bbfb393-c9b0-4211-91a9-363800e72874\"",
-    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%20t01ss6w&limit=50 -> 200 contains \"M52 Dup t01ss6w\"",
-    "16. click \"Undo @ M52 merge t01ss6w\"",
-    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%20t01ss6w&limit=50 -> 200"
+    "14. backend readback GET /api/v1/dedupe/merges contains \"c6ddc982-13e2-4844-9e0b-453088612529\"",
+    "15. API GET /api/v1/crm-contacts?q=M52%20Dup%206lx43ha&limit=50 -> 200 contains \"M52 Dup 6lx43ha\" 1x \"M52 Dup 6lx43ha\"",
+    "16. click \"Undo @ M52 merge 6lx43ha\"",
+    "17. API GET /api/v1/crm-contacts?q=M52%20Dup%206lx43ha&limit=50 -> 200 contains \"dup-6lx43ha@example.com\" 2x \"M52 Dup 6lx43ha\"",
+    "18. API GET /api/v1/crm-contacts?q=M52%20Dup%206lx43ha&limit=50 -> 200 contains \"dup2-6lx43ha@example.com\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-contacts",
     "201 POST /api/v1/crm-contacts",
     "200 POST /api/v1/dedupe/preview",
     "200 POST /api/v1/dedupe/merge",
-    "200 POST /api/v1/dedupe/merges/1bbfb393-c9b0-4211-91a9-363800e72874/undo"
+    "200 POST /api/v1/dedupe/merges/c6ddc982-13e2-4844-9e0b-453088612529/undo"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/dedupe/merges",
-    "contains": "1bbfb393-c9b0-4211-91a9-363800e72874",
-    "bytes": 28748
+    "contains": "c6ddc982-13e2-4844-9e0b-453088612529",
+    "bytes": 3800
    },
    "shots": {
     "before": "shots/CRM-3/mobile-tr-before.jpg",

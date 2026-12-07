@@ -92,6 +92,7 @@ async def test_prospect_research_enrich():
         view = await cds.research(db, cust.id)
         city = next(f for f in view["fields"] if f["field"] == "city")
         assert city["conflict"] and {c["value"] for c in city["candidates"]} == {"Nairobi", "Thika"}
+        assert (await cds.view(db, cust))["fields"] == view["fields"]          # GET /research/{cid}: stored view, nothing collected
         thika = next(c for c in city["candidates"] if c["value"] == "Thika")
         with pytest.raises(cds.DataError) as e:
             await cds.apply_fact(db, uuid.UUID(thika["id"]), user)                   # different value, no overwrite

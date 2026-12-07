@@ -1,0 +1,67 @@
+{"flow":"CRM-3|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-3|desktop.sw","status":"PASS","reason":""}
+{"flow":"PH-1|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"PH-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"PH-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"WA-2|desktop.en","status":"FAIL","reason":"GET /api/v1/web-analytics/summary?days=7 did not show \"[\"/m52-6ka2698-home\",2]\" within 40 s"}
+{"flow":"WA-2|desktop.sw","status":"FAIL","reason":"GET /api/v1/web-analytics/summary?days=7 did not show \"[\"/m52-6kcbpc8-home\",2]\" within 40 s"}
+{"flow":"DI-1|desktop.en","status":"PASS","reason":""}
+{"flow":"WA-2|desktop.tr","status":"FAIL","reason":"GET /api/v1/web-analytics/summary?days=7 did not show \"[\"/m52-6kdrnh5-home\",2]\" within 40 s"}
+{"flow":"DI-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"DI-2|desktop.en","status":"PASS","reason":""}
+{"flow":"DI-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"DI-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"DI-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-2|desktop.en","status":"PASS","reason":""}
+{"flow":"CMS-2|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"CMS-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"BL-1|desktop.en","status":"PASS","reason":""}
+{"flow":"CMS-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"BL-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"BL-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-3|mobile.en","status":"PASS","reason":""}
+{"flow":"PH-1|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-3|mobile.tr","status":"PASS","reason":""}
+{"flow":"PH-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"PH-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.en","status":"FAIL","reason":"GET /api/v1/web-analytics/summary?days=7 did not show \"[\"/m52-6m0mnu5-home\",2]\" within 40 s"}
+{"flow":"DI-1|mobile.en","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.sw","status":"FAIL","reason":"GET /api/v1/web-analytics/summary?days=7 did not show \"[\"/m52-6m4weeq-home\",2]\" within 40 s"}
+{"flow":"DI-2|mobile.en","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.tr","status":"FAIL","reason":"GET /api/v1/web-analytics/summary?days=7 did not show \"[\"/m52-6m62k6r-home\",2]\" within 40 s"}
+{"flow":"DI-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"DI-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"AI-2|mobile.en","status":"PASS","reason":""}
+{"flow":"DI-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"DI-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"CMS-2|mobile.en","status":"PASS","reason":""}
+{"flow":"BL-1|mobile.en","status":"PASS","reason":""}
+{"flow":"AI-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"AI-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"CMS-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"CMS-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"BL-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"BL-1|mobile.tr","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.en","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"AB-1@cto|desktop.sw","status":"PASS","reason":""}
+{"flow":"AB-2@cto|desktop.tr","status":"PASS","reason":""}
+{"flow":"AB-2@cto|desktop.en","status":"PASS","reason":""}
+{"flow":"AB-2@cto|desktop.sw","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"AB-1@cto|mobile.tr","status":"PASS","reason":""}
+{"flow":"AB-2@cto|mobile.sw","status":"PASS","reason":""}
+{"flow":"AB-2@cto|mobile.en","status":"PASS","reason":""}
+{"flow":"DE-1|desktop.en","status":"FAIL","reason":"POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 body lacks \"\"field\":\"region\",\"current\":\"M52R6p2mert\"\""}
+{"flow":"DE-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"AB-2@cto|mobile.tr","status":"PASS","reason":""}
+{"flow":"DE-1|mobile.en","status":"FAIL","reason":"POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 body lacks \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":tr"}
+{"flow":"DE-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"DE-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"DE-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":916,"FAIL":8,"BLOCKED":6}

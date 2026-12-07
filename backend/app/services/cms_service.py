@@ -610,8 +610,18 @@ async def aeo_audit(db: AsyncSession, page: CmsPage) -> dict:
         {"code": "translations", "ok": translations > 0, "message": "Available in more than one language (hreflang alternates)."},
         {"code": "indexable", "ok": not doc["seo"]["noindex"], "message": "Page is indexable."},
     ]
-    return {"checks": checks, "ready": sum(c["ok"] for c in checks), "total": len(checks),
-            "visibility": {"status": "NOT_AVAILABLE", "detail": "No answer-engine measurement provider is connected; no score is shown."}}
+    from app.models.m51_seo import M51AeoPromptSet, M51AeoRun
+    last = (await db.execute(select(M51AeoRun, M51AeoPromptSet.name).join(M51AeoPromptSet, M51AeoPromptSet.id == M51AeoRun.set_id).where(
+        M51AeoPromptSet.locale == page.locale, M51AeoPromptSet.archived.is_(False), M51AeoRun.status.in_(("DONE", "PARTIAL")))
+        .order_by(M51AeoRun.created_at.desc()).limit(1))).first()
+    if last:   # a measured run of this page's language (brand level, see m51_aeo_service); a score is only ever shown from a run
+        run, set_name = last
+        visibility = {"status": "MEASURED", "source": run.source, "set": set_name, "run_id": str(run.id), "samples": (run.summary or {}).get("samples"),
+                      "brand_mention": (run.summary or {}).get("brand_mention"),
+                      "detail": "Share of sampled answers from one model that name the brand in this language; not a ranking and not specific to this page."}
+    else:
+        visibility = {"status": "NOT_AVAILABLE", "detail": "No answer-engine measurement provider is connected; no score is shown."}
+    return {"checks": checks, "ready": sum(c["ok"] for c in checks), "total": len(checks), "visibility": visibility}
 
 
 def translation_stub(source: CmsPage, locale: str) -> dict:

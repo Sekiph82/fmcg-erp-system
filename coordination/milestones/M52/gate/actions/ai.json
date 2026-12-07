@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-06T00:24:04.698Z",
+ "updated": "2026-12-07T11:28:34.725Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -313,27 +313,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 12571,
+   "ms": 20459,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 3677e061-275d-44cc-b235-9df6b47da640",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640/versions/1/request -> 200 contains \"M52 2bxgudr approval agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 081a440e-b477-41ad-b0e0-0583d59af03d",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d/versions/1/request -> 200 contains \"M52 6niu3ew approval agent\"",
     "3. open /dashboard/ai/agents",
-    "4. click \"M52 2bxgudr approval agent\"",
+    "4. click \"M52 6niu3ew approval agent\"",
     "5. see text \"pending\"",
     "6. click \"Approve @ pending\"",
     "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640/run -> id c41c2550-70f9-4557-b723-f9fd4cd3d733",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2bxgudr: send the POVU weekly stock note?\"",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d/run -> id e05e6f40-94b8-4810-bf5d-2e6a71938670",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6niu3ew: send the POVU weekly stock note?\"",
     "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 2bxgudr: send the POVU\"",
+    "11. click \"Approve @ M52 6niu3ew: send the POVU\"",
     "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640 -> 200 contains \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640 -> 200"
+    "13. API GET /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6niu3ew: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/3677e061-275d-44cc-b235-9df6b47da640/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/0f99d164-32f2-48d7-a93b-ad12d7d948d8/decide"
+    "200 POST /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/0fca9900-bcf0-4e54-9ccf-062675a237d4/decide"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -388,6 +388,42 @@
    "shots": {
     "before": "shots/AI-5b_cto/desktop-en-before.jpg",
     "after": "shots/AI-5b_cto/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-2@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "ms": 15715,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7582e9b6-c148-4398-b812-8ce55e2d27b9",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9/versions/1/request -> 200 contains \"M52 6nyntbd denial agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 6nyntbd denial agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9/run -> id 4de5b620-5063-44b3-aef9-fe81b80fe3de",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nyntbd: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Deny @ M52 6nyntbd: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nyntbd: send the POVU weekly stock note?\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/fe4307cb-6394-49bc-93be-08b3e6befe76/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-2_cto/desktop-en-before.jpg",
+    "after": "shots/AB-2_cto/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -468,27 +504,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 16819,
+   "ms": 13283,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 8cccb492-6939-4f1f-a1c6-bd5529768ac7",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7/versions/1/request -> 200 contains \"M52 2cb3mxn approval agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7837f000-2517-46d0-8774-89a7f7e129ad",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad/versions/1/request -> 200 contains \"M52 6now3vl approval agent\"",
     "3. open /dashboard/ai/agents",
-    "4. click \"M52 2cb3mxn approval agent\"",
+    "4. click \"M52 6now3vl approval agent\"",
     "5. see text \"pending\"",
     "6. click \"Approve @ pending\"",
     "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7/run -> id ed985a65-4077-4dbb-a196-0016767610e5",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2cb3mxn: send the POVU weekly stock note?\"",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad/run -> id 8b3f1ffe-10f5-4685-8a38-4c14c0e386e7",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6now3vl: send the POVU weekly stock note?\"",
     "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 2cb3mxn: send the POVU\"",
+    "11. click \"Approve @ M52 6now3vl: send the POVU\"",
     "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7 -> 200 contains \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7 -> 200"
+    "13. API GET /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6now3vl: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/8cccb492-6939-4f1f-a1c6-bd5529768ac7/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/c2b43e08-7ec3-44e8-a094-1d882c90dfd9/decide"
+    "200 POST /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/1898df29-c0b2-4bde-8c7e-a48d16aac7a8/decide"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -543,6 +579,42 @@
    "shots": {
     "before": "shots/AI-5b_cto/desktop-sw-before.jpg",
     "after": "shots/AI-5b_cto/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-2@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "ms": 15649,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id c27e3c30-8874-4f11-b866-47670d6b0c87",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87/versions/1/request -> 200 contains \"M52 6nz6rho denial agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 6nz6rho denial agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87/run -> id 91cb8d7f-3a77-476b-8d11-30faee835272",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nz6rho: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Deny @ M52 6nz6rho: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nz6rho: send the POVU weekly stock note?\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/89835c53-3f22-4189-85b8-4e093b348e1c/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-2_cto/desktop-sw-before.jpg",
+    "after": "shots/AB-2_cto/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -623,27 +695,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 15155,
+   "ms": 9306,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7be2e327-5dfd-453b-9ccb-459c1afc3fad",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad/versions/1/request -> 200 contains \"M52 2crygqu approval agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 1665115a-743d-4e68-b54a-d2aed970d718",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718/versions/1/request -> 200 contains \"M52 6nrgwp3 approval agent\"",
     "3. open /dashboard/ai/agents",
-    "4. click \"M52 2crygqu approval agent\"",
+    "4. click \"M52 6nrgwp3 approval agent\"",
     "5. see text \"pending\"",
     "6. click \"Approve @ pending\"",
     "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad/run -> id 36f265a3-4d4d-47f6-bfd0-ec95a1ecf4a8",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2crygqu: send the POVU weekly stock note?\"",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718/run -> id 4a75218b-be9c-4674-93ad-54bd920a7d11",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nrgwp3: send the POVU weekly stock note?\"",
     "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 2crygqu: send the POVU\"",
+    "11. click \"Approve @ M52 6nrgwp3: send the POVU\"",
     "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad -> 200 contains \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad -> 200"
+    "13. API GET /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nrgwp3: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/7be2e327-5dfd-453b-9ccb-459c1afc3fad/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/05b6f74d-8aa7-408e-8711-21abba87900d/decide"
+    "200 POST /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/6cd37276-03ca-42d4-87f9-c46cd61e0f6f/decide"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -698,6 +770,42 @@
    "shots": {
     "before": "shots/AI-5b_cto/desktop-tr-before.jpg",
     "after": "shots/AI-5b_cto/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-2@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "ms": 15160,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 8e0502a8-afaa-4e31-9f2b-42b05381695f",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f/versions/1/request -> 200 contains \"M52 6nyowmd denial agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 6nyowmd denial agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f/run -> id ee9f15a5-1e45-4612-b632-6a1d61057478",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nyowmd: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Deny @ M52 6nyowmd: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nyowmd: send the POVU weekly stock note?\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/7abcf67c-ca81-4a04-997e-1026f6a388df/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-2_cto/desktop-tr-before.jpg",
+    "after": "shots/AB-2_cto/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -778,27 +886,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 16328,
+   "ms": 12089,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 4f08977c-69e3-4b76-bf49-d6a120bf5293",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293/versions/1/request -> 200 contains \"M52 2d7ffw5 approval agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7cd4f980-aae4-4ea5-bcbc-279c679a9af4",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4/versions/1/request -> 200 contains \"M52 6oedkvs approval agent\"",
     "3. open /dashboard/ai/agents",
-    "4. click \"M52 2d7ffw5 approval agent\"",
+    "4. click \"M52 6oedkvs approval agent\"",
     "5. see text \"pending\"",
     "6. click \"Approve @ pending\"",
     "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293/run -> id c62d7a2c-e932-4b45-b41d-df18f22cf957",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2d7ffw5: send the POVU weekly stock note?\"",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4/run -> id 3ceb7515-e97f-4047-a873-f66d1470441e",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6oedkvs: send the POVU weekly stock note?\"",
     "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 2d7ffw5: send the POVU\"",
+    "11. click \"Approve @ M52 6oedkvs: send the POVU\"",
     "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293 -> 200 contains \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293 -> 200"
+    "13. API GET /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6oedkvs: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/4f08977c-69e3-4b76-bf49-d6a120bf5293/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/beda2200-86f7-4384-8f2e-1283f481d32d/decide"
+    "200 POST /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/c3fecb4c-311c-430e-a498-135a98d1ee94/decide"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -853,6 +961,42 @@
    "shots": {
     "before": "shots/AI-5b_cto/mobile-en-before.jpg",
     "after": "shots/AI-5b_cto/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-2@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "ms": 16942,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id dc8c4f38-9243-42b1-a666-7f19294b3b69",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69/versions/1/request -> 200 contains \"M52 6onrdk4 denial agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 6onrdk4 denial agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69/run -> id ab41b210-9aff-4f1d-ab2c-ef9401cc56ce",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6onrdk4: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Deny @ M52 6onrdk4: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6onrdk4: send the POVU weekly stock note?\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/1e2981a7-3968-4378-91aa-256184df8a53/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-2_cto/mobile-en-before.jpg",
+    "after": "shots/AB-2_cto/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -933,27 +1077,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 16443,
+   "ms": 8684,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 440b83e6-780c-4212-ae9b-52df8ba1f136",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136/versions/1/request -> 200 contains \"M52 2dnsc93 approval agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 847ae248-e4d9-4fcc-a05e-ecac2f1f5595",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595/versions/1/request -> 200 contains \"M52 6ogpy0b approval agent\"",
     "3. open /dashboard/ai/agents",
-    "4. click \"M52 2dnsc93 approval agent\"",
+    "4. click \"M52 6ogpy0b approval agent\"",
     "5. see text \"pending\"",
     "6. click \"Approve @ pending\"",
     "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136/run -> id 89bc5f2a-6e4a-423a-849b-e74ea719ec04",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2dnsc93: send the POVU weekly stock note?\"",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595/run -> id 75cbad84-12ab-469b-b801-55a5a99c33b0",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6ogpy0b: send the POVU weekly stock note?\"",
     "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 2dnsc93: send the POVU\"",
+    "11. click \"Approve @ M52 6ogpy0b: send the POVU\"",
     "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136 -> 200 contains \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136 -> 200"
+    "13. API GET /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6ogpy0b: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/440b83e6-780c-4212-ae9b-52df8ba1f136/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/9f8eca07-cb89-46b1-97c4-177ce1bac588/decide"
+    "200 POST /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/b970d01d-7097-4b2c-b1a9-4a9fd54862be/decide"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1008,6 +1152,42 @@
    "shots": {
     "before": "shots/AI-5b_cto/mobile-sw-before.jpg",
     "after": "shots/AI-5b_cto/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AB-2@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "ms": 16950,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 608ce27a-3a09-481c-ad00-cfabf49cbf61",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61/versions/1/request -> 200 contains \"M52 6onghea denial agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 6onghea denial agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61/run -> id f5197091-b282-4c7d-806b-ebfcbafeed34",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6onghea: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Deny @ M52 6onghea: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6onghea: send the POVU weekly stock note?\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/455dd9ad-4dd1-4db9-be0a-c585b5092f8b/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-2_cto/mobile-sw-before.jpg",
+    "after": "shots/AB-2_cto/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -1088,27 +1268,27 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 14861,
+   "ms": 21195,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id b10c985b-2a61-43ba-813d-32944a595b8c",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c/versions/1/request -> 200 contains \"M52 2e49s5h approval agent\"",
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 85afccee-1bc2-42d1-b5a1-37802b623113",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113/versions/1/request -> 200 contains \"M52 6ojfron approval agent\"",
     "3. open /dashboard/ai/agents",
-    "4. click \"M52 2e49s5h approval agent\"",
+    "4. click \"M52 6ojfron approval agent\"",
     "5. see text \"pending\"",
     "6. click \"Approve @ pending\"",
     "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c/run -> id 133ba018-6227-4d9e-8fe7-e9911bf12525",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 2e49s5h: send the POVU weekly stock note?\"",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113/run -> id 5a90f942-771e-47ab-bac0-5137b825b0ea",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6ojfron: send the POVU weekly stock note?\"",
     "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 2e49s5h: send the POVU\"",
+    "11. click \"Approve @ M52 6ojfron: send the POVU\"",
     "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c -> 200 contains \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c -> 200"
+    "13. API GET /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6ojfron: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/b10c985b-2a61-43ba-813d-32944a595b8c/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/1dfb8454-0df2-4cca-82e1-33f27fed8070/decide"
+    "200 POST /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/c5d50da0-1322-4279-b839-079155b1a9e6/decide"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1166,6 +1346,42 @@
    },
    "notes": []
   },
+  "AB-2@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "ms": 17769,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 07625f2a-8f5d-4c02-af2a-7e565d853826",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826/versions/1/request -> 200 contains \"M52 6oztwtd denial agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 6oztwtd denial agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\"",
+    "7. last response has \"current_version\":1",
+    "8. as m52_owner: 3. API POST /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826/run -> id 575c9ec2-8565-45e9-b94b-70277aa35eb5",
+    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6oztwtd: send the POVU weekly stock note?\"",
+    "10. open /dashboard/ai/agents",
+    "11. click \"Deny @ M52 6oztwtd: send the POVU\"",
+    "12. last response has \"status\":\"QUEUED\"",
+    "13. API GET /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826 shows \"\"status\":\"DONE\"\"",
+    "14. API GET /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6oztwtd: send the POVU weekly stock note?\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826/versions/1/approve",
+    "200 POST /api/v1/ai-agents/gates/4a7fe444-9061-43f6-a725-60774025d46a/decide"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AB-2_cto/mobile-tr-before.jpg",
+    "after": "shots/AB-2_cto/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "AI-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -1196,41 +1412,44 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns; the stored research reads back after a reload",
-   "ms": 5086,
+   "ms": 7532,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 z5cip9z research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list z5cip9z, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rz5cip9z@povu-demo.example.com,\n",
+    "2. fill \"Source name\" = M52 6lcnaqu research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list 6lcnaqu, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r6lcnaqu@povu-demo.example.com,\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 z5cip9z research list\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 6lcnaqu research list\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
     "10. click \"Mama Njeri\"",
     "11. see text \"Sourced values\"",
-    "12. see text \"M52 z5cip9z research list, row\"",
+    "12. see text \"M52 6lcnaqu research list, row\"",
     "13. see text \"unknown\"",
-    "14. last response has M52 {u} research list, row 1, column email",
+    "14. last response has M52 6lcnaqu research list, row 1, column email",
     "15. last response has \"unknown\":true",
-    "16. open /dashboard/crm/data-hub",
-    "17. fill \"Customer search\" = Mama Njeri",
-    "18. press Tab",
-    "19. press Enter",
-    "20. click \"Mama Njeri\"",
-    "21. last response has r{u}@povu-demo.example.com"
+    "16. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"M52 6lcnaqu research list, row 1, column email\"",
+    "17. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"value\":\"r6lcnaqu@povu-demo.example.com\"\"",
+    "18. open /dashboard/crm/data-hub",
+    "19. fill \"Customer search\" = Mama Njeri",
+    "20. press Tab",
+    "21. press Enter",
+    "22. click \"Mama Njeri\"",
+    "23. last response has r6lcnaqu@povu-demo.example.com",
+    "24. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"unknown\":true\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82"
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "M52 z5cip9z research list",
-    "bytes": 3877
+    "contains": "M52 6lcnaqu research list",
+    "bytes": 1516
    },
    "shots": {
     "before": "shots/AI-2/desktop-en-before.jpg",
@@ -1361,41 +1580,44 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns; the stored research reads back after a reload",
-   "ms": 6240,
+   "ms": 7723,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 z9mvuwt research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list z9mvuwt, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rz9mvuwt@povu-demo.example.com,\n",
+    "2. fill \"Source name\" = M52 6lfyzj2 research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list 6lfyzj2, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r6lfyzj2@povu-demo.example.com,\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 z9mvuwt research list\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 6lfyzj2 research list\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
     "10. click \"Mama Njeri\"",
     "11. see text \"Sourced values\"",
-    "12. see text \"M52 z9mvuwt research list, row\"",
+    "12. see text \"M52 6lfyzj2 research list, row\"",
     "13. see text \"unknown\"",
-    "14. last response has M52 {u} research list, row 1, column email",
+    "14. last response has M52 6lfyzj2 research list, row 1, column email",
     "15. last response has \"unknown\":true",
-    "16. open /dashboard/crm/data-hub",
-    "17. fill \"Customer search\" = Mama Njeri",
-    "18. press Tab",
-    "19. press Enter",
-    "20. click \"Mama Njeri\"",
-    "21. last response has r{u}@povu-demo.example.com"
+    "16. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"M52 6lfyzj2 research list, row 1, column email\"",
+    "17. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"value\":\"r6lfyzj2@povu-demo.example.com\"\"",
+    "18. open /dashboard/crm/data-hub",
+    "19. fill \"Customer search\" = Mama Njeri",
+    "20. press Tab",
+    "21. press Enter",
+    "22. click \"Mama Njeri\"",
+    "23. last response has r6lfyzj2@povu-demo.example.com",
+    "24. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"unknown\":true\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82"
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "M52 z9mvuwt research list",
-    "bytes": 4483
+    "contains": "M52 6lfyzj2 research list",
+    "bytes": 1819
    },
    "shots": {
     "before": "shots/AI-2/desktop-sw-before.jpg",
@@ -1526,41 +1748,44 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns; the stored research reads back after a reload",
-   "ms": 5953,
+   "ms": 7418,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 z8cpg5i research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list z8cpg5i, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rz8cpg5i@povu-demo.example.com,\n",
+    "2. fill \"Source name\" = M52 6lhj2k1 research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list 6lhj2k1, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r6lhj2k1@povu-demo.example.com,\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 z8cpg5i research list\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 6lhj2k1 research list\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
     "10. click \"Mama Njeri\"",
     "11. see text \"Sourced values\"",
-    "12. see text \"M52 z8cpg5i research list, row\"",
+    "12. see text \"M52 6lhj2k1 research list, row\"",
     "13. see text \"unknown\"",
-    "14. last response has M52 {u} research list, row 1, column email",
+    "14. last response has M52 6lhj2k1 research list, row 1, column email",
     "15. last response has \"unknown\":true",
-    "16. open /dashboard/crm/data-hub",
-    "17. fill \"Customer search\" = Mama Njeri",
-    "18. press Tab",
-    "19. press Enter",
-    "20. click \"Mama Njeri\"",
-    "21. last response has r{u}@povu-demo.example.com"
+    "16. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"M52 6lhj2k1 research list, row 1, column email\"",
+    "17. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"value\":\"r6lhj2k1@povu-demo.example.com\"\"",
+    "18. open /dashboard/crm/data-hub",
+    "19. fill \"Customer search\" = Mama Njeri",
+    "20. press Tab",
+    "21. press Enter",
+    "22. click \"Mama Njeri\"",
+    "23. last response has r6lhj2k1@povu-demo.example.com",
+    "24. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"unknown\":true\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82"
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "M52 z8cpg5i research list",
-    "bytes": 4180
+    "contains": "M52 6lhj2k1 research list",
+    "bytes": 2122
    },
    "shots": {
     "before": "shots/AI-2/desktop-tr-before.jpg",
@@ -1691,41 +1916,44 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns; the stored research reads back after a reload",
-   "ms": 5266,
+   "ms": 6390,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 zb5xnud research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list zb5xnud, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rzb5xnud@povu-demo.example.com,\n",
+    "2. fill \"Source name\" = M52 6n3g8ct research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list 6n3g8ct, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r6n3g8ct@povu-demo.example.com,\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 zb5xnud research list\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 6n3g8ct research list\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
     "10. click \"Mama Njeri\"",
     "11. see text \"Sourced values\"",
-    "12. see text \"M52 zb5xnud research list, row\"",
+    "12. see text \"M52 6n3g8ct research list, row\"",
     "13. see text \"unknown\"",
-    "14. last response has M52 {u} research list, row 1, column email",
+    "14. last response has M52 6n3g8ct research list, row 1, column email",
     "15. last response has \"unknown\":true",
-    "16. open /dashboard/crm/data-hub",
-    "17. fill \"Customer search\" = Mama Njeri",
-    "18. press Tab",
-    "19. press Enter",
-    "20. click \"Mama Njeri\"",
-    "21. last response has r{u}@povu-demo.example.com"
+    "16. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"M52 6n3g8ct research list, row 1, column email\"",
+    "17. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"value\":\"r6n3g8ct@povu-demo.example.com\"\"",
+    "18. open /dashboard/crm/data-hub",
+    "19. fill \"Customer search\" = Mama Njeri",
+    "20. press Tab",
+    "21. press Enter",
+    "22. click \"Mama Njeri\"",
+    "23. last response has r6n3g8ct@povu-demo.example.com",
+    "24. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"unknown\":true\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82"
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "M52 zb5xnud research list",
-    "bytes": 4786
+    "contains": "M52 6n3g8ct research list",
+    "bytes": 2425
    },
    "shots": {
     "before": "shots/AI-2/mobile-en-before.jpg",
@@ -1856,41 +2084,44 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns; the stored research reads back after a reload",
-   "ms": 5781,
+   "ms": 6742,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 zcoutzv research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list zcoutzv, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rzcoutzv@povu-demo.example.com,\n",
+    "2. fill \"Source name\" = M52 6n8ysxd research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list 6n8ysxd, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r6n8ysxd@povu-demo.example.com,\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 zcoutzv research list\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 6n8ysxd research list\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
     "10. click \"Mama Njeri\"",
     "11. see text \"Sourced values\"",
-    "12. see text \"M52 zcoutzv research list, row\"",
+    "12. see text \"M52 6n8ysxd research list, row\"",
     "13. see text \"unknown\"",
-    "14. last response has M52 {u} research list, row 1, column email",
+    "14. last response has M52 6n8ysxd research list, row 1, column email",
     "15. last response has \"unknown\":true",
-    "16. open /dashboard/crm/data-hub",
-    "17. fill \"Customer search\" = Mama Njeri",
-    "18. press Tab",
-    "19. press Enter",
-    "20. click \"Mama Njeri\"",
-    "21. last response has r{u}@povu-demo.example.com"
+    "16. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"M52 6n8ysxd research list, row 1, column email\"",
+    "17. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"value\":\"r6n8ysxd@povu-demo.example.com\"\"",
+    "18. open /dashboard/crm/data-hub",
+    "19. fill \"Customer search\" = Mama Njeri",
+    "20. press Tab",
+    "21. press Enter",
+    "22. click \"Mama Njeri\"",
+    "23. last response has r6n8ysxd@povu-demo.example.com",
+    "24. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"unknown\":true\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82"
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "M52 zcoutzv research list",
-    "bytes": 5089
+    "contains": "M52 6n8ysxd research list",
+    "bytes": 2728
    },
    "shots": {
     "before": "shots/AI-2/mobile-sw-before.jpg",
@@ -2021,41 +2252,44 @@
    "reason": "",
    "persona": "owner",
    "flow": "Prospect research cites sources and lists unknowns; the stored research reads back after a reload",
-   "ms": 6501,
+   "ms": 6222,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 ze7crfc research list",
-    "3. fill \"Licence note\" = Synthetic POVU research list ze7crfc, internal use",
-    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,rze7crfc@povu-demo.example.com,\n",
+    "2. fill \"Source name\" = M52 6n9t0qf research list",
+    "3. fill \"Licence note\" = Synthetic POVU research list 6n9t0qf, internal use",
+    "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,r6n9t0qf@povu-demo.example.com,\n",
     "5. click \"Import\"",
-    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 ze7crfc research list\"",
+    "6. backend readback GET /api/v1/customer-data/sources contains \"M52 6n9t0qf research list\"",
     "7. fill \"Customer search\" = Mama Njeri",
     "8. press Tab",
     "9. press Enter",
     "10. click \"Mama Njeri\"",
     "11. see text \"Sourced values\"",
-    "12. see text \"M52 ze7crfc research list, row\"",
+    "12. see text \"M52 6n9t0qf research list, row\"",
     "13. see text \"unknown\"",
-    "14. last response has M52 {u} research list, row 1, column email",
+    "14. last response has M52 6n9t0qf research list, row 1, column email",
     "15. last response has \"unknown\":true",
-    "16. open /dashboard/crm/data-hub",
-    "17. fill \"Customer search\" = Mama Njeri",
-    "18. press Tab",
-    "19. press Enter",
-    "20. click \"Mama Njeri\"",
-    "21. last response has r{u}@povu-demo.example.com"
+    "16. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"M52 6n9t0qf research list, row 1, column email\"",
+    "17. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"value\":\"r6n9t0qf@povu-demo.example.com\"\"",
+    "18. open /dashboard/crm/data-hub",
+    "19. fill \"Customer search\" = Mama Njeri",
+    "20. press Tab",
+    "21. press Enter",
+    "22. click \"Mama Njeri\"",
+    "23. last response has r6n9t0qf@povu-demo.example.com",
+    "24. API GET /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"unknown\":true\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82",
-    "200 POST /api/v1/customer-data/research/a20bf562-1686-4fca-b645-26d4f72f7a82"
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
+    "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "M52 ze7crfc research list",
-    "bytes": 5392
+    "contains": "M52 6n9t0qf research list",
+    "bytes": 3031
    },
    "shots": {
     "before": "shots/AI-2/mobile-tr-before.jpg",

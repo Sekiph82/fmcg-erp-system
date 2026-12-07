@@ -1,0 +1,13 @@
+{"flow":"WA-2|desktop.en","status":"PASS","reason":""}
+{"flow":"WA-2|desktop.sw","status":"PASS","reason":""}
+{"flow":"WA-2|desktop.tr","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.en","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.sw","status":"PASS","reason":""}
+{"flow":"WA-2|mobile.tr","status":"PASS","reason":""}
+{"flow":"DE-1|desktop.en","status":"PASS","reason":""}
+{"flow":"DE-1|desktop.sw","status":"PASS","reason":""}
+{"flow":"DE-1|desktop.tr","status":"PASS","reason":""}
+{"flow":"DE-1|mobile.en","status":"PASS","reason":""}
+{"flow":"DE-1|mobile.sw","status":"PASS","reason":""}
+{"flow":"DE-1|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":924,"BLOCKED":6}

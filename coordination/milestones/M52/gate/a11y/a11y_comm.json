@@ -1,6 +1,6 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-12-05T19:35:35.130Z",
+ "updated": "2026-12-07T11:36:25.812Z",
  "cells": {
   "COM-2|desktop.en": {
    "status": "PASS",
@@ -40,6 +40,89 @@
     "4. fill \"Notes\" = M52 3clg2wq call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "COM-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-6t3p51z@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "PH-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PH-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. fill \"My answering phone\" = +254700555777"
+   ]
+  },
+  "SM-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Company",
+    "4. fill \"Scope id\" = M526takx6b",
+    "5. fill \"Label\" = M52 6takx6b quota",
+    "6. fill \"From\" = 6095-01-01",
+    "7. fill \"To\" = 6095-12-31",
+    "8. select \"Period\" = YEAR",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 6tcunda forecast"
    ]
   },
   "COM-2|desktop.sw": {
@@ -82,6 +165,89 @@
     "6. fill \"How consent was given\" = verbal at call start"
    ]
   },
+  "COM-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-6tx0jl4@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "PH-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PH-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. fill \"My answering phone\" = +254700555777"
+   ]
+  },
+  "SM-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Kampuni",
+    "4. fill \"Scope id\" = M526u4bpvn",
+    "5. fill \"Label\" = M52 6u4bpvn quota",
+    "6. fill \"From\" = 5615-01-01",
+    "7. fill \"To\" = 5615-12-31",
+    "8. select \"Period\" = Mwaka",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 6u6ljuw forecast"
+   ]
+  },
   "COM-2|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -120,6 +286,89 @@
     "4. fill \"Notes\" = M52 3rak27t call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "COM-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-6urtjur@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "PH-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PH-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. fill \"My answering phone\" = +254700555777"
+   ]
+  },
+  "SM-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Şirket",
+    "4. fill \"Scope id\" = M526uz67da",
+    "5. fill \"Label\" = M52 6uz67da quota",
+    "6. fill \"From\" = 8242-01-01",
+    "7. fill \"To\" = 8242-12-31",
+    "8. select \"Period\" = Yıl",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 6v1fhc7 forecast"
    ]
   },
   "COM-2|mobile.en": {
@@ -162,6 +411,89 @@
     "6. fill \"How consent was given\" = verbal at call start"
    ]
   },
+  "COM-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-6vma59i@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "PH-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PH-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. fill \"My answering phone\" = +254700555777"
+   ]
+  },
+  "SM-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Company",
+    "4. fill \"Scope id\" = M526vsmsbj",
+    "5. fill \"Label\" = M52 6vsmsbj quota",
+    "6. fill \"From\" = 5155-01-01",
+    "7. fill \"To\" = 5155-12-31",
+    "8. select \"Period\" = YEAR",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 6vuv1m0 forecast"
+   ]
+  },
   "COM-2|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -200,6 +532,89 @@
     "4. fill \"Notes\" = M52 3m6c0pr call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "COM-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-6wdvum3@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "PH-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PH-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. fill \"My answering phone\" = +254700555777"
+   ]
+  },
+  "SM-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Kampuni",
+    "4. fill \"Scope id\" = M526wksbzk",
+    "5. fill \"Label\" = M52 6wksbzk quota",
+    "6. fill \"From\" = 3772-01-01",
+    "7. fill \"To\" = 3772-12-31",
+    "8. select \"Period\" = Mwaka",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 6wmyzq9 forecast"
    ]
   },
   "COM-2|mobile.tr": {
@@ -242,10 +657,88 @@
     "6. fill \"How consent was given\" = verbal at call start"
    ]
   },
-  "COM-1|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "needs the mail simulators wired into the backend phase; no mailbox UI flow exists in the stack run. Covered by backend contract tests only.",
-   "flow": "Two-way mail sync (IMAP/SMTP, Gmail, Graph) against the simulator"
+  "COM-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-6x7mtlu@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "PH-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/PH-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. fill \"My answering phone\" = +254700555777"
+   ]
+  },
+  "SM-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Şirket",
+    "4. fill \"Scope id\" = M526xeinep",
+    "5. fill \"Label\" = M52 6xeinep quota",
+    "6. fill \"From\" = 4593-01-01",
+    "7. fill \"To\" = 4593-12-31",
+    "8. select \"Period\" = Yıl",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 6xgq3y2 forecast"
+   ]
   }
  }
 }

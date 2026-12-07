@@ -1,6 +1,6 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-12-05T19:35:35.131Z",
+ "updated": "2026-12-07T11:36:25.813Z",
  "cells": {
   "MK-1|desktop.en": {
    "status": "PASS",
@@ -58,6 +58,56 @@
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "WA-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "WA-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "url": "/dashboard/crm/web-analytics",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Last 7 days",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_6tjurxn_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number"
    ]
   },
   "MK-1|desktop.sw": {
@@ -118,6 +168,56 @@
     "3. fill 2 required field(s) with synthetic values"
    ]
   },
+  "WA-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "WA-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "url": "/dashboard/crm/web-analytics",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Ya mwisho 7 siku",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_6udktgp_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number"
+   ]
+  },
   "MK-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -174,6 +274,56 @@
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "WA-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "WA-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "url": "/dashboard/crm/web-analytics",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Son 7 gün",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_6v89ita_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number"
    ]
   },
   "MK-1|mobile.en": {
@@ -234,6 +384,56 @@
     "3. fill 2 required field(s) with synthetic values"
    ]
   },
+  "WA-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "WA-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "url": "/dashboard/crm/web-analytics",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Last 7 days",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_6w158ob_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number"
+   ]
+  },
   "MK-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -290,6 +490,56 @@
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values"
+   ]
+  },
+  "WA-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "WA-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "url": "/dashboard/crm/web-analytics",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Ya mwisho 7 siku",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_6wto5ju_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number"
    ]
   },
   "MK-1|mobile.tr": {
@@ -350,10 +600,55 @@
     "3. fill 2 required field(s) with synthetic values"
    ]
   },
-  "MK-2|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "the unsubscribe token is minted per sent mail; it needs MK-1 to send through the Mailpit simulator, which this stack run does not start. Backend test only.",
-   "flow": "One-click List-Unsubscribe honoured on every channel"
+  "WA-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "WA-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "url": "/dashboard/crm/web-analytics",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/WA-2/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Son 7 gün",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_6xnkvrn_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number"
+   ]
   }
  }
 }

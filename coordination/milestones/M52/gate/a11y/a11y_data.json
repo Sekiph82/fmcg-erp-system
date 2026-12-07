@@ -1,6 +1,6 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-05T19:35:35.126Z",
+ "updated": "2026-12-07T11:36:25.811Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
@@ -116,25 +116,167 @@
     "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3x62ko5@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3x62ko5@povu-demo.example.com,+254711000002\n"
    ]
   },
-  "DI-1|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "Snowflake writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "Snowflake writer through SQL API v2"
+  "DI-1|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-1/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 6tmisi4 snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_6tmisi4",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCgunvYtVwRhWOg\nohCuv9pDFJkxa/zLlj2Ll/xn7i8c9nMxGRKS1+dbKzJNLzzJDcxn6iSXZ2550VLB\nrN49UA6utVAnE00n/zRLWxAwgKIHDNTRZ3sQ+urmLWptwYyKEebUJqK2GmXVr3fC\nmNbybsvBi3ECXLX0A1J8RQYnlB9J043dJlczdkrx5tguglhOIbv/qpzwPryeB9Wy\n2UxxyK7FU6Eb1DGAzjOWXIXr2yhWKSLq/oR9XIKXGMTnYZiH1uXkGwtEFwHUeEZx\nAqs5qkhSRkATIdCHlwW6Z+ieNyqejWQ0JEeUyiaC5T43jkVvjj4ekvb6M1jwzkGp\nqiq85MmNAgMBAAECggEADKA5l4w/n3ZUA8u9wox6b84pbpMMeIDkp5eYq1PJl0Pa\ne3ivV27m0xsxYcc1+WRzfy8K3gRKm5hdVBUchcJ8Z/sBDeDCE3dEiC4VUOOtI4XX\nHfZvQD+fV9X14bzt9lalRFsfAweCombQFWHkpYZQmUA3I2r3Aoq6qxDQN/TpzeaI\nArSJEsNmcxJMKjafTpeZ/yslVwVjgfktoARAlixTN6ANLd92ohk8oQ6uWw9Z2kTJ\nWRlsa7hYLL5H+GegKWJbHwMXcL0E9CNICA5g56soEha/gNKPplb8BpbtmuvK9MEh\naZPkUJvn082KkJ1oN4d/z1eJ9RIYFDS3fhTWAhvX/QKBgQDPFDSZj7NGd3jj0Q6V\nqtluDRpGyvc+VLplfyMNE3NYuEGElje6Ybh1KYkDwJ9793YyHjoQhjuJtCOR9KAI\nGXnS8RwxvS+h86abl8KEzZDCMVFXigA79ch8AUXIRZyF19pwCm7G7oDgqwRTc95z\n52j1ORQqphnpSt7P+Ox9rmIxUwKBgQDGsxPS+iwUBOEtmCO8LDZ7snCbGPXvokm/\nqiLCfCxkYnT/Hh574Iu/XX7BL0uery8JSmqw/faAWySfRHJFyCIdDh2RYgEJ38DN\nQyB/EldL94EJdLDHLQATrLbJrlT+UM3WXJVlDnYfvNvldLF6TjBlhtbWmfjRe/yR\nIJkxRW9dnwKBgH6MCID3ckVT6Yq/TTxlhi5cz3wHuQRcXvR7t33cLxc+srtF2ZSK\n92CSG2sxocTuO0rxceZ7QZMrhLlDVzDb8LjaI7K5vIwqC9z15yelQBuMa/slGHOM\nBhLR7EUxVS/t802Y8o2bXyLtH92n53/JITkKwqo1i4wn9vX9VviPQu6FAoGBAIL4\nevKvz+oKJVrmU3evNOJoBe1VkJY5xJ6/SFYlfyVT+IZIlhNVOQgUWn5/7DpWgox/\nLsAnRhno+cS5WxFAD6xTJ44yqTiW8gDaZEseDciXBcjzz6oZsVlGmN1rOb7ACE1p\njVelJptY4yDlwC47546kSGv/5ZA/R4VplVBy0itFAoGBAL2UFsttoykzWhllGdQg\n9YEVxzbqqI67qNLFpxBYU2yL8RcWfXIiy+lnewFpGOlFVV/fAwMPF3KcmrZnyQgx\ngc6Z8QeRopKTJ10dAW8R2MsEq+On/k063oV3qatLqL85hq3GAkdEd8apx0/D42Pa\n8347shxrppDi2Amjl1VE1KTi\n-----END PRIVATE KEY-----\n"
+   ]
   },
-  "DI-2|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "BigQuery writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "BigQuery writer"
+  "DI-1|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-1/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 6ugdt9k snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_6ugdt9k",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCgunvYtVwRhWOg\nohCuv9pDFJkxa/zLlj2Ll/xn7i8c9nMxGRKS1+dbKzJNLzzJDcxn6iSXZ2550VLB\nrN49UA6utVAnE00n/zRLWxAwgKIHDNTRZ3sQ+urmLWptwYyKEebUJqK2GmXVr3fC\nmNbybsvBi3ECXLX0A1J8RQYnlB9J043dJlczdkrx5tguglhOIbv/qpzwPryeB9Wy\n2UxxyK7FU6Eb1DGAzjOWXIXr2yhWKSLq/oR9XIKXGMTnYZiH1uXkGwtEFwHUeEZx\nAqs5qkhSRkATIdCHlwW6Z+ieNyqejWQ0JEeUyiaC5T43jkVvjj4ekvb6M1jwzkGp\nqiq85MmNAgMBAAECggEADKA5l4w/n3ZUA8u9wox6b84pbpMMeIDkp5eYq1PJl0Pa\ne3ivV27m0xsxYcc1+WRzfy8K3gRKm5hdVBUchcJ8Z/sBDeDCE3dEiC4VUOOtI4XX\nHfZvQD+fV9X14bzt9lalRFsfAweCombQFWHkpYZQmUA3I2r3Aoq6qxDQN/TpzeaI\nArSJEsNmcxJMKjafTpeZ/yslVwVjgfktoARAlixTN6ANLd92ohk8oQ6uWw9Z2kTJ\nWRlsa7hYLL5H+GegKWJbHwMXcL0E9CNICA5g56soEha/gNKPplb8BpbtmuvK9MEh\naZPkUJvn082KkJ1oN4d/z1eJ9RIYFDS3fhTWAhvX/QKBgQDPFDSZj7NGd3jj0Q6V\nqtluDRpGyvc+VLplfyMNE3NYuEGElje6Ybh1KYkDwJ9793YyHjoQhjuJtCOR9KAI\nGXnS8RwxvS+h86abl8KEzZDCMVFXigA79ch8AUXIRZyF19pwCm7G7oDgqwRTc95z\n52j1ORQqphnpSt7P+Ox9rmIxUwKBgQDGsxPS+iwUBOEtmCO8LDZ7snCbGPXvokm/\nqiLCfCxkYnT/Hh574Iu/XX7BL0uery8JSmqw/faAWySfRHJFyCIdDh2RYgEJ38DN\nQyB/EldL94EJdLDHLQATrLbJrlT+UM3WXJVlDnYfvNvldLF6TjBlhtbWmfjRe/yR\nIJkxRW9dnwKBgH6MCID3ckVT6Yq/TTxlhi5cz3wHuQRcXvR7t33cLxc+srtF2ZSK\n92CSG2sxocTuO0rxceZ7QZMrhLlDVzDb8LjaI7K5vIwqC9z15yelQBuMa/slGHOM\nBhLR7EUxVS/t802Y8o2bXyLtH92n53/JITkKwqo1i4wn9vX9VviPQu6FAoGBAIL4\nevKvz+oKJVrmU3evNOJoBe1VkJY5xJ6/SFYlfyVT+IZIlhNVOQgUWn5/7DpWgox/\nLsAnRhno+cS5WxFAD6xTJ44yqTiW8gDaZEseDciXBcjzz6oZsVlGmN1rOb7ACE1p\njVelJptY4yDlwC47546kSGv/5ZA/R4VplVBy0itFAoGBAL2UFsttoykzWhllGdQg\n9YEVxzbqqI67qNLFpxBYU2yL8RcWfXIiy+lnewFpGOlFVV/fAwMPF3KcmrZnyQgx\ngc6Z8QeRopKTJ10dAW8R2MsEq+On/k063oV3qatLqL85hq3GAkdEd8apx0/D42Pa\n8347shxrppDi2Amjl1VE1KTi\n-----END PRIVATE KEY-----\n"
+   ]
   },
-  "DI-3|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "pyarrow export writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "Parquet export with schema evolution"
+  "DI-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-1/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 6vb294j snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_6vb294j",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCgunvYtVwRhWOg\nohCuv9pDFJkxa/zLlj2Ll/xn7i8c9nMxGRKS1+dbKzJNLzzJDcxn6iSXZ2550VLB\nrN49UA6utVAnE00n/zRLWxAwgKIHDNTRZ3sQ+urmLWptwYyKEebUJqK2GmXVr3fC\nmNbybsvBi3ECXLX0A1J8RQYnlB9J043dJlczdkrx5tguglhOIbv/qpzwPryeB9Wy\n2UxxyK7FU6Eb1DGAzjOWXIXr2yhWKSLq/oR9XIKXGMTnYZiH1uXkGwtEFwHUeEZx\nAqs5qkhSRkATIdCHlwW6Z+ieNyqejWQ0JEeUyiaC5T43jkVvjj4ekvb6M1jwzkGp\nqiq85MmNAgMBAAECggEADKA5l4w/n3ZUA8u9wox6b84pbpMMeIDkp5eYq1PJl0Pa\ne3ivV27m0xsxYcc1+WRzfy8K3gRKm5hdVBUchcJ8Z/sBDeDCE3dEiC4VUOOtI4XX\nHfZvQD+fV9X14bzt9lalRFsfAweCombQFWHkpYZQmUA3I2r3Aoq6qxDQN/TpzeaI\nArSJEsNmcxJMKjafTpeZ/yslVwVjgfktoARAlixTN6ANLd92ohk8oQ6uWw9Z2kTJ\nWRlsa7hYLL5H+GegKWJbHwMXcL0E9CNICA5g56soEha/gNKPplb8BpbtmuvK9MEh\naZPkUJvn082KkJ1oN4d/z1eJ9RIYFDS3fhTWAhvX/QKBgQDPFDSZj7NGd3jj0Q6V\nqtluDRpGyvc+VLplfyMNE3NYuEGElje6Ybh1KYkDwJ9793YyHjoQhjuJtCOR9KAI\nGXnS8RwxvS+h86abl8KEzZDCMVFXigA79ch8AUXIRZyF19pwCm7G7oDgqwRTc95z\n52j1ORQqphnpSt7P+Ox9rmIxUwKBgQDGsxPS+iwUBOEtmCO8LDZ7snCbGPXvokm/\nqiLCfCxkYnT/Hh574Iu/XX7BL0uery8JSmqw/faAWySfRHJFyCIdDh2RYgEJ38DN\nQyB/EldL94EJdLDHLQATrLbJrlT+UM3WXJVlDnYfvNvldLF6TjBlhtbWmfjRe/yR\nIJkxRW9dnwKBgH6MCID3ckVT6Yq/TTxlhi5cz3wHuQRcXvR7t33cLxc+srtF2ZSK\n92CSG2sxocTuO0rxceZ7QZMrhLlDVzDb8LjaI7K5vIwqC9z15yelQBuMa/slGHOM\nBhLR7EUxVS/t802Y8o2bXyLtH92n53/JITkKwqo1i4wn9vX9VviPQu6FAoGBAIL4\nevKvz+oKJVrmU3evNOJoBe1VkJY5xJ6/SFYlfyVT+IZIlhNVOQgUWn5/7DpWgox/\nLsAnRhno+cS5WxFAD6xTJ44yqTiW8gDaZEseDciXBcjzz6oZsVlGmN1rOb7ACE1p\njVelJptY4yDlwC47546kSGv/5ZA/R4VplVBy0itFAoGBAL2UFsttoykzWhllGdQg\n9YEVxzbqqI67qNLFpxBYU2yL8RcWfXIiy+lnewFpGOlFVV/fAwMPF3KcmrZnyQgx\ngc6Z8QeRopKTJ10dAW8R2MsEq+On/k063oV3qatLqL85hq3GAkdEd8apx0/D42Pa\n8347shxrppDi2Amjl1VE1KTi\n-----END PRIVATE KEY-----\n"
+   ]
   },
-  "DI-4|*": {
-   "status": "NOT_SCRIPTED",
-   "reason": "Search Console writers run through the Data Sync UI only against provider simulators that the persona stack run (m52_walk_sims.py) does not start; contract tests live in backend/tests (test_m4x data-sync files).",
-   "flow": "Search Console pull (paging past 25 000 rows)"
+  "DI-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-1/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 6w3pkis snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_6w3pkis",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCgunvYtVwRhWOg\nohCuv9pDFJkxa/zLlj2Ll/xn7i8c9nMxGRKS1+dbKzJNLzzJDcxn6iSXZ2550VLB\nrN49UA6utVAnE00n/zRLWxAwgKIHDNTRZ3sQ+urmLWptwYyKEebUJqK2GmXVr3fC\nmNbybsvBi3ECXLX0A1J8RQYnlB9J043dJlczdkrx5tguglhOIbv/qpzwPryeB9Wy\n2UxxyK7FU6Eb1DGAzjOWXIXr2yhWKSLq/oR9XIKXGMTnYZiH1uXkGwtEFwHUeEZx\nAqs5qkhSRkATIdCHlwW6Z+ieNyqejWQ0JEeUyiaC5T43jkVvjj4ekvb6M1jwzkGp\nqiq85MmNAgMBAAECggEADKA5l4w/n3ZUA8u9wox6b84pbpMMeIDkp5eYq1PJl0Pa\ne3ivV27m0xsxYcc1+WRzfy8K3gRKm5hdVBUchcJ8Z/sBDeDCE3dEiC4VUOOtI4XX\nHfZvQD+fV9X14bzt9lalRFsfAweCombQFWHkpYZQmUA3I2r3Aoq6qxDQN/TpzeaI\nArSJEsNmcxJMKjafTpeZ/yslVwVjgfktoARAlixTN6ANLd92ohk8oQ6uWw9Z2kTJ\nWRlsa7hYLL5H+GegKWJbHwMXcL0E9CNICA5g56soEha/gNKPplb8BpbtmuvK9MEh\naZPkUJvn082KkJ1oN4d/z1eJ9RIYFDS3fhTWAhvX/QKBgQDPFDSZj7NGd3jj0Q6V\nqtluDRpGyvc+VLplfyMNE3NYuEGElje6Ybh1KYkDwJ9793YyHjoQhjuJtCOR9KAI\nGXnS8RwxvS+h86abl8KEzZDCMVFXigA79ch8AUXIRZyF19pwCm7G7oDgqwRTc95z\n52j1ORQqphnpSt7P+Ox9rmIxUwKBgQDGsxPS+iwUBOEtmCO8LDZ7snCbGPXvokm/\nqiLCfCxkYnT/Hh574Iu/XX7BL0uery8JSmqw/faAWySfRHJFyCIdDh2RYgEJ38DN\nQyB/EldL94EJdLDHLQATrLbJrlT+UM3WXJVlDnYfvNvldLF6TjBlhtbWmfjRe/yR\nIJkxRW9dnwKBgH6MCID3ckVT6Yq/TTxlhi5cz3wHuQRcXvR7t33cLxc+srtF2ZSK\n92CSG2sxocTuO0rxceZ7QZMrhLlDVzDb8LjaI7K5vIwqC9z15yelQBuMa/slGHOM\nBhLR7EUxVS/t802Y8o2bXyLtH92n53/JITkKwqo1i4wn9vX9VviPQu6FAoGBAIL4\nevKvz+oKJVrmU3evNOJoBe1VkJY5xJ6/SFYlfyVT+IZIlhNVOQgUWn5/7DpWgox/\nLsAnRhno+cS5WxFAD6xTJ44yqTiW8gDaZEseDciXBcjzz6oZsVlGmN1rOb7ACE1p\njVelJptY4yDlwC47546kSGv/5ZA/R4VplVBy0itFAoGBAL2UFsttoykzWhllGdQg\n9YEVxzbqqI67qNLFpxBYU2yL8RcWfXIiy+lnewFpGOlFVV/fAwMPF3KcmrZnyQgx\ngc6Z8QeRopKTJ10dAW8R2MsEq+On/k063oV3qatLqL85hq3GAkdEd8apx0/D42Pa\n8347shxrppDi2Amjl1VE1KTi\n-----END PRIVATE KEY-----\n"
+   ]
+  },
+  "DI-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-1/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 6wwvgqi snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_6wwvgqi",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCgunvYtVwRhWOg\nohCuv9pDFJkxa/zLlj2Ll/xn7i8c9nMxGRKS1+dbKzJNLzzJDcxn6iSXZ2550VLB\nrN49UA6utVAnE00n/zRLWxAwgKIHDNTRZ3sQ+urmLWptwYyKEebUJqK2GmXVr3fC\nmNbybsvBi3ECXLX0A1J8RQYnlB9J043dJlczdkrx5tguglhOIbv/qpzwPryeB9Wy\n2UxxyK7FU6Eb1DGAzjOWXIXr2yhWKSLq/oR9XIKXGMTnYZiH1uXkGwtEFwHUeEZx\nAqs5qkhSRkATIdCHlwW6Z+ieNyqejWQ0JEeUyiaC5T43jkVvjj4ekvb6M1jwzkGp\nqiq85MmNAgMBAAECggEADKA5l4w/n3ZUA8u9wox6b84pbpMMeIDkp5eYq1PJl0Pa\ne3ivV27m0xsxYcc1+WRzfy8K3gRKm5hdVBUchcJ8Z/sBDeDCE3dEiC4VUOOtI4XX\nHfZvQD+fV9X14bzt9lalRFsfAweCombQFWHkpYZQmUA3I2r3Aoq6qxDQN/TpzeaI\nArSJEsNmcxJMKjafTpeZ/yslVwVjgfktoARAlixTN6ANLd92ohk8oQ6uWw9Z2kTJ\nWRlsa7hYLL5H+GegKWJbHwMXcL0E9CNICA5g56soEha/gNKPplb8BpbtmuvK9MEh\naZPkUJvn082KkJ1oN4d/z1eJ9RIYFDS3fhTWAhvX/QKBgQDPFDSZj7NGd3jj0Q6V\nqtluDRpGyvc+VLplfyMNE3NYuEGElje6Ybh1KYkDwJ9793YyHjoQhjuJtCOR9KAI\nGXnS8RwxvS+h86abl8KEzZDCMVFXigA79ch8AUXIRZyF19pwCm7G7oDgqwRTc95z\n52j1ORQqphnpSt7P+Ox9rmIxUwKBgQDGsxPS+iwUBOEtmCO8LDZ7snCbGPXvokm/\nqiLCfCxkYnT/Hh574Iu/XX7BL0uery8JSmqw/faAWySfRHJFyCIdDh2RYgEJ38DN\nQyB/EldL94EJdLDHLQATrLbJrlT+UM3WXJVlDnYfvNvldLF6TjBlhtbWmfjRe/yR\nIJkxRW9dnwKBgH6MCID3ckVT6Yq/TTxlhi5cz3wHuQRcXvR7t33cLxc+srtF2ZSK\n92CSG2sxocTuO0rxceZ7QZMrhLlDVzDb8LjaI7K5vIwqC9z15yelQBuMa/slGHOM\nBhLR7EUxVS/t802Y8o2bXyLtH92n53/JITkKwqo1i4wn9vX9VviPQu6FAoGBAIL4\nevKvz+oKJVrmU3evNOJoBe1VkJY5xJ6/SFYlfyVT+IZIlhNVOQgUWn5/7DpWgox/\nLsAnRhno+cS5WxFAD6xTJ44yqTiW8gDaZEseDciXBcjzz6oZsVlGmN1rOb7ACE1p\njVelJptY4yDlwC47546kSGv/5ZA/R4VplVBy0itFAoGBAL2UFsttoykzWhllGdQg\n9YEVxzbqqI67qNLFpxBYU2yL8RcWfXIiy+lnewFpGOlFVV/fAwMPF3KcmrZnyQgx\ngc6Z8QeRopKTJ10dAW8R2MsEq+On/k063oV3qatLqL85hq3GAkdEd8apx0/D42Pa\n8347shxrppDi2Amjl1VE1KTi\n-----END PRIVATE KEY-----\n"
+   ]
+  },
+  "DI-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-1/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 6xqsm67 snowflake",
+    "4. select \"Target kind\" = SNOWFLAKE",
+    "5. fill \"Account identifier\" = POVU-DEMO",
+    "6. fill \"Loader user\" = ERP_LOADER",
+    "7. fill \"Role (least privilege)\" = ERP_LOADER",
+    "8. fill \"Warehouse\" = LOAD_WH",
+    "9. fill \"Database\" = POVU_DW",
+    "10. fill \"Schema\" = ERP_M52_6xqsm67",
+    "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
+    "12. fill \"Credential\" = -----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCgunvYtVwRhWOg\nohCuv9pDFJkxa/zLlj2Ll/xn7i8c9nMxGRKS1+dbKzJNLzzJDcxn6iSXZ2550VLB\nrN49UA6utVAnE00n/zRLWxAwgKIHDNTRZ3sQ+urmLWptwYyKEebUJqK2GmXVr3fC\nmNbybsvBi3ECXLX0A1J8RQYnlB9J043dJlczdkrx5tguglhOIbv/qpzwPryeB9Wy\n2UxxyK7FU6Eb1DGAzjOWXIXr2yhWKSLq/oR9XIKXGMTnYZiH1uXkGwtEFwHUeEZx\nAqs5qkhSRkATIdCHlwW6Z+ieNyqejWQ0JEeUyiaC5T43jkVvjj4ekvb6M1jwzkGp\nqiq85MmNAgMBAAECggEADKA5l4w/n3ZUA8u9wox6b84pbpMMeIDkp5eYq1PJl0Pa\ne3ivV27m0xsxYcc1+WRzfy8K3gRKm5hdVBUchcJ8Z/sBDeDCE3dEiC4VUOOtI4XX\nHfZvQD+fV9X14bzt9lalRFsfAweCombQFWHkpYZQmUA3I2r3Aoq6qxDQN/TpzeaI\nArSJEsNmcxJMKjafTpeZ/yslVwVjgfktoARAlixTN6ANLd92ohk8oQ6uWw9Z2kTJ\nWRlsa7hYLL5H+GegKWJbHwMXcL0E9CNICA5g56soEha/gNKPplb8BpbtmuvK9MEh\naZPkUJvn082KkJ1oN4d/z1eJ9RIYFDS3fhTWAhvX/QKBgQDPFDSZj7NGd3jj0Q6V\nqtluDRpGyvc+VLplfyMNE3NYuEGElje6Ybh1KYkDwJ9793YyHjoQhjuJtCOR9KAI\nGXnS8RwxvS+h86abl8KEzZDCMVFXigA79ch8AUXIRZyF19pwCm7G7oDgqwRTc95z\n52j1ORQqphnpSt7P+Ox9rmIxUwKBgQDGsxPS+iwUBOEtmCO8LDZ7snCbGPXvokm/\nqiLCfCxkYnT/Hh574Iu/XX7BL0uery8JSmqw/faAWySfRHJFyCIdDh2RYgEJ38DN\nQyB/EldL94EJdLDHLQATrLbJrlT+UM3WXJVlDnYfvNvldLF6TjBlhtbWmfjRe/yR\nIJkxRW9dnwKBgH6MCID3ckVT6Yq/TTxlhi5cz3wHuQRcXvR7t33cLxc+srtF2ZSK\n92CSG2sxocTuO0rxceZ7QZMrhLlDVzDb8LjaI7K5vIwqC9z15yelQBuMa/slGHOM\nBhLR7EUxVS/t802Y8o2bXyLtH92n53/JITkKwqo1i4wn9vX9VviPQu6FAoGBAIL4\nevKvz+oKJVrmU3evNOJoBe1VkJY5xJ6/SFYlfyVT+IZIlhNVOQgUWn5/7DpWgox/\nLsAnRhno+cS5WxFAD6xTJ44yqTiW8gDaZEseDciXBcjzz6oZsVlGmN1rOb7ACE1p\njVelJptY4yDlwC47546kSGv/5ZA/R4VplVBy0itFAoGBAL2UFsttoykzWhllGdQg\n9YEVxzbqqI67qNLFpxBYU2yL8RcWfXIiy+lnewFpGOlFVV/fAwMPF3KcmrZnyQgx\ngc6Z8QeRopKTJ10dAW8R2MsEq+On/k063oV3qatLqL85hq3GAkdEd8apx0/D42Pa\n8347shxrppDi2Amjl1VE1KTi\n-----END PRIVATE KEY-----\n"
+   ]
   }
  }
 }
