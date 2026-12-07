@@ -1,0 +1,29 @@
+{
+  "sha": "98c4bc961bd6f2ff0d255def644d124fce5206cf",
+  "template": "m61_tmpl",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m52_s01_t017_tenancy_db.py",
+      "flags": [
+        "M52_T017_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_75ed0f20e92c0fb5e2dd",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "46 passed, 131 warnings in 149.61s (0:02:29)",
+      "counts": {
+        "passed": 46
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

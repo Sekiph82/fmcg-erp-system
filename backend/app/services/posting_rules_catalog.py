@@ -88,7 +88,9 @@ async def missing_rule(db, module: str, event: str, what: str) -> None:
 async def _accounts(db) -> dict:
     from app.models.finance import ChartOfAccount
 
-    return {a.code: a for a in (await db.execute(select(ChartOfAccount))).scalars()}
+    from app.db.seed_finance import _MINE
+
+    return {a.code: a for a in (await db.execute(select(ChartOfAccount).where(_MINE))).scalars()}
 
 
 async def overview(db) -> dict:

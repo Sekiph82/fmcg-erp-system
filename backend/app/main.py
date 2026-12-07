@@ -76,10 +76,8 @@ async def lifespan(app: FastAPI):
             await seed_admin(db)
         async with AsyncSessionLocal() as db:
             await seed_management_users(db)
-        from app.db.seed_finance import seed_finance_data
-        async with AsyncSessionLocal() as db:
-            await seed_finance_data(db)
-            await db.commit()  # the seed only flushes: without this the chart of accounts never persisted
+        from app.db.seed_finance import seed_all_company_books
+        await seed_all_company_books()
         if settings.SEED_DEMO_DATA:
             from app.db.seed_production import seed_production_data
             async with AsyncSessionLocal() as db:

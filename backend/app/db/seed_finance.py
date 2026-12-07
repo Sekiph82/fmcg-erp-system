@@ -12,7 +12,7 @@ from datetime import date
 from typing import Optional
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.finance import (
@@ -26,6 +26,8 @@ from app.models.finance import (
 from app.models.dimensions import CostCenter, CostCenterType
 
 logger = logging.getLogger(__name__)
+# the transaction's company only (RLS does this for the app role; a table-owner session would otherwise see another company's row)
+_MINE = text("company_id = app_default_company_id()")
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -40,7 +42,7 @@ async def _get_or_create_account(
     parent_id: Optional[UUID] = None,
     notes: Optional[str] = None,
 ) -> ChartOfAccount:
-    r = await db.execute(select(ChartOfAccount).where(ChartOfAccount.code == code))
+    r = await db.execute(select(ChartOfAccount).where(ChartOfAccount.code == code, _MINE))
     acct = r.scalar_one_or_none()
     if acct:
         return acct
@@ -65,7 +67,7 @@ async def _get_or_create_cost_center(
     name: str,
     center_type: CostCenterType,
 ) -> CostCenter:
-    r = await db.execute(select(CostCenter).where(CostCenter.cost_center_code == code))
+    r = await db.execute(select(CostCenter).where(CostCenter.cost_center_code == code, _MINE))
     cc = r.scalar_one_or_none()
     if cc:
         return cc
@@ -86,7 +88,7 @@ async def _get_or_create_fiscal_year(
     start_date: date,
     end_date: date,
 ) -> FiscalYear:
-    r = await db.execute(select(FiscalYear).where(FiscalYear.year_code == year_code))
+    r = await db.execute(select(FiscalYear).where(FiscalYear.year_code == year_code, _MINE))
     fy = r.scalar_one_or_none()
     if fy:
         return fy
@@ -110,7 +112,7 @@ async def _get_or_create_accounting_period(
     period_end: date,
 ) -> AccountingPeriod:
     r = await db.execute(
-        select(AccountingPeriod).where(AccountingPeriod.period_ym == period_ym)
+        select(AccountingPeriod).where(AccountingPeriod.period_ym == period_ym, _MINE)
     )
     ap = r.scalar_one_or_none()
     if ap:
@@ -354,3 +356,17 @@ async def seed_finance_data(db: AsyncSession) -> None:
 
     await db.flush()
     logger.info("Finance seed complete")
+
+
+async def seed_all_company_books() -> int:
+    """Startup: every active company gets the standard books (idempotent), also companies not created through the company API
+    (seed scripts, companies older than M52.S01.T017), so posting rules can be proposed for each. Returns companies done."""
+    from app.core.tenant_context import each_company
+    from app.db.session import AsyncSessionLocal
+    n = 0
+    async for _cid in each_company():
+        async with AsyncSessionLocal() as db:
+            await seed_finance_data(db)
+            await db.commit()   # the seed only flushes
+        n += 1
+    return n

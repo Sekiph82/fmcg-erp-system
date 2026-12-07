@@ -542,6 +542,45 @@ async def test_a_new_company_gets_its_own_chart_of_accounts(world):
 
 @DB
 @pytest.mark.asyncio
+async def test_startup_gives_every_company_the_standard_books(world):
+    """Owner 2026-12-07: a company created outside the company API (seed script, older company) had no chart, so posting rules
+    could not be proposed (422 'Account 1100 is missing'). Startup now seeds the standard books for every active company."""
+    from app.db.seed_finance import seed_all_company_books
+    q = "SELECT count(*) FROM chart_of_accounts WHERE company_id = :c"
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        t0 = (await c.execute(text("SELECT (clock_timestamp() AT TIME ZONE 'UTC') - interval '5 seconds'"))).scalar()
+    await sup.dispose()
+    try:
+        await _seed_all_and_check(world, q, seed_all_company_books)
+    finally:   # later tests downgrade through 0088, which needs business keys unique across companies: remove what this test added
+        sup = create_async_engine(SUPER_URL)
+        async with sup.begin() as c:
+            for t in ("accounting_periods", "fiscal_years", "cost_centers", "chart_of_accounts"):
+                if t == "chart_of_accounts":   # children before parents
+                    await c.execute(text("DELETE FROM chart_of_accounts WHERE created_at >= :t AND parent_id IS NOT NULL"), {"t": t0})
+                await c.execute(text(f"DELETE FROM {t} WHERE created_at >= :t"), {"t": t0})
+        await sup.dispose()
+
+
+async def _seed_all_and_check(world, q, seed_all_company_books):
+    assert await seed_all_company_books() >= 2
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        first = {t: (await c.execute(text(q), {"c": world[t]})).scalar() for t in ("A", "B")}
+    await sup.dispose()
+    await seed_all_company_books()                                   # idempotent: nothing added the second time
+    sup = create_async_engine(SUPER_URL)
+    async with sup.connect() as c:
+        again = {t: (await c.execute(text(q), {"c": world[t]})).scalar() for t in ("A", "B")}
+        dup = (await c.execute(text("SELECT count(*) FROM (SELECT company_id, code FROM chart_of_accounts GROUP BY 1, 2 HAVING count(*) > 1) d"))).scalar()
+        has_1100 = (await c.execute(text("SELECT count(*) FROM chart_of_accounts WHERE code = '1100' AND company_id = :c"), {"c": world["B"]})).scalar()
+    await sup.dispose()
+    assert first["B"] > 20 and has_1100 == 1 and again == first and dup == 0, (first, again)
+
+
+@DB
+@pytest.mark.asyncio
 async def test_portal_realm_user_acts_in_the_company_of_their_account(world):
     """The signed realm cookie names the person; their own row (not the client) decides the company."""
     import jwt
