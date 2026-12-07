@@ -46,6 +46,9 @@ class DeliveryTrip(Base, TimestampMixin):
     route_notes = Column(Text, nullable=True)
     departed_at = Column(DateTime(timezone=True), nullable=True)
     returned_at = Column(DateTime(timezone=True), nullable=True)
+    last_lat = Column(Numeric(10, 7), nullable=True)      # live position from the driver's phone while on the road
+    last_lng = Column(Numeric(10, 7), nullable=True)
+    last_seen_at = Column(DateTime(timezone=True), nullable=True)
     created_by_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
 
     warehouse = relationship("Warehouse")

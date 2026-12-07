@@ -391,6 +391,23 @@ async def catalog(search: Optional[str] = Query(None, max_length=100), page: int
     return {"currency": customer.currency, "page": page, "items": items, "has_more": len(rows) == 50}
 
 
+VAN_LIVE_MINUTES = 15   # a van that has not reported for this long is off the map
+
+
+@router.get("/vans/live")
+async def live_vans(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+    """Where the street-sales vans are now. Van code and position only: never the driver's name or phone."""
+    from app.models.van_sales import Van, VanStatus
+
+    await _customer(db, user)
+    since = datetime.now(timezone.utc) - timedelta(minutes=VAN_LIVE_MINUTES)
+    rows = (await db.execute(select(Van).where(Van.status.in_((VanStatus.ACTIVE.value, VanStatus.ON_ROUTE.value)),
+                                               Van.last_seen_at >= since, Van.last_lat.is_not(None))
+                             .order_by(Van.van_code))).scalars().all()
+    return {"refresh_seconds": 30, "vans": [{"van_code": v.van_code, "lat": float(v.last_lat), "lng": float(v.last_lng),
+                                             "last_seen_at": v.last_seen_at.isoformat()} for v in rows]}
+
+
 async def _priced(db: AsyncSession, body: OrderIn, customer, dist):
     """Server prices of an order's lines (list price for the account, before promotions) and the payment method; 422 when not orderable."""
     from app.models.master import Product

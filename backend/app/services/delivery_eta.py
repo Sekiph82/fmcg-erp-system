@@ -3,7 +3,8 @@
 The estimate follows the driver's trip: stops are driven in their delivery sequence; each leg takes the straight-line
 distance between the outlets' GPS points × a road factor at an average speed for the vehicle, plus a fixed time at each
 stop. It starts from the last delivery on the trip (or the departure); while the trip has not left, only the planned
-date is known. ponytail: straight-line × road factor, no traffic or road network — swap in a routing API when one is
+date is known. When the driver's phone reports the vehicle's position (at most 15 minutes old), the estimate starts from
+there instead. ponytail: straight-line × road factor, no traffic or road network — swap in a routing API when one is
 contracted; the knobs below are the calibration.
 """
 from __future__ import annotations
@@ -17,6 +18,7 @@ SPEED_KMH = {"MOTORBIKE": 25.0}   # town average; anything else uses DEFAULT_SPE
 DEFAULT_SPEED_KMH = 30.0
 STOP_MINUTES = 10                 # unloading / signing at each outlet
 UNKNOWN_LEG_MINUTES = 20          # an outlet without GPS
+LIVE_MINUTES = 15                 # a position older than this is not "live": the estimate falls back to the last delivery
 
 
 def _km(a, b) -> Optional[float]:
@@ -28,14 +30,16 @@ def _km(a, b) -> Optional[float]:
 
 
 def stop_etas(stops: list[dict], departed_at: Optional[datetime], vehicle_type: Optional[str],
-              now: datetime) -> dict[int, datetime]:
-    """stops: [{"seq", "delivered_at" (or None), "pos" (lat, lng) or None}]. Returns {seq: eta} for undelivered stops,
-    or {} when the trip has not left yet."""
+              now: datetime, live: Optional[tuple] = None) -> dict[int, datetime]:
+    """stops: [{"seq", "delivered_at" (or None), "pos" (lat, lng) or None}]; live: ((lat, lng), seen_at) from the driver's phone.
+    Returns {seq: eta} for undelivered stops, or {} when the trip has not left yet."""
     done = sorted((s for s in stops if s["delivered_at"]), key=lambda s: s["delivered_at"])
     t = done[-1]["delivered_at"] if done else departed_at
     if t is None:
         return {}
     pos = done[-1]["pos"] if done else None
+    if live and live[1] >= t and now - live[1] <= timedelta(minutes=LIVE_MINUTES):
+        pos, t = live   # drive on from where the vehicle is now, not from the last delivery
     speed = SPEED_KMH.get((vehicle_type or "").upper(), DEFAULT_SPEED_KMH)
     out = {}
     for s in sorted((s for s in stops if not s["delivered_at"]), key=lambda s: s["seq"]):
@@ -83,7 +87,7 @@ async def order_tracking(db, so) -> dict:
     trip = await db.get(DeliveryTrip, stop.trip_id) if stop else None
     stage = stage_of(so.status.value, ship_status, trip.status.value if trip else None, stop.status.value if stop else None)
     out = {"stage": stage, "stages": list(STAGES), "eta": None, "eta_date": None, "delivered_at": None,
-           "stops_before": None, "vehicle": None}
+           "stops_before": None, "vehicle": None, "vehicle_position": None}
     if stage == "delivered" and stop:
         pod = (await db.execute(select(ProofOfDelivery).where(ProofOfDelivery.trip_order_id == stop.id))).scalar_one_or_none()
         out["delivered_at"] = pod.delivered_at.isoformat() if pod and pod.delivered_at else None
@@ -107,7 +111,13 @@ async def order_tracking(db, so) -> dict:
               "delivered_at": r.delivered_at or (trip.departed_at if r.status.value in failed else None)}
              for r in rows]
     out["stops_before"] = sum(1 for s in stops if not s["delivered_at"] and s["seq"] < stop.delivery_sequence)
-    etas = stop_etas(stops, trip.departed_at, trip.vehicle_type, datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
+    live = None
+    if trip.last_seen_at and trip.last_lat is not None and now - trip.last_seen_at <= timedelta(minutes=LIVE_MINUTES):
+        live = ((trip.last_lat, trip.last_lng), trip.last_seen_at)
+        if stage == "on_the_way":   # this order's own vehicle only; no driver name or phone
+            out["vehicle_position"] = {"lat": float(trip.last_lat), "lng": float(trip.last_lng), "at": trip.last_seen_at.isoformat()}
+    etas = stop_etas(stops, trip.departed_at, trip.vehicle_type, now, live)
     if stop.delivery_sequence in etas:
         out["eta"] = etas[stop.delivery_sequence].isoformat()
     return out
@@ -124,6 +134,11 @@ if __name__ == "__main__":  # self-check of the estimate
     assert stop_etas([{"seq": 1, "delivered_at": None, "pos": a}], None, None, t0) == {}   # not left yet
     late = stop_etas([{"seq": 1, "delivered_at": None, "pos": a}], t0, None, t0 + timedelta(hours=2))
     assert late[1] == t0 + timedelta(hours=2)                         # running late: never in the past
+    # live position: drive on from the vehicle's fix, not from stop 1 delivered 30 min ago; a stale fix is ignored
+    t1, far = t0 + timedelta(minutes=30), (-1.4000, 36.8000)   # the vehicle is ~15 km away from stop 2
+    two = [{"seq": 1, "delivered_at": t0, "pos": a}, {"seq": 2, "delivered_at": None, "pos": b}]
+    assert stop_etas(two, None, None, t1, (far, t1))[2] > t1 + timedelta(minutes=30)
+    assert stop_etas(two, None, None, t1, (far, t1 - timedelta(minutes=LIVE_MINUTES + 1)))[2] == t1
     assert stage_of("DRAFT", [], None, None) == "received" and stage_of("CONFIRMED", ["PENDING"], None, None) == "preparing"
     assert stage_of("SHIPPED", ["DISPATCHED"], "IN_TRANSIT", "PENDING") == "on_the_way"
     assert stage_of("SHIPPED", ["DISPATCHED"], "COMPLETED", "DELIVERED") == "delivered"

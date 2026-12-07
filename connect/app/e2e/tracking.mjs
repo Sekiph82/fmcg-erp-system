@@ -1,6 +1,6 @@
 // M54.S01.T004 delivery progress in the POVU CONNECT order detail (UI check): a partner opens an order that is on a trip and sees the
-// estimated arrival and how many stops are before theirs, as the ERP's order_tracking returns them (no live driver location exists or is
-// shown). The ERP answer is stubbed in the browser with the exact response shape (backend contract: test_m38_s01_distributor_portal_db.py);
+// estimated arrival and how many stops are before theirs, as the ERP's order_tracking returns them. Without a live position no map is
+// shown; with one (driver's phone, owner 2026-12-07) a map shows the vehicle and follows it as the ERP answer changes. The ERP answer is stubbed in the browser with the exact response shape (backend contract: test_m38_s01_distributor_portal_db.py);
 // sign-in is a real local Synapse session. Synthetic data, prints no secret.
 // Usage: node connect/app/e2e/tracking.mjs [evidence dir]
 import { chromium } from "../../../frontend/node_modules/playwright/index.mjs";
@@ -42,6 +42,24 @@ try {
   check("stops before yours shown", await page.getByText("2 stop(s) before yours").isVisible());
   check("no map or driver position on the page", (await page.locator("iframe, canvas, [class*=map]").count()) === 0);
   if (shots) await page.screenshot({ path: `${shots}/T004_connect_tracking.png` });
+  // live position: the order detail shows the vehicle on a map and follows it (the app re-reads the order every 30 s)
+  await page.route("**/tile.openstreetmap.org/**", (route) => route.fulfill({ contentType: "image/png",
+    body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64") }));
+  detail.tracking.vehicle_position = { lat: -1.2921, lng: 36.8219, at: new Date().toISOString() };
+  await page.goto(`${APP}/?order=${id}`);   // the app drops ?order= from the address once read
+  await page.getByRole("heading", { name: detail.order_no }).waitFor({ timeout: 30000 });
+  const map = page.getByRole("img", { name: "Your delivery is here" });
+  check("live position: map with the vehicle shown", await map.isVisible() && (await page.locator(".leaflet-tooltip", { hasText: "Your delivery is here" }).count()) === 1);
+  const pane = () => page.evaluate(() => document.querySelector(".leaflet-map-pane")?.getAttribute("style") ?? "");
+  let reads = 0;
+  page.on("request", (r) => { if (r.url().endsWith(`/orders/${id}`)) reads += 1; });
+  const before = await pane();
+  detail.tracking.vehicle_position = { lat: -1.2851, lng: 36.8302, at: new Date().toISOString() };   // ~1.2 km on
+  await page.waitForTimeout(31_000);   // the app re-reads the order every 30 s
+  await page.waitForTimeout(1500);
+  check("order re-read while on the way", reads >= 1);
+  check("map pans to the new vehicle position", (await pane()) !== before);
+  if (shots) await page.screenshot({ path: `${shots}/connect_order_vehicle_map.png` });
 } catch (e) {
   check(`no exception (${String(e.message || e).split("\n")[0]})`, false);
 } finally {

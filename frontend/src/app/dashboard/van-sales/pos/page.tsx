@@ -5,7 +5,7 @@ import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { vanSalesApi, readOutbox, writeOutbox, isOffline, setOutboxUser } from "@/lib/van_sales";
 import { useAuth } from "@/context/AuthContext";
 import { RequirePermission } from "@/components/PermissionGuard";
-import { newRef } from "@/lib/field";
+import { newRef, useLiveReport } from "@/lib/field";
 import { VanOutbox } from "@/components/van-sales/VanOutbox";
 import { useSearchParams } from "next/navigation";
 import { tx } from "@/lib/i18n/core";
@@ -54,6 +54,8 @@ function POSScreen() {
 
   const { data: vans = [] } = useQuery({ queryKey: ["vans"], queryFn: () => vanSalesApi.listVans() });
   const [selectedVan, setSelectedVan] = useState(vanId);
+  const driving = vans.some((v) => v.id === selectedVan && v.driver_id === authUser?.id);
+  useLiveReport(driving ? `/van-sales/vans/${selectedVan}/position` : null);   // customers see the van on the POVU CONNECT map
 
   const totals = lines.reduce((acc, l) => {
     const c = calcLine(l);

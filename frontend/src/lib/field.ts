@@ -1,4 +1,5 @@
 // Field app client (staff session): rep "my day", orders, collections, driver trips, outlet audits, supervision.
+import { useEffect } from "react";
 import { apiFetch } from "@/lib/api";
 
 export class FieldError extends Error {
@@ -62,3 +63,18 @@ export interface ComplianceRow {
 export const kes = (n: number | null | undefined, cur = "KES") => n == null ? "—" : `${cur} ${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
 export const mapsLink = (lat: number | null, lng: number | null, address: string | null) =>
   lat != null && lng != null ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` : address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : null;
+
+/** While `path` is set, post this phone's position there at most every 30 s (live van map, live delivery tracking for the customer).
+ *  Offline or refused: the next fix tries again. */
+export function useLiveReport(path: string | null) {
+  useEffect(() => {
+    if (!path || typeof navigator === "undefined" || !navigator.geolocation) return;
+    let last = 0;
+    const id = navigator.geolocation.watchPosition((p) => {
+      if (Date.now() - last < 30_000) return;
+      last = Date.now();
+      fpost(path, { lat: +p.coords.latitude.toFixed(7), lng: +p.coords.longitude.toFixed(7) }).catch(() => {});
+    }, () => {}, { enableHighAccuracy: true, maximumAge: 30_000 });
+    return () => navigator.geolocation.clearWatch(id);
+  }, [path]);
+}

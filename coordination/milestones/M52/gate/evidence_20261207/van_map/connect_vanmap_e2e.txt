@@ -1,0 +1,8 @@
+PASS both vans are listed as live
+PASS markers labelled with the van codes
+PASS map tiles drawn
+PASS map refreshes from the ERP (one van left)
+PASS empty state when no van is on the road
+PASS no request left this machine
+PASS staff get no Vans tab
+ALL PASS

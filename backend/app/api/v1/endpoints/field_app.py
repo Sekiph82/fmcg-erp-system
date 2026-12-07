@@ -618,6 +618,23 @@ async def start_trip(trip_id: uuid.UUID, background: BackgroundTasks, db: AsyncS
     return {"status": "IN_TRANSIT"}
 
 
+class LivePosition(BaseModel):
+    lat: Decimal = Field(ge=-90, le=90)
+    lng: Decimal = Field(ge=-180, le=180)
+
+
+@router.post("/trips/{trip_id}/position", status_code=204)
+async def trip_position(trip_id: uuid.UUID, body: LivePosition, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """The driver's phone reports where the vehicle is while the trip is on the road: the shops on the trip see it and a live ETA."""
+    from app.models.delivery import TripStatus
+
+    trip = await _my_trip(db, user, trip_id)
+    if trip.status != TripStatus.IN_TRANSIT:
+        raise HTTPException(409, f"Trip is {trip.status.value}.")
+    trip.last_lat, trip.last_lng, trip.last_seen_at = body.lat, body.lng, datetime.now(timezone.utc)
+    await db.commit()
+
+
 @router.post("/trips/{trip_id}/finish")
 async def finish_trip(trip_id: uuid.UUID, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
     from app.models.delivery import TripOrder, TripOrderStatus, TripStatus

@@ -6,13 +6,14 @@ import { useEffect, useMemo, useState } from "react";
 import { Button } from "@vector-im/compound-web";
 import { BASE_URL, getClient } from "./matrix";
 import { t, useLang } from "./i18n";
+import VehicleMap from "./VehicleMap";
 
 const API = `${BASE_URL}/erp-api/api/v1/portal-self`;
 type Item = { product_id: string; sku: string; name: string; uom: string; unit_price: number | null };
 type Quote = { currency: string; payment_method: string; total: number | null;
   lines: { product_id: string; name: string; sku: string; quantity: number; uom: string; unit_price: number | null; line_total: number | null }[] };
 type Detail = Order & { tracking: { stage: string; stages: string[]; eta_date: string | null; delivered_at: string | null;
-  eta: string | null; stops_before: number | null };
+  eta: string | null; stops_before: number | null; vehicle_position?: { lat: number; lng: number; at: string } | null };
   lines: { product_id: string; product_name: string; sku: string; ordered_quantity: number; unit: string; unit_price: number | null }[];
   invoices: { id: string; invoice_no: string; status: string; total_amount: number | null }[] };
 type Order = { id: string; order_no: string; order_date: string; requested_delivery_date: string; status: string; currency: string; total: number | null };
@@ -60,6 +61,12 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
 
   useEffect(() => { if (view === "list") run(async () => setOrders(await call<Order[]>("orders"))); }, [view]);
   useEffect(() => { if (open) run(async () => { setDetail(await call<Detail>(`orders/${open}`)); setView("detail"); }); }, [open]);
+  const onWay = view === "detail" && detail?.tracking.stage === "on_the_way" ? detail.id : undefined;
+  useEffect(() => {   // on the way: follow the vehicle and the arrival time
+    if (!onWay) return;
+    const id = setInterval(() => { call<Detail>(`orders/${onWay}`).then(setDetail).catch(() => {}); }, 30_000);
+    return () => clearInterval(id);
+  }, [onWay]);
   useEffect(() => {   // the assistant's draft: each SKU looked up in this account's catalogue; unknown ones are left out
     if (!preset) return;
     run(async () => {
@@ -135,11 +142,13 @@ export default function Orders({ start = false, open, preset }: { start?: boolea
             {detail.tracking.stage === "cancelled" && <li aria-current="step" className="done">{t("orders.stage.cancelled")}</li>}</ol>
           {detail.tracking.delivered_at ? <span>{t("orders.deliveredAt")}: {detail.tracking.delivered_at.slice(0, 16).replace("T", " ")}</span>
             : detail.tracking.eta_date && detail.tracking.stage !== "cancelled" && <span>{t("orders.eta")}: {detail.tracking.eta_date}</span>}
-          {/* M54.S01.T004: trip progress from the ERP's delivery records (stops done, estimated arrival); no live driver location */}
+          {/* trip progress from the ERP (stops done, estimated arrival from the vehicle's live position when the driver's phone reports it) */}
           {detail.tracking.stage === "on_the_way" && detail.tracking.eta
             && <span>{t("orders.arrives")}: {new Date(detail.tracking.eta).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>}
           {detail.tracking.stage === "on_the_way" && detail.tracking.stops_before !== null
             && <span>{t("orders.stopsBefore").replace("{n}", String(detail.tracking.stops_before))}</span>}
+          {detail.tracking.stage === "on_the_way" && detail.tracking.vehicle_position
+            && <VehicleMap lat={detail.tracking.vehicle_position.lat} lng={detail.tracking.vehicle_position.lng} label={t("orders.vehicleHere")} />}
           {detail.lines.map((l) => <span key={l.product_id}>{l.product_name} ({l.sku}) × {l.ordered_quantity} {l.unit}</span>)}
           <strong>{t("orders.total")}: {detail.total === null ? t("orders.priceHidden") : money(detail.currency, detail.total)}</strong>
           {detail.invoices.map((i) => (

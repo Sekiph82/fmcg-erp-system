@@ -5,6 +5,7 @@ import CallIcon from "@vector-im/compound-design-tokens/assets/web/icons/voice-c
 import OrdersIcon from "@vector-im/compound-design-tokens/assets/web/icons/document";
 import AlertsIcon from "@vector-im/compound-design-tokens/assets/web/icons/notifications";
 import ProfileIcon from "@vector-im/compound-design-tokens/assets/web/icons/user-profile";
+import VansIcon from "@vector-im/compound-design-tokens/assets/web/icons/location-pin";
 import { BASE_URL, getClient, resume, sdk } from "./matrix";
 import { type Key, t, useLang } from "./i18n";
 import Login from "./Login";
@@ -13,15 +14,17 @@ import Conversation from "./Conversation";
 import Profile from "./Profile";
 import NewChat from "./NewChat";
 import Orders from "./Orders";
+import VanMap from "./VanMap";
 import { roomTitle, nameOf, unread, useClientTick } from "./rooms";
 import Call, { RTC_NOTIFY, callMembers } from "./Call";
 
 // ERP pages open in POVU ERP itself; the ERP decides what this account may see.
 const ERP = (import.meta.env.VITE_ERP_URL as string | undefined) ?? "http://localhost:3000";
-type Tab = "chats" | "calls" | "orders" | "alerts" | "profile";
+type Tab = "chats" | "calls" | "orders" | "vans" | "alerts" | "profile";
 const TABS: { id: Tab; icon: typeof ChatIcon; label: Key }[] = [
   { id: "chats", icon: ChatIcon, label: "tab.chats" }, { id: "calls", icon: CallIcon, label: "tab.calls" },
-  { id: "orders", icon: OrdersIcon, label: "tab.orders" }, { id: "alerts", icon: AlertsIcon, label: "tab.alerts" },
+  { id: "orders", icon: OrdersIcon, label: "tab.orders" }, { id: "vans", icon: VansIcon, label: "tab.vans" },
+  { id: "alerts", icon: AlertsIcon, label: "tab.alerts" },
   { id: "profile", icon: ProfileIcon, label: "tab.profile" },
 ];
 
@@ -99,7 +102,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
   if (!c) return null;   // signed out: App switches to the login screen
   const offline = [sdk.SyncState.Error, sdk.SyncState.Reconnecting].includes(c.getSyncState()!);
   const partner = isPartner(c.getUserId());
-  const tabs = partner ? TABS.filter((x) => x.id !== "alerts") : isSupplier(c.getUserId()) ? TABS.filter((x) => x.id !== "alerts" && x.id !== "orders") : TABS;
+  const tabs = partner ? TABS.filter((x) => x.id !== "alerts") : TABS.filter((x) => x.id !== "vans" && (!isSupplier(c.getUserId()) || (x.id !== "alerts" && x.id !== "orders")));   // the van map is for customers
   const total = c.getRooms().reduce((n, r) => n + (r.getMyMembership() === "join" ? unread(r) : 0), 0);
 
   if (call) return <Call roomId={call.roomId} video={call.video} onClose={() => setCall(undefined)} />;
@@ -123,6 +126,7 @@ function Home({ onSignedOut }: { onSignedOut: () => void }) {
         {tab === "chats" && <ChatList onOpen={setRoomId} onNew={() => setNewChat(true)} />}
         {tab === "calls" && <CallsTab onJoin={(id) => setCall({ roomId: id, video: true })} />}
         {tab === "orders" && (partner ? <Orders key={orderStart} start={orderStart > 0} open={orderStart ? undefined : openOrder} preset={orderStart ? undefined : preset} /> : <ErpPanel text="orders.text" path="/dashboard/sales/orders" />)}
+        {tab === "vans" && partner && <VanMap />}
         {tab === "alerts" && !partner && <ErpPanel text="alerts.text" path="/dashboard/notification-center" />}
         {tab === "profile" && <Profile onSignedOut={onSignedOut} />}
       </main>

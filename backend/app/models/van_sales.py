@@ -101,6 +101,9 @@ class Van(Base, TimestampMixin):
     capacity_kg  = Column(Numeric(10, 2), nullable=True)
     status       = Column(String(50), nullable=False, default=VanStatus.ACTIVE.value)
     notes        = Column(Text, nullable=True)
+    last_lat     = Column(Numeric(10, 7), nullable=True)   # live position from the driver's phone
+    last_lng     = Column(Numeric(10, 7), nullable=True)
+    last_seen_at = Column(DateTime(timezone=True), nullable=True)
 
     stock        = relationship("VanStock", back_populates="van", cascade="all, delete-orphan")
     transactions = relationship("VanSalesTxn", back_populates="van")

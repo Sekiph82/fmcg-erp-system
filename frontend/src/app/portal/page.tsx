@@ -280,6 +280,10 @@ function Tracking({ t: tr }: { t: OrderTracking }) {
             : t("portal.track.eta", { time: f.time(tr.eta) }))
           : tr.eta_date ? t("portal.track.planned", { date: f.date(tr.eta_date) }) : null}
       </p>
+      {tr.stage === "on_the_way" && tr.vehicle_position && (
+        <a className="text-sm text-indigo-700 underline" target="_blank" rel="noopener noreferrer"
+          href={`https://www.google.com/maps/search/?api=1&query=${tr.vehicle_position.lat},${tr.vehicle_position.lng}`}>
+          {t("portal.track.vehicle", { time: f.time(tr.vehicle_position.at) })}</a>)}
     </div>
   );
 }

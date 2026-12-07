@@ -1,0 +1,14 @@
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P04","locale":"en","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"sw","vpName":"mobile","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P04","locale":"tr","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P04","locale":"sw","vpName":"desktop","ran":2,"PASS":2}
+{"pid":"M52.S02.T045.P05","locale":"tr","vpName":"mobile","ran":2,"PASS":2}
+TOTAL {"PASS":24}
+matrix.json updated

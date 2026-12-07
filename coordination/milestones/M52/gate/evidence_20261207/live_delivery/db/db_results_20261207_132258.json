@@ -1,0 +1,29 @@
+{
+  "sha": "0a43d2a4cbefba7a07936cfb6fa8bc1eda8d6b24",
+  "template": "m60_tmpl",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m52_rf_se4_populated_downgrade.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_a40219eebe466534b268",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "1 passed, 2 warnings in 153.18s (0:02:33)",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

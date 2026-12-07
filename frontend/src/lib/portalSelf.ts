@@ -46,6 +46,7 @@ export interface OrderTracking {
   stage: "received" | "confirmed" | "preparing" | "on_the_way" | "delivered" | "cancelled";
   stages: string[]; eta: string | null; eta_date: string | null; delivered_at: string | null;
   stops_before: number | null; vehicle: string | null;
+  vehicle_position?: { lat: number; lng: number; at: string } | null;   // live, only while on the way
 }
 export interface PortalInvoice {
   id: string; invoice_no: string; invoice_date: string; due_date: string; status: string; currency: string;

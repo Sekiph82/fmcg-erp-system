@@ -1,0 +1,8 @@
+PASS current step is On the way
+PASS estimated arrival shown (14:19)
+PASS stops before yours shown
+PASS no map or driver position on the page
+PASS live position: map with the vehicle shown
+PASS order re-read while on the way
+PASS map pans to the new vehicle position
+ALL PASS

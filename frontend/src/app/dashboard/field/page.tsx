@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  fx, fpost, newRef, currentPosition, kes, mapsLink,
+  fx, fpost, newRef, currentPosition, kes, mapsLink, useLiveReport,
   type FieldMe, type Today, type Stop, type CatalogItem, type OpenInvoice, type Trip, type TripStop, type AuditRow, type CollectorAccount,
 } from "@/lib/field";
 import { tx, lx } from "@/lib/i18n/core";
@@ -281,6 +281,8 @@ function TripsTab({ say, fail }: Say) {
   const load = useCallback(() => fx<Trip[]>("/field/trips").then(setTrips).catch(fail), [fail]);
   useEffect(() => { load(); }, [load]);
   const act = async (path: string, text: string) => { try { await fpost(path, {}); say(true, text); load(); } catch (e) { fail(e); } };
+  const onRoad = trips?.find((t) => t.status === "IN_TRANSIT");
+  useLiveReport(onRoad ? `/field/trips/${onRoad.id}/position` : null);   // the shops on this trip see the vehicle and a live arrival time
   if (!trips) return <p className="text-sm text-gray-500">{tx("Loading…")}</p>;
   if (trips.length === 0) return <p className={box + " text-sm text-gray-500"}>{tx("No trips assigned for today.")}</p>;
   return (<div className="space-y-3">{trips.map((t) => (

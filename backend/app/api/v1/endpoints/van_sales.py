@@ -214,6 +214,22 @@ async def pick_customer(van_id: UUID, search: Optional[str] = Query(None, max_le
     return [{"id": str(c.id), "label": c.name, "sub": c.code} for c in rows]
 
 
+# ── Live position (POVU CONNECT van map) ──────────────────────────────────────
+
+class _Position(_BM):
+    lat: float = _F(..., ge=-90, le=90)
+    lng: float = _F(..., ge=-180, le=180)
+
+
+@router.post("/vans/{van_id}/position", status_code=204)
+async def report_position(van_id: UUID, body: _Position, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
+    """The driver's phone reports where the van is now; customers see on-duty vans on the CONNECT map."""
+    from datetime import datetime, timezone
+    v = await _van_for_actor(db, user, van_id)
+    v.last_lat, v.last_lng, v.last_seen_at = body.lat, body.lng, datetime.now(timezone.utc)
+    await db.commit()
+
+
 # ── Visits ────────────────────────────────────────────────────────────────────
 
 @router.get("/vans/{van_id}/visits", response_model=List[VisitOut])
