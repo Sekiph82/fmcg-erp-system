@@ -16252,7 +16252,15 @@
   "Card provider": "Card provider",
   "Public key": "Public key",
   "Secret key": "Secret key",
-  "Hosted card checkout (the card is typed on the provider's page, never here):": "Hosted card checkout (the card is typed on the provider's page, never here):"
+  "Hosted card checkout (the card is typed on the provider's page, never here):": "Hosted card checkout (the card is typed on the provider's page, never here):",
+  "Cash due": "Cash due",
+  "Cash counted": "Cash counted",
+  "Cash difference": "Cash difference",
+  "Missing stock:": "Missing stock:",
+  "Posted to accounting; remaining stock returned to the warehouse.": "Posted to accounting; remaining stock returned to the warehouse.",
+  "Count what is left on the van and the cash, then submit.": "Count what is left on the van and the cash, then submit.",
+  "On the books": "On the books",
+  "Cash counted (KES)": "Cash counted (KES)"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32507,7 +32515,15 @@
   "Card provider": "Mtoa huduma wa kadi",
   "Public key": "Ufunguo wa umma",
   "Secret key": "Ufunguo wa siri",
-  "Hosted card checkout (the card is typed on the provider's page, never here):": "Malipo ya kadi kwenye ukurasa wa mtoa huduma (kadi huandikwa huko, si hapa):"
+  "Hosted card checkout (the card is typed on the provider's page, never here):": "Malipo ya kadi kwenye ukurasa wa mtoa huduma (kadi huandikwa huko, si hapa):",
+  "Cash due": "Pesa taslimu inayodaiwa",
+  "Cash counted": "Pesa taslimu iliyohesabiwa",
+  "Cash difference": "Tofauti ya pesa taslimu",
+  "Missing stock:": "Bidhaa zinazokosekana:",
+  "Posted to accounting; remaining stock returned to the warehouse.": "Imeingizwa kwenye hesabu; bidhaa zilizobaki zimerudishwa ghalani.",
+  "Count what is left on the van and the cash, then submit.": "Hesabu kilichobaki kwenye gari na pesa taslimu, kisha wasilisha.",
+  "On the books": "Kwenye vitabu",
+  "Cash counted (KES)": "Pesa taslimu iliyohesabiwa (KES)"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48762,6 +48778,14 @@
   "Card provider": "Kart sağlayıcısı",
   "Public key": "Açık anahtar",
   "Secret key": "Gizli anahtar",
-  "Hosted card checkout (the card is typed on the provider's page, never here):": "Barındırılan kart ödemesi (kart burada değil, sağlayıcının sayfasında girilir):"
+  "Hosted card checkout (the card is typed on the provider's page, never here):": "Barındırılan kart ödemesi (kart burada değil, sağlayıcının sayfasında girilir):",
+  "Cash due": "Teslim edilecek nakit",
+  "Cash counted": "Sayılan nakit",
+  "Cash difference": "Nakit farkı",
+  "Missing stock:": "Eksik stok:",
+  "Posted to accounting; remaining stock returned to the warehouse.": "Muhasebeye işlendi; kalan stok depoya iade edildi.",
+  "Count what is left on the van and the cash, then submit.": "Araçta kalan malı ve nakdi sayın, sonra gönderin.",
+  "On the books": "Kayıtlarda",
+  "Cash counted (KES)": "Sayılan nakit (KES)"
  }
 }

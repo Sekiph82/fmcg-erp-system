@@ -9,7 +9,7 @@ interface LoadLine { item_id: string; quantity: number; uom: string; unit_cost: 
 
 // a van's driver sees their own van's stock and closes their day without a sales right; the API limits them to their own van
 export default function VanStockPage() {
-  return <RequirePermission permission="sales.view|self.van_driver"><VanStockPageScreen /></RequirePermission>;
+  return <RequirePermission permission="sales.view|self.van_driver|field.supervise|logistics.edit"><VanStockPageScreen /></RequirePermission>;
 }
 
 function VanStockPageScreen() {

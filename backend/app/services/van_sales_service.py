@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import select, and_, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from fastapi import HTTPException
 
 from app.models.van_sales import (
     Van, VanStock, VanStockMovement, VanVisit, VanSalesTxn,
@@ -85,8 +86,16 @@ async def get_van_stock(db: AsyncSession, van_id: uuid.UUID) -> List[VanStock]:
 async def load_stock(
     db: AsyncSession, van: Van, payload: StockLoadRequest, user_id: Optional[uuid.UUID]
 ) -> List[VanStock]:
+    # day start (owner 2026-12-07): what is loaded leaves the van's home warehouse; day end brings the rest back
+    if van.warehouse_id is None:
+        raise HTTPException(409, "This van has no home warehouse: set it before loading stock.")
+    from app.schemas.inventory import StockIssueRequest
+    from app.services import inventory_service as inv
     updated: list[VanStock] = []
     for line in payload.lines:
+        await inv.stock_issue(db, StockIssueRequest(product_id=line.item_id, warehouse_id=van.warehouse_id, quantity=line.quantity,
+                                                    lot_number=await _lot_number(db, line.batch_id), reference=f"VANLOAD-{van.van_code}",
+                                                    notes=f"Loaded on van {van.van_code}"), user_id)
         existing = await db.execute(
             select(VanStock).where(
                 VanStock.van_id == van.id,
@@ -123,6 +132,27 @@ async def load_stock(
 
     await db.commit()
     return updated
+
+
+async def _lot_number(db: AsyncSession, lot_id: Optional[uuid.UUID]) -> Optional[str]:
+    if lot_id is None:
+        return None
+    from app.models.inventory import Lot
+    lot = await db.get(Lot, lot_id)
+    return lot.lot_number if lot else None
+
+
+CASH_CUSTOMER_CODE = "CASH-STREET"
+
+
+async def cash_customer(db: AsyncSession) -> Customer:
+    """The one customer record for street buyers who pay on the spot (owner 2026-12-07): their sales count as cash due."""
+    c = (await db.execute(select(Customer).where(Customer.code == CASH_CUSTOMER_CODE))).scalars().first()
+    if c is None:
+        c = Customer(code=CASH_CUSTOMER_CODE, name="Cash customer (street sales)", currency="KES")
+        db.add(c)
+        await db.flush()
+    return c
 
 
 async def _deduct_van_stock(
@@ -423,71 +453,168 @@ async def add_payment(
 async def create_reconciliation(
     db: AsyncSession, van: Van, payload: ReconciliationCreate, user_id: Optional[uuid.UUID]
 ) -> VanReconciliation:
+    """Driver's day end: counted stock and cash in. sold = loaded - remaining; cash due = sales - returns - M-Pesa - credit
+    (credit = what named customers still owe or paid on account; a cash-customer sale is always cash)."""
     route_date = payload.route_date
-
-    # Aggregate sales
-    txns_result = await db.execute(
+    txns = (await db.execute(
         select(VanSalesTxn).options(selectinload(VanSalesTxn.lines), selectinload(VanSalesTxn.payments)).where(
-            VanSalesTxn.van_id == van.id,
-            func.date(VanSalesTxn.txn_datetime) == route_date,
-            VanSalesTxn.status != TxnStatus.CANCELLED.value,
-        )
-    )
-    txns = txns_result.scalars().all()
+            VanSalesTxn.van_id == van.id, func.date(VanSalesTxn.txn_datetime) == route_date,
+            VanSalesTxn.status != TxnStatus.CANCELLED.value))).scalars().all()
+    cash_id = (await cash_customer(db)).id
+    sales = [t for t in txns if t.txn_type == TxnType.SALE.value]
+    total_sales = sum((_D(t.total_amount) for t in sales), Decimal("0"))
+    total_returns = sum((_D(t.total_amount) for t in txns if t.txn_type == TxnType.RETURN.value), Decimal("0"))
+    pays = [p for t in txns for p in t.payments]
+    total_cash = sum((_D(p.amount) for p in pays if p.method == "CASH"), Decimal("0"))
+    total_mpesa = sum((_D(p.amount) for p in pays if p.method == "MPESA"), Decimal("0"))
+    total_credit = (sum((_D(p.amount) for p in pays if p.method == "CREDIT"), Decimal("0"))
+                    + sum((_D(t.balance_due) for t in sales if t.customer_id != cash_id), Decimal("0")))
+    cash_due = total_sales - total_returns - total_mpesa - total_credit
 
-    total_sales = sum(_D(t.total_amount) for t in txns if t.txn_type == TxnType.SALE.value)
-    total_returns = sum(_D(t.total_amount) for t in txns if t.txn_type == TxnType.RETURN.value)
-
-    all_payments = [p for t in txns for p in t.payments]
-    total_cash = sum(_D(p.amount) for p in all_payments if p.method == "CASH")
-    total_mpesa = sum(_D(p.amount) for p in all_payments if p.method == "MPESA")
-    total_credit = sum(_D(p.amount) for p in all_payments if p.method == "CREDIT")
-
-    # Build sales_qty / returns_qty by item
     sales_qty: dict[str, float] = {}
     returns_qty: dict[str, float] = {}
     for t in txns:
         for l in t.lines:
-            key = str(l.item_id)
-            if t.txn_type == TxnType.SALE.value:
-                sales_qty[key] = sales_qty.get(key, 0) + float(l.quantity)
-            elif t.txn_type == TxnType.RETURN.value:
-                returns_qty[key] = returns_qty.get(key, 0) + float(l.quantity)
-
-    # Current van stock as closing stock
-    stock_result = await db.execute(select(VanStock).where(VanStock.van_id == van.id))
-    closing_stock = {str(s.item_id): float(s.quantity) for s in stock_result.scalars().all()}
-
+            bucket = sales_qty if t.txn_type == TxnType.SALE.value else returns_qty if t.txn_type == TxnType.RETURN.value else None
+            if bucket is not None:
+                bucket[str(l.item_id)] = bucket.get(str(l.item_id), 0) + float(l.quantity)
+    book: dict[str, float] = {}
+    for vs in (await db.execute(select(VanStock).where(VanStock.van_id == van.id))).scalars():
+        book[str(vs.item_id)] = book.get(str(vs.item_id), 0) + float(vs.quantity)
+    counted = {k: float(v) for k, v in (payload.closing_stock or book).items()}
+    if any(v < 0 for v in counted.values()) or set(counted) - set(book):
+        raise HTTPException(422, "Counted stock must be zero or more, for products that are on this van.")
+    counted = {k: counted.get(k, 0.0) for k in book}          # a product left out of the count is counted as none left
+    loaded = {k: book[k] + sales_qty.get(k, 0) - returns_qty.get(k, 0) for k in set(book) | set(sales_qty)}
+    missing = {k: round(book[k] - counted[k], 3) for k in book if round(book[k] - counted[k], 3) != 0}
+    counted_cash = payload.cash_counted
     recon = VanReconciliation(
-        van_id=van.id,
-        route_date=route_date,
-        status=ReconciliationStatus.SUBMITTED.value,
-        closing_stock=payload.closing_stock or closing_stock,
-        sales_qty=sales_qty,
-        returns_qty=returns_qty,
-        total_sales=total_sales,
-        total_cash=total_cash,
-        total_mpesa=total_mpesa,
-        total_credit=total_credit,
-        total_returns=total_returns,
-        submitted_by=user_id,
-        notes=payload.notes,
-    )
+        van_id=van.id, route_date=route_date, status=ReconciliationStatus.SUBMITTED.value,
+        opening_stock=loaded, closing_stock=counted, sales_qty=sales_qty, returns_qty=returns_qty, discrepancy=missing,
+        total_sales=total_sales, total_cash=total_cash, total_mpesa=total_mpesa, total_credit=total_credit, total_returns=total_returns,
+        cash_due=cash_due, cash_counted=counted_cash, cash_variance=None if counted_cash is None else counted_cash - cash_due,
+        submitted_by=user_id, notes=payload.notes)
     db.add(recon)
     await db.commit()
     await db.refresh(recon)
     return recon
 
 
+async def _rules(db: AsyncSession) -> dict:
+    from app.models.finance import AccountingPostingRule
+    out = {}
+    for r in (await db.execute(select(AccountingPostingRule).where(
+            AccountingPostingRule.source_module == "van_sales", AccountingPostingRule.is_active.is_(True))
+            .order_by(AccountingPostingRule.priority, AccountingPostingRule.id))).scalars():
+        out.setdefault(r.source_event, r)
+    return out
+
+
+async def _unit_cost(db: AsyncSession, product_id: uuid.UUID, warehouse_id: uuid.UUID, qty: Decimal) -> Decimal:
+    """FIFO value of qty from the van's warehouse layers (then any warehouse), the rest at standard cost (as invoice COGS)."""
+    from app.models.inventory import StockType
+    from app.models.master import Product
+    from app.services.inventory_service import consume_fifo_value
+    got, value = await consume_fifo_value(db, stock_type=StockType.PRODUCT, product_id=product_id, material_id=None,
+                                          warehouse_id=warehouse_id, qty_to_consume=qty)
+    if got < qty:
+        more, more_value = await consume_fifo_value(db, stock_type=StockType.PRODUCT, product_id=product_id, material_id=None,
+                                                    warehouse_id=None, qty_to_consume=qty - got)
+        got, value = got + more, value + more_value
+    if got < qty:
+        p = await db.get(Product, product_id)
+        value += (qty - got) * Decimal((p.standard_cost or 0) if p else 0)
+    return value.quantize(Decimal("0.01"))
+
+
 async def approve_reconciliation(
     db: AsyncSession, recon: VanReconciliation, user_id: Optional[uuid.UUID]
 ) -> VanReconciliation:
+    """Manager approves the day end: counted stock goes back to the van's warehouse, missing stock is written off, and one
+    journal books sales (cash due, M-Pesa, credit / revenue, VAT), cost of goods sold, stock and cash shortages."""
+    if recon.status != ReconciliationStatus.SUBMITTED.value:
+        raise HTTPException(409, f"Only a submitted day end can be approved (this one is {recon.status}).")
+    van = await db.get(Van, recon.van_id)
+    if van.warehouse_id is None:
+        raise HTTPException(409, "This van has no home warehouse: set it before closing the day.")
+    from app.schemas.inventory import StockEntryRequest
+    from app.services import inventory_service as inv
+    counted = {k: Decimal(str(v)) for k, v in (recon.closing_stock or {}).items()}
+    for vs in (await db.execute(select(VanStock).where(VanStock.van_id == van.id).order_by(VanStock.created_at))).scalars():
+        back = min(_D(vs.quantity), counted.get(str(vs.item_id), Decimal("0")))
+        counted[str(vs.item_id)] = counted.get(str(vs.item_id), Decimal("0")) - back
+        if back > 0:
+            await inv.stock_entry(db, StockEntryRequest(product_id=vs.item_id, warehouse_id=van.warehouse_id, quantity=back,
+                                                        lot_number=await _lot_number(db, vs.batch_id), reference=f"VANEND-{van.van_code}",
+                                                        notes=f"Day-end return from van {van.van_code}"), user_id)
+        if vs.quantity:
+            db.add(VanStockMovement(van_id=van.id, item_id=vs.item_id, batch_id=vs.batch_id, movement_type="RECONCILE",
+                                    quantity=-_D(vs.quantity), reference_id=recon.id, reference_no=f"VANEND-{van.van_code}",
+                                    moved_by=user_id, notes=f"{back} back to warehouse, {_D(vs.quantity) - back} missing"))
+        vs.quantity = Decimal("0")
+    recon.journal_entry_id = await _post_day_end(db, recon, van, user_id)
     recon.status = ReconciliationStatus.APPROVED.value
     recon.approved_by = user_id
     recon.approved_at = datetime.utcnow()
     await db.commit()
     await db.refresh(recon)
     return recon
+
+
+async def _post_day_end(db: AsyncSession, recon: VanReconciliation, van: Van, user_id) -> Optional[uuid.UUID]:
+    from app.models.van_sales import VanSalesTxn as T
+    from app.services.posting_rules_catalog import missing_rule
+    from app.services.sales_service import _post_sales_journal
+    txns = (await db.execute(select(T).where(T.van_id == van.id, func.date(T.txn_datetime) == recon.route_date,
+                                             T.status != TxnStatus.CANCELLED.value))).scalars().all()
+    sign = {TxnType.SALE.value: 1, TxnType.RETURN.value: -1}
+    tax = sum((_D(t.tax_amount) * sign.get(t.txn_type, 0) for t in txns), Decimal("0"))
+    gross = _D(recon.total_sales) - _D(recon.total_returns)
+    counted = _D(recon.cash_counted) if recon.cash_counted is not None else _D(recon.cash_due)
+    variance = counted - _D(recon.cash_due)
+    cogs = Decimal("0")
+    for k, q in (recon.sales_qty or {}).items():
+        net = Decimal(str(q)) - Decimal(str((recon.returns_qty or {}).get(k, 0)))
+        if net > 0:
+            cogs += await _unit_cost(db, uuid.UUID(k), van.warehouse_id, net)
+    shrink = Decimal("0")
+    for k, q in (recon.discrepancy or {}).items():
+        if Decimal(str(q)) > 0:
+            shrink += await _unit_cost(db, uuid.UUID(k), van.warehouse_id, Decimal(str(q)))
+    need = {"VAN_DAY_END": gross != 0, "VAN_CREDIT_SALES": _D(recon.total_credit) > 0, "VAN_COGS": cogs > 0,
+            "VAN_STOCK_SHORTAGE": shrink > 0, "VAN_CASH_DIFFERENCE": variance != 0}
+    rules = await _rules(db)
+    for ev, needed in need.items():
+        if needed and ev not in rules:
+            await missing_rule(db, "van_sales", ev, f"van day end {van.van_code} {recon.route_date}")
+            return None
+    dr: list = []
+    cr: list = []
+    if gross:
+        r = rules["VAN_DAY_END"]
+        dr += [(r.debit_account_id, counted, f"Cash handed in by {van.van_code}"), (r.clearing_account_id, _D(recon.total_mpesa), "M-Pesa collections"),
+               *([(rules["VAN_CREDIT_SALES"].debit_account_id, _D(recon.total_credit), "Van credit sales")] if _D(recon.total_credit) > 0 else [])]
+        cr += [(r.credit_account_id, gross - tax, "Van sales"), (r.tax_account_id, tax, "Output tax")]
+    elif counted:
+        dr.append((rules["VAN_DAY_END"].debit_account_id, counted, f"Cash handed in by {van.van_code}"))
+    if variance:
+        r = rules["VAN_CASH_DIFFERENCE"]   # the driver's account: a shortage is owed by the driver, an overage to them until settled
+        (dr if variance < 0 else cr).append((r.debit_account_id, abs(variance), "Cash short" if variance < 0 else "Cash over"))
+    if cogs:
+        dr.append((rules["VAN_COGS"].debit_account_id, cogs, "Cost of van sales"))
+        cr.append((rules["VAN_COGS"].credit_account_id, cogs, "Stock sold from van"))
+    if shrink:
+        dr.append((rules["VAN_STOCK_SHORTAGE"].debit_account_id, shrink, "Stock missing at van day end"))
+        cr.append((rules["VAN_STOCK_SHORTAGE"].credit_account_id, shrink, "Stock missing at van day end"))
+    dr = [x for x in dr if x[1] > 0]
+    cr = [x for x in cr if x[1] > 0]
+    if not dr:
+        return None
+    je = await _post_sales_journal(db, source_event="VAN_DAY_END", source_id=recon.id, source_ref=f"{van.van_code} {recon.route_date}",
+                                   entry_date=recon.route_date, description=f"Van day end {van.van_code} {recon.route_date}",
+                                   amount=sum(x[1] for x in dr), currency="KES", debit_lines=dr, credit_lines=cr, user_id=user_id,
+                                   source_module="van_sales", entry_prefix="AUTO-VAN")
+    return je.id
 
 
 async def list_reconciliations(

@@ -224,7 +224,8 @@ TxnOut.model_rebuild()
 
 class ReconciliationCreate(BaseModel):
     route_date: date
-    closing_stock: Optional[Dict[str, float]] = None
+    closing_stock: Optional[Dict[str, float]] = None   # counted remaining per product id (default: the van's book stock)
+    cash_counted: Optional[Decimal] = Field(None, ge=0)
     notes: Optional[str] = None
 
 
@@ -243,6 +244,10 @@ class ReconciliationOut(BaseModel):
     total_mpesa: Optional[Decimal]
     total_credit: Optional[Decimal]
     total_returns: Optional[Decimal]
+    cash_due: Optional[Decimal] = None
+    cash_counted: Optional[Decimal] = None
+    cash_variance: Optional[Decimal] = None
+    journal_entry_id: Optional[UUID] = None
     submitted_by: Optional[UUID]
     approved_by: Optional[UUID]
     approved_at: Optional[datetime]

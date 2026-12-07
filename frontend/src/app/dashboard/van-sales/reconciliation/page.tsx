@@ -4,10 +4,11 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { vanSalesApi, RECON_STATUS_COLORS } from "@/lib/van_sales";
 import { tx } from "@/lib/i18n/core";
 import { RequirePermission } from "@/components/PermissionGuard";
+import { apiClient } from "@/lib/api";
 
-// a van's driver sees their own van's stock and closes their day without a sales right; the API limits them to their own van
+// a van's driver sees their own van's stock and closes their day without a sales right (the API limits them to their own van); supervisors and logistics load vans and approve day ends
 export default function ReconciliationPage() {
-  return <RequirePermission permission="sales.view|self.van_driver"><ReconciliationPageScreen /></RequirePermission>;
+  return <RequirePermission permission="sales.view|self.van_driver|field.supervise|logistics.edit"><ReconciliationPageScreen /></RequirePermission>;
 }
 
 function ReconciliationPageScreen() {
@@ -22,14 +23,31 @@ function ReconciliationPageScreen() {
     enabled: !!selectedVanId,
   });
 
+  // day end (owner 2026-12-07): the driver counts what is left on the van and the cash; sold = loaded - remaining
+  const { data: stock = [] } = useQuery({ queryKey: ["van-stock", selectedVanId], queryFn: () => vanSalesApi.getStock(selectedVanId), enabled: !!selectedVanId });
+  const { data: names = [] } = useQuery({
+    queryKey: ["van-stock-names", selectedVanId], enabled: !!selectedVanId,
+    queryFn: () => apiClient.get<{ id: string; label: string }[]>(`/api/v1/van-sales/vans/${selectedVanId}/pick/product`, { params: { limit: 50 } }).then((r) => r.data),
+  });
+  const book: Record<string, number> = {};
+  for (const r of stock) book[r.item_id] = (book[r.item_id] ?? 0) + Number(r.quantity);
+  const [counted, setCounted] = useState<Record<string, string>>({});
+  const [cash, setCash] = useState("");
+  const [err, setErr] = useState("");
   const submitMut = useMutation({
-    mutationFn: () => vanSalesApi.createReconciliation(selectedVanId, { route_date: today, notes: "End of day reconciliation" }),
-    onSuccess: () => refetch(),
+    mutationFn: () => vanSalesApi.createReconciliation(selectedVanId, {
+      route_date: today, notes: "End of day reconciliation",
+      closing_stock: Object.fromEntries(Object.keys(book).map((k) => [k, counted[k] === undefined || counted[k] === "" ? book[k] : Number(counted[k])])),
+      ...(cash !== "" ? { cash_counted: Number(cash) } : {}),
+    }),
+    onSuccess: () => { setErr(""); refetch(); },
+    onError: (e: any) => setErr(String(e?.response?.data?.detail ?? e?.message ?? e)),
   });
 
   const approveMut = useMutation({
     mutationFn: (id: string) => vanSalesApi.approveReconciliation(id),
-    onSuccess: () => refetch(),
+    onSuccess: () => { setErr(""); refetch(); },
+    onError: (e: any) => setErr(String(e?.response?.data?.detail ?? e?.message ?? e)),
   });
 
   const todayRecon = recons.find((r) => r.route_date === today);
@@ -81,6 +99,10 @@ function ReconciliationPageScreen() {
                     { label: tx("Cash"), value: todayRecon.total_cash, color: "text-white" },
                     { label: tx("M-Pesa"), value: todayRecon.total_mpesa, color: "text-blue-400" },
                     { label: tx("Returns"), value: todayRecon.total_returns, color: "text-red-400" },
+                    { label: tx("Credit"), value: todayRecon.total_credit, color: "text-white" },
+                    { label: tx("Cash due"), value: todayRecon.cash_due, color: "text-white" },
+                    ...(todayRecon.cash_counted != null ? [{ label: tx("Cash counted"), value: todayRecon.cash_counted, color: "text-white" },
+                      { label: tx("Cash difference"), value: todayRecon.cash_variance, color: Number(todayRecon.cash_variance) < 0 ? "text-red-400" : "text-emerald-400" }] : []),
                   ].map((c) => (
                     <div key={c.label} className="rounded-lg bg-white/[0.03] p-3">
                       <p className="text-[10px] text-slate-500 mb-1">{c.label}</p>
@@ -88,10 +110,32 @@ function ReconciliationPageScreen() {
                     </div>
                   ))}
                 </div>
+                {Object.keys(todayRecon.discrepancy ?? {}).length > 0 && (
+                  <p className="text-xs text-red-400">{tx("Missing stock:")} {Object.entries(todayRecon.discrepancy ?? {}).map(([k, q]) => `${names.find((n) => n.id === k)?.label ?? k.slice(0, 8)} ${q}`).join(", ")}</p>)}
+                {todayRecon.journal_entry_id && <p className="text-xs text-slate-400">{tx("Posted to accounting; remaining stock returned to the warehouse.")}</p>}
               </div>
             ) : (
-              <p className="text-slate-600 text-sm">{tx("No reconciliation submitted yet for today")}</p>
+              <div className="space-y-3">
+                <p className="text-slate-500 text-sm">{tx("Count what is left on the van and the cash, then submit.")}</p>
+                <table className="text-sm">
+                  <thead><tr className="text-left text-slate-500 text-xs"><th className="pr-4">{tx("Product")}</th><th className="pr-4">{tx("On the books")}</th><th>{tx("Counted")}</th></tr></thead>
+                  <tbody>
+                    {Object.entries(book).map(([k, q]) => {
+                      const name = names.find((n) => n.id === k)?.label ?? k.slice(0, 8);
+                      return (
+                        <tr key={k}><td className="pr-4">{name}</td><td className="pr-4">{q}</td>
+                          <td><input type="number" min={0} step="any" aria-label={`${tx("Counted")} ${name}`} value={counted[k] ?? String(q)}
+                            onChange={(e) => setCounted({ ...counted, [k]: e.target.value })}
+                            className="bg-[#0d1829] border border-white/[0.08] rounded px-2 py-1 w-24 text-white" /></td></tr>);
+                    })}
+                  </tbody>
+                </table>
+                <label className="text-xs text-slate-400 block">{tx("Cash counted (KES)")}
+                  <input type="number" min={0} step="any" value={cash} onChange={(e) => setCash(e.target.value)}
+                    className="ml-2 bg-[#0d1829] border border-white/[0.08] rounded px-2 py-1 w-32 text-white" /></label>
+              </div>
             )}
+            {err && <p role="alert" className="text-xs text-red-400 mt-2">{err}</p>}
           </div>
 
           {/* History */}

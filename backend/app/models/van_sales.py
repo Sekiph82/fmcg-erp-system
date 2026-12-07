@@ -262,6 +262,10 @@ class VanReconciliation(Base, TimestampMixin):
     total_mpesa      = Column(Numeric(14, 2), nullable=True)
     total_credit     = Column(Numeric(14, 2), nullable=True)
     total_returns    = Column(Numeric(14, 2), nullable=True)
+    cash_due         = Column(Numeric(14, 2), nullable=True)   # sales - returns - M-Pesa - credit: what the driver hands in
+    cash_counted     = Column(Numeric(14, 2), nullable=True)
+    cash_variance    = Column(Numeric(14, 2), nullable=True)   # counted - due (negative = short)
+    journal_entry_id = Column(UUID(as_uuid=True), ForeignKey("journal_entries.id"), nullable=True)
 
     submitted_by     = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
     approved_by      = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)

@@ -1,0 +1,12 @@
+GET 200 http://localhost:3252/dashboard/van-sales/reconciliation
+GET 200 /van-sales/vans
+OPTS ["English","Kiswahili","Türkçe","English","Kiswahili","Türkçe","Select van…","M52-VAN-field_van_seller — KDD 052V"]
+GET 200 /van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/stock
+GET 200 /van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/reconciliations
+GET 200 /van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/pick/product?limit=50
+POST 201 /van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/reconciliations
+GET 200 /van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/reconciliations
+TEXT Daily Reconciliation End-of-day stock and payment close-out Select Van Select van… M52-VAN-field_van_seller — KDD 052V Today — 2026-12-07 Approve SUBMITTED Total Sales KES 3,897.6 Cash KES 3,897.6 M-Pesa KES 0 Returns KES 0 Credit KES 0 Cash due KES 3,897.6 Cash counted KES 0 Cash difference KES -3,897.6 Missing stock: POVU lemon dish soap 750 ml 1 History 2026-12-07 Sales: KES 3,897.6 · Cash: KES 3,897.6 SUBMITTED
+POST 200 /van-sales/reconciliations/0d6240f1-00fa-4801-98dc-3be2d30cb45d/approve
+GET 200 /van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/reconciliations
+AFTER Daily Reconciliation End-of-day stock and payment close-out Select Van Select van… M52-VAN-field_van_seller — KDD 052V Today — 2026-12-07 APPROVED Total Sales KES 3,897.6 Cash KES 3,897.6 M-Pesa KES 0 Returns KES 0 Credit KES 0 Cash due KES 3,897.6 Cash counted KES 0 Cash difference KES -3,897.6 Missing stock: POVU lemon dish soap 750 ml 1 History 2026-12-07 Sales: KES 3,897.6 · Cash: KES 3,897.6 APPROVED

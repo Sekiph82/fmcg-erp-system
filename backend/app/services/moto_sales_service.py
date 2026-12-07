@@ -36,10 +36,15 @@ async def initiate_stk_push(
     Simulation fallback is used when MPESA_CONFIGURED is False.
     When credentials are configured, real Daraja STK Push is made automatically.
     """
+    from app.models.van_sales import Van
+    txn = await db.get(VanSalesTxn, txn_id)
+    van = await db.get(Van, txn.van_id) if txn else None
+    # the van code is the M-Pesa account reference (owner 2026-12-07): every collection names the van that took it
     checkout_req_id, merchant_req_id, _resp = await _daraja._stk_push_request(
         phone=phone,
         amount=int(amount),
-        reference=str(txn_id)[:20],
+        reference=(van.van_code if van else str(txn_id))[:20],
+        description=(txn.txn_no if txn else "Van sale")[-13:],
     )
 
     mpesa = VanMpesaPayment(

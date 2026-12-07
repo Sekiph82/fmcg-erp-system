@@ -3737,7 +3737,11 @@
   "Your card is not valid for attendance. Please contact HR.": "Your card is not valid for attendance. Please contact HR.",
   "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Your location is not accurate enough. Move outdoors or wait a moment, then try again.",
   "This employee has left; attendance cannot be added": "This employee has left; attendance cannot be added",
-  "No stored AEO audit for this page": "No stored AEO audit for this page"
+  "No stored AEO audit for this page": "No stored AEO audit for this page",
+  "Counted stock must be zero or more, for products that are on this van.": "Counted stock must be zero or more, for products that are on this van.",
+  "Only a submitted day end can be approved (this one is {status}).": "Only a submitted day end can be approved (this one is {status}).",
+  "This van has no home warehouse: set it before closing the day.": "This van has no home warehouse: set it before closing the day.",
+  "This van has no home warehouse: set it before loading stock.": "This van has no home warehouse: set it before loading stock."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7477,7 +7481,11 @@
   "Your card is not valid for attendance. Please contact HR.": "Kadi yako si halali kwa mahudhurio. Tafadhali wasiliana na HR.",
   "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Mahali pako si sahihi vya kutosha. Toka nje au subiri kidogo, kisha jaribu tena.",
   "This employee has left; attendance cannot be added": "Mfanyakazi huyu ameondoka; mahudhurio hayawezi kuongezwa",
-  "No stored AEO audit for this page": "Hakuna ukaguzi wa AEO uliohifadhiwa kwa ukurasa huu"
+  "No stored AEO audit for this page": "Hakuna ukaguzi wa AEO uliohifadhiwa kwa ukurasa huu",
+  "Counted stock must be zero or more, for products that are on this van.": "Hesabu ya bidhaa lazima iwe sifuri au zaidi, kwa bidhaa zilizo kwenye gari hili.",
+  "Only a submitted day end can be approved (this one is {status}).": "Ni mwisho wa siku uliowasilishwa tu unaoweza kuidhinishwa (huu ni {status}).",
+  "This van has no home warehouse: set it before closing the day.": "Gari hili halina ghala lake: liweke kabla ya kufunga siku.",
+  "This van has no home warehouse: set it before loading stock.": "Gari hili halina ghala lake: liweke kabla ya kupakia bidhaa."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11217,6 +11225,10 @@
   "Your card is not valid for attendance. Please contact HR.": "Kartınız devam için geçerli değil. Lütfen İK ile iletişime geçin.",
   "Your location is not accurate enough. Move outdoors or wait a moment, then try again.": "Konumunuz yeterince hassas değil. Açık alana çıkın veya biraz bekleyin, sonra tekrar deneyin.",
   "This employee has left; attendance cannot be added": "Bu çalışan ayrıldı; devam kaydı eklenemez",
-  "No stored AEO audit for this page": "Bu sayfa için kayıtlı AEO denetimi yok"
+  "No stored AEO audit for this page": "Bu sayfa için kayıtlı AEO denetimi yok",
+  "Counted stock must be zero or more, for products that are on this van.": "Sayılan stok sıfır veya daha fazla olmalı ve bu araçtaki ürünler için olmalıdır.",
+  "Only a submitted day end can be approved (this one is {status}).": "Yalnızca gönderilmiş gün sonu onaylanabilir (bu kayıt {status}).",
+  "This van has no home warehouse: set it before closing the day.": "Bu aracın bağlı deposu yok: günü kapatmadan önce ayarlayın.",
+  "This van has no home warehouse: set it before loading stock.": "Bu aracın bağlı deposu yok: stok yüklemeden önce ayarlayın."
  }
 }

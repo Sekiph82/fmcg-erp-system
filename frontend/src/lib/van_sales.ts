@@ -142,6 +142,10 @@ export interface VanReconciliation {
   total_mpesa?: number;
   total_credit?: number;
   total_returns?: number;
+  cash_due?: number;
+  cash_counted?: number | null;
+  cash_variance?: number | null;
+  journal_entry_id?: string | null;
   submitted_by?: string;
   approved_by?: string;
   approved_at?: string;
@@ -273,7 +277,7 @@ export const vanSalesApi = {
   // Reconciliation
   listReconciliations: (vanId: string) =>
     apiClient.get<VanReconciliation[]>(`${BASE}/vans/${vanId}/reconciliations`).then((r) => r.data),
-  createReconciliation: (vanId: string, data: { route_date: string; notes?: string }) =>
+  createReconciliation: (vanId: string, data: { route_date: string; notes?: string; closing_stock?: Record<string, number>; cash_counted?: number }) =>
     apiClient.post<VanReconciliation>(`${BASE}/vans/${vanId}/reconciliations`, data).then((r) => r.data),
   approveReconciliation: (reconId: string) =>
     apiClient.post<VanReconciliation>(`${BASE}/reconciliations/${reconId}/approve`, {}).then((r) => r.data),

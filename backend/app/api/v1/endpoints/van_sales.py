@@ -210,7 +210,11 @@ async def pick_customer(van_id: UUID, search: Optional[str] = Query(None, max_le
     if search and search.strip():
         like = f"%{search.strip()}%"
         q = q.where((Customer.name.ilike(like)) | (Customer.code.ilike(like)))
-    rows = (await db.execute(q.order_by(Customer.name).limit(limit))).scalars().all()
+    cash = await svc.cash_customer(db)   # street buyers: always offered first, their sales are cash due
+    await db.commit()
+    rows = (await db.execute(q.where(Customer.id != cash.id).order_by(Customer.name).limit(limit))).scalars().all()
+    if not search or search.strip().lower() in f"{cash.name} {cash.code}".lower():
+        rows = [cash, *rows][:limit]
     return [{"id": str(c.id), "label": c.name, "sub": c.code} for c in rows]
 
 
