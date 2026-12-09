@@ -1,20 +1,20 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-12-07T11:28:34.728Z",
+ "updated": "2026-12-09T21:20:24.417Z",
  "cells": {
   "COM-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3436,
+   "ms": 4240,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 lhyy4xl meeting",
-    "4. fill \"Date & Time *\" = 2189-03-04T10:00",
+    "3. fill \"Title *\" = M52 mot84s0 meeting",
+    "4. fill \"Date & Time *\" = 2026-12-12T10:00",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"lhyy4xl\""
+    "6. backend readback GET /api/v1/meetings contains \"mot84s0\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -23,8 +23,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "lhyy4xl",
-    "bytes": 21784
+    "contains": "mot84s0",
+    "bytes": 2100
    },
    "shots": {
     "before": "shots/COM-2/desktop-en-before.jpg",
@@ -211,14 +211,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3423,
+   "ms": 7000,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 lp6fv5s meeting",
-    "4. fill \"Date & Time *\" = 2676-03-04T10:00",
+    "3. fill \"Title *\" = M52 mopootk meeting",
+    "4. fill \"Date & Time *\" = 2026-12-20T10:08",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"lp6fv5s\""
+    "6. backend readback GET /api/v1/meetings contains \"mopootk\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -227,8 +227,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "lp6fv5s",
-    "bytes": 22459
+    "contains": "mopootk",
+    "bytes": 1426
    },
    "shots": {
     "before": "shots/COM-2/desktop-sw-before.jpg",
@@ -415,14 +415,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3550,
+   "ms": 4436,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 lwklwpv meeting",
-    "4. fill \"Date & Time *\" = 2487-03-04T10:00",
+    "3. fill \"Title *\" = M52 mp7tb12 meeting",
+    "4. fill \"Date & Time *\" = 2027-01-03T10:02",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"lwklwpv\""
+    "6. backend readback GET /api/v1/meetings contains \"mp7tb12\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -431,8 +431,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "lwklwpv",
-    "bytes": 23134
+    "contains": "mp7tb12",
+    "bytes": 2775
    },
    "shots": {
     "before": "shots/COM-2/desktop-tr-before.jpg",
@@ -619,14 +619,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 4537,
+   "ms": 4443,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 m49ozr6 meeting",
-    "4. fill \"Date & Time *\" = 2422-03-04T10:00",
+    "3. fill \"Title *\" = M52 mphbhwt meeting",
+    "4. fill \"Date & Time *\" = 2026-12-25T10:53",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"m49ozr6\""
+    "6. backend readback GET /api/v1/meetings contains \"mphbhwt\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -635,8 +635,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "m49ozr6",
-    "bytes": 23808
+    "contains": "mphbhwt",
+    "bytes": 3450
    },
    "shots": {
     "before": "shots/COM-2/mobile-en-before.jpg",
@@ -823,14 +823,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3583,
+   "ms": 4173,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 mazbjgy meeting",
-    "4. fill \"Date & Time *\" = 2662-03-04T10:00",
+    "3. fill \"Title *\" = M52 mpu0vxl meeting",
+    "4. fill \"Date & Time *\" = 2026-12-29T10:57",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"mazbjgy\""
+    "6. backend readback GET /api/v1/meetings contains \"mpu0vxl\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -839,8 +839,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "mazbjgy",
-    "bytes": 24483
+    "contains": "mpu0vxl",
+    "bytes": 4124
    },
    "shots": {
     "before": "shots/COM-2/mobile-sw-before.jpg",
@@ -1027,14 +1027,14 @@
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2845,
+   "ms": 3312,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 mgv5zdk meeting",
-    "4. fill \"Date & Time *\" = 2732-03-04T10:00",
+    "3. fill \"Title *\" = M52 mpwkfoz meeting",
+    "4. fill \"Date & Time *\" = 2026-12-15T10:23",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"mgv5zdk\""
+    "6. backend readback GET /api/v1/meetings contains \"mpwkfoz\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -1043,8 +1043,8 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "mgv5zdk",
-    "bytes": 25158
+    "contains": "mpwkfoz",
+    "bytes": 4799
    },
    "shots": {
     "before": "shots/COM-2/mobile-tr-before.jpg",

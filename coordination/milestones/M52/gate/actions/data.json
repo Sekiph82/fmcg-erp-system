@@ -1,6 +1,6 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-07T11:28:34.725Z",
+ "updated": "2026-12-09T21:20:24.415Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
@@ -528,6 +528,42 @@
    },
    "notes": []
   },
+  "DI-5|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
+   "ms": 7721,
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":50000",
+    "14. last response has \"truncated\":true",
+    "15. see text \"only the first 50,000 rows were fetched\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-5/desktop-en-before.jpg",
+    "after": "shots/DI-5/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "DI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -679,6 +715,42 @@
    "shots": {
     "before": "shots/DI-4/desktop-sw-before.jpg",
     "after": "shots/DI-4/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-5|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
+   "ms": 8391,
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":50000",
+    "14. last response has \"truncated\":true",
+    "15. see text \"only the first 50,000 rows were fetched\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-5/desktop-sw-before.jpg",
+    "after": "shots/DI-5/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -836,6 +908,42 @@
    },
    "notes": []
   },
+  "DI-5|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
+   "ms": 8238,
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":50000",
+    "14. last response has \"truncated\":true",
+    "15. see text \"only the first 50,000 rows were fetched\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-5/desktop-tr-before.jpg",
+    "after": "shots/DI-5/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "DI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -987,6 +1095,42 @@
    "shots": {
     "before": "shots/DI-4/mobile-en-before.jpg",
     "after": "shots/DI-4/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-5|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
+   "ms": 7631,
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":50000",
+    "14. last response has \"truncated\":true",
+    "15. see text \"only the first 50,000 rows were fetched\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-5/mobile-en-before.jpg",
+    "after": "shots/DI-5/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -1144,6 +1288,42 @@
    },
    "notes": []
   },
+  "DI-5|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
+   "ms": 7865,
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":50000",
+    "14. last response has \"truncated\":true",
+    "15. see text \"only the first 50,000 rows were fetched\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-5/mobile-sw-before.jpg",
+    "after": "shots/DI-5/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "DI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1295,6 +1475,42 @@
    "shots": {
     "before": "shots/DI-4/mobile-tr-before.jpg",
     "after": "shots/DI-4/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "DI-5|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
+   "ms": 8163,
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":50000",
+    "14. last response has \"truncated\":true",
+    "15. see text \"only the first 50,000 rows were fetched\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/DI-5/mobile-tr-before.jpg",
+    "after": "shots/DI-5/mobile-tr-after.jpg"
    },
    "notes": []
   }

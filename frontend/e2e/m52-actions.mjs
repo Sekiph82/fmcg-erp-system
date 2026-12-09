@@ -172,7 +172,7 @@ class Run {
     this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
     this.log = []; this.mut = []; this.last = null; this.kept = {}; this.notes = []; this.shots = {};
   }
-  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 7900))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
+  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{soon\}/g, iso(plus(3 + (parseInt(this.u, 36) % 40)))).replace(/\{mm\}/g, String(parseInt(this.u, 36) % 60).padStart(2, "0")).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 7900))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
   xo(v) { return typeof v === "string" ? this.x(v) : Array.isArray(v) ? v.map((x) => this.xo(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, this.xo(x)])) : v; }
   async apiJson(method, url, body) {
     const r = await this.page.request.fetch(this.env.API + this.x(url), { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: body === undefined ? undefined : JSON.stringify(this.xo(body)) });
@@ -354,6 +354,11 @@ class Run {
       case "expectText": {
         const rx = this.rx(a); const t0 = Date.now();
         for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { this.L(`see text "${this.x(a)}"`); return; } if (Date.now() - t0 > (b || 12000)) throw new Error(`text "${this.x(a)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
+      }
+      // a backend message shown in the user's language: the English template of backend_messages.json, {placeholders} match anything
+      case "expectApiText": {
+        const tpl = (BACKEND_MSG[this.locale] || {})[a] || a; const rx = new RegExp(tpl.split(/\{\w+\}/).map(esc).join(".*"), "i"); const t0 = Date.now();
+        for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { this.L(`see API message "${tpl.slice(0, 80)}"`); return; } if (Date.now() - t0 > 12000) throw new Error(`API message "${tpl.slice(0, 80)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
       }
       case "expectNoText": { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (this.rx(a).test(t)) throw new Error(`text "${a}" is shown`); this.L(`no text "${a}"`); return; }
       case "openRow": {   // open the list row (or card) that holds the marker
@@ -639,6 +644,7 @@ class Run {
   }
 }
 
+const BACKEND_MSG = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/messages/backend_messages.json", import.meta.url), "utf8"));   // en/sw/tr texts of API messages
 const SIM_BASE = (process.env.M52_SIM_BASE || "http://127.0.0.1:8765").replace(/\/$/, "");   // m52_walk_sims.py sims
 const MAILPIT = (process.env.M52_MAILPIT || "http://127.0.0.1:48025").replace(/\/$/, "");   // Mailpit HTTP API; the backend's M52_SMTP is its SMTP side
 const FIXTURES = {   // generated on demand under gate/actions/fixtures (synthetic, tiny)
@@ -707,7 +713,7 @@ flow("COM-1", "comm", "Two-way mail sync: Gmail connected by OAuth, inbound mail
   ["submit", "Send", { expect: "POST /api/v1/email/send" }], ["simSent", "google", "M52 {u} outbound"],
 ]);
 flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", [   // the modal's labels are not bound to its inputs, so fillAll cannot see the required ones: fill them by label
-  ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{yr}-03-04T10:00"],
+  ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{soon}T10:{mm}"],
   ["submit", "Schedule Meeting", { expect: "POST /api/v1/meetings" }], ["readback"],
 ]);
 flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/calls"], ["click", "Log Call"], ["fill", "Phone Number", "+254700555123"], ["fill", "Notes", "M52 {u} call summary"], ["check", "The other person agreed to this call being recorded"], ["fill", "How consent was given", "verbal at call start"], ["submit", "Log Call", { expect: "POST /api/v1/" }], ["readback"]]);
@@ -864,6 +870,14 @@ flow("DI-4", "data", "Search Console pull pages past the 25 000-row call limit a
   ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics" }], ["expectLast", "\"row_count\":26000"], ["expectText", "26000"],
   ["api", "GET", "/api/v1/seo-pro/gsc/snapshots", { contains: "\"rows\":26000" }],
   ["sim", "/seo/_control", { gsc_bulk_rows: 0 }],   // back to the fixture rows for the other Search Console flows
+]);
+flow("DI-5", "data", "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated", [
+  ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_rows: 60000 }],
+  ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
+  ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-11-01"], ["fill", "End date", "2026-11-30"],
+  ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics", timeout: 60000 }], ["expectLast", "\"row_count\":50000"], ["expectLast", "\"truncated\":true"],
+  ["expectText", "only the first 50,000 rows were fetched"],
+  ["sim", "/seo/_control", { gsc_bulk_rows: 0 }],
 ]);
 
 // 4.10 AI
@@ -1088,6 +1102,15 @@ flow("VS-1", "cms", "Visual editor: section with heading and text built and reor
   ["publicPage", "pg", { html: ["M52 {u} POVU refill stations", "Bring your bottle {u} to any POVU duka."] }],
   ["publicOrder", "pg", ["Bring your bottle {u}", "M52 {u} POVU refill stations"]],   // the reorder done in the editor is what visitors get
 ]);
+flow("VS-2", "cms", "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten", [
+  ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} conflict page"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"],
+  // the second editor (another session of the page) saves first, straight through the API: the open editor still holds the older updated_at
+  ["api", "PATCH", "/api/v1/cms/pages/{k:pg}", { body: { title: "M52 {u} saved by the other editor" } }],
+  ["fill", "Page title", "M52 {u} stale editor title"],
+  ["submit", "Save draft|Save", { expect: "PATCH /api/v1/cms/pages", allowStatus: [409] }], ["expectLast", "after you opened it"],
+  ["expectApiText", "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again."],   // the editor shows the refusal in the user's language, not "Draft saved"
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "M52 {u} saved by the other editor", absent: "M52 {u} stale editor title" }],
+], { allow: ["^409 PATCH /api/v1/cms/pages/"] });
 flow("CMS-1", "cms", "Page draft saved, then published", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill guide"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
   ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],   // only the editor's action bar: the page list above has buttons whose (untranslated) text says "published" and would be matched by "Publish"

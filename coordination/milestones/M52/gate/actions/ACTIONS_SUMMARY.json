@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-07T11:28:34.733Z",
+ "at": "2026-12-09T21:20:24.421Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 924,
+  "PASS": 936,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -49,6 +49,7 @@
   "DI-2",
   "DI-3",
   "DI-4",
+  "DI-5",
   "AI-1",
   "AI-1p",
   "AI-2",
@@ -70,6 +71,7 @@
   "FI-2c@cfo",
   "FI-3",
   "VS-1",
+  "VS-2",
   "CMS-1",
   "CMS-2",
   "BL-1",

@@ -1,6 +1,6 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-07T11:28:34.730Z",
+ "updated": "2026-12-09T21:20:24.418Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
@@ -157,6 +157,39 @@
    "shots": {
     "before": "shots/VS-1/desktop-en-before.jpg",
     "after": "shots/VS-1/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 2680,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 ms86hau conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. API PATCH /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e -> 200",
+    "6. fill \"Page title\" = M52 ms86hau stale editor title",
+    "7. click \"Save draft|Save\"",
+    "8. last response has after you opened it",
+    "9. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
+    "10. API GET /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e -> 200 contains \"M52 ms86hau saved by the other editor\" lacks \"M52 ms86hau stale editor title\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2/desktop-en-before.jpg",
+    "after": "shots/VS-2/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -318,6 +351,39 @@
    },
    "notes": []
   },
+  "VS-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 2831,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 msinqi3 conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. API PATCH /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71 -> 200",
+    "6. fill \"Page title\" = M52 msinqi3 stale editor title",
+    "7. click \"Save draft|Save\"",
+    "8. last response has after you opened it",
+    "9. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
+    "10. API GET /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71 -> 200 contains \"M52 msinqi3 saved by the other editor\" lacks \"M52 msinqi3 stale editor title\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2/desktop-sw-before.jpg",
+    "after": "shots/VS-2/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "CMS-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -473,6 +539,39 @@
    "shots": {
     "before": "shots/VS-1/desktop-tr-before.jpg",
     "after": "shots/VS-1/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 2834,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 mst6b97 conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. API PATCH /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a -> 200",
+    "6. fill \"Page title\" = M52 mst6b97 stale editor title",
+    "7. click \"Save draft|Save\"",
+    "8. last response has after you opened it",
+    "9. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
+    "10. API GET /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a -> 200 contains \"M52 mst6b97 saved by the other editor\" lacks \"M52 mst6b97 stale editor title\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2/desktop-tr-before.jpg",
+    "after": "shots/VS-2/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -634,6 +733,39 @@
    },
    "notes": []
   },
+  "VS-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 2653,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 mt36ms1 conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. API PATCH /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48 -> 200",
+    "6. fill \"Page title\" = M52 mt36ms1 stale editor title",
+    "7. click \"Save draft|Save\"",
+    "8. last response has after you opened it",
+    "9. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
+    "10. API GET /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48 -> 200 contains \"M52 mt36ms1 saved by the other editor\" lacks \"M52 mt36ms1 stale editor title\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2/mobile-en-before.jpg",
+    "after": "shots/VS-2/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "CMS-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -792,6 +924,39 @@
    },
    "notes": []
   },
+  "VS-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 3111,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 mtd7kpq conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. API PATCH /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2 -> 200",
+    "6. fill \"Page title\" = M52 mtd7kpq stale editor title",
+    "7. click \"Save draft|Save\"",
+    "8. last response has after you opened it",
+    "9. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
+    "10. API GET /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2 -> 200 contains \"M52 mtd7kpq saved by the other editor\" lacks \"M52 mtd7kpq stale editor title\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2/mobile-sw-before.jpg",
+    "after": "shots/VS-2/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "CMS-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -947,6 +1112,39 @@
    "shots": {
     "before": "shots/VS-1/mobile-tr-before.jpg",
     "after": "shots/VS-1/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 2807,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 mtnwu2r conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. API PATCH /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5 -> 200",
+    "6. fill \"Page title\" = M52 mtnwu2r stale editor title",
+    "7. click \"Save draft|Save\"",
+    "8. last response has after you opened it",
+    "9. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
+    "10. API GET /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5 -> 200 contains \"M52 mtnwu2r saved by the other editor\" lacks \"M52 mtnwu2r stale editor title\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2/mobile-tr-before.jpg",
+    "after": "shots/VS-2/mobile-tr-after.jpg"
    },
    "notes": []
   }
