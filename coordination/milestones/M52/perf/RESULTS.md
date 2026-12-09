@@ -829,6 +829,9 @@ heavy endpoints included, restricted application role, 45 s per phase, nothing e
 
 - Run 19's one miss is a p99 2.7% over budget (p50/p95 inside). It started while the worker was still in its first minutes; the cause is
   not proven. Run 20, a few minutes later, met all 8 budgets with margin (list p99 462 ms).
+- Recovery phase (25 users right after the 250-user stress), reported after the 21 re-score found it missing: run 18 8 of 8 classes,
+  run 19 4 of 8 (list p95/p99, search p95, sync p50, write p95/p99 over), run 20 6 of 8 (list p95 872 of 750, write p50/p95). The
+  backlog drains in about 3 s, but latencies stay above the steady-state level for the 45 s phase on two web workers. 0 errors.
 - Verdict: 25 users met all budgets in 2 of 3 runs at HEAD-equivalent code (18, 20); the third missed one p99 by 27 ms. 0 errors in all three.
 - 100 users: budgets still not met on two web workers (both at 100% CPU), errors 0.1-0.3%. 250 users: errors <= 0.1%, budget <= 5%.
 - Integrity after runs 19-20: 28 of 28 checks (477 driver writes, none lost): integrity_after_runs_19_20.json (checked as the DB owner,

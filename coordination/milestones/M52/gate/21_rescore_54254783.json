@@ -1,0 +1,542 @@
+{
+ "commit": "54254783",
+ "previous_commit": "ffd6dab2",
+ "date": "2026-12-10",
+ "threshold": 9.0,
+ "method": "Independent read-only re-score (Opus), same 29 categories, 0-10 scale and method as 20_rescore_ffd6dab2.json. Raw files re-tallied at 54254783 via git show: committed action cells gate/actions/*.json (952 cells over 167 flow ids: 936 PASS / 6 BLOCKED (LM-3) / 10 DELEGATED; only LG-2 PASS cells carry tolerated 401s on auth refresh), a11y cells gate/a11y/a11y_*.json (336 PASS / 30 BLOCKED / 10 DELEGATED over 71 flows), persona results personas/results/*.json excluding _tokens/_ids (70,494 cells = 70,312 PASS / 182 ACTION_VISIBLE_ONLY / 0 BLOCKED / 0 FAIL, matching van_day_end/audit.log and live_delivery/audit.log), SOCIAL_ADS_MATRIX.json compared cell by cell with the latest raw cell per key in personas/results/social_ads (0 mismatches; English 1,086 PASS / 4 NOT_BUILT_DISABLED), perf run_19/run_20 tables, evidence_20261210 and evidence_20261207 DB/no-DB/log files, test and driver source for the new flows. Same owner decisions applied without penalty. Penalised: stale evidence, BLOCKED cells, unscripted flows, soft-failed steps inside PASS cells, missing features, claims without saved raw output, unreported regressions.",
+ "owner_decisions_applied": [
+  "Ads, social and audience judged on simulators, English only (sw/tr FAIL/PENDING cells there listed, not penalised)",
+  "Performance judged as best achievable on the development machine",
+  "Open owner items, not penalised: Kiswahili native review, owner Turkish review, real-phone testing, production-server measurement, live CPQ, live enrichment"
+ ],
+ "average": 9.03,
+ "previous_average": 8.88,
+ "count_at_or_above_9": 26,
+ "below_threshold_ascending": [
+  {
+   "name": "Telefon ve görüşme yönetimi",
+   "score": 8.9
+  },
+  {
+   "name": "AI müşteri hizmetleri",
+   "score": 8.9
+  },
+  {
+   "name": "Performans ve ölçeklenebilirlik",
+   "score": 8.9
+  }
+ ],
+ "categories": [
+  {
+   "name": "Smart CRM",
+   "previous": 8.9,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/crm.json (CRM-1..CRM-6r 6/6 PASS; CRM-3 steps 16-18: Undo, then both dup-/dup2- contacts read back)",
+    "coordination/milestones/M52/gate/rerun_blocked/run_34_crm_inbox.log, audit_run_34.log",
+    "coordination/milestones/M52/personas/results/*.json (0 BLOCKED)"
+   ],
+   "points_lost": [
+    "Closed: crm.edit inbox cells seeded and PASS (persona BLOCKED 0); CRM-3 undo asserts both contacts",
+    "Territory bulk edit still not clicked in a browser; CRM-1..5 driven as owner only"
+   ],
+   "next_step": "Drive CRM-2b/CRM-3 as crm_manager or regional_sales_manager"
+  },
+  {
+   "name": "Satış yönetimi",
+   "previous": 8.9,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (SM-1, SM-2 6/6 PASS)",
+    "coordination/milestones/M52/gate/a11y/a11y_comm.json (SM-1, SM-2 axe PASS)",
+    "coordination/milestones/M52/gate/rerun_blocked/run_34_portal_orders.log"
+   ],
+   "points_lost": [
+    "Closed: SM-1/SM-2 in the a11y run; portal reorder BLOCKED cells closed",
+    "SM flows still owner persona only"
+   ],
+   "next_step": "Drive SM-1/SM-2 as sales_manager"
+  },
+  {
+   "name": "Satış otomasyonu",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/auto.json (SA-1..3 6/6 PASS)",
+    "coordination/milestones/M52/gate/a11y/a11y_auto.json"
+   ],
+   "points_lost": [
+    "No change since ffd6dab2; owner persona only"
+   ],
+   "next_step": "Drive SA-1/SA-2 as crm_manager"
+  },
+  {
+   "name": "E-posta ve takvim entegrasyonu",
+   "previous": 8.9,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (COM-1, COM-2, COM-3 6/6 PASS; COM-2 date 2026-12-12)",
+    "coordination/milestones/M52/gate/evidence_20261210/vs2_di5_com2_cells.txt",
+    "coordination/milestones/M52/gate/a11y/a11y_comm.json (COM-1 axe PASS)",
+    "coordination/milestones/M52/gate/evidence_20261207/mailbox_sync/db/"
+   ],
+   "points_lost": [
+    "Closed: COM-1 axe-scanned; COM-2 uses a near-future date ({soon}); one failing mailbox no longer stops sync of the others (DB test saved)",
+    "a11y COM-2 cells were not re-run and still carry the synthetic date 2682-03-04",
+    "Owner persona only"
+   ],
+   "next_step": "Re-run the COM-2 a11y cell; drive COM-1 as a non-owner role"
+  },
+  {
+   "name": "Telefon ve görüşme yönetimi",
+   "previous": 8.6,
+   "score": 8.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (PH-1 step 11: row id, number, provider twilio, OUTBOUND, QUEUED)",
+    "coordination/milestones/M52/gate/a11y/a11y_comm.json (PH-1 axe PASS)",
+    "backend/tests/test_m52_re21_local_whisper.py",
+    "backend/tests/fixtures/audio/call_en_order.wav (394,766 bytes)",
+    "coordination/milestones/M52/gate/evidence_20261210/ph1_local_whisper_speech.txt (4 passed, wer=0.000)",
+    "coordination/milestones/M52/gate/evidence_20261210/nodb_suite_ph1.txt (2485 passed, 1098 skipped)"
+   ],
+   "points_lost": [
+    "Closed: PH-1 reads back THIS call by id; PH-1 in the a11y run",
+    "Speech fixture is clean text-to-speech (Windows SAPI), not human or telephone-band audio: WER 0.000 on synthetic TTS is the easiest case and does not show call-quality recognition",
+    "faster-whisper still only behind the INSTALL_LOCAL_STT build switch; the shipped image was not built or tested",
+    "Real-phone testing is an owner item (not penalised)"
+   ],
+   "next_step": "Build the image with INSTALL_LOCAL_STT and run the speech test inside it; add an 8 kHz/noisy or human-recorded fixture"
+  },
+  {
+   "name": "Reklam yönetimi",
+   "previous": 8.9,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "backend/app/services/ads_creatives.py, ads_adapters.py, backend/tests/provider_sim/ads_app.py (3d959cbf)",
+    "backend/tests/test_m52_ads_creative_formats.py (27 tests incl. collection/message_ad/spark)",
+    "coordination/milestones/M52/gate/evidence_20261210/db_ads/db_results_20261210_003741.md (7/7 PASS, creative formats 56 passed)",
+    "coordination/milestones/M52/gate/evidence_20261210/db_targeted/ (creative formats 43 passed)",
+    "coordination/milestones/M52/gate/evidence_20261210/nodb_suite_ads_formats.txt (2498 passed)",
+    "coordination/milestones/M52/gate/rerun_social_ads_en/run_ads_formats_new3_{metali,tiktok}.log + a11y json",
+    "coordination/milestones/M52/personas/results/social_ads/ads-formats-en-desktopmobile-metalinkedin.json (48 PASS), -tiktok.json (24 PASS)",
+    "coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.json (re-tallied: ads en 256 PASS, 0 FAIL; rollup = latest raw cell per key, 0 mismatches)"
+   ],
+   "points_lost": [
+    "Closed: Meta Collection, LinkedIn Message ad and TikTok Spark built on the simulators with browser cells (draft, two-person approval, cap refusal, Spark auth asset) and DB outputs; matrix rollup regenerated and consistent with raw cells",
+    "Live field names marked UNVERIFIED in code (simulator only; accepted under the simulator decision)",
+    "Browser create_paused_draft cells assert the generic status text; format-specific objects are checked only in backend tests",
+    "Listed, not penalised: new rows' tr/sw cells PENDING; 39 older tr/sw FAIL cells"
+   ],
+   "next_step": "None blocking under the simulator decision"
+  },
+  {
+   "name": "Hedef kitle yönetimi",
+   "previous": 8.9,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.json (audience en 118 PASS, 4 NOT_BUILT_DISABLED)",
+    "coordination/milestones/M52/gate/evidence_20261207/social_ads/run_audience.log, run_audience_tiktok_desktop.log, a11y_audience*.json",
+    "coordination/milestones/M52/gate/evidence_20261207/social_ads/db/db_results_20261207_112613.md (4/4 PASS)",
+    "frontend/e2e/social-ads-matrix.mjs (conversion_upload now reads stored upload rows per provider)"
+   ],
+   "points_lost": [
+    "Closed: LinkedIn/TikTok conversion upload driven in the browser with stored-row readback (UPLOADED 2 per provider); DB output saved",
+    "LinkedIn and TikTok lookalike still NOT_BUILT_DISABLED (4 en cells)"
+   ],
+   "next_step": "Build LinkedIn/TikTok lookalike or document them as platform limits"
+  },
+  {
+   "name": "Sosyal medya otomasyonu",
+   "previous": 8.8,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/SOCIAL_ADS_MATRIX.json (social en 698 PASS, 0 FAIL, 0 BLOCKED)",
+    "coordination/milestones/M52/personas/results/social_ads/social-en-desktopmobile-facebookinstagramlinkedinxyoutube*.json, social-en-desktopmobile-ops-tiktok.json",
+    "coordination/milestones/M52/gate/evidence_20261207/social_ads/run_social_moderation.log, run_social_tiktok*.log, a11y_moderation.json"
+   ],
+   "points_lost": [
+    "Closed: comment moderation read/reply/hide/delete PASS on all networks (X delete disabled with official reason); TikTok final-state cell re-run PASS (published only at SEND_TO_USER_INBOX); rollup now takes the latest cell by time and matches raw files",
+    "Listed, not penalised: sw social cells PENDING (English-only decision)"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "E-posta pazarlaması",
+   "previous": 9.0,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/mkt.json (MK-1, MK-1s@cmo, MK-2@cmo, MK-3, MK-C 6/6 PASS)",
+    "coordination/milestones/M52/gate/evidence_20261210/db_targeted/db_results_20261210_002348.md (campaigns_db 2 passed with Mailpit, rf_mk1_campaign_chain, campaign_companies PASS)"
+   ],
+   "points_lost": [
+    "Closed: campaign send-path DB test output saved (SMTP sink present)",
+    "MK-1s/MK-2 not in the a11y run"
+   ],
+   "next_step": "Axe-scan the approval and unsubscribe screens"
+  },
+  {
+   "name": "Web analitiği",
+   "previous": 8.7,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/mkt.json (WA-1: DELETE 204 + REVOKED read back as hard steps; WA-2: funnel JSON 2 then 1, of_previous 0.5, on-screen step counts)",
+    "coordination/milestones/M52/gate/actions/data.json (DI-4, DI-5 6/6 PASS)",
+    "coordination/milestones/M52/gate/a11y/a11y_mkt.json (WA-1, WA-2 axe PASS)"
+   ],
+   "points_lost": [
+    "Closed: WA-1 cleanup hard; WA-2 funnel asserted; both axe-scanned; DI-5 50,000-row cap and truncation note shown",
+    "Owner persona only; GSC data simulator-only (accepted)"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "Müşteri hizmetleri",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/svc.json (SV-1..3 6/6 PASS)",
+    "coordination/milestones/M52/gate/a11y/a11y_svc.json (SV-3 BLOCKED 6)"
+   ],
+   "points_lost": [
+    "No change; SV-3 a11y BLOCKED; owner persona only"
+   ],
+   "next_step": "Drive SV-1 as a support agent role"
+  },
+  {
+   "name": "AI Prospecting",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/crm.json (CRM-6, CRM-6n, CRM-6r 6/6 PASS)"
+   ],
+   "points_lost": [
+    "No change; seeded deterministic data only (live data owner item)"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "AI müşteri araştırması",
+   "previous": 8.8,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-2 steps 16-17, 24: GET /customer-data/research/{id} reads the stored citation, value and unknown:true after reload)"
+   ],
+   "points_lost": [
+    "Closed: GET readback of the stored research record; assertion values now logged expanded",
+    "Deterministic import data only, no web/LLM research path driven"
+   ],
+   "next_step": "Drive a research run through the LLM simulator"
+  },
+  {
+   "name": "Veri zenginleştirme",
+   "previous": 8.8,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/data.json (DE-1@cmo 6/6 PASS: verify -> verified:true, unverify -> verified:false read back, region applied and read back)"
+   ],
+   "points_lost": [
+    "Closed: unverify is a hard step with readback",
+    "Expected text logged as mojibake ('\\ufffd conflict'), so the exact checked string is not recoverable",
+    "Live enrichment provider is an owner item (not penalised)"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "AI müşteri hizmetleri",
+   "previous": 8.9,
+   "score": 8.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-1, AI-1p, AI-6 6/6 PASS, persona owner)",
+    "coordination/milestones/M52/gate/a11y/a11y_ai.json (no AI-1p cell)"
+   ],
+   "points_lost": [
+    "No change since ffd6dab2: AI-1p still owner persona only and has no a11y cell"
+   ],
+   "next_step": "Drive AI-1p as a non-owner role and axe-scan it"
+  },
+  {
+   "name": "AI Agent Builder",
+   "previous": 8.9,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AB-1@cto approve path s2, AB-2@cto deny path s3, 6/6 PASS each)"
+   ],
+   "points_lost": [
+    "Closed: gate denial path driven in the UI and asserted (s3 present, s2 absent)",
+    "The run is still started by an API call as m52_owner, not from the UI; no AB cell in the a11y run; no saved DB test output for the agent-run path"
+   ],
+   "next_step": "Start the run from the UI and axe-scan the agents screen"
+  },
+  {
+   "name": "AI yönetişim ve maliyet kontrolü",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-5, AI-5b@cto 6/6 PASS)"
+   ],
+   "points_lost": [
+    "No change; AI-5b not in the a11y run"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "Veri yönetimi ve entegrasyon",
+   "previous": 8.8,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/data.json (DI-1/DI-2 read rows in the warehouse simulator table: 30 rows incl. Mama Njeri Duka; DI-5 6/6 PASS)",
+    "coordination/milestones/M52/gate/evidence_20261210/db_targeted/ (warehouse_export 2, parquet_ocr 7 PASS)",
+    "coordination/milestones/M52/gate/evidence_20261210/nodb_esign_pdf_parquet_evolution.txt (8 passed)",
+    "coordination/milestones/M52/gate/a11y/a11y_data.json (DI-1 axe PASS)"
+   ],
+   "points_lost": [
+    "Closed: warehouse rows read back; warehouse/Parquet DB outputs saved; Parquet schema evolution covered in backend tests",
+    "DI-2..DI-5 not in the a11y run",
+    "DI-1/DI-2 committed click logs contain the simulator's synthetic private-key text"
+   ],
+   "next_step": "Axe-scan DI-2..5; mask credential text in click logs"
+  },
+  {
+   "name": "Advanced CPQ",
+   "previous": 8.8,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261210/flows_84_head.log (84 lines, 84 PASS incl. quote_link_sign, pay_link_mpesa, SAML)",
+    "coordination/milestones/M52/gate/evidence_20261210/nodb_esign_pdf_parquet_evolution.txt",
+    "coordination/milestones/M52/gate/evidence_20261210/db_targeted/ (esign_providers 11, esign_user_signatures 1 PASS)",
+    "coordination/milestones/M52/gate/a11y/a11y_fin.json (FI-2a/b/c axe PASS)"
+   ],
+   "points_lost": [
+    "Closed: 84 public flows re-run; Turkish-glyph e-sign PDF test output saved; FI-2 in the a11y run",
+    "flows_84_head.log carries no SHA or timestamp and the committed personas/results/_flows.json was not updated by this run (still the 2026-11-29 cells)",
+    "Live CPQ is an owner item (not penalised)"
+   ],
+   "next_step": "Commit the run's _flows.json with a SHA header"
+  },
+  {
+   "name": "CMS altyapısı",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (CMS-1 6/6 PASS)"
+   ],
+   "points_lost": [
+    "No change; owner persona only"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "Görsel web sitesi tasarımı",
+   "previous": 8.9,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (VS-1, VS-2 6/6 PASS)",
+    "coordination/milestones/M52/gate/evidence_20261210/vs2_di5_com2_cells.txt (VS-2 18 lines PASS en/sw/tr)",
+    "coordination/milestones/M52/gate/a11y/a11y_cms.json (VS-1 axe PASS)",
+    "frontend/e2e/m52-actions.mjs:1105-1112"
+   ],
+   "points_lost": [
+    "Closed: VS-1 axe-scanned; stale-save refusal 409 with localized message and no overwrite",
+    "VS-2's 'other editor' is an API PATCH in the same owner session, not a second user or browser; VS-2 not in the a11y run"
+   ],
+   "next_step": "Drive the first save as a second persona"
+  },
+  {
+   "name": "Blog ve SEO",
+   "previous": 8.8,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (BL-1 6/6 PASS)",
+    "coordination/milestones/M52/gate/a11y/a11y_cms.json (BL-1 axe PASS)",
+    "coordination/milestones/M52/gate/actions/data.json (DI-5 truncation note)"
+   ],
+   "points_lost": [
+    "Closed: BL-1 axe-scanned; Search Console truncation note checked in the browser (DI-5)",
+    "Owner persona only"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "AI içerik üretimi",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-4@cmo, AI-4b@owner 6/6 PASS)"
+   ],
+   "points_lost": [
+    "No change"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "Çok dilli arayüz",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/a11y/a11y_*.json",
+    "coordination/milestones/M52/gate/evidence_20261210/vs2_di5_com2_cells.txt (sw/tr refusal text shown)",
+    "coordination/milestones/M52/personas/results/*.json (0 FAIL)"
+   ],
+   "points_lost": [
+    "New: VS-2 checks the localized 409 refusal in sw/tr",
+    "Listed, not penalised: ads/social sw/tr PENDING or FAIL cells; Kiswahili native and owner Turkish review remain owner items"
+   ],
+   "next_step": "None blocking"
+  },
+  {
+   "name": "AEO yazılım altyapısı",
+   "previous": 8.6,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (CMS-2: AEO set run through the LLM simulator, audit stored, GET /aeo-audit/latest reads faq_schema, status MEASURED, samples 2)",
+    "coordination/milestones/M52/gate/evidence_20261207/actions_api/db/db_results_20261207_141610.md"
+   ],
+   "points_lost": [
+    "Closed: stored audit with read-back; visibility measured through the LLM HTTP simulator instead of NOT_AVAILABLE",
+    "Set creation and run are API setup steps, not UI; owner persona only; CMS-2 a11y cell predates the stored audit change"
+   ],
+   "next_step": "Create and run the AEO set from the UI"
+  },
+  {
+   "name": "Mobil uygulama ve kullanıcı deneyimi",
+   "previous": 8.9,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/*.json (re-tallied: 70,494 cells = 70,312 PASS / 182 ACTION_VISIBLE_ONLY / 0 BLOCKED / 0 FAIL)",
+    "coordination/milestones/M52/gate/evidence_20261207/van_day_end/audit.log, live_delivery/audit.log (same counts)",
+    "coordination/milestones/M52/gate/rerun_blocked/run_34_*.log, audit_run_34.log",
+    "coordination/milestones/M52/gate/actions/loc.json (LM-3 BLOCKED 6)"
+   ],
+   "points_lost": [
+    "Closed: 107 BLOCKED -> 0 (seeded inbox, stock movement, templates, booking token, van stock)",
+    "ACTION_VISIBLE_ONLY rose 163 -> 182; VO-BA/VO-RO/VO-RI@admin still NOT_SCRIPTED; 42 'click opened no dialog' and 78 direct-firing POSTs aborted",
+    "Matrix is now run_32 (c282d3dc) merged with partial re-runs at later commits, not one forced run at one SHA",
+    "LM-3 PWA install/push/camera BLOCKED (real-phone owner item, not penalised)"
+   ],
+   "next_step": "Script the admin VO flows and re-run the full matrix forced at one SHA"
+  },
+  {
+   "name": "Güvenlik ve veri izolasyonu",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261207/db_full_suite/README.md, db_results_20261207_132943.md (358 files: 352 PASS, 1 FAIL explained, 4 SERVICE_REQUIRED, 1 SKIP)",
+    "coordination/milestones/M52/gate/a11y/a11y_sec.json (SE-A3 BLOCKED 6)",
+    "coordination/milestones/M52/gate/a11y/A11Y_SUMMARY.json (SE-1 a11y BLOCKED 6)"
+   ],
+   "points_lost": [
+    "Closed: full DB-gated suite run and saved",
+    "Full suite started at 07e2b0b5 with the working tree changing during the run; ClamAV, MQTT and outbound-consent SMTP files SERVICE_REQUIRED (not run)",
+    "SE-A3 2FA enrolment a11y still BLOCKED"
+   ],
+   "next_step": "Run test_m38_clamav_scan_db.py with clamd and seed a pending-2FA persona"
+  },
+  {
+   "name": "Performans ve ölçeklenebilirlik",
+   "previous": 8.8,
+   "score": 8.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "evidence_checked": [
+    "coordination/milestones/M52/perf/run_19_repeat_of_18_shipped_web_plus_worker.md/.json",
+    "coordination/milestones/M52/perf/run_20_repeat_of_18_worker_settled.md/.json",
+    "coordination/milestones/M52/perf/integrity_after_runs_19_20.json (28/28)",
+    "coordination/milestones/M52/perf/RESULTS.md 'Runs 19 and 20'"
+   ],
+   "points_lost": [
+    "Partly closed: 25-user nominal 8/8 in runs 18 and 20, 7/8 in run 19 (list p99 1027 vs 1000); 0 errors; integrity 28/28",
+    "25-user recovery phase regressed and is unreported: run 18 8/8, run 19 4/8 (list, search, sync, write fail), run 20 6/8 (list p95, write p50/p95)",
+    "100 users: 6-7 of 8 classes over budget, errors 0.1-0.3%",
+    "Production-class server is an owner item (not penalised)"
+   ],
+   "next_step": "Report and fix the recovery-phase misses; reach 100-user budgets or document the per-worker capacity"
+  },
+  {
+   "name": "Üretim, MES, finans, depo ve diğer ERP modülleri",
+   "previous": 8.8,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261207/db_full_suite/",
+    "coordination/milestones/M52/gate/evidence_20261207/van_day_end/ (ui_dayend.txt, db, audit.log)",
+    "coordination/milestones/M52/gate/evidence_20261207/company_books/, van_driver/, live_delivery/",
+    "coordination/milestones/M57/evidence/contract_1_6_0/",
+    "coordination/milestones/M52/gate/actions/mfg.json, stock.json, proc.json, hr.json, log.json, quality.json (all 6/6 PASS)"
+   ],
+   "points_lost": [
+    "Closed: full DB suite saved; van-sales sell/day-end built and walked; stock-movement and van BLOCKED cells closed",
+    "Later code commits (van day end, company books, contract 1.6.0, ads formats) are covered by targeted DB files only, not a full suite at HEAD",
+    "Van-sales is walked by persona screens and ad-hoc UI scripts, not an action-matrix flow with readbacks",
+    "Stock reconciliation endpoint not optimised (RESULTS.md)"
+   ],
+   "next_step": "Add a van-sales action flow; re-run the full DB suite at the frozen SHA"
+  }
+ ],
+ "discrepancies": [
+  "Perf: RESULTS.md 'Runs 19 and 20' and TASKS report only the 25-user nominal phase; the 25-user recovery phase failed 4 of 8 classes in run 19 and 2 of 8 in run 20 (run 18 recovery: 8 of 8). Not mentioned anywhere.",
+  "evidence_20261210/db_ads/db_results_20261210_003741.md records SHA 4abdf074, which does not contain the Collection/Message/Spark code (added in 3d959cbf, the commit that also added this file): the 56 tests ran on an uncommitted working tree.",
+  "Public flows: the commit 54254783 did not update personas/results/_flows.json (last committed 2026-11-29; its ms values differ from flows_84_head.log). The log is the only raw output and has no SHA or timestamp.",
+  "Phone: the fixture is Windows SAPI text-to-speech, while the test docstring calls it 'Recognition quality on real speech'; WER 0.000 on clean TTS is not call-quality evidence. Shipped image not built.",
+  "VS-2 'two editors': the first save is an API PATCH from the same owner session, not a second user/browser.",
+  "a11y COM-2 cells were not re-run after the date change and still use 2682-03-04; VS-2 and DI-5 have no a11y cells.",
+  "Full DB suite (7c886869) ran from 07e2b0b5 with the working tree changing mid-run (README says so); ClamAV, MQTT and outbound-consent SMTP files were SERVICE_REQUIRED. Later code commits are covered only by targeted DB files.",
+  "Persona matrix: TASKS 'FAIL 0, BLOCKED 0' matches raw (70,312 PASS / 182 AVO), but it is run_32 (c282d3dc) merged with partial re-runs at later commits, and ACTION_VISIBLE_ONLY rose from 163 to 182.",
+  "The gate/actions/run_*.log files cited by the 20_ re-score (run_di.log, run_vs1.log, run_wa1_rerun.log, run_ab1_ai4b.log, run_mk_mailpit.log, run_ai5b.log, run_mf2_wh2.log, run_web_phase_flows.log) are untracked in the working tree, not committed; the committed per-area cell files were used instead.",
+  "DI-1/DI-2 committed click logs contain the warehouse simulator's synthetic private-key text (not a real secret, but key-shaped text in evidence). DE-1 logs its expected text as mojibake ('\\ufffd conflict')."
+ ]
+}
