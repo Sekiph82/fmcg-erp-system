@@ -815,3 +815,24 @@ Verdicts for run 18 (full tables: run_18_head_shipped_web_plus_worker.md):
 - Integrity after runs 17-18: 28 of 28 checks (457 driver writes, none lost): integrity_after_runs_17_18.json.
 
 Not done: production-class server measurement (owner, open); 100-user budgets on two web workers.
+
+## Runs 19 and 20 (2026-12-10, HEAD fd094dd4, DB migrated to 20270101_0144): repeat of run 18 to check the 25-user verdict is stable
+
+Same layout and settings as run 18: web `uvicorn --workers 2` with `RUN_BACKGROUND_JOBS_IN_WEB=false`, separate `python -m app.worker`,
+heavy endpoints included, restricted application role, 45 s per phase, nothing else running on the host (walk stack stopped).
+
+| run | when | 25 users: classes inside budget | 25 users: errors | backend CPU max at 25 users | 100 users errors | 250 users errors |
+|---|---|---|---|---|---|---|
+| 18 | 2026-12-06 | 8 of 8 | 0 | 92% | 2 / 2506 | 6 / 2049 |
+| 19 | started about 1 min after the worker process | 7 of 8 (list p99 1027 ms, budget 1000) | 0 | 149% | 2 / 2188 | 2 / 1813 |
+| 20 | worker running about 5 min | **8 of 8** | 0 | 132% | 7 / 2090 (0.33%) | 1 / 1756 |
+
+- Run 19's one miss is a p99 2.7% over budget (p50/p95 inside). It started while the worker was still in its first minutes; the cause is
+  not proven. Run 20, a few minutes later, met all 8 budgets with margin (list p99 462 ms).
+- Verdict: 25 users met all budgets in 2 of 3 runs at HEAD-equivalent code (18, 20); the third missed one p99 by 27 ms. 0 errors in all three.
+- 100 users: budgets still not met on two web workers (both at 100% CPU), errors 0.1-0.3%. 250 users: errors <= 0.1%, budget <= 5%.
+- Integrity after runs 19-20: 28 of 28 checks (477 driver writes, none lost): integrity_after_runs_19_20.json (checked as the DB owner,
+  because the application role sees no rows without a tenant context).
+- Full tables: run_19_repeat_of_18_shipped_web_plus_worker.md, run_20_repeat_of_18_worker_settled.md.
+
+Not done: production-class server measurement (owner, open); 100-user budgets on two web workers.
