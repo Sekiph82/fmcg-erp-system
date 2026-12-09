@@ -893,6 +893,8 @@ class MetaBuild:
         elif level == "CREATIVE":
             from app.services.ads_creatives import meta_story_spec
             data = {"name": x["name"], "object_story_spec": json.dumps(meta_story_spec(s))}
+            if s.get("format") == "collection":
+                data["product_set_id"] = str(s.get("product_set_id"))   # the catalog products the Instant Experience shows
         else:
             data = {"name": x["name"], "adset_id": x["ids"]["ADSET"], "status": "PAUSED",
                     "creative": json.dumps({"creative_id": x["ids"]["CREATIVE"]})}
@@ -1091,7 +1093,9 @@ class LinkedInBuild:
         elif level == "ADSET":
             body = {"account": f"urn:li:sponsoredAccount:{acct}", "name": x["name"], "status": "DRAFT",
                     "campaignGroup": f"urn:li:sponsoredCampaignGroup:{_num(x['ids']['CAMPAIGN'])}",
-                    "type": "SPONSORED_UPDATES", "costType": self.COST.get(x["objective"], "CPM"),
+                    # Message ads run as Sponsored Messaging, paid per send (UNVERIFIED live: costType CPS)
+                    **({"type": "SPONSORED_INMAILS", "costType": "CPS"} if s.get("format") == "message_ad" else
+                       {"type": "SPONSORED_UPDATES", "costType": self.COST.get(x["objective"], "CPM")}),
                     "objectiveType": x["objective"], "politicalIntent": "NOT_POLITICAL",
                     "dailyBudget": {"amount": str(x["budget"]), "currencyCode": cur},
                     "unitCost": {"amount": str(_dec(s.get("unit_cost"))), "currencyCode": cur},
@@ -1100,7 +1104,8 @@ class LinkedInBuild:
                     "targetingCriteria": {"include": {"and": [{"or": {"urn:li:adTargetingFacet:locations": [s.get("geo_urn")]}}]}}}
         else:
             body = {"campaign": f"urn:li:sponsoredCampaign:{_num(x['ids']['ADSET'])}",
-                    "content": {"reference": s.get("share_urn")}, "intendedStatus": "DRAFT"}
+                    "content": {"reference": s.get("conversation_urn") if s.get("format") == "message_ad" else s.get("share_urn")},
+                    "intendedStatus": "DRAFT"}
         return Req("POST", f"{self._base(acct)}/{self.COLL[level]}", json=body)
 
     def parse_create(self, level: str, body: dict, headers) -> str:

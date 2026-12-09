@@ -48,8 +48,8 @@ FORMATS: dict[str, dict[str, dict]] = {
         "link": _fmt("Link ad (single image link)", "object_story_spec.link_data"),
         "carousel": _fmt("Carousel (2-10 cards)", "object_story_spec.link_data.child_attachments"),
         "video": _fmt("Video ad", "object_story_spec.video_data"),
-        "collection": _fmt("Collection", "Instant Experience", "Collection ads need an Instant Experience document and a product "
-                           "set (product_set_id); the public creative fields used here do not create those."),
+        "collection": _fmt("Collection (Instant Experience + product set)", "object_story_spec.link_data.link "
+                           "https://fb.com/canvas_doc/<canvas_id> + AdCreative.product_set_id (existing Instant Experience)"),
     },
     "google": {
         "rsa": _fmt("Responsive search ad", "AdGroupAd.ad.responsive_search_ad"),
@@ -62,14 +62,14 @@ FORMATS: dict[str, dict[str, dict]] = {
         "existing_post": _fmt("Existing post (single image / text)", "creatives content.reference"),
         "carousel": _fmt("Carousel (CAROUSEL)", "Posts API content.carousel.cards + creative content.reference"),
         "single_video": _fmt("Single video (SINGLE_VIDEO)", "Posts API content.media (urn:li:video) + creative content.reference"),
-        "message_ad": _fmt("Message / Conversation ad", "Message Ads API", "Message and Conversation ads need a sender "
-                           "member (urn:li:person) who consented, plus a Lead Gen Form or landing page; not built."),
+        "message_ad": _fmt("Message ad (Sponsored Messaging)", "adCampaigns type SPONSORED_INMAILS + creatives content.reference "
+                           "urn:li:sponsoredConversation (existing conversation whose sender consented)"),
     },
     "tiktok": {
         "single_video": _fmt("Single video (SINGLE_VIDEO)", "ad/create creatives.ad_format"),
         "carousel_ads": _fmt("Carousel (CAROUSEL_ADS)", "ad/create creatives.ad_format CAROUSEL_ADS"),
-        "spark_ads": _fmt("Spark Ads", "tt_video/authorize", "Spark Ads promote an organic TikTok post and need an authorization "
-                          "code that the post's creator grants inside TikTok; it cannot be produced by this tool."),
+        "spark_ads": _fmt("Spark Ads (authorized TikTok post)", "tt_video/authorize (creator's auth code) + ad/create identity_type "
+                          "AUTH_CODE, tiktok_item_id"),
     },
 }
 DEFAULT_FORMAT = {"meta": "link", "google": "rsa", "linkedin": "existing_post", "tiktok": "single_video"}
@@ -107,7 +107,7 @@ def format_problems(provider: str, objective: str, spec: dict) -> list[str]:
     if provider == "meta":
         if not str(spec.get("page_id", "")).isdigit():
             p.append("Meta needs the Facebook Page id the ad runs from.")
-        if not _https(spec.get("link")):
+        if fmt != "collection" and not _https(spec.get("link")):     # a collection links to its Instant Experience
             p.append("Meta link must be an https URL.")
         if not str(spec.get("message") or "").strip():
             p.append("Meta ad text (message) is required.")
@@ -120,6 +120,11 @@ def format_problems(provider: str, objective: str, spec: dict) -> list[str]:
             if not (len(links) == len(pics) == len(names)) or not _all_https(links) or not _all_https(pics) \
                     or any(not str(t).strip() for t in names):
                 p.append("Every carousel card needs an https link, an https picture and a title (same count in each list).")
+        elif fmt == "collection":
+            if not str(spec.get("canvas_id", "")).isdigit():
+                p.append("A Meta collection needs the id of an existing Instant Experience (canvas_id, built in Meta Ads Manager).")
+            if not str(spec.get("product_set_id", "")).isdigit():
+                p.append("A Meta collection needs the product set id (product_set_id) of the catalog the Instant Experience shows.")
         elif fmt == "video":
             if not str(spec.get("video_id", "")).isdigit():
                 p.append("A Meta video ad needs the video_id of an uploaded video (upload it first and wait until it is ready).")
@@ -184,7 +189,11 @@ def format_problems(provider: str, objective: str, spec: dict) -> list[str]:
                 if not v or len(v) > 5 or any(not ASSET_RE.match(str(a)) for a in v):
                     p.append(f"{lbl} needs 1–5 {label} assets (customers/<id>/assets/<id>).")
     elif provider == "linkedin":
-        if not re.fullmatch(r"urn:li:(share|ugcPost):\d+", str(spec.get("share_urn", ""))):
+        if fmt == "message_ad":
+            if not re.fullmatch(r"urn:li:sponsoredConversation:\d+", str(spec.get("conversation_urn", ""))):
+                p.append("A LinkedIn message ad needs an existing sponsored conversation (urn:li:sponsoredConversation:…) whose "
+                         "sender member has granted sender permission.")
+        elif not re.fullmatch(r"urn:li:(share|ugcPost):\d+", str(spec.get("share_urn", ""))):
             p.append("LinkedIn creative needs an existing post URN (urn:li:share:… or urn:li:ugcPost:…); for a carousel or video "
                      "create the sponsored post first (asset linkedin_post).")
         if not re.fullmatch(r"urn:li:geo:\d+", str(spec.get("geo_urn", ""))):
@@ -205,7 +214,9 @@ def format_problems(provider: str, objective: str, spec: dict) -> list[str]:
                 p.append("A TikTok carousel needs 2-35 uploaded image_ids.")
             if not str(spec.get("music_id") or "").strip():
                 p.append("A TikTok carousel needs a music_id (music is required for carousel ads).")
-        if not str(spec.get("ad_text") or "").strip() or len(str(spec.get("ad_text") or "")) > 100:
+        if fmt == "spark_ads" and not str(spec.get("tiktok_item_id") or "").isdigit():
+            p.append("Spark Ads need the post's tiktok_item_id: apply the creator's authorization code first (asset Spark post).")
+        if fmt != "spark_ads" and (not str(spec.get("ad_text") or "").strip() or len(str(spec.get("ad_text") or "")) > 100):   # Spark uses the post's caption
             p.append("TikTok ad text is required (at most 100 characters).")
         if not _https(spec.get("landing_page_url")):
             p.append("TikTok landing page must be an https URL.")
@@ -222,6 +233,9 @@ def meta_story_spec(s: dict) -> dict:
                  for l, pic, n in zip(_lst(s, "card_links"), _lst(s, "card_images"), _lst(s, "card_titles"))]
         return {"page_id": page, "link_data": {"link": s.get("link"), "message": s.get("message"), "child_attachments": cards,
                                                "multi_share_end_card": False}}
+    if fmt == "collection":    # UNVERIFIED live: Instant Experience URL form and creative-level product_set_id
+        return {"page_id": page, "link_data": {"link": f"https://fb.com/canvas_doc/{s.get('canvas_id')}", "message": s.get("message"),
+                                               "name": s.get("headline") or "", "call_to_action": {"type": "LEARN_MORE"}}}
     if fmt == "video":
         return {"page_id": page, "video_data": {"video_id": str(s.get("video_id")), "image_url": s.get("thumbnail_url"),
                                                 "title": s.get("headline") or "", "message": s.get("message"), "call_to_action": cta}}
@@ -292,6 +306,9 @@ def tiktok_creative(x: dict) -> dict:
     s, fmt = x["spec"], format_of("tiktok", x["spec"])
     base = {"ad_name": x["name"], "identity_type": "CUSTOMIZED_USER", "identity_id": s.get("identity_id"),
             "ad_text": s.get("ad_text"), "call_to_action": "LEARN_MORE", "landing_page_url": s.get("landing_page_url")}
+    if fmt == "spark_ads":     # UNVERIFIED live: identity_type AUTH_CODE with the identity returned by tt_video/info
+        return {"ad_name": x["name"], "identity_type": "AUTH_CODE", "identity_id": s.get("identity_id"), "ad_format": "SINGLE_VIDEO",
+                "tiktok_item_id": str(s.get("tiktok_item_id")), "call_to_action": "LEARN_MORE", "landing_page_url": s.get("landing_page_url")}
     if fmt == "carousel_ads":
         return {**base, "ad_format": "CAROUSEL_ADS", "image_ids": [str(i) for i in _lst(s, "image_ids")], "music_id": s.get("music_id")}
     return {**base, "ad_format": "SINGLE_VIDEO", "video_id": s.get("video_id")}
@@ -336,7 +353,7 @@ def review_of_node(provider_status: Optional[str], last_error: Optional[str]) ->
 # ── async creative assets (R-B9) ─────────────────────────────────────────────────────────────────
 
 ASSET_KINDS = {"meta_video": "meta", "tiktok_video": "tiktok", "tiktok_image": "tiktok", "linkedin_post": "linkedin",
-               "google_youtube_video": "google"}
+               "google_youtube_video": "google", "tiktok_spark_auth": "tiktok"}
 
 
 def asset_problems(kind: str, p: dict) -> list[str]:
@@ -349,6 +366,8 @@ def asset_problems(kind: str, p: dict) -> list[str]:
         out.append("Give the 11-character id of a YouTube video on the linked channel.")
     if kind in ("meta_video", "tiktok_video", "tiktok_image", "google_youtube_video") and not 1 <= len(str(p.get("title") or "")) <= 100:
         out.append("Give the asset a title of 1-100 characters.")
+    if kind == "tiktok_spark_auth" and not re.fullmatch(r"[\w#+/=.-]{6,200}", str(p.get("auth_code", ""))):
+        out.append("Paste the authorization code the post's creator generated in TikTok (Ad settings > Ad authorization).")
     if kind == "linkedin_post":
         if not re.fullmatch(r"urn:li:organization:\d+", str(p.get("organization_urn", ""))):
             out.append("LinkedIn needs the organization URN (urn:li:organization:…) the post is authored by.")
@@ -421,6 +440,8 @@ def asset_status_req(kind: str, account: str, ref: str) -> Req:
                    json={"query": f"SELECT asset.resource_name, asset.type FROM asset WHERE asset.resource_name = '{ref}'"})
     if kind == "meta_video":
         return Req("GET", ADAPTERS["meta"]._url(ref), params={"fields": "status"})
+    if kind == "tiktok_spark_auth":    # the authorized posts of the advertiser; ref is the post's item id
+        return Req("GET", _tt("tt_video/list/"), params={"advertiser_id": account})
     if kind == "tiktok_video":
         return Req("GET", _tt("file/video/ad/info/"), params={"advertiser_id": account, "video_ids": json.dumps([ref])})
     if kind == "tiktok_image":
@@ -437,11 +458,22 @@ def asset_state(kind: str, body: dict) -> dict:
         return {"state": "READY" if (body or {}).get("list") else "PROCESSING", "detail": None}
     if kind == "google_youtube_video":
         return {"state": "READY" if (body or {}).get("results") else "FAILED", "detail": None}
+    if kind == "tiktok_spark_auth":
+        return {"state": "PROCESSING", "detail": None}     # resolved by poll_asset, which knows the item id
     lc = str(body.get("lifecycleState") or "")
     return {"state": {"PUBLISHED": "READY", "PUBLISH_FAILED": "FAILED"}.get(lc, "PROCESSING"), "detail": lc or None}
 
 
 async def create_asset(provider: str, kind: str, account: str, p: dict) -> str:
+    if kind == "tiktok_spark_auth":
+        # Spark Ads: apply the creator's code to the advertiser, then read which post it unlocked. The code itself is not kept:
+        # the reference is the post's item id. UNVERIFIED live: tt_video/info field names item_info.item_id / user_info.identity_id.
+        await send(ADAPTERS["tiktok"], Req("POST", _tt("tt_video/authorize/"), json={"advertiser_id": account, "auth_code": p["auth_code"]}), safe=False)
+        info, _ = await send(ADAPTERS["tiktok"], Req("GET", _tt("tt_video/info/"), params={"advertiser_id": account, "auth_code": p["auth_code"]}), safe=True)
+        item = str(((info or {}).get("item_info") or {}).get("item_id") or "")
+        if not item.isdigit():
+            raise AdsError("PROVIDER", "TikTok did not say which post the authorization code unlocks.")
+        return item
     out, headers = await send(ADAPTERS[provider], asset_create_req(kind, account, p), safe=False)
     return asset_ref(kind, out, headers)
 
@@ -452,6 +484,10 @@ async def poll_asset(provider: str, kind: str, account: str, ref: str, tries: in
     for i in range(max(1, tries)):
         out, _ = await send(ADAPTERS[provider], asset_status_req(kind, account, ref), safe=True)
         st = asset_state(kind, out)
+        if kind == "tiktok_spark_auth":
+            row = next((r for r in (out or {}).get("list") or [] if str((r.get("item_info") or {}).get("item_id")) == ref), None)
+            st = ({"state": "READY", "detail": None, "identity_id": (row.get("user_info") or {}).get("identity_id")} if row
+                  else {"state": "FAILED", "detail": "the authorization is not (or no longer) listed for this advertiser"})
         if st["state"] != "PROCESSING":
             break
         if i < tries - 1 and delay:

@@ -17,16 +17,16 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 
 ## Totals
 
-3228 cells: BLOCKED 17, FAIL 39, NOT_BUILT_DISABLED 14, PASS 2272, PENDING 886
+3270 cells: BLOCKED 17, FAIL 39, NOT_BUILT_DISABLED 8, PASS 2292, PENDING 914
 
 ## Cells per platform and domain
 
 | Domain | Platform | Rows | Cells | BLOCKED | FAIL | NOT_BUILT_DISABLED | PASS | PENDING |
 |---|---|---|---|---|---|---|---|---|
 | ads | google | 34 | 204 | 0 | 6 | 0 | 198 | 0 |
-| ads | linkedin | 29 | 174 | 0 | 6 | 2 | 128 | 38 |
-| ads | meta | 30 | 180 | 0 | 4 | 2 | 130 | 44 |
-| ads | tiktok | 28 | 168 | 0 | 6 | 2 | 124 | 36 |
+| ads | linkedin | 31 | 186 | 0 | 6 | 0 | 134 | 46 |
+| ads | meta | 32 | 192 | 0 | 4 | 0 | 136 | 52 |
+| ads | tiktok | 31 | 186 | 0 | 6 | 0 | 132 | 48 |
 | audience | google | 15 | 90 | 0 | 0 | 0 | 60 | 30 |
 | audience | linkedin | 15 | 90 | 0 | 0 | 4 | 56 | 30 |
 | audience | meta | 15 | 90 | 0 | 0 | 0 | 60 | 30 |
@@ -97,7 +97,9 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | format_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=carousel | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_message_ad_disabled_in_ui | marketer | DISABLED_WITH_REASON (Message and Conversation ads need a sender member (urn:li:person) who consented, plus a Le) | GET /providers formats[].built=false | NOT_BUILT_DISABLED PENDING PENDING NOT_BUILT_DISABLED PENDING PENDING |
+| campaign | format_message_ad_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | format_message_ad_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=message_ad | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | format_message_ad_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_single_video_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_single_video_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=single_video | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_single_video_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
@@ -131,7 +133,9 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | format_carousel_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=carousel | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_collection_disabled_in_ui | marketer | DISABLED_WITH_REASON (Collection ads need an Instant Experience document and a product set (product_set_id); the) | GET /providers formats[].built=false | NOT_BUILT_DISABLED PENDING PENDING NOT_BUILT_DISABLED PENDING PENDING |
+| campaign | format_collection_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | format_collection_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=collection | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | format_collection_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_video_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_video_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=video | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_video_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
@@ -159,6 +163,7 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | approve_by_second_person | approver | ALLOW | POST /approvals/{apid}/decide (marketing.approve) | PASS PASS PASS PASS PASS PASS |
 | campaign | approve_by_second_person | restricted | DENY | decide needs marketing.approve | PASS PASS PASS PASS PASS PASS |
 | campaign | asset_tiktok_image_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | asset_tiktok_spark_auth_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | asset_tiktok_video_upload_poll_ready | marketer | ALLOW | POST /accounts/{aid}/assets, GET /accounts/{aid}/assets/status until R | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | create_paused_draft | marketer | ALLOW | POST /campaigns (wizard, all levels created PAUSED) | PASS PASS PASS PASS PASS PASS |
 | campaign | create_paused_draft | restricted | DENY | POST /campaigns needs marketing.edit | PASS PASS PASS PASS PASS PASS |
@@ -167,7 +172,9 @@ A cell is persona x platform x subject x operation x viewport x locale (desktop|
 | campaign | format_carousel_ads_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_ads_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=carousel_ads | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | format_carousel_ads_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
-| campaign | format_spark_ads_disabled_in_ui | marketer | DISABLED_WITH_REASON (Spark Ads promote an organic TikTok post and need an authorization code that the post's cr) | GET /providers formats[].built=false | NOT_BUILT_DISABLED PENDING PENDING NOT_BUILT_DISABLED PENDING PENDING |
+| campaign | format_spark_ads_cap_refused | marketer | DENY | budget above the guardrail / caps is refused for every format | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | format_spark_ads_create_paused_draft | marketer | ALLOW | POST /campaigns spec.format=spark_ads | PASS PENDING PENDING PASS PENDING PENDING |
+| campaign | format_spark_ads_two_person_approval_submit | approver | ALLOW | approval by a second person, then POST /campaigns/{rid}/submit (paused | PASS PENDING PENDING PASS PENDING PENDING |
 | campaign | ledger_visible | marketer | ALLOW | GET /campaigns/{rid}/mutations | PASS PASS PASS PASS PASS PASS |
 | campaign | live_never_reached | marketer | ALLOW | badge SIMULATED; live needs PROVIDER_EGRESS=live + ADS_LIVE_MUTATIONS  | PASS PASS PASS PASS PASS PASS |
 | campaign | pause | marketer | ALLOW | POST /campaigns/{rid}/pause | PASS PASS PASS PASS PASS PASS |

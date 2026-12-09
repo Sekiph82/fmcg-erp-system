@@ -16260,7 +16260,13 @@
   "Posted to accounting; remaining stock returned to the warehouse.": "Posted to accounting; remaining stock returned to the warehouse.",
   "Count what is left on the van and the cash, then submit.": "Count what is left on the van and the cash, then submit.",
   "On the books": "On the books",
-  "Cash counted (KES)": "Cash counted (KES)"
+  "Cash counted (KES)": "Cash counted (KES)",
+  "Instant Experience id (made in Meta Ads Manager)": "Instant Experience id (made in Meta Ads Manager)",
+  "Product set id (catalog)": "Product set id (catalog)",
+  "Sponsored conversation URN (urn:li:sponsoredConversation:…)": "Sponsored conversation URN (urn:li:sponsoredConversation:…)",
+  "Authorized TikTok post id (apply the creator's code under Creative assets)": "Authorized TikTok post id (apply the creator's code under Creative assets)",
+  "TikTok Spark: apply a creator's authorization code": "TikTok Spark: apply a creator's authorization code",
+  "Authorization code from the post's creator": "Authorization code from the post's creator"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32523,7 +32529,13 @@
   "Posted to accounting; remaining stock returned to the warehouse.": "Imeingizwa kwenye hesabu; bidhaa zilizobaki zimerudishwa ghalani.",
   "Count what is left on the van and the cash, then submit.": "Hesabu kilichobaki kwenye gari na pesa taslimu, kisha wasilisha.",
   "On the books": "Kwenye vitabu",
-  "Cash counted (KES)": "Pesa taslimu iliyohesabiwa (KES)"
+  "Cash counted (KES)": "Pesa taslimu iliyohesabiwa (KES)",
+  "Instant Experience id (made in Meta Ads Manager)": "Kitambulisho cha Instant Experience (kilichoundwa katika Meta Ads Manager)",
+  "Product set id (catalog)": "Kitambulisho cha seti ya bidhaa (katalogi)",
+  "Sponsored conversation URN (urn:li:sponsoredConversation:…)": "URN ya mazungumzo yaliyofadhiliwa (urn:li:sponsoredConversation:…)",
+  "Authorized TikTok post id (apply the creator's code under Creative assets)": "Kitambulisho cha chapisho la TikTok lililoidhinishwa (tumia msimbo wa mtayarishi chini ya Rasilimali za matangazo)",
+  "TikTok Spark: apply a creator's authorization code": "TikTok Spark: tumia msimbo wa idhini wa mtayarishi",
+  "Authorization code from the post's creator": "Msimbo wa idhini kutoka kwa mtayarishi wa chapisho"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48786,6 +48798,12 @@
   "Posted to accounting; remaining stock returned to the warehouse.": "Muhasebeye işlendi; kalan stok depoya iade edildi.",
   "Count what is left on the van and the cash, then submit.": "Araçta kalan malı ve nakdi sayın, sonra gönderin.",
   "On the books": "Kayıtlarda",
-  "Cash counted (KES)": "Sayılan nakit (KES)"
+  "Cash counted (KES)": "Sayılan nakit (KES)",
+  "Instant Experience id (made in Meta Ads Manager)": "Instant Experience kimliği (Meta Ads Manager'da oluşturulan)",
+  "Product set id (catalog)": "Ürün seti kimliği (katalog)",
+  "Sponsored conversation URN (urn:li:sponsoredConversation:…)": "Sponsorlu konuşma URN'si (urn:li:sponsoredConversation:…)",
+  "Authorized TikTok post id (apply the creator's code under Creative assets)": "Yetkilendirilmiş TikTok gönderi kimliği (yaratıcının kodunu Reklam varlıkları altında uygulayın)",
+  "TikTok Spark: apply a creator's authorization code": "TikTok Spark: yaratıcının yetki kodunu uygula",
+  "Authorization code from the post's creator": "Gönderinin yaratıcısından gelen yetki kodu"
  }
 }

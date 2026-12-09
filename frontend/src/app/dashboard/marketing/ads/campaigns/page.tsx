@@ -16,7 +16,7 @@ const COMMON: Record<AdProvider, Field[]> = lx(() => ({
   meta: [{ k: "page_id", label: tx("Facebook Page id") }, { k: "link", label: tx("Link (https)") }, { k: "message", label: tx("Ad text") },
     { k: "headline", label: tx("Headline") }, { k: "country", label: tx("Country (2 letters)"), def: "KE" }],
   google: [{ k: "final_url", label: tx("Final URL (https)") }],
-  linkedin: [{ k: "share_urn", label: tx("Post URN (urn:li:share:…)") }, { k: "geo_urn", label: tx("Location URN (urn:li:geo:…)") },
+  linkedin: [{ k: "geo_urn", label: tx("Location URN (urn:li:geo:…)") },
     { k: "unit_cost", label: tx("Bid (unit cost)"), type: "number" }],
   tiktok: [{ k: "location_ids", label: tx("Location ids (comma separated)"), list: true }, { k: "identity_id", label: tx("Identity id") },
     { k: "ad_text", label: tx("Ad text (≤100)") }, { k: "landing_page_url", label: tx("Landing page (https)") }],
@@ -28,6 +28,7 @@ const FORMAT_FIELDS: Record<AdProvider, Record<string, Field[]>> = lx(() => ({
       { k: "card_images", label: tx("Card pictures (https, one per line, same count)"), ...LINES },
       { k: "card_titles", label: tx("Card titles (one per line, same count)"), ...LINES }],
     video: [{ k: "video_id", label: tx("Uploaded video id (must be ready)") }, { k: "thumbnail_url", label: tx("Video thumbnail (https)") }],
+    collection: [{ k: "canvas_id", label: tx("Instant Experience id (made in Meta Ads Manager)") }, { k: "product_set_id", label: tx("Product set id (catalog)") }],
   },
   google: {
     rsa: [{ k: "headlines", label: tx("Headlines (3–15, one per line, ≤30 chars)"), ...LINES },
@@ -52,10 +53,13 @@ const FORMAT_FIELDS: Record<AdProvider, Record<string, Field[]>> = lx(() => ({
       { k: "video_assets", label: tx("YouTube video assets (link them under Creative assets first, one per line)"), ...LINES },
       { k: "logo_assets", label: tx("Logo image assets (customers/…/assets/…, one per line)"), ...LINES }],
   },
-  linkedin: { existing_post: [], carousel: [], single_video: [] },
+  linkedin: (() => { const post = [{ k: "share_urn", label: tx("Post URN (urn:li:share:…)") }];
+    return { existing_post: post, carousel: post, single_video: post,
+      message_ad: [{ k: "conversation_urn", label: tx("Sponsored conversation URN (urn:li:sponsoredConversation:…)") }] }; })(),
   tiktok: {
     single_video: [{ k: "video_id", label: tx("Uploaded video_id") }],
     carousel_ads: [{ k: "image_ids", label: tx("Uploaded image ids (2–35, comma separated)"), list: true }, { k: "music_id", label: tx("Music id (required for carousels)") }],
+    spark_ads: [{ k: "tiktok_item_id", label: tx("Authorized TikTok post id (apply the creator's code under Creative assets)") }],
   },
 }));
 const GOOGLE_OBJECTIVE: Record<string, string> = { rsa: "SEARCH", rda: "DISPLAY", demand_gen_carousel: "DEMAND_GEN", demand_gen_video: "DEMAND_GEN", pmax: "PERFORMANCE_MAX" };
@@ -181,10 +185,11 @@ function AdminControls({ ctrl, isAdmin, busy, run, aid }: { ctrl: AdAccountContr
 const ASSET_LABEL: Record<AdAssetKind, string> = lx(() => ({
   meta_video: tx("Meta video upload"), tiktok_video: tx("TikTok video upload"), tiktok_image: tx("TikTok image upload"),
   linkedin_post: tx("LinkedIn sponsored carousel / video post"), google_youtube_video: tx("Google: link a YouTube video"),
+  tiktok_spark_auth: tx("TikTok Spark: apply a creator's authorization code"),
 }));
 
 // Async creative assets: start (the provider answers with an id at once), then poll the status until READY or FAILED.
-function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAssetKind[]; onUse: (kind: AdAssetKind, ref: string) => void }) {
+function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAssetKind[]; onUse: (res: AdAssetResult) => void }) {
   const [kind, setKind] = useState<AdAssetKind>(kinds[0]);
   const [f, setF] = useState<Record<string, string>>({});
   const [res, setRes] = useState<AdAssetResult | null>(null);
@@ -203,7 +208,8 @@ function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAsse
       ? { kind, type: f.type || "carousel", organization_urn: f.organization_urn, commentary: f.commentary, video_urn: f.video_urn,
           cards: (f.cards ?? "").split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((c) => c[0])
             .map((c) => ({ image_urn: c[0], landing_page: c[1], title: c[2] ?? "" })) }
-      : kind === "google_youtube_video" ? { kind, youtube_video_id: f.youtube_video_id, title: f.title } : { kind, url: f.url, title: f.title };
+      : kind === "google_youtube_video" ? { kind, youtube_video_id: f.youtube_video_id, title: f.title }
+      : kind === "tiktok_spark_auth" ? { kind, auth_code: f.auth_code } : { kind, url: f.url, title: f.title };
     adCampaignsApi.startAsset(acct.id, body as { kind: AdAssetKind }).then((r) => setRes(r.data)).catch(fail);
   };
   return (
@@ -216,6 +222,8 @@ function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAsse
         {kind === "google_youtube_video" ? <>
           <label className="text-xs">{tx("YouTube video id (11 characters)")}<input aria-label={tx("YouTube video id (11 characters)")} maxLength={11} className={`${input} w-40 block`} value={f.youtube_video_id ?? ""} onChange={(e) => set("youtube_video_id", e.target.value)} /></label>
           <label className="text-xs">{tx("Title")}<input aria-label={tx("Title")} maxLength={100} className={`${input} w-48 block`} value={f.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label></>
+          : kind === "tiktok_spark_auth" ? <>
+          <label className="text-xs">{tx("Authorization code from the post's creator")}<input aria-label={tx("Authorization code from the post's creator")} autoComplete="off" maxLength={200} className={`${input} w-72 block`} value={f.auth_code ?? ""} onChange={(e) => set("auth_code", e.target.value)} /></label></>
           : kind !== "linkedin_post" ? <>
           <label className="text-xs">{tx("File URL (https)")}<input aria-label={tx("File URL (https)")} className={`${input} w-72 block`} value={f.url ?? ""} onChange={(e) => set("url", e.target.value)} /></label>
           <label className="text-xs">{tx("Title")}<input aria-label={tx("Title")} maxLength={100} className={`${input} w-48 block`} value={f.title ?? ""} onChange={(e) => set("title", e.target.value)} /></label></> : <>
@@ -233,7 +241,7 @@ function AssetPanel({ acct, kinds, onUse }: { acct: AdAccountInfo; kinds: AdAsse
       {res && <p className="text-xs" data-testid="ads-asset-status">{tx("Asset")} <span className="font-mono">{res.ref}</span> · <b>{res.state}</b>{res.simulated ? tx(" (simulated, nothing was sent)") : ""}
         {res.state === "PROCESSING" && tx(" — the platform is still processing it; checking again shortly.")}
         {res.state === "FAILED" && tx(" — the platform could not process it: {detail}", { detail: res.detail ?? tx("no reason returned") })}
-        {res.state === "READY" && <button type="button" className="underline ml-2" onClick={() => onUse(res.kind, res.ref)}>{tx("Use in this campaign")}</button>}</p>}
+        {res.state === "READY" && <button type="button" className="underline ml-2" onClick={() => onUse(res)}>{tx("Use in this campaign")}</button>}</p>}
     </div>
   );
 }
@@ -261,8 +269,8 @@ function Wizard({ acct, prov, busy, run }: { acct: AdAccountInfo; prov: AdProvid
     if (start) out.start_date = start;
     return out;
   };
-  const use = (kind: AdAssetKind, ref: string) => setSpec((o) => ({
-    ...o, ...(kind === "meta_video" || kind === "tiktok_video" ? { video_id: ref } : kind === "tiktok_image" ? { image_ids: [o.image_ids, ref].filter(Boolean).join(",") }
+  const use = ({ kind, ref, identity_id }: AdAssetResult) => setSpec((o) => ({
+    ...o, ...(kind === "tiktok_spark_auth" ? { tiktok_item_id: ref, identity_id: identity_id ?? o.identity_id ?? "" } : kind === "meta_video" || kind === "tiktok_video" ? { video_id: ref } : kind === "tiktok_image" ? { image_ids: [o.image_ids, ref].filter(Boolean).join(",") }
       : kind === "google_youtube_video" ? { video_assets: [o.video_assets, ref].filter(Boolean).join("\n") } : { share_urn: ref }) }));
   return (
     <section className="border rounded p-3 bg-white text-gray-900 space-y-2">

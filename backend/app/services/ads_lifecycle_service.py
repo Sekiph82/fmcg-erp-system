@@ -52,7 +52,7 @@ REPORT_LEVEL = {"meta": "CAMPAIGN", "google": "CAMPAIGN", "linkedin": "ADSET", "
 WIZARD_NOT_OFFERED = {
     "meta": "Sales, Leads, App and Engagement objectives need a pixel, catalog, lead form or app: not offered.",
     "google": "YouTube video (VIDEO channel) campaigns, Shopping and App campaigns are not offered; RSA, RDA, Demand Gen carousel and video, and Performance Max asset groups are (see the creative formats list).",
-    "linkedin": "Lead-gen, message and conversation ads need forms or sender consent: not offered; carousel and single-video are built from a sponsored post (creative formats list).",
+    "linkedin": "Lead-gen and multi-step conversation ads need lead forms: not offered; message ads use an existing sponsored conversation, carousel and single-video a sponsored post (creative formats list).",
     "tiktok": "Sales, App and Lead objectives need pixels or apps (legacy manual flow ends 2027-01-01): not offered."}
 FIELDS = {
     "meta": [("page_id", "Facebook Page id", "text", True, "digits only"), ("link", "Link", "url", True, "https://povu-demo.test/allclean"),

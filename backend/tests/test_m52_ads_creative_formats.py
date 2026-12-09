@@ -5,6 +5,7 @@ is built through the real adapter builders and the simulator asserts the documen
 by the simulator, so a passing test means the shape is accepted. Two-person approval and spend caps are not re-tested here:
 a format is only a different `spec` of the same paused-draft tree that the M48/M49 lifecycle tests already gate.
 Written, not run in the M52 remediation batch (no suites allowed there)."""
+import json
 from decimal import Decimal
 
 import pytest
@@ -41,6 +42,13 @@ SPECS = {
     ("linkedin", "single_video"): ("WEBSITE_VISIT", {"format": "single_video", "share_urn": "urn:li:share:7002", "geo_urn": "urn:li:geo:100710459", "unit_cost": "4.00"}),
     ("tiktok", "carousel_ads"): ("TRAFFIC", {"format": "carousel_ads", "location_ids": ["192950"], "identity_id": "povu-identity-1", "image_ids": ["i1", "i2", "i3"],
                                              "music_id": "7001povu", "ad_text": "POVU AllClean range.", "landing_page_url": "https://povu-demo.test/allclean"}),
+    # formats built on objects made inside the platform (simulator fixtures: Instant Experience, sponsored conversation, Spark code)
+    ("meta", "collection"): ("OUTCOME_TRAFFIC", {"format": "collection", "page_id": "100200300", "message": "POVU AllClean range", "country": "KE",
+                                                 "headline": "Shop POVU AllClean", "canvas_id": "1771000000000001", "product_set_id": "1881000000000001"}),
+    ("linkedin", "message_ad"): ("WEBSITE_VISIT", {"format": "message_ad", "conversation_urn": "urn:li:sponsoredConversation:9001",
+                                                   "geo_urn": "urn:li:geo:100710459", "unit_cost": "0.40"}),
+    ("tiktok", "spark_ads"): ("TRAFFIC", {"format": "spark_ads", "location_ids": ["192950"], "identity_id": "povu-creator-identity-1",
+                                          "tiktok_item_id": "7311000000000000001", "landing_page_url": "https://povu-demo.test/allclean"}),
 }
 
 
@@ -68,18 +76,17 @@ def test_every_built_format_passes_local_checks_and_wrong_ones_do_not(key):
     assert ads.check_spec(prov, obj, spec, Decimal("60"), ACCOUNTS[prov][1]) == []
     assert cr.FORMATS[prov][fmt]["built"]
     broken = {k: v for k, v in spec.items() if k not in ("card_images", "marketing_image_assets", "carousel_card_assets", "image_ids", "share_urn",
-                                                          "video_assets")}
+                                                          "video_assets", "canvas_id", "conversation_urn", "tiktok_item_id")}
     assert ads.check_spec(prov, obj, broken, Decimal("60"), ACCOUNTS[prov][1])
 
 
-def test_unbuilt_formats_are_listed_disabled_with_a_reason_and_refused():
-    for prov, fmt in (("meta", "collection"), ("linkedin", "message_ad"), ("tiktok", "spark_ads")):
-        e = next(f for f in cr.catalogue(prov) if f["key"] == fmt)
-        assert not e["built"] and len(e["reason"]) > 40
-        probs = ads.check_spec(prov, ads.OBJECTIVES[prov][0], {"format": fmt}, Decimal("60"), "KES")
-        assert any("not available" in p and e["reason"][:30] in p for p in probs)
-    assert {"link", "carousel", "video"} <= {f["key"] for f in cr.catalogue("meta") if f["built"]}
-    assert {f["key"] for f in cr.catalogue("linkedin") if f["built"]} == {"existing_post", "carousel", "single_video"}
+def test_every_listed_format_is_built_and_an_unknown_one_refused():
+    """Collection, Message ads and Spark Ads were listed disabled until 2026-12-10; every listed format is built now."""
+    assert all(f["built"] and f["reason"] is None for p in cr.FORMATS for f in cr.catalogue(p))
+    assert {"link", "carousel", "video", "collection"} <= {f["key"] for f in cr.catalogue("meta")}
+    assert {f["key"] for f in cr.catalogue("linkedin")} == {"existing_post", "carousel", "single_video", "message_ad"}
+    assert "spark_ads" in {f["key"] for f in cr.catalogue("tiktok")}
+    assert any("no creative format" in p for p in ads.check_spec("meta", "OUTCOME_TRAFFIC", {"format": "story"}, Decimal("60"), "KES"))
 
 
 def test_carousel_card_count_and_google_format_objective_pairing():
@@ -331,3 +338,67 @@ def test_every_built_format_spec_passes_the_endpoint_whitelist(key):
     from app.api.v1.endpoints.ads import _clean_spec
     prov, _ = key
     assert set(_clean_spec(prov, SPECS[key][1])) == set(SPECS[key][1])
+
+
+# ── formats on platform-made objects: Meta Collection, LinkedIn Message ad, TikTok Spark Ads (2026-12-10) ──────────────────
+
+@pytest.mark.asyncio
+async def test_meta_collection_links_the_instant_experience_and_its_product_set(sim):
+    obj, spec = SPECS[("meta", "collection")]
+    ids = await build("meta", obj, spec)
+    assert all(ids.values())
+    c = next(c for c in await calls() if c.get("provider") == "meta" and c.get("edge") == "adcreatives")
+    story = json.loads(c["form"]["object_story_spec"])
+    assert story["link_data"]["link"] == "https://fb.com/canvas_doc/1771000000000001" and c["form"]["product_set_id"] == "1881000000000001"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("change,why", [({"product_set_id": "1881000000000999"}, "does not match"), ({"canvas_id": "1771000000000999"}, "does not exist")])
+async def test_meta_collection_with_a_wrong_product_set_or_canvas_is_refused(change, why, sim):
+    obj, spec = SPECS[("meta", "collection")]
+    with pytest.raises(ads.AdsError) as e:
+        await build("meta", obj, {**spec, **change})
+    assert why in str(e.value)
+
+
+@pytest.mark.asyncio
+async def test_linkedin_message_ad_is_a_sponsored_messaging_campaign_referencing_the_conversation(sim):
+    obj, spec = SPECS[("linkedin", "message_ad")]
+    ids = await build("linkedin", obj, spec)
+    assert all(ids.values())
+    sent = [c for c in await calls() if c.get("provider") == "linkedin"]
+    camp = next(c for c in sent if c.get("collection") == "adCampaigns")["json"]
+    assert camp["type"] == "SPONSORED_INMAILS" and camp["costType"] == "CPS"
+    assert next(c for c in sent if c.get("collection") == "creatives")["json"]["content"]["reference"] == "urn:li:sponsoredConversation:9001"
+
+
+@pytest.mark.asyncio
+async def test_linkedin_message_ad_without_sender_consent_is_refused(sim):
+    obj, spec = SPECS[("linkedin", "message_ad")]
+    with pytest.raises(ads.AdsError) as e:
+        await build("linkedin", obj, {**spec, "conversation_urn": "urn:li:sponsoredConversation:9002"})
+    assert "sender permission" in str(e.value)
+
+
+@pytest.mark.asyncio
+async def test_tiktok_spark_code_is_applied_then_the_post_is_promoted(sim):
+    obj, spec = SPECS[("tiktok", "spark_ads")]
+    with pytest.raises(ads.AdsError):                      # not authorized yet: the simulator refuses the ad
+        await build("tiktok", obj, spec, tag="povu-spark0")
+    item = await cr.create_asset("tiktok", "tiktok_spark_auth", "7001", {"auth_code": "POVU-SPARK-DEMO-0001"})
+    assert item == "7311000000000000001"
+    st = await cr.poll_asset("tiktok", "tiktok_spark_auth", "7001", item, 1, 0)
+    assert st == {"state": "READY", "detail": None, "identity_id": "povu-creator-identity-1"}
+    ids = await build("tiktok", obj, {**spec, "identity_id": st["identity_id"], "tiktok_item_id": item})
+    assert all(ids.values())
+    c = next(c for c in await calls() if c.get("create") == "ad" and c["json"]["creatives"][0].get("tiktok_item_id"))["json"]["creatives"][0]
+    assert c["identity_type"] == "AUTH_CODE" and c["ad_format"] == "SINGLE_VIDEO" and "video_id" not in c
+    assert all("POVU-SPARK" not in json.dumps(x) for x in await calls())   # the code is never echoed into the call log
+
+
+@pytest.mark.asyncio
+async def test_tiktok_spark_with_an_unknown_code_is_refused(sim):
+    assert cr.asset_problems("tiktok_spark_auth", {"auth_code": "x"})
+    with pytest.raises(ads.AdsError) as e:
+        await cr.create_asset("tiktok", "tiktok_spark_auth", "7001", {"auth_code": "POVU-SPARK-UNKNOWN-1"})
+    assert "auth_code" in str(e.value)

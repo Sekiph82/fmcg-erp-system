@@ -749,8 +749,9 @@ export const STORE_STATUS_COLORS: Record<StoreStatus, string> = {
 
 export type AdProvider = "meta" | "google" | "linkedin" | "tiktok";
 export interface AdFormatInfo { key: string; label: string; official: string; built: boolean; reason: string | null; default: boolean }
-export type AdAssetKind = "meta_video" | "tiktok_video" | "tiktok_image" | "linkedin_post" | "google_youtube_video";
-export interface AdAssetResult { kind: AdAssetKind; ref: string; state: "READY" | "PROCESSING" | "FAILED"; simulated?: boolean; detail?: string | null; mode?: string }
+export type AdAssetKind = "meta_video" | "tiktok_video" | "tiktok_image" | "linkedin_post" | "google_youtube_video" | "tiktok_spark_auth";
+export interface AdAssetResult { kind: AdAssetKind; ref: string; state: "READY" | "PROCESSING" | "FAILED"; simulated?: boolean; detail?: string | null; mode?: string;
+  identity_id?: string | null }   // tiktok_spark_auth: the identity the authorized post runs under
 export interface AdProviderInfo {
   formats: AdFormatInfo[]; asset_kinds: AdAssetKind[];
   provider: AdProvider; configured: boolean; validate_only: boolean; live_publishing: boolean; egress: string;

@@ -204,13 +204,13 @@ async def draft_action(did: uuid.UUID, action: str, db: AsyncSession = Depends(g
 # ── M48.S01.T001–T004 campaign builder ───────────────────────────────────────
 
 SPEC_KEYS = {"meta": {"page_id", "link", "message", "headline", "country", "start_date", "format", "card_links", "card_images",
-                      "card_titles", "video_id", "thumbnail_url"},
+                      "card_titles", "video_id", "thumbnail_url", "canvas_id", "product_set_id"},
              "google": {"final_url", "headlines", "descriptions", "cpc_bid", "start_date", "format", "long_headline",
                         "business_name", "marketing_image_assets", "square_image_assets", "logo_asset", "headline",
                         "description", "cta_text", "carousel_card_assets", "long_headlines", "logo_assets", "video_assets"},
-             "linkedin": {"share_urn", "geo_urn", "unit_cost", "start_date", "format"},
+             "linkedin": {"share_urn", "geo_urn", "unit_cost", "start_date", "format", "conversation_urn"},
              "tiktok": {"location_ids", "video_id", "identity_id", "ad_text", "landing_page_url", "start_date", "format",
-                        "image_ids", "music_id"}}
+                        "image_ids", "music_id", "tiktok_item_id"}}
 
 
 def _admin(u) -> None:
@@ -553,7 +553,7 @@ async def campaign_action(rid: uuid.UUID, action: str, db: AsyncSession = Depend
 
 
 class AssetIn(BaseModel):
-    kind: str = Field(pattern=r"^(meta_video|tiktok_video|tiktok_image|linkedin_post|google_youtube_video)$")
+    kind: str = Field(pattern=r"^(meta_video|tiktok_video|tiktok_image|linkedin_post|google_youtube_video|tiktok_spark_auth)$")
     url: Optional[str] = Field(None, max_length=1000)
     title: Optional[str] = Field(None, max_length=100)
     organization_urn: Optional[str] = Field(None, max_length=100)
@@ -561,6 +561,7 @@ class AssetIn(BaseModel):
     type: Optional[str] = Field(None, pattern=r"^(carousel|video)$")
     video_urn: Optional[str] = Field(None, max_length=100)
     youtube_video_id: Optional[str] = Field(None, max_length=20)
+    auth_code: Optional[str] = Field(None, max_length=200)     # Spark Ads: the creator's code; used once, never stored
     cards: Optional[list[dict]] = Field(None, max_length=10)
 
 

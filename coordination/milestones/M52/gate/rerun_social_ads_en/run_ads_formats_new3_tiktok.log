@@ -1,0 +1,30 @@
+== ads formats tiktok desktop.en
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns 
+  a11y PASS desktop.en /dashboard/marketing/ads/campaigns#account-selected 
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.en - Asset v1002 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.en - Asset i1006 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer desktop.en - Asset 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 1:06:59 AM."; expected 20 s
+== ads formats tiktok mobile.en
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns 
+  a11y PASS mobile.en /dashboard/marketing/ads/campaigns#account-selected 
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.en - Asset v1053 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.en - Asset i1057 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer mobile.en - Asset 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 1:09:00 AM."; expected 20 s

@@ -728,7 +728,8 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
 const FMT_SPEC = {   // extra labels per (provider, format); the common labels come from ADS_SPEC
   meta: { carousel: { "Card links (https, one per line, 2–10 cards)": "https://povu-demo.example.com/a\nhttps://povu-demo.example.com/b",
     "Card pictures (https, one per line, same count)": "https://povu-demo.example.com/a.jpg\nhttps://povu-demo.example.com/b.jpg", "Card titles (one per line, same count)": "Lemon dish soap\nDish soap refill" },
-    video: { "Video thumbnail (https)": "https://povu-demo.example.com/thumb.jpg" } },
+    video: { "Video thumbnail (https)": "https://povu-demo.example.com/thumb.jpg" },
+    collection: { "Instant Experience id (made in Meta Ads Manager)": "1771000000000001", "Product set id (catalog)": "1881000000000001" } },   // ads simulator fixtures
   google: { rda: { "Headlines (1–5, one per line, ≤30 chars)": "POVU dish soap\nCleaner dishes daily", "Long headline (≤90 chars)": "POVU lemon dish soap made for Kenyan homes",
     "Descriptions (1–5, one per line, ≤90 chars)": "Lemon dish soap made for Kenyan homes.", "Business name (≤25 chars)": "POVU",
     "Landscape image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/11", "Square image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/12" },
@@ -742,7 +743,7 @@ const FMT_SPEC = {   // extra labels per (provider, format); the common labels c
     demand_gen_video: { "Business name (≤25 chars)": "POVU", "Headlines (1–5, one per line, ≤40 chars)": "POVU lemon dish soap",
       "Long headlines (1–5, one per line, ≤90 chars)": "POVU lemon dish soap made for Kenyan homes", "Descriptions (1–5, one per line, ≤90 chars)": "Lemon dish soap made for Kenyan homes.",
       "Logo image assets (customers/…/assets/…, one per line)": "customers/4445556666/assets/20" } },
-  linkedin: { carousel: {}, single_video: {} },
+  linkedin: { carousel: {}, single_video: {}, message_ad: { "Sponsored conversation URN (urn:li:sponsoredConversation:…)": "urn:li:sponsoredConversation:9001" } },   // sender consented (fixture)
   tiktok: { carousel_ads: { "Uploaded image ids (2–35, comma separated)": "i1,i2", "Music id (required for carousels)": "povu-music-1" } },
 };
 const ASSET_FILL = {   // asset kind -> [select label key, fields]
@@ -750,6 +751,7 @@ const ASSET_FILL = {   // asset kind -> [select label key, fields]
   tiktok_video: ["TikTok video upload", { "File URL (https)": "https://povu-demo.example.com/v/dish-soap.mp4", "Title": "POVU dish soap" }],
   google_youtube_video: ["Google: link a YouTube video", { "YouTube video id (11 characters)": "Pv0uDishSp1", "Title": "POVU dish soap 15s" }],
   tiktok_image: ["TikTok image upload", { "File URL (https)": "https://povu-demo.example.com/i/dish-soap-1.jpg", "Title": "POVU card 1" }],
+  tiktok_spark_auth: ["TikTok Spark: apply a creator's authorization code", { "Authorization code from the post's creator": "POVU-SPARK-DEMO-0001" }],   // simulator-issued code
   linkedin_post: ["LinkedIn sponsored carousel / video post", { "Type": "carousel", "Organization URN": "urn:li:organization:5001", "Post text": "POVU dish soap range",
     "Cards: image URN | landing page | title (one per line, 2–10)": "urn:li:image:C1 | https://povu-demo.example.com/a | Lemon\nurn:li:image:C2 | https://povu-demo.example.com/b | Refill" }],
 };
@@ -808,11 +810,11 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
       const op = (s) => id(`format_${f.key}_${s}`, s === "two_person_approval_submit" ? "approver" : "marketer"); const name = `${tagBase} POVU ${provider} ${f.key}`;
       m.clicks.length = 0; a.clicks.length = 0;
       await openWizard(m, provider, T);
-      const need = { meta: { video: "meta_video" }, tiktok: { carousel_ads: "tiktok_image" }, google: { demand_gen_video: "google_youtube_video" }, linkedin: { carousel: "linkedin_post", single_video: "linkedin_post" } }[provider]?.[f.key];
+      const need = { meta: { video: "meta_video" }, tiktok: { carousel_ads: "tiktok_image", spark_ads: "tiktok_spark_auth" }, google: { demand_gen_video: "google_youtube_video" }, linkedin: { carousel: "linkedin_post", single_video: "linkedin_post" } }[provider]?.[f.key];
       if (need) {   // the format needs an uploaded asset: upload, wait for READY, then "Use in this campaign"
         await m.page.getByLabel(T("Creative format"), { exact: true }).selectOption(f.key);
         const r = await startAssetUi(m, need, T);
-        if (r.ready) { const use = r.panel.getByRole("button", { name: T("Use in this campaign"), exact: true }); await m.click(use, "Use in this campaign"); if (provider === "tiktok") { await m.click(use, "Use in this campaign (2nd image)").catch(() => {}); } }
+        if (r.ready) { const use = r.panel.getByRole("button", { name: T("Use in this campaign"), exact: true }); await m.click(use, "Use in this campaign"); if (provider === "tiktok" && need === "tiktok_image") { await m.click(use, "Use in this campaign (2nd image)").catch(() => {}); } }
       }
       await fillFormat(m, provider, f.key, name, T);
       // over-guardrail budget is refused (spend caps apply to every format)

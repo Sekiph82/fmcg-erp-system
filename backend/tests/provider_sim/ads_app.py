@@ -38,7 +38,12 @@ def ads_sim_settings(base: str) -> dict:
 def create_ads_app() -> FastAPI:
     app = FastAPI(title="POVU ads simulator (synthetic, local only)")
     st: dict = {"faults": {}, "calls": [], "objs": {}, "tt_page_cap": 1000, "review": {}, "video_polls": 2, "video_fail": False,
-                "tt_media": {}}
+                "tt_media": {},
+                # formats that build on objects made inside the platform (synthetic fixtures; _control replaces them):
+                "meta_canvases": {"1771000000000001": "1881000000000001"},          # Instant Experience id -> its product set
+                "li_conversations": {"9001": {"sender_consent": True}, "9002": {"sender_consent": False}},
+                "spark_codes": {"POVU-SPARK-DEMO-0001": {"item_id": "7311000000000000001", "identity_id": "povu-creator-identity-1"}},
+                "spark_auth": {}}
     seq = itertools.count(1001)
 
     def fault(p: str) -> Optional[str]:
@@ -64,6 +69,9 @@ def create_ads_app() -> FastAPI:
             st["review"].update(body["review"])
         if "video_polls" in body:   # polls that still answer "processing" for an uploaded video
             st["video_polls"], st["video_fail"] = int(body["video_polls"]), bool(body.get("video_fail"))
+        for k in ("meta_canvases", "li_conversations", "spark_codes"):
+            if k in body:
+                st[k] = body[k]
         if "tiktok_page_cap" in body:
             st["tt_page_cap"] = int(body["tiktok_page_cap"])
         return {"ok": True}
@@ -140,7 +148,16 @@ def create_ads_app() -> FastAPI:
                 ld, vd = spec.get("link_data"), spec.get("video_data")
                 if not spec.get("page_id") or bool(ld) == bool(vd):
                     return "Invalid parameter: object_story_spec"
-                if ld and "child_attachments" in ld:        # carousel: 2-10 cards, each link + picture + name
+                canvas = str((ld or {}).get("link", ""))
+                if canvas.startswith("https://fb.com/canvas_doc/"):   # collection: an Instant Experience + the product set it shows
+                    cid = canvas.rsplit("/", 1)[-1]
+                    if cid not in st["meta_canvases"]:
+                        return "Invalid parameter: the Instant Experience does not exist"
+                    if str(f.get("product_set_id")) != st["meta_canvases"][cid]:
+                        return "Invalid parameter: product_set_id does not match the Instant Experience"
+                    if not ld.get("message"):
+                        return "Invalid parameter: object_story_spec"
+                elif ld and "child_attachments" in ld:        # carousel: 2-10 cards, each link + picture + name
                     cards = ld["child_attachments"]
                     if not 2 <= len(cards) <= 10 or any(not str(c.get("link", "")).startswith("https://")
                                                         or not str(c.get("picture", "")).startswith("https://")
@@ -609,11 +626,18 @@ def create_ads_app() -> FastAPI:
         elif kind == "campaign":
             bad = (body.get("account") != urn_acct or body.get("campaignGroup", "").rsplit(":", 1)[-1] not in ids
                    or body.get("politicalIntent") not in ("POLITICAL", "NOT_POLITICAL", "NOT_DECLARED")
-                   or body.get("status") not in ("ACTIVE", "DRAFT", "PAUSED") or body.get("costType") not in ("CPM", "CPC", "CPV")
+                   or body.get("status") not in ("ACTIVE", "DRAFT", "PAUSED") or body.get("costType") not in ("CPM", "CPC", "CPV", "CPS")
+                   or body.get("type") not in ("SPONSORED_UPDATES", "SPONSORED_INMAILS")
+                   or (body.get("costType") == "CPS") != (body.get("type") == "SPONSORED_INMAILS")    # per-send pricing only for messaging
                    or not (body.get("dailyBudget") or {}).get("amount") or not body.get("targetingCriteria"))
         else:
-            bad = (body.get("campaign", "").rsplit(":", 1)[-1] not in ids
-                   or not str((body.get("content") or {}).get("reference", "")).startswith("urn:li:")
+            ref = str((body.get("content") or {}).get("reference", ""))
+            camp = (st["objs"].get(body.get("campaign", "").rsplit(":", 1)[-1]) or {}).get("body") or {}
+            conv = st["li_conversations"].get(ref.rsplit(":", 1)[-1]) if ref.startswith("urn:li:sponsoredConversation:") else None
+            if ref.startswith("urn:li:sponsoredConversation:") and not (conv and conv.get("sender_consent")):
+                return li_err(422, "The sponsored conversation does not exist or its sender has not granted sender permission")
+            bad = (body.get("campaign", "").rsplit(":", 1)[-1] not in ids or not ref.startswith("urn:li:")
+                   or (conv is not None) != (camp.get("type") == "SPONSORED_INMAILS")   # conversations only in messaging campaigns
                    or body.get("intendedStatus") not in ("ACTIVE", "DRAFT", "PAUSED"))
         if bad:
             return li_err(422, f"Invalid {coll} entity")
@@ -748,6 +772,41 @@ def create_ads_app() -> FastAPI:
                     out.append({f"{media}_id": mid, "file_name": "povu-" + mid})
         return tt(0, "OK", {"list": out})
 
+    # Spark Ads: the creator's authorization code is applied to an advertiser, then the post it unlocks is listed
+    @app.post("/tiktok/open_api/v1.3/tt_video/authorize/")
+    async def tt_spark_authorize(request: Request, access_token: Optional[str] = Header(None)):
+        err = tt_gate(access_token)
+        if err:
+            return err
+        b = await request.json()
+        st["calls"].append({"provider": "tiktok", "spark_authorize": {"advertiser_id": b.get("advertiser_id"), "code_given": bool(b.get("auth_code"))}})
+        code = st["spark_codes"].get(str(b.get("auth_code")))
+        if not b.get("advertiser_id") or not code:
+            return tt(40002, "Invalid auth_code: expired, revoked or never issued")
+        lst = st["spark_auth"].setdefault(str(b["advertiser_id"]), [])
+        if code not in lst:
+            lst.append(code)
+        return tt(0, "OK", {})
+
+    @app.get("/tiktok/open_api/v1.3/tt_video/info/")
+    async def tt_spark_info(advertiser_id: str = "", auth_code: str = "", access_token: Optional[str] = Header(None)):
+        err = tt_gate(access_token)
+        if err:
+            return err
+        code = st["spark_codes"].get(auth_code)
+        if not code or code not in st["spark_auth"].get(advertiser_id, []):
+            return tt(40002, "The auth_code is not authorized for this advertiser")
+        return tt(0, "OK", {"item_info": {"item_id": code["item_id"], "text": "POVU AllClean refill"},
+                            "user_info": {"identity_id": code["identity_id"], "display_name": "POVU creator"}})
+
+    @app.get("/tiktok/open_api/v1.3/tt_video/list/")
+    async def tt_spark_list(advertiser_id: str = "", access_token: Optional[str] = Header(None)):
+        err = tt_gate(access_token)
+        if err:
+            return err
+        return tt(0, "OK", {"list": [{"item_info": {"item_id": a["item_id"]}, "user_info": {"identity_id": a["identity_id"]}}
+                                     for a in st["spark_auth"].get(advertiser_id, [])]})
+
     @app.post("/tiktok/open_api/v1.3/{kind}/create/")
     async def tt_create(kind: str, request: Request, access_token: Optional[str] = Header(None)):
         err = tt_gate(access_token, keep="unknown lost")
@@ -766,11 +825,15 @@ def create_ads_app() -> FastAPI:
         elif kind == "ad":
             c = (b.get("creatives") or [{}])[0]
             fmt = c.get("ad_format")
-            media = (fmt == "SINGLE_VIDEO" and bool(c.get("video_id") and not c.get("image_ids"))) or (
+            spark = c.get("identity_type") == "AUTH_CODE"      # Spark Ads: an authorized post instead of an uploaded video
+            ok_spark = spark and fmt == "SINGLE_VIDEO" and not c.get("video_id") and any(
+                a["item_id"] == str(c.get("tiktok_item_id")) and a["identity_id"] == c.get("identity_id")
+                for a in st["spark_auth"].get(adv, []))
+            media = ok_spark or (not spark and fmt == "SINGLE_VIDEO" and bool(c.get("video_id") and not c.get("image_ids"))) or (
                 fmt == "CAROUSEL_ADS" and 2 <= len(c.get("image_ids") or []) <= 35 and bool(c.get("music_id"))
                 and not c.get("video_id"))
             bad = (b.get("adgroup_id") not in tt_objs(adv, "adgroup") or not media or not c.get("identity_id")
-                   or not c.get("ad_text") or not str(c.get("landing_page_url", "")).startswith("https://"))
+                   or (not spark and not c.get("ad_text")) or not str(c.get("landing_page_url", "")).startswith("https://"))
         else:
             return tt(40002, "Unknown object")
         if not adv or bad:
