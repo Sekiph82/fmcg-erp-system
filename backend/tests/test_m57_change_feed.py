@@ -281,3 +281,81 @@ async def test_1_4_0_product_barcode_symbology_in_feed_and_snapshot():   # PackL
         r = await c.get("/api/v1/sync/feed", params={"cursor": r.json()["next_cursor"]}, headers=svc)
         ev = [e for e in r.json()["events"] if e["entity"] == "product_barcode"]
         assert ev[-1]["version"] == 2 and ev[-1]["data"]["pallet_barcode_type"] == "GS1_128"
+
+
+@DB
+@pytest.mark.asyncio
+async def test_1_6_0_bom_lot_stock_and_filling_target_in_feed():   # PackLab PL-0508 read projections, no costs published
+    from sqlalchemy import select
+
+    from app.db.session import AsyncSessionLocal
+    from app.main import app
+    from app.models.bom import AdvancedBOM, AdvancedBOMLine, BOMConversionProfile, BOMType, ComponentType
+    from app.models.company import Company
+    from app.models.ecosystem_identity import ServiceAccount
+    from app.models.inventory import Lot, Stock, StockType
+    from app.models.master import Material, MaterialType, Product, ProductCategory, UnitOfMeasure, Warehouse, WarehouseType
+    from app.services.ecosystem_contract import validate
+
+    s = uuid4().hex[:8]
+    async with AsyncSessionLocal() as db:
+        cid = (await db.execute(select(Company.id).limit(1))).scalar_one()
+        db.add(ServiceAccount(name="PackLab server", client_id=f"packlab-{s}", app="packlab", company_id=cid, scopes=["feed.read"]))
+        await db.commit()
+    svc = {"Authorization": f"Bearer {_token(str(uuid4()), azp=f'packlab-{s}', scope='feed.read')}"}
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
+        manifest = (await c.post("/api/v1/sync/snapshots", headers=svc)).json()
+        assert {"bom", "bom_line", "lot", "stock_balance", "filling_target"} <= {e["entity"] for e in manifest["entities"]}
+        async with AsyncSessionLocal() as db:
+            prod = Product(sku=f"POVU-DW-500-{s}", name=f"POVU dishwash 500 ml {s}", category=ProductCategory.HOUSEHOLD,
+                           uom=UnitOfMeasure.PCS)
+            mat = Material(code=f"PK-BTL-500-{s}", name=f"POVU 500 ml bottle {s}", material_type=MaterialType.PACKAGING,
+                           uom=UnitOfMeasure.PCS)
+            wh = Warehouse(code=f"WH-PK-{s}", name="POVU packaging store", warehouse_type=WarehouseType.RAW_MATERIAL, is_active=True)
+            db.add_all([prod, mat, wh])
+            await db.flush()
+            bom = AdvancedBOM(bom_code=f"BOM-PK-{s}", bom_name="POVU dishwash 500 ml pack", bom_type=BOMType.PACKAGING,
+                              product_id=prod.id, base_qty=1, base_uom="PCS", standard_batch_cost=5, total_packaging_cost=4)
+            db.add(bom)
+            await db.flush()
+            line = AdvancedBOMLine(bom_id=bom.id, line_no=1, component_type=ComponentType.PACKAGING, item_id=mat.id,
+                                   item_code=mat.code, required_qty=1, required_uom="PCS", unit_cost=3, extended_cost=3)
+            lot = Lot(lot_number=f"LOT-{s}", material_id=mat.id, is_quarantine=True)
+            prof = BOMConversionProfile(profile_code=f"FILL-{s}", profile_name="POVU dishwash 500 ml fill", target_product_id=prod.id,
+                                        standard_fill_volume=500, fill_volume_uom="ML", fill_tolerance_pct=1.5,
+                                        density_g_per_ml=1.02, linked_packaging_bom_id=bom.id)
+            db.add_all([line, lot, prof])
+            await db.flush()
+            st = Stock(stock_type=StockType.MATERIAL, warehouse_id=wh.id, material_id=mat.id, lot_id=lot.id,
+                       quantity_on_hand=1200, quantity_available=1200)
+            db.add(st)
+            await db.commit()
+            ids = {"bom": str(bom.id), "bom_line": str(line.id), "lot": str(lot.id), "stock_balance": str(st.id),
+                   "filling_target": str(prof.id)}
+        r = await c.get("/api/v1/sync/feed", params={"cursor": manifest["resume_cursor"]}, headers=svc)
+        validate("change_feed_page", r.json())
+        got = {e["entity"]: e for e in r.json()["events"] if e["entity"] in ids}
+        assert {k: v["record_id"] for k, v in got.items()} == ids
+        costs = {"standard_batch_cost", "total_packaging_cost", "standard_cost_per_uom", "unit_cost", "extended_cost", "notes"}
+        assert not any(costs & set(e["data"]) for e in got.values())
+        assert got["bom"]["data"]["bom_type"] == "PACKAGING" and got["bom"]["data"]["product_id"] == str(prod.id)
+        assert got["bom_line"]["data"]["bom_id"] == ids["bom"] and got["bom_line"]["data"]["item_code"] == f"PK-BTL-500-{s}"
+        assert got["lot"]["data"]["is_quarantine"] is True
+        assert got["stock_balance"]["data"]["lot_id"] == ids["lot"] and float(got["stock_balance"]["data"]["quantity_on_hand"]) == 1200
+        f = got["filling_target"]["data"]
+        assert (float(f["standard_fill_volume"]), f["fill_volume_uom"], float(f["fill_tolerance_pct"])) == (500, "ML", 1.5)
+        assert f["linked_packaging_bom_id"] == ids["bom"]
+
+        cursor = r.json()["next_cursor"]
+        async with AsyncSessionLocal() as db:   # stock moves -> new version; a deleted line -> tombstone
+            st = await db.get(Stock, st.id)
+            st.quantity_on_hand, st.quantity_available = 1100, 1100
+            await db.delete(await db.get(AdvancedBOMLine, line.id))
+            await db.commit()
+        r = await c.get("/api/v1/sync/feed", params={"cursor": cursor}, headers=svc)
+        ev = {e["entity"]: e for e in r.json()["events"] if e["record_id"] in ids.values()}
+        assert ev["stock_balance"]["version"] == 2 and float(ev["stock_balance"]["data"]["quantity_on_hand"]) == 1100
+        assert ev["bom_line"]["op"] == "tombstone"
+        snap = (await c.post("/api/v1/sync/snapshots", headers=svc)).json()
+        page = (await c.get(f"/api/v1/sync/snapshots/{snap['snapshot_id']}/filling_target", params={"page": 1}, headers=svc)).json()
+        assert ids["filling_target"] in {e["record_id"] for e in page["events"]}

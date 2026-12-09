@@ -1,17 +1,21 @@
 {
   "contract": "povu-ecosystem",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "status": "released",
-  "released_at": "2026-12-04",
+  "released_at": "2026-12-09",
   "schema": "v1/povu-contract.schema.json",
   "schema_id": "urn:povu:contract:v1",
-  "content_sha256": "d2995bc87a01092ae4203f42147627faf3407edc8686353c25e01c25361d2a11",
+  "content_sha256": "45ffcb341de84586280cf4bc29d632424fe4276df158f8b2d9a85f4e88a17bd4",
   "consumers": {
     "formulab": "pin version + content_sha256; dependency ECO-03.001",
     "packlab": "pin version + content_sha256; dependency PL-0507"
   },
   "compatibility": "1.x adds optional fields or new $defs only; a removed/renamed field, a new required field or a narrowed enum is 2.0.0",
   "changelog": [
+    {
+      "version": "1.6.0",
+      "change": "ERP read projections for PackLab PL-0508 (additive): feed and snapshot entities bom, bom_line (own record per line, linked by bom_id), lot, stock_balance (on hand per warehouse/location/lot, read-only; stock changes only through stock.* commands) and filling_target (ERP fill profile: fill volume + unit, symmetric tolerance %, density, finished SKU, linked packaging BOM). No costs are published. Line/filler constraints are not in 1.6.0 (no ERP source yet). Every 1.5.x payload and digest stays valid."
+    },
     {
       "version": "1.5.0",
       "change": "product_barcode gains data.carton_barcode_type and data.pallet_barcode_type (additive, optional; same values as barcode_type): the symbology of carton_gtin / pallet_gtin. Null or absent = not set in the ERP; consumers derive no carton/pallet barcode then. Every 1.4.x payload stays valid."
@@ -42,6 +46,12 @@
     }
   ],
   "previous": [
+    {
+      "version": "1.5.0",
+      "released_at": "2026-12-04",
+      "content_sha256": "d2995bc87a01092ae4203f42147627faf3407edc8686353c25e01c25361d2a11",
+      "erp_commit": "56b9aba2"
+    },
     {
       "version": "1.4.0",
       "released_at": "2026-12-04",

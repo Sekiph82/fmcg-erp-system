@@ -55,7 +55,7 @@ def test_release_pin_matches_the_files():
     sys.path.insert(0, str(ROOT))
     import release
     pinned = json.loads((ROOT / "RELEASE.json").read_text(encoding="utf-8"))
-    assert pinned["version"] == "1.5.0" and pinned["content_sha256"] == release.release_hash()
+    assert pinned["version"] == "1.6.0" and pinned["content_sha256"] == release.release_hash()
     previous = {p["version"]: p["content_sha256"] for p in pinned["previous"]}          # earlier pins stay referenced
     assert previous["1.0.0"] == "9ad4385e56a0bfb5c493df0d4faa6b1be1aa299f1abe89e66662ebd54942dad6"
     assert previous["1.1.0"] == "ad60eaa560a46a402b4176dcfe2f3d5f2eec3b6e26ec1769c651a189b6ef863c"
@@ -63,6 +63,7 @@ def test_release_pin_matches_the_files():
     assert previous["1.2.1"] == "f43902fe5a61a8e2d93251eacbaf2ef2b3fe155091614d4261d1dbab406bc3bc"
     assert previous["1.3.0"] == "683ff8641514866e5267cd0c96d90e1c7f3657f06f07dafda56eea1987ab48a5"
     assert previous["1.4.0"] == "867fd5833a9ec1d95014134ac3567fe19e3086394fcbd98617c55c0d3daf90b6"
+    assert previous["1.5.0"] == "d2995bc87a01092ae4203f42147627faf3407edc8686353c25e01c25361d2a11"
 
 
 def test_1_3_0_qc_payload_carries_no_verdict():   # the ERP decides pass/fail against the released tolerances
