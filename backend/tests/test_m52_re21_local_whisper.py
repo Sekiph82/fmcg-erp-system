@@ -1,8 +1,11 @@
-"""M52 R-E21: local faster-whisper transcription of a synthetic fixture (a generated 16 kHz WAV, no real recording).
+"""M52 R-E21: local faster-whisper transcription: a generated tone (no speech) and a spoken English call fixture
+(tests/fixtures/audio/call_en_order.wav, synthesised offline by the Windows speech engine; no real person recorded).
 Gated on the optional package (requirements-media.txt); skipped, not faked, when it or its model cache is missing."""
 import io
 import math
+import re
 import struct
+from pathlib import Path
 import wave
 
 import pytest
@@ -35,6 +38,31 @@ def test_local_transcription_runs_on_synthetic_audio():
     assert isinstance(out["segments"], list)        # a pure tone has no speech: empty or near-empty is the right answer
     for s in out["segments"]:
         assert set(s) >= {"start", "end", "text", "avg_logprob", "no_speech_prob"}
+
+
+SPEECH = Path(__file__).parent / "fixtures" / "audio" / "call_en_order.wav"   # 16 kHz mono, Windows SAPI voice (System.Speech), English
+SPOKEN = ("hello this is the sales team calling about your order we will deliver twenty cartons of washing powder "
+          "on monday morning please confirm the delivery address")
+
+
+def test_local_transcription_recognises_spoken_words():
+    """Recognition quality on real speech: word error rate against the known script."""
+    try:
+        out = tp._local_run(SPEECH.read_bytes(), "en")
+    except (OSError, ConnectionError) as e:
+        pytest.skip(f"Whisper model not available offline: {e}")
+    said = re.sub(r"[^a-z ]+", " ", " ".join(s["text"] for s in out["segments"]).lower().replace("20", "twenty")).split()
+    ref = SPOKEN.split()
+    # word error rate = edit distance over reference words
+    d = list(range(len(said) + 1))
+    for i, r in enumerate(ref, 1):
+        prev, d[0] = d[0], i
+        for j, h in enumerate(said, 1):
+            prev, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, prev + (r != h))
+    wer = d[-1] / len(ref)
+    print(f"transcript={' '.join(said)!r} wer={wer:.3f}")
+    assert wer <= 0.15, (wer, said)
+    assert {"deliver", "cartons", "washing", "powder", "monday", "address"} <= set(said)
 
 
 @pytest.mark.asyncio
