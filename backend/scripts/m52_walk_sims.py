@@ -103,6 +103,8 @@ elif phase == "audience":
     from app.services import audience_sync_adapters as ad
     ad.MINIMUMS["meta"] = (3, False, "Meta simulator minimum (documented 100)")
     ad.MINIMUMS["tiktok"] = (3, True, "TikTok simulator minimum (documented 1,000)")
+    # simulator only: the M52 persona segments are small, so the lookalike / predictive-audience seed minimums (documented 100 TikTok, 300 LinkedIn) are lowered
+    ad.SEED_MIN.update({"meta": 3, "tiktok": 3, "linkedin": 3})
 elif phase == "social":
     vals.update(social_sim_settings(f"{SIM}/social"), **m49_sim_settings(f"{SIM}/social"),
                 TIKTOK_VERIFIED_URL_PREFIXES=os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/",

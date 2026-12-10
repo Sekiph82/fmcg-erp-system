@@ -182,6 +182,8 @@ async function createPost(m, net, key, f, tag, extraText = "") {
 
 function card(m, tag) { return m.page.locator("li", { hasText: tag }).first(); }
 const waitUntil = async (fn, ms = 12000) => { const t0 = Date.now(); for (;;) { try { if (await fn()) return true; } catch { /* retry */ } if (Date.now() - t0 > ms) return false; await sleep(400); } };
+/** wait until the page status line shows one of the catalog messages (translated for the user's locale) */
+const sawStatus = async (u, keys, ms = 9000) => { await waitUntil(async () => { const s = await u.status(); return keys.some((k) => s.includes(u.T(k))); }, ms); const s = await u.status(); return keys.some((k) => s.includes(u.T(k))); };
 const textOf = async (loc) => (await loc.count()) ? (await loc.innerText().catch(() => "")) : "";
 
 async function tiktokOptions(m, tag) {
@@ -585,7 +587,7 @@ async function adsReporting(m, provider, e, T, id) {
     const row = m.page.locator("tr", { hasText: PROV_LABEL[provider] }).filter({ has: m.page.getByRole("button", { name: T("Sync 7 days"), exact: true }) }).first();
     if (!(await row.count())) { record(rid, e, "FAIL", "no ad account row with a Sync 7 days button for " + PROV_LABEL[provider], { clicks: [...m.clicks] }); return; }
     await m.click(row.getByRole("button", { name: T("Sync 7 days"), exact: true }), "Sync 7 days");
-    await waitUntil(async () => (await m.status()).length > 0 || (await m.page.locator("p.text-red-600, [role=alert]").count()) > 0, 10000);
+    await waitUntil(async () => (await m.status()).includes(T("Synced the last 7 days.")) || (await m.page.locator("p.text-red-600").count()) > 0, 20000);   // not [role=alert]: Next's route announcer always has it
     const st = await m.status(); const body = await textOf(m.page.locator("main").first().or(m.page.locator("body")).first());
     const synced = /Synced the last 7 days/i.test(st) || st.includes(T("Synced the last 7 days."));
     const hasPerf = body.includes(T("Performance, last 30 days")) && (body.includes(T("No synced data.")) || body.includes(T("Impr.")));
@@ -635,7 +637,7 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     // validate
     await m.click(c.getByRole("button", { name: T("Validate"), exact: true }), "Validate"); c = treeCard(m, name);
     await waitUntil(async () => (await textOf(treeCard(m, name))).includes(T("Checked by the platform's validate-only call.")) || (await textOf(treeCard(m, name))).includes(T("Passed local checks (no platform validate-only for this provider).")) || /Not valid|Geçerli değil/i.test(await textOf(treeCard(m, name))), 12000); c = treeCard(m, name); const vt = await textOf(c); record(id("validate", "marketer"), e, /Checked by|Passed local|doğrulandı|imekaguliwa|platform/i.test(vt) || /Validated|Doğrulandı/i.test(await m.status()) ? "PASS" : "FAIL", (await m.status()).slice(0, 120), { clicks: [...m.clicks] });
-    if (provider === "google") record("ads.google.campaign.validate_only.marketer", e, vt.includes(T("Checked by the platform's validate-only call.")) || /validate-only/i.test(vt) ? "PASS" : "FAIL", "the card states the platform's validate-only call checked it", { ui_status: vt.slice(0, 200) });
+    if (provider === "google") record("ads.google.campaign.validate_only.marketer", e, vt.includes(T("Checked by the platform's validate-only call.")) || /validate-only/i.test(vt) ? "PASS" : "FAIL", "the card states the platform's validate-only call checked it", { ui_status: vt.replace(/\s+/g, " ").slice(0, 1200) });
     // approval request, self approval refused
     { const rb0 = c.getByRole("button", { name: T("Request approval"), exact: true }); await waitUntil(async () => !(await rb0.isDisabled().catch(() => true)), 10000); if (await rb0.isDisabled().catch(() => true)) console.log("   request approval disabled: " + (await rb0.getAttribute("title"))); }
     await m.click(c.getByRole("button", { name: T("Request approval"), exact: true }), "Request approval"); c = treeCard(m, name);
@@ -679,10 +681,10 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider); c = treeCard(m, name);
     record(id("request_resume_approval", "marketer"), e, "PASS", "resume approval requested and approved by the second person", { clicks: [...m.clicks] });
     const res = c.getByRole("button", { name: T("Resume"), exact: true }); await waitUntil(async () => !(await res.isDisabled().catch(() => true)), 10000);
-    if (await res.count() && !(await res.isDisabled())) { await m.click(res, "Resume"); c = treeCard(m, name); const rt = await textOf(c); record(id("resume", "marketer"), e, /ACTIVE|ENABLE|ENABLED|LIVE_SIM/i.test(rt) || /sent|gönderildi|imetumwa/i.test(await m.status()) ? "PASS" : "FAIL", (await m.status()).slice(0, 150), { clicks: [...m.clicks], shot: await m.shot(`${id("resume", "marketer")}-${e}`) }); }
+    if (await res.count() && !(await res.isDisabled())) { await m.click(res, "Resume"); c = treeCard(m, name); const rt = await textOf(c); const resOk = await sawStatus(m, ["Resume sent."]); record(id("resume", "marketer"), e, resOk || /ACTIVE|ENABLE|ENABLED|LIVE_SIM/i.test(rt) ? "PASS" : "FAIL", (await m.status()).slice(0, 150), { clicks: [...m.clicks], shot: await m.shot(`${id("resume", "marketer")}-${e}`) }); }
     else record(id("resume", "marketer"), e, "BLOCKED", "Resume unavailable: " + (await textOf(c)).slice(0, 160));
     c = treeCard(m, name); const pb = c.getByRole("button", { name: T("Pause"), exact: true }); await waitUntil(async () => !(await pb.isDisabled().catch(() => true)), 10000);
-    if (await pb.count() && !(await pb.isDisabled())) { await m.click(pb, "Pause"); record(id("pause", "marketer"), e, /paused|duraklat|imesimamishwa/i.test(await m.status()) || /PAUSED|DISABLE/.test(await textOf(treeCard(m, name))) ? "PASS" : "FAIL", (await m.status()).slice(0, 120), { clicks: [...m.clicks] }); }
+    if (await pb.count() && !(await pb.isDisabled())) { await m.click(pb, "Pause"); const pauseOk = await sawStatus(m, ["Paused."]); record(id("pause", "marketer"), e, pauseOk || /PAUSED|DISABLE/.test(await textOf(treeCard(m, name))) ? "PASS" : "FAIL", (await m.status()).slice(0, 120), { clicks: [...m.clicks] }); }
     else record(id("pause", "marketer"), e, "BLOCKED", "Pause unavailable: " + (await textOf(c)).slice(0, 140));
     // budget edit -> new version needs approval
     c = treeCard(m, name); await waitUntil(async () => !(await c.getByRole("button", { name: T("Edit budget (new version)"), exact: true }).isDisabled().catch(() => true)), 10000); await c.getByLabel(T("Daily budget for {name}", { name }), { exact: true }).fill(provider === "tiktok" ? "50" : "30");
@@ -690,7 +692,7 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     record(id("edit_budget_new_version", "marketer"), e, /v2|budget v2/.test(await textOf(c)) || /new budget|yeni bütçe|bajeti mpya/i.test(await m.status()) ? "PASS" : "FAIL", (await m.status()).slice(0, 100) + " | " + (await textOf(c)).replace(/\s+/g, " ").slice(-700), { clicks: [...m.clicks], shot: await m.shot(`${id("edit_budget_new_version", "marketer")}-${e}`) });
     // reconcile
     c = treeCard(m, name); const rcb = c.getByRole("button", { name: T("Reconcile"), exact: true }); await waitUntil(async () => !(await rcb.isDisabled().catch(() => true)), 10000);
-    if (await rcb.count() && !(await rcb.isDisabled())) { await m.click(rcb, "Reconcile"); record(id("reconcile", "marketer"), e, /Reconciled|Uzlaştırıldı|imepatanishwa|read-back|okuma/i.test(await m.status()) ? "PASS" : "FAIL", (await m.status()).slice(0, 150), { clicks: [...m.clicks] }); }
+    if (await rcb.count() && !(await rcb.isDisabled())) { await m.click(rcb, "Reconcile"); const recOk = await sawStatus(m, ["Reconciled by read-back."]); record(id("reconcile", "marketer"), e, recOk ? "PASS" : "FAIL", (await m.status()).slice(0, 150), { clicks: [...m.clicks] }); }
     else record(id("reconcile", "marketer"), e, "BLOCKED", "Reconcile unavailable: " + (await textOf(c)).replace(/\s+/g, " ").slice(-700));
     // failure injection then retry (a second draft whose submit hits a one-shot provider fault)
     const name2 = `${name} fail`;
@@ -776,6 +778,62 @@ async function fillFormat(m, provider, fmt, name, T, budget) {
   if (budget) await m.page.getByLabel(T("Daily budget ("), { exact: false }).first().fill(budget);
 }
 
+// ---- format-object assertions: the stored draft (read back from the backend API) and the object the provider simulator received must carry the format-specific fields
+const arr = (v) => (Array.isArray(v) ? v : String(v ?? "").split(/[\n,]/).map((x) => x.trim()).filter(Boolean));
+const SPEC_EXPECT = {   // provider.format -> [spec key, predicate, what]
+  meta: { carousel: [["card_links", (v) => arr(v).length === 2], ["card_images", (v) => arr(v).length === 2], ["card_titles", (v) => arr(v).length === 2]],
+    video: [["video_id", (v) => !!v], ["thumbnail_url", (v) => v === "https://povu-demo.example.com/thumb.jpg"]],
+    collection: [["canvas_id", (v) => v === "1771000000000001"], ["product_set_id", (v) => v === "1881000000000001"]] },
+  google: { rda: [["headlines", (v) => arr(v).length === 2], ["long_headline", (v) => !!v], ["business_name", (v) => v === "POVU"], ["marketing_image_assets", (v) => arr(v).length === 1], ["square_image_assets", (v) => arr(v).length === 1]],
+    demand_gen_carousel: [["carousel_card_assets", (v) => arr(v).length === 2], ["logo_asset", (v) => /assets\/20$/.test(v)], ["cta_text", (v) => v === "Shop now"]],
+    pmax: [["headlines", (v) => arr(v).length === 3], ["long_headlines", (v) => arr(v).length === 1], ["descriptions", (v) => arr(v).length === 2], ["logo_assets", (v) => arr(v).length === 1]],
+    demand_gen_video: [["video_assets", (v) => arr(v).length >= 1], ["headlines", (v) => arr(v).length === 1], ["logo_assets", (v) => arr(v).length === 1]] },
+  linkedin: { carousel: [["share_urn", (v) => /^urn:li:/.test(v)]], single_video: [["share_urn", (v) => /^urn:li:/.test(v)]],
+    message_ad: [["conversation_urn", (v) => v === "urn:li:sponsoredConversation:9001"]] },
+  tiktok: { carousel_ads: [["image_ids", (v) => arr(v).length >= 2], ["music_id", (v) => v === "povu-music-1"]], spark_ads: [["tiktok_item_id", (v) => !!v], ["identity_id", (v) => !!v]] },
+};
+/** the draft stored by the backend (GET /ads/campaigns), compared with the format's required spec fields */
+async function specReadback(m, provider, key, name) {
+  const trees = await (await m.page.request.get(`${API}/api/v1/ads/campaigns`)).json().catch(() => []);
+  const t = (Array.isArray(trees) ? trees : []).find((x) => x.name === name);
+  if (!t) return { ok: false, why: "draft not returned by the backend API" };
+  const bad = []; if (t.spec?.format !== key) bad.push(`spec.format=${t.spec?.format}`);
+  for (const [k, pred] of SPEC_EXPECT[provider]?.[key] ?? []) if (!pred(t.spec?.[k])) bad.push(`spec.${k}=${JSON.stringify(t.spec?.[k])}`);
+  return { ok: bad.length === 0, why: bad.length ? "stored draft mismatch: " + bad.join("; ") : `stored draft spec.format=${key}; ${(SPEC_EXPECT[provider]?.[key] ?? []).map(([k]) => k).join(", ")} verified`, spec: t.spec };
+}
+const jparse = (s) => { try { return JSON.parse(s); } catch { return {}; } };
+/** the objects the provider simulator received while this draft was submitted */
+function providerObject(provider, key, calls) {
+  const sent = calls.filter((c) => c.provider === provider || !c.provider);
+  try {
+    if (provider === "meta") {
+      const cr = sent.filter((c) => c.edge === "adcreatives").map((c) => ({ ...c, story: jparse(c.form?.object_story_spec) }));
+      if (key === "carousel") { const c = cr.find((x) => x.story.link_data?.child_attachments); return c && c.story.link_data.child_attachments.length === 2 && !!c.story.page_id ? "child_attachments x2" : null; }
+      if (key === "video") { const c = cr.find((x) => x.story.video_data); return c && c.story.video_data.video_id && c.story.video_data.image_url ? "video_data.video_id + thumbnail" : null; }
+      if (key === "collection") { const c = cr.find((x) => x.form?.product_set_id); return c && c.story.link_data?.link === "https://fb.com/canvas_doc/1771000000000001" && c.form.product_set_id === "1881000000000001" ? "Instant Experience link + product_set_id" : null; }
+    }
+    if (provider === "google") {
+      const gops = sent.flatMap((c) => c.body?.mutateOperations ?? []);   // the tree is created in googleAds:mutate batches and/or per-service calls
+      const ad = sent.filter((c) => c.service === "adGroupAds").map((c) => c.body?.operations?.[0]?.create?.ad).concat(gops.map((o) => o.adGroupAdOperation?.create?.ad)).find(Boolean) ?? {};
+      if (key === "rda") return ad.responsiveDisplayAd ? "responsiveDisplayAd" : null;
+      if (key === "demand_gen_carousel") return ad.demandGenCarouselAd ? "demandGenCarouselAd" : null;
+      if (key === "demand_gen_video") return ad.demandGenVideoResponsiveAd ? "demandGenVideoResponsiveAd" : null;
+      if (key === "pmax") { const ops = gops; const f = ops.filter((o) => o.assetGroupAssetOperation).map((o) => o.assetGroupAssetOperation.create.fieldType); return f.filter((x) => x === "HEADLINE").length === 3 && f.includes("LOGO") && f.includes("LONG_HEADLINE") ? "asset group with HEADLINE x3 + LOGO + LONG_HEADLINE" : null; }
+    }
+    if (provider === "linkedin") {
+      const camp = sent.find((c) => c.collection === "adCampaigns")?.json; const ref = sent.find((c) => c.collection === "creatives")?.json?.content?.reference;
+      if (key === "message_ad") return camp?.type === "SPONSORED_INMAILS" && ref === "urn:li:sponsoredConversation:9001" ? "SPONSORED_INMAILS + conversation reference" : null;
+      return /^urn:li:/.test(ref ?? "") ? "creative references " + ref : null;
+    }
+    if (provider === "tiktok") {
+      const cs = sent.filter((c) => c.create === "ad").map((c) => c.json?.creatives?.[0]).filter(Boolean);
+      if (key === "carousel_ads") { const c = cs.find((x) => x.ad_format === "CAROUSEL_ADS"); return c && c.image_ids?.length >= 2 && c.music_id && !c.video_id ? "CAROUSEL_ADS image_ids + music_id" : null; }
+      if (key === "spark_ads") { const c = cs.find((x) => x.tiktok_item_id); return c && c.identity_type === "AUTH_CODE" && c.ad_format === "SINGLE_VIDEO" && !c.video_id ? "AUTH_CODE spark post" : null; }
+    }
+  } catch { return null; }
+  return null;
+}
+
 async function adsFormats(browser, locale, vpName, provider, tagBase) {
   const e = `${vpName}.${locale}`; const id = (op, who) => `ads.${provider}.campaign.${op}.${who}`;
   const adm = await new User(browser, "admin", locale, vpName).start(); const m = await new User(browser, "marketer", locale, vpName).start();
@@ -825,7 +883,8 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
       await fillFormat(m, provider, f.key, name, T, String(Math.max(20, Number(P.min_daily_budget ?? 0) || 20)));
       await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft (" + f.key + ")");
       let c = treeCard(m, name); await c.waitFor({ timeout: 12000 }).catch(() => {}); const made = (await c.count()) > 0; const st = await m.status();
-      record(op("create_paused_draft"), e, made ? "PASS" : "FAIL", made ? `status "${st}"` : `no campaign card; status "${st}"`, { ui_status: st, clicks: [...m.clicks], shot: await m.shot(`${op("create_paused_draft")}-${e}`) });
+      const rb = made ? await specReadback(m, provider, f.key, name) : { ok: false, why: "" };
+      record(op("create_paused_draft"), e, made && rb.ok ? "PASS" : "FAIL", made ? `status "${st}"; ${rb.why}` : `no campaign card; status "${st}"`, { ui_status: st, stored_spec: rb.spec, clicks: [...m.clicks], shot: await m.shot(`${op("create_paused_draft")}-${e}`) });
       if (!made) continue;
       await m.click(c.getByRole("button", { name: T("Request approval"), exact: true }), "Request approval");
       await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, provider);
@@ -833,8 +892,10 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
       await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider); c = treeCard(m, name);
       const sub = c.getByRole("button", { name: T("Submit (paused)"), exact: true }); await waitUntil(async () => !(await sub.isDisabled().catch(() => true)), 10000);
       if (await sub.isDisabled().catch(() => true)) { record(op("two_person_approval_submit"), e, "BLOCKED", "Submit unavailable: " + (await textOf(c)).slice(0, 200)); continue; }
+      const nBefore = (await simCalls("ads")).length;
       await m.click(sub, "Submit (paused)"); await waitUntil(async () => hasIds(m, await textOf(treeCard(m, name))), 12000); const t = await textOf(treeCard(m, name));
-      record(op("two_person_approval_submit"), e, hasIds(m, t) ? "PASS" : "FAIL", hasIds(m, t) ? "approved by a second person, created paused on the simulator" : "nodes not created: " + t.replace(/\s+/g, " ").slice(0, 240), { ui_status: (await m.status()).slice(0, 160), clicks: [...a.clicks, ...m.clicks.slice(-2)], shot: await m.shot(`${op("two_person_approval_submit")}-${e}`) });
+      const sent = (await simCalls("ads")).slice(nBefore); const pobj = hasIds(m, t) ? providerObject(provider, f.key, sent) : null;
+      record(op("two_person_approval_submit"), e, hasIds(m, t) && pobj ? "PASS" : "FAIL", hasIds(m, t) ? (pobj ? `approved by a second person, created paused on the simulator; provider received the ${f.key} object: ${pobj}` : `created, but the provider call lacks the ${f.key} format object`) : "nodes not created: " + t.replace(/\s+/g, " ").slice(0, 240), { ui_status: (await m.status()).slice(0, 160), clicks: [...a.clicks, ...m.clicks.slice(-2)], shot: await m.shot(`${op("two_person_approval_submit")}-${e}`) });
     }
     await adsReview(m, a, provider, e, T, tagBase, id);
     await adsRateLimit(m, a, provider, e, T, tagBase, id);
@@ -919,7 +980,7 @@ async function audienceFixtures(adm, mk, e, prov) {
   return { main, retry, small, withdrawEmail: w };
 }
 
-const syncCard = (u, aud, prov) => u.page.locator("div.border.rounded.p-3").filter({ hasText: `POVU ${aud}` }).filter({ hasText: AUD_LABEL[prov] }).filter({ hasNotText: /lookalike d|lookalike ratio/i }).first();
+const syncCard = (u, aud, prov) => u.page.locator("div.border.rounded.p-3").filter({ hasText: `POVU ${aud}` }).filter({ hasText: AUD_LABEL[prov] }).filter({ hasNotText: /lookalike d|lookalike ratio|lookalike size|predictive audience in/i }).first();
 
 async function createSync(u, aud, prov, T) {
   await u.go("/dashboard/crm/audiences/sync");
@@ -998,11 +1059,11 @@ async function audienceProvider(browser, locale, vpName, prov, tagBase) {
     const ps = await m.status();
     rec("poll_status", "marketer", /read from the platform|platformdan|imesomwa/i.test(ps) || /Status read/i.test(ps) ? "PASS" : "FAIL", `status "${ps}"`, { clicks: [...m.clicks.slice(-2)] });
     // lookalike (Meta only) or the disabled button with the official reason
-    c = syncCard(m, fx.main.name, prov); const lk = c.getByRole("button", { name: T("Platform lookalike"), exact: true });
-    if (prov === "meta") {
+    c = syncCard(m, fx.main.name, prov); const lk = c.getByRole("button", { name: T(prov === "linkedin" ? "Platform predictive audience" : "Platform lookalike"), exact: true });
+    if (prov !== "google") {   // Meta ratio, LinkedIn predictive audience (location URN default), TikTok lookalike (audience size default); Google has no lookalike
       await waitUntil(async () => !(await lk.isDisabled().catch(() => true)), 8000);
       if (await lk.isDisabled()) rec("platform_lookalike", "marketer", "BLOCKED", "lookalike disabled: " + ((await lk.getAttribute("title")) || ""));
-      else { await m.click(lk, "Platform lookalike"); await waitUntil(async () => (await m.status()).length > 0, 8000); const ls = await m.status(); rec("platform_lookalike", "marketer", /Lookalike draft|Benzer|Lookalike/i.test(ls) ? "PASS" : "FAIL", `status "${ls}"`, { clicks: [...m.clicks.slice(-2)] }); }
+      else { await m.click(lk, "Platform lookalike"); await waitUntil(async () => (await m.status()).length > 0, 8000); const ls = await m.status(); const lsum = { meta: /lookalike ratio|benzer|uwiano/i, linkedin: /predictive audience in urn:li:geo|urn:li:geo/i, tiktok: /lookalike size BALANCED|BALANCED|dengeli|usawa/i }[prov]; const lkOk = ls.includes(T("Lookalike draft created; approve and sync it.")); const lkCard = await waitUntil(async () => lsum.test(await textOf(m.page.locator("div.border.rounded.p-3").filter({ hasText: `POVU ${fx.main.name.replace(/^POVU /, "")}` }).filter({ hasText: AUD_LABEL[prov] }).filter({ hasText: /lookalike|predictive|benzer|kuiga|utabiri/i }).first())), 8000); rec("platform_lookalike", "marketer", lkOk && lkCard ? "PASS" : "FAIL", `status "${ls}"; draft card shows its ${prov} lookalike parameters: ${lkCard}`, { clicks: [...m.clicks.slice(-2)] }); }
     } else { const tt = (await lk.getAttribute("title")) || ""; rec("platform_lookalike", "marketer", (await lk.isDisabled()) && tt.length > 5 ? "PASS" : "FAIL", `button disabled=${await lk.isDisabled()}; reason: ${tt.slice(0, 160)}`, { ui_status: tt }); }
     // conversion upload (Meta, Google) or disabled
     const cv = m.page.getByRole("button", { name: new RegExp(`^${T("Upload")} ${AUD_LABEL[prov].replace(/[()]/g, "\\$&")} ${T("conversions")}$`) });
@@ -1183,22 +1244,22 @@ async function main() {
           n++;
         }
         await M.go("/dashboard/crm?tab=social"); await axeScan(M, "posts-" + net);   // the screen with this network's posts listed
-        if (!flag("no-ops") && !FMTS.length || flag("ops")) { console.log(`== ${net} network-level operations ${vp}.${loc}`); if (!flag("caps-only")) await socialNetworkOps(browser, M, S2, loc, vp, net, caps.social[net].formats[SIMPLE[net]], (tagBase + vp[0])); await socialCaps(browser, M, loc, vp, net, caps); }
+        if (!flag("no-ops") && !FMTS.length || flag("ops")) { console.log(`== ${net} network-level operations ${vp}.${loc}`); if (!flag("caps-only")) await socialNetworkOps(browser, M, S2, loc, vp, net, caps.social[net].formats[SIMPLE[net]], (tagBase + vp[0] + loc.slice(0, 2))); await socialCaps(browser, M, loc, vp, net, caps); }
       }
       await M.close(); await S2.close();
     }
   }
   if (DOMAIN === "ads") {
-    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads ${prov} ${vp}.${loc}`); await adsProvider(browser, loc, vp, prov, (tagBase + vp[0])); }
+    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads ${prov} ${vp}.${loc}`); await adsProvider(browser, loc, vp, prov, (tagBase + vp[0] + loc.slice(0, 2))); }
   }
   if (DOMAIN === "ads-formats") {
-    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads formats ${prov} ${vp}.${loc}`); await adsFormats(browser, loc, vp, prov, (tagBase + vp[0])); }
+    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== ads formats ${prov} ${vp}.${loc}`); await adsFormats(browser, loc, vp, prov, (tagBase + vp[0] + loc.slice(0, 2))); }
   }
-  if (DOMAIN === "studio") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== studio ${vp}.${loc}`); await studioFlow(browser, loc, vp, (tagBase + vp[0])); } }
-  if (DOMAIN === "ads-tier") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== linkedin tier ${vp}.${loc}`); await linkedinTier(browser, loc, vp, (tagBase + vp[0])); } }
+  if (DOMAIN === "studio") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== studio ${vp}.${loc}`); await studioFlow(browser, loc, vp, (tagBase + vp[0] + loc.slice(0, 2))); } }
+  if (DOMAIN === "ads-tier") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { console.log(`== linkedin tier ${vp}.${loc}`); await linkedinTier(browser, loc, vp, (tagBase + vp[0] + loc.slice(0, 2))); } }
   if (DOMAIN === "dmm") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { const u = await new User(browser, "dmm", loc, vp).start(); try { await u.go("/dashboard/crm?tab=social"); await sleep(2500); const cal = await u.page.getByRole("button", { name: "Calendar", exact: true }).count(); const denied = await u.page.getByTestId("access-denied").count(); console.log(`dmm ${vp}.${loc}: Calendar tab ${cal ? "shown" : "MISSING"}; access-denied ${denied}`); } finally { await u.close(); } } }
   if (DOMAIN === "audience") {
-    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== audience ${prov} ${vp}.${loc}`); await audienceProvider(browser, loc, vp, prov, (tagBase + vp[0])); }
+    for (const vp of VIEWPORTS) for (const loc of LOCALES) for (const prov of (NETS.length ? NETS : ["meta", "google", "linkedin", "tiktok"])) { console.log(`== audience ${prov} ${vp}.${loc}`); await audienceProvider(browser, loc, vp, prov, (tagBase + vp[0] + loc.slice(0, 2))); }
   }
   if (DOMAIN === "axe") { for (const vp of VIEWPORTS) for (const loc of LOCALES) { const u = await new User(browser, opt("persona", "marketer"), loc, vp).start(); try { for (const p of opt("path", "").split(",")) await u.go(p); } finally { await u.close(); } } }   // axe only: --path /a,/b --a11y out.json (no simulators needed)
   saveResults(); saveA11y();

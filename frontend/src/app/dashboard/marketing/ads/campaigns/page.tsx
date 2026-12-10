@@ -342,12 +342,12 @@ function TreeCard({ t, busy, run }: { t: AdCampaignTree; busy: boolean; run: (fn
       </ul>
 
       <div className="flex flex-wrap gap-2 items-start">
-        {btn("validate", () => adCampaignsApi.run(t.id, "validate"), "Validated.")}
+        {btn("validate", () => adCampaignsApi.run(t.id, "validate"), tx("Validated."))}
         {btn("request_submit", () => adCampaignsApi.requestApproval(t.id, "SUBMIT"), tx("Approval requested."))}
-        {btn("submit", () => adCampaignsApi.run(t.id, "submit"), "Submitted.")}
+        {btn("submit", () => adCampaignsApi.run(t.id, "submit"), tx("Submitted."))}
         {btn("request_resume", () => adCampaignsApi.requestApproval(t.id, "RESUME"), tx("Resume approval requested."))}
         {btn("resume", () => adCampaignsApi.run(t.id, "resume"), tx("Resume sent."))}
-        {btn("pause", () => adCampaignsApi.run(t.id, "pause"), "Paused.")}
+        {btn("pause", () => adCampaignsApi.run(t.id, "pause"), tx("Paused."))}
         {btn("request_budget", () => adCampaignsApi.requestApproval(t.id, "BUDGET"), tx("Budget approval requested."))}
         {btn("reconcile", () => adCampaignsApi.run(t.id, "reconcile"), tx("Reconciled by read-back."))}
         {btn("review", () => adCampaignsApi.run(t.id, "review"), tx("Provider review read."))}
