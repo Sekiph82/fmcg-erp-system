@@ -1,0 +1,194 @@
+{
+  "sha": "9b93ee67934aa688c2584cbdf91e4edc318e7363",
+  "template": "m62_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 8
+  },
+  "results": [
+    {
+      "file": "test_m17_s02_t004_label_dispatch_db.py",
+      "flags": [
+        "M17_S02_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M17_S02_T004_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m17_s02_t004_a5eb2e2a8e90f4522cfecacc",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m17_s02_t004_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "1 passed in 11.83s",
+      "counts": {
+        "passed": 1
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m37_s04_barcode_material_flow_db.py",
+      "flags": [
+        "M37_S04_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M37_S04_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m37_s04_329557adc23d4cead5f85511",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m37_s04_[a-f0-9]{20,32}"
+        ],
+        "startswith": []
+      },
+      "summary": "3 passed, 14 warnings in 11.99s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m38_s06_scan_pick_putaway_db.py",
+      "flags": [
+        "M38_S06_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M38_S06_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m38_s06_f328aef237affa329db3ff4e",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m38_s06_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "3 passed, 75 warnings in 34.70s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m48_s01_t014_scan_flows.py",
+      "flags": [
+        "M48_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_3a8b6ee6b3e127101505",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 passed, 77 warnings in 41.94s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_barcode_resolver_db.py",
+      "flags": [
+        "M52_BARCODE_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_97cc363656f52b9aca9d",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 passed, 75 warnings in 37.11s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_document_templates_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_10747e828b4c96379895",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 75 warnings in 72.05s (0:01:12)",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_pos_cashup_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_fe1a8282c517205ff76c",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 76 warnings in 56.61s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m56_pos_completion_db.py",
+      "flags": [
+        "ECO_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_e2974b9d3f01c5444969",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 75 warnings in 50.55s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

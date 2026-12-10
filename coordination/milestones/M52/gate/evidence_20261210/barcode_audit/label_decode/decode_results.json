@@ -1,0 +1,110 @@
+[
+ {
+  "file": "gs1_128_lot.png",
+  "textMode": "Plain",
+  "format": "Code128",
+  "symbologyIdentifier": "]C1",
+  "decoded": "010616400000001010POVU-L2612<GS>17281201",
+  "expected": "010616400000001010POVU-L2612<GS>17281201",
+  "ok": true
+ },
+ {
+  "file": "gs1_128_lot.png",
+  "textMode": "HRI",
+  "format": "Code128",
+  "symbologyIdentifier": "]C1",
+  "decoded": "(01)06164000000010(10)POVU-L2612(17)281201",
+  "expected": "(01)06164000000010(10)POVU-L2612(17)281201",
+  "ok": true
+ },
+ {
+  "file": "gs1_128_sscc.png",
+  "textMode": "Plain",
+  "format": "Code128",
+  "symbologyIdentifier": "]C1",
+  "decoded": "00361640001234567899",
+  "expected": "00361640001234567899",
+  "ok": true
+ },
+ {
+  "file": "gs1_128_sscc.png",
+  "textMode": "HRI",
+  "format": "Code128",
+  "symbologyIdentifier": "]C1",
+  "decoded": "(00)361640001234567899",
+  "expected": "(00)361640001234567899",
+  "ok": true
+ },
+ {
+  "file": "gs1_128_weight.png",
+  "textMode": "Plain",
+  "format": "Code128",
+  "symbologyIdentifier": "]C1",
+  "decoded": "10RM-LABSA-7<GS>3103012400",
+  "expected": "10RM-LABSA-7<GS>3103012400",
+  "ok": true
+ },
+ {
+  "file": "gs1_128_weight.png",
+  "textMode": "HRI",
+  "format": "Code128",
+  "symbologyIdentifier": "]C1",
+  "decoded": "(10)RM-LABSA-7(3103)012400",
+  "expected": "(10)RM-LABSA-7(3103)012400",
+  "ok": true
+ },
+ {
+  "file": "ean13.png",
+  "textMode": "Plain",
+  "format": "EAN13",
+  "symbologyIdentifier": "]E0",
+  "decoded": "6164000000010",
+  "expected": "6164000000010",
+  "ok": true
+ },
+ {
+  "file": "ean13.png",
+  "textMode": "HRI",
+  "format": "EAN13",
+  "symbologyIdentifier": "]E0",
+  "decoded": "6164000000010",
+  "expected": "6164000000010",
+  "ok": true
+ },
+ {
+  "file": "code128_prepared_lot.png",
+  "textMode": "Plain",
+  "format": "Code128",
+  "symbologyIdentifier": "]C0",
+  "decoded": "PL-261210-A1B2C3",
+  "expected": "PL-261210-A1B2C3",
+  "ok": true
+ },
+ {
+  "file": "code128_prepared_lot.png",
+  "textMode": "HRI",
+  "format": "Code128",
+  "symbologyIdentifier": "]C0",
+  "decoded": "PL-261210-A1B2C3",
+  "expected": "PL-261210-A1B2C3",
+  "ok": true
+ },
+ {
+  "file": "qr_gs1_hr.png",
+  "textMode": "Plain",
+  "format": "QRCode",
+  "symbologyIdentifier": "]Q1",
+  "decoded": "(01)06164000000010(10)POVU-L2612(17)281201",
+  "expected": "(01)06164000000010(10)POVU-L2612(17)281201",
+  "ok": true
+ },
+ {
+  "file": "qr_gs1_hr.png",
+  "textMode": "HRI",
+  "format": "QRCode",
+  "symbologyIdentifier": "]Q1",
+  "decoded": "(01)06164000000010(10)POVU-L2612(17)281201",
+  "expected": "(01)06164000000010(10)POVU-L2612(17)281201",
+  "ok": true
+ }
+]

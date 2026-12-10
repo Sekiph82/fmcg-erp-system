@@ -1,0 +1,52 @@
+[
+ {
+  "name": "pick: GS1 case label of the wrong lot is refused",
+  "ok": true,
+  "note": "Wrong lot: scanned FG-2612-B, this task is lot FG-2612-A."
+ },
+ {
+  "name": "pick: GS (Ctrl+]) kept in the wedge scan",
+  "ok": true,
+  "note": "Item: ]C1010616400624611510FG-2612-B\u001d17280203"
+ },
+ {
+  "name": "camera: GS1-128 decoded (no native BarcodeDetector: zxing-wasm ponyfill)",
+  "ok": true,
+  "note": "window.BarcodeDetector=undefined; Item: 010616400624611510FG-2612-A\u001d17280203"
+ },
+ {
+  "name": "pick: right lot confirmed",
+  "ok": true,
+  "note": "PK-BC-0001 picked"
+ },
+ {
+  "name": "GRN: supplier GS1 label sets lot and expiry",
+  "ok": true,
+  "note": "expiry field=2027-12-10"
+ },
+ {
+  "name": "GRN: a product that is not on the PO is refused",
+  "ok": true,
+  "note": "Scan a material code or the supplier label of a material."
+ },
+ {
+  "name": "QC: GS1 lot label fills the lot number",
+  "ok": true,
+  "note": "lot=FG-2612-A"
+ },
+ {
+  "name": "shipment: wrong lot refused",
+  "ok": true,
+  "note": "Wrong lot: scanned FG-2612-B, this shipment needs FG-2612-A."
+ },
+ {
+  "name": "shipment: GS1 + SKU scans pick both lines",
+  "ok": true,
+  "note": "2 lines marked picked"
+ },
+ {
+  "name": "EntityPicker: GS1 label resolves to the lot; camera button shown by default",
+  "ok": true,
+  "note": "value=FG-2612-A, scan buttons=1"
+ }
+]

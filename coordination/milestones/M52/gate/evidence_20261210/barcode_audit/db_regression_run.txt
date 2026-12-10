@@ -1,0 +1,10 @@
+[1/8] PASS             test_m17_s02_t004_label_dispatch_db.py: 1 passed in 11.83s
+[2/8] PASS             test_m37_s04_barcode_material_flow_db.py: 3 passed, 14 warnings in 11.99s
+[3/8] PASS             test_m38_s06_scan_pick_putaway_db.py: 3 passed, 75 warnings in 34.70s
+[4/8] PASS             test_m48_s01_t014_scan_flows.py: 3 passed, 77 warnings in 41.94s
+[5/8] PASS             test_m52_barcode_resolver_db.py: 3 passed, 75 warnings in 37.11s
+[6/8] PASS             test_m56_document_templates_db.py: 6 passed, 75 warnings in 72.05s (0:01:12)
+[7/8] PASS             test_m56_pos_cashup_db.py: 5 passed, 76 warnings in 56.61s
+[8/8] PASS             test_m56_pos_completion_db.py: 7 passed, 75 warnings in 50.55s
+TOTAL files=8 PASS=8
+report: coordination\milestones\M52\gate\evidence_20261210\barcode_audit\db_results\db_results_20261210_095115.md

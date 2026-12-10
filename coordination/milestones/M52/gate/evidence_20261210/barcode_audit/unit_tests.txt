@@ -1,0 +1,304 @@
+..........................                                               [100%]
+============================== warnings summary ===============================
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MachineOut(MachineCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TeamOut(TeamCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TeamMemberOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SkillCertOut(SkillCertCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentOut(AssignmentCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MOAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowStageOut(FlowStageCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowLineOut(FlowLineCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FlowTransactionOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReservationOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ConsumptionOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TankOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReconciliationLineOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReconciliationOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class MFAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class KPILineOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CompetencyLineOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AppraisalRecordOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class APAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SkillOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class EmployeeSkillOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TrainingProgramOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SessionOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AssignmentOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CertificationOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class FeedbackOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TRAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TimesheetLineOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ApprovalLogOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TimesheetOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TSAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ColumnOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CommentOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ActivityOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CardOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class BoardOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class KBAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportFieldOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportFilterOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class CalcFieldOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ReportOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class WidgetOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class DashboardOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RBAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NotificationOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PreferenceOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class TemplateOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ScheduleOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRecordRead(BaseModel):
+
+tests/test_m52_s01_t006_authz_inventory.py::test_no_route_without_a_session_unless_public
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class SignatureRequestRead(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+26 passed, 75 warnings in 33.84s

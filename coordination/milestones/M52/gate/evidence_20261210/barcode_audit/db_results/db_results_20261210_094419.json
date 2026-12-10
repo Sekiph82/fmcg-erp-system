@@ -1,0 +1,30 @@
+{
+  "sha": "9b93ee67934aa688c2584cbdf91e4edc318e7363",
+  "template": "m62_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m52_barcode_resolver_db.py",
+      "flags": [
+        "M52_BARCODE_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_85ac40b415f5ea3bc356",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "3 passed, 75 warnings in 34.11s",
+      "counts": {
+        "passed": 3
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
