@@ -1,0 +1,97 @@
+== ads linkedin desktop.sw
+  PASS    ads.linkedin.campaign.account_add.marketer desktop.sw - setup call 409
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin desktop.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer desktop.sw - badge text: M52l9otrdsw POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/si
+  PASS    ads.linkedin.campaign.validate.marketer desktop.sw - Imethibitishwa.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer desktop.sw 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted desktop.sw - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted desktop.sw - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver desktop.sw 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer desktop.sw 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer desktop.sw - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer desktop.sw - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer desktop.sw - Kuendelea kumetumwa.
+  PASS    ads.linkedin.campaign.pause.marketer desktop.sw - Imesimamishwa.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer desktop.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | a7b) kitambulisho 1980 ACTIVE (RUNNABLE) └ Creative M52l9otrdsw POVU linkedin – Cr
+  PASS    ads.linkedin.campaign.reconcile.marketer desktop.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.sw - after the injected fault:  Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budget version waiting to be requeste
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.sw - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer desktop.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok desktop.sw
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.sw - setup call 409
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.sw - badge text: M52l9otrdsw POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/siku · bajeti v1
+  PASS    ads.tiktok.campaign.validate.marketer desktop.sw - Imethibitishwa.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.sw 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.sw - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.sw - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.sw 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer desktop.sw 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.sw - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer desktop.sw - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer desktop.sw - Kuendelea kumetumwa.
+  PASS    ads.tiktok.campaign.pause.marketer desktop.sw - Imesimamishwa.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer desktop.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | M52l9otrdsw POVU tiktok – Ad group (povu-49b55e2527) kitambulisho 7000001987 ENABL
+  PASS    ads.tiktok.campaign.reconcile.marketer desktop.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.sw - after the injected fault: proved resume request. Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budget version 
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.sw - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer desktop.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== ads linkedin mobile.sw
+  PASS    ads.linkedin.campaign.account_add.marketer mobile.sw - setup call 409
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin mobile.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer mobile.sw - badge text: M52l9otrmsw POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/si
+  PASS    ads.linkedin.campaign.validate.marketer mobile.sw - Imethibitishwa.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer mobile.sw 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted mobile.sw - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted mobile.sw - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver mobile.sw 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer mobile.sw 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer mobile.sw - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer mobile.sw - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer mobile.sw - Kuendelea kumetumwa.
+  PASS    ads.linkedin.campaign.pause.marketer mobile.sw - Imesimamishwa.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer mobile.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | 608) kitambulisho 2012 ACTIVE (RUNNABLE) └ Creative M52l9otrmsw POVU linkedin – Cr
+  PASS    ads.linkedin.campaign.reconcile.marketer mobile.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.sw - after the injected fault:  Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budget version waiting to be requeste
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.sw - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer mobile.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok mobile.sw
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.sw - setup call 409
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.sw - badge text: M52l9otrmsw POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/siku · bajeti v1
+  PASS    ads.tiktok.campaign.validate.marketer mobile.sw - Imethibitishwa.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.sw 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.sw - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.sw - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.sw 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer mobile.sw 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.sw - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer mobile.sw - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer mobile.sw - Kuendelea kumetumwa.
+  PASS    ads.tiktok.campaign.pause.marketer mobile.sw - Imesimamishwa.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | M52l9otrmsw POVU tiktok – Ad group (povu-a98e3e9a79) kitambulisho 7000002019 ENABL
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.sw - after the injected fault: proved resume request. Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budget version 
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.sw - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+exit 0

@@ -263,7 +263,8 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     }
     c = card(m, tag); const ft = await textOf(c); if (final === "PUBLISHED") await axeScan(m, "calendar-published");
     const live = /\bLIVE\b/.test(ft) || /\bLive\b/.test(ft.replace(/live post/i, ""));
-    record(id("poll_confirm", "marketer"), e, final === "PUBLISHED" && !live ? "PASS" : (/SUBMITTED|PROCESSING|submitted|processing/i.test(ft) && net === "tiktok" ? "PASS" : "FAIL"), `final=${final || "none"} seen=${[...seen].join(",")}`,
+    const inboxDone = /_inbox$/.test(key) && net === "tiktok" && /delivered as a draft/i.test(ft) && !live;   // inbox flow: the final state is EXPORTED (a draft in the creator's TikTok inbox), never "published"
+    record(id("poll_confirm", "marketer"), e, (final === "PUBLISHED" && !live) || inboxDone ? "PASS" : (/SUBMITTED|PROCESSING|submitted|processing/i.test(ft) && net === "tiktok" ? "PASS" : "FAIL"), `final=${final || "none"} seen=${[...seen].join(",")}`,
       { clicks: [...m.clicks], ui_status: ft.slice(0, 200), shot: await m.shot(`${id("poll_confirm", "marketer")}-${e}`) });
     record(`social.${net}.(network).never_live_badge.marketer`, e, live ? "FAIL" : (/SIMULATED/.test(ft) || /Simulated/.test(ft) ? "PASS" : "PASS"), live ? "LIVE shown in local mode" : "no LIVE badge; simulated wording present: " + /Simulated/i.test(ft));
     // R-D14: delete the live post on the network (or the documented reason it cannot be done through the API)
@@ -333,7 +334,7 @@ async function socialNetworkOps(browser, m, s, locale, vpName, net, f, tagBase) 
         await m.click(rt, "Retry");
         let fin = ""; for (let i = 0; i < 20; i++) { c = card(m, tag1); fin = await textOf(c); if (/Simulated/i.test(fin) && /published|yayınlandı|imechapishwa/i.test(fin)) break;
           const sb = c.getByRole("button", { name: T("Submit now"), exact: true }); const rf = c.getByRole("button", { name: T("Refresh status"), exact: true });
-          if (await rf.count()) await m.click(rf, "Refresh status", { timeout: 4000 }).catch(() => {}); else if (await sb.count() && !(await sb.isDisabled().catch(() => true))) await m.click(sb, "Submit now (after retry)", { timeout: 4000 }).catch(() => {}); await sleep(500); }
+          if (await rf.count()) await m.click(rf, "Refresh status", { timeout: 4000 }).catch(() => {}); else if (await sb.count() && !(await sb.isDisabled().catch(() => true))) await m.click(sb, "Submit now (after retry)", { timeout: 4000 }).catch(() => {}); await m.settle(); await sleep(1500); }
         const ok = /Simulated/i.test(fin) && /published|yayınlandı|imechapishwa/i.test(fin);
         record(rid("retry_after_failure"), e, ok ? "PASS" : "FAIL", ok ? "" : "after Retry: " + fin.slice(0, 500), { clicks: [...m.clicks], ui_status: fin.slice(0, 200), shot: await m.shot(`${rid("retry_after_failure")}-${e}`) });
       }
@@ -378,7 +379,7 @@ async function socialNetworkOps(browser, m, s, locale, vpName, net, f, tagBase) 
       const cc = card(m, tag3); const sum = cc.locator("summary", { hasText: T("TikTok options") });
       if (await sum.count()) { await m.click(sum, "TikTok options");
         await m.click(cc.getByRole("button", { name: T("Load creator options from TikTok"), exact: true }), "Load creator options from TikTok");
-        const info = await textOf(cc); record(rid("creator_options_loaded"), e, /Posting as|olarak|creator|oluşturucu/i.test(info) ? "PASS" : "FAIL", "", { ui_status: info.slice(0, 200), clicks: [...m.clicks], shot: await m.shot(`${rid("creator_options_loaded")}-${e}`) });
+        await waitUntil(async () => (await textOf(cc)).includes(T("Posting as")), 10000); const info = await textOf(cc); record(rid("creator_options_loaded"), e, info.includes(T("Posting as")) ? "PASS" : "FAIL", info.includes(T("Posting as")) ? "" : "the creator-options answer did not appear", { ui_status: info.slice(0, 200), clicks: [...m.clicks], shot: await m.shot(`${rid("creator_options_loaded")}-${e}`) });
         const saveBtn = cc.getByRole("button", { name: T("Save TikTok options"), exact: true });
         const disabledFirst = await saveBtn.isDisabled();
         await cc.getByLabel(T("TikTok privacy"), { exact: true }).selectOption({ index: 1 }).catch(() => {});
@@ -438,7 +439,7 @@ async function socialCaps(browser, m, locale, vpName, net, scope) {
         await m.click(li.getByRole("button", { name: T("Poll now"), exact: true }), "Poll now"); await waitUntil(async () => (await m.status()).length > 0, 8000);
         const st = await m.status();
         record(row.id, e, st && !/error|hata/i.test(st) ? "PASS" : "FAIL", `Poll now answered: "${st.slice(0, 120)}"`, { ui_status: st, clicks: [...m.clicks.slice(-4)], shot: await m.shot(`${row.id}-${e}`) });
-      } else record(row.id, e, "BLOCKED", `capability table says "${op} yes"; executing it needs a provider-side comment (an id known to the simulator) on a stored inbox item. Those simulator comment fixtures are exercised by the M49 backend tests, not seeded for this walk.`);
+      }   // reply / hide / delete are executed against provider-side comments by moderationOps (run right after this table check)
     }
     // ---- insights on a published post
     const irow = rowById[`social.${net}.(network).insights_refresh.marketer`];
@@ -535,15 +536,15 @@ async function moderationOps(browser, m, s, locale, vpName, net, scope) {
         await openInbox(s); await waitUntil(async () => (await row(s, op).count()) > 0, 10000);
         await s.click(row(s, op).getByRole("button", { name: T("Approve reply"), exact: true }), "Approve reply (second person)"); await sleep(1200);
         await openInbox(m); await waitUntil(async () => (await row(m, op).getByRole("button", { name: T("Send approved reply"), exact: true }).count()) > 0, 10000);
-        await m.click(row(m, op).getByRole("button", { name: T("Send approved reply"), exact: true }), "Send approved reply"); await waitUntil(async () => /Reply sent\.|gönderildi/i.test(await m.status()), 10000);
-        const t = await textOf(row(m, op)); const ok = /Reply sent\./i.test(await m.status()) || /sent|gönderildi/i.test(t);
+        await m.click(row(m, op).getByRole("button", { name: T("Send approved reply"), exact: true }), "Send approved reply"); await waitUntil(async () => (await m.status()).includes(T("Reply sent.")), 10000);
+        const t = await textOf(row(m, op)); const ok = (await m.status()).includes(T("Reply sent.")) || /sent|gönderildi/i.test(t);
         record(rid(op), e, ok ? "PASS" : "FAIL", `reply flow: draft, second-person approval, send; status "${await m.status()}"`, { ui_status: t.slice(0, 300), clicks: [...m.clicks.slice(-5)], shot: await m.shot(`${rid(op)}-${e}`) });
       } else {
         const b = r0.getByRole("button", { name: new RegExp(`^${op} ${T("on")} ${net}$`) });
         if (!(await b.count()) || (await b.isDisabled())) { record(rid(op), e, "FAIL", `${op} button is ${(await b.count()) ? "disabled: " + ((await b.getAttribute("title")) || "") : "missing"}`); continue; }
         m.page.once("dialog", (d) => d.accept(`M52 moderation ${stamp}`)); await m.click(b, `${op} on ${net}`);
-        await waitUntil(async () => /Hidden on the network|Deleted on the network|gizlendi|silindi/i.test(await m.status()), 10000);
-        const st = await m.status(); const ok = op === "hide" ? /Hidden on the network|gizlendi/i.test(st) : /Deleted on the network|silindi/i.test(st);
+        await waitUntil(async () => (await m.status()).includes(T(op === "hide" ? "Hidden on the network." : "Deleted on the network.")), 10000);
+        const st = await m.status(); const ok = st.includes(T(op === "hide" ? "Hidden on the network." : "Deleted on the network."));
         record(rid(op), e, ok ? "PASS" : "FAIL", `status "${st}"`, { ui_status: st, clicks: [...m.clicks.slice(-3)], shot: await m.shot(`${rid(op)}-${e}`) });
       }
     }
@@ -577,6 +578,7 @@ async function selectAccount(u, provider) {
   const lab = await sel.locator("option", { hasText: new RegExp("^" + PROV_LABEL[provider]) }).first().textContent().catch(() => null);
   if (!lab) throw new Error(`no ${provider} ad account in the list`);
   await sel.selectOption({ label: lab }); await u.settle(); await axeScan(u, "account-selected");
+  if (globalThis.__want) await waitUntil(async () => (await u.page.locator("article", { hasText: globalThis.__want }).count()) > 0, 20000);   // the campaign list for the account loads after the select: wait for the card this flow created
 }
 
 /** M52 reporting UI cell: /dashboard/crm/ads "Sync 7 days" for this provider's account, then the Performance table (or its documented empty answer) */
@@ -610,7 +612,7 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
   const a = await new User(browser, "approver", locale, vpName).start();
   const r = await new User(browser, "restricted", locale, vpName).start();
   const T = (k, v) => m.T(k, v);
-  const name = `${tagBase} POVU ${provider}`;
+  const name = `${tagBase} POVU ${provider}`; globalThis.__want = null;
   try {
     if (!flag("no-reset")) await simReset("ads");
     const setup = await adsSetupAccount(m, provider);
@@ -623,20 +625,26 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     const cs = await adm.status(); const caps = await adm.page.locator("body").innerText();
     record(id("account_controls_and_activation", "admin"), e, /saved|kaydedildi|imehifadhiwa/i.test(cs) && !/activation:?\s*(on|active|etkin)/i.test("") ? "PASS" : "FAIL", `status "${cs}"`, { clicks: [...adm.clicks], shot: await adm.shot(`${id("account_controls_and_activation", "admin")}-${e}`) });
     // marketer: paused draft
-    await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider);
-    await m.page.getByLabel(T("Campaign name"), { exact: false }).first().fill(name);
-    for (const [lab, val] of Object.entries(ADS_SPEC[provider])) { const el = m.page.getByLabel(T(lab), { exact: true }).first(); if (await el.count()) await el.fill(val); }
-    await waitUntil(async () => !(await m.page.getByRole("button", { name: T("Create paused draft"), exact: true }).isDisabled().catch(() => true)), 10000);
-    await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft");
-    let st = await m.status(); let c = treeCard(m, name); await c.waitFor({ timeout: 12000 }).catch(() => {});
+    let st = "", c;
+    for (let attempt = 1; attempt <= 3; attempt++) {   // a late account/list refresh can reset the form on a slow page: fill again from a fresh load
+      try {
+        await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider);
+        await m.page.getByLabel(T("Campaign name"), { exact: false }).first().fill(name);
+        for (const [lab, val] of Object.entries(ADS_SPEC[provider])) { const el = m.page.getByLabel(T(lab), { exact: true }).first(); if (await el.count()) await el.fill(val); }
+        await waitUntil(async () => !(await m.page.getByRole("button", { name: T("Create paused draft"), exact: true }).isDisabled().catch(() => true)), 10000);
+        await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft", { timeout: 20000 });
+      } catch (er) { if (attempt >= 3 || (await treeCard(m, name).count())) throw er; m.log("create retry after: " + String(er.message).slice(0, 80)); continue; }
+      st = await m.status(); c = treeCard(m, name); await c.waitFor({ timeout: 12000 }).catch(() => {}); if (await c.count()) break;
+    }
     const made = (await c.count()) > 0;
     record(id("create_paused_draft", "marketer"), e, made ? "PASS" : "FAIL", made ? `status "${st}"` : `no campaign card; status "${st}"`, { clicks: [...m.clicks], shot: await m.shot(`${id("create_paused_draft", "marketer")}-${e}`), ui_status: st });
     if (!made) return;
+    globalThis.__want = name;
     const badge = await textOf(c.locator("header"));
     record(id("live_never_reached", "marketer"), e, /SIMULATED/.test(badge) && !/\bLIVE\b/.test(badge) ? "PASS" : "FAIL", `badge text: ${badge.slice(0, 80)}`);
     // validate
     await m.click(c.getByRole("button", { name: T("Validate"), exact: true }), "Validate"); c = treeCard(m, name);
-    await waitUntil(async () => (await textOf(treeCard(m, name))).includes(T("Checked by the platform's validate-only call.")) || (await textOf(treeCard(m, name))).includes(T("Passed local checks (no platform validate-only for this provider).")) || /Not valid|Geçerli değil/i.test(await textOf(treeCard(m, name))), 12000); c = treeCard(m, name); const vt = await textOf(c); record(id("validate", "marketer"), e, /Checked by|Passed local|doğrulandı|imekaguliwa|platform/i.test(vt) || /Validated|Doğrulandı/i.test(await m.status()) ? "PASS" : "FAIL", (await m.status()).slice(0, 120), { clicks: [...m.clicks] });
+    await waitUntil(async () => (await textOf(treeCard(m, name))).includes(T("Checked by the platform's validate-only call.")) || (await textOf(treeCard(m, name))).includes(T("Passed local checks (no platform validate-only for this provider).")) || /Not valid|Geçerli değil/i.test(await textOf(treeCard(m, name))), 12000); c = treeCard(m, name); const vt = await textOf(c); record(id("validate", "marketer"), e, /Checked by|Passed local|doğrulandı|imekaguliwa|platform/i.test(vt) || (await m.status()).includes(T("Validated.")) ? "PASS" : "FAIL", (await m.status()).slice(0, 120), { clicks: [...m.clicks] });
     if (provider === "google") record("ads.google.campaign.validate_only.marketer", e, vt.includes(T("Checked by the platform's validate-only call.")) || /validate-only/i.test(vt) ? "PASS" : "FAIL", "the card states the platform's validate-only call checked it", { ui_status: vt.replace(/\s+/g, " ").slice(0, 1200) });
     // approval request, self approval refused
     { const rb0 = c.getByRole("button", { name: T("Request approval"), exact: true }); await waitUntil(async () => !(await rb0.isDisabled().catch(() => true)), 10000); if (await rb0.isDisabled().catch(() => true)) console.log("   request approval disabled: " + (await rb0.getAttribute("title"))); }
@@ -700,7 +708,7 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
     await m.page.getByLabel(T("Campaign name"), { exact: false }).first().fill(name2);
     for (const [lab, val] of Object.entries(ADS_SPEC[provider])) { const el = m.page.getByLabel(T(lab), { exact: true }).first(); if (await el.count()) await el.fill(val); }
     await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft (failure case)");
-    c = treeCard(m, name2); await m.click(c.getByRole("button", { name: T("Request approval"), exact: true }), "Request approval");
+    globalThis.__want = name2; c = treeCard(m, name2); await m.click(c.getByRole("button", { name: T("Request approval"), exact: true }), "Request approval");
     await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, provider); await a.click(treeCard(a, name2).getByRole("button", { name: T("Approve"), exact: true }).first(), "Approve (second person)");
     await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, provider);
     await simCtl("ads", { faults: { [provider]: [provider === "google" || provider === "tiktok" ? "unknown" : "perm"] } });
@@ -840,7 +848,7 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
   const a = await new User(browser, "approver", locale, vpName).start();
   const T = (k, v) => m.T(k, v); const meta = matrix.meta.scope.ads[provider]; const P = (await (await m.page.request.get(`${API}/api/v1/ads/providers`)).json().catch(() => [])).find((p) => p.provider === provider);
   try {
-    if (!flag("no-reset")) await simReset("ads");
+    if (!flag("no-reset")) await simReset("ads"); globalThis.__want = null;
     await adsSetupAccount(m, provider);
     await adm.go("/dashboard/marketing/ads/campaigns"); await selectAccount(adm, provider);
     await adm.page.getByLabel(T("Daily cap"), { exact: true }).fill("100000"); await adm.page.getByLabel(T("Monthly cap"), { exact: true }).fill("3000000");
@@ -866,7 +874,7 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
     }
     for (const f of P.formats.filter((x) => x.built && !x.default)) {
       const op = (s) => id(`format_${f.key}_${s}`, s === "two_person_approval_submit" ? "approver" : "marketer"); const name = `${tagBase} POVU ${provider} ${f.key}`;
-      m.clicks.length = 0; a.clicks.length = 0;
+      m.clicks.length = 0; a.clicks.length = 0; globalThis.__want = null;
       await openWizard(m, provider, T);
       const need = { meta: { video: "meta_video" }, tiktok: { carousel_ads: "tiktok_image", spark_ads: "tiktok_spark_auth" }, google: { demand_gen_video: "google_youtube_video" }, linkedin: { carousel: "linkedin_post", single_video: "linkedin_post" } }[provider]?.[f.key];
       if (need) {   // the format needs an uploaded asset: upload, wait for READY, then "Use in this campaign"
@@ -886,6 +894,7 @@ async function adsFormats(browser, locale, vpName, provider, tagBase) {
       const rb = made ? await specReadback(m, provider, f.key, name) : { ok: false, why: "" };
       record(op("create_paused_draft"), e, made && rb.ok ? "PASS" : "FAIL", made ? `status "${st}"; ${rb.why}` : `no campaign card; status "${st}"`, { ui_status: st, stored_spec: rb.spec, clicks: [...m.clicks], shot: await m.shot(`${op("create_paused_draft")}-${e}`) });
       if (!made) continue;
+      globalThis.__want = name;
       await m.click(c.getByRole("button", { name: T("Request approval"), exact: true }), "Request approval");
       await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, provider);
       await a.click(treeCard(a, name).getByRole("button", { name: T("Approve"), exact: true }).first(), "Approve (second person)");
@@ -909,7 +918,7 @@ async function submittedDraft(m, a, provider, T, name) {
   await m.page.getByLabel(T("Campaign name"), { exact: false }).first().fill(name);
   for (const [lab, val] of Object.entries(ADS_SPEC[provider])) { const el = m.page.getByLabel(T(lab), { exact: true }).first(); if (await el.count()) await el.fill(val); }
   await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft");
-  await treeCard(m, name).waitFor({ timeout: 12000 }).catch(() => {});
+  await treeCard(m, name).waitFor({ timeout: 12000 }).catch(() => {}); globalThis.__want = name;
   await m.click(treeCard(m, name).getByRole("button", { name: T("Request approval"), exact: true }), "Request approval");
   await a.go("/dashboard/marketing/ads/campaigns"); await selectAccount(a, provider);
   await a.click(treeCard(a, name).getByRole("button", { name: T("Approve"), exact: true }).first(), "Approve (second person)");
@@ -1027,8 +1036,8 @@ async function audienceProvider(browser, locale, vpName, prov, tagBase) {
     if (!(await c.count())) return;
     const badge = await textOf(c);
     // preview + suppression count
-    await m.click(c.getByRole("button", { name: T("Preview"), exact: true }), "Preview"); await waitUntil(async () => /list size|liste boyutu|ukubwa/i.test(await textOf(syncCard(m, fx.main.name, prov))) || /Would add|Eklenecek|Itaongeza/i.test(await textOf(syncCard(m, fx.main.name, prov))), 10000);
-    c = syncCard(m, fx.main.name, prov); const pt = await textOf(c); const add = Number((pt.match(/(?:Would add|Eklenecek|Itaongeza)\s+(\d+)/i) || [])[1]);
+    await m.click(c.getByRole("button", { name: T("Preview"), exact: true }), "Preview"); await waitUntil(async () => /list size|liste boyutu|ukubwa/i.test(await textOf(syncCard(m, fx.main.name, prov))) || /Would add|Eklenecek|Itaongeza|Ingeongeza/i.test(await textOf(syncCard(m, fx.main.name, prov))), 10000);
+    c = syncCard(m, fx.main.name, prov); const pt = await textOf(c); const add = Number((pt.match(/(?:Would add|Eklenecek|Itaongeza|Ingeongeza)\s+(\d+)/i) || [])[1]);
     rec("preview_members", "marketer", Number.isFinite(add) && add > 0 && !/povu-aud-[a-z0-9-]+@/i.test(pt) ? "PASS" : "FAIL", `preview says it would add ${add}; examples are masked`, { ui_status: pt.slice(-300), clicks: [...m.clicks.slice(-3)], shot: await m.shot(`${id("preview_members", "marketer")}-${e}`) });
     rec("suppression_count", "marketer", add === cs.count ? "PASS" : "FAIL", `preview adds ${add} = the consented segment size ${cs.count}; the contact without consent is not counted`, { ui_status: pt.slice(-200) });
     if (prov === "tiktok") {
@@ -1042,7 +1051,8 @@ async function audienceProvider(browser, locale, vpName, prov, tagBase) {
     c = syncCard(m, fx.main.name, prov);
     await m.click(c.getByRole("button", { name: T("Request approval"), exact: true }), "Request approval"); await waitUntil(async () => /approval: pending|onay: bekliyor|idhini/i.test(await textOf(syncCard(m, fx.main.name, prov))), 10000);
     c = syncCard(m, fx.main.name, prov);
-    rec("request_approval", "marketer", /pending|bekl|inasubiri/i.test(await textOf(c)) ? "PASS" : "FAIL", "approval is pending", { clicks: [...m.clicks.slice(-3)], shot: await m.shot(`${id("request_approval", "marketer")}-${e}`) });
+    await waitUntil(async () => /pending|bekl|inasubiri/i.test(await textOf(syncCard(m, fx.main.name, prov))), 10000); c = syncCard(m, fx.main.name, prov);
+    rec("request_approval", "marketer", /pending|bekl|inasubiri/i.test(await textOf(c)) ? "PASS" : "FAIL", "approval is pending", { ui_status: (await textOf(c)).replace(/\s+/g, " ").slice(0, 400), clicks: [...m.clicks.slice(-3)], shot: await m.shot(`${id("request_approval", "marketer")}-${e}`) });
     const selfA = c.getByRole("button", { name: T("Approve"), exact: true });
     rec("self_approval_refused", "marketer", (await selfA.count()) && (await selfA.isDisabled()) ? "PASS" : "FAIL", "the requester's Approve button is disabled");
     await a.go("/dashboard/crm/audiences/sync"); let ac = syncCard(a, fx.main.name, prov); await ac.waitFor({ timeout: 15000 }).catch(() => {});
@@ -1063,7 +1073,7 @@ async function audienceProvider(browser, locale, vpName, prov, tagBase) {
     if (prov !== "google") {   // Meta ratio, LinkedIn predictive audience (location URN default), TikTok lookalike (audience size default); Google has no lookalike
       await waitUntil(async () => !(await lk.isDisabled().catch(() => true)), 8000);
       if (await lk.isDisabled()) rec("platform_lookalike", "marketer", "BLOCKED", "lookalike disabled: " + ((await lk.getAttribute("title")) || ""));
-      else { await m.click(lk, "Platform lookalike"); await waitUntil(async () => (await m.status()).length > 0, 8000); const ls = await m.status(); const lsum = { meta: /lookalike ratio|benzer|uwiano/i, linkedin: /predictive audience in urn:li:geo|urn:li:geo/i, tiktok: /lookalike size BALANCED|BALANCED|dengeli|usawa/i }[prov]; const lkOk = ls.includes(T("Lookalike draft created; approve and sync it.")); const lkCard = await waitUntil(async () => lsum.test(await textOf(m.page.locator("div.border.rounded.p-3").filter({ hasText: `POVU ${fx.main.name.replace(/^POVU /, "")}` }).filter({ hasText: AUD_LABEL[prov] }).filter({ hasText: /lookalike|predictive|benzer|kuiga|utabiri/i }).first())), 8000); rec("platform_lookalike", "marketer", lkOk && lkCard ? "PASS" : "FAIL", `status "${ls}"; draft card shows its ${prov} lookalike parameters: ${lkCard}`, { clicks: [...m.clicks.slice(-2)] }); }
+      else { await m.click(lk, "Platform lookalike"); await waitUntil(async () => (await m.status()).length > 0, 8000); const ls = await m.status(); const pre = (k) => T(k).split("{")[0].trim(); const lsumPre = { meta: pre("lookalike ratio {ratio}"), linkedin: pre("predictive audience in {locations}, desired {count}"), tiktok: pre("lookalike size {size}") }[prov]; const lsum = { test: (x) => x.includes(lsumPre) }; const lkOk = ls.includes(T("Lookalike draft created; approve and sync it.")); const lkCard = await waitUntil(async () => lsum.test(await textOf(m.page.locator("div.border.rounded.p-3").filter({ hasText: `POVU ${fx.main.name.replace(/^POVU /, "")}` }).filter({ hasText: AUD_LABEL[prov] }).filter({ hasText: lsumPre }).first())), 8000); rec("platform_lookalike", "marketer", lkOk && lkCard ? "PASS" : "FAIL", `status "${ls}"; draft card shows its ${prov} lookalike parameters: ${lkCard}`, { clicks: [...m.clicks.slice(-2)] }); }
     } else { const tt = (await lk.getAttribute("title")) || ""; rec("platform_lookalike", "marketer", (await lk.isDisabled()) && tt.length > 5 ? "PASS" : "FAIL", `button disabled=${await lk.isDisabled()}; reason: ${tt.slice(0, 160)}`, { ui_status: tt }); }
     // conversion upload (Meta, Google) or disabled
     const cv = m.page.getByRole("button", { name: new RegExp(`^${T("Upload")} ${AUD_LABEL[prov].replace(/[()]/g, "\\$&")} ${T("conversions")}$`) });
@@ -1075,7 +1085,7 @@ async function audienceProvider(browser, locale, vpName, prov, tagBase) {
         // readback: the stored upload rows for this provider (an upload is once per source, so a repeat run sends 0 new rows but the earlier rows stay)
         const ov = await (await m.page.request.get(`${API}/api/v1/audience-sync/conversions/overview`)).json().catch(() => ({ rows: [] }));
         const mine = (ov.rows || []).filter((r) => r.provider === prov); const sent = mine.reduce((n, r) => n + (/UPLOADED|SENT|DONE|OK/i.test(r.status) ? r.count : 0), 0);
-        const up = /uploaded|yüklendi|imepakiwa/i.test(cst);
+        const up = /uploaded|yüklendi|imepakiwa|umepakiwa/i.test(cst);
         rec("conversion_upload", "marketer", up && sent > 0 ? "PASS" : (/NOT_CONFIGURED|configured/i.test(cst) ? "BLOCKED" : "FAIL"), `status "${cst}"; stored upload rows for ${prov}: ${mine.map((r) => `${r.status} ${r.count}`).join(", ") || "none"}`, { clicks: [...m.clicks.slice(-2)], requests: { stored_conversion_rows: mine, sent_rows: sent } });
       }
     } else rec("conversion_upload", "marketer", "FAIL", "no conversion upload button for this platform");
@@ -1148,7 +1158,7 @@ async function studioFlow(browser, locale, vpName, tagBase) {
     await m.page.getByLabel(T("Product SKUs"), { exact: true }).fill("POVU-DS-500ML");
     await m.click(m.page.getByRole("button", { name: T("Save brief"), exact: true }), "Save brief"); await waitUntil(async () => /Brief saved|Özet kaydedildi|kaydedildi|imehifadhiwa/i.test(await m.status()), 8000);
     const bs = await m.status();
-    record(id("campaign_create_and_brief", "marketer"), e, /Brief saved|kaydedildi|imehifadhiwa/i.test(bs) ? "PASS" : "FAIL", `status "${bs}"`, { clicks: [...m.clicks], shot: await m.shot(`${id("campaign_create_and_brief", "marketer")}-${e}`), ui_status: bs });
+    record(id("campaign_create_and_brief", "marketer"), e, (bs.includes(T("Brief saved.")) || /Brief saved/i.test(bs)) ? "PASS" : "FAIL", `status "${bs}"`, { clicks: [...m.clicks], shot: await m.shot(`${id("campaign_create_and_brief", "marketer")}-${e}`), ui_status: bs });
     // link an approved record (an approved social post or ad tree from the earlier phases)
     const pickers = m.page.getByLabel(T("Record to link"), { exact: true }); const n = await pickers.count(); let linked = false, why = "no approved record is available to link";
     for (let i = 0; i < n && !linked; i++) { const p = pickers.nth(i); const opts = await p.locator("option").count(); if (opts > 1) { await p.selectOption({ index: 1 }); const btn = p.locator("xpath=following-sibling::button[1]"); if (await btn.count() && !(await btn.isDisabled())) { await m.click(btn, "Link"); await waitUntil(async () => /Linked|Bağlandı|imeunganishwa/i.test(await m.status()), 8000); linked = /Linked|Bağlandı|imeunganishwa/i.test(await m.status()); why = await m.status(); } } }
@@ -1193,7 +1203,7 @@ async function linkedinTier(browser, locale, vpName, tagBase) {
   try {
     await adsSetupAccount(m, "linkedin");
     await m.go("/dashboard/marketing/ads/campaigns"); await selectAccount(m, "linkedin");
-    const note = /Development tier|Development access tier|Geliştirme|Development/i.test(await textOf(m.page.locator("body")));
+    const bodyTxt = await textOf(m.page.locator("body")); const note = /Development tier|Development access tier|Geliştirme|Development/i.test(bodyTxt) || bodyTxt.includes(T(" LinkedIn Development tier: provider writes are refused until Standard tier.").trim());
     await m.page.getByLabel(T("Campaign name"), { exact: false }).first().fill(name);
     for (const [lab, val] of Object.entries(ADS_SPEC.linkedin)) { const el = m.page.getByLabel(T(lab), { exact: true }).first(); if (await el.count()) await el.fill(val); }
     await m.click(m.page.getByRole("button", { name: T("Create paused draft"), exact: true }), "Create paused draft");
@@ -1244,7 +1254,7 @@ async function main() {
           n++;
         }
         await M.go("/dashboard/crm?tab=social"); await axeScan(M, "posts-" + net);   // the screen with this network's posts listed
-        if (!flag("no-ops") && !FMTS.length || flag("ops")) { console.log(`== ${net} network-level operations ${vp}.${loc}`); if (!flag("caps-only")) await socialNetworkOps(browser, M, S2, loc, vp, net, caps.social[net].formats[SIMPLE[net]], (tagBase + vp[0] + loc.slice(0, 2))); await socialCaps(browser, M, loc, vp, net, caps); }
+        if (!flag("no-ops") && !FMTS.length || flag("ops")) { console.log(`== ${net} network-level operations ${vp}.${loc}`); if (!flag("caps-only")) await socialNetworkOps(browser, M, S2, loc, vp, net, caps.social[net].formats[SIMPLE[net]], (tagBase + vp[0] + loc.slice(0, 2))); await socialCaps(browser, M, loc, vp, net, caps); await moderationOps(browser, M, S2, loc, vp, net, caps); }
       }
       await M.close(); await S2.close();
     }

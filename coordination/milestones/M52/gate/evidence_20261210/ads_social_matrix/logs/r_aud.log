@@ -1,0 +1,203 @@
+== audience meta desktop.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-desktop-sw-meta@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.meta.segment.create_sync_draft.restricted desktop.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.meta.segment.create_sync_draft.marketer desktop.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.meta.segment.preview_members.marketer desktop.sw - preview says it would add 6; examples are masked
+  PASS    audience.meta.segment.suppression_count.marketer desktop.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.meta.segment.request_approval.marketer desktop.sw - approval is pending
+  PASS    audience.meta.segment.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled
+  PASS    audience.meta.segment.approve_by_second_person.approver desktop.sw - Approved.
+  PASS    audience.meta.segment.sync.marketer desktop.sw - card after Sync: POVU M52 desktop.swz1643 main PROCESSING SIMULATED Meta · POVU Synthetic Meta · in sync 6 Kundi la wateja: M52 desktop.swz1
+  PASS    audience.meta.segment.poll_status.marketer desktop.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.meta.segment.platform_lookalike.marketer desktop.sw - status "Rasimu ya lookalike imeundwa; iidhinishe na uisawazishe."; draft card shows its meta lookalike parameters: true
+  PASS    audience.meta.conversions.conversion_upload.marketer desktop.sw - status "Ubadilishaji wa Meta umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for meta: UPLOADED 2
+  PASS    audience.meta.segment.consent_withdrawal_removes_member.marketer desktop.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.meta.segment.no_raw_pii_in_provider_calls.marketer desktop.sw - provider call log: 294718 bytes, raw e-mail addresses found: 0
+  PASS    audience.meta.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.meta.segment.delete_remote_audience.marketer desktop.sw - status "Hadhira imefutwa."
+== audience google desktop.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-desktop-sw-google@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.google.segment.create_sync_draft.restricted desktop.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.google.segment.create_sync_draft.marketer desktop.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.google.segment.preview_members.marketer desktop.sw - preview says it would add 6; examples are masked
+  PASS    audience.google.segment.suppression_count.marketer desktop.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.google.segment.request_approval.marketer desktop.sw - approval is pending
+  PASS    audience.google.segment.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled
+  PASS    audience.google.segment.approve_by_second_person.approver desktop.sw - Approved.
+  PASS    audience.google.segment.sync.marketer desktop.sw - card after Sync: POVU M52 desktop.swz1643 main PROCESSING SIMULATED Google Ads (Data Manager API) · POVU Synthetic Google · in sync 6 Kundi 
+  PASS    audience.google.segment.poll_status.marketer desktop.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.google.segment.platform_lookalike.marketer desktop.sw - button disabled=true; reason: Haipatikani: Lookalike / similar segments are not offered through the Data Manager API; delete closes the list
+  PASS    audience.google.conversions.conversion_upload.marketer desktop.sw - status "Ubadilishaji wa Google Ads (Data Manager API) umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for goog
+  PASS    audience.google.segment.consent_withdrawal_removes_member.marketer desktop.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.google.segment.no_raw_pii_in_provider_calls.marketer desktop.sw - provider call log: 304554 bytes, raw e-mail addresses found: 0
+  PASS    audience.google.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.google.segment.delete_remote_audience.marketer desktop.sw - status "Hadhira imefutwa."
+== audience linkedin desktop.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-desktop-sw-linkedin@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.linkedin.segment.create_sync_draft.restricted desktop.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.linkedin.segment.create_sync_draft.marketer desktop.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.linkedin.segment.preview_members.marketer desktop.sw - preview says it would add 6; examples are masked
+  PASS    audience.linkedin.segment.suppression_count.marketer desktop.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.linkedin.segment.request_approval.marketer desktop.sw - approval is pending
+  PASS    audience.linkedin.segment.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled
+  PASS    audience.linkedin.segment.approve_by_second_person.approver desktop.sw - Approved.
+  PASS    audience.linkedin.segment.sync.marketer desktop.sw - card after Sync: POVU M52 desktop.swz1643 main PROCESSING SIMULATED LinkedIn · POVU Synthetic LinkedIn A · in sync 6 Kundi la wateja: M52 de
+  PASS    audience.linkedin.segment.poll_status.marketer desktop.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.linkedin.segment.platform_lookalike.marketer desktop.sw - status "Rasimu ya lookalike imeundwa; iidhinishe na uisawazishe."; draft card shows its linkedin lookalike parameters: true
+  PASS    audience.linkedin.conversions.conversion_upload.marketer desktop.sw - status "Ubadilishaji wa LinkedIn umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for linkedin: UPLOADED 2
+  PASS    audience.linkedin.segment.consent_withdrawal_removes_member.marketer desktop.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.linkedin.segment.no_raw_pii_in_provider_calls.marketer desktop.sw - provider call log: 319632 bytes, raw e-mail addresses found: 0
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.linkedin.segment.delete_remote_audience.marketer desktop.sw - status "Hadhira imefutwa."
+== audience tiktok desktop.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-desktop-sw-tiktok@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.tiktok.segment.create_sync_draft.restricted desktop.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.tiktok.segment.create_sync_draft.marketer desktop.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.tiktok.segment.preview_members.marketer desktop.sw - preview says it would add 6; examples are masked
+  PASS    audience.tiktok.segment.suppression_count.marketer desktop.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.tiktok.segment.below_minimum_list_size_refused.marketer desktop.sw - eligibility shows the minimum is not met and blocks the sync
+  PASS    audience.tiktok.segment.request_approval.marketer desktop.sw - approval is pending
+  PASS    audience.tiktok.segment.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled
+  PASS    audience.tiktok.segment.approve_by_second_person.approver desktop.sw - Approved.
+  PASS    audience.tiktok.segment.sync.marketer desktop.sw - card after Sync: POVU M52 desktop.swz1643 main PROCESSING SIMULATED TikTok · POVU TikTok demo advertiser · in sync 6 Kundi la wateja: M52 de
+  PASS    audience.tiktok.segment.poll_status.marketer desktop.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.tiktok.segment.platform_lookalike.marketer desktop.sw - status "Rasimu ya lookalike imeundwa; iidhinishe na uisawazishe."; draft card shows its tiktok lookalike parameters: true
+  PASS    audience.tiktok.conversions.conversion_upload.marketer desktop.sw - status "Ubadilishaji wa TikTok umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for tiktok: UPLOADED 2
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer desktop.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer desktop.sw - provider call log: 330395 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer desktop.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer desktop.sw - status "Hadhira imefutwa."
+== audience meta mobile.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-mobile-sw-meta@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.meta.segment.create_sync_draft.restricted mobile.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.meta.segment.create_sync_draft.marketer mobile.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.meta.segment.preview_members.marketer mobile.sw - preview says it would add 6; examples are masked
+  PASS    audience.meta.segment.suppression_count.marketer mobile.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.meta.segment.request_approval.marketer mobile.sw - approval is pending
+  PASS    audience.meta.segment.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled
+  PASS    audience.meta.segment.approve_by_second_person.approver mobile.sw - Approved.
+  PASS    audience.meta.segment.sync.marketer mobile.sw - card after Sync: POVU M52 mobile.swz1643 main PROCESSING SIMULATED Meta · POVU Synthetic Meta · in sync 6 Kundi la wateja: M52 mobile.swz164
+  PASS    audience.meta.segment.poll_status.marketer mobile.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.meta.segment.platform_lookalike.marketer mobile.sw - status "Rasimu ya lookalike imeundwa; iidhinishe na uisawazishe."; draft card shows its meta lookalike parameters: true
+  PASS    audience.meta.conversions.conversion_upload.marketer mobile.sw - status "Ubadilishaji wa Meta umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for meta: UPLOADED 2
+  PASS    audience.meta.segment.consent_withdrawal_removes_member.marketer mobile.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.meta.segment.no_raw_pii_in_provider_calls.marketer mobile.sw - provider call log: 345809 bytes, raw e-mail addresses found: 0
+  PASS    audience.meta.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.meta.segment.delete_remote_audience.marketer mobile.sw - status "Hadhira imefutwa."
+== audience google mobile.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-mobile-sw-google@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.google.segment.create_sync_draft.restricted mobile.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.google.segment.create_sync_draft.marketer mobile.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.google.segment.preview_members.marketer mobile.sw - preview says it would add 6; examples are masked
+  PASS    audience.google.segment.suppression_count.marketer mobile.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.google.segment.request_approval.marketer mobile.sw - approval is pending
+  PASS    audience.google.segment.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled
+  PASS    audience.google.segment.approve_by_second_person.approver mobile.sw - Approved.
+  PASS    audience.google.segment.sync.marketer mobile.sw - card after Sync: POVU M52 mobile.swz1643 main PROCESSING SIMULATED Google Ads (Data Manager API) · POVU Synthetic Google · in sync 6 Kundi l
+  PASS    audience.google.segment.poll_status.marketer mobile.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.google.segment.platform_lookalike.marketer mobile.sw - button disabled=true; reason: Haipatikani: Lookalike / similar segments are not offered through the Data Manager API; delete closes the list
+  PASS    audience.google.conversions.conversion_upload.marketer mobile.sw - status "Ubadilishaji wa Google Ads (Data Manager API) umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for goog
+  PASS    audience.google.segment.consent_withdrawal_removes_member.marketer mobile.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.google.segment.no_raw_pii_in_provider_calls.marketer mobile.sw - provider call log: 359183 bytes, raw e-mail addresses found: 0
+  PASS    audience.google.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.google.segment.delete_remote_audience.marketer mobile.sw - status "Hadhira imefutwa."
+== audience linkedin mobile.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-mobile-sw-linkedin@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.linkedin.segment.create_sync_draft.restricted mobile.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.linkedin.segment.create_sync_draft.marketer mobile.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.linkedin.segment.preview_members.marketer mobile.sw - preview says it would add 6; examples are masked
+  PASS    audience.linkedin.segment.suppression_count.marketer mobile.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.linkedin.segment.request_approval.marketer mobile.sw - approval is pending
+  PASS    audience.linkedin.segment.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled
+  PASS    audience.linkedin.segment.approve_by_second_person.approver mobile.sw - Approved.
+  PASS    audience.linkedin.segment.sync.marketer mobile.sw - card after Sync: POVU M52 mobile.swz1643 main PROCESSING SIMULATED LinkedIn · POVU Synthetic LinkedIn A · in sync 6 Kundi la wateja: M52 mob
+  PASS    audience.linkedin.segment.poll_status.marketer mobile.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.linkedin.segment.platform_lookalike.marketer mobile.sw - status "Rasimu ya lookalike imeundwa; iidhinishe na uisawazishe."; draft card shows its linkedin lookalike parameters: true
+  PASS    audience.linkedin.conversions.conversion_upload.marketer mobile.sw - status "Ubadilishaji wa LinkedIn umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for linkedin: UPLOADED 2
+  PASS    audience.linkedin.segment.consent_withdrawal_removes_member.marketer mobile.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.linkedin.segment.no_raw_pii_in_provider_calls.marketer mobile.sw - provider call log: 375733 bytes, raw e-mail addresses found: 0
+  PASS    audience.linkedin.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; after Reconcile: list in sync
+  PASS    audience.linkedin.segment.delete_remote_audience.marketer mobile.sw - status "Hadhira imefutwa."
+== audience tiktok mobile.sw
+   fixture customer povu-aud-a1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a3@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a4@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-a5@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-noconsent@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o1@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-o2@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+   fixture customer povu-aud-w-mobile-sw-tiktok@povu-demo.example.com: 500 {"error":"internal_server_error","code":"internal_server_error","detail":"An unexpected error occurred. Please try again later.","path":"/api/v1/sales/customers
+  PASS    audience.tiktok.segment.create_sync_draft.restricted mobile.sw - restricted API create answered 403; Create sync button disabled
+  PASS    audience.tiktok.segment.create_sync_draft.marketer mobile.sw - status "Rasimu ya usawazishaji imeundwa. Iangalie kwanza."
+  PASS    audience.tiktok.segment.preview_members.marketer mobile.sw - preview says it would add 6; examples are masked
+  PASS    audience.tiktok.segment.suppression_count.marketer mobile.sw - preview adds 6 = the consented segment size 6; the contact without consent is not counted
+  PASS    audience.tiktok.segment.below_minimum_list_size_refused.marketer mobile.sw - eligibility shows the minimum is not met and blocks the sync
+  PASS    audience.tiktok.segment.request_approval.marketer mobile.sw - approval is pending
+  PASS    audience.tiktok.segment.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled
+  PASS    audience.tiktok.segment.approve_by_second_person.approver mobile.sw - Approved.
+  PASS    audience.tiktok.segment.sync.marketer mobile.sw - card after Sync: POVU M52 mobile.swz1643 main PROCESSING SIMULATED TikTok · POVU TikTok demo advertiser · in sync 6 Kundi la wateja: M52 mob
+  PASS    audience.tiktok.segment.poll_status.marketer mobile.sw - status "Hali imesomwa kutoka jukwaani."
+  PASS    audience.tiktok.segment.platform_lookalike.marketer mobile.sw - status "Rasimu ya lookalike imeundwa; iidhinishe na uisawazishe."; draft card shows its tiktok lookalike parameters: true
+  PASS    audience.tiktok.conversions.conversion_upload.marketer mobile.sw - status "Ubadilishaji wa TikTok umepakiwa (kwa idhini, umefichwa, mara moja kwa chanzo)."; stored upload rows for tiktok: UPLOADED 2
+  PASS    audience.tiktok.segment.consent_withdrawal_removes_member.marketer mobile.sw - status "Idhini ya mteja imeondolewa."; result: PROVIDER_EGRESS is local, not live. ADS_LIVE_MUTATIONS is off. An admin has not activated thi
+  PASS    audience.tiktok.segment.no_raw_pii_in_provider_calls.marketer mobile.sw - provider call log: 387674 bytes, raw e-mail addresses found: 0
+  PASS    audience.tiktok.segment.reconcile_after_failure.marketer mobile.sw - after the fault: UNKNOWN/FAILED shown; Reconcile reported honestly that this platform has no name lookup, then Sync again created the list: 
+  PASS    audience.tiktok.segment.delete_remote_audience.marketer mobile.sw - status "Hadhira imefutwa."
+exit 0

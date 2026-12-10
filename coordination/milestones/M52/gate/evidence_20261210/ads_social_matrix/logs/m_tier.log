@@ -1,0 +1,13 @@
+== linkedin tier desktop.en
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer desktop.en - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier desktop.tr
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer desktop.tr - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier desktop.sw
+  FAIL    ads.linkedin.campaign.write_below_standard_tier.marketer desktop.sw - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier mobile.en
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.en - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier mobile.tr
+  PASS    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.tr - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+== linkedin tier mobile.sw
+  FAIL    ads.linkedin.campaign.write_below_standard_tier.marketer mobile.sw - page states the Development tier; after approval Submit was refused: "LinkedIn Development tier: campaign writes need Standard tier access."
+exit 0

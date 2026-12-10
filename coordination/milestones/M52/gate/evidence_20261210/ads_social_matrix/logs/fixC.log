@@ -1,0 +1,45 @@
+  PASS    social.tiktok.(network).channel_add.marketer desktop.sw 
+== tiktok network-level operations desktop.sw
+  PASS    social.tiktok.(network).failure_injection_failed.marketer desktop.sw 
+  PASS    social.tiktok.(network).retry_after_failure.marketer desktop.sw 
+  PASS    social.tiktok.(network).edit_after_approval_new_version.marketer desktop.sw 
+  PASS    social.tiktok.(network).cancel.marketer desktop.sw 
+  PASS    social.tiktok.(network).double_click_submit_no_duplicate.marketer desktop.sw - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.tiktok.photo.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).creator_options_loaded.marketer desktop.sw 
+  PASS    social.tiktok.(network).privacy_and_consent_required.marketer desktop.sw - disabled before choosing privacy+consent: true; enabled after: true
+  PASS    social.tiktok.text.disabled_in_ui.marketer desktop.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.link.disabled_in_ui.marketer desktop.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.story.disabled_in_ui.marketer desktop.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.(comments).moderate_read.marketer desktop.sw - capability table says "read NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_reply.marketer desktop.sw - capability table says "reply NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_hide.marketer desktop.sw - capability table says "hide NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_delete.marketer desktop.sw - capability table says "delete NO" with the official reason
+  PASS    social.tiktok.(network).insights_refresh.marketer desktop.sw - the card states the documented reason (no public post id for a private post); nothing estimated
+  PASS    social.tiktok.video.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.video_inbox.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo_inbox.create_draft.restricted desktop.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).channel_add.marketer mobile.sw 
+== tiktok network-level operations mobile.sw
+  PASS    social.tiktok.(network).failure_injection_failed.marketer mobile.sw 
+  PASS    social.tiktok.(network).retry_after_failure.marketer mobile.sw 
+  PASS    social.tiktok.(network).edit_after_approval_new_version.marketer mobile.sw 
+  PASS    social.tiktok.(network).cancel.marketer mobile.sw 
+  PASS    social.tiktok.(network).double_click_submit_no_duplicate.marketer mobile.sw - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.tiktok.photo.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.(network).creator_options_loaded.marketer mobile.sw 
+  PASS    social.tiktok.(network).privacy_and_consent_required.marketer mobile.sw - disabled before choosing privacy+consent: true; enabled after: true
+  PASS    social.tiktok.text.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.link.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.story.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.tiktok.(comments).moderate_read.marketer mobile.sw - capability table says "read NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_reply.marketer mobile.sw - capability table says "reply NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_hide.marketer mobile.sw - capability table says "hide NO" with the official reason
+  PASS    social.tiktok.(comments).moderate_delete.marketer mobile.sw - capability table says "delete NO" with the official reason
+  PASS    social.tiktok.(network).insights_refresh.marketer mobile.sw - the card states the documented reason (no public post id for a private post); nothing estimated
+  PASS    social.tiktok.video.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.video_inbox.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.tiktok.photo_inbox.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+exit 0

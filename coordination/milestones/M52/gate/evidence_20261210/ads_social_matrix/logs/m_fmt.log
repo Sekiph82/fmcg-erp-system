@@ -1,0 +1,325 @@
+== ads formats meta desktop.en
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer desktop.en - Asset 5551289 · READYUse in this campaign
+  PASS    ads.meta.campaign.format_carousel_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel; card_links, card_images, card_titles verified
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the carousel object: child_attachments x2
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=video; video_id, thumbnail_url verified
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the video object: video_data.video_id + thumbnail
+  PASS    ads.meta.campaign.format_collection_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_collection_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=collection; canvas_id, product_set_id verified
+  PASS    ads.meta.campaign.format_collection_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the collection object: Instant Experience link + product_set
+  PASS    ads.meta.campaign.review_pending_then_final.marketer desktop.en - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer desktop.en - review text: "Provider rejected this ad: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 120 s and try again after 2:42:02 PM."; expected 120 s
+== ads formats google desktop.en
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer desktop.en - Asset customers/4445556666/assets/1307 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=rda; headlines, long_headline, business_name, marketing_image_
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the rda object: responsiveDisplayAd
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=demand_gen_carousel; carousel_card_assets, logo_asset, cta_tex
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the demand_gen_carousel object: demandGenCarouselAd
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=pmax; headlines, long_headlines, descriptions, logo_assets ver
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the pmax object: asset group with HEADLINE x3 + LOGO + LONG_
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=demand_gen_video; video_assets, headlines, logo_assets verifie
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the demand_gen_video object: demandGenVideoResponsiveAd
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 45 s and try again after 2:43:47 PM."; expected 45 s
+== ads formats linkedin desktop.en
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer desktop.en - Asset urn:li:share:1341 · READYUse in this campaign
+  PASS    ads.linkedin.campaign.format_carousel_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel; share_urn verified
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the carousel object: creative references urn:li:share:1342
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=single_video; share_urn verified
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the single_video object: creative references urn:li:share:13
+  PASS    ads.linkedin.campaign.format_message_ad_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_message_ad_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=message_ad; conversation_urn verified
+  PASS    ads.linkedin.campaign.format_message_ad_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the message_ad object: SPONSORED_INMAILS + conversation refe
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 30 s and try again after 2:46:42 PM."; expected 30 s
+== ads formats tiktok desktop.en
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.en - Asset v1353 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.en - Asset i1357 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer desktop.en - Asset 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 2:49:34 PM."; expected 20 s
+== ads formats meta desktop.tr
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer desktop.tr - Varlık 5551404 · READYUse in this campaign
+  PASS    ads.meta.campaign.format_carousel_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel; card_links, card_images, card_titles
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the carousel object: child_attachments x2
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=video; video_id, thumbnail_url verified
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the video object: video_data.video_id + thumbnail
+  PASS    ads.meta.campaign.format_collection_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_collection_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=collection; canvas_id, product_set_id verified
+  PASS    ads.meta.campaign.format_collection_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the collection object: Instant Experience link + product_set
+  PASS    ads.meta.campaign.review_pending_then_final.marketer desktop.tr - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer desktop.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer desktop.tr - shown: "The platform is rate limiting this account. Wait 120 s and try again after 2:54:22 PM."; expected 120 s
+== ads formats google desktop.tr
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer desktop.tr - Varlık customers/4445556666/assets/1422 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=rda; headlines, long_headline, business_name, 
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the rda object: responsiveDisplayAd
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=demand_gen_carousel; carousel_card_assets, log
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the demand_gen_carousel object: demandGenCarouselAd
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=pmax; headlines, long_headlines, descriptions,
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the pmax object: asset group with HEADLINE x3 + LOGO + LONG_
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=demand_gen_video; video_assets, headlines, log
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the demand_gen_video object: demandGenVideoResponsiveAd
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer desktop.tr - shown: "The platform is rate limiting this account. Wait 45 s and try again after 2:55:31 PM."; expected 45 s
+== ads formats linkedin desktop.tr
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer desktop.tr - Varlık urn:li:share:1456 · READYUse in this campaign
+  PASS    ads.linkedin.campaign.format_carousel_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel; share_urn verified
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the carousel object: creative references urn:li:share:1457
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=single_video; share_urn verified
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the single_video object: creative references urn:li:share:14
+  PASS    ads.linkedin.campaign.format_message_ad_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_message_ad_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=message_ad; conversation_urn verified
+  PASS    ads.linkedin.campaign.format_message_ad_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the message_ad object: SPONSORED_INMAILS + conversation refe
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer desktop.tr - shown: "The platform is rate limiting this account. Wait 30 s and try again after 2:57:49 PM."; expected 30 s
+== ads formats tiktok desktop.tr
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.tr - Varlık v1468 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.tr - Varlık i1472 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer desktop.tr - Varlık 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verifie
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.tr - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.tr - shown: "The platform is rate limiting this account. Wait 20 s and try again after 3:00:05 PM."; expected 20 s
+== ads formats meta desktop.sw
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer desktop.sw - Mali 5551519 · READYUse in this campaign
+  PASS    ads.meta.campaign.format_carousel_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel; card_links, card_images, card_titles veri
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the carousel object: child_attachments x2
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=video; video_id, thumbnail_url verified
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the video object: video_data.video_id + thumbnail
+  PASS    ads.meta.campaign.format_collection_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_collection_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=collection; canvas_id, product_set_id verified
+  PASS    ads.meta.campaign.format_collection_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the collection object: Instant Experience link + product_set
+  PASS    ads.meta.campaign.review_pending_then_final.marketer desktop.sw - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer desktop.sw - review text: "Mtoa huduma alikataa tangazo hili: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer desktop.sw - shown: "The platform is rate limiting this account. Wait 120 s and try again after 3:04:30 PM."; expected 120 s
+== ads formats google desktop.sw
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer desktop.sw - Mali customers/4445556666/assets/1537 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=rda; headlines, long_headline, business_name, marke
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the rda object: responsiveDisplayAd
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=demand_gen_carousel; carousel_card_assets, logo_ass
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the demand_gen_carousel object: demandGenCarouselAd
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=pmax; headlines, long_headlines, descriptions, logo
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the pmax object: asset group with HEADLINE x3 + LOGO + LONG_
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=demand_gen_video; video_assets, headlines, logo_ass
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the demand_gen_video object: demandGenVideoResponsiveAd
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer desktop.sw - shown: "The platform is rate limiting this account. Wait 45 s and try again after 3:05:43 PM."; expected 45 s
+== ads formats linkedin desktop.sw
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer desktop.sw - Mali urn:li:share:1571 · READYUse in this campaign
+  PASS    ads.linkedin.campaign.format_carousel_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel; share_urn verified
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the carousel object: creative references urn:li:share:1572
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=single_video; share_urn verified
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the single_video object: creative references urn:li:share:15
+  PASS    ads.linkedin.campaign.format_message_ad_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_message_ad_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=message_ad; conversation_urn verified
+  PASS    ads.linkedin.campaign.format_message_ad_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the message_ad object: SPONSORED_INMAILS + conversation refe
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer desktop.sw - shown: "The platform is rate limiting this account. Wait 30 s and try again after 3:08:02 PM."; expected 30 s
+== ads formats tiktok desktop.sw
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.sw - Mali v1583 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.sw - Mali i1587 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer desktop.sw - Mali 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.sw - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.sw - review text: "Mtoa huduma alikataa tangazo hili: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.sw - shown: "The platform is rate limiting this account. Wait 20 s and try again after 3:10:20 PM."; expected 20 s
+== ads formats meta mobile.en
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer mobile.en - Asset 5551634 · READYUse in this campaign
+  PASS    ads.meta.campaign.format_carousel_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel; card_links, card_images, card_titles verified
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the carousel object: child_attachments x2
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=video; video_id, thumbnail_url verified
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the video object: video_data.video_id + thumbnail
+  PASS    ads.meta.campaign.format_collection_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_collection_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=collection; canvas_id, product_set_id verified
+  PASS    ads.meta.campaign.format_collection_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the collection object: Instant Experience link + product_set
+  PASS    ads.meta.campaign.review_pending_then_final.marketer mobile.en - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer mobile.en - review text: "Provider rejected this ad: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 120 s and try again after 3:14:37 PM."; expected 120 s
+== ads formats google mobile.en
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer mobile.en - Asset customers/4445556666/assets/1652 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=rda; headlines, long_headline, business_name, marketing_image_
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the rda object: responsiveDisplayAd
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=demand_gen_carousel; carousel_card_assets, logo_asset, cta_tex
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the demand_gen_carousel object: demandGenCarouselAd
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=pmax; headlines, long_headlines, descriptions, logo_assets ver
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the pmax object: asset group with HEADLINE x3 + LOGO + LONG_
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=demand_gen_video; video_assets, headlines, logo_assets verifie
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the demand_gen_video object: demandGenVideoResponsiveAd
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 45 s and try again after 3:15:39 PM."; expected 45 s
+== ads formats linkedin mobile.en
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer mobile.en - Asset urn:li:share:1686 · READYUse in this campaign
+  PASS    ads.linkedin.campaign.format_carousel_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel; share_urn verified
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the carousel object: creative references urn:li:share:1687
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=single_video; share_urn verified
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the single_video object: creative references urn:li:share:16
+  PASS    ads.linkedin.campaign.format_message_ad_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_message_ad_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=message_ad; conversation_urn verified
+  PASS    ads.linkedin.campaign.format_message_ad_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the message_ad object: SPONSORED_INMAILS + conversation refe
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 30 s and try again after 3:17:52 PM."; expected 30 s
+== ads formats tiktok mobile.en
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.en - Asset v1698 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.en - Asset i1702 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer mobile.en - Asset 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 3:20:01 PM."; expected 20 s
+== ads formats meta mobile.tr
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer mobile.tr - Varlık 5551749 · READYUse in this campaign
+  PASS    ads.meta.campaign.format_carousel_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel; card_links, card_images, card_titles
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the carousel object: child_attachments x2
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=video; video_id, thumbnail_url verified
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the video object: video_data.video_id + thumbnail
+  PASS    ads.meta.campaign.format_collection_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_collection_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=collection; canvas_id, product_set_id verified
+  PASS    ads.meta.campaign.format_collection_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the collection object: Instant Experience link + product_set
+  PASS    ads.meta.campaign.review_pending_then_final.marketer mobile.tr - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer mobile.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 120 s and try again after 3:24:34 PM."; expected 120 s
+== ads formats google mobile.tr
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer mobile.tr - Varlık customers/4445556666/assets/1767 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=rda; headlines, long_headline, business_name, 
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the rda object: responsiveDisplayAd
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=demand_gen_carousel; carousel_card_assets, log
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the demand_gen_carousel object: demandGenCarouselAd
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=pmax; headlines, long_headlines, descriptions,
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the pmax object: asset group with HEADLINE x3 + LOGO + LONG_
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=demand_gen_video; video_assets, headlines, log
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the demand_gen_video object: demandGenVideoResponsiveAd
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 45 s and try again after 3:25:50 PM."; expected 45 s
+== ads formats linkedin mobile.tr
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer mobile.tr - Varlık urn:li:share:1801 · READYUse in this campaign
+  PASS    ads.linkedin.campaign.format_carousel_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel; share_urn verified
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the carousel object: creative references urn:li:share:1802
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=single_video; share_urn verified
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the single_video object: creative references urn:li:share:18
+  PASS    ads.linkedin.campaign.format_message_ad_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_message_ad_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=message_ad; conversation_urn verified
+  PASS    ads.linkedin.campaign.format_message_ad_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the message_ad object: SPONSORED_INMAILS + conversation refe
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 30 s and try again after 3:28:13 PM."; expected 30 s
+== ads formats tiktok mobile.tr
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.tr - Varlık v1813 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.tr - Varlık i1817 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer mobile.tr - Varlık 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verifie
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.tr - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 20 s and try again after 3:30:33 PM."; expected 20 s
+== ads formats meta mobile.sw
+  PASS    ads.meta.campaign.asset_meta_video_upload_poll_ready.marketer mobile.sw - Mali 5551864 · READYUse in this campaign
+  PASS    ads.meta.campaign.format_carousel_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_carousel_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel; card_links, card_images, card_titles veri
+  PASS    ads.meta.campaign.format_carousel_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the carousel object: child_attachments x2
+  PASS    ads.meta.campaign.format_video_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_video_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=video; video_id, thumbnail_url verified
+  PASS    ads.meta.campaign.format_video_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the video object: video_data.video_id + thumbnail
+  PASS    ads.meta.campaign.format_collection_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.meta.campaign.format_collection_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=collection; canvas_id, product_set_id verified
+  PASS    ads.meta.campaign.format_collection_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the collection object: Instant Experience link + product_set
+  PASS    ads.meta.campaign.review_pending_then_final.marketer mobile.sw - the card shows the review as pending after submit
+  PASS    ads.meta.campaign.review_rejection_reason_shown.marketer mobile.sw - review text: "Mtoa huduma alikataa tangazo hili: Ad violates Advertising Standards: unsubstantiated claim; Policy issue"
+  PASS    ads.meta.campaign.rate_limit_retry_time_shown.marketer mobile.sw - shown: "The platform is rate limiting this account. Wait 120 s and try again after 3:35:09 PM."; expected 120 s
+== ads formats google mobile.sw
+  PASS    ads.google.campaign.asset_google_youtube_video_upload_poll_ready.marketer mobile.sw - Mali customers/4445556666/assets/1882 · READYUse in this campaign
+  PASS    ads.google.campaign.format_rda_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_rda_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=rda; headlines, long_headline, business_name, marke
+  PASS    ads.google.campaign.format_rda_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the rda object: responsiveDisplayAd
+  PASS    ads.google.campaign.format_demand_gen_carousel_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_carousel_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=demand_gen_carousel; carousel_card_assets, logo_ass
+  PASS    ads.google.campaign.format_demand_gen_carousel_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the demand_gen_carousel object: demandGenCarouselAd
+  PASS    ads.google.campaign.format_pmax_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_pmax_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=pmax; headlines, long_headlines, descriptions, logo
+  PASS    ads.google.campaign.format_pmax_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the pmax object: asset group with HEADLINE x3 + LOGO + LONG_
+  PASS    ads.google.campaign.format_demand_gen_video_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.google.campaign.format_demand_gen_video_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=demand_gen_video; video_assets, headlines, logo_ass
+  PASS    ads.google.campaign.format_demand_gen_video_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the demand_gen_video object: demandGenVideoResponsiveAd
+  PASS    ads.google.campaign.rate_limit_retry_time_shown.marketer mobile.sw - shown: "The platform is rate limiting this account. Wait 45 s and try again after 3:36:28 PM."; expected 45 s
+== ads formats linkedin mobile.sw
+  PASS    ads.linkedin.campaign.asset_linkedin_post_upload_poll_ready.marketer mobile.sw - Mali urn:li:share:1916 · READYUse in this campaign
+  PASS    ads.linkedin.campaign.format_carousel_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_carousel_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel; share_urn verified
+  PASS    ads.linkedin.campaign.format_carousel_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the carousel object: creative references urn:li:share:1917
+  PASS    ads.linkedin.campaign.format_single_video_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_single_video_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=single_video; share_urn verified
+  PASS    ads.linkedin.campaign.format_single_video_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the single_video object: creative references urn:li:share:19
+  PASS    ads.linkedin.campaign.format_message_ad_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.linkedin.campaign.format_message_ad_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=message_ad; conversation_urn verified
+  PASS    ads.linkedin.campaign.format_message_ad_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the message_ad object: SPONSORED_INMAILS + conversation refe
+  PASS    ads.linkedin.campaign.rate_limit_retry_time_shown.marketer mobile.sw - shown: "The platform is rate limiting this account. Wait 30 s and try again after 3:38:53 PM."; expected 30 s
+== ads formats tiktok mobile.sw
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.sw - Mali v1928 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.sw - Mali i1932 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer mobile.sw - Mali 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.sw - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.sw - review text: "Mtoa huduma alikataa tangazo hili: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.sw - shown: "The platform is rate limiting this account. Wait 20 s and try again after 3:41:17 PM."; expected 20 s
+exit 0

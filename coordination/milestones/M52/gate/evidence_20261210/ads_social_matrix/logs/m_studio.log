@@ -1,0 +1,49 @@
+== studio desktop.en
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer desktop.en - status "Brief saved."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer desktop.en - status "Linked."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer desktop.en - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer desktop.en - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted desktop.en - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver desktop.en - status "efd25bf4: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer desktop.en - the analytics card shows stored data or says nothing is estimated
+== studio desktop.tr
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer desktop.tr - status "Brif kaydedildi."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer desktop.tr - status "Bağlandı."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer desktop.tr - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer desktop.tr - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted desktop.tr - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver desktop.tr - status "bf4336ab: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer desktop.tr - the analytics card shows stored data or says nothing is estimated
+== studio desktop.sw
+  FAIL    studio.marketing_studio.campaign.campaign_create_and_brief.marketer desktop.sw - status "Muhtasari umehifadhiwa."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer desktop.sw - status "Imeunganishwa."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer desktop.sw - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer desktop.sw - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted desktop.sw - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver desktop.sw - status "3fc69833: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer desktop.sw - the analytics card shows stored data or says nothing is estimated
+== studio mobile.en
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer mobile.en - status "Brief saved."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer mobile.en - status "Linked."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.en - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.en - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.en - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.en - status "5dff0210: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.en - the analytics card shows stored data or says nothing is estimated
+== studio mobile.tr
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer mobile.tr - status "Brif kaydedildi."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer mobile.tr - status "Bağlandı."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.tr - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.tr - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.tr - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.tr - status "d16b253f: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.tr - the analytics card shows stored data or says nothing is estimated
+== studio mobile.sw
+  FAIL    studio.marketing_studio.campaign.campaign_create_and_brief.marketer mobile.sw - status "Muhtasari umehifadhiwa."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer mobile.sw - status "Imeunganishwa."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.sw - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.sw - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.sw - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.sw - status "a6c0158c: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.sw - the analytics card shows stored data or says nothing is estimated
+exit 0

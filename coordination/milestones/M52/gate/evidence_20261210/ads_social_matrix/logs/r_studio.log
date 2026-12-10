@@ -1,0 +1,17 @@
+== studio desktop.sw
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer desktop.sw - status "Muhtasari umehifadhiwa."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer desktop.sw - status "Imeunganishwa."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer desktop.sw - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer desktop.sw - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted desktop.sw - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver desktop.sw - status "0cb13cdf: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer desktop.sw - the analytics card shows stored data or says nothing is estimated
+== studio mobile.sw
+  PASS    studio.marketing_studio.campaign.campaign_create_and_brief.marketer mobile.sw - status "Muhtasari umehifadhiwa."
+  PASS    studio.marketing_studio.campaign.link_assets.marketer mobile.sw - status "Imeunganishwa."
+  PASS    studio.marketing_studio.campaign.budget_request_over_cap_pending.marketer mobile.sw - over the cap (100000); the request waits for finance
+  PASS    studio.marketing_studio.campaign.budget_requester_cannot_self_approve.marketer mobile.sw - Approve is disabled for the requester
+  PASS    studio.marketing_studio.campaign.budget_decide_denied.restricted mobile.sw - no Approve control shown
+  PASS    studio.marketing_studio.campaign.budget_approved_by_finance.finance_approver mobile.sw - status "56d0106d: approved."; waiting requests 1 -> 0
+  PASS    studio.marketing_studio.campaign.analytics_no_estimates.marketer mobile.sw - the analytics card shows stored data or says nothing is estimated
+exit 0

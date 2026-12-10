@@ -1,0 +1,25 @@
+== ads linkedin mobile.tr
+  PASS    ads.linkedin.campaign.account_add.marketer mobile.tr - setup call 409
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin mobile.tr - status "Kontroller kaydedildi."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer mobile.tr - badge text: M52lgkgomtr POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/gü
+  PASS    ads.linkedin.campaign.validate.marketer mobile.tr - Doğrulandı.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer mobile.tr 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer mobile.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted mobile.tr - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted mobile.tr - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver mobile.tr 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer mobile.tr 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer mobile.tr - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer mobile.tr - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer mobile.tr - Devam gönderildi.
+  PASS    ads.linkedin.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | OVU linkedin – Campaign (povu-905ac1afdb) kimlik 2044 ACTIVE (RUNNABLE) └ Creative M52lgkgom
+  PASS    ads.linkedin.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: me request. Duraklat Only a running campaign can be paused. Bütçe onayı iste No new budget version waiting to be r
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+exit 0

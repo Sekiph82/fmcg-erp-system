@@ -1,0 +1,15 @@
+  PASS    social.facebook.(network).channel_add.marketer desktop.tr 
+== facebook/text (post for moderation) desktop.tr
+  PASS    social.facebook.text.create_draft.marketer desktop.tr 
+  PASS    social.facebook.text.schedule.marketer desktop.tr - scheduled time shown on the card
+  PASS    social.facebook.text.request_approval.marketer desktop.tr 
+  PASS    social.facebook.text.self_approval_refused.marketer desktop.tr 
+  PASS    social.facebook.text.approve_by_second_editor.second_editor desktop.tr 
+  PASS    social.facebook.text.submit.marketer desktop.tr 
+  PASS    social.facebook.text.poll_confirm.marketer desktop.tr - final=PUBLISHED seen=published
+  PASS    social.facebook.(network).never_live_badge.marketer desktop.tr - no LIVE badge; simulated wording present: true
+   conflict warnings per post: longest list 4 of 459 posts; sample: Another post on this channel at 2026-12-12T02:25:00+00:00 (within 30 minutes).
+  PASS    social.facebook.(comments).moderate_reply.marketer desktop.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.facebook.(comments).moderate_hide.marketer desktop.tr - status "Ağda gizlendi."
+  PASS    social.facebook.(comments).moderate_delete.marketer desktop.tr - status "Ağda silindi."
+exit 0
