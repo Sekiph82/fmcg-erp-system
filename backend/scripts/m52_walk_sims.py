@@ -123,7 +123,7 @@ elif phase == "web":
     vals.update({k: v for k, v in voice2_sim(f"{SIM}/voice2").items() if k != "PUBLIC_API_URL"})   # Twilio voice (click-to-call); keeps this backend's own public URL
     from tests.provider_sim.flutterwave_app import SIM_HASH as FLW_HASH   # FI-2: webhook verif-hash the Flutterwave simulator sends
     vals.update(FLUTTERWAVE_SECRET_HASH=FLW_HASH)
-    vals.update(CBK_RATES_URL=f"{SIM}/cbk/")   # VO-FX: the rate fetch reads the simulator, never the real CBK site
+    vals.update(CBK_RATES_URL=os.environ.get("M52_CBK_URL") or f"{SIM}/cbk/")   # VO-FX: the rate fetch reads the simulator, never the real CBK site
     if os.environ.get("M52_PDF_RENDER"):   # VO-DT: local pdf-render sidecar (host:port) with a throwaway walk token
         hp = os.environ["M52_PDF_RENDER"]
         hosts = [h for h in (vals.get("INTERNAL_SERVICE_HOSTS") or os.environ.get("INTERNAL_SERVICE_HOSTS", "")).split(",") if h.strip()]

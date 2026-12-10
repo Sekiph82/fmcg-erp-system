@@ -1,7 +1,103 @@
 {
  "category": "4.11 CPQ / finance",
- "updated": "2026-12-10T09:42:13.637Z",
+ "updated": "2026-12-10T10:20:34.445Z",
  "cells": {
+  "VO-FX@accountant|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_accountant/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
+  "VO-FX@accountant|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_accountant/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
+  "VO-FX@accountant|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_accountant/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
+  "VO-FX@accountant|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_accountant/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
+  "VO-FX@accountant|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_accountant/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
+  "VO-FX@accountant|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_accountant/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "VO-PRV@ceo|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -204,6 +300,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "FI-2a@cfo|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -290,6 +402,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   },
   "FI-2a@cfo|desktop.tr": {
@@ -380,6 +508,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "FI-2a@cfo|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -466,6 +610,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   },
   "FI-2a@cfo|mobile.sw": {
@@ -556,6 +716,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "FI-2a@cfo|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -644,6 +820,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_cfo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "VO-PRP@finance_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -679,6 +871,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@finance_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_finance_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   },
   "VO-PRP@finance_manager|desktop.sw": {
@@ -718,6 +926,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@finance_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_finance_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "VO-PRP@finance_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -753,6 +977,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@finance_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_finance_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   },
   "VO-PRP@finance_manager|mobile.en": {
@@ -792,6 +1032,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@finance_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_finance_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "VO-PRP@finance_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -829,6 +1085,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@finance_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_finance_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "VO-PRP@finance_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -864,6 +1136,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@finance_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_finance_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   },
   "FI-1|desktop.en": {
@@ -942,6 +1230,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "FI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1016,6 +1320,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   },
   "FI-1|desktop.tr": {
@@ -1094,6 +1414,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "FI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1168,6 +1504,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   },
   "FI-1|mobile.sw": {
@@ -1246,6 +1598,22 @@
     "4. open /dashboard/finance/posting-rules"
    ]
   },
+  "VO-FX@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
+   ]
+  },
   "FI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1320,6 +1688,22 @@
     "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
     "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
     "4. open /dashboard/finance/posting-rules"
+   ]
+  },
+  "VO-FX@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "url": "/dashboard/finance/exchange-rates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-FX_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates"
    ]
   }
  }

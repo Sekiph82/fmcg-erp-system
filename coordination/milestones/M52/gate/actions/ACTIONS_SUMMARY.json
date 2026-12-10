@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-10T09:54:05.918Z",
+ "at": "2026-12-10T10:02:05.450Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 1092,
+  "PASS": 1116,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -331,7 +331,7 @@
     "BLOCKED": 4
    },
    "mobile.tr": {
-    "PASS": 885,
+    "PASS": 991,
     "FAIL": 25,
     "BLOCKED": 22
    }

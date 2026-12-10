@@ -1,7 +1,157 @@
 {
  "category": "4.11 CPQ / finance",
- "updated": "2026-12-10T09:54:05.905Z",
+ "updated": "2026-12-10T10:02:05.434Z",
  "cells": {
+  "VO-FX@accountant|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 1858,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_accountant/desktop-en-before.jpg",
+    "after": "shots/VO-FX_accountant/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@accountant|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2162,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_accountant/desktop-sw-before.jpg",
+    "after": "shots/VO-FX_accountant/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@accountant|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2061,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_accountant/desktop-tr-before.jpg",
+    "after": "shots/VO-FX_accountant/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@accountant|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 1901,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_accountant/mobile-en-before.jpg",
+    "after": "shots/VO-FX_accountant/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@accountant|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2096,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_accountant/mobile-sw-before.jpg",
+    "after": "shots/VO-FX_accountant/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@accountant|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "accountant",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2355,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_accountant/mobile-tr-before.jpg",
+    "after": "shots/VO-FX_accountant/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "FI-2a@cfo|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -129,6 +279,31 @@
    "shots": {
     "before": "shots/FI-2c_cfo/desktop-en-before.jpg",
     "after": "shots/FI-2c_cfo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2103,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_cfo/desktop-en-before.jpg",
+    "after": "shots/VO-FX_cfo/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -262,6 +437,31 @@
    },
    "notes": []
   },
+  "VO-FX@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2246,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_cfo/desktop-sw-before.jpg",
+    "after": "shots/VO-FX_cfo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "FI-2a@cfo|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -389,6 +589,31 @@
    "shots": {
     "before": "shots/FI-2c_cfo/desktop-tr-before.jpg",
     "after": "shots/FI-2c_cfo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2363,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_cfo/desktop-tr-before.jpg",
+    "after": "shots/VO-FX_cfo/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -522,6 +747,31 @@
    },
    "notes": []
   },
+  "VO-FX@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2284,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_cfo/mobile-en-before.jpg",
+    "after": "shots/VO-FX_cfo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "FI-2a@cfo|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -649,6 +899,31 @@
    "shots": {
     "before": "shots/FI-2c_cfo/mobile-sw-before.jpg",
     "after": "shots/FI-2c_cfo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2181,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_cfo/mobile-sw-before.jpg",
+    "after": "shots/VO-FX_cfo/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -782,6 +1057,181 @@
    },
    "notes": []
   },
+  "VO-FX@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2756,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_cfo/mobile-tr-before.jpg",
+    "after": "shots/VO-FX_cfo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@finance_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2130,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_finance_manager/desktop-en-before.jpg",
+    "after": "shots/VO-FX_finance_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@finance_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2230,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_finance_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-FX_finance_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@finance_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2216,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_finance_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-FX_finance_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@finance_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2064,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_finance_manager/mobile-en-before.jpg",
+    "after": "shots/VO-FX_finance_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@finance_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2317,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_finance_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-FX_finance_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@finance_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2584,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_finance_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-FX_finance_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "FI-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -840,6 +1290,31 @@
    "shots": {
     "before": "shots/FI-3/desktop-en-before.jpg",
     "after": "shots/FI-3/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 4404,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_owner/desktop-en-before.jpg",
+    "after": "shots/VO-FX_owner/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -904,6 +1379,31 @@
    },
    "notes": []
   },
+  "VO-FX@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2820,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-FX_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "FI-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -962,6 +1462,31 @@
    "shots": {
     "before": "shots/FI-3/desktop-tr-before.jpg",
     "after": "shots/FI-3/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2689,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-FX_owner/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -1026,6 +1551,31 @@
    },
    "notes": []
   },
+  "VO-FX@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2080,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_owner/mobile-en-before.jpg",
+    "after": "shots/VO-FX_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "FI-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -1087,6 +1637,31 @@
    },
    "notes": []
   },
+  "VO-FX@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2658,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-FX_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "FI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1145,6 +1720,31 @@
    "shots": {
     "before": "shots/FI-3/mobile-tr-before.jpg",
     "after": "shots/FI-3/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-FX@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Exchange rates: today's CBK rates fetched from the screen (simulated CBK page) and listed with source CBK",
+   "ms": 2363,
+   "click_log": [
+    "1. open /dashboard/finance/exchange-rates",
+    "2. click \"Fetch CBK rates now\"",
+    "3. last response has \"rate_date\"",
+    "4. last response has \"USD\"",
+    "5. API GET /api/v1/finance/exchange-rates/latest -> 200 contains \"\"source\":\"CBK\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/exchange-rates/fetch-cbk"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-FX_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-FX_owner/mobile-tr-after.jpg"
    },
    "notes": []
   }

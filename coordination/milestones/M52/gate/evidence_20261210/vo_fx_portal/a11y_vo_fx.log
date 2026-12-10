@@ -1,0 +1,26 @@
+{"a11y":"VO-FX@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@cfo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@cfo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@cfo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@cfo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@cfo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@cfo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@finance_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@finance_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@finance_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@finance_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@finance_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@finance_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@accountant|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@accountant|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@accountant|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@accountant|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@accountant|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-FX@accountant|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1284}
+exit 0

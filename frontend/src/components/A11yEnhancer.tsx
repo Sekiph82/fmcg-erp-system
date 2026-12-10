@@ -51,7 +51,8 @@ function nameFor(c: HTMLElement): string {
 
 const BUDGET = 150;   // controls inspected per slice; the rest waits for the next frame
 
-const SCROLLER = ".overflow-auto,.overflow-x-auto,.overflow-y-auto,.overflow-scroll,.overflow-x-scroll,.overflow-y-scroll";
+// globals.css also turns a clipped box that directly holds a table into a horizontal scroller
+const SCROLLER = ".overflow-auto,.overflow-x-auto,.overflow-y-auto,.overflow-scroll,.overflow-x-scroll,.overflow-y-scroll,div.overflow-hidden:has(> table),.glass-table";
 
 function focusScroller(el: HTMLElement) {
   if (el.hasAttribute("tabindex") || el.querySelector(FOCUSABLE)) return;
