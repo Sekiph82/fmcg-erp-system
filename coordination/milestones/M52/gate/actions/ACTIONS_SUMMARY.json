@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-09T21:20:24.421Z",
+ "at": "2026-12-10T01:51:35.752Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -201,12 +201,12 @@
  "delegated_results": {
   "ads": {
    "desktop.en": {
-    "PASS": 378,
+    "PASS": 414,
     "FAIL": 4,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 376,
+    "PASS": 412,
     "FAIL": 6,
     "BLOCKED": 0
    },

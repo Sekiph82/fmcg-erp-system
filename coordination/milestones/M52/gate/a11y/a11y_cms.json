@@ -1,6 +1,6 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-07T11:36:25.814Z",
+ "updated": "2026-12-10T01:53:20.261Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
@@ -72,6 +72,23 @@
     "1. open /dashboard/marketing/website",
     "2. fill \"New page title\" = M52 6tt61j7 refill tips",
     "3. select \"Page kind\" = Blog post"
+   ]
+  },
+  "VS-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 wiy431z conflict page"
    ]
   },
   "CMS-1|desktop.sw": {
@@ -146,6 +163,23 @@
     "3. select \"Page kind\" = Chapisho la blogu"
    ]
   },
+  "VS-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 wjb1t3k conflict page"
+   ]
+  },
   "CMS-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -216,6 +250,23 @@
     "1. open /dashboard/marketing/website",
     "2. fill \"New page title\" = M52 6viffhd refill tips",
     "3. select \"Page kind\" = Blog yazısı"
+   ]
+  },
+  "VS-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 wjnp2d9 conflict page"
    ]
   },
   "CMS-1|mobile.en": {
@@ -290,6 +341,23 @@
     "3. select \"Page kind\" = Blog post"
    ]
   },
+  "VS-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 wjzikpe conflict page"
+   ]
+  },
   "CMS-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -362,6 +430,23 @@
     "3. select \"Page kind\" = Chapisho la blogu"
    ]
   },
+  "VS-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 wkb2b0r conflict page"
+   ]
+  },
   "CMS-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -432,6 +517,23 @@
     "1. open /dashboard/marketing/website",
     "2. fill \"New page title\" = M52 6xxhulq refill tips",
     "3. select \"Page kind\" = Blog yazısı"
+   ]
+  },
+  "VS-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 wkndv7t conflict page"
    ]
   }
  }

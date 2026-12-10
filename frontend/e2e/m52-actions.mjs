@@ -180,7 +180,7 @@ class Run {
     if (r.status() >= 300) throw new Error(`${method} ${this.x(url)} answered ${r.status()}: ${txt.slice(0, 160)}`);
     return j;
   }
-  L(s) { this.log.push(`${this.log.length + 1}. ${s}`); }
+  L(s) { s = String(s).replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g, "[private key redacted]"); this.log.push(`${this.log.length + 1}. ${s}`); }   // simulator keys are synthetic, but key-shaped text stays out of evidence
   rx(label) {
     const base = this.env.rxVariants(this.x(label), this.locale);
     if (this.flow.realm !== "portal" || this.locale === "en") return base;
@@ -1104,13 +1104,14 @@ flow("VS-1", "cms", "Visual editor: section with heading and text built and reor
 ]);
 flow("VS-2", "cms", "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} conflict page"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"],
-  // the second editor (another session of the page) saves first, straight through the API: the open editor still holds the older updated_at
-  ["api", "PATCH", "/api/v1/cms/pages/{k:pg}", { body: { title: "M52 {u} saved by the other editor" } }],
+  // a second person (m52_cmo, own login and session) saves first through the API: the open editor still holds the older updated_at
+  ["other", ["api", "PATCH", "/api/v1/cms/pages/{k:pg}", { body: { title: "M52 {u} written by the other editor" } }]],
   ["fill", "Page title", "M52 {u} stale editor title"],
   ["submit", "Save draft|Save", { expect: "PATCH /api/v1/cms/pages", allowStatus: [409] }], ["expectLast", "after you opened it"],
   ["expectApiText", "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again."],   // the editor shows the refusal in the user's language, not "Draft saved"
-  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "M52 {u} saved by the other editor", absent: "M52 {u} stale editor title" }],
-], { allow: ["^409 PATCH /api/v1/cms/pages/"] });
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "M52 {u} written by the other editor", absent: "M52 {u} stale editor title" }],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"updated_by\":\"m52_cmo\"" }],   // the newer save is the second person's
+], { allow: ["^409 PATCH /api/v1/cms/pages/"], setupAs: "cmo", setup: [] });
 flow("CMS-1", "cms", "Page draft saved, then published", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill guide"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"], ["fill", "Slug", "m52-{u}"], ["submit", "Save draft|Save", { expect: "(POST|PUT|PATCH) /api/v1/cms/pages" }], ["readback", { contains: "m52-{u}" }],
   ["clickIn", "div.pt-2.border-t", "Publish", { expect: "POST /api/v1/cms/pages/.*/(publish|approve)" }],   // only the editor's action bar: the page list above has buttons whose (untranslated) text says "published" and would be matched by "Publish"

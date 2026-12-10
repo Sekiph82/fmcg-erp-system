@@ -1,35 +1,35 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-09T21:20:24.418Z",
+ "updated": "2026-12-10T01:51:35.748Z",
  "cells": {
   "CMS-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 2912,
+   "ms": 3514,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 z5k7qi4 refill guide",
+    "2. fill \"New page title\" = M52 whptiaa refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-z5k7qi4",
+    "5. fill \"Slug\" = m52-whptiaa",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/42593de1-a192-4cc8-8db4-0c09a6873864?limit=200 contains \"m52-z5k7qi4\"",
+    "7. backend readback GET /api/v1/cms/pages/be36da86-f065-4896-9708-5b9dfacc4c05?limit=200 contains \"m52-whptiaa\"",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/cms/pages/42593de1-a192-4cc8-8db4-0c09a6873864 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
-    "10. public /site/m52povu/en/m52-z5k7qi4 -> 200, holds M52 z5k7qi4 refill guide"
+    "9. API GET /api/v1/cms/pages/be36da86-f065-4896-9708-5b9dfacc4c05 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-whptiaa -> 200, holds M52 whptiaa refill guide"
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/42593de1-a192-4cc8-8db4-0c09a6873864",
-    "200 POST /api/v1/cms/pages/42593de1-a192-4cc8-8db4-0c09a6873864/publish"
+    "200 PATCH /api/v1/cms/pages/be36da86-f065-4896-9708-5b9dfacc4c05",
+    "200 POST /api/v1/cms/pages/be36da86-f065-4896-9708-5b9dfacc4c05/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/42593de1-a192-4cc8-8db4-0c09a6873864?limit=200",
-    "contains": "m52-z5k7qi4",
+    "url": "/api/v1/cms/pages/be36da86-f065-4896-9708-5b9dfacc4c05?limit=200",
+    "contains": "m52-whptiaa",
     "bytes": 697
    },
    "shots": {
@@ -165,25 +165,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 2680,
+   "ms": 4196,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 ms86hau conflict page",
+    "2. fill \"New page title\" = M52 whmixbq conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. API PATCH /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e -> 200",
-    "6. fill \"Page title\" = M52 ms86hau stale editor title",
+    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88 -> 200",
+    "6. fill \"Page title\" = M52 whmixbq stale editor title",
     "7. click \"Save draft|Save\"",
     "8. last response has after you opened it",
     "9. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
-    "10. API GET /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e -> 200 contains \"M52 ms86hau saved by the other editor\" lacks \"M52 ms86hau stale editor title\""
+    "10. API GET /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88 -> 200 contains \"M52 whmixbq written by the other editor\" lacks \"M52 whmixbq stale editor title\"",
+    "11. API GET /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e"
+    "409 PATCH /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/188adfa2-cf78-44a6-b636-85349886ac7e"
+    "409 PATCH /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88"
    ],
    "tolerated": [],
    "readback": null,
@@ -198,29 +199,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 3354,
+   "ms": 3754,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 z9u79jq refill guide",
+    "2. fill \"New page title\" = M52 whr7nm9 refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-z9u79jq",
+    "5. fill \"Slug\" = m52-whr7nm9",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/7f9a4485-f58a-4d2a-94a7-250b6515fee7?limit=200 contains \"m52-z9u79jq\"",
+    "7. backend readback GET /api/v1/cms/pages/33ea4f7f-7012-43cf-884b-2f2ad80f85d7?limit=200 contains \"m52-whr7nm9\"",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/cms/pages/7f9a4485-f58a-4d2a-94a7-250b6515fee7 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
-    "10. public /site/m52povu/en/m52-z9u79jq -> 200, holds M52 z9u79jq refill guide"
+    "9. API GET /api/v1/cms/pages/33ea4f7f-7012-43cf-884b-2f2ad80f85d7 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-whr7nm9 -> 200, holds M52 whr7nm9 refill guide"
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/7f9a4485-f58a-4d2a-94a7-250b6515fee7",
-    "200 POST /api/v1/cms/pages/7f9a4485-f58a-4d2a-94a7-250b6515fee7/publish"
+    "200 PATCH /api/v1/cms/pages/33ea4f7f-7012-43cf-884b-2f2ad80f85d7",
+    "200 POST /api/v1/cms/pages/33ea4f7f-7012-43cf-884b-2f2ad80f85d7/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/7f9a4485-f58a-4d2a-94a7-250b6515fee7?limit=200",
-    "contains": "m52-z9u79jq",
+    "url": "/api/v1/cms/pages/33ea4f7f-7012-43cf-884b-2f2ad80f85d7?limit=200",
+    "contains": "m52-whr7nm9",
     "bytes": 697
    },
    "shots": {
@@ -356,25 +357,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 2831,
+   "ms": 2949,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 msinqi3 conflict page",
+    "2. fill \"New page title\" = M52 whovpxq conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. API PATCH /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71 -> 200",
-    "6. fill \"Page title\" = M52 msinqi3 stale editor title",
+    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af -> 200",
+    "6. fill \"Page title\" = M52 whovpxq stale editor title",
     "7. click \"Save draft|Save\"",
     "8. last response has after you opened it",
     "9. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
-    "10. API GET /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71 -> 200 contains \"M52 msinqi3 saved by the other editor\" lacks \"M52 msinqi3 stale editor title\""
+    "10. API GET /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af -> 200 contains \"M52 whovpxq written by the other editor\" lacks \"M52 whovpxq stale editor title\"",
+    "11. API GET /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71"
+    "409 PATCH /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/f5a83ff5-984d-4780-b362-1b8d1a9cef71"
+    "409 PATCH /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af"
    ],
    "tolerated": [],
    "readback": null,
@@ -389,29 +391,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 3188,
+   "ms": 4117,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 z8jpsfp refill guide",
+    "2. fill \"New page title\" = M52 wi11kod refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-z8jpsfp",
+    "5. fill \"Slug\" = m52-wi11kod",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/71e0c868-6d90-4518-9e73-7ca2f1443a63?limit=200 contains \"m52-z8jpsfp\"",
+    "7. backend readback GET /api/v1/cms/pages/76eb4900-8c18-4993-b5bf-dadad5896d15?limit=200 contains \"m52-wi11kod\"",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/cms/pages/71e0c868-6d90-4518-9e73-7ca2f1443a63 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
-    "10. public /site/m52povu/en/m52-z8jpsfp -> 200, holds M52 z8jpsfp refill guide"
+    "9. API GET /api/v1/cms/pages/76eb4900-8c18-4993-b5bf-dadad5896d15 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-wi11kod -> 200, holds M52 wi11kod refill guide"
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/71e0c868-6d90-4518-9e73-7ca2f1443a63",
-    "200 POST /api/v1/cms/pages/71e0c868-6d90-4518-9e73-7ca2f1443a63/publish"
+    "200 PATCH /api/v1/cms/pages/76eb4900-8c18-4993-b5bf-dadad5896d15",
+    "200 POST /api/v1/cms/pages/76eb4900-8c18-4993-b5bf-dadad5896d15/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/71e0c868-6d90-4518-9e73-7ca2f1443a63?limit=200",
-    "contains": "m52-z8jpsfp",
+    "url": "/api/v1/cms/pages/76eb4900-8c18-4993-b5bf-dadad5896d15?limit=200",
+    "contains": "m52-wi11kod",
     "bytes": 697
    },
    "shots": {
@@ -547,25 +549,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 2834,
+   "ms": 4567,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 mst6b97 conflict page",
+    "2. fill \"New page title\" = M52 whxg08z conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. API PATCH /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a -> 200",
-    "6. fill \"Page title\" = M52 mst6b97 stale editor title",
+    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6 -> 200",
+    "6. fill \"Page title\" = M52 whxg08z stale editor title",
     "7. click \"Save draft|Save\"",
     "8. last response has after you opened it",
     "9. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
-    "10. API GET /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a -> 200 contains \"M52 mst6b97 saved by the other editor\" lacks \"M52 mst6b97 stale editor title\""
+    "10. API GET /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6 -> 200 contains \"M52 whxg08z written by the other editor\" lacks \"M52 whxg08z stale editor title\"",
+    "11. API GET /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a"
+    "409 PATCH /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/7786cf06-d606-4e29-a114-9f36e0e9286a"
+    "409 PATCH /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6"
    ],
    "tolerated": [],
    "readback": null,
@@ -580,29 +583,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 3113,
+   "ms": 3869,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 zbcta8n refill guide",
+    "2. fill \"New page title\" = M52 wi2cswr refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-zbcta8n",
+    "5. fill \"Slug\" = m52-wi2cswr",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/4c2f44f0-e54d-4365-9c8e-335c1f0da397?limit=200 contains \"m52-zbcta8n\"",
+    "7. backend readback GET /api/v1/cms/pages/0b903363-952d-43b5-a500-2ef056e52478?limit=200 contains \"m52-wi2cswr\"",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/cms/pages/4c2f44f0-e54d-4365-9c8e-335c1f0da397 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
-    "10. public /site/m52povu/en/m52-zbcta8n -> 200, holds M52 zbcta8n refill guide"
+    "9. API GET /api/v1/cms/pages/0b903363-952d-43b5-a500-2ef056e52478 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-wi2cswr -> 200, holds M52 wi2cswr refill guide"
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/4c2f44f0-e54d-4365-9c8e-335c1f0da397",
-    "200 POST /api/v1/cms/pages/4c2f44f0-e54d-4365-9c8e-335c1f0da397/publish"
+    "200 PATCH /api/v1/cms/pages/0b903363-952d-43b5-a500-2ef056e52478",
+    "200 POST /api/v1/cms/pages/0b903363-952d-43b5-a500-2ef056e52478/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/4c2f44f0-e54d-4365-9c8e-335c1f0da397?limit=200",
-    "contains": "m52-zbcta8n",
+    "url": "/api/v1/cms/pages/0b903363-952d-43b5-a500-2ef056e52478?limit=200",
+    "contains": "m52-wi2cswr",
     "bytes": 697
    },
    "shots": {
@@ -738,25 +741,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 2653,
+   "ms": 3186,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 mt36ms1 conflict page",
+    "2. fill \"New page title\" = M52 whzu11f conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. API PATCH /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48 -> 200",
-    "6. fill \"Page title\" = M52 mt36ms1 stale editor title",
+    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be -> 200",
+    "6. fill \"Page title\" = M52 whzu11f stale editor title",
     "7. click \"Save draft|Save\"",
     "8. last response has after you opened it",
     "9. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
-    "10. API GET /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48 -> 200 contains \"M52 mt36ms1 saved by the other editor\" lacks \"M52 mt36ms1 stale editor title\""
+    "10. API GET /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be -> 200 contains \"M52 whzu11f written by the other editor\" lacks \"M52 whzu11f stale editor title\"",
+    "11. API GET /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48"
+    "409 PATCH /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/223b4051-5576-41e7-9f45-b85a6941cf48"
+    "409 PATCH /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be"
    ],
    "tolerated": [],
    "readback": null,
@@ -771,29 +775,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 3481,
+   "ms": 4542,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 zcwc9j4 refill guide",
+    "2. fill \"New page title\" = M52 wicd9yt refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-zcwc9j4",
+    "5. fill \"Slug\" = m52-wicd9yt",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/f3ac43d1-fea8-49d7-a9a2-c2ec38f0e394?limit=200 contains \"m52-zcwc9j4\"",
+    "7. backend readback GET /api/v1/cms/pages/1641c816-8d35-4c3c-95ae-aaaf3cd7daea?limit=200 contains \"m52-wicd9yt\"",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/cms/pages/f3ac43d1-fea8-49d7-a9a2-c2ec38f0e394 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
-    "10. public /site/m52povu/en/m52-zcwc9j4 -> 200, holds M52 zcwc9j4 refill guide"
+    "9. API GET /api/v1/cms/pages/1641c816-8d35-4c3c-95ae-aaaf3cd7daea -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-wicd9yt -> 200, holds M52 wicd9yt refill guide"
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/f3ac43d1-fea8-49d7-a9a2-c2ec38f0e394",
-    "200 POST /api/v1/cms/pages/f3ac43d1-fea8-49d7-a9a2-c2ec38f0e394/publish"
+    "200 PATCH /api/v1/cms/pages/1641c816-8d35-4c3c-95ae-aaaf3cd7daea",
+    "200 POST /api/v1/cms/pages/1641c816-8d35-4c3c-95ae-aaaf3cd7daea/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/f3ac43d1-fea8-49d7-a9a2-c2ec38f0e394?limit=200",
-    "contains": "m52-zcwc9j4",
+    "url": "/api/v1/cms/pages/1641c816-8d35-4c3c-95ae-aaaf3cd7daea?limit=200",
+    "contains": "m52-wicd9yt",
     "bytes": 697
    },
    "shots": {
@@ -929,25 +933,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 3111,
+   "ms": 4841,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 mtd7kpq conflict page",
+    "2. fill \"New page title\" = M52 wi8k9ea conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. API PATCH /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2 -> 200",
-    "6. fill \"Page title\" = M52 mtd7kpq stale editor title",
+    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993 -> 200",
+    "6. fill \"Page title\" = M52 wi8k9ea stale editor title",
     "7. click \"Save draft|Save\"",
     "8. last response has after you opened it",
     "9. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
-    "10. API GET /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2 -> 200 contains \"M52 mtd7kpq saved by the other editor\" lacks \"M52 mtd7kpq stale editor title\""
+    "10. API GET /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993 -> 200 contains \"M52 wi8k9ea written by the other editor\" lacks \"M52 wi8k9ea stale editor title\"",
+    "11. API GET /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2"
+    "409 PATCH /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/dc24f742-5228-44b4-aaa6-3ea7e88e7bf2"
+    "409 PATCH /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993"
    ],
    "tolerated": [],
    "readback": null,
@@ -962,29 +967,29 @@
    "reason": "",
    "persona": "owner",
    "flow": "Page draft saved, then published",
-   "ms": 3267,
+   "ms": 3528,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 zeeolox refill guide",
+    "2. fill \"New page title\" = M52 wiec1r1 refill guide",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. fill \"Slug\" = m52-zeeolox",
+    "5. fill \"Slug\" = m52-wiec1r1",
     "6. click \"Save draft|Save\"",
-    "7. backend readback GET /api/v1/cms/pages/145551da-d16e-448d-8e9d-9e70a00c0a84?limit=200 contains \"m52-zeeolox\"",
+    "7. backend readback GET /api/v1/cms/pages/0868c53d-4693-459a-9034-e2c83c971797?limit=200 contains \"m52-wiec1r1\"",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/cms/pages/145551da-d16e-448d-8e9d-9e70a00c0a84 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
-    "10. public /site/m52povu/en/m52-zeeolox -> 200, holds M52 zeeolox refill guide"
+    "9. API GET /api/v1/cms/pages/0868c53d-4693-459a-9034-e2c83c971797 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-wiec1r1 -> 200, holds M52 wiec1r1 refill guide"
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "200 PATCH /api/v1/cms/pages/145551da-d16e-448d-8e9d-9e70a00c0a84",
-    "200 POST /api/v1/cms/pages/145551da-d16e-448d-8e9d-9e70a00c0a84/publish"
+    "200 PATCH /api/v1/cms/pages/0868c53d-4693-459a-9034-e2c83c971797",
+    "200 POST /api/v1/cms/pages/0868c53d-4693-459a-9034-e2c83c971797/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/cms/pages/145551da-d16e-448d-8e9d-9e70a00c0a84?limit=200",
-    "contains": "m52-zeeolox",
+    "url": "/api/v1/cms/pages/0868c53d-4693-459a-9034-e2c83c971797?limit=200",
+    "contains": "m52-wiec1r1",
     "bytes": 697
    },
    "shots": {
@@ -1120,25 +1125,26 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 2807,
+   "ms": 4057,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 mtnwu2r conflict page",
+    "2. fill \"New page title\" = M52 wib4q5b conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. API PATCH /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5 -> 200",
-    "6. fill \"Page title\" = M52 mtnwu2r stale editor title",
+    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1 -> 200",
+    "6. fill \"Page title\" = M52 wib4q5b stale editor title",
     "7. click \"Save draft|Save\"",
     "8. last response has after you opened it",
     "9. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
-    "10. API GET /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5 -> 200 contains \"M52 mtnwu2r saved by the other editor\" lacks \"M52 mtnwu2r stale editor title\""
+    "10. API GET /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1 -> 200 contains \"M52 wib4q5b written by the other editor\" lacks \"M52 wib4q5b stale editor title\"",
+    "11. API GET /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5"
+    "409 PATCH /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/07c650cd-13e4-4f59-82fa-fc50fb15f5c5"
+    "409 PATCH /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1"
    ],
    "tolerated": [],
    "readback": null,

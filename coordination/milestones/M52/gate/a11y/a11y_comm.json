@@ -1,6 +1,6 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-12-07T11:36:25.812Z",
+ "updated": "2026-12-10T01:53:20.259Z",
  "cells": {
   "COM-2|desktop.en": {
    "status": "PASS",
@@ -17,8 +17,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 3citydi meeting",
-    "4. fill \"Date & Time *\" = 2682-03-04T10:00"
+    "3. fill \"Title *\" = M52 wiq4all meeting",
+    "4. fill \"Date & Time *\" = 2026-12-30T10:57"
    ]
   },
   "COM-3|desktop.en": {
@@ -140,8 +140,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 3j88t55 meeting",
-    "4. fill \"Date & Time *\" = 2397-03-04T10:00"
+    "3. fill \"Title *\" = M52 wj2mueu meeting",
+    "4. fill \"Date & Time *\" = 2026-12-27T10:54"
    ]
   },
   "COM-3|desktop.sw": {
@@ -263,8 +263,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 3r6w6ni meeting",
-    "4. fill \"Date & Time *\" = 2370-03-04T10:00"
+    "3. fill \"Title *\" = M52 wjf52y9 meeting",
+    "4. fill \"Date & Time *\" = 2026-12-14T10:21"
    ]
   },
   "COM-3|desktop.tr": {
@@ -386,8 +386,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 3eqor9q meeting",
-    "4. fill \"Date & Time *\" = 2274-03-04T10:00"
+    "3. fill \"Title *\" = M52 wjrrehx meeting",
+    "4. fill \"Date & Time *\" = 2027-01-11T10:09"
    ]
   },
   "COM-3|mobile.en": {
@@ -509,8 +509,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 3m38u98 meeting",
-    "4. fill \"Date & Time *\" = 2688-03-04T10:00"
+    "3. fill \"Title *\" = M52 wk3e2cz meeting",
+    "4. fill \"Date & Time *\" = 2026-12-16T10:23"
    ]
   },
   "COM-3|mobile.sw": {
@@ -632,8 +632,8 @@
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 3u0my55 meeting",
-    "4. fill \"Date & Time *\" = 2669-03-04T10:00"
+    "3. fill \"Title *\" = M52 wkezd4p meeting",
+    "4. fill \"Date & Time *\" = 2027-01-15T10:13"
    ]
   },
   "COM-3|mobile.tr": {

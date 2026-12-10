@@ -1,0 +1,19 @@
+{"a11y":"COM-2|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-5|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-5|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-5|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-5|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-5|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-5|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":348,"BLOCKED":30}

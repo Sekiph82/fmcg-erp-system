@@ -1,6 +1,6 @@
 {
  "mode": "a11y",
- "at": "2026-12-07T11:36:42.017Z",
+ "at": "2026-12-10T01:53:20.264Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 336,
+  "PASS": 348,
   "BLOCKED": 30
  },
  "flows_scripted": [
@@ -49,6 +49,7 @@
   "DI-2",
   "DI-3",
   "DI-4",
+  "DI-5",
   "AI-1",
   "AI-1p",
   "AI-2",
@@ -70,6 +71,7 @@
   "FI-2c@cfo",
   "FI-3",
   "VS-1",
+  "VS-2",
   "CMS-1",
   "CMS-2",
   "BL-1",
@@ -199,12 +201,12 @@
  "delegated_results": {
   "ads": {
    "desktop.en": {
-    "PASS": 378,
+    "PASS": 414,
     "FAIL": 4,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 376,
+    "PASS": 412,
     "FAIL": 6,
     "BLOCKED": 0
    },
