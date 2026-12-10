@@ -1,0 +1,23 @@
+async def reconcile_stock(db: AsyncSession) -> dict:
+    """On-hand per warehouse/item/lot against the movement ledger (receipts in, issues out). Differences are reported,
+    never corrected here: a correction is a counted adjustment document."""
+    from app.models.inventory import Stock, StockMovement
+    inc = {(r[0], r[1], r[2], r[3]): r[4] for r in (await db.execute(
+        select(StockMovement.destination_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id,
+               func.sum(StockMovement.quantity)).where(StockMovement.destination_warehouse_id.is_not(None))
+        .group_by(StockMovement.destination_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id))).all()}
+    out = {(r[0], r[1], r[2], r[3]): r[4] for r in (await db.execute(
+        select(StockMovement.source_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id,
+               func.sum(StockMovement.quantity)).where(StockMovement.source_warehouse_id.is_not(None))
+        .group_by(StockMovement.source_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id))).all()}
+    diffs, n = [], 0
+    for s in (await db.execute(select(Stock))).scalars():
+        n += 1
+        k = (s.warehouse_id, s.product_id, s.material_id, s.lot_id)
+        ledger = (inc.get(k) or Decimal(0)) - (out.get(k) or Decimal(0))
+        if Decimal(s.quantity_on_hand) != ledger:
+            diffs.append({"stock_id": str(s.id), "on_hand": str(s.quantity_on_hand), "ledger": str(ledger),
+                          "difference": str(Decimal(s.quantity_on_hand) - ledger)})
+    return {"stock_rows": n, "differences": diffs[:200], "difference_count": len(diffs), "balanced": not diffs}
+
+

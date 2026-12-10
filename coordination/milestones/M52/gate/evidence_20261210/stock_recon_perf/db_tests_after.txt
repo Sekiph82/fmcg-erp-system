@@ -1,0 +1,8 @@
+[1/6] PASS             test_m45_s01_t011_data_sync.py: 4 passed, 76 warnings in 38.01s
+[2/6] PASS             test_m50_s01_t009_common_data_sync.py: 11 passed, 2 warnings in 15.92s
+[3/6] PASS             test_m50_s01_t010_parquet_ocr.py: 7 passed, 1 warning in 15.14s
+[4/6] PASS             test_m50_s01_t013_review_fixes.py: 18 passed, 12 warnings in 16.70s
+[5/6] PASS             test_m52_s01_t003_job_claims.py: 6 passed, 1 warning in 9.78s
+[6/6] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 41.04s
+TOTAL files=6 PASS=6
+report: coordination\milestones\M52\gate\evidence_20261210\stock_recon_perf\db_run\db_results_20261210_093717.md

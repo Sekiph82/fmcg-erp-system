@@ -1,0 +1,130 @@
+{
+  "sha": "0e08511e7775edccfb3adc1db7e5a32154fd0eaf",
+  "template": "m62_tmpl",
+  "s3_service": "",
+  "totals": {
+    "PASS": 6
+  },
+  "results": [
+    {
+      "file": "test_m45_s01_t011_data_sync.py",
+      "flags": [
+        "M45_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_47607c022e6a0e3a1dfe",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "4 passed, 76 warnings in 38.01s",
+      "counts": {
+        "passed": 4
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m50_s01_t009_common_data_sync.py",
+      "flags": [
+        "M50_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c5f4cc0058eaec527657",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "11 passed, 2 warnings in 15.92s",
+      "counts": {
+        "passed": 11
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m50_s01_t010_parquet_ocr.py",
+      "flags": [
+        "M50_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_c4cc91e9f767144e5453",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "7 passed, 1 warning in 15.14s",
+      "counts": {
+        "passed": 7
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m50_s01_t013_review_fixes.py",
+      "flags": [
+        "M50_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_48031b806abf9ae2e0f7",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "18 passed, 12 warnings in 16.70s",
+      "counts": {
+        "passed": 18
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t003_job_claims.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_bb9936fc7940f9bf10d1",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "6 passed, 1 warning in 9.78s",
+      "counts": {
+        "passed": 6
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m52_s01_t006_authz_db.py",
+      "flags": [
+        "M52_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_063f6c1a6e7d29f9b23b",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "9 passed, 86 warnings in 41.04s",
+      "counts": {
+        "passed": 9
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

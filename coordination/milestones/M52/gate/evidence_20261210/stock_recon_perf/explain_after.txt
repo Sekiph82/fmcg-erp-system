@@ -1,0 +1,92 @@
+                                                                                                                                                                                                                                                QUERY PLAN                                                                                                                                                                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=172860.17..172860.67 rows=200 width=69) (actual time=5195.968..5196.185 rows=200 loops=1)
+   Buffers: shared hit=20684 read=6756, temp read=12592 written=12137
+   ->  Sort  (cost=172860.17..173047.67 rows=75000 width=69) (actual time=5052.410..5052.609 rows=200 loops=1)
+         Sort Key: b.id
+         Sort Method: top-N heapsort  Memory: 48kB
+         Buffers: shared hit=20684 read=6756, temp read=12592 written=12137
+         ->  Subquery Scan on b  (cost=158851.69..169618.72 rows=75000 width=69) (actual time=4961.601..5047.251 rows=22700 loops=1)
+               Filter: b.diff
+               Rows Removed by Filter: 127300
+               Buffers: shared hit=20684 read=6756, temp read=12592 written=12137
+               ->  WindowAgg  (cost=158851.69..168118.72 rows=150000 width=70) (actual time=4960.740..5036.559 rows=150000 loops=1)
+                     Buffers: shared hit=20684 read=6756, temp read=12592 written=12137
+                     ->  Merge Left Join  (cost=158851.69..163993.72 rows=150000 width=85) (actual time=4181.399..4815.565 rows=150000 loops=1)
+                           Merge Cond: ((s.warehouse_id = o.wh) AND (COALESCE(s.product_id, '00000000-0000-0000-0000-000000000000'::uuid) = (COALESCE(o.p, '00000000-0000-0000-0000-000000000000'::uuid))) AND (COALESCE(s.material_id, '00000000-0000-0000-0000-000000000000'::uuid) = (COALESCE(o.m, '00000000-0000-0000-0000-000000000000'::uuid))) AND (COALESCE(s.lot_id, '00000000-0000-0000-0000-000000000000'::uuid) = (COALESCE(o.l, '00000000-0000-0000-0000-000000000000'::uuid))))
+                           Buffers: shared hit=20684 read=6756, temp read=11351 written=11385
+                           ->  Merge Left Join  (cost=91440.73..94199.24 rows=150000 width=117) (actual time=2275.687..2663.812 rows=150000 loops=1)
+                                 Merge Cond: ((s.warehouse_id = i.wh) AND ((COALESCE(s.product_id, '00000000-0000-0000-0000-000000000000'::uuid)) = (COALESCE(i.p, '00000000-0000-0000-0000-000000000000'::uuid))) AND ((COALESCE(s.material_id, '00000000-0000-0000-0000-000000000000'::uuid)) = (COALESCE(i.m, '00000000-0000-0000-0000-000000000000'::uuid))) AND ((COALESCE(s.lot_id, '00000000-0000-0000-0000-000000000000'::uuid)) = (COALESCE(i.l, '00000000-0000-0000-0000-000000000000'::uuid))))
+                                 Buffers: shared hit=11625 read=3426, temp read=6807 written=6827
+                                 ->  Sort  (cost=24236.45..24611.45 rows=150000 width=85) (actual time=825.827..949.064 rows=150000 loops=1)
+                                       Sort Key: s.warehouse_id, (COALESCE(s.product_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(s.material_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(s.lot_id, '00000000-0000-0000-0000-000000000000'::uuid))
+                                       Sort Method: external merge  Disk: 18120kB
+                                       Buffers: shared hit=2662, temp read=2265 written=2271
+                                       ->  Seq Scan on stocks s  (cost=0.00..4162.00 rows=150000 width=85) (actual time=0.051..49.661 rows=150000 loops=1)
+                                             Buffers: shared hit=2662
+                                 ->  Materialize  (cost=67204.28..67498.76 rows=58897 width=96) (actual time=1449.726..1536.583 rows=154000 loops=1)
+                                       Buffers: shared hit=8963 read=3426, temp read=4542 written=4556
+                                       ->  Sort  (cost=67204.28..67351.52 rows=58897 width=96) (actual time=1449.718..1502.131 rows=154000 loops=1)
+                                             Sort Key: i.wh, (COALESCE(i.p, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(i.m, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(i.l, '00000000-0000-0000-0000-000000000000'::uuid))
+                                             Sort Method: external merge  Disk: 14968kB
+                                             Buffers: shared hit=8963 read=3426, temp read=4542 written=4556
+                                             ->  Subquery Scan on i  (cost=39340.27..59517.40 rows=58897 width=96) (actual time=425.355..896.905 rows=154000 loops=1)
+                                                   Buffers: shared hit=8963 read=3426, temp read=2671 written=2680
+                                                   ->  Finalize GroupAggregate  (cost=39340.27..58928.43 rows=58897 width=96) (actual time=425.350..872.786 rows=154000 loops=1)
+                                                         Group Key: stock_movements.destination_warehouse_id, stock_movements.product_id, stock_movements.material_id, stock_movements.lot_id
+                                                         Buffers: shared hit=8963 read=3426, temp read=2671 written=2680
+                                                         ->  Gather Merge  (cost=39340.27..56425.30 rows=117794 width=96) (actual time=425.321..655.434 rows=160338 loops=1)
+                                                               Workers Planned: 2
+                                                               Workers Launched: 2
+                                                               Buffers: shared hit=8963 read=3426, temp read=2671 written=2680
+                                                               ->  Partial GroupAggregate  (cost=38340.25..41828.93 rows=58897 width=96) (actual time=336.978..468.394 rows=53446 loops=3)
+                                                                     Group Key: stock_movements.destination_warehouse_id, stock_movements.product_id, stock_movements.material_id, stock_movements.lot_id
+                                                                     Buffers: shared hit=8963 read=3426, temp read=2671 written=2680
+                                                                     ->  Sort  (cost=38340.25..38798.99 rows=183498 width=69) (actual time=336.891..385.159 rows=150000 loops=3)
+                                                                           Sort Key: stock_movements.destination_warehouse_id, stock_movements.product_id, stock_movements.material_id, stock_movements.lot_id
+                                                                           Sort Method: external merge  Disk: 8328kB
+                                                                           Buffers: shared hit=8963 read=3426, temp read=2671 written=2680
+                                                                           Worker 0:  Sort Method: external merge  Disk: 6464kB
+                                                                           Worker 1:  Sort Method: external merge  Disk: 6576kB
+                                                                           ->  Parallel Seq Scan on stock_movements  (cost=0.00..14769.06 rows=183498 width=69) (actual time=17.656..89.368 rows=150000 loops=3)
+                                                                                 Filter: (destination_warehouse_id IS NOT NULL)
+                                                                                 Rows Removed by Filter: 50000
+                                                                                 Buffers: shared hit=8889 read=3426
+                           ->  Materialize  (cost=67410.96..67705.45 rows=58897 width=96) (actual time=1905.572..1993.655 rows=154000 loops=1)
+                                 Buffers: shared hit=9059 read=3330, temp read=4544 written=4558
+                                 ->  Sort  (cost=67410.96..67558.20 rows=58897 width=96) (actual time=1905.565..1959.848 rows=154000 loops=1)
+                                       Sort Key: o.wh, (COALESCE(o.p, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(o.m, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(o.l, '00000000-0000-0000-0000-000000000000'::uuid))
+                                       Sort Method: external merge  Disk: 14968kB
+                                       Buffers: shared hit=9059 read=3330, temp read=4544 written=4558
+                                       ->  Subquery Scan on o  (cost=39526.34..59724.08 rows=58897 width=96) (actual time=495.817..1020.887 rows=154000 loops=1)
+                                             Buffers: shared hit=9059 read=3330, temp read=2673 written=2682
+                                             ->  Finalize GroupAggregate  (cost=39526.34..59135.11 rows=58897 width=96) (actual time=495.812..993.259 rows=154000 loops=1)
+                                                   Group Key: stock_movements_1.source_warehouse_id, stock_movements_1.product_id, stock_movements_1.material_id, stock_movements_1.lot_id
+                                                   Buffers: shared hit=9059 read=3330, temp read=2673 written=2682
+                                                   ->  Gather Merge  (cost=39526.34..56631.99 rows=117794 width=96) (actual time=495.794..758.951 rows=159898 loops=1)
+                                                         Workers Planned: 2
+                                                         Workers Launched: 2
+                                                         Buffers: shared hit=9059 read=3330, temp read=2673 written=2682
+                                                         ->  Partial GroupAggregate  (cost=38526.32..42035.61 rows=58897 width=96) (actual time=423.440..567.245 rows=53299 loops=3)
+                                                               Group Key: stock_movements_1.source_warehouse_id, stock_movements_1.product_id, stock_movements_1.material_id, stock_movements_1.lot_id
+                                                               Buffers: shared hit=9059 read=3330, temp read=2673 written=2682
+                                                               ->  Sort  (cost=38526.32..38988.50 rows=184872 width=69) (actual time=423.366..475.980 rows=150000 loops=3)
+                                                                     Sort Key: stock_movements_1.source_warehouse_id, stock_movements_1.product_id, stock_movements_1.material_id, stock_movements_1.lot_id
+                                                                     Sort Method: external merge  Disk: 8528kB
+                                                                     Buffers: shared hit=9059 read=3330, temp read=2673 written=2682
+                                                                     Worker 0:  Sort Method: external merge  Disk: 6440kB
+                                                                     Worker 1:  Sort Method: external merge  Disk: 6416kB
+                                                                     ->  Parallel Seq Scan on stock_movements stock_movements_1  (cost=0.00..14769.06 rows=184872 width=69) (actual time=31.209..80.897 rows=150000 loops=3)
+                                                                           Filter: (source_warehouse_id IS NOT NULL)
+                                                                           Rows Removed by Filter: 50000
+                                                                           Buffers: shared hit=8985 read=3330
+ Planning:
+   Buffers: shared hit=475 read=11
+ Planning Time: 42.253 ms
+ JIT:
+   Functions: 104
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 31.628 ms, Inlining 0.000 ms, Optimization 12.617 ms, Emission 241.844 ms, Total 286.089 ms
+ Execution Time: 5317.204 ms
+(88 rows)
+

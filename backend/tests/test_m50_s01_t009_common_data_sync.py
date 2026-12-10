@@ -456,3 +456,108 @@ async def test_stock_and_invoices_read_only_export_and_reconciliation():
             await api.reconcile_invoices(db, sales_only)
         assert e.value.status_code == 403
         await db.rollback()
+
+
+async def _legacy_reconcile_stock(db):
+    """The pre-R23-16 implementation (every Stock row compared in Python), kept as the reference; returns every difference."""
+    from sqlalchemy import select
+    from app.models.inventory import Stock, StockMovement
+    from sqlalchemy import func
+    inc = {(r[0], r[1], r[2], r[3]): r[4] for r in (await db.execute(
+        select(StockMovement.destination_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id,
+               func.sum(StockMovement.quantity)).where(StockMovement.destination_warehouse_id.is_not(None))
+        .group_by(StockMovement.destination_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id))).all()}
+    out = {(r[0], r[1], r[2], r[3]): r[4] for r in (await db.execute(
+        select(StockMovement.source_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id,
+               func.sum(StockMovement.quantity)).where(StockMovement.source_warehouse_id.is_not(None))
+        .group_by(StockMovement.source_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id))).all()}
+    diffs, n = [], 0
+    for s in (await db.execute(select(Stock))).scalars():
+        n += 1
+        ledger = (inc.get((s.warehouse_id, s.product_id, s.material_id, s.lot_id)) or Decimal(0)) - \
+                 (out.get((s.warehouse_id, s.product_id, s.material_id, s.lot_id)) or Decimal(0))
+        if Decimal(s.quantity_on_hand) != ledger:
+            diffs.append({"stock_id": str(s.id), "on_hand": str(s.quantity_on_hand), "ledger": str(ledger),
+                          "difference": str(Decimal(s.quantity_on_hand) - ledger)})
+    return n, diffs
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r23_16_reconcile_stock_numbers_equal_the_legacy_python_comparison():
+    """R23-16: the SQL-side reconciliation returns the same numbers, strings and counts as the old row-by-row comparison, for
+    NULL lot / lot / material keys, receipts only, issues only, transfers, duplicate stock rows and ledger keys with no stock."""
+    from datetime import date
+    from app.models.inventory import Lot, MovementType, Stock, StockMovement, StockType
+    from app.models.master import Material, MaterialType, Product, ProductCategory, UnitOfMeasure, Warehouse, WarehouseType
+    from app.services import m50_sync
+    s = uuid.uuid4().hex[:6].upper()
+    async with _S() as db:
+        w1 = Warehouse(code=f"POVU-W1-{s}", name="POVU W1", warehouse_type=WarehouseType.FINISHED_GOODS)
+        w2 = Warehouse(code=f"POVU-W2-{s}", name="POVU W2", warehouse_type=WarehouseType.FINISHED_GOODS)
+        p1 = Product(sku=f"POVU-RC1-{s}", name="POVU RC1", category=ProductCategory.HOUSEHOLD, uom=UnitOfMeasure.PCS)
+        p2 = Product(sku=f"POVU-RC2-{s}", name="POVU RC2", category=ProductCategory.HOUSEHOLD, uom=UnitOfMeasure.PCS)
+        m1 = Material(code=f"POVU-RM1-{s}", name="POVU RM1", material_type=MaterialType.RAW, uom=UnitOfMeasure.KG)
+        lot = Lot(lot_number=f"POVU-LOT-{s}")
+        db.add_all([w1, w2, p1, p2, m1, lot])
+        await db.flush()
+
+        def stock(wh, qty, p=None, m=None, lt=None):
+            db.add(Stock(stock_type=StockType.MATERIAL if m else StockType.PRODUCT, warehouse_id=wh.id, product_id=p.id if p else None,
+                         material_id=m.id if m else None, lot_id=lt.id if lt else None, quantity_on_hand=Decimal(qty),
+                         quantity_reserved=0, quantity_available=Decimal(qty)))
+
+        def mv(kind, qty, src=None, dst=None, p=None, m=None, lt=None):
+            db.add(StockMovement(reference_number=f"POVU-MV-{s}", movement_type=kind, stock_type=StockType.MATERIAL if m else StockType.PRODUCT,
+                                 movement_date=date.today(), product_id=p.id if p else None, material_id=m.id if m else None,
+                                 lot_id=lt.id if lt else None, source_warehouse_id=src.id if src else None,
+                                 destination_warehouse_id=dst.id if dst else None, quantity=Decimal(qty)))
+        stock(w1, "15.000", p=p1); mv(MovementType.RECEIPT, "20.000", dst=w1, p=p1); mv(MovementType.ISSUE, "5.000", src=w1, p=p1)   # balanced
+        stock(w1, "9.500", p=p1, lt=lot); mv(MovementType.RECEIPT, "9.500", dst=w1, p=p1, lt=lot)                                   # balanced, lot
+        stock(w1, "7.000", p=p1, lt=lot)                                                                                              # duplicate key, same ledger -> differs
+        stock(w2, "4.000", p=p2); mv(MovementType.RECEIPT, "3.000", dst=w2, p=p2)                                                    # on hand above ledger
+        stock(w2, "1.250", p=p2, lt=lot); mv(MovementType.ISSUE, "2.000", src=w2, p=p2, lt=lot)                                       # issues only -> negative ledger
+        stock(w1, "40.000", m=m1)                                                                                                     # no ledger at all
+        stock(w2, "6.000", m=m1); mv(MovementType.TRANSFER, "6.000", src=w1, dst=w2, m=m1)                                            # transfer in w2 balanced
+        mv(MovementType.RECEIPT, "99.000", dst=w2, p=p1)                                                                              # ledger key without a stock row
+        await db.flush()
+        old_n, old = await _legacy_reconcile_stock(db)
+        new = await m50_sync.reconcile_stock(db)
+        assert old_n >= 7 and 3 <= len(old) < 200                                # the scenario really has differences, below the cap
+        assert new["stock_rows"] == old_n and new["difference_count"] == len(old) and new["balanced"] is False
+        key = lambda d: d["stock_id"]
+        assert sorted(new["differences"], key=key) == sorted(old, key=key)       # identical ids, on_hand, ledger and difference strings
+        assert [d["stock_id"] for d in new["differences"]] == sorted(d["stock_id"] for d in new["differences"])
+        # a stock table with no differences: counts and the balanced flag
+        for d in old:
+            st = await db.get(Stock, uuid.UUID(d["stock_id"]))
+            st.quantity_on_hand = st.quantity_on_hand - Decimal(d["difference"])
+        await db.flush()
+        old_n, old = await _legacy_reconcile_stock(db)
+        new = await m50_sync.reconcile_stock(db)
+        assert old == [] and new == {"stock_rows": old_n, "differences": [], "difference_count": 0, "balanced": True}
+        await db.rollback()
+
+
+@DB
+@pytest.mark.asyncio
+async def test_r23_16_reconcile_stock_caps_the_list_at_200_but_counts_all():
+    from decimal import Decimal as D
+    from app.models.inventory import Stock, StockType
+    from app.models.master import Product, ProductCategory, UnitOfMeasure, Warehouse, WarehouseType
+    from app.services import m50_sync
+    s = uuid.uuid4().hex[:6].upper()
+    async with _S() as db:
+        wh = Warehouse(code=f"POVU-WC-{s}", name="POVU WC", warehouse_type=WarehouseType.FINISHED_GOODS)
+        prods = [Product(sku=f"POVU-CAP{i}-{s}", name=f"POVU CAP {i}", category=ProductCategory.OTHER, uom=UnitOfMeasure.PCS) for i in range(230)]
+        db.add_all([wh, *prods])
+        await db.flush()
+        db.add_all([Stock(stock_type=StockType.PRODUCT, warehouse_id=wh.id, product_id=p.id, quantity_on_hand=D("3.000"), quantity_reserved=0,
+                          quantity_available=D("3.000")) for p in prods])
+        await db.flush()
+        old_n, old = await _legacy_reconcile_stock(db)
+        new = await m50_sync.reconcile_stock(db)
+        assert new["stock_rows"] == old_n and new["difference_count"] == len(old) >= 230 and len(new["differences"]) == 200 and not new["balanced"]
+        by_id = {d["stock_id"]: d for d in old}
+        assert all(by_id[d["stock_id"]] == d for d in new["differences"])
+        await db.rollback()

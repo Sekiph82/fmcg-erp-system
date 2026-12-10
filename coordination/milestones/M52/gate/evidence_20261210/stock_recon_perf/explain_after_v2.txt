@@ -1,0 +1,60 @@
+                                                                                                                                                                                 QUERY PLAN                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=138150.90..138151.40 rows=200 width=69) (actual time=1933.293..1933.443 rows=200 loops=1)
+   Buffers: shared hit=22224 read=5142, temp read=12576 written=12171
+   ->  Sort  (cost=138150.90..138338.40 rows=75000 width=69) (actual time=1899.020..1899.152 rows=200 loops=1)
+         Sort Key: b.id
+         Sort Method: top-N heapsort  Memory: 49kB
+         Buffers: shared hit=22224 read=5142, temp read=12576 written=12171
+         ->  Subquery Scan on b  (cost=119274.45..134909.45 rows=75000 width=69) (actual time=1833.262..1893.475 rows=22700 loops=1)
+               Filter: b.diff
+               Rows Removed by Filter: 127300
+               Buffers: shared hit=22224 read=5142, temp read=12576 written=12171
+               ->  WindowAgg  (cost=119274.45..133409.45 rows=150000 width=70) (actual time=1833.243..1881.180 rows=150000 loops=1)
+                     Buffers: shared hit=22224 read=5142, temp read=12576 written=12171
+                     ->  Hash Left Join  (cost=119274.45..130409.45 rows=150000 width=53) (actual time=1511.935..1752.167 rows=150000 loops=1)
+                           Hash Cond: ((s.warehouse_id = l.wh) AND (COALESCE(s.product_id, '00000000-0000-0000-0000-000000000000'::uuid) = l.p) AND (COALESCE(s.material_id, '00000000-0000-0000-0000-000000000000'::uuid) = l.m) AND (COALESCE(s.lot_id, '00000000-0000-0000-0000-000000000000'::uuid) = l.lt))
+                           Buffers: shared hit=22224 read=5142, temp read=11486 written=11511
+                           ->  Seq Scan on stocks s  (cost=0.00..4162.00 rows=150000 width=85) (actual time=0.036..26.494 rows=150000 loops=1)
+                                 Buffers: shared hit=2662
+                           ->  Hash  (cost=116210.27..116210.27 rows=88409 width=96) (actual time=1510.811..1510.930 rows=158000 loops=1)
+                                 Buckets: 65536 (originally 65536)  Batches: 4 (originally 2)  Memory Usage: 7681kB
+                                 Buffers: shared hit=19562 read=5142, temp read=8713 written=10024
+                                 ->  Subquery Scan on l  (cost=84528.95..116210.27 rows=88409 width=96) (actual time=654.732..1248.932 rows=158000 loops=1)
+                                       Buffers: shared hit=19562 read=5142, temp read=8713 written=8738
+                                       ->  Finalize GroupAggregate  (cost=84528.95..115326.18 rows=88409 width=96) (actual time=654.721..1230.372 rows=158000 loops=1)
+                                             Group Key: stock_movements.source_warehouse_id, (COALESCE(stock_movements.product_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(stock_movements.material_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(stock_movements.lot_id, '00000000-0000-0000-0000-000000000000'::uuid))
+                                             Buffers: shared hit=19562 read=5142, temp read=8713 written=8738
+                                             ->  Gather Merge  (cost=84528.95..111568.80 rows=176818 width=96) (actual time=654.588..987.027 rows=315386 loops=1)
+                                                   Workers Planned: 2
+                                                   Workers Launched: 2
+                                                   Buffers: shared hit=19562 read=5142, temp read=8713 written=8738
+                                                   ->  Partial GroupAggregate  (cost=83528.93..90159.59 rows=88409 width=96) (actual time=625.778..817.621 rows=105129 loops=3)
+                                                         Group Key: stock_movements.source_warehouse_id, (COALESCE(stock_movements.product_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(stock_movements.material_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(stock_movements.lot_id, '00000000-0000-0000-0000-000000000000'::uuid))
+                                                         Buffers: shared hit=19562 read=5142, temp read=8713 written=8738
+                                                         ->  Sort  (cost=83528.93..84449.85 rows=368370 width=83) (actual time=625.713..702.441 rows=300000 loops=3)
+                                                               Sort Key: stock_movements.source_warehouse_id, (COALESCE(stock_movements.product_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(stock_movements.material_id, '00000000-0000-0000-0000-000000000000'::uuid)), (COALESCE(stock_movements.lot_id, '00000000-0000-0000-0000-000000000000'::uuid))
+                                                               Sort Method: external merge  Disk: 26208kB
+                                                               Buffers: shared hit=19562 read=5142, temp read=8713 written=8738
+                                                               Worker 0:  Sort Method: external merge  Disk: 20464kB
+                                                               Worker 1:  Sort Method: external merge  Disk: 23032kB
+                                                               ->  Parallel Append  (cost=0.00..31842.15 rows=368370 width=83) (actual time=28.136..146.545 rows=300000 loops=3)
+                                                                     Buffers: shared hit=19488 read=5142
+                                                                     ->  Parallel Seq Scan on stock_movements  (cost=0.00..15231.24 rows=184872 width=96) (actual time=20.769..64.165 rows=150000 loops=3)
+                                                                           Filter: (source_warehouse_id IS NOT NULL)
+                                                                           Rows Removed by Filter: 50000
+                                                                           Buffers: shared hit=9381 read=2934
+                                                                     ->  Parallel Seq Scan on stock_movements stock_movements_1  (cost=0.00..14769.06 rows=183498 width=69) (actual time=11.100..80.741 rows=225000 loops=2)
+                                                                           Filter: (destination_warehouse_id IS NOT NULL)
+                                                                           Rows Removed by Filter: 75000
+                                                                           Buffers: shared hit=10107 read=2208
+ Planning:
+   Buffers: shared hit=443
+ Planning Time: 3.976 ms
+ JIT:
+   Functions: 64
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 9.514 ms, Inlining 0.000 ms, Optimization 4.271 ms, Emission 71.974 ms, Total 85.759 ms
+ Execution Time: 1965.484 ms
+(56 rows)
+

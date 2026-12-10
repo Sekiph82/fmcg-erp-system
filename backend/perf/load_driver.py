@@ -61,9 +61,20 @@ WEIGHTS = [m[1] for m in MIX]
 def _git(*args):
     # Stamp results with the code under test; "" when git is unavailable.
     try:
-        return subprocess.run(["git", *args], capture_output=True, text=True, timeout=10).stdout.strip()
+        # cwd is this file's directory so the answer does not depend on where the driver was started from
+        return subprocess.run(["git", *args], capture_output=True, text=True, timeout=10,
+                              cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return ""
+
+
+def _tree_dirty():
+    # True when backend/app has uncommitted changes. Uses the repository root, not the current directory, so the result is the
+    # same whether the driver is started from the repo root or from backend/. None when git is unavailable.
+    root = _git("rev-parse", "--show-toplevel")
+    if not root:
+        return None
+    return bool(_git("-C", root, "status", "--porcelain", "--", "backend/app"))
 
 
 def pct(xs, q):
@@ -197,7 +208,7 @@ async def main():
             login_ms = round((time.perf_counter() - t) * 1000, 1)
             r.raise_for_status(); token = r.json()["access_token"]
     results = {"base": a.base, "include_heavy": a.include_heavy, "started": time.strftime("%Y-%m-%d %H:%M:%S"), "login_ms": login_ms,
-               "code_sha": _git("rev-parse", "HEAD"), "tree_dirty": bool(_git("status", "--porcelain", "--", "app")),
+               "code_sha": _git("rev-parse", "HEAD"), "tree_dirty": _tree_dirty(),
                "host": {"logical_cpus": psutil.cpu_count(), "ram_gb": round(psutil.virtual_memory().total / 1e9, 1),
                         "ram_used_pct_at_start": psutil.virtual_memory().percent}, "phases": []}
     for ph in a.phases.split(","):

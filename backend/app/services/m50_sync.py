@@ -629,24 +629,38 @@ async def reconcile_rows(db: AsyncSession, sync, spec: dict, rows: list[dict], a
 async def reconcile_stock(db: AsyncSession) -> dict:
     """On-hand per warehouse/item/lot against the movement ledger (receipts in, issues out). Differences are reported,
     never corrected here: a correction is a counted adjustment document."""
+    from sqlalchemy import and_, case, union_all
     from app.models.inventory import Stock, StockMovement
-    inc = {(r[0], r[1], r[2], r[3]): r[4] for r in (await db.execute(
-        select(StockMovement.destination_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id,
-               func.sum(StockMovement.quantity)).where(StockMovement.destination_warehouse_id.is_not(None))
-        .group_by(StockMovement.destination_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id))).all()}
-    out = {(r[0], r[1], r[2], r[3]): r[4] for r in (await db.execute(
-        select(StockMovement.source_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id,
-               func.sum(StockMovement.quantity)).where(StockMovement.source_warehouse_id.is_not(None))
-        .group_by(StockMovement.source_warehouse_id, StockMovement.product_id, StockMovement.material_id, StockMovement.lot_id))).all()}
-    diffs, n = [], 0
-    for s in (await db.execute(select(Stock))).scalars():
-        n += 1
-        k = (s.warehouse_id, s.product_id, s.material_id, s.lot_id)
-        ledger = (inc.get(k) or Decimal(0)) - (out.get(k) or Decimal(0))
-        if Decimal(s.quantity_on_hand) != ledger:
-            diffs.append({"stock_id": str(s.id), "on_hand": str(s.quantity_on_hand), "ledger": str(ledger),
-                          "difference": str(Decimal(s.quantity_on_hand) - ledger)})
-    return {"stock_rows": n, "differences": diffs[:200], "difference_count": len(diffs), "balanced": not diffs}
+    # R23-16: was every Stock row loaded as an ORM object and compared in Python (150k rows = seconds of event-loop time per
+    # call). Now one statement: receipts (+) and issues (-) are summed per key in a single ledger aggregate that is joined to
+    # stocks inside SQL, the comparison and both counts are done there, and only the first 200 differing rows come back.
+    # NULL product/material/lot match NULL (as the old tuple dict did) by coalescing to the nil UUID on both sides, which
+    # keeps the join a plain hash join.
+    nil = uuid.UUID(int=0)
+    M = StockMovement
+
+    def leg(wh, sign):
+        return select(wh.label("wh"), func.coalesce(M.product_id, nil).label("p"), func.coalesce(M.material_id, nil).label("m"),
+                      func.coalesce(M.lot_id, nil).label("l"), (M.quantity * sign).label("q")).where(wh.is_not(None))
+
+    u = union_all(leg(M.destination_warehouse_id, 1), leg(M.source_warehouse_id, -1)).subquery("u")
+    led = select(u.c.wh, u.c.p, u.c.m, u.c.l, func.sum(u.c.q).label("q")).group_by(u.c.wh, u.c.p, u.c.m, u.c.l).subquery("led")
+    ledger = func.coalesce(led.c.q, 0)
+    on = and_(led.c.wh == Stock.warehouse_id, led.c.p == func.coalesce(Stock.product_id, nil),
+              led.c.m == func.coalesce(Stock.material_id, nil), led.c.l == func.coalesce(Stock.lot_id, nil))
+    base = (select(Stock.id.label("id"), Stock.quantity_on_hand.label("qoh"), ledger.label("ledger"),
+                   (Stock.quantity_on_hand != ledger).label("diff"),
+                   func.count().over().label("n"), func.sum(case((Stock.quantity_on_hand != ledger, 1), else_=0)).over().label("dn"))
+            .select_from(Stock).outerjoin(led, on).subquery("base"))
+    rows = (await db.execute(select(base.c.id, base.c.qoh, base.c.ledger, base.c.n, base.c.dn)
+                             .where(base.c.diff).order_by(base.c.id).limit(200))).all()
+    if rows:
+        n, count = rows[0].n, int(rows[0].dn)
+    else:  # no differing row carries the window totals; stock may still exist
+        n, count = (await db.execute(select(func.count(Stock.id)))).scalar_one(), 0
+    diffs = [{"stock_id": str(r.id), "on_hand": str(r.qoh), "ledger": str(r.ledger),
+              "difference": str(Decimal(r.qoh) - Decimal(r.ledger))} for r in rows]
+    return {"stock_rows": n, "differences": diffs, "difference_count": count, "balanced": not count}
 
 
 async def reconcile_invoices(db: AsyncSession) -> dict:

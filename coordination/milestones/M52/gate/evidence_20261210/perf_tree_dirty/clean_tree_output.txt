@@ -1,0 +1,16 @@
+ M backend/app/api/v1/endpoints/audience_sync.py
+ M backend/app/services/audience_sync_adapters.py
+ M backend/app/services/audience_sync_service.py
+--- tree currently:
+cwd = C:\Users\sekip\Desktop\fmcg-erp-system
+  _tree_dirty() = True | ground truth (git status in backend/app from root) dirty = True
+  code_sha = a68f3229fdedc9e7caed2dd3937d21b8dddb5ac5
+cwd = C:\Users\sekip\Desktop\fmcg-erp-system\backend
+  _tree_dirty() = True | ground truth (git status in backend/app from root) dirty = True
+  code_sha = a68f3229fdedc9e7caed2dd3937d21b8dddb5ac5
+cwd = C:\Users\sekip\Desktop\fmcg-erp-system\backend\app
+  _tree_dirty() = True | ground truth (git status in backend/app from root) dirty = True
+  code_sha = a68f3229fdedc9e7caed2dd3937d21b8dddb5ac5
+cwd = C:\Users\sekip\AppData\Local\Temp
+  _tree_dirty() = True | ground truth (git status in backend/app from root) dirty = True
+  code_sha = a68f3229fdedc9e7caed2dd3937d21b8dddb5ac5

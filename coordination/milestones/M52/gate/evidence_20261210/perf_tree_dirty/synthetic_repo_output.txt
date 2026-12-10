@@ -1,0 +1,24 @@
+warning: in the working copy of 'backend/app/a.py', LF will be replaced by CRLF the next time Git touches it
+=== synthetic repo, clean
+cwd = C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\td_repo
+  _tree_dirty() = False | ground truth (git status in backend/app from root) dirty = False
+  code_sha = c778505b3baadc66a7050cbbd0717cdc7f09cb81
+cwd = C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\td_repo\backend
+  _tree_dirty() = False | ground truth (git status in backend/app from root) dirty = False
+  code_sha = c778505b3baadc66a7050cbbd0717cdc7f09cb81
+cwd = C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\td_repo\backend\app
+  _tree_dirty() = False | ground truth (git status in backend/app from root) dirty = False
+  code_sha = c778505b3baadc66a7050cbbd0717cdc7f09cb81
+=== synthetic repo, backend/app modified
+cwd = C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\td_repo
+  _tree_dirty() = True | ground truth (git status in backend/app from root) dirty = True
+  code_sha = c778505b3baadc66a7050cbbd0717cdc7f09cb81
+cwd = C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\td_repo\backend
+  _tree_dirty() = True | ground truth (git status in backend/app from root) dirty = True
+  code_sha = c778505b3baadc66a7050cbbd0717cdc7f09cb81
+cwd = C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\td_repo\backend\app
+  _tree_dirty() = True | ground truth (git status in backend/app from root) dirty = True
+  code_sha = c778505b3baadc66a7050cbbd0717cdc7f09cb81
+=== OLD behaviour (git status --porcelain -- app) with modified file
+from repo root: []
+from backend: [ M backend/app/a.py]

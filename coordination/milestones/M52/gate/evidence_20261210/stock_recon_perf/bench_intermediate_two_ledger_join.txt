@@ -1,0 +1,6 @@
+old: first(cold) 15248 ms, warm runs ms [10324, 11107, 14385, 24057, 17676], median warm 14385 ms
+new: first(cold) 9935 ms, warm runs ms [5453, 4712, 4947, 3521, 3461], median warm 4712 ms
+keys equal: True | stock_rows 150000 150000 | difference_count 22700 22700 | balanced False False | list lengths 200 200
+old uncapped difference count: 22700 == new count: True
+new listed rows all identical to old rows: True
+new listed rows are the 200 lowest ids: True
