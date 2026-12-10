@@ -1,0 +1,146 @@
+{
+ "passed": 28,
+ "failed": 0,
+ "checks": [
+  {
+   "check": "driver writes not lost",
+   "ok": true,
+   "detail": "driver saw 522 successful writes, DB has 2909 tagged rows"
+  },
+  {
+   "check": "count products (seed rows)",
+   "ok": true,
+   "detail": "expected 401, got 401"
+  },
+  {
+   "check": "count warehouses (seed rows)",
+   "ok": true,
+   "detail": "expected 8, got 8"
+  },
+  {
+   "check": "count stocks (seed rows)",
+   "ok": true,
+   "detail": "expected 3200, got 3200"
+  },
+  {
+   "check": "count customers (seed rows)",
+   "ok": true,
+   "detail": "expected 25002, got 25002"
+  },
+  {
+   "check": "count crm_contacts (seed rows)",
+   "ok": true,
+   "detail": "expected 100000, got 100000"
+  },
+  {
+   "check": "count sales_orders (seed rows)",
+   "ok": true,
+   "detail": "expected 250000, got 250000"
+  },
+  {
+   "check": "count so_lines (seed rows)",
+   "ok": true,
+   "detail": "expected 500000, got 500000"
+  },
+  {
+   "check": "count invoices (seed rows)",
+   "ok": true,
+   "detail": "expected 250000, got 250000"
+  },
+  {
+   "check": "count stock_movements (seed rows)",
+   "ok": true,
+   "detail": "expected 500000, got 500000"
+  },
+  {
+   "check": "count web_events (seed rows)",
+   "ok": true,
+   "detail": "expected 500000, got 500000"
+  },
+  {
+   "check": "count crm_records (seed rows)",
+   "ok": true,
+   "detail": "expected 50000, got 50000"
+  },
+  {
+   "check": "count crm_activities (seed rows)",
+   "ok": true,
+   "detail": "expected 500000, got 500000"
+  },
+  {
+   "check": "count ai_agent_jobs (seed rows)",
+   "ok": true,
+   "detail": "expected 10000, got 10000"
+  },
+  {
+   "check": "sum invoice_total",
+   "ok": true,
+   "detail": "expected 1013550000.0000, got 1013550000.0000"
+  },
+  {
+   "check": "sum invoice_paid",
+   "ok": true,
+   "detail": "expected 506050000.0000, got 506050000.0000"
+  },
+  {
+   "check": "sum stock_on_hand",
+   "ok": true,
+   "detail": "expected 3200000.000, got 3200000.000"
+  },
+  {
+   "check": "sum movement_qty",
+   "ok": true,
+   "detail": "expected 12249776.000, got 12249776.000"
+  },
+  {
+   "check": "sum so_line_qty",
+   "ok": true,
+   "detail": "expected 2750000.000, got 2750000.000"
+  },
+  {
+   "check": "orphan invoices (so)",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "orphan invoices (customer)",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "orphan so_lines",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "orphan crm_activities",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "duplicate order_no",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "duplicate invoice_no",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "duplicate contact email",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "invoice paid > total",
+   "ok": true,
+   "detail": "0 offending rows"
+  },
+  {
+   "check": "negative stock",
+   "ok": true,
+   "detail": "0 offending rows"
+  }
+ ]
+}

@@ -839,3 +839,22 @@ heavy endpoints included, restricted application role, 45 s per phase, nothing e
 - Full tables: run_19_repeat_of_18_shipped_web_plus_worker.md, run_20_repeat_of_18_worker_settled.md.
 
 Not done: production-class server measurement (owner, open); 100-user budgets on two web workers.
+
+## Runs 21 and 22 (2026-12-10, after the 21 re-score): recovery-phase check, worker settled 5 min first
+
+Same layout as runs 18-20. Started 5 minutes after the worker, back to back. Host RAM was 96-98% used (Docker Desktop had restarted).
+
+| run | 25 users: classes inside budget | recovery: classes inside budget | 25-user / recovery errors | 100 users classes inside | errors 100 / 250 users |
+|---|---|---|---|---|---|
+| 18 | 8 of 8 | 8 of 8 | 0 / 0 | 2 of 8 | 2 / 6 |
+| 19 | 7 of 8 (list p99) | 4 of 8 | 0 / 0 | - | 2 / 2 |
+| 20 | 8 of 8 | 6 of 8 | 0 / 0 | - | 7 / 1 |
+| 21 | 8 of 8 | 8 of 8 | 0 / 0 | 2 of 8 | 0 / 1 |
+| 22 | 7 of 8 (sync p50 688 ms, budget 400) | 8 of 8 | 0 / 0 | 2 of 8 (both runs together: 4 of 16) | 0 / 2 |
+
+- Over five runs at the same code layout: 25 users met all 8 budgets in 3 runs and 7 of 8 in 2 (one class, a different one each
+  time); recovery met 8 of 8 in 3 runs. 0 errors at 25 users in every run. The misses move between classes and runs, which points to
+  run-to-run noise on this shared development host (driver, PostgreSQL, Docker and the backend on one machine), not a fixed slow path.
+  The 25-user verdict is therefore "8 of 8 most of the time, never below 7 of 8", not a stable 8 of 8.
+- Integrity after runs 21-22: 28 of 28 checks (522 driver writes, none lost): integrity_after_runs_21_22.json.
+- Not done: production-class server measurement (owner); 100-user budgets on two web workers.
