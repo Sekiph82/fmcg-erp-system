@@ -1,6 +1,6 @@
 {
  "mode": "a11y",
- "at": "2026-12-10T05:19:25.715Z",
+ "at": "2026-12-10T06:26:42.603Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,13 +17,15 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 402
+  "PASS": 408
  },
  "flows_scripted": [
   "CRM-1",
   "CRM-2a",
   "CRM-2b",
   "CRM-5",
+  "CRM-5t",
+  "VS-SALE@field_van_seller",
   "CRM-3",
   "COM-1",
   "COM-2",
@@ -51,6 +53,7 @@
   "DI-5",
   "AI-1",
   "AI-1p",
+  "AI-2w",
   "AI-2",
   "AI-3",
   "AB-1@cto",
@@ -182,7 +185,30 @@
   "SE-A3",
   "SE-A4",
   "SE-A5",
-  "SV-A1"
+  "SV-A1",
+  "CRM-1@crm_manager",
+  "CRM-2a@crm_manager",
+  "CRM-2b@crm_manager",
+  "CRM-3@crm_manager",
+  "CRM-5@crm_manager",
+  "SV-1@crm_manager",
+  "SV-2@crm_manager",
+  "SM-1@sales_manager",
+  "SM-2@sales_manager",
+  "SA-1@sales_manager",
+  "SA-2@sales_manager",
+  "SA-3@sales_manager",
+  "COM-1@sales_manager",
+  "COM-2@sales_manager",
+  "COM-3@sales_manager",
+  "AI-1p@data_manager",
+  "CMS-1@digital_marketing_manager",
+  "CMS-2@digital_marketing_manager",
+  "VS-1@digital_marketing_manager",
+  "VS-2@digital_marketing_manager",
+  "BL-1@digital_marketing_manager",
+  "WA-1@digital_marketing_manager",
+  "WA-2@digital_marketing_manager"
  ],
  "flows_delegated": [
   "AD-1",
@@ -200,8 +226,8 @@
  "delegated_results": {
   "ads": {
    "desktop.en": {
-    "PASS": 414,
-    "FAIL": 4,
+    "PASS": 421,
+    "FAIL": 8,
     "BLOCKED": 0
    },
    "mobile.en": {
@@ -210,8 +236,8 @@
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 264,
-    "FAIL": 12,
+    "PASS": 267,
+    "FAIL": 10,
     "BLOCKED": 0
    },
    "desktop.sw": {

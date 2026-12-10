@@ -50,6 +50,8 @@ if sys.argv[1] == "sims":
     _aud = create_audience_sync_app()
     _aud.mount("/", create_lists_app())   # conversion upload endpoints (Meta CAPI, Google uploadClickConversions, LinkedIn conversionEvents, TikTok event/track) answer under /aud too
     app = create_app()
+    from tests.provider_sim.prospecting_m50_app import create_app as create_pros_app   # R23-9: Brave search + fixture pages; its result URLs are root paths
+    app.router.routes.extend(r for r in create_pros_app().router.routes if getattr(r, "path", "").startswith(("/brave/", "/pdl/", "/site/")))
     for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", _aud), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app()), ("/pesapal", create_card_app()), ("/flw", create_flutterwave_app())):
         app.mount(prefix, prefixed(prefix, sub))
     uvicorn.run(app, host="127.0.0.1", port=int(SIM.rsplit(":", 1)[1]))
@@ -113,7 +115,8 @@ elif phase == "web":
     from tests.provider_sim.seo_m51_app import sim_settings as seo_sim
     from tests.provider_sim.llm_app import sim_settings as llm_sim
     from tests.provider_sim.voice2_app import sim_settings as voice2_sim
-    vals.update(base_sim(SIM), **seo_sim(f"{SIM}/seo"), **llm_sim(f"{SIM}/llm"), AI_PROVIDER="anthropic")
+    from tests.provider_sim.prospecting_m50_app import sim_settings as pros_sim
+    vals.update(base_sim(SIM), **seo_sim(f"{SIM}/seo"), **llm_sim(f"{SIM}/llm"), **pros_sim(SIM), AI_PROVIDER="anthropic")
     vals.update({k: v for k, v in voice2_sim(f"{SIM}/voice2").items() if k != "PUBLIC_API_URL"})   # Twilio voice (click-to-call); keeps this backend's own public URL
     from tests.provider_sim.flutterwave_app import SIM_HASH as FLW_HASH   # FI-2: webhook verif-hash the Flutterwave simulator sends
     vals.update(FLUTTERWAVE_SECRET_HASH=FLW_HASH)

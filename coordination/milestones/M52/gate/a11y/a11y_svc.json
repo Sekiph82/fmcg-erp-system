@@ -1,6 +1,6 @@
 {
  "category": "4.8 Service",
- "updated": "2026-12-10T05:19:25.711Z",
+ "updated": "2026-12-10T06:26:42.592Z",
  "cells": {
   "SV-1|desktop.en": {
    "status": "PASS",
@@ -46,7 +46,18 @@
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Website chat answers and hands off (public flow)",
    "url": "/chat",
+   "click_log": [
+    "1. aged 1 synthetic driver chat session(s) of the last hour by 2 h (5 new chats/hour/connection cap)",
+    "2. signed out; open /chat",
+    "3. fill name and e-mail, consent; start chat -> 201",
+    "4. send \"Do you sell POVU dish soap refills?\" -> 201",
+    "5. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-3/desktop-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -104,7 +115,18 @@
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Website chat answers and hands off (public flow)",
    "url": "/chat",
+   "click_log": [
+    "1. aged 1 synthetic driver chat session(s) of the last hour by 2 h (5 new chats/hour/connection cap)",
+    "2. signed out; open /chat",
+    "3. fill name and e-mail, consent; start chat -> 201",
+    "4. send \"Do you sell POVU dish soap refills?\" -> 201",
+    "5. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-3/desktop-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -162,7 +184,18 @@
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Website chat answers and hands off (public flow)",
    "url": "/chat",
+   "click_log": [
+    "1. aged 1 synthetic driver chat session(s) of the last hour by 2 h (5 new chats/hour/connection cap)",
+    "2. signed out; open /chat",
+    "3. fill name and e-mail, consent; start chat -> 201",
+    "4. send \"Do you sell POVU dish soap refills?\" -> 201",
+    "5. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-3/desktop-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -220,7 +253,18 @@
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Website chat answers and hands off (public flow)",
    "url": "/chat",
+   "click_log": [
+    "1. aged 1 synthetic driver chat session(s) of the last hour by 2 h (5 new chats/hour/connection cap)",
+    "2. signed out; open /chat",
+    "3. fill name and e-mail, consent; start chat -> 201",
+    "4. send \"Do you sell POVU dish soap refills?\" -> 201",
+    "5. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-3/mobile-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -278,7 +322,18 @@
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Website chat answers and hands off (public flow)",
    "url": "/chat",
+   "click_log": [
+    "1. aged 1 synthetic driver chat session(s) of the last hour by 2 h (5 new chats/hour/connection cap)",
+    "2. signed out; open /chat",
+    "3. fill name and e-mail, consent; start chat -> 201",
+    "4. send \"Do you sell POVU dish soap refills?\" -> 201",
+    "5. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-3/mobile-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -336,7 +391,18 @@
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Website chat answers and hands off (public flow)",
    "url": "/chat",
+   "click_log": [
+    "1. aged 1 synthetic driver chat session(s) of the last hour by 2 h (5 new chats/hour/connection cap)",
+    "2. signed out; open /chat",
+    "3. fill name and e-mail, consent; start chat -> 201",
+    "4. send \"Do you sell POVU dish soap refills?\" -> 201",
+    "5. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-3/mobile-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []

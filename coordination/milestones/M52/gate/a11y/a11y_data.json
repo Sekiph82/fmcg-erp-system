@@ -1,6 +1,6 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-10T04:25:07.763Z",
+ "updated": "2026-12-10T06:26:42.572Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
@@ -184,14 +184,23 @@
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1wcis7m bigquery",
+    "3. fill \"Target name\" = M52 5z974ew bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_1wcis7m",
+    "6. fill \"Dataset\" = erp_m52_5z974ew",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
-    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 5z974ew bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 5z974ew bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_5z974ew | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_5z974ew.customers: 31 row(s), includes \"Mama Njeri Duka\""
    ]
   },
   "DI-3|desktop.en": {
@@ -207,11 +216,18 @@
     "a11y": "shots/DI-3/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wgabiy",
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-5zf43j3",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1wgabiy parquet",
+    "3. fill \"Target name\" = M52 5zf43j3 parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wgabiy"
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-5zf43j3",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 5zf43j3 parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 5zf43j3 parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261210T061646-d52f591d-part0000.parquet (6395 bytes) holds Mama Njeri Duka | updated_at"
    ]
   },
   "DI-4|desktop.en": {
@@ -237,7 +253,12 @@
     "8. click \"Load properties\"",
     "9. select \"Property\" = https://povu-demo.test/",
     "10. fill \"Start date\" = 2026-11-01",
-    "11. fill \"End date\" = 2026-11-30"
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":26000",
+    "14. see text \"26000\"",
+    "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
   "DI-1|desktop.sw": {
@@ -308,14 +329,23 @@
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1woautp bigquery",
+    "3. fill \"Target name\" = M52 610fhgu bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_1woautp",
+    "6. fill \"Dataset\" = erp_m52_610fhgu",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
-    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 610fhgu bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 610fhgu bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_610fhgu | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_610fhgu.customers: 31 row(s), includes \"Mama Njeri Duka\""
    ]
   },
   "DI-3|desktop.sw": {
@@ -331,11 +361,18 @@
     "a11y": "shots/DI-3/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wr1fr4",
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-616zhm3",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1wr1fr4 parquet",
+    "3. fill \"Target name\" = M52 616zhm3 parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wr1fr4"
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-616zhm3",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 616zhm3 parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 616zhm3 parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261210T061809-7c3cc260-part0000.parquet (6395 bytes) holds Mama Njeri Duka | updated_at"
    ]
   },
   "DI-4|desktop.sw": {
@@ -361,7 +398,12 @@
     "8. click \"Load properties\"",
     "9. select \"Property\" = https://povu-demo.test/",
     "10. fill \"Start date\" = 2026-11-01",
-    "11. fill \"End date\" = 2026-11-30"
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":26000",
+    "14. see text \"26000\"",
+    "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
   "DI-1|desktop.tr": {
@@ -432,14 +474,23 @@
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1wym33t bigquery",
+    "3. fill \"Target name\" = M52 638kohx bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_1wym33t",
+    "6. fill \"Dataset\" = erp_m52_638kohx",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
-    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 638kohx bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 638kohx bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_638kohx | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_638kohx.customers: 31 row(s), includes \"Mama Njeri Duka\""
    ]
   },
   "DI-3|desktop.tr": {
@@ -455,11 +506,18 @@
     "a11y": "shots/DI-3/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1x19fw9",
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-63fk7n2",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1x19fw9 parquet",
+    "3. fill \"Target name\" = M52 63fk7n2 parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1x19fw9"
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-63fk7n2",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 63fk7n2 parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 63fk7n2 parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261210T061954-50457d42-part0000.parquet (6395 bytes) holds Mama Njeri Duka | updated_at"
    ]
   },
   "DI-4|desktop.tr": {
@@ -485,7 +543,12 @@
     "8. click \"Load properties\"",
     "9. select \"Property\" = https://povu-demo.test/",
     "10. fill \"Start date\" = 2026-11-01",
-    "11. fill \"End date\" = 2026-11-30"
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":26000",
+    "14. see text \"26000\"",
+    "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
   "DI-1|mobile.en": {
@@ -556,14 +619,23 @@
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1x8xt36 bigquery",
+    "3. fill \"Target name\" = M52 64tmrmy bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_1x8xt36",
+    "6. fill \"Dataset\" = erp_m52_64tmrmy",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
-    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 64tmrmy bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 64tmrmy bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_64tmrmy | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_64tmrmy.customers: 31 row(s), includes \"Mama Njeri Duka\""
    ]
   },
   "DI-3|mobile.en": {
@@ -579,11 +651,18 @@
     "a11y": "shots/DI-3/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xbsa60",
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-64zrsqi",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1xbsa60 parquet",
+    "3. fill \"Target name\" = M52 64zrsqi parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xbsa60"
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-64zrsqi",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 64zrsqi parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 64zrsqi parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261210T062106-5287ef02-part0000.parquet (6395 bytes) holds Mama Njeri Duka | updated_at"
    ]
   },
   "DI-4|mobile.en": {
@@ -609,7 +688,12 @@
     "8. click \"Load properties\"",
     "9. select \"Property\" = https://povu-demo.test/",
     "10. fill \"Start date\" = 2026-11-01",
-    "11. fill \"End date\" = 2026-11-30"
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":26000",
+    "14. see text \"26000\"",
+    "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
   "DI-1|mobile.sw": {
@@ -680,14 +764,23 @@
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1xj2vpd bigquery",
+    "3. fill \"Target name\" = M52 664sbzj bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_1xj2vpd",
+    "6. fill \"Dataset\" = erp_m52_664sbzj",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
-    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 664sbzj bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 664sbzj bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_664sbzj | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_664sbzj.customers: 31 row(s), includes \"Mama Njeri Duka\""
    ]
   },
   "DI-3|mobile.sw": {
@@ -703,11 +796,18 @@
     "a11y": "shots/DI-3/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xlgtxe",
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-66afexw",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1xlgtxe parquet",
+    "3. fill \"Target name\" = M52 66afexw parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xlgtxe"
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-66afexw",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 66afexw parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 66afexw parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261210T062206-d8473d3b-part0000.parquet (6395 bytes) holds Mama Njeri Duka | updated_at"
    ]
   },
   "DI-4|mobile.sw": {
@@ -733,7 +833,12 @@
     "8. click \"Load properties\"",
     "9. select \"Property\" = https://povu-demo.test/",
     "10. fill \"Start date\" = 2026-11-01",
-    "11. fill \"End date\" = 2026-11-30"
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":26000",
+    "14. see text \"26000\"",
+    "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
   "DI-1|mobile.tr": {
@@ -804,14 +909,23 @@
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1xstmti bigquery",
+    "3. fill \"Target name\" = M52 67dfjxi bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_1xstmti",
+    "6. fill \"Dataset\" = erp_m52_67dfjxi",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
-    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
+    "11. click \"Add\"",
+    "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
+    "13. select \"Job target\" = M52 67dfjxi bigquery (BIGQUERY)",
+    "14. click \"Add job\"",
+    "15. click \"Sync now @ M52 67dfjxi bigquery\"",
+    "16. last response has \"status\":\"DONE\"",
+    "17. last response has \"mode\":\"SIMULATED\"",
+    "18. simulator GET /wh/_control/state holds erp_m52_67dfjxi | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_67dfjxi.customers: 31 row(s), includes \"Mama Njeri Duka\""
    ]
   },
   "DI-3|mobile.tr": {
@@ -827,11 +941,18 @@
     "a11y": "shots/DI-3/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xv6bkp",
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-67j4ldy",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 1xv6bkp parquet",
+    "3. fill \"Target name\" = M52 67j4ldy parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xv6bkp"
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-67j4ldy",
+    "6. click \"Add\"",
+    "7. select \"Job target\" = M52 67j4ldy parquet (LOCAL_DIR)",
+    "8. select \"Format\" = parquet",
+    "9. click \"Add job\"",
+    "10. click \"Run now @ M52 67j4ldy parquet\"",
+    "11. last response has \"status\":\"DONE\"",
+    "12. Parquet file customers\\20261210T062305-233e7927-part0000.parquet (6395 bytes) holds Mama Njeri Duka | updated_at"
    ]
   },
   "DI-4|mobile.tr": {
@@ -857,7 +978,12 @@
     "8. click \"Load properties\"",
     "9. select \"Property\" = https://povu-demo.test/",
     "10. fill \"Start date\" = 2026-11-01",
-    "11. fill \"End date\" = 2026-11-30"
+    "11. fill \"End date\" = 2026-11-30",
+    "12. click \"Fetch / refresh\"",
+    "13. last response has \"row_count\":26000",
+    "14. see text \"26000\"",
+    "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
+    "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   }
  }

@@ -1,12 +1,22 @@
 {
  "category": "4.20 Security",
- "updated": "2026-12-10T05:19:25.714Z",
+ "updated": "2026-12-10T06:26:42.600Z",
  "cells": {
   "SE-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "m52_sso_user",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
    "url": "/dashboard",
+   "click_log": [
+    "1. simulator IdP set to sign in sso-user@povu-demo.example.com, groups erp-crm",
+    "2. signed out; open /login",
+    "3. click \"Sign in with SSO\"; IdP redirect; landed on /dashboard signed in as m52_sso_user",
+    "4. axe + contrast on /dashboard"
+   ],
+   "shots": {
+    "a11y": "shots/SE-1/desktop-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -33,7 +43,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_enrol_pending",
+   "flow": "2FA enrolment page (required enrolment at sign-in)",
    "url": "/auth/2fa/enroll",
+   "click_log": [
+    "1. signed out; open /login",
+    "2. fill username m52_enrol_pending and the persona password; click Sign in",
+    "3. landed on /auth/2fa/enroll",
+    "4. axe + contrast on /auth/2fa/enroll"
+   ],
+   "shots": {
+    "a11y": "shots/SE-A3/desktop-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -60,7 +80,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_sso_user",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
    "url": "/dashboard",
+   "click_log": [
+    "1. simulator IdP set to sign in sso-user@povu-demo.example.com, groups erp-crm",
+    "2. signed out; open /login",
+    "3. click \"Sign in with SSO\"; IdP redirect; landed on /dashboard signed in as m52_sso_user",
+    "4. axe + contrast on /dashboard"
+   ],
+   "shots": {
+    "a11y": "shots/SE-1/desktop-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -87,7 +117,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_enrol_pending",
+   "flow": "2FA enrolment page (required enrolment at sign-in)",
    "url": "/auth/2fa/enroll",
+   "click_log": [
+    "1. signed out; open /login",
+    "2. fill username m52_enrol_pending and the persona password; click Sign in",
+    "3. landed on /auth/2fa/enroll",
+    "4. axe + contrast on /auth/2fa/enroll"
+   ],
+   "shots": {
+    "a11y": "shots/SE-A3/desktop-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -114,7 +154,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_sso_user",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
    "url": "/dashboard",
+   "click_log": [
+    "1. simulator IdP set to sign in sso-user@povu-demo.example.com, groups erp-crm",
+    "2. signed out; open /login",
+    "3. click \"Sign in with SSO\"; IdP redirect; landed on /dashboard signed in as m52_sso_user",
+    "4. axe + contrast on /dashboard"
+   ],
+   "shots": {
+    "a11y": "shots/SE-1/desktop-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -141,7 +191,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_enrol_pending",
+   "flow": "2FA enrolment page (required enrolment at sign-in)",
    "url": "/auth/2fa/enroll",
+   "click_log": [
+    "1. signed out; open /login",
+    "2. fill username m52_enrol_pending and the persona password; click Sign in",
+    "3. landed on /auth/2fa/enroll",
+    "4. axe + contrast on /auth/2fa/enroll"
+   ],
+   "shots": {
+    "a11y": "shots/SE-A3/desktop-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -168,7 +228,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_sso_user",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
    "url": "/dashboard",
+   "click_log": [
+    "1. simulator IdP set to sign in sso-user@povu-demo.example.com, groups erp-crm",
+    "2. signed out; open /login",
+    "3. click \"Sign in with SSO\"; IdP redirect; landed on /dashboard signed in as m52_sso_user",
+    "4. axe + contrast on /dashboard"
+   ],
+   "shots": {
+    "a11y": "shots/SE-1/mobile-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -195,7 +265,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_enrol_pending",
+   "flow": "2FA enrolment page (required enrolment at sign-in)",
    "url": "/auth/2fa/enroll",
+   "click_log": [
+    "1. signed out; open /login",
+    "2. fill username m52_enrol_pending and the persona password; click Sign in",
+    "3. landed on /auth/2fa/enroll",
+    "4. axe + contrast on /auth/2fa/enroll"
+   ],
+   "shots": {
+    "a11y": "shots/SE-A3/mobile-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -222,7 +302,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_sso_user",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
    "url": "/dashboard",
+   "click_log": [
+    "1. simulator IdP set to sign in sso-user@povu-demo.example.com, groups erp-crm",
+    "2. signed out; open /login",
+    "3. click \"Sign in with SSO\"; IdP redirect; landed on /dashboard signed in as m52_sso_user",
+    "4. axe + contrast on /dashboard"
+   ],
+   "shots": {
+    "a11y": "shots/SE-1/mobile-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -249,7 +339,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_enrol_pending",
+   "flow": "2FA enrolment page (required enrolment at sign-in)",
    "url": "/auth/2fa/enroll",
+   "click_log": [
+    "1. signed out; open /login",
+    "2. fill username m52_enrol_pending and the persona password; click Sign in",
+    "3. landed on /auth/2fa/enroll",
+    "4. axe + contrast on /auth/2fa/enroll"
+   ],
+   "shots": {
+    "a11y": "shots/SE-A3/mobile-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -276,7 +376,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_sso_user",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
    "url": "/dashboard",
+   "click_log": [
+    "1. simulator IdP set to sign in sso-user@povu-demo.example.com, groups erp-crm",
+    "2. signed out; open /login",
+    "3. click \"Sign in with SSO\"; IdP redirect; landed on /dashboard signed in as m52_sso_user",
+    "4. axe + contrast on /dashboard"
+   ],
+   "shots": {
+    "a11y": "shots/SE-1/mobile-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []
@@ -303,7 +413,17 @@
    "status": "PASS",
    "reason": "",
    "persona": "m52_enrol_pending",
+   "flow": "2FA enrolment page (required enrolment at sign-in)",
    "url": "/auth/2fa/enroll",
+   "click_log": [
+    "1. signed out; open /login",
+    "2. fill username m52_enrol_pending and the persona password; click Sign in",
+    "3. landed on /auth/2fa/enroll",
+    "4. axe + contrast on /auth/2fa/enroll"
+   ],
+   "shots": {
+    "a11y": "shots/SE-A3/mobile-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
    "contrast_manual": []

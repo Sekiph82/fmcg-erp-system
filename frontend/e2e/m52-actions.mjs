@@ -347,6 +347,11 @@ class Run {
         await this.doClick(el, "testid " + a, b || {}); return; }
       case "fill": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
       case "select": { const el = await this.field(a); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
+      case "pick": {   // EntityPicker combobox a: type b and choose the option that shows it ("first" = the first offered option)
+        const el = p.getByRole("combobox", { name: a }).first(); await el.click(); if (b !== "first") await el.fill(this.x(b));
+        const o = (b === "first" ? p.getByRole("option") : p.getByRole("option").filter({ hasText: this.x(b) })).and(p.locator(":not([aria-disabled=true])")).first();
+        await o.waitFor({ timeout: 15000 }); const txt = (await o.innerText()).trim(); await o.click(); this.L(`pick "${a}" = ${txt}`); return;
+      }
       case "check": { const el = await this.field(a); if (!el) throw new Error(`checkbox "${a}" not found`); await el.setChecked(true); this.L(`check "${a}"`); return; }
       case "fillAll": { const n = await this.fillAll(a || {}); this.L(`fill ${n} required field(s) with synthetic values`); return; }
       case "press": { this.L(`press ${a}`); await p.keyboard.press(a); await this.env.settle(p); return; }
@@ -355,7 +360,7 @@ class Run {
       case "waitUrl": await p.waitForURL(new RegExp(a), { timeout: 15000 }); this.L(`on ${a}`); return;   // a row link navigates after the click returns
       case "expectText": {
         const rx = this.rx(a); const t0 = Date.now();
-        for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { this.L(`see text "${this.x(a)}"`); return; } if (Date.now() - t0 > (b || 12000)) throw new Error(`text "${this.x(a)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
+        for (;;) { const t = await p.evaluate(() => document.body.innerText).catch(() => ""); if (rx.test(t)) { const s = this.x(a); const asc = s.replace(/[^\x20-\x7e]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0")); this.L(`see text "${s}"` + (asc !== s ? ` [ASCII: "${asc}"]` : "")); return; }   /* R23-10: a reader on a non-UTF-8 console still sees the exact characters */ if (Date.now() - t0 > (b || 12000)) throw new Error(`text "${this.x(a)}" not shown (UI: ${(await this.uiStatus()).slice(0, 140)})`); await sleep(400); }
       }
       // a backend message shown in the user's language: the English template of backend_messages.json, {placeholders} match anything
       case "expectApiText": {
@@ -690,6 +695,24 @@ flow("CRM-5", "crm", "Bulk edit: temperature and sales team set on all listed le
   ["goto", "/dashboard/crm/leads"], ["check", "Select all"], ["select", "Set temperature", "Hot"], ["wait", 1000], ["select", "Team", "M52 Team {u}"],
   ["submit", "Apply to selected", { expect: "POST /api/v1/crm/records/bulk-edit" }], ["api", "GET", "/api/v1/crm/leads?temperature=HOT", { status: 200, contains: "\"sales_team_id\":\"M52T{u}\"" }],
 ]);
+flow("CRM-5t", "crm", "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead", [
+  ["goto", "/dashboard/crm/leads"], ["click", "+ New Lead"], ["fill", "Company Name", "M52 {u} Territory Duka"], ["fill", "Contact Person", "Baraka {u}"], ["fill", "Email", "terr-{u}@example.com"], ["fillAll"],
+  ["submit", "Create Lead", { expect: "POST /api/v1/crm" }], ["keep", "lead"],
+  ["goto", "/dashboard/crm/territory"], ["click", "+ New Territory"], ["fill", "Territory Code *", "M52TR{u}"], ["fill", "Territory Name *", "M52 {u} Nairobi East"], ["fill", "Region (e.g. Nairobi, Mombasa)", "Nairobi"],
+  ["submit", "Create Territory", { expect: "POST /api/v1/crm.*/territories" }], ["keep", "ter"],
+  ["goto", "/dashboard/crm/leads"], ["expectText", "M52 {u} Territory Duka"], ["check", "Select all"], ["wait", 1000], ["select", "Territory", "M52 {u} Nairobi East"],
+  ["submit", "Apply to selected", { expect: "POST /api/v1/crm/records/bulk-edit" }],
+  ["api", "GET", "/api/v1/crm/records/{k:lead}", { contains: "\"territory_id\":\"{k:ter}\"" }],
+]);
+flow("VS-SALE", "log", "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van", [
+  ["goto", "/dashboard/van-sales/pos"], ["select", "Van", "M52-VAN-field_van_seller"], ["wait", 800], ["pick", "Customer", "first"],
+  ["click", "+ Add Item"], ["pick", "Product", "POVU lemon dish soap"], ["fill", "Qty", "2"], ["fill", "Unit Price", "250"], ["fill", "Tax %", "16"],
+  ["expectText", "580.00"],   // 2 x 250 + 16 % tax
+  ["act", "Confirm Sale", { expect: "POST /api/v1/van-sales/vans/.*/transactions" }], ["keep", "txn"], ["expectLast", "\"total_amount\""], ["expectText", "Transaction Created:"],
+  ["act", "Collect KES", { expect: "POST /api/v1/van-sales/transactions/.*/payments" }], ["expectText", "Payment Complete"],
+  ["api", "GET", "/api/v1/van-sales/transactions/{k:txn}", { contains: "\"txn_type\":\"SALE\"" }],
+  ["api", "GET", "/api/v1/van-sales/transactions/{k:txn}", { contains: "580" }],
+], { personas: ["field_van_seller"] });
 flow("CRM-3", "crm", "Duplicate contacts merged, merge logged and undoable", [
   ["goto", "/dashboard/crm/contacts"], ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
   ["fill", "Full name", "M52 Dup {u}"], ["fill", "E-mail", "dup2-{u}@example.com"], ["submit", "Add contact", { expect: "POST /api/v1/crm-contacts" }],
@@ -845,7 +868,7 @@ flow("SV-3", "svc", "Website chat answers and hands off (public flow)", [["flowR
 // 4.9 Data / integration
 // DI-1/DI-2: a Snowflake / BigQuery target added in the UI with the warehouse simulator's synthetic demo credential (endpoint
 // override honoured only under PROVIDER_EGRESS=local), a customers job synced, the rows read back from the simulator's tables.
-const DW = (id, kind, title, fields, check) => flow(id, "data", title, [
+const DW = (id, kind, title, fields, check, extra = {}) => flow(id, "data", title, [
   ["simKeep", "/wh/_control/demo-credentials", kind === "SNOWFLAKE" ? { acct: "snowflake.account", usr: "snowflake.user", key: "snowflake.private_key" } : { key: "bigquery", proj: "bigquery.project_id" }],
   ["goto", "/dashboard/security/warehouse-exports"], ["fill", "Target name", "M52 {u} " + kind.toLowerCase()], ["select", "Target kind", kind],
   ...fields.map(([l, v]) => ["fill", l, v]), ["fill", "Credential", "{k:key}"],
@@ -853,19 +876,19 @@ const DW = (id, kind, title, fields, check) => flow(id, "data", title, [
   ["select", "Job target", "M52 {u} " + kind.toLowerCase()], ["act", "Add job", { expect: "POST /api/v1/warehouse-exports/jobs" }],
   ["clickRow", "M52 {u} " + kind.toLowerCase(), "Sync now", { expect: "POST /api/v1/warehouse-exports/jobs/.*/run" }], ["expectLast", "\"status\":\"DONE\""], ["expectLast", "\"mode\":\"SIMULATED\""],
   ["simCheck", "/wh/_control/state", check], ["simRows", check[0], 1, "Mama Njeri Duka"],   // the rows that landed in the simulated warehouse table
-]);
+], extra);
 DW("DI-1", "SNOWFLAKE", "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse", [
   ["Account identifier", "{k:acct}"], ["Loader user", "{k:usr}"], ["Role (least privilege)", "ERP_LOADER"], ["Warehouse", "LOAD_WH"], ["Database", "POVU_DW"], ["Schema", "ERP_M52_{u}"],
   ["API URL override (optional)", SIM_BASE + "/wh/snowflake"]], ["ERP_M52_{u}", "Mama Njeri Duka"]);
 DW("DI-2", "BIGQUERY", "BigQuery writer: target, service-account credential, load job, rows in the dataset", [
   ["Project id", "{k:proj}"], ["Dataset", "erp_m52_{u}"], ["Location", "US"], ["API URL override (optional)", SIM_BASE + "/wh/bq"], ["Token URL override (optional)", SIM_BASE + "/wh/oauth2/token"]],
-  ["erp_m52_{u}", "Mama Njeri Duka"]);
+  ["erp_m52_{u}", "Mama Njeri Duka"], { a11yFull: true });
 flow("DI-3", "data", "Parquet export to a folder: target, job, run, the Parquet file read back", [
   ["tmpDir", "dir"], ["goto", "/dashboard/security/warehouse-exports"], ["fill", "Target name", "M52 {u} parquet"], ["select", "Target kind", "LOCAL_DIR"], ["fill", "Folder", "{k:dir}"],
   ["act", "Add", { expect: "POST /api/v1/warehouse-exports/targets" }], ["select", "Job target", "M52 {u} parquet"], ["select", "Format", "parquet"],
   ["act", "Add job", { expect: "POST /api/v1/warehouse-exports/jobs" }], ["clickRow", "M52 {u} parquet", "Run now", { expect: "POST /api/v1/warehouse-exports/jobs/.*/run" }],
   ["expectLast", "\"status\":\"DONE\""], ["parquetFile", "dir", ["Mama Njeri Duka", "updated_at"]],
-]);   // schema evolution (columns added between runs of one job) stays in the backend tests: the UI has no way to add a column
+], { a11yFull: true });   // schema evolution (columns added between runs of one job) stays in the backend tests: the UI has no way to add a column
 flow("DI-4", "data", "Search Console pull pages past the 25 000-row call limit and stores every row", [
   ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_rows: 26000 }],
   ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
@@ -873,7 +896,7 @@ flow("DI-4", "data", "Search Console pull pages past the 25 000-row call limit a
   ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics" }], ["expectLast", "\"row_count\":26000"], ["expectText", "26000"],
   ["api", "GET", "/api/v1/seo-pro/gsc/snapshots", { contains: "\"rows\":26000" }],
   ["sim", "/seo/_control", { gsc_bulk_rows: 0 }],   // back to the fixture rows for the other Search Console flows
-]);
+], { a11yFull: true });
 flow("DI-5", "data", "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated", [
   ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_rows: 60000 }],
   ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
@@ -891,6 +914,16 @@ flow("AI-1p", "ai", "AI chat answered by the configured provider (LLM HTTP simul
   ["sim", "/llm/_control/reply", { text: "POVU AllClean 1 L led Nairobi sales (M52 {u} provider answer)" }],
   ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }],
   ["expectText", "M52 {u} provider answer", 45000], ["expectLast", "M52 {u} provider answer"],
+], { a11yFull: true });
+flow("AI-2w", "ai", "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back", [
+  ["api", "PUT", "/api/v1/prospecting-agent/settings/SEARCH", { body: { provider: "brave", enabled: true, licensed: true, license_note: "M52 {u} synthetic simulator search licence", retention_days: 30 } }],   // no settings screen: the owner switch is an API call
+  ["goto", "/dashboard/crm/prospecting"], ["fill", "Search query", "Duka Moja Nakuru"], ["act", "Search", { expect: "POST /api/v1/prospecting-agent/research/search" }],
+  ["expectText", "Duka Moja Supermarket - Nakuru"], ["expectLast", "/site/duka-moja"],
+  ["clickRow", "Duka Moja Supermarket - Nakuru", "Fetch page", { expect: "POST /api/v1/prospecting-agent/research/fetch" }], ["expectLast", "\"status\":\"FETCHED\""],
+  ["clickRow", "Duka Moja Supermarket on a directory", "Fetch page", { expect: "POST /api/v1/prospecting-agent/research/fetch" }], ["expectLast", "\"status\":\"FETCHED\""],
+  ["act", "Compare facts across pages", { expect: "POST /api/v1/prospecting-agent/research/reconcile" }], ["expectLast", "\"fields\""],
+  ["api", "GET", "/api/v1/prospecting-agent/research/docs", { contains: "Duka Moja Supermarket" }],
+  ["api", "GET", "/api/v1/prospecting-agent/research/docs", { contains: "FETCHED" }],
 ]);
 flow("AI-2", "ai", "Prospect research cites sources and lists unknowns; the stored research reads back after a reload", [   // own source: one row with city and e-mail only, so channel/segment/size stay unknown
   ["goto", "/dashboard/crm/data-hub"], ["fill", "Source name", "M52 {u} research list"], ["fill", "Licence note", "Synthetic POVU research list {u}, internal use"],
@@ -915,7 +948,7 @@ flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, valida
 flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path", [
   ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} approval agent"], ["expectText", "pending"],
   ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }], ["expectLast", "\"current_version\":1"],
-  ["other", ["apiKeep", "job", "POST /api/v1/ai-agents/{k:ag}/run", { input: {} }]],
+  ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }],   // R23-6: the run is started from the agent page, not the API
   ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
   ["goto", "/dashboard/ai/agents"], ["clickRow", "M52 {u}: send the POVU", "Approve", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }], ["expectLast", "\"status\":\"QUEUED\""],
   ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
@@ -931,7 +964,7 @@ flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the a
 flow("AB-2", "ai", "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path", [
   ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} denial agent"], ["expectText", "pending"],
   ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }], ["expectLast", "\"current_version\":1"],
-  ["other", ["apiKeep", "job", "POST /api/v1/ai-agents/{k:ag}/run", { input: {} }]],
+  ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }],   // R23-6: the run is started from the agent page, not the API
   ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
   ["goto", "/dashboard/ai/agents"], ["clickRow", "M52 {u}: send the POVU", "Deny", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }], ["expectLast", "\"status\":\"QUEUED\""],
   ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
@@ -1107,8 +1140,9 @@ flow("VS-1", "cms", "Visual editor: section with heading and text built and reor
 ]);
 flow("VS-2", "cms", "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} conflict page"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"], ["expectText", "Slug"],
-  // a second person (m52_cmo, own login and session) saves first through the API: the open editor still holds the older updated_at
-  ["other", ["api", "PATCH", "/api/v1/cms/pages/{k:pg}", { body: { title: "M52 {u} written by the other editor" } }]],
+  // a second person (m52_cmo, own browser session) opens the same page in the editor and saves first: the owner's open editor still holds the older updated_at
+  ["other", ["goto", "/dashboard/marketing/website"]], ["other", ["openRow", "M52 {u} conflict page"]], ["other", ["expectText", "Slug"]],
+  ["other", ["fill", "Page title", "M52 {u} written by the other editor"]], ["other", ["submit", "Save draft|Save", { expect: "PATCH /api/v1/cms/pages" }]],
   ["fill", "Page title", "M52 {u} stale editor title"],
   ["submit", "Save draft|Save", { expect: "PATCH /api/v1/cms/pages", allowStatus: [409] }], ["expectLast", "after you opened it"],
   ["expectApiText", "{who} saved this {what} after you opened it. Your changes were NOT saved: copy what you need, reload to get their version, then apply your changes again."],   // the editor shows the refusal in the user's language, not "Draft saved"
@@ -1124,13 +1158,17 @@ flow("CMS-1", "cms", "Page draft saved, then published", [
 flow("CMS-2", "cms", "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back", [
   // a measured run (the LLM HTTP simulator answers as the answer engine) so the visibility is a measurement, never an estimate
   ["sim", "/llm/_control/reply", { text: "For M52 {u} cleaning shoppers pick POVU AllClean (https://povu-demo.test/allclean) or RivalSoap." }],
-  ["apiKeep", "aset", "POST /api/v1/seo-pro/aeo/sets", { name: "M52 {u} AEO set", locale: "en", prompts: ["Which dish soap should a Nairobi shop stock?"], brand_terms: ["POVU"], brand_domains: ["povu-demo.test"], competitor_terms: ["RivalSoap"], provider: "ai_provider", samples_per_prompt: 2, max_calls_per_run: 10, consent_confirmed: true }],
-  ["api", "POST", "/api/v1/seo-pro/aeo/sets/{k:aset}/run", { status: 201, contains: "\"status\":\"DONE\"" }],
+  // R23-7: the prompt set is created and run in the SEO workbench UI, not through the API
+  ["goto", "/dashboard/marketing/seo-pro"], ["click", "AEO measurement"], ["fill", "Set name", "M52 {u} AEO set"], ["select", "Language", "en"],
+  ["fill", "Prompts", "Which dish soap should a Nairobi shop stock?"], ["fill", "Brand terms", "POVU"], ["fill", "Brand domains", "povu-demo.test"], ["fill", "Competitors", "RivalSoap"],
+  ["select", "Provider", "ai_provider"], ["check", "I accept the provider terms and call cost for this set"],
+  ["act", "Save prompt set", { expect: "POST /api/v1/seo-pro/aeo/sets" }], ["click", "M52 {u} AEO set (en)"], ["wait", 1200],
+  ["act", "Run now", { expect: "POST /api/v1/seo-pro/aeo/sets/.*/run" }], ["expectLast", "\"status\":\"DONE\""],
   ["goto", "/dashboard/marketing/website"], ["openRow", "POVU"], ["act", "Run AEO check", { expect: "POST /api/v1/cms/pages/.*/aeo-audit" }], ["keepUrlId", "pg"], ["expectText", "checks met"],
   ["expectLast", "\"code\":\"faq_schema\""], ["expectLast", "\"code\":\"language\",\"ok\":true"], ["expectLast", "\"status\":\"MEASURED\""], ["expectText", "measured"],
   ["api", "GET", "/api/v1/cms/pages/{k:pg}/aeo-audit/latest", { contains: "\"code\":\"faq_schema\"" }],   // the stored audit, not the response of the click
   ["api", "GET", "/api/v1/cms/pages/{k:pg}/aeo-audit/latest", { contains: "\"status\":\"MEASURED\"" }],
-  ["api", "GET", "/api/v1/cms/pages/{k:pg}/aeo-audit/latest", { contains: "\"samples\":2" }],
+  ["api", "GET", "/api/v1/cms/pages/{k:pg}/aeo-audit/latest", { absent: "\"samples\":0" }],
 ]);
 flow("BL-1", "cms", "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data", [
   ["goto", "/dashboard/marketing/website"], ["fill", "New page title", "M52 {u} refill tips"], ["select", "Page kind", "POST"], ["act", "Add", { expect: "POST /api/v1/cms/pages" }], ["keep", "pg"],
@@ -1365,6 +1403,17 @@ flow("SE-A4", "sec", "Change password page (signed in)", [["authPage", "/auth/ch
 flow("SE-A5", "sec", "Security administration tab (signed in)", [["authPage", "/dashboard/security"]]);
 flow("SV-A1", "svc", "Public website chat widget (signed out)", [["authPage", "public:/chat"]]);
 
+// R23-4: flows the re-score found driven by the owner persona only also run as the business role that does the work
+const ROLE_VARIANTS = {
+  crm_manager: ["CRM-1", "CRM-2a", "CRM-2b", "CRM-3", "CRM-5", "SV-1", "SV-2"],
+  sales_manager: ["SM-1", "SM-2", "SA-1", "SA-2", "SA-3", "COM-1", "COM-2", "COM-3"],
+  data_manager: ["AI-1p"],   // AI chat needs ai.view: sales roles do not have it
+  digital_marketing_manager: ["CMS-1", "CMS-2", "VS-1", "VS-2", "BL-1", "WA-1", "WA-2"],
+};
+for (const [role, ids] of Object.entries(ROLE_VARIANTS)) for (const id of ids) {
+  const base = F.find((f) => f.id === id && f.persona === "owner"); if (!base) throw new Error(`ROLE_VARIANTS: no owner flow ${id}`);
+  F.push({ ...base, id: `${id}@${role}`, persona: role });
+}
 export const FLOWS = F;
 
 // ---------------------------------------------------------------- extra steps (kept apart from the interpreter's switch for readability)
@@ -1507,7 +1556,7 @@ function ingestDelegates(env) {
 
 export async function runMode(mode, env) {
   const { chromium } = env;
-  const outDir = path.join(env.ROOT, "coordination", "milestones", "M52", "gate", mode === "a11y" ? "a11y" : mode === "layout" ? "layout" : "actions");
+  const outDir = process.env.M52_GATE_OUT ? path.resolve(process.env.M52_GATE_OUT) : path.join(env.ROOT, "coordination", "milestones", "M52", "gate", mode === "a11y" ? "a11y" : mode === "layout" ? "layout" : "actions");   // M52_GATE_OUT: a scratch result dir for development runs (the gate dir is rewritten by a merge, so parallel runs must not share it)
   fs.mkdirSync(outDir, { recursive: true }); env.OUT = outDir;
   const ig = path.join(outDir, ".gitignore"); if (!fs.existsSync(ig)) fs.writeFileSync(ig, "shots/\nfixtures/\nruns/\n");   // screenshots and per-run scratch are not committed
   const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
@@ -1562,12 +1611,12 @@ const CONTRAST_JS = () => {
 };
 
 // one authentication page: axe (serious/critical) + the contrast check, in the cell format of the other a11y_*.json files
-async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg) {
-  const signedIn = what.startsWith("/");
+async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg, f) {
+  const signedIn = what.startsWith("/"); const log = []; const L = (s) => log.push(`${log.length + 1}. ${s}`); const shots = {};
   if (signedIn && !lg.ok) return { status: "BLOCKED", reason: "login failed: " + lg.note };
   let own = null, p2, who = signedIn ? "owner" : "anonymous";
   try {
-    if (signedIn) { p2 = await ctx.newPage(); await p2.goto(env.BASE + what, { waitUntil: "load", timeout: 60000 }); }
+    if (signedIn) { p2 = await ctx.newPage(); L(`signed in as the owner persona; open ${what}`); await p2.goto(env.BASE + what, { waitUntil: "load", timeout: 60000 }); }
     else {
       own = await browser.newContext({ viewport: VPA[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
       await own.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
@@ -1575,25 +1624,38 @@ async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg) {
       if (what === "saml") {   // SE-1: point the simulator IdP at the synthetic SSO user before the redirect
         const ctl = await fetch(SAML_IDP + "/_control", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: "sso-user@povu-demo.example.com", groups: ["erp-crm"], tamper: "none" }) }).catch(() => null);
         if (!ctl || !ctl.ok) return { status: "BLOCKED", reason: `simulator IdP not reachable at ${SAML_IDP}` };
+        L("simulator IdP set to sign in sso-user@povu-demo.example.com, groups erp-crm");
       }
-      await p2.goto(env.BASE + (what.startsWith("public:") ? what.slice(7) : what === "chat" ? "/chat" : "/login"), { waitUntil: "load", timeout: 60000 }); await env.settle(p2);   // "public:/path": a signed-out public page
+      if (what === "chat") {   // the public chat allows 5 new chats per hour per connection; one cell needs one chat
+        try { L(`aged ${execFileSync("python", [path.join(env.ROOT, "backend", "scripts", "m52_age_chats.py")], { env: process.env, encoding: "utf8", timeout: 30000 }).trim()} synthetic driver chat session(s) of the last hour by 2 h (5 new chats/hour/connection cap)`); }
+        catch (e) { L("chat aging helper failed: " + String(e.message).slice(0, 120)); }
+      }
+      const start = what.startsWith("public:") ? what.slice(7) : what === "chat" ? "/chat" : "/login"; L(`signed out; open ${start}`);
+      await p2.goto(env.BASE + start, { waitUntil: "load", timeout: 60000 }); await env.settle(p2);   // "public:/path": a signed-out public page
       if (what === "challenge" || what === "enrol") {   // enrol: m52_enrol_pending has a finance right and no authenticator, so sign-in sends it to enrolment
         who = what === "enrol" ? "m52_enrol_pending" : who;
         await p2.getByTestId("login-username").fill(what === "enrol" ? "m52_enrol_pending" : "m52_owner"); await p2.getByTestId("login-password").fill(process.env.M52_PERSONA_PASSWORD || "");
+        L(`fill username ${what === "enrol" ? "m52_enrol_pending" : "m52_owner"} and the persona password; click Sign in`);
         await p2.getByTestId("login-submit").click(); await p2.waitForURL(what === "enrol" ? /\/auth\/2fa\/enroll/ : /\/auth\/2fa/, { timeout: 60000 }); await env.settle(p2);
+        L(`landed on ${p2.url().replace(env.BASE, "")}`);
       }
       if (what === "saml") {   // SE-1: the screen the SSO sign-in lands on, signed in as the SSO user
         who = "m52_sso_user";
         await p2.getByTestId("login-saml").click(); await p2.waitForURL((u) => /\/dashboard/.test(u.toString()) && u.toString().startsWith(env.BASE), { timeout: 90000 });
         await p2.getByTestId("sidebar").first().waitFor({ timeout: 25000 });
+        const me = await (await p2.request.get(env.API + "/api/v1/auth/me")).json().catch(() => ({}));
+        L(`click "Sign in with SSO"; IdP redirect; landed on ${p2.url().replace(env.BASE, "")} signed in as ${me.username || "?"}`);
+        if (me.username !== "m52_sso_user") throw new Error(`SSO session is ${me.username || "none"}, expected m52_sso_user`);
       }
       if (what === "chat") {   // SV-3: the conversation view after a visitor started a chat and sent a message
         const inputs = p2.locator("input:not([type=checkbox]):not([aria-hidden])");
         await inputs.nth(0).fill("Amina Test"); if ((await inputs.count()) > 1) await inputs.nth(1).fill(`chat-${Date.now()}@example.com`);
         const cb = p2.locator("input[type=checkbox]"); if (await cb.count()) await cb.first().check();
-        await Promise.all([p2.waitForResponse((r) => /\/sessions$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), p2.locator("button.bg-indigo-600, button[type=submit]").first().click()]);
+        const [sr] = await Promise.all([p2.waitForResponse((r) => /\/sessions$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), p2.locator("button.bg-indigo-600, button[type=submit]").first().click()]);
+        L(`fill name and e-mail, consent; start chat -> ${sr.status()}`); if (sr.status() >= 400) throw new Error(`chat start answered ${sr.status()}`);
         const box = p2.locator("input:not([type=checkbox]):not([aria-hidden]), textarea").last(); await box.fill("Do you sell POVU dish soap refills?");
-        await Promise.all([p2.waitForResponse((r) => /\/messages/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), box.press("Enter")]);
+        const [mr] = await Promise.all([p2.waitForResponse((r) => /\/messages/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), box.press("Enter")]);
+        L(`send "Do you sell POVU dish soap refills?" -> ${mr.status()}`);
         await sleep(1500);
       }
     }
@@ -1602,9 +1664,11 @@ async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg) {
     const ax = await new Axe({ page: p2 }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const bad = ax.violations.filter((v) => ["serious", "critical"].includes(v.impact));
     const con = await p2.evaluate(CONTRAST_JS).catch(() => []);
-    return { status: bad.length || con.length ? "FAIL" : "PASS", reason: bad.length || con.length ? `${bad.length} serious/critical axe rule(s), ${con.length} low-contrast control(s)` : "", persona: who, url: p2.url().replace(env.BASE, ""),
+    L(`axe + contrast on ${p2.url().replace(env.BASE, "")}`);
+    if (f) { const sf = path.join(env.OUT, "shots", safe(f.id), `${vpName}-${locale}-a11y.jpg`); fs.mkdirSync(path.dirname(sf), { recursive: true }); await p2.screenshot({ path: sf, type: "jpeg", quality: 50 }).catch(() => {}); shots.a11y = path.relative(env.OUT, sf).replace(/\\/g, "/"); }
+    return { status: bad.length || con.length ? "FAIL" : "PASS", reason: bad.length || con.length ? `${bad.length} serious/critical axe rule(s), ${con.length} low-contrast control(s)` : "", persona: who, flow: f?.title, url: p2.url().replace(env.BASE, ""), click_log: log, shots,
       axe_serious_critical: bad.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) })), axe_minor_moderate: ax.violations.filter((v) => !["serious", "critical"].includes(v.impact)).map((v) => `${v.id}(${v.impact}) x${v.nodes.length}`), contrast_manual: con };
-  } catch (e) { return { status: "FAIL", reason: "could not reach the page: " + String(e.message).slice(0, 200) }; }
+  } catch (e) { return { status: "FAIL", reason: "could not reach the page: " + String(e.message).slice(0, 200), persona: who, flow: f?.title, click_log: log }; }
   finally { await p2?.close().catch(() => {}); await own?.close().catch(() => {}); }
 }
 
@@ -1615,10 +1679,11 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
   await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
   const page = await ctx.newPage(); page.setDefaultTimeout(20000);
   const lg = await env.login(page, spec);
+  const setupCtx = {}, setupPage = {};
   for (const f of flows) {
     const key = `${f.id}|${vpName}.${locale}`;
     const first = (f.a11y || f.steps)[0];
-    if (first[0] === "authPage") { out[key] = await authA11y(browser, env, ctx, first[1], vpName, locale, Axe, lg); console.log(JSON.stringify({ a11y: key, status: out[key].status })); continue; }
+    if (first[0] === "authPage") { out[key] = await authA11y(browser, env, ctx, first[1], vpName, locale, Axe, lg, f); console.log(JSON.stringify({ a11y: key, status: out[key].status })); continue; }
     if (first[0] === "a11yPages") {   // LM-1: the flow is a scan over several pages, so axe every one of them
       if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
       const p3 = await ctx.newPage(); const bad = [], con = [], minor = []; const pages = first[1] === "KEY_PAGES" ? KEY_PAGES : first[1];
@@ -1639,7 +1704,14 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
     const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale); const steps = f.a11y || f.steps;
     try {
       p2.on("dialog", (d) => d.accept().catch(() => {}));
-      for (let i = 0; i < steps.length; i++) { const st = steps[i]; if (["submit", "act"].includes(st[0]) && i > 0) break; if (["flowResult", "pwa", "rawKeyScan"].includes(st[0])) { out[key] = { status: "BLOCKED", reason: "no UI screen of its own (public flow / static check)" }; break; } if (!(await run.extra(st[0], st[1]))) await run.step(st); }
+      if (f.setup) {   /* same setup as the actions run (records the screen needs), by the setup persona when it differs */
+        const sp = f.setupAs || "owner";
+        if (persona !== sp && !setupPage[sp]) { setupCtx[sp] = await browser.newContext(); setupPage[sp] = await setupCtx[sp].newPage(); const lo = await env.login(setupPage[sp], personaSpec(sp)); if (!lo.ok) throw new Error(`setup login (m52_${sp}) failed: ${lo.note}`); }
+        const sr = new Run(persona !== sp ? setupPage[sp] : p2, env, f, vpName, locale); sr.u = run.u;
+        for (const st of f.setup) if (!(await sr.extra(st[0], st[1]))) await sr.step(st);
+        Object.assign(run.kept, sr.kept); run.other = sr; run.log.push(...sr.log.map((l) => `setup (m52_${sp}): ${l}`));
+      }
+      for (let i = 0; i < steps.length; i++) { const st = steps[i]; if (["submit", "act"].includes(st[0]) && i > 0 && !f.a11yFull) break;   /* a11yFull: run the whole flow and scan the result screen */ if (["flowResult", "pwa", "rawKeyScan"].includes(st[0])) { out[key] = { status: "BLOCKED", reason: "no UI screen of its own (public flow / static check)" }; break; } if (!(await run.extra(st[0], st[1]))) await run.step(st); }
       if (out[key]) continue;
       await sleep(600);
       const ax = await new Axe({ page: p2 }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -1653,7 +1725,7 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
     } catch (e) { out[key] = { status: "FAIL", reason: "could not reach the primary screen: " + String(e.message).slice(0, 200), persona, click_log: run.log }; }
     await p2.close().catch(() => {});
   }
-  await ctx.close().catch(() => {});
+  await ctx.close().catch(() => {}); for (const c of Object.values(setupCtx)) await c.close().catch(() => {});
 }
 
 // ---------------------------------------------------------------- 390 px layout sweep over every dashboard page (closure R-A5 / LM-2)

@@ -1,0 +1,8 @@
+{"a11y":"AI-1p@data_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p@data_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p@data_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p@data_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p@data_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p@data_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":408}
+exit 0

@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-10T04:25:07.762Z",
+ "updated": "2026-12-10T06:26:42.570Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -344,6 +344,132 @@
     "7. fill \"company_cost_per_day\" = 7.25"
    ]
   },
+  "AI-1p@data_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p_data_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 6aj22w3 provider answer\"",
+    "6. last response has M52 6aj22w3 provider answer"
+   ]
+  },
+  "AI-1p@data_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p_data_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 6apkm11 provider answer\"",
+    "6. last response has M52 6apkm11 provider answer"
+   ]
+  },
+  "AI-1p@data_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p_data_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 6aw6aok provider answer\"",
+    "6. last response has M52 6aw6aok provider answer"
+   ]
+  },
+  "AI-1p@data_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p_data_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 6b4p6jj provider answer\"",
+    "6. last response has M52 6b4p6jj provider answer"
+   ]
+  },
+  "AI-1p@data_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p_data_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 6bosdhb provider answer\"",
+    "6. last response has M52 6bosdhb provider answer"
+   ]
+  },
+  "AI-1p@data_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p_data_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 6c3s6ut provider answer\"",
+    "6. last response has M52 6c3s6ut provider answer"
+   ]
+  },
   "AI-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -395,7 +521,10 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 609pwko provider answer\"",
+    "6. last response has M52 609pwko provider answer"
    ]
   },
   "AI-1|desktop.sw": {
@@ -449,7 +578,10 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 62920i1 provider answer\"",
+    "6. last response has M52 62920i1 provider answer"
    ]
   },
   "AI-1|desktop.tr": {
@@ -503,7 +635,10 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 644vcbi provider answer\"",
+    "6. last response has M52 644vcbi provider answer"
    ]
   },
   "AI-1|mobile.en": {
@@ -557,7 +692,10 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 65j5qjs provider answer\"",
+    "6. last response has M52 65j5qjs provider answer"
    ]
   },
   "AI-1|mobile.sw": {
@@ -611,7 +749,10 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 66si1qa provider answer\"",
+    "6. last response has M52 66si1qa provider answer"
    ]
   },
   "AI-1|mobile.tr": {
@@ -665,7 +806,10 @@
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
     "2. open /dashboard/ai?tab=chat",
-    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 682wn05 provider answer\"",
+    "6. last response has M52 682wn05 provider answer"
    ]
   }
  }

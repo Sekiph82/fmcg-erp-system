@@ -143,7 +143,7 @@ function POSScreen() {
           {/* Van selector */}
           <div>
             <label className="text-xs text-slate-400 mb-1 block">{tx("Van")}</label>
-            <select value={selectedVan} onChange={(e) => setSelectedVan(e.target.value)}
+            <select aria-label={tx("Van")} value={selectedVan} onChange={(e) => setSelectedVan(e.target.value)}
               className="w-full bg-[#0d1829] border border-white/[0.08] rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
               <option value="">{tx("Select van…")}</option>
               {vans.map((v) => <option key={v.id} value={v.id}>{v.van_code} — {v.plate_number ?? tx("no plate")}</option>)}
@@ -176,22 +176,22 @@ function POSScreen() {
                   </div>
                   <div>
                     <label className="text-[10px] text-slate-500">{tx("Qty")}</label>
-                    <input type="number" value={l.quantity} onChange={(e) => updateLine(i, "quantity", parseFloat(e.target.value) || 0)}
+                    <input type="number" aria-label={tx("Qty")} value={l.quantity} onChange={(e) => updateLine(i, "quantity", parseFloat(e.target.value) || 0)}
                       className="w-full bg-white/[0.04] border border-white/[0.08] rounded px-2 py-1.5 text-xs text-white focus:outline-none" min={0.001} step={0.001} />
                   </div>
                   <div>
                     <label className="text-[10px] text-slate-500">{tx("Unit Price")}</label>
-                    <input type="number" value={l.unit_price} onChange={(e) => updateLine(i, "unit_price", parseFloat(e.target.value) || 0)}
+                    <input type="number" aria-label={tx("Unit Price")} value={l.unit_price} onChange={(e) => updateLine(i, "unit_price", parseFloat(e.target.value) || 0)}
                       className="w-full bg-white/[0.04] border border-white/[0.08] rounded px-2 py-1.5 text-xs text-white focus:outline-none" min={0} />
                   </div>
                   <div>
                     <label className="text-[10px] text-slate-500">{tx("Disc %")}</label>
-                    <input type="number" value={l.discount_pct} onChange={(e) => updateLine(i, "discount_pct", parseFloat(e.target.value) || 0)}
+                    <input type="number" aria-label={tx("Disc %")} value={l.discount_pct} onChange={(e) => updateLine(i, "discount_pct", parseFloat(e.target.value) || 0)}
                       className="w-full bg-white/[0.04] border border-white/[0.08] rounded px-2 py-1.5 text-xs text-white focus:outline-none" min={0} max={100} />
                   </div>
                   <div>
                     <label className="text-[10px] text-slate-500">{tx("Tax %")}</label>
-                    <input type="number" value={l.tax_pct} onChange={(e) => updateLine(i, "tax_pct", parseFloat(e.target.value) || 0)}
+                    <input type="number" aria-label={tx("Tax %")} value={l.tax_pct} onChange={(e) => updateLine(i, "tax_pct", parseFloat(e.target.value) || 0)}
                       className="w-full bg-white/[0.04] border border-white/[0.08] rounded px-2 py-1.5 text-xs text-white focus:outline-none" min={0} />
                   </div>
                 </div>
