@@ -37,7 +37,7 @@ import { strictCollect, makeVariants, runMode, notificationsRow, globalSearchRow
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
 const PERS = path.join(ROOT, "coordination", "milestones", "M52", "personas");
-const RESULTS = path.join(PERS, "results");
+const RESULTS = process.env.M52_RESULTS_DIR ? path.resolve(process.env.M52_RESULTS_DIR) : path.join(PERS, "results");   // M52_RESULTS_DIR: a scratch copy for development runs
 const argv = process.argv.slice(2);
 const flag = (n) => argv.includes(`--${n}`);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : d; };
@@ -414,6 +414,9 @@ async function partnerRow(page, spec, row, ctx) {
   try {
     const home = realm === "portal" ? "/portal" : "/supplier";
     if (row.expect === "ALLOW" && row.type === "action") {
+      if (realm === "portal" && sid === "act:pay_mpesa" && spec.email) {   // test-only: the seeded order may be payable again (no pending request, limiter key cleared)
+        try { execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_fixture_portal_pay.py"), spec.email], { env: process.env, encoding: "utf8", timeout: 30000 }); } catch (e) { return { status: "BLOCKED", why: ["portal pay fixture failed: " + String(e.message).slice(0, 150)], ms: Date.now() - t0 }; }
+      }
       const pa = await partnerAction(page, realm, sid, ctx);
       if (pa) {
         col.stop(); const net = col.net.filter((n) => !/ \/api\/v1\/auth\/(me|refresh)$/.test(n));
@@ -602,6 +605,10 @@ const ROW_FLOW = {
   "page:/dashboard/payroll/runs/[id]::payroll_ke.create": "VO-PRC", "page:/dashboard/payroll/runs/[id]::payroll_ke.approve": "VO-PRA",
   "nav:marketing#studio::campaigns.create": "VO-SC", "nav:marketing#studio::campaigns.approve": "VO-SA",
   "nav:bom#substitutes::bom.approve": "VO-SUBP", "nav:bom#substitutes::quality.approve": "VO-SUBQ",
+  // R23-18 (m52-vo-flows.mjs): finance, e-signature, template approval and stock forms
+  "nav:finance#exchange-rates::finance.create": "VO-FX", "nav:finance#posting-rules::finance.configure": "VO-PRP", "nav:finance#posting-rules::finance.approve": "VO-PRV",
+  "nav:documents#esign::esign.request": "VO-ER", "nav:documents#esign::esign.cancel": "VO-EC", "page:/dashboard/documents/templates::document_templates.approve": "VO-DT",
+  "nav:inventory::inventory.receive_all": "VO-IR", "nav:inventory::inventory.dispatch_all": "VO-II", "nav:inventory::inventory.transfer_all": "VO-IT",
 };
 let FLOW_CELLS = null;
 function flowProof(pid, rowId, cellKey) {

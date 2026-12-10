@@ -260,6 +260,7 @@ class Settings(BaseSettings):
     SOCIAL_ITEM_RETENTION_DAYS: int = 365
     SOCIAL_LISTEN_POLL_MINUTES: int = 15
     GOOGLE_DATA_MANAGER_API_URL: str = "https://datamanager.googleapis.com"
+    CBK_RATES_URL: str = "https://www.centralbank.go.ke/"   # the page whose "Daily KES Exchange Rates" box is read; the walkthrough points it at a simulator
     GOOGLE_CUSTOMER_MATCH_TOS_ACCEPTED: bool = False
     MARKETING_STUDIO_BUDGET_CAP: float = 50000
     # M50 (blank/off = not configured; live provider use also needs PROVIDER_EGRESS=live and owner activation)

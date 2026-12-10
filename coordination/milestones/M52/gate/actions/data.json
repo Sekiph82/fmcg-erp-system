@@ -1,27 +1,27 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-10T01:51:35.742Z",
+ "updated": "2026-12-10T08:18:59.686Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 10628,
+   "ms": 13566,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 6r9ml4p trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list 6r9ml4p, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6r9ml4p,,,,a6r9ml4p@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6r9ml4p,,,,b6r9ml4p@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6xjphvo trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6xjphvo, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6xjphvo,,,,a6xjphvo@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6xjphvo,,,,b6xjphvo@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"6r9ml4p\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6xjphvo\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
     "11. click \"Mama Njeri Duka\"",
     "12. see text \"Sourced values\"",
-    "13. see text \"· conflict\"",
+    "13. see text \"· conflict\" [ASCII: \"\\u00b7 conflict\"]",
     "14. API PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone -> 200",
     "15. click \"Mama Njeri Duka\"",
     "16. see text \"Sourced values\"",
@@ -32,30 +32,31 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52R6r9ml4p\"",
+    "24. click \"apply @ M52R6xjphvo\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6r9ml4p\"\"",
-    "27. click \"Delete @ Synthetic POVU test list 6r9ml4p\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6xjphvo\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6xjphvo\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/55186d96-7adc-47d5-9d50-230bb8111b48/apply",
+    "409 POST /api/v1/customer-data/facts/d72c99b0-3c6d-4b6d-a212-af234a44fa61/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/a19255b6-2736-4718-9244-fc2ea010bd45/apply",
-    "200 DELETE /api/v1/customer-data/sources/cf6f9e82-db1d-41cc-bdfa-d37f385fb64a"
+    "409 POST /api/v1/customer-data/facts/5b46a455-0456-410b-99fd-504d03b07f1c/apply",
+    "200 DELETE /api/v1/customer-data/sources/65426366-5e7b-490d-ae2b-46e85e193b65"
    ],
    "whitelisted_4xx": [
+    "409 POST /api/v1/customer-data/facts/d72c99b0-3c6d-4b6d-a212-af234a44fa61/apply",
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
-    "409 POST /api/v1/customer-data/facts/a19255b6-2736-4718-9244-fc2ea010bd45/apply"
+    "409 POST /api/v1/customer-data/facts/5b46a455-0456-410b-99fd-504d03b07f1c/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "6r9ml4p",
+    "contains": "6xjphvo",
     "bytes": 3913
    },
    "shots": {
@@ -69,21 +70,21 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 10737,
+   "ms": 12803,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 6rjocf4 trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list 6rjocf4, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6rjocf4,,,,a6rjocf4@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6rjocf4,,,,b6rjocf4@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6xw9qrq trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6xw9qrq, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6xw9qrq,,,,a6xw9qrq@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6xw9qrq,,,,b6xw9qrq@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"6rjocf4\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6xw9qrq\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
     "11. click \"Mama Njeri Duka\"",
     "12. see text \"Sourced values\"",
-    "13. see text \"· conflict\"",
+    "13. see text \"· conflict\" [ASCII: \"\\u00b7 conflict\"]",
     "14. API PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone -> 200",
     "15. click \"Mama Njeri Duka\"",
     "16. see text \"Sourced values\"",
@@ -94,30 +95,30 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52R6rjocf4\"",
+    "24. click \"apply @ M52R6xw9qrq\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6rjocf4\"\"",
-    "27. click \"Delete @ Synthetic POVU test list 6rjocf4\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6xw9qrq\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6xw9qrq\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/02e94984-c7c6-42e8-b463-04f09d3928f6/apply",
+    "200 POST /api/v1/customer-data/facts/a32a7bd7-01fc-4d61-8f5f-62dcc8ae3020/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/c7e48999-72dc-4e0f-b4a6-6356c3d2e85f/apply",
-    "200 DELETE /api/v1/customer-data/sources/ed96d4d8-9874-47ce-9432-28069dcadc31"
+    "409 POST /api/v1/customer-data/facts/1b5b97e8-cf28-4fdd-b784-49744c4b554f/apply",
+    "200 DELETE /api/v1/customer-data/sources/75fe75d0-82bb-4583-8220-a1dc7c17d7f2"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
-    "409 POST /api/v1/customer-data/facts/c7e48999-72dc-4e0f-b4a6-6356c3d2e85f/apply"
+    "409 POST /api/v1/customer-data/facts/1b5b97e8-cf28-4fdd-b784-49744c4b554f/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "6rjocf4",
+    "contains": "6xw9qrq",
     "bytes": 3913
    },
    "shots": {
@@ -131,21 +132,21 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 10847,
+   "ms": 12605,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 6rtw63h trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list 6rtw63h, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6rtw63h,,,,a6rtw63h@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6rtw63h,,,,b6rtw63h@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6y8fzwn trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6y8fzwn, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6y8fzwn,,,,a6y8fzwn@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6y8fzwn,,,,b6y8fzwn@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"6rtw63h\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6y8fzwn\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
     "11. click \"Mama Njeri Duka\"",
     "12. see text \"Sourced values\"",
-    "13. see text \"· conflict\"",
+    "13. see text \"· conflict\" [ASCII: \"\\u00b7 conflict\"]",
     "14. API PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone -> 200",
     "15. click \"Mama Njeri Duka\"",
     "16. see text \"Sourced values\"",
@@ -156,30 +157,30 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52R6rtw63h\"",
+    "24. click \"apply @ M52R6y8fzwn\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6rtw63h\"\"",
-    "27. click \"Delete @ Synthetic POVU test list 6rtw63h\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6y8fzwn\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6y8fzwn\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/4a25a8a7-582f-4fe9-a502-77e34b3d0ff4/apply",
+    "200 POST /api/v1/customer-data/facts/2f958c8d-8e04-48a4-a0b6-bc1e7832d494/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/33116c6d-b7a7-4b7c-ac33-31fcce820c83/apply",
-    "200 DELETE /api/v1/customer-data/sources/572482a2-566f-424b-aab4-2beb4f4966ad"
+    "409 POST /api/v1/customer-data/facts/a580928d-a757-4560-bdb5-23a5e3f37bc2/apply",
+    "200 DELETE /api/v1/customer-data/sources/41766dc2-a310-4174-a48b-5af1fee902d6"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
-    "409 POST /api/v1/customer-data/facts/33116c6d-b7a7-4b7c-ac33-31fcce820c83/apply"
+    "409 POST /api/v1/customer-data/facts/a580928d-a757-4560-bdb5-23a5e3f37bc2/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "6rtw63h",
+    "contains": "6y8fzwn",
     "bytes": 3913
    },
    "shots": {
@@ -193,21 +194,21 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 11635,
+   "ms": 13839,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 6s43v0z trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list 6s43v0z, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6s43v0z,,,,a6s43v0z@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6s43v0z,,,,b6s43v0z@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6ykhfx9 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6ykhfx9, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6ykhfx9,,,,a6ykhfx9@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6ykhfx9,,,,b6ykhfx9@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"6s43v0z\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6ykhfx9\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
     "11. click \"Mama Njeri Duka\"",
     "12. see text \"Sourced values\"",
-    "13. see text \"· conflict\"",
+    "13. see text \"· conflict\" [ASCII: \"\\u00b7 conflict\"]",
     "14. API PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone -> 200",
     "15. click \"Mama Njeri Duka\"",
     "16. see text \"Sourced values\"",
@@ -218,30 +219,30 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52R6s43v0z\"",
+    "24. click \"apply @ M52R6ykhfx9\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6s43v0z\"\"",
-    "27. click \"Delete @ Synthetic POVU test list 6s43v0z\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6ykhfx9\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6ykhfx9\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/2483568d-2a23-4f2f-b1fe-b271cb396981/apply",
+    "200 POST /api/v1/customer-data/facts/7a02bc5e-f8ab-4079-8da4-ddf7b9d8b6ba/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/e7c25a31-85b0-4f2d-8d26-c0f072f9c30f/apply",
-    "200 DELETE /api/v1/customer-data/sources/09c567d4-7f99-4cff-9470-6fe9dace9d2c"
+    "409 POST /api/v1/customer-data/facts/ca3d5477-ad42-4263-a2d3-839183207e44/apply",
+    "200 DELETE /api/v1/customer-data/sources/9d4727dd-7dec-42f7-8feb-366d9b5d596a"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
-    "409 POST /api/v1/customer-data/facts/e7c25a31-85b0-4f2d-8d26-c0f072f9c30f/apply"
+    "409 POST /api/v1/customer-data/facts/ca3d5477-ad42-4263-a2d3-839183207e44/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "6s43v0z",
+    "contains": "6ykhfx9",
     "bytes": 3913
    },
    "shots": {
@@ -255,21 +256,21 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 10732,
+   "ms": 12714,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 6sexrpw trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list 6sexrpw, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6sexrpw,,,,a6sexrpw@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6sexrpw,,,,b6sexrpw@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6yxcib2 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6yxcib2, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6yxcib2,,,,a6yxcib2@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6yxcib2,,,,b6yxcib2@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"6sexrpw\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6yxcib2\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
     "11. click \"Mama Njeri Duka\"",
     "12. see text \"Sourced values\"",
-    "13. see text \"· conflict\"",
+    "13. see text \"· conflict\" [ASCII: \"\\u00b7 conflict\"]",
     "14. API PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone -> 200",
     "15. click \"Mama Njeri Duka\"",
     "16. see text \"Sourced values\"",
@@ -280,30 +281,30 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52R6sexrpw\"",
+    "24. click \"apply @ M52R6yxcib2\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6sexrpw\"\"",
-    "27. click \"Delete @ Synthetic POVU test list 6sexrpw\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6yxcib2\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6yxcib2\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/d8a2c86b-3fc1-4b62-8baa-3e74e3508d15/apply",
+    "200 POST /api/v1/customer-data/facts/7bdf7bc6-8cd6-4d75-bd20-c6f2f6fcac6d/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/5e011cc2-1d85-4bd6-a0a5-922ebdf50de9/apply",
-    "200 DELETE /api/v1/customer-data/sources/418e04d1-6e67-44e2-a0f5-e557d9e74b01"
+    "409 POST /api/v1/customer-data/facts/43079546-dce0-401e-9230-2452601f94b1/apply",
+    "200 DELETE /api/v1/customer-data/sources/9278fcc1-7874-418a-bbeb-cc47a3ad6e89"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
-    "409 POST /api/v1/customer-data/facts/5e011cc2-1d85-4bd6-a0a5-922ebdf50de9/apply"
+    "409 POST /api/v1/customer-data/facts/43079546-dce0-401e-9230-2452601f94b1/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "6sexrpw",
+    "contains": "6yxcib2",
     "bytes": 3913
    },
    "shots": {
@@ -317,21 +318,21 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 10630,
+   "ms": 12169,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 6sp324i trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list 6sp324i, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6sp324i,,,,a6sp324i@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6sp324i,,,,b6sp324i@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6z9axqb trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6z9axqb, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6z9axqb,,,,a6z9axqb@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6z9axqb,,,,b6z9axqb@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"6sp324i\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6z9axqb\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
     "11. click \"Mama Njeri Duka\"",
     "12. see text \"Sourced values\"",
-    "13. see text \"· conflict\"",
+    "13. see text \"· conflict\" [ASCII: \"\\u00b7 conflict\"]",
     "14. API PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone -> 200",
     "15. click \"Mama Njeri Duka\"",
     "16. see text \"Sourced values\"",
@@ -342,30 +343,30 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52R6sp324i\"",
+    "24. click \"apply @ M52R6z9axqb\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6sp324i\"\"",
-    "27. click \"Delete @ Synthetic POVU test list 6sp324i\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6z9axqb\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6z9axqb\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/02698a90-1bfc-403a-8ad4-85a908827e7f/apply",
+    "200 POST /api/v1/customer-data/facts/b7b5994f-f71c-40bf-9787-837ee57fa67b/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/550cd0c4-5fd6-4036-aca8-01a53951ae8e/apply",
-    "200 DELETE /api/v1/customer-data/sources/a917dfc0-1374-4048-a4ef-6d2c9f1a10e6"
+    "409 POST /api/v1/customer-data/facts/a2be6add-971b-4cfa-8f5c-e0edacb5e47e/apply",
+    "200 DELETE /api/v1/customer-data/sources/f8fcf6fa-5b17-438d-8061-3b9df4e13e0d"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/ad57bc9c-847f-4051-8598-178cab520a75/apply",
-    "409 POST /api/v1/customer-data/facts/550cd0c4-5fd6-4036-aca8-01a53951ae8e/apply"
+    "409 POST /api/v1/customer-data/facts/a2be6add-971b-4cfa-8f5c-e0edacb5e47e/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "6sp324i",
+    "contains": "6z9axqb",
     "bytes": 3913
    },
    "shots": {

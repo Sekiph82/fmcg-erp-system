@@ -1,7 +1,1267 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-10T01:51:35.748Z",
+ "updated": "2026-12-10T08:18:59.690Z",
  "cells": {
+  "CMS-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "ms": 3470,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9o3h8tm refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-9o3h8tm",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/d3d2fc35-2f88-43e4-89c9-24ec6782f3e6?limit=200 contains \"m52-9o3h8tm\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/d3d2fc35-2f88-43e4-89c9-24ec6782f3e6 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-9o3h8tm -> 200, holds M52 9o3h8tm refill guide"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/d3d2fc35-2f88-43e4-89c9-24ec6782f3e6",
+    "200 POST /api/v1/cms/pages/d3d2fc35-2f88-43e4-89c9-24ec6782f3e6/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/d3d2fc35-2f88-43e4-89c9-24ec6782f3e6?limit=200",
+    "contains": "m52-9o3h8tm",
+    "bytes": 695
+   },
+   "shots": {
+    "before": "shots/CMS-1_cmo/desktop-en-before.jpg",
+    "after": "shots/CMS-1_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 4885,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9o676je refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-9o676je",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 9o676je POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 9o676je to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/93f6e14d-3958-400a-8199-1f4f572fdccb -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/93f6e14d-3958-400a-8199-1f4f572fdccb -> 200 contains \"M52 9o676je POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/93f6e14d-3958-400a-8199-1f4f572fdccb -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-9o676je -> 200, holds M52 9o676je POVU refill stations | Bring your bottle 9o676je to any POVU duka.",
+    "21. public page order: Bring your bottle 9o676je < M52 9o676je POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/93f6e14d-3958-400a-8199-1f4f572fdccb",
+    "200 POST /api/v1/cms/pages/93f6e14d-3958-400a-8199-1f4f572fdccb/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1_cmo/desktop-en-before.jpg",
+    "after": "shots/VS-1_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "BL-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "ms": 3690,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9oa0bhj refill tips",
+    "3. select \"Page kind\" = Blog post",
+    "4. click \"Add\"",
+    "5. see text \"Slug\"",
+    "6. fill \"Slug\" = m52-post-9oa0bhj",
+    "7. fill \"Author\" = POVU shop team",
+    "8. fill \"Meta title\" = M52 9oa0bhj refill tips | POVU",
+    "9. fill \"Meta description\" = How POVU shops refill AllClean, note 9oa0bhj",
+    "10. click \"Save draft|Save\"",
+    "11. backend readback GET /api/v1/cms/pages/d79ac7cf-ae70-4526-a556-5377e524d11c?limit=200 contains \"m52-post-9oa0bhj\"",
+    "12. click \"Run AEO check\"",
+    "13. last response has \"code\":\"author\",\"ok\":true",
+    "14. click \"Publish\"",
+    "15. API GET /api/v1/cms/pages/d79ac7cf-ae70-4526-a556-5377e524d11c -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "16. public /site/m52povu/en/blog/m52-post-9oa0bhj -> 200, holds M52 9oa0bhj refill tips | <title>M52 9oa0bhj refill tips | POVU | How POVU shops refill AllClean, note 9oa0bhj | BlogPosting | POVU shop team",
+    "17. public /site/m52povu/en/blog -> 200, holds M52 9oa0bhj refill tips"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/d79ac7cf-ae70-4526-a556-5377e524d11c",
+    "200 POST /api/v1/cms/pages/d79ac7cf-ae70-4526-a556-5377e524d11c/aeo-audit",
+    "200 POST /api/v1/cms/pages/d79ac7cf-ae70-4526-a556-5377e524d11c/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/d79ac7cf-ae70-4526-a556-5377e524d11c?limit=200",
+    "contains": "m52-post-9oa0bhj",
+    "bytes": 795
+   },
+   "shots": {
+    "before": "shots/BL-1_cmo/desktop-en-before.jpg",
+    "after": "shots/BL-1_cmo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "ms": 3553,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9psf62v refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-9psf62v",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/785a8808-6258-4658-b3f8-39e9956d838d?limit=200 contains \"m52-9psf62v\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/785a8808-6258-4658-b3f8-39e9956d838d -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-9psf62v -> 200, holds M52 9psf62v refill guide"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/785a8808-6258-4658-b3f8-39e9956d838d",
+    "200 POST /api/v1/cms/pages/785a8808-6258-4658-b3f8-39e9956d838d/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/785a8808-6258-4658-b3f8-39e9956d838d?limit=200",
+    "contains": "m52-9psf62v",
+    "bytes": 695
+   },
+   "shots": {
+    "before": "shots/CMS-1_cmo/desktop-sw-before.jpg",
+    "after": "shots/CMS-1_cmo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 5703,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9pv8ybm refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-9pv8ybm",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 9pv8ybm POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 9pv8ybm to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/666dbca3-d5bc-4cf0-90ab-9e6d41150fcf -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/666dbca3-d5bc-4cf0-90ab-9e6d41150fcf -> 200 contains \"M52 9pv8ybm POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/666dbca3-d5bc-4cf0-90ab-9e6d41150fcf -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-9pv8ybm -> 200, holds M52 9pv8ybm POVU refill stations | Bring your bottle 9pv8ybm to any POVU duka.",
+    "21. public page order: Bring your bottle 9pv8ybm < M52 9pv8ybm POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/666dbca3-d5bc-4cf0-90ab-9e6d41150fcf",
+    "200 POST /api/v1/cms/pages/666dbca3-d5bc-4cf0-90ab-9e6d41150fcf/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1_cmo/desktop-sw-before.jpg",
+    "after": "shots/VS-1_cmo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "BL-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "ms": 4745,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9pzpgs6 refill tips",
+    "3. select \"Page kind\" = Chapisho la blogu",
+    "4. click \"Add\"",
+    "5. see text \"Slug\"",
+    "6. fill \"Slug\" = m52-post-9pzpgs6",
+    "7. fill \"Author\" = POVU shop team",
+    "8. fill \"Meta title\" = M52 9pzpgs6 refill tips | POVU",
+    "9. fill \"Meta description\" = How POVU shops refill AllClean, note 9pzpgs6",
+    "10. click \"Save draft|Save\"",
+    "11. backend readback GET /api/v1/cms/pages/f7002e50-f1ee-4e73-899a-fded518180d9?limit=200 contains \"m52-post-9pzpgs6\"",
+    "12. click \"Run AEO check\"",
+    "13. last response has \"code\":\"author\",\"ok\":true",
+    "14. click \"Publish\"",
+    "15. API GET /api/v1/cms/pages/f7002e50-f1ee-4e73-899a-fded518180d9 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "16. public /site/m52povu/en/blog/m52-post-9pzpgs6 -> 200, holds M52 9pzpgs6 refill tips | <title>M52 9pzpgs6 refill tips | POVU | How POVU shops refill AllClean, note 9pzpgs6 | BlogPosting | POVU shop team",
+    "17. public /site/m52povu/en/blog -> 200, holds M52 9pzpgs6 refill tips"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/f7002e50-f1ee-4e73-899a-fded518180d9",
+    "200 POST /api/v1/cms/pages/f7002e50-f1ee-4e73-899a-fded518180d9/aeo-audit",
+    "200 POST /api/v1/cms/pages/f7002e50-f1ee-4e73-899a-fded518180d9/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/f7002e50-f1ee-4e73-899a-fded518180d9?limit=200",
+    "contains": "m52-post-9pzpgs6",
+    "bytes": 795
+   },
+   "shots": {
+    "before": "shots/BL-1_cmo/desktop-sw-before.jpg",
+    "after": "shots/BL-1_cmo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "ms": 3286,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9rnc9x1 refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-9rnc9x1",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/2f68371f-fc74-4f50-8d9c-b55af6452229?limit=200 contains \"m52-9rnc9x1\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/2f68371f-fc74-4f50-8d9c-b55af6452229 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-9rnc9x1 -> 200, holds M52 9rnc9x1 refill guide"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/2f68371f-fc74-4f50-8d9c-b55af6452229",
+    "200 POST /api/v1/cms/pages/2f68371f-fc74-4f50-8d9c-b55af6452229/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/2f68371f-fc74-4f50-8d9c-b55af6452229?limit=200",
+    "contains": "m52-9rnc9x1",
+    "bytes": 695
+   },
+   "shots": {
+    "before": "shots/CMS-1_cmo/desktop-tr-before.jpg",
+    "after": "shots/CMS-1_cmo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 5431,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9rpxhjc refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-9rpxhjc",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 9rpxhjc POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 9rpxhjc to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/d03ad6e9-2450-4464-b1b9-068efc8d025c -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/d03ad6e9-2450-4464-b1b9-068efc8d025c -> 200 contains \"M52 9rpxhjc POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/d03ad6e9-2450-4464-b1b9-068efc8d025c -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-9rpxhjc -> 200, holds M52 9rpxhjc POVU refill stations | Bring your bottle 9rpxhjc to any POVU duka.",
+    "21. public page order: Bring your bottle 9rpxhjc < M52 9rpxhjc POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/d03ad6e9-2450-4464-b1b9-068efc8d025c",
+    "200 POST /api/v1/cms/pages/d03ad6e9-2450-4464-b1b9-068efc8d025c/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1_cmo/desktop-tr-before.jpg",
+    "after": "shots/VS-1_cmo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "BL-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "ms": 4284,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9ru69qb refill tips",
+    "3. select \"Page kind\" = Blog yazısı",
+    "4. click \"Add\"",
+    "5. see text \"Slug\"",
+    "6. fill \"Slug\" = m52-post-9ru69qb",
+    "7. fill \"Author\" = POVU shop team",
+    "8. fill \"Meta title\" = M52 9ru69qb refill tips | POVU",
+    "9. fill \"Meta description\" = How POVU shops refill AllClean, note 9ru69qb",
+    "10. click \"Save draft|Save\"",
+    "11. backend readback GET /api/v1/cms/pages/7dfd1a66-5bc5-4a15-8ca9-4e94df93f3c2?limit=200 contains \"m52-post-9ru69qb\"",
+    "12. click \"Run AEO check\"",
+    "13. last response has \"code\":\"author\",\"ok\":true",
+    "14. click \"Publish\"",
+    "15. API GET /api/v1/cms/pages/7dfd1a66-5bc5-4a15-8ca9-4e94df93f3c2 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "16. public /site/m52povu/en/blog/m52-post-9ru69qb -> 200, holds M52 9ru69qb refill tips | <title>M52 9ru69qb refill tips | POVU | How POVU shops refill AllClean, note 9ru69qb | BlogPosting | POVU shop team",
+    "17. public /site/m52povu/en/blog -> 200, holds M52 9ru69qb refill tips"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/7dfd1a66-5bc5-4a15-8ca9-4e94df93f3c2",
+    "200 POST /api/v1/cms/pages/7dfd1a66-5bc5-4a15-8ca9-4e94df93f3c2/aeo-audit",
+    "200 POST /api/v1/cms/pages/7dfd1a66-5bc5-4a15-8ca9-4e94df93f3c2/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/7dfd1a66-5bc5-4a15-8ca9-4e94df93f3c2?limit=200",
+    "contains": "m52-post-9ru69qb",
+    "bytes": 795
+   },
+   "shots": {
+    "before": "shots/BL-1_cmo/desktop-tr-before.jpg",
+    "after": "shots/BL-1_cmo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "ms": 3464,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9tb1zom refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-9tb1zom",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/a2216399-de2b-4cbf-9b12-7e63765ca411?limit=200 contains \"m52-9tb1zom\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/a2216399-de2b-4cbf-9b12-7e63765ca411 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-9tb1zom -> 200, holds M52 9tb1zom refill guide"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/a2216399-de2b-4cbf-9b12-7e63765ca411",
+    "200 POST /api/v1/cms/pages/a2216399-de2b-4cbf-9b12-7e63765ca411/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/a2216399-de2b-4cbf-9b12-7e63765ca411?limit=200",
+    "contains": "m52-9tb1zom",
+    "bytes": 695
+   },
+   "shots": {
+    "before": "shots/CMS-1_cmo/mobile-en-before.jpg",
+    "after": "shots/CMS-1_cmo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 5776,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9tdsbbs refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-9tdsbbs",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 9tdsbbs POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 9tdsbbs to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/6764d24a-dc13-41ef-b662-b11204510c2b -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/6764d24a-dc13-41ef-b662-b11204510c2b -> 200 contains \"M52 9tdsbbs POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/6764d24a-dc13-41ef-b662-b11204510c2b -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-9tdsbbs -> 200, holds M52 9tdsbbs POVU refill stations | Bring your bottle 9tdsbbs to any POVU duka.",
+    "21. public page order: Bring your bottle 9tdsbbs < M52 9tdsbbs POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/6764d24a-dc13-41ef-b662-b11204510c2b",
+    "200 POST /api/v1/cms/pages/6764d24a-dc13-41ef-b662-b11204510c2b/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1_cmo/mobile-en-before.jpg",
+    "after": "shots/VS-1_cmo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "BL-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "ms": 4061,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9tibrtq refill tips",
+    "3. select \"Page kind\" = Blog post",
+    "4. click \"Add\"",
+    "5. see text \"Slug\"",
+    "6. fill \"Slug\" = m52-post-9tibrtq",
+    "7. fill \"Author\" = POVU shop team",
+    "8. fill \"Meta title\" = M52 9tibrtq refill tips | POVU",
+    "9. fill \"Meta description\" = How POVU shops refill AllClean, note 9tibrtq",
+    "10. click \"Save draft|Save\"",
+    "11. backend readback GET /api/v1/cms/pages/74011c2b-fa15-45a1-8a46-72db23f902db?limit=200 contains \"m52-post-9tibrtq\"",
+    "12. click \"Run AEO check\"",
+    "13. last response has \"code\":\"author\",\"ok\":true",
+    "14. click \"Publish\"",
+    "15. API GET /api/v1/cms/pages/74011c2b-fa15-45a1-8a46-72db23f902db -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "16. public /site/m52povu/en/blog/m52-post-9tibrtq -> 200, holds M52 9tibrtq refill tips | <title>M52 9tibrtq refill tips | POVU | How POVU shops refill AllClean, note 9tibrtq | BlogPosting | POVU shop team",
+    "17. public /site/m52povu/en/blog -> 200, holds M52 9tibrtq refill tips"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/74011c2b-fa15-45a1-8a46-72db23f902db",
+    "200 POST /api/v1/cms/pages/74011c2b-fa15-45a1-8a46-72db23f902db/aeo-audit",
+    "200 POST /api/v1/cms/pages/74011c2b-fa15-45a1-8a46-72db23f902db/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/74011c2b-fa15-45a1-8a46-72db23f902db?limit=200",
+    "contains": "m52-post-9tibrtq",
+    "bytes": 795
+   },
+   "shots": {
+    "before": "shots/BL-1_cmo/mobile-en-before.jpg",
+    "after": "shots/BL-1_cmo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "ms": 3437,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9v3zzmt refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-9v3zzmt",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/f57e4307-c264-462f-9c07-0107d20eab79?limit=200 contains \"m52-9v3zzmt\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/f57e4307-c264-462f-9c07-0107d20eab79 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-9v3zzmt -> 200, holds M52 9v3zzmt refill guide"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/f57e4307-c264-462f-9c07-0107d20eab79",
+    "200 POST /api/v1/cms/pages/f57e4307-c264-462f-9c07-0107d20eab79/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/f57e4307-c264-462f-9c07-0107d20eab79?limit=200",
+    "contains": "m52-9v3zzmt",
+    "bytes": 695
+   },
+   "shots": {
+    "before": "shots/CMS-1_cmo/mobile-sw-before.jpg",
+    "after": "shots/CMS-1_cmo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 4987,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9v6orot refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-9v6orot",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 9v6orot POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 9v6orot to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/ea4a130d-48dc-4f9d-bc1a-a8c8f786da56 -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/ea4a130d-48dc-4f9d-bc1a-a8c8f786da56 -> 200 contains \"M52 9v6orot POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/ea4a130d-48dc-4f9d-bc1a-a8c8f786da56 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-9v6orot -> 200, holds M52 9v6orot POVU refill stations | Bring your bottle 9v6orot to any POVU duka.",
+    "21. public page order: Bring your bottle 9v6orot < M52 9v6orot POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/ea4a130d-48dc-4f9d-bc1a-a8c8f786da56",
+    "200 POST /api/v1/cms/pages/ea4a130d-48dc-4f9d-bc1a-a8c8f786da56/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1_cmo/mobile-sw-before.jpg",
+    "after": "shots/VS-1_cmo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "BL-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "ms": 4880,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9vakuh8 refill tips",
+    "3. select \"Page kind\" = Chapisho la blogu",
+    "4. click \"Add\"",
+    "5. see text \"Slug\"",
+    "6. fill \"Slug\" = m52-post-9vakuh8",
+    "7. fill \"Author\" = POVU shop team",
+    "8. fill \"Meta title\" = M52 9vakuh8 refill tips | POVU",
+    "9. fill \"Meta description\" = How POVU shops refill AllClean, note 9vakuh8",
+    "10. click \"Save draft|Save\"",
+    "11. backend readback GET /api/v1/cms/pages/9e84f10e-99c7-4ac4-9507-a4cb21abcdb6?limit=200 contains \"m52-post-9vakuh8\"",
+    "12. click \"Run AEO check\"",
+    "13. last response has \"code\":\"author\",\"ok\":true",
+    "14. click \"Publish\"",
+    "15. API GET /api/v1/cms/pages/9e84f10e-99c7-4ac4-9507-a4cb21abcdb6 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "16. public /site/m52povu/en/blog/m52-post-9vakuh8 -> 200, holds M52 9vakuh8 refill tips | <title>M52 9vakuh8 refill tips | POVU | How POVU shops refill AllClean, note 9vakuh8 | BlogPosting | POVU shop team",
+    "17. public /site/m52povu/en/blog -> 200, holds M52 9vakuh8 refill tips"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/9e84f10e-99c7-4ac4-9507-a4cb21abcdb6",
+    "200 POST /api/v1/cms/pages/9e84f10e-99c7-4ac4-9507-a4cb21abcdb6/aeo-audit",
+    "200 POST /api/v1/cms/pages/9e84f10e-99c7-4ac4-9507-a4cb21abcdb6/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/9e84f10e-99c7-4ac4-9507-a4cb21abcdb6?limit=200",
+    "contains": "m52-post-9vakuh8",
+    "bytes": 795
+   },
+   "shots": {
+    "before": "shots/BL-1_cmo/mobile-sw-before.jpg",
+    "after": "shots/BL-1_cmo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "ms": 3442,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9wz3naq refill guide",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-9wz3naq",
+    "6. click \"Save draft|Save\"",
+    "7. backend readback GET /api/v1/cms/pages/05d85270-9f5b-4f45-8902-f72a358baf13?limit=200 contains \"m52-9wz3naq\"",
+    "8. click \"Publish\"",
+    "9. API GET /api/v1/cms/pages/05d85270-9f5b-4f45-8902-f72a358baf13 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "10. public /site/m52povu/en/m52-9wz3naq -> 200, holds M52 9wz3naq refill guide"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/05d85270-9f5b-4f45-8902-f72a358baf13",
+    "200 POST /api/v1/cms/pages/05d85270-9f5b-4f45-8902-f72a358baf13/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/05d85270-9f5b-4f45-8902-f72a358baf13?limit=200",
+    "contains": "m52-9wz3naq",
+    "bytes": 695
+   },
+   "shots": {
+    "before": "shots/CMS-1_cmo/mobile-tr-before.jpg",
+    "after": "shots/CMS-1_cmo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "ms": 6126,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9x1tbna refill stations",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. fill \"Slug\" = m52-vs-9x1tbna",
+    "6. select \"Block type\" = section",
+    "7. click \"Add block\"",
+    "8. select \"Block type\" = heading",
+    "9. click \"Add block\"",
+    "10. fill \"Text\" = M52 9x1tbna POVU refill stations",
+    "11. select \"Block type\" = text",
+    "12. click \"Add block\"",
+    "13. fill \"Text (**bold**, [label](/path))\" = Bring your bottle 9x1tbna to any POVU duka.",
+    "14. click \"Move up\"",
+    "15. click \"Save draft\"",
+    "16. API GET /api/v1/cms/pages/ffed8635-9e33-49eb-b438-054ec5cc3e23 -> 200 contains \"\"type\":\"section\"\"",
+    "17. API GET /api/v1/cms/pages/ffed8635-9e33-49eb-b438-054ec5cc3e23 -> 200 contains \"M52 9x1tbna POVU refill stations\"",
+    "18. click \"Publish\"",
+    "19. API GET /api/v1/cms/pages/ffed8635-9e33-49eb-b438-054ec5cc3e23 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "20. public /site/m52povu/en/m52-vs-9x1tbna -> 200, holds M52 9x1tbna POVU refill stations | Bring your bottle 9x1tbna to any POVU duka.",
+    "21. public page order: Bring your bottle 9x1tbna < M52 9x1tbna POVU refill stations"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/ffed8635-9e33-49eb-b438-054ec5cc3e23",
+    "200 POST /api/v1/cms/pages/ffed8635-9e33-49eb-b438-054ec5cc3e23/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-1_cmo/mobile-tr-before.jpg",
+    "after": "shots/VS-1_cmo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "BL-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "ms": 6183,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 9x6lsev refill tips",
+    "3. select \"Page kind\" = Blog yazısı",
+    "4. click \"Add\"",
+    "5. see text \"Slug\"",
+    "6. fill \"Slug\" = m52-post-9x6lsev",
+    "7. fill \"Author\" = POVU shop team",
+    "8. fill \"Meta title\" = M52 9x6lsev refill tips | POVU",
+    "9. fill \"Meta description\" = How POVU shops refill AllClean, note 9x6lsev",
+    "10. click \"Save draft|Save\"",
+    "11. backend readback GET /api/v1/cms/pages/bdfd5ffd-3fff-40aa-8edc-55ed206ff394?limit=200 contains \"m52-post-9x6lsev\"",
+    "12. click \"Run AEO check\"",
+    "13. last response has \"code\":\"author\",\"ok\":true",
+    "14. click \"Publish\"",
+    "15. API GET /api/v1/cms/pages/bdfd5ffd-3fff-40aa-8edc-55ed206ff394 -> 200 contains \"\"status\":\"PUBLISHED\"\"",
+    "16. public /site/m52povu/en/blog/m52-post-9x6lsev -> 200, holds M52 9x6lsev refill tips | <title>M52 9x6lsev refill tips | POVU | How POVU shops refill AllClean, note 9x6lsev | BlogPosting | POVU shop team",
+    "17. public /site/m52povu/en/blog -> 200, holds M52 9x6lsev refill tips"
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "200 PATCH /api/v1/cms/pages/bdfd5ffd-3fff-40aa-8edc-55ed206ff394",
+    "200 POST /api/v1/cms/pages/bdfd5ffd-3fff-40aa-8edc-55ed206ff394/aeo-audit",
+    "200 POST /api/v1/cms/pages/bdfd5ffd-3fff-40aa-8edc-55ed206ff394/publish"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/cms/pages/bdfd5ffd-3fff-40aa-8edc-55ed206ff394?limit=200",
+    "contains": "m52-post-9x6lsev",
+    "bytes": 795
+   },
+   "shots": {
+    "before": "shots/BL-1_cmo/mobile-tr-before.jpg",
+    "after": "shots/BL-1_cmo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-2@digital_marketing_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "ms": 6963,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 7ha1pfr AEO set",
+    "5. select \"Language\" = English",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Configured AI provider (costs money)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 7ha1pfr AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/8257b5ea-8192-4197-ac85-53a69107b23f/run",
+    "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2_digital_marketing_manager/desktop-en-before.jpg",
+    "after": "shots/CMS-2_digital_marketing_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2@digital_marketing_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 6532,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 7hlk0ms conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 7hlk0ms conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 7hlk0ms written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 7hlk0ms stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
+    "14. API GET /api/v1/cms/pages/c09d79f4-0e80-428f-b9fc-b5b8f5b8082d -> 200 contains \"M52 7hlk0ms written by the other editor\" lacks \"M52 7hlk0ms stale editor title\"",
+    "15. API GET /api/v1/cms/pages/c09d79f4-0e80-428f-b9fc-b5b8f5b8082d -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/c09d79f4-0e80-428f-b9fc-b5b8f5b8082d"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/c09d79f4-0e80-428f-b9fc-b5b8f5b8082d"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2_digital_marketing_manager/desktop-en-before.jpg",
+    "after": "shots/VS-2_digital_marketing_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-2@digital_marketing_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "ms": 7478,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 7if6vk9 AEO set",
+    "5. select \"Language\" = Kiingereza",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 7if6vk9 AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/4968aaef-5dda-4ee9-8a8f-73bc7fe32c64/run",
+    "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2_digital_marketing_manager/desktop-sw-before.jpg",
+    "after": "shots/CMS-2_digital_marketing_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2@digital_marketing_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 5472,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 7iqonzy conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 7iqonzy conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 7iqonzy written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 7iqonzy stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
+    "14. API GET /api/v1/cms/pages/6f84aebb-c41e-43a0-960b-e8f5594a55be -> 200 contains \"M52 7iqonzy written by the other editor\" lacks \"M52 7iqonzy stale editor title\"",
+    "15. API GET /api/v1/cms/pages/6f84aebb-c41e-43a0-960b-e8f5594a55be -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/6f84aebb-c41e-43a0-960b-e8f5594a55be"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/6f84aebb-c41e-43a0-960b-e8f5594a55be"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2_digital_marketing_manager/desktop-sw-before.jpg",
+    "after": "shots/VS-2_digital_marketing_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-2@digital_marketing_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "ms": 8608,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 7jlqbmw AEO set",
+    "5. select \"Language\" = İngilizce",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 7jlqbmw AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/c56c56c5-815e-454c-ae6e-35994334bbbf/run",
+    "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2_digital_marketing_manager/desktop-tr-before.jpg",
+    "after": "shots/CMS-2_digital_marketing_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2@digital_marketing_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 5794,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 7jzc8j7 conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 7jzc8j7 conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 7jzc8j7 written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 7jzc8j7 stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
+    "14. API GET /api/v1/cms/pages/0e8b4106-b9eb-4671-9e15-a06ce7178c99 -> 200 contains \"M52 7jzc8j7 written by the other editor\" lacks \"M52 7jzc8j7 stale editor title\"",
+    "15. API GET /api/v1/cms/pages/0e8b4106-b9eb-4671-9e15-a06ce7178c99 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/0e8b4106-b9eb-4671-9e15-a06ce7178c99"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/0e8b4106-b9eb-4671-9e15-a06ce7178c99"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2_digital_marketing_manager/desktop-tr-before.jpg",
+    "after": "shots/VS-2_digital_marketing_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-2@digital_marketing_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "ms": 7032,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 7ktc9y6 AEO set",
+    "5. select \"Language\" = English",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Configured AI provider (costs money)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 7ktc9y6 AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/2f77376d-7adf-425a-989b-605875655c35/run",
+    "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2_digital_marketing_manager/mobile-en-before.jpg",
+    "after": "shots/CMS-2_digital_marketing_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2@digital_marketing_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 6253,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 7l4saie conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 7l4saie conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 7l4saie written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 7l4saie stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
+    "14. API GET /api/v1/cms/pages/f5d23562-a982-43a9-b98a-e52f0a462d4e -> 200 contains \"M52 7l4saie written by the other editor\" lacks \"M52 7l4saie stale editor title\"",
+    "15. API GET /api/v1/cms/pages/f5d23562-a982-43a9-b98a-e52f0a462d4e -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/f5d23562-a982-43a9-b98a-e52f0a462d4e"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/f5d23562-a982-43a9-b98a-e52f0a462d4e"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2_digital_marketing_manager/mobile-en-before.jpg",
+    "after": "shots/VS-2_digital_marketing_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-2@digital_marketing_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "ms": 8674,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 7pulu6l AEO set",
+    "5. select \"Language\" = Kiingereza",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 7pulu6l AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/d1682d0b-9291-4f21-be9f-f2b8a0cd4732/run",
+    "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2_digital_marketing_manager/mobile-sw-before.jpg",
+    "after": "shots/CMS-2_digital_marketing_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2@digital_marketing_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 6418,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 7q8mmh1 conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 7q8mmh1 conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 7q8mmh1 written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 7q8mmh1 stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
+    "14. API GET /api/v1/cms/pages/35f41c38-0ce6-47fb-9d18-9589a6c129ec -> 200 contains \"M52 7q8mmh1 written by the other editor\" lacks \"M52 7q8mmh1 stale editor title\"",
+    "15. API GET /api/v1/cms/pages/35f41c38-0ce6-47fb-9d18-9589a6c129ec -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/35f41c38-0ce6-47fb-9d18-9589a6c129ec"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/35f41c38-0ce6-47fb-9d18-9589a6c129ec"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2_digital_marketing_manager/mobile-sw-before.jpg",
+    "after": "shots/VS-2_digital_marketing_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "CMS-2@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "ms": 7833,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 7r3uljg AEO set",
+    "5. select \"Language\" = İngilizce",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 7r3uljg AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/db8f0aad-d67d-4525-b445-b0029e1ac097/run",
+    "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/CMS-2_digital_marketing_manager/mobile-tr-before.jpg",
+    "after": "shots/CMS-2_digital_marketing_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-2@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "ms": 5841,
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 7rgkak0 conflict page",
+    "3. click \"Add\"",
+    "4. see text \"Slug\"",
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 7rgkak0 conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 7rgkak0 written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 7rgkak0 stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
+    "14. API GET /api/v1/cms/pages/8d8eec70-1c50-4136-a02c-8a11de93ed4c -> 200 contains \"M52 7rgkak0 written by the other editor\" lacks \"M52 7rgkak0 stale editor title\"",
+    "15. API GET /api/v1/cms/pages/8d8eec70-1c50-4136-a02c-8a11de93ed4c -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/cms/pages",
+    "409 PATCH /api/v1/cms/pages/8d8eec70-1c50-4136-a02c-8a11de93ed4c"
+   ],
+   "whitelisted_4xx": [
+    "409 PATCH /api/v1/cms/pages/8d8eec70-1c50-4136-a02c-8a11de93ed4c"
+   ],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-2_digital_marketing_manager/mobile-tr-before.jpg",
+    "after": "shots/VS-2_digital_marketing_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "CMS-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -43,25 +1303,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
-   "ms": 2897,
+   "ms": 11436,
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
-    "2. API POST /api/v1/seo-pro/aeo/sets -> id cc03f68f-02cb-4574-931c-fd2e462b7593",
-    "3. API POST /api/v1/seo-pro/aeo/sets/cc03f68f-02cb-4574-931c-fd2e462b7593/run -> 201 contains \"\"status\":\"DONE\"\"",
-    "4. open /dashboard/marketing/website",
-    "5. open row \"POVU\"",
-    "6. click \"Run AEO check\"",
-    "7. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
-    "8. see text \"checks met\"",
-    "9. last response has \"code\":\"faq_schema\"",
-    "10. last response has \"code\":\"language\",\"ok\":true",
-    "11. last response has \"status\":\"MEASURED\"",
-    "12. see text \"measured\"",
-    "13. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
-    "14. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
-    "15. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"samples\":2\""
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 6qeodlw AEO set",
+    "5. select \"Language\" = English",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Configured AI provider (costs money)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 6qeodlw AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
    ],
    "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/aa356174-6845-4662-b89f-41e50b48cfd8/run",
     "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
    ],
    "whitelisted_4xx": [],
@@ -165,26 +1439,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 4196,
+   "ms": 8010,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 whmixbq conflict page",
+    "2. fill \"New page title\" = M52 6q8eam9 conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88 -> 200",
-    "6. fill \"Page title\" = M52 whmixbq stale editor title",
-    "7. click \"Save draft|Save\"",
-    "8. last response has after you opened it",
-    "9. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
-    "10. API GET /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88 -> 200 contains \"M52 whmixbq written by the other editor\" lacks \"M52 whmixbq stale editor title\"",
-    "11. API GET /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 6q8eam9 conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 6q8eam9 written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 6q8eam9 stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
+    "14. API GET /api/v1/cms/pages/5bace8fe-87bd-48bb-8037-5a99b3c5bad6 -> 200 contains \"M52 6q8eam9 written by the other editor\" lacks \"M52 6q8eam9 stale editor title\"",
+    "15. API GET /api/v1/cms/pages/5bace8fe-87bd-48bb-8037-5a99b3c5bad6 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88"
+    "409 PATCH /api/v1/cms/pages/5bace8fe-87bd-48bb-8037-5a99b3c5bad6"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/e97e0a1a-3109-4ff6-91c2-c91230ba5b88"
+    "409 PATCH /api/v1/cms/pages/5bace8fe-87bd-48bb-8037-5a99b3c5bad6"
    ],
    "tolerated": [],
    "readback": null,
@@ -235,25 +1513,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
-   "ms": 3101,
+   "ms": 10296,
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
-    "2. API POST /api/v1/seo-pro/aeo/sets -> id 4e47c2cd-fd0e-4c3b-9e62-f6573d054978",
-    "3. API POST /api/v1/seo-pro/aeo/sets/4e47c2cd-fd0e-4c3b-9e62-f6573d054978/run -> 201 contains \"\"status\":\"DONE\"\"",
-    "4. open /dashboard/marketing/website",
-    "5. open row \"POVU\"",
-    "6. click \"Run AEO check\"",
-    "7. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
-    "8. see text \"checks met\"",
-    "9. last response has \"code\":\"faq_schema\"",
-    "10. last response has \"code\":\"language\",\"ok\":true",
-    "11. last response has \"status\":\"MEASURED\"",
-    "12. see text \"measured\"",
-    "13. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
-    "14. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
-    "15. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"samples\":2\""
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 6rgxj9f AEO set",
+    "5. select \"Language\" = Kiingereza",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 6rgxj9f AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
    ],
    "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/28b7e8e9-d3fe-46ad-bf1f-468a2ac83626/run",
     "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
    ],
    "whitelisted_4xx": [],
@@ -357,26 +1649,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 2949,
+   "ms": 6713,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 whovpxq conflict page",
+    "2. fill \"New page title\" = M52 6rbouak conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af -> 200",
-    "6. fill \"Page title\" = M52 whovpxq stale editor title",
-    "7. click \"Save draft|Save\"",
-    "8. last response has after you opened it",
-    "9. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
-    "10. API GET /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af -> 200 contains \"M52 whovpxq written by the other editor\" lacks \"M52 whovpxq stale editor title\"",
-    "11. API GET /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 6rbouak conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 6rbouak written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 6rbouak stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
+    "14. API GET /api/v1/cms/pages/a17b4db0-f598-4f93-80f1-d2cf1b94212c -> 200 contains \"M52 6rbouak written by the other editor\" lacks \"M52 6rbouak stale editor title\"",
+    "15. API GET /api/v1/cms/pages/a17b4db0-f598-4f93-80f1-d2cf1b94212c -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af"
+    "409 PATCH /api/v1/cms/pages/a17b4db0-f598-4f93-80f1-d2cf1b94212c"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/39a9e9f2-31cb-4c6d-96f1-ae3c8d2b23af"
+    "409 PATCH /api/v1/cms/pages/a17b4db0-f598-4f93-80f1-d2cf1b94212c"
    ],
    "tolerated": [],
    "readback": null,
@@ -427,25 +1723,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
-   "ms": 3577,
+   "ms": 9320,
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
-    "2. API POST /api/v1/seo-pro/aeo/sets -> id 58a3e2fc-317d-4ad7-a5a7-810e5730e79a",
-    "3. API POST /api/v1/seo-pro/aeo/sets/58a3e2fc-317d-4ad7-a5a7-810e5730e79a/run -> 201 contains \"\"status\":\"DONE\"\"",
-    "4. open /dashboard/marketing/website",
-    "5. open row \"POVU\"",
-    "6. click \"Run AEO check\"",
-    "7. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
-    "8. see text \"checks met\"",
-    "9. last response has \"code\":\"faq_schema\"",
-    "10. last response has \"code\":\"language\",\"ok\":true",
-    "11. last response has \"status\":\"MEASURED\"",
-    "12. see text \"measured\"",
-    "13. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
-    "14. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
-    "15. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"samples\":2\""
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 6smpblo AEO set",
+    "5. select \"Language\" = İngilizce",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 6smpblo AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
    ],
    "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/02bc9807-1597-4cb4-b575-ef9f5a5ae7c9/run",
     "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
    ],
    "whitelisted_4xx": [],
@@ -549,26 +1859,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 4567,
+   "ms": 10610,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 whxg08z conflict page",
+    "2. fill \"New page title\" = M52 6sefitp conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6 -> 200",
-    "6. fill \"Page title\" = M52 whxg08z stale editor title",
-    "7. click \"Save draft|Save\"",
-    "8. last response has after you opened it",
-    "9. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
-    "10. API GET /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6 -> 200 contains \"M52 whxg08z written by the other editor\" lacks \"M52 whxg08z stale editor title\"",
-    "11. API GET /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 6sefitp conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 6sefitp written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 6sefitp stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
+    "14. API GET /api/v1/cms/pages/afb02cd8-6df1-4d04-b36e-c58735914840 -> 200 contains \"M52 6sefitp written by the other editor\" lacks \"M52 6sefitp stale editor title\"",
+    "15. API GET /api/v1/cms/pages/afb02cd8-6df1-4d04-b36e-c58735914840 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6"
+    "409 PATCH /api/v1/cms/pages/afb02cd8-6df1-4d04-b36e-c58735914840"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/d4da768a-1b5c-4138-b4a9-46cc7bb14ee6"
+    "409 PATCH /api/v1/cms/pages/afb02cd8-6df1-4d04-b36e-c58735914840"
    ],
    "tolerated": [],
    "readback": null,
@@ -619,25 +1933,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
-   "ms": 2620,
+   "ms": 6852,
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
-    "2. API POST /api/v1/seo-pro/aeo/sets -> id 6a4bb872-d745-4632-87a6-404e90c08e31",
-    "3. API POST /api/v1/seo-pro/aeo/sets/6a4bb872-d745-4632-87a6-404e90c08e31/run -> 201 contains \"\"status\":\"DONE\"\"",
-    "4. open /dashboard/marketing/website",
-    "5. open row \"POVU\"",
-    "6. click \"Run AEO check\"",
-    "7. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
-    "8. see text \"checks met\"",
-    "9. last response has \"code\":\"faq_schema\"",
-    "10. last response has \"code\":\"language\",\"ok\":true",
-    "11. last response has \"status\":\"MEASURED\"",
-    "12. see text \"measured\"",
-    "13. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
-    "14. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
-    "15. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"samples\":2\""
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 6ter09m AEO set",
+    "5. select \"Language\" = English",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Configured AI provider (costs money)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 6ter09m AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
    ],
    "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/fb452f17-871f-417c-ba20-1b1249aa440d/run",
     "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
    ],
    "whitelisted_4xx": [],
@@ -741,26 +2069,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 3186,
+   "ms": 5801,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 whzu11f conflict page",
+    "2. fill \"New page title\" = M52 6ta84gu conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be -> 200",
-    "6. fill \"Page title\" = M52 whzu11f stale editor title",
-    "7. click \"Save draft|Save\"",
-    "8. last response has after you opened it",
-    "9. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
-    "10. API GET /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be -> 200 contains \"M52 whzu11f written by the other editor\" lacks \"M52 whzu11f stale editor title\"",
-    "11. API GET /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 6ta84gu conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 6ta84gu written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 6ta84gu stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} saved this {what} after you opened it. Your changes were NOT saved: copy w\"",
+    "14. API GET /api/v1/cms/pages/f6d14933-28c0-4ab3-888b-3e075e240219 -> 200 contains \"M52 6ta84gu written by the other editor\" lacks \"M52 6ta84gu stale editor title\"",
+    "15. API GET /api/v1/cms/pages/f6d14933-28c0-4ab3-888b-3e075e240219 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be"
+    "409 PATCH /api/v1/cms/pages/f6d14933-28c0-4ab3-888b-3e075e240219"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/652ae34e-1da8-4bd1-9e4a-4387caf787be"
+    "409 PATCH /api/v1/cms/pages/f6d14933-28c0-4ab3-888b-3e075e240219"
    ],
    "tolerated": [],
    "readback": null,
@@ -811,25 +2143,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
-   "ms": 2817,
+   "ms": 8687,
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
-    "2. API POST /api/v1/seo-pro/aeo/sets -> id 8b06274d-5550-49c9-b8b7-16e13d24371f",
-    "3. API POST /api/v1/seo-pro/aeo/sets/8b06274d-5550-49c9-b8b7-16e13d24371f/run -> 201 contains \"\"status\":\"DONE\"\"",
-    "4. open /dashboard/marketing/website",
-    "5. open row \"POVU\"",
-    "6. click \"Run AEO check\"",
-    "7. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
-    "8. see text \"checks met\"",
-    "9. last response has \"code\":\"faq_schema\"",
-    "10. last response has \"code\":\"language\",\"ok\":true",
-    "11. last response has \"status\":\"MEASURED\"",
-    "12. see text \"measured\"",
-    "13. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
-    "14. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
-    "15. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"samples\":2\""
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 6u7ztxj AEO set",
+    "5. select \"Language\" = Kiingereza",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 6u7ztxj AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
    ],
    "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/e9fb7839-87c6-4500-8116-5ea7d1410012/run",
     "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
    ],
    "whitelisted_4xx": [],
@@ -933,26 +2279,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 4841,
+   "ms": 5837,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 wi8k9ea conflict page",
+    "2. fill \"New page title\" = M52 6u3f4eh conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993 -> 200",
-    "6. fill \"Page title\" = M52 wi8k9ea stale editor title",
-    "7. click \"Save draft|Save\"",
-    "8. last response has after you opened it",
-    "9. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
-    "10. API GET /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993 -> 200 contains \"M52 wi8k9ea written by the other editor\" lacks \"M52 wi8k9ea stale editor title\"",
-    "11. API GET /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 6u3f4eh conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 6u3f4eh written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 6u3f4eh stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who} amehifadhi kipengele hiki ({what}) baada ya wewe kukifungua. Mabadiliko ya\"",
+    "14. API GET /api/v1/cms/pages/dd6382a4-97b6-414f-9ea2-8dd2e505d3b2 -> 200 contains \"M52 6u3f4eh written by the other editor\" lacks \"M52 6u3f4eh stale editor title\"",
+    "15. API GET /api/v1/cms/pages/dd6382a4-97b6-414f-9ea2-8dd2e505d3b2 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993"
+    "409 PATCH /api/v1/cms/pages/dd6382a4-97b6-414f-9ea2-8dd2e505d3b2"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/b8b66e43-f2d9-4293-aef9-f2815e487993"
+    "409 PATCH /api/v1/cms/pages/dd6382a4-97b6-414f-9ea2-8dd2e505d3b2"
    ],
    "tolerated": [],
    "readback": null,
@@ -1003,25 +2353,39 @@
    "reason": "",
    "persona": "owner",
    "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
-   "ms": 3822,
+   "ms": 9312,
    "click_log": [
     "1. simulator POST /llm/_control/reply text",
-    "2. API POST /api/v1/seo-pro/aeo/sets -> id ed244716-c032-4988-9dcf-f26a3eb771ac",
-    "3. API POST /api/v1/seo-pro/aeo/sets/ed244716-c032-4988-9dcf-f26a3eb771ac/run -> 201 contains \"\"status\":\"DONE\"\"",
-    "4. open /dashboard/marketing/website",
-    "5. open row \"POVU\"",
-    "6. click \"Run AEO check\"",
-    "7. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
-    "8. see text \"checks met\"",
-    "9. last response has \"code\":\"faq_schema\"",
-    "10. last response has \"code\":\"language\",\"ok\":true",
-    "11. last response has \"status\":\"MEASURED\"",
-    "12. see text \"measured\"",
-    "13. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
-    "14. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
-    "15. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"samples\":2\""
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 6v1mrdc AEO set",
+    "5. select \"Language\" = İngilizce",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
+    "11. check \"I accept the provider terms and call cost for this set\"",
+    "12. click \"Save prompt set\"",
+    "13. click \"M52 6v1mrdc AEO set (en)\"",
+    "14. click \"Run now\"",
+    "15. last response has \"status\":\"DONE\"",
+    "16. open /dashboard/marketing/website",
+    "17. open row \"POVU\"",
+    "18. click \"Run AEO check\"",
+    "19. kept pg from /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit",
+    "20. see text \"checks met\"",
+    "21. last response has \"code\":\"faq_schema\"",
+    "22. last response has \"code\":\"language\",\"ok\":true",
+    "23. last response has \"status\":\"MEASURED\"",
+    "24. see text \"measured\"",
+    "25. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"code\":\"faq_schema\"\"",
+    "26. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 contains \"\"status\":\"MEASURED\"\"",
+    "27. API GET /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit/latest -> 200 lacks \"\"samples\":0\""
    ],
    "xhr": [
+    "201 POST /api/v1/seo-pro/aeo/sets",
+    "201 POST /api/v1/seo-pro/aeo/sets/b3d14b40-1229-4ff2-8ab9-94d8947e6480/run",
     "200 POST /api/v1/cms/pages/b46d9217-591a-452a-95c7-a51ece304ef4/aeo-audit"
    ],
    "whitelisted_4xx": [],
@@ -1125,26 +2489,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
-   "ms": 4057,
+   "ms": 6025,
    "click_log": [
     "1. open /dashboard/marketing/website",
-    "2. fill \"New page title\" = M52 wib4q5b conflict page",
+    "2. fill \"New page title\" = M52 6uwxcq4 conflict page",
     "3. click \"Add\"",
     "4. see text \"Slug\"",
-    "5. as m52_cmo: 1. API PATCH /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1 -> 200",
-    "6. fill \"Page title\" = M52 wib4q5b stale editor title",
-    "7. click \"Save draft|Save\"",
-    "8. last response has after you opened it",
-    "9. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
-    "10. API GET /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1 -> 200 contains \"M52 wib4q5b written by the other editor\" lacks \"M52 wib4q5b stale editor title\"",
-    "11. API GET /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
+    "5. as m52_cmo: 1. open /dashboard/marketing/website",
+    "6. as m52_cmo: 2. open row \"M52 6uwxcq4 conflict page\"",
+    "7. as m52_cmo: 3. see text \"Slug\"",
+    "8. as m52_cmo: 4. fill \"Page title\" = M52 6uwxcq4 written by the other editor",
+    "9. as m52_cmo: 5. click \"Save draft|Save\"",
+    "10. fill \"Page title\" = M52 6uwxcq4 stale editor title",
+    "11. click \"Save draft|Save\"",
+    "12. last response has after you opened it",
+    "13. see API message \"{who}, siz açtıktan sonra bu öğeyi ({what}) kaydetti. Değişiklikleriniz KAYDEDİL\"",
+    "14. API GET /api/v1/cms/pages/0ea4597d-9ed6-4fd3-8c8b-fa2d02ecaf61 -> 200 contains \"M52 6uwxcq4 written by the other editor\" lacks \"M52 6uwxcq4 stale editor title\"",
+    "15. API GET /api/v1/cms/pages/0ea4597d-9ed6-4fd3-8c8b-fa2d02ecaf61 -> 200 contains \"\"updated_by\":\"m52_cmo\"\""
    ],
    "xhr": [
     "201 POST /api/v1/cms/pages",
-    "409 PATCH /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1"
+    "409 PATCH /api/v1/cms/pages/0ea4597d-9ed6-4fd3-8c8b-fa2d02ecaf61"
    ],
    "whitelisted_4xx": [
-    "409 PATCH /api/v1/cms/pages/54913f56-7fdc-4ced-b8e5-ee00b10138c1"
+    "409 PATCH /api/v1/cms/pages/0ea4597d-9ed6-4fd3-8c8b-fa2d02ecaf61"
    ],
    "tolerated": [],
    "readback": null,

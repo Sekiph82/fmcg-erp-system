@@ -1,0 +1,8 @@
+{"flow":"VS-SALE@field_van_seller|desktop.en","status":"PASS","reason":""}
+{"flow":"VS-SALE@field_van_seller|desktop.sw","status":"PASS","reason":""}
+{"flow":"VS-SALE@field_van_seller|desktop.tr","status":"PASS","reason":""}
+{"flow":"VS-SALE@field_van_seller|mobile.en","status":"PASS","reason":""}
+{"flow":"VS-SALE@field_van_seller|mobile.sw","status":"PASS","reason":""}
+{"flow":"VS-SALE@field_van_seller|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1092,"BLOCKED":6}
+exit 0

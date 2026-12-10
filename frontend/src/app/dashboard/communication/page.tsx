@@ -17,7 +17,8 @@ export default function CommunicationPage() {
   const tabs = [
     { key: "messages",      label: tx("Messages"),      permission: "hr.view",                content: <MessagesPage /> },
     { key: "chatter",       label: tx("Chatter"),       permission: "hr.view",                content: <ChatterPage /> },
-    { key: "email",         label: tx("Email"),         permission: "integrations.view",       content: <EmailPage /> },
+    { key: "email",         label: tx("Email"),         permission: "integrations.view|crm.view|sales.view|marketing.view",   // the mail API serves each user's own mailbox; anyone who writes to customers needs it
+            content: <EmailPage /> },
     { key: "whatsapp",      label: tx("WhatsApp"),      permission: "crm.view|marketing.view|sales.view",   // the API needs a crm, marketing or sales right
             content: <WhatsAppPage /> },
     { key: "calls",         label: tx("Calls"),         permission: "sales.view",              content: <CallsPage /> },

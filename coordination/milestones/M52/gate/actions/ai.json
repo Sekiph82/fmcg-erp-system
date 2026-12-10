@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-07T11:28:34.725Z",
+ "updated": "2026-12-10T08:18:59.684Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -313,27 +313,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 20459,
+   "ms": 22960,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 081a440e-b477-41ad-b0e0-0583d59af03d",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d/versions/1/request -> 200 contains \"M52 6niu3ew approval agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6niu3ew approval agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d/run -> id e05e6f40-94b8-4810-bf5d-2e6a71938670",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6niu3ew: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 6niu3ew: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6niu3ew: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id 738606cc-5d19-4798-b2e4-a2c1f8b4b855",
+    "2. API POST /api/v1/ai-agents/738606cc-5d19-4798-b2e4-a2c1f8b4b855/versions/1/request -> 200 contains \"M52 a48kod6 approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a48kod6 approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a48kod6 approval agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a48kod6: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Approve @ M52 a48kod6: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/738606cc-5d19-4798-b2e4-a2c1f8b4b855 shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/738606cc-5d19-4798-b2e4-a2c1f8b4b855 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a48kod6: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/081a440e-b477-41ad-b0e0-0583d59af03d/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/0fca9900-bcf0-4e54-9ccf-062675a237d4/decide"
+    "200 POST /api/v1/ai-agents/738606cc-5d19-4798-b2e4-a2c1f8b4b855/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -396,27 +397,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 15715,
+   "ms": 18309,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7582e9b6-c148-4398-b812-8ce55e2d27b9",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9/versions/1/request -> 200 contains \"M52 6nyntbd denial agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6nyntbd denial agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9/run -> id 4de5b620-5063-44b3-aef9-fe81b80fe3de",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nyntbd: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Deny @ M52 6nyntbd: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nyntbd: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id 2b183989-3897-47b5-9282-c5740f4feeac",
+    "2. API POST /api/v1/ai-agents/2b183989-3897-47b5-9282-c5740f4feeac/versions/1/request -> 200 contains \"M52 a4qcr35 denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a4qcr35 denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a4qcr35 denial agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a4qcr35: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Deny @ M52 a4qcr35: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/2b183989-3897-47b5-9282-c5740f4feeac shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/2b183989-3897-47b5-9282-c5740f4feeac -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a4qcr35: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/7582e9b6-c148-4398-b812-8ce55e2d27b9/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/fe4307cb-6394-49bc-93be-08b3e6befe76/decide"
+    "200 POST /api/v1/ai-agents/2b183989-3897-47b5-9282-c5740f4feeac/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -504,27 +506,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 13283,
+   "ms": 11704,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7837f000-2517-46d0-8774-89a7f7e129ad",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad/versions/1/request -> 200 contains \"M52 6now3vl approval agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6now3vl approval agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad/run -> id 8b3f1ffe-10f5-4685-8a38-4c14c0e386e7",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6now3vl: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 6now3vl: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6now3vl: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id b479ba47-e47a-4977-a023-85f32a47d349",
+    "2. API POST /api/v1/ai-agents/b479ba47-e47a-4977-a023-85f32a47d349/versions/1/request -> 200 contains \"M52 a595qhq approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a595qhq approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a595qhq approval agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a595qhq: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Approve @ M52 a595qhq: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/b479ba47-e47a-4977-a023-85f32a47d349 shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/b479ba47-e47a-4977-a023-85f32a47d349 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a595qhq: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/7837f000-2517-46d0-8774-89a7f7e129ad/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/1898df29-c0b2-4bde-8c7e-a48d16aac7a8/decide"
+    "200 POST /api/v1/ai-agents/b479ba47-e47a-4977-a023-85f32a47d349/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -587,27 +590,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 15649,
+   "ms": 17908,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id c27e3c30-8874-4f11-b866-47670d6b0c87",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87/versions/1/request -> 200 contains \"M52 6nz6rho denial agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6nz6rho denial agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87/run -> id 91cb8d7f-3a77-476b-8d11-30faee835272",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nz6rho: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Deny @ M52 6nz6rho: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nz6rho: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id 35ee085b-b571-4535-8c43-239100733d99",
+    "2. API POST /api/v1/ai-agents/35ee085b-b571-4535-8c43-239100733d99/versions/1/request -> 200 contains \"M52 a5i8mzf denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a5i8mzf denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a5i8mzf denial agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a5i8mzf: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Deny @ M52 a5i8mzf: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/35ee085b-b571-4535-8c43-239100733d99 shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/35ee085b-b571-4535-8c43-239100733d99 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a5i8mzf: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/c27e3c30-8874-4f11-b866-47670d6b0c87/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/89835c53-3f22-4189-85b8-4e093b348e1c/decide"
+    "200 POST /api/v1/ai-agents/35ee085b-b571-4535-8c43-239100733d99/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -695,27 +699,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 9306,
+   "ms": 11277,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 1665115a-743d-4e68-b54a-d2aed970d718",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718/versions/1/request -> 200 contains \"M52 6nrgwp3 approval agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6nrgwp3 approval agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718/run -> id 4a75218b-be9c-4674-93ad-54bd920a7d11",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nrgwp3: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 6nrgwp3: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nrgwp3: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id 334c8139-f581-44ac-9ae7-16bc9644cf34",
+    "2. API POST /api/v1/ai-agents/334c8139-f581-44ac-9ae7-16bc9644cf34/versions/1/request -> 200 contains \"M52 a60lycn approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a60lycn approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a60lycn approval agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a60lycn: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Approve @ M52 a60lycn: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/334c8139-f581-44ac-9ae7-16bc9644cf34 shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/334c8139-f581-44ac-9ae7-16bc9644cf34 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a60lycn: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/1665115a-743d-4e68-b54a-d2aed970d718/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/6cd37276-03ca-42d4-87f9-c46cd61e0f6f/decide"
+    "200 POST /api/v1/ai-agents/334c8139-f581-44ac-9ae7-16bc9644cf34/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -778,27 +783,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 15160,
+   "ms": 17438,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 8e0502a8-afaa-4e31-9f2b-42b05381695f",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f/versions/1/request -> 200 contains \"M52 6nyowmd denial agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6nyowmd denial agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f/run -> id ee9f15a5-1e45-4612-b632-6a1d61057478",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6nyowmd: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Deny @ M52 6nyowmd: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6nyowmd: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id 9905bf7e-e179-4996-b281-b005b5bcec4f",
+    "2. API POST /api/v1/ai-agents/9905bf7e-e179-4996-b281-b005b5bcec4f/versions/1/request -> 200 contains \"M52 a69d6ai denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a69d6ai denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a69d6ai denial agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a69d6ai: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Deny @ M52 a69d6ai: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/9905bf7e-e179-4996-b281-b005b5bcec4f shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/9905bf7e-e179-4996-b281-b005b5bcec4f -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a69d6ai: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/8e0502a8-afaa-4e31-9f2b-42b05381695f/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/7abcf67c-ca81-4a04-997e-1026f6a388df/decide"
+    "200 POST /api/v1/ai-agents/9905bf7e-e179-4996-b281-b005b5bcec4f/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -886,27 +892,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 12089,
+   "ms": 13426,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 7cd4f980-aae4-4ea5-bcbc-279c679a9af4",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4/versions/1/request -> 200 contains \"M52 6oedkvs approval agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6oedkvs approval agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4/run -> id 3ceb7515-e97f-4047-a873-f66d1470441e",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6oedkvs: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 6oedkvs: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6oedkvs: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id f811f450-8715-46cf-969f-d81ab48e6449",
+    "2. API POST /api/v1/ai-agents/f811f450-8715-46cf-969f-d81ab48e6449/versions/1/request -> 200 contains \"M52 a6rwjos approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a6rwjos approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a6rwjos approval agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a6rwjos: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Approve @ M52 a6rwjos: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/f811f450-8715-46cf-969f-d81ab48e6449 shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/f811f450-8715-46cf-969f-d81ab48e6449 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a6rwjos: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/7cd4f980-aae4-4ea5-bcbc-279c679a9af4/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/c3fecb4c-311c-430e-a498-135a98d1ee94/decide"
+    "200 POST /api/v1/ai-agents/f811f450-8715-46cf-969f-d81ab48e6449/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -969,27 +976,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 16942,
+   "ms": 17615,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id dc8c4f38-9243-42b1-a666-7f19294b3b69",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69/versions/1/request -> 200 contains \"M52 6onrdk4 denial agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6onrdk4 denial agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69/run -> id ab41b210-9aff-4f1d-ab2c-ef9401cc56ce",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6onrdk4: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Deny @ M52 6onrdk4: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6onrdk4: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id df940c4b-4d69-4b7d-be2a-fd576dfaeeea",
+    "2. API POST /api/v1/ai-agents/df940c4b-4d69-4b7d-be2a-fd576dfaeeea/versions/1/request -> 200 contains \"M52 a72bs0s denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a72bs0s denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a72bs0s denial agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a72bs0s: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Deny @ M52 a72bs0s: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/df940c4b-4d69-4b7d-be2a-fd576dfaeeea shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/df940c4b-4d69-4b7d-be2a-fd576dfaeeea -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a72bs0s: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/dc8c4f38-9243-42b1-a666-7f19294b3b69/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/1e2981a7-3968-4378-91aa-256184df8a53/decide"
+    "200 POST /api/v1/ai-agents/df940c4b-4d69-4b7d-be2a-fd576dfaeeea/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1077,27 +1085,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 8684,
+   "ms": 10838,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 847ae248-e4d9-4fcc-a05e-ecac2f1f5595",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595/versions/1/request -> 200 contains \"M52 6ogpy0b approval agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6ogpy0b approval agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595/run -> id 75cbad84-12ab-469b-b801-55a5a99c33b0",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6ogpy0b: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 6ogpy0b: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6ogpy0b: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id b8fff551-2058-4026-916b-f4b4881037f6",
+    "2. API POST /api/v1/ai-agents/b8fff551-2058-4026-916b-f4b4881037f6/versions/1/request -> 200 contains \"M52 a7kp42o approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a7kp42o approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a7kp42o approval agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a7kp42o: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Approve @ M52 a7kp42o: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/b8fff551-2058-4026-916b-f4b4881037f6 shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/b8fff551-2058-4026-916b-f4b4881037f6 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a7kp42o: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/847ae248-e4d9-4fcc-a05e-ecac2f1f5595/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/b970d01d-7097-4b2c-b1a9-4a9fd54862be/decide"
+    "200 POST /api/v1/ai-agents/b8fff551-2058-4026-916b-f4b4881037f6/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1160,27 +1169,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 16950,
+   "ms": 15906,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 608ce27a-3a09-481c-ad00-cfabf49cbf61",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61/versions/1/request -> 200 contains \"M52 6onghea denial agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6onghea denial agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61/run -> id f5197091-b282-4c7d-806b-ebfcbafeed34",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6onghea: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Deny @ M52 6onghea: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6onghea: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id 78d8284c-b367-40f6-a358-9366e7925a3c",
+    "2. API POST /api/v1/ai-agents/78d8284c-b367-40f6-a358-9366e7925a3c/versions/1/request -> 200 contains \"M52 a7t4nj8 denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a7t4nj8 denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a7t4nj8 denial agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a7t4nj8: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Deny @ M52 a7t4nj8: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/78d8284c-b367-40f6-a358-9366e7925a3c shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/78d8284c-b367-40f6-a358-9366e7925a3c -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a7t4nj8: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/608ce27a-3a09-481c-ad00-cfabf49cbf61/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/455dd9ad-4dd1-4db9-be0a-c585b5092f8b/decide"
+    "200 POST /api/v1/ai-agents/78d8284c-b367-40f6-a358-9366e7925a3c/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1268,27 +1278,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
-   "ms": 21195,
+   "ms": 10445,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 85afccee-1bc2-42d1-b5a1-37802b623113",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113/versions/1/request -> 200 contains \"M52 6ojfron approval agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6ojfron approval agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113/run -> id 5a90f942-771e-47ab-bac0-5137b825b0ea",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6ojfron: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Approve @ M52 6ojfron: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113 -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6ojfron: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id 94f0130f-acb6-4534-9d91-53614cf93bae",
+    "2. API POST /api/v1/ai-agents/94f0130f-acb6-4534-9d91-53614cf93bae/versions/1/request -> 200 contains \"M52 a8a4jy1 approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a8a4jy1 approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a8a4jy1 approval agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a8a4jy1: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Approve @ M52 a8a4jy1: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/94f0130f-acb6-4534-9d91-53614cf93bae shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/94f0130f-acb6-4534-9d91-53614cf93bae -> 200 contains \"\"step\":\"s2\"\" lacks \"\"step\":\"s3\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a8a4jy1: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/85afccee-1bc2-42d1-b5a1-37802b623113/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/c5d50da0-1322-4279-b839-079155b1a9e6/decide"
+    "200 POST /api/v1/ai-agents/94f0130f-acb6-4534-9d91-53614cf93bae/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1351,27 +1362,28 @@
    "reason": "",
    "persona": "cto",
    "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
-   "ms": 17769,
+   "ms": 17095,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 07625f2a-8f5d-4c02-af2a-7e565d853826",
-    "setup (m52_owner): 2. API POST /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826/versions/1/request -> 200 contains \"M52 6oztwtd denial agent\"",
-    "3. open /dashboard/ai/agents",
-    "4. click \"M52 6oztwtd denial agent\"",
-    "5. see text \"pending\"",
-    "6. click \"Approve @ pending\"",
-    "7. last response has \"current_version\":1",
-    "8. as m52_owner: 3. API POST /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826/run -> id 575c9ec2-8565-45e9-b94b-70277aa35eb5",
-    "9. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 6oztwtd: send the POVU weekly stock note?\"",
-    "10. open /dashboard/ai/agents",
-    "11. click \"Deny @ M52 6oztwtd: send the POVU\"",
-    "12. last response has \"status\":\"QUEUED\"",
-    "13. API GET /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826 shows \"\"status\":\"DONE\"\"",
-    "14. API GET /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826 -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
-    "15. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 6oztwtd: send the POVU weekly stock note?\""
+    "1. API POST /api/v1/ai-agents -> id cc4b7014-6189-4cff-891d-6cc3596c606a",
+    "2. API POST /api/v1/ai-agents/cc4b7014-6189-4cff-891d-6cc3596c606a/versions/1/request -> 200 contains \"M52 a8i8dxk denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 a8i8dxk denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 a8i8dxk denial agent\"",
+    "10. click \"Run published v\"",
+    "11. API GET /api/v1/ai-agents/gates -> 200 contains \"M52 a8i8dxk: send the POVU weekly stock note?\"",
+    "12. as m52_owner: 6. open /dashboard/ai/agents",
+    "13. as m52_owner: 7. click \"Deny @ M52 a8i8dxk: send the POVU\"",
+    "14. as m52_owner: 8. last response has \"status\":\"QUEUED\"",
+    "15. API GET /api/v1/ai-agents/cc4b7014-6189-4cff-891d-6cc3596c606a shows \"\"status\":\"DONE\"\"",
+    "16. API GET /api/v1/ai-agents/cc4b7014-6189-4cff-891d-6cc3596c606a -> 200 contains \"\"step\":\"s3\"\" lacks \"\"step\":\"s2\"\"",
+    "17. API GET /api/v1/ai-agents/gates -> 200 lacks \"M52 a8i8dxk: send the POVU weekly stock note?\""
    ],
    "xhr": [
-    "200 POST /api/v1/ai-agents/07625f2a-8f5d-4c02-af2a-7e565d853826/versions/1/approve",
-    "200 POST /api/v1/ai-agents/gates/4a7fe444-9061-43f6-a725-60774025d46a/decide"
+    "200 POST /api/v1/ai-agents/cc4b7014-6189-4cff-891d-6cc3596c606a/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1379,6 +1391,162 @@
    "shots": {
     "before": "shots/AB-2_cto/mobile-tr-before.jpg",
     "after": "shots/AB-2_cto/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1p@data_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "ms": 7090,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 7s1v4zh provider answer\"",
+    "6. last response has M52 7s1v4zh provider answer"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1p_data_manager/desktop-en-before.jpg",
+    "after": "shots/AI-1p_data_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1p@data_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "ms": 4816,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 7sc89z9 provider answer\"",
+    "6. last response has M52 7sc89z9 provider answer"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1p_data_manager/desktop-sw-before.jpg",
+    "after": "shots/AI-1p_data_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1p@data_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "ms": 4564,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 7sif926 provider answer\"",
+    "6. last response has M52 7sif926 provider answer"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1p_data_manager/desktop-tr-before.jpg",
+    "after": "shots/AI-1p_data_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1p@data_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "ms": 4094,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 7sogmxy provider answer\"",
+    "6. last response has M52 7sogmxy provider answer"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1p_data_manager/mobile-en-before.jpg",
+    "after": "shots/AI-1p_data_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1p@data_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "ms": 3677,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 7strgme provider answer\"",
+    "6. last response has M52 7strgme provider answer"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1p_data_manager/mobile-sw-before.jpg",
+    "after": "shots/AI-1p_data_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-1p@data_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "data_manager",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "ms": 4021,
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\"",
+    "4. click \"Send\"",
+    "5. see text \"M52 7sym48f provider answer\"",
+    "6. last response has M52 7sym48f provider answer"
+   ],
+   "xhr": [
+    "200 POST /api/v1/ai/chat/"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-1p_data_manager/mobile-tr-before.jpg",
+    "after": "shots/AI-1p_data_manager/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1550,6 +1718,43 @@
    },
    "notes": []
   },
+  "AI-2w|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "ms": 4285,
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru",
+    "4. click \"Search\"",
+    "5. see text \"Duka Moja Supermarket - Nakuru\"",
+    "6. last response has /site/duka-moja",
+    "7. click \"Fetch page @ Duka Moja Supermarket - Nakuru\"",
+    "8. last response has \"status\":\"FETCHED\"",
+    "9. click \"Fetch page @ Duka Moja Supermarket on a directory\"",
+    "10. last response has \"status\":\"FETCHED\"",
+    "11. click \"Compare facts across pages\"",
+    "12. last response has \"fields\"",
+    "13. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"Duka Moja Supermarket\"",
+    "14. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"FETCHED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/prospecting-agent/research/search",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "200 POST /api/v1/prospecting-agent/research/reconcile"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2w/desktop-en-before.jpg",
+    "after": "shots/AI-2w/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "AI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1715,6 +1920,43 @@
    "shots": {
     "before": "shots/AI-4b_owner/desktop-sw-before.jpg",
     "after": "shots/AI-4b_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2w|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "ms": 4486,
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru",
+    "4. click \"Search\"",
+    "5. see text \"Duka Moja Supermarket - Nakuru\"",
+    "6. last response has /site/duka-moja",
+    "7. click \"Fetch page @ Duka Moja Supermarket - Nakuru\"",
+    "8. last response has \"status\":\"FETCHED\"",
+    "9. click \"Fetch page @ Duka Moja Supermarket on a directory\"",
+    "10. last response has \"status\":\"FETCHED\"",
+    "11. click \"Compare facts across pages\"",
+    "12. last response has \"fields\"",
+    "13. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"Duka Moja Supermarket\"",
+    "14. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"FETCHED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/prospecting-agent/research/search",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "200 POST /api/v1/prospecting-agent/research/reconcile"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2w/desktop-sw-before.jpg",
+    "after": "shots/AI-2w/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -1886,6 +2128,43 @@
    },
    "notes": []
   },
+  "AI-2w|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "ms": 4842,
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru",
+    "4. click \"Search\"",
+    "5. see text \"Duka Moja Supermarket - Nakuru\"",
+    "6. last response has /site/duka-moja",
+    "7. click \"Fetch page @ Duka Moja Supermarket - Nakuru\"",
+    "8. last response has \"status\":\"FETCHED\"",
+    "9. click \"Fetch page @ Duka Moja Supermarket on a directory\"",
+    "10. last response has \"status\":\"FETCHED\"",
+    "11. click \"Compare facts across pages\"",
+    "12. last response has \"fields\"",
+    "13. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"Duka Moja Supermarket\"",
+    "14. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"FETCHED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/prospecting-agent/research/search",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "200 POST /api/v1/prospecting-agent/research/reconcile"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2w/desktop-tr-before.jpg",
+    "after": "shots/AI-2w/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "AI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -2051,6 +2330,43 @@
    "shots": {
     "before": "shots/AI-4b_owner/mobile-en-before.jpg",
     "after": "shots/AI-4b_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2w|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "ms": 3818,
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru",
+    "4. click \"Search\"",
+    "5. see text \"Duka Moja Supermarket - Nakuru\"",
+    "6. last response has /site/duka-moja",
+    "7. click \"Fetch page @ Duka Moja Supermarket - Nakuru\"",
+    "8. last response has \"status\":\"FETCHED\"",
+    "9. click \"Fetch page @ Duka Moja Supermarket on a directory\"",
+    "10. last response has \"status\":\"FETCHED\"",
+    "11. click \"Compare facts across pages\"",
+    "12. last response has \"fields\"",
+    "13. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"Duka Moja Supermarket\"",
+    "14. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"FETCHED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/prospecting-agent/research/search",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "200 POST /api/v1/prospecting-agent/research/reconcile"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2w/mobile-en-before.jpg",
+    "after": "shots/AI-2w/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -2222,6 +2538,43 @@
    },
    "notes": []
   },
+  "AI-2w|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "ms": 3745,
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru",
+    "4. click \"Search\"",
+    "5. see text \"Duka Moja Supermarket - Nakuru\"",
+    "6. last response has /site/duka-moja",
+    "7. click \"Fetch page @ Duka Moja Supermarket - Nakuru\"",
+    "8. last response has \"status\":\"FETCHED\"",
+    "9. click \"Fetch page @ Duka Moja Supermarket on a directory\"",
+    "10. last response has \"status\":\"FETCHED\"",
+    "11. click \"Compare facts across pages\"",
+    "12. last response has \"fields\"",
+    "13. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"Duka Moja Supermarket\"",
+    "14. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"FETCHED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/prospecting-agent/research/search",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "200 POST /api/v1/prospecting-agent/research/reconcile"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2w/mobile-sw-before.jpg",
+    "after": "shots/AI-2w/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "AI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -2387,6 +2740,43 @@
    "shots": {
     "before": "shots/AI-4b_owner/mobile-tr-before.jpg",
     "after": "shots/AI-4b_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "AI-2w|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "ms": 3812,
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru",
+    "4. click \"Search\"",
+    "5. see text \"Duka Moja Supermarket - Nakuru\"",
+    "6. last response has /site/duka-moja",
+    "7. click \"Fetch page @ Duka Moja Supermarket - Nakuru\"",
+    "8. last response has \"status\":\"FETCHED\"",
+    "9. click \"Fetch page @ Duka Moja Supermarket on a directory\"",
+    "10. last response has \"status\":\"FETCHED\"",
+    "11. click \"Compare facts across pages\"",
+    "12. last response has \"fields\"",
+    "13. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"Duka Moja Supermarket\"",
+    "14. API GET /api/v1/prospecting-agent/research/docs -> 200 contains \"FETCHED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/prospecting-agent/research/search",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "201 POST /api/v1/prospecting-agent/research/fetch",
+    "200 POST /api/v1/prospecting-agent/research/reconcile"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/AI-2w/mobile-tr-before.jpg",
+    "after": "shots/AI-2w/mobile-tr-after.jpg"
    },
    "notes": []
   }

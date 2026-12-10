@@ -41,7 +41,7 @@
    "username": "m52_owner",
    "email": "owner@povu-demo.example.com",
    "description": "Full system access — owner/executive",
-   "permission_count": 491,
+   "permission_count": 492,
    "feature_flags_unlinked": {
     "field_app": true,
     "my_hr": false,
@@ -227,7 +227,7 @@
    "username": "m52_cmo",
    "email": "cmo@povu-demo.example.com",
    "description": "Chief Marketing Officer — full marketing authority, cross-functional visibility, and full import authority",
-   "permission_count": 114,
+   "permission_count": 115,
    "feature_flags_unlinked": {
     "field_app": false,
     "my_hr": false,

@@ -1,6 +1,6 @@
 {
  "category": "4.17 Logistics / field",
- "updated": "2026-12-07T11:28:34.727Z",
+ "updated": "2026-12-10T08:18:59.691Z",
  "cells": {
   "LG-1c|desktop.en": {
    "status": "PASS",
@@ -569,6 +569,228 @@
    "shots": {
     "before": "shots/LG-1a/mobile-tr-before.jpg",
     "after": "shots/LG-1a/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-SALE@field_van_seller|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "ms": 7582,
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\"",
+    "10. click \"Confirm Sale\"",
+    "11. last response has \"total_amount\"",
+    "12. see text \"Transaction Created:\"",
+    "13. click \"Collect KES {total_amount}\"",
+    "14. see text \"Payment Complete\"",
+    "15. API GET /api/v1/van-sales/transactions/c5ceea01-5bf6-45dd-8846-49829a5c4756 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/c5ceea01-5bf6-45dd-8846-49829a5c4756 -> 200 contains \"580\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/transactions",
+    "201 POST /api/v1/van-sales/transactions/c5ceea01-5bf6-45dd-8846-49829a5c4756/payments"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-SALE_field_van_seller/desktop-en-before.jpg",
+    "after": "shots/VS-SALE_field_van_seller/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-SALE@field_van_seller|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "ms": 6952,
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\"",
+    "10. click \"Confirm Sale\"",
+    "11. last response has \"total_amount\"",
+    "12. see text \"Transaction Created:\"",
+    "13. click \"Collect KES {total_amount}\"",
+    "14. see text \"Payment Complete\"",
+    "15. API GET /api/v1/van-sales/transactions/15826c62-762d-4d8c-8cf1-0f15152f08b4 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/15826c62-762d-4d8c-8cf1-0f15152f08b4 -> 200 contains \"580\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/transactions",
+    "201 POST /api/v1/van-sales/transactions/15826c62-762d-4d8c-8cf1-0f15152f08b4/payments"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-SALE_field_van_seller/desktop-sw-before.jpg",
+    "after": "shots/VS-SALE_field_van_seller/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-SALE@field_van_seller|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "ms": 6601,
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\"",
+    "10. click \"Confirm Sale\"",
+    "11. last response has \"total_amount\"",
+    "12. see text \"Transaction Created:\"",
+    "13. click \"Collect KES {total_amount}\"",
+    "14. see text \"Payment Complete\"",
+    "15. API GET /api/v1/van-sales/transactions/d24efc3c-b960-405e-91b5-b1b36299d382 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/d24efc3c-b960-405e-91b5-b1b36299d382 -> 200 contains \"580\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/transactions",
+    "201 POST /api/v1/van-sales/transactions/d24efc3c-b960-405e-91b5-b1b36299d382/payments"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-SALE_field_van_seller/desktop-tr-before.jpg",
+    "after": "shots/VS-SALE_field_van_seller/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-SALE@field_van_seller|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "ms": 6532,
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\"",
+    "10. click \"Confirm Sale\"",
+    "11. last response has \"total_amount\"",
+    "12. see text \"Transaction Created:\"",
+    "13. click \"Collect KES {total_amount}\"",
+    "14. see text \"Payment Complete\"",
+    "15. API GET /api/v1/van-sales/transactions/d5765c80-b0db-4171-8a10-92bb17103f77 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/d5765c80-b0db-4171-8a10-92bb17103f77 -> 200 contains \"580\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/transactions",
+    "201 POST /api/v1/van-sales/transactions/d5765c80-b0db-4171-8a10-92bb17103f77/payments"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-SALE_field_van_seller/mobile-en-before.jpg",
+    "after": "shots/VS-SALE_field_van_seller/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-SALE@field_van_seller|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "ms": 6794,
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\"",
+    "10. click \"Confirm Sale\"",
+    "11. last response has \"total_amount\"",
+    "12. see text \"Transaction Created:\"",
+    "13. click \"Collect KES {total_amount}\"",
+    "14. see text \"Payment Complete\"",
+    "15. API GET /api/v1/van-sales/transactions/2dd329ed-98bd-4fce-b834-1d32b5f20610 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/2dd329ed-98bd-4fce-b834-1d32b5f20610 -> 200 contains \"580\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/transactions",
+    "201 POST /api/v1/van-sales/transactions/2dd329ed-98bd-4fce-b834-1d32b5f20610/payments"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-SALE_field_van_seller/mobile-sw-before.jpg",
+    "after": "shots/VS-SALE_field_van_seller/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VS-SALE@field_van_seller|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "ms": 6661,
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\"",
+    "10. click \"Confirm Sale\"",
+    "11. last response has \"total_amount\"",
+    "12. see text \"Transaction Created:\"",
+    "13. click \"Collect KES {total_amount}\"",
+    "14. see text \"Payment Complete\"",
+    "15. API GET /api/v1/van-sales/transactions/ae2bec6a-6d94-43d8-8117-1d61fecff1d9 -> 200 contains \"\"txn_type\":\"SALE\"\"",
+    "16. API GET /api/v1/van-sales/transactions/ae2bec6a-6d94-43d8-8117-1d61fecff1d9 -> 200 contains \"580\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/van-sales/vans/d24f0b82-61a4-444c-805e-df426d1979d3/transactions",
+    "201 POST /api/v1/van-sales/transactions/ae2bec6a-6d94-43d8-8117-1d61fecff1d9/payments"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VS-SALE_field_van_seller/mobile-tr-before.jpg",
+    "after": "shots/VS-SALE_field_van_seller/mobile-tr-after.jpg"
    },
    "notes": []
   },

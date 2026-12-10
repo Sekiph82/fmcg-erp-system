@@ -502,6 +502,7 @@ SCOPE_AWARE_PERMISSIONS = [
     ("crm", "cancel_own_region", "Cancel Scoped CRM Region", "Cancel CRM records in assigned region/team/customer scope", False),
     ("crm", "convert_all", "Convert All CRM", "Convert CRM records across all commercial scopes", False),
     ("crm", "convert_own_region", "Convert Scoped CRM Region", "Convert CRM records in assigned region/team/customer scope", False),
+    ("crm", "approve_all", "Approve All CRM", "Publish, roll back and approve CRM automation (workflows) across all scopes", False),
     ("pricing", "request_discount", "Request Discount", "Request a sales discount approval", False),
     ("pricing", "approve", "Approve Pricing", "Approve pricing and discount exceptions", False),
 
@@ -847,7 +848,7 @@ ROLE_DEFINITIONS = {
             "promotions.view", "promotions.create", "promotions.edit", "promotions.approve",
             "marketing_analytics.view", "marketing_analytics.export",
             "crm.view", "crm.create", "crm.edit",
-            "crm.view_all", "crm.create_all", "crm.edit_all", "crm.cancel_all", "crm.convert_all",
+            "crm.view_all", "crm.create_all", "crm.edit_all", "crm.cancel_all", "crm.convert_all", "crm.approve_all",
             "trade_spend.view", "trade_spend.create", "trade_spend.edit", "trade_spend.approve",
             "brand_spend.view", "brand_spend.create", "brand_spend.edit", "brand_spend.approve",
             "influencers.view", "influencers.create", "influencers.edit",

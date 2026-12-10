@@ -1,6 +1,6 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-12-07T11:28:34.724Z",
+ "updated": "2026-12-10T08:18:59.682Z",
  "cells": {
   "VO-SC@brand_manager|desktop.en": {
    "status": "PASS",
@@ -1699,15 +1699,15 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2387,
+   "ms": 2787,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-nkzkr4z",
-    "3. fill \"Campaign name\" = M52 nkzkr4z POVU studio campaign",
-    "4. fill \"Start date\" = 2199-05-01",
-    "5. fill \"End date\" = 2199-05-28",
+    "2. fill \"Campaign code\" = M52-STU-7h0d34d",
+    "3. fill \"Campaign name\" = M52 7h0d34d POVU studio campaign",
+    "4. fill \"Start date\" = 8817-05-01",
+    "5. fill \"End date\" = 8817-05-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/18039b07-edb9-4b00-a9f1-6fef26b21152 contains \"M52-STU-nkzkr4z\""
+    "7. backend readback GET /api/v1/marketing/campaigns/097d0908-fccc-49e5-b4b2-746e14a1fefc contains \"M52-STU-7h0d34d\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1715,8 +1715,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/18039b07-edb9-4b00-a9f1-6fef26b21152",
-    "contains": "M52-STU-nkzkr4z",
+    "url": "/api/v1/marketing/campaigns/097d0908-fccc-49e5-b4b2-746e14a1fefc",
+    "contains": "M52-STU-7h0d34d",
     "bytes": 533
    },
    "shots": {
@@ -1730,16 +1730,16 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3148,
+   "ms": 7518,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id e52f8af2-f9dd-40a8-a9de-6c0a88362f70",
-    "2. open /dashboard/marketing/influencers/e52f8af2-f9dd-40a8-a9de-6c0a88362f70",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 4a17beb8-239f-4cd8-838c-d2374a3b06ce",
+    "2. open /dashboard/marketing/influencers/4a17beb8-239f-4cd8-838c-d2374a3b06ce",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/e52f8af2-f9dd-40a8-a9de-6c0a88362f70/links contains \"dd93ae24-25b9-4e1a-82a9-4e91f7a20b20\""
+    "8. backend readback GET /api/v1/marketing/influencers/4a17beb8-239f-4cd8-838c-d2374a3b06ce/links contains \"c3337ade-87dc-4a32-baf8-19b22ce6979a\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1747,8 +1747,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/e52f8af2-f9dd-40a8-a9de-6c0a88362f70/links",
-    "contains": "dd93ae24-25b9-4e1a-82a9-4e91f7a20b20",
+    "url": "/api/v1/marketing/influencers/4a17beb8-239f-4cd8-838c-d2374a3b06ce/links",
+    "contains": "c3337ade-87dc-4a32-baf8-19b22ce6979a",
     "bytes": 407
    },
    "shots": {
@@ -1757,20 +1757,98 @@
    },
    "notes": []
   },
+  "WA-1@digital_marketing_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "ms": 8897,
+   "click_log": [
+    "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30",
+    "11. click \"Fetch / refresh\"",
+    "12. see text \"LOCAL SIMULATOR (not Google data)\"",
+    "13. see text \"povu allclean\"",
+    "14. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"povu-demo.test\"",
+    "15. API GET /api/v1/integrations/oauth/connections -> 200 contains \"\"purpose\":\"searchconsole\",\"status\":\"CONNECTED\"\"",
+    "16. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WA-1_digital_marketing_manager/desktop-en-before.jpg",
+    "after": "shots/WA-1_digital_marketing_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "WA-2@digital_marketing_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "ms": 4615,
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Last 7 days",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_7i0rvvh_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number",
+    "11. click \"Add event\"",
+    "12. backend readback GET /api/v1/web-analytics/event-definitions?limit=200 contains \"m52_7i0rvvh_sample\"",
+    "13. see text \"m52_7i0rvvh_sample\"",
+    "14. fill \"Funnel steps\" = /m52-7i0rvvh-home,/m52-7i0rvvh-pricing",
+    "15. click \"Show\"",
+    "16. see text \"/m52-7i0rvvh-home: 2\"",
+    "17. see text \"/m52-7i0rvvh-pricing: 1\"",
+    "18. API GET /api/v1/web-analytics/funnel?steps=/m52-7i0rvvh-home,/m52-7i0rvvh-pricing&days=7 -> 200 contains \"[{\"step\":\"/m52-7i0rvvh-home\",\"visitors\":2,\"of_previous\":null},{\"step\":\"/m52-7i0rvvh-pricing\",\"visitors\":1,\"of_previous\":0.5}]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/web-analytics/event-definitions"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/web-analytics/event-definitions?limit=200",
+    "contains": "m52_7i0rvvh_sample",
+    "bytes": 2289
+   },
+   "shots": {
+    "before": "shots/WA-2_digital_marketing_manager/desktop-en-before.jpg",
+    "after": "shots/WA-2_digital_marketing_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-SC@digital_marketing_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2322,
+   "ms": 2639,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-nl72vcx",
-    "3. fill \"Campaign name\" = M52 nl72vcx POVU studio campaign",
-    "4. fill \"Start date\" = 2389-02-01",
-    "5. fill \"End date\" = 2389-02-28",
+    "2. fill \"Campaign code\" = M52-STU-7i60zy2",
+    "3. fill \"Campaign name\" = M52 7i60zy2 POVU studio campaign",
+    "4. fill \"Start date\" = 2602-08-01",
+    "5. fill \"End date\" = 2602-08-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/2dee5060-b890-436d-b1c9-6d1affc1c8b4 contains \"M52-STU-nl72vcx\""
+    "7. backend readback GET /api/v1/marketing/campaigns/c830172f-ee38-4b0b-8cf3-e9accbe3767c contains \"M52-STU-7i60zy2\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1778,8 +1856,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/2dee5060-b890-436d-b1c9-6d1affc1c8b4",
-    "contains": "M52-STU-nl72vcx",
+    "url": "/api/v1/marketing/campaigns/c830172f-ee38-4b0b-8cf3-e9accbe3767c",
+    "contains": "M52-STU-7i60zy2",
     "bytes": 533
    },
    "shots": {
@@ -1793,16 +1871,16 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3074,
+   "ms": 4859,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 7c2b1185-fd15-42b4-8412-e63644ed1bad",
-    "2. open /dashboard/marketing/influencers/7c2b1185-fd15-42b4-8412-e63644ed1bad",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 187e9f67-4247-4843-bcfe-ad60189e29f0",
+    "2. open /dashboard/marketing/influencers/187e9f67-4247-4843-bcfe-ad60189e29f0",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/7c2b1185-fd15-42b4-8412-e63644ed1bad/links contains \"6b84e2bc-3f9c-43c2-8288-bf717d13beb4\""
+    "8. backend readback GET /api/v1/marketing/influencers/187e9f67-4247-4843-bcfe-ad60189e29f0/links contains \"d27a4d25-3a31-49fc-be64-40adbc7c07ba\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1810,8 +1888,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/7c2b1185-fd15-42b4-8412-e63644ed1bad/links",
-    "contains": "6b84e2bc-3f9c-43c2-8288-bf717d13beb4",
+    "url": "/api/v1/marketing/influencers/187e9f67-4247-4843-bcfe-ad60189e29f0/links",
+    "contains": "d27a4d25-3a31-49fc-be64-40adbc7c07ba",
     "bytes": 407
    },
    "shots": {
@@ -1820,20 +1898,98 @@
    },
    "notes": []
   },
+  "WA-1@digital_marketing_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "ms": 11292,
+   "click_log": [
+    "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30",
+    "11. click \"Fetch / refresh\"",
+    "12. see text \"LOCAL SIMULATOR (not Google data)\"",
+    "13. see text \"povu allclean\"",
+    "14. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"povu-demo.test\"",
+    "15. API GET /api/v1/integrations/oauth/connections -> 200 contains \"\"purpose\":\"searchconsole\",\"status\":\"CONNECTED\"\"",
+    "16. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WA-1_digital_marketing_manager/desktop-sw-before.jpg",
+    "after": "shots/WA-1_digital_marketing_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "WA-2@digital_marketing_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "ms": 4040,
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Ya mwisho 7 siku",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_7j6jhsy_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number",
+    "11. click \"Add event\"",
+    "12. backend readback GET /api/v1/web-analytics/event-definitions?limit=200 contains \"m52_7j6jhsy_sample\"",
+    "13. see text \"m52_7j6jhsy_sample\"",
+    "14. fill \"Funnel steps\" = /m52-7j6jhsy-home,/m52-7j6jhsy-pricing",
+    "15. click \"Show\"",
+    "16. see text \"/m52-7j6jhsy-home: 2\"",
+    "17. see text \"/m52-7j6jhsy-pricing: 1\"",
+    "18. API GET /api/v1/web-analytics/funnel?steps=/m52-7j6jhsy-home,/m52-7j6jhsy-pricing&days=7 -> 200 contains \"[{\"step\":\"/m52-7j6jhsy-home\",\"visitors\":2,\"of_previous\":null},{\"step\":\"/m52-7j6jhsy-pricing\",\"visitors\":1,\"of_previous\":0.5}]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/web-analytics/event-definitions"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/web-analytics/event-definitions?limit=200",
+    "contains": "m52_7j6jhsy_sample",
+    "bytes": 2497
+   },
+   "shots": {
+    "before": "shots/WA-2_digital_marketing_manager/desktop-sw-before.jpg",
+    "after": "shots/WA-2_digital_marketing_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-SC@digital_marketing_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2313,
+   "ms": 3472,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-nlejm6v",
-    "3. fill \"Campaign name\" = M52 nlejm6v POVU studio campaign",
-    "4. fill \"Start date\" = 2571-03-01",
-    "5. fill \"End date\" = 2571-03-28",
+    "2. fill \"Campaign code\" = M52-STU-7jbijry",
+    "3. fill \"Campaign name\" = M52 7jbijry POVU studio campaign",
+    "4. fill \"Start date\" = 7710-08-01",
+    "5. fill \"End date\" = 7710-08-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/7e0a92fb-7e51-4d0c-8035-a8e254d8765b contains \"M52-STU-nlejm6v\""
+    "7. backend readback GET /api/v1/marketing/campaigns/9214c0a2-28bb-4ed9-b7b0-9026ab47e14f contains \"M52-STU-7jbijry\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1841,8 +1997,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/7e0a92fb-7e51-4d0c-8035-a8e254d8765b",
-    "contains": "M52-STU-nlejm6v",
+    "url": "/api/v1/marketing/campaigns/9214c0a2-28bb-4ed9-b7b0-9026ab47e14f",
+    "contains": "M52-STU-7jbijry",
     "bytes": 533
    },
    "shots": {
@@ -1856,16 +2012,16 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3136,
+   "ms": 4645,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id f97017c4-c16e-401b-a838-10690519b1b3",
-    "2. open /dashboard/marketing/influencers/f97017c4-c16e-401b-a838-10690519b1b3",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 98961b94-4992-4c91-8da5-c7f33e1e4f88",
+    "2. open /dashboard/marketing/influencers/98961b94-4992-4c91-8da5-c7f33e1e4f88",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/f97017c4-c16e-401b-a838-10690519b1b3/links contains \"6676ba3e-7ff4-4850-a983-698dcef510aa\""
+    "8. backend readback GET /api/v1/marketing/influencers/98961b94-4992-4c91-8da5-c7f33e1e4f88/links contains \"db05cb19-690a-429e-b57a-784d31c61dd5\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1873,8 +2029,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/f97017c4-c16e-401b-a838-10690519b1b3/links",
-    "contains": "6676ba3e-7ff4-4850-a983-698dcef510aa",
+    "url": "/api/v1/marketing/influencers/98961b94-4992-4c91-8da5-c7f33e1e4f88/links",
+    "contains": "db05cb19-690a-429e-b57a-784d31c61dd5",
     "bytes": 407
    },
    "shots": {
@@ -1883,20 +2039,98 @@
    },
    "notes": []
   },
+  "WA-1@digital_marketing_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "ms": 10312,
+   "click_log": [
+    "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30",
+    "11. click \"Fetch / refresh\"",
+    "12. see text \"LOCAL SIMULATOR (not Google data)\"",
+    "13. see text \"povu allclean\"",
+    "14. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"povu-demo.test\"",
+    "15. API GET /api/v1/integrations/oauth/connections -> 200 contains \"\"purpose\":\"searchconsole\",\"status\":\"CONNECTED\"\"",
+    "16. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WA-1_digital_marketing_manager/desktop-tr-before.jpg",
+    "after": "shots/WA-1_digital_marketing_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "WA-2@digital_marketing_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "ms": 4418,
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Son 7 gün",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_7kerv2a_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number",
+    "11. click \"Add event\"",
+    "12. backend readback GET /api/v1/web-analytics/event-definitions?limit=200 contains \"m52_7kerv2a_sample\"",
+    "13. see text \"m52_7kerv2a_sample\"",
+    "14. fill \"Funnel steps\" = /m52-7kerv2a-home,/m52-7kerv2a-pricing",
+    "15. click \"Show\"",
+    "16. see text \"/m52-7kerv2a-home: 2\"",
+    "17. see text \"/m52-7kerv2a-pricing: 1\"",
+    "18. API GET /api/v1/web-analytics/funnel?steps=/m52-7kerv2a-home,/m52-7kerv2a-pricing&days=7 -> 200 contains \"[{\"step\":\"/m52-7kerv2a-home\",\"visitors\":2,\"of_previous\":null},{\"step\":\"/m52-7kerv2a-pricing\",\"visitors\":1,\"of_previous\":0.5}]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/web-analytics/event-definitions"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/web-analytics/event-definitions?limit=200",
+    "contains": "m52_7kerv2a_sample",
+    "bytes": 2705
+   },
+   "shots": {
+    "before": "shots/WA-2_digital_marketing_manager/desktop-tr-before.jpg",
+    "after": "shots/WA-2_digital_marketing_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-SC@digital_marketing_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2252,
+   "ms": 2558,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-nllz034",
-    "3. fill \"Campaign name\" = M52 nllz034 POVU studio campaign",
-    "4. fill \"Start date\" = 2532-09-01",
-    "5. fill \"End date\" = 2532-09-28",
+    "2. fill \"Campaign code\" = M52-STU-7kk07re",
+    "3. fill \"Campaign name\" = M52 7kk07re POVU studio campaign",
+    "4. fill \"Start date\" = 8950-11-01",
+    "5. fill \"End date\" = 8950-11-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/d7150677-c33f-48fc-aa53-4e7d0eb6303c contains \"M52-STU-nllz034\""
+    "7. backend readback GET /api/v1/marketing/campaigns/4e8d6548-216b-4e6e-831c-be8e0d407126 contains \"M52-STU-7kk07re\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1904,8 +2138,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/d7150677-c33f-48fc-aa53-4e7d0eb6303c",
-    "contains": "M52-STU-nllz034",
+    "url": "/api/v1/marketing/campaigns/4e8d6548-216b-4e6e-831c-be8e0d407126",
+    "contains": "M52-STU-7kk07re",
     "bytes": 533
    },
    "shots": {
@@ -1919,16 +2153,16 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3027,
+   "ms": 4183,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id a5a76a04-18b2-4a56-bf73-b6506deddc32",
-    "2. open /dashboard/marketing/influencers/a5a76a04-18b2-4a56-bf73-b6506deddc32",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 457914a9-b2aa-4005-919b-03f6664fb166",
+    "2. open /dashboard/marketing/influencers/457914a9-b2aa-4005-919b-03f6664fb166",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/a5a76a04-18b2-4a56-bf73-b6506deddc32/links contains \"bb3806f3-a679-4e7f-9074-abacdf20280e\""
+    "8. backend readback GET /api/v1/marketing/influencers/457914a9-b2aa-4005-919b-03f6664fb166/links contains \"3dc7e588-b687-431a-8768-38beb3ffe1e2\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1936,8 +2170,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/a5a76a04-18b2-4a56-bf73-b6506deddc32/links",
-    "contains": "bb3806f3-a679-4e7f-9074-abacdf20280e",
+    "url": "/api/v1/marketing/influencers/457914a9-b2aa-4005-919b-03f6664fb166/links",
+    "contains": "3dc7e588-b687-431a-8768-38beb3ffe1e2",
     "bytes": 407
    },
    "shots": {
@@ -1946,20 +2180,98 @@
    },
    "notes": []
   },
+  "WA-1@digital_marketing_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "ms": 8948,
+   "click_log": [
+    "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30",
+    "11. click \"Fetch / refresh\"",
+    "12. see text \"LOCAL SIMULATOR (not Google data)\"",
+    "13. see text \"povu allclean\"",
+    "14. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"povu-demo.test\"",
+    "15. API GET /api/v1/integrations/oauth/connections -> 200 contains \"\"purpose\":\"searchconsole\",\"status\":\"CONNECTED\"\"",
+    "16. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WA-1_digital_marketing_manager/mobile-en-before.jpg",
+    "after": "shots/WA-1_digital_marketing_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "WA-2@digital_marketing_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "ms": 3312,
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Last 7 days",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_7lj4m6f_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number",
+    "11. click \"Add event\"",
+    "12. backend readback GET /api/v1/web-analytics/event-definitions?limit=200 contains \"m52_7lj4m6f_sample\"",
+    "13. see text \"m52_7lj4m6f_sample\"",
+    "14. fill \"Funnel steps\" = /m52-7lj4m6f-home,/m52-7lj4m6f-pricing",
+    "15. click \"Show\"",
+    "16. see text \"/m52-7lj4m6f-home: 2\"",
+    "17. see text \"/m52-7lj4m6f-pricing: 1\"",
+    "18. API GET /api/v1/web-analytics/funnel?steps=/m52-7lj4m6f-home,/m52-7lj4m6f-pricing&days=7 -> 200 contains \"[{\"step\":\"/m52-7lj4m6f-home\",\"visitors\":2,\"of_previous\":null},{\"step\":\"/m52-7lj4m6f-pricing\",\"visitors\":1,\"of_previous\":0.5}]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/web-analytics/event-definitions"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/web-analytics/event-definitions?limit=200",
+    "contains": "m52_7lj4m6f_sample",
+    "bytes": 2913
+   },
+   "shots": {
+    "before": "shots/WA-2_digital_marketing_manager/mobile-en-before.jpg",
+    "after": "shots/WA-2_digital_marketing_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-SC@digital_marketing_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2284,
+   "ms": 3350,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-nlta2yq",
-    "3. fill \"Campaign name\" = M52 nlta2yq POVU studio campaign",
-    "4. fill \"Start date\" = 2390-04-01",
-    "5. fill \"End date\" = 2390-04-28",
+    "2. fill \"Campaign code\" = M52-STU-7lnju1d",
+    "3. fill \"Campaign name\" = M52 7lnju1d POVU studio campaign",
+    "4. fill \"Start date\" = 6109-07-01",
+    "5. fill \"End date\" = 6109-07-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/8ca55965-fd1a-4f78-9f65-96c7b570b6f0 contains \"M52-STU-nlta2yq\""
+    "7. backend readback GET /api/v1/marketing/campaigns/1ade839c-54a9-43ce-9d20-73518a97c11a contains \"M52-STU-7lnju1d\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -1967,8 +2279,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/8ca55965-fd1a-4f78-9f65-96c7b570b6f0",
-    "contains": "M52-STU-nlta2yq",
+    "url": "/api/v1/marketing/campaigns/1ade839c-54a9-43ce-9d20-73518a97c11a",
+    "contains": "M52-STU-7lnju1d",
     "bytes": 533
    },
    "shots": {
@@ -1982,16 +2294,16 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3066,
+   "ms": 4830,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 84a5fe0c-94a1-4668-aab6-73ab333bee23",
-    "2. open /dashboard/marketing/influencers/84a5fe0c-94a1-4668-aab6-73ab333bee23",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id ad6fdf21-7fe2-419f-bf39-f776d9638d79",
+    "2. open /dashboard/marketing/influencers/ad6fdf21-7fe2-419f-bf39-f776d9638d79",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/84a5fe0c-94a1-4668-aab6-73ab333bee23/links contains \"fe11faa3-440d-4642-90a9-389cdc1e2a51\""
+    "8. backend readback GET /api/v1/marketing/influencers/ad6fdf21-7fe2-419f-bf39-f776d9638d79/links contains \"5571dc41-9c38-41e6-90e1-139e12a2c948\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -1999,8 +2311,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/84a5fe0c-94a1-4668-aab6-73ab333bee23/links",
-    "contains": "fe11faa3-440d-4642-90a9-389cdc1e2a51",
+    "url": "/api/v1/marketing/influencers/ad6fdf21-7fe2-419f-bf39-f776d9638d79/links",
+    "contains": "5571dc41-9c38-41e6-90e1-139e12a2c948",
     "bytes": 407
    },
    "shots": {
@@ -2009,20 +2321,98 @@
    },
    "notes": []
   },
+  "WA-1@digital_marketing_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "ms": 11071,
+   "click_log": [
+    "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30",
+    "11. click \"Fetch / refresh\"",
+    "12. see text \"LOCAL SIMULATOR (not Google data)\"",
+    "13. see text \"povu allclean\"",
+    "14. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"povu-demo.test\"",
+    "15. API GET /api/v1/integrations/oauth/connections -> 200 contains \"\"purpose\":\"searchconsole\",\"status\":\"CONNECTED\"\"",
+    "16. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WA-1_digital_marketing_manager/mobile-sw-before.jpg",
+    "after": "shots/WA-1_digital_marketing_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "WA-2@digital_marketing_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "ms": 4087,
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Ya mwisho 7 siku",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_7qpg0ci_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number",
+    "11. click \"Add event\"",
+    "12. backend readback GET /api/v1/web-analytics/event-definitions?limit=200 contains \"m52_7qpg0ci_sample\"",
+    "13. see text \"m52_7qpg0ci_sample\"",
+    "14. fill \"Funnel steps\" = /m52-7qpg0ci-home,/m52-7qpg0ci-pricing",
+    "15. click \"Show\"",
+    "16. see text \"/m52-7qpg0ci-home: 2\"",
+    "17. see text \"/m52-7qpg0ci-pricing: 1\"",
+    "18. API GET /api/v1/web-analytics/funnel?steps=/m52-7qpg0ci-home,/m52-7qpg0ci-pricing&days=7 -> 200 contains \"[{\"step\":\"/m52-7qpg0ci-home\",\"visitors\":2,\"of_previous\":null},{\"step\":\"/m52-7qpg0ci-pricing\",\"visitors\":1,\"of_previous\":0.5}]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/web-analytics/event-definitions"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/web-analytics/event-definitions?limit=200",
+    "contains": "m52_7qpg0ci_sample",
+    "bytes": 3121
+   },
+   "shots": {
+    "before": "shots/WA-2_digital_marketing_manager/mobile-sw-before.jpg",
+    "after": "shots/WA-2_digital_marketing_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-SC@digital_marketing_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Campaign created in the campaign studio",
-   "ms": 2237,
+   "ms": 2936,
    "click_log": [
     "1. open /dashboard/marketing?tab=studio",
-    "2. fill \"Campaign code\" = M52-STU-nm0n4a8",
-    "3. fill \"Campaign name\" = M52 nm0n4a8 POVU studio campaign",
-    "4. fill \"Start date\" = 2340-05-01",
-    "5. fill \"End date\" = 2340-05-28",
+    "2. fill \"Campaign code\" = M52-STU-7qua3ia",
+    "3. fill \"Campaign name\" = M52 7qua3ia POVU studio campaign",
+    "4. fill \"Start date\" = 2114-12-01",
+    "5. fill \"End date\" = 2114-12-28",
     "6. click \"Create campaign\"",
-    "7. backend readback GET /api/v1/marketing/campaigns/fc9f3777-d55e-45d4-9fba-559f38ed053f contains \"M52-STU-nm0n4a8\""
+    "7. backend readback GET /api/v1/marketing/campaigns/ff78215f-db53-4fb3-ae14-f1b8cef812d7 contains \"M52-STU-7qua3ia\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -2030,8 +2420,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/fc9f3777-d55e-45d4-9fba-559f38ed053f",
-    "contains": "M52-STU-nm0n4a8",
+    "url": "/api/v1/marketing/campaigns/ff78215f-db53-4fb3-ae14-f1b8cef812d7",
+    "contains": "M52-STU-7qua3ia",
     "bytes": 533
    },
    "shots": {
@@ -2045,16 +2435,16 @@
    "reason": "",
    "persona": "digital_marketing_manager",
    "flow": "Influencer linked to a campaign from the influencer page",
-   "ms": 3029,
+   "ms": 6708,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 2d087f33-1056-4f72-979f-54a5cabf4e56",
-    "2. open /dashboard/marketing/influencers/2d087f33-1056-4f72-979f-54a5cabf4e56",
+    "setup (m52_owner): 1. API POST /api/v1/marketing/influencers -> id 3d039b01-c163-4381-8911-3ae2758bba08",
+    "2. open /dashboard/marketing/influencers/3d039b01-c163-4381-8911-3ae2758bba08",
     "3. click \"Campaigns\"",
     "4. click \"+ Link Campaign\"",
     "5. type \"M52\" in \"Campaign\"",
     "6. pick the first suggestion",
     "7. click \"Add Link\"",
-    "8. backend readback GET /api/v1/marketing/influencers/2d087f33-1056-4f72-979f-54a5cabf4e56/links contains \"1c2ab4fb-a09e-4d02-bbdd-cc01e8c49264\""
+    "8. backend readback GET /api/v1/marketing/influencers/3d039b01-c163-4381-8911-3ae2758bba08/links contains \"87db74d0-2131-44da-ad20-fda8320e2e8c\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/influencer-links"
@@ -2062,13 +2452,91 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/influencers/2d087f33-1056-4f72-979f-54a5cabf4e56/links",
-    "contains": "1c2ab4fb-a09e-4d02-bbdd-cc01e8c49264",
+    "url": "/api/v1/marketing/influencers/3d039b01-c163-4381-8911-3ae2758bba08/links",
+    "contains": "87db74d0-2131-44da-ad20-fda8320e2e8c",
     "bytes": 407
    },
    "shots": {
     "before": "shots/VO-IL_digital_marketing_manager/mobile-tr-before.jpg",
     "after": "shots/VO-IL_digital_marketing_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "WA-1@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Search Console: connected by OAuth, property listed, search analytics pulled and stored",
+   "ms": 10537,
+   "click_log": [
+    "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"Connect (read-only)\"",
+    "4. click \"Allow\"",
+    "5. open /dashboard/marketing/seo-pro",
+    "6. see text \"Connected as\"",
+    "7. click \"Load properties\"",
+    "8. select \"Property\" = https://povu-demo.test/",
+    "9. fill \"Start date\" = 2026-11-01",
+    "10. fill \"End date\" = 2026-11-30",
+    "11. click \"Fetch / refresh\"",
+    "12. see text \"LOCAL SIMULATOR (not Google data)\"",
+    "13. see text \"povu allclean\"",
+    "14. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"povu-demo.test\"",
+    "15. API GET /api/v1/integrations/oauth/connections -> 200 contains \"\"purpose\":\"searchconsole\",\"status\":\"CONNECTED\"\"",
+    "16. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED"
+   ],
+   "xhr": [
+    "200 POST /api/v1/seo-pro/gsc/analytics"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/WA-1_digital_marketing_manager/mobile-tr-before.jpg",
+    "after": "shots/WA-1_digital_marketing_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "WA-2@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Website analytics dashboard: period changed, custom event defined and read back, funnel shown with its step counts",
+   "ms": 3759,
+   "click_log": [
+    "1. public POST /api/v1/public/web/consent -> 204",
+    "2. public POST /api/v1/public/web/consent -> 204",
+    "3. public POST /api/v1/public/web/collect -> 200",
+    "4. public POST /api/v1/public/web/collect -> 200",
+    "5. open /dashboard/crm/web-analytics",
+    "6. select \"Period\" = Son 7 gün",
+    "7. see text \"Top pages\"",
+    "8. API GET /api/v1/web-analytics/summary?days=7 -> 200 contains \"\"page_views\":\"",
+    "9. fill \"Event name\" = m52_7rwex69_sample",
+    "10. fill \"Event properties\" = product:string, cartons:number",
+    "11. click \"Add event\"",
+    "12. backend readback GET /api/v1/web-analytics/event-definitions?limit=200 contains \"m52_7rwex69_sample\"",
+    "13. see text \"m52_7rwex69_sample\"",
+    "14. fill \"Funnel steps\" = /m52-7rwex69-home,/m52-7rwex69-pricing",
+    "15. click \"Show\"",
+    "16. see text \"/m52-7rwex69-home: 2\"",
+    "17. see text \"/m52-7rwex69-pricing: 1\"",
+    "18. API GET /api/v1/web-analytics/funnel?steps=/m52-7rwex69-home,/m52-7rwex69-pricing&days=7 -> 200 contains \"[{\"step\":\"/m52-7rwex69-home\",\"visitors\":2,\"of_previous\":null},{\"step\":\"/m52-7rwex69-pricing\",\"visitors\":1,\"of_previous\":0.5}]\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/web-analytics/event-definitions"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/web-analytics/event-definitions?limit=200",
+    "contains": "m52_7rwex69_sample",
+    "bytes": 3329
+   },
+   "shots": {
+    "before": "shots/WA-2_digital_marketing_manager/mobile-tr-before.jpg",
+    "after": "shots/WA-2_digital_marketing_manager/mobile-tr-after.jpg"
    },
    "notes": []
   },

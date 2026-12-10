@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-10T01:51:35.752Z",
+ "at": "2026-12-10T08:18:59.697Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 936,
+  "PASS": 1092,
   "BLOCKED": 6
  },
  "flows_scripted": [
@@ -25,6 +25,8 @@
   "CRM-2a",
   "CRM-2b",
   "CRM-5",
+  "CRM-5t",
+  "VS-SALE@field_van_seller",
   "CRM-3",
   "COM-1",
   "COM-2",
@@ -52,6 +54,7 @@
   "DI-5",
   "AI-1",
   "AI-1p",
+  "AI-2w",
   "AI-2",
   "AI-3",
   "AB-1@cto",
@@ -183,7 +186,55 @@
   "SE-A3",
   "SE-A4",
   "SE-A5",
-  "SV-A1"
+  "SV-A1",
+  "VO-PRP@owner",
+  "VO-PRP@cfo",
+  "VO-PRP@finance_manager",
+  "VO-PRV@owner",
+  "VO-PRV@ceo",
+  "VO-PRV@cfo",
+  "VO-PRV@finance_manager",
+  "VO-FX@owner",
+  "VO-FX@cfo",
+  "VO-FX@finance_manager",
+  "VO-FX@accountant",
+  "VO-ER@owner",
+  "VO-ER@admin",
+  "VO-ER@cto",
+  "VO-EC@owner",
+  "VO-EC@admin",
+  "VO-EC@cto",
+  "VO-DT@admin",
+  "VO-DT@owner",
+  "VO-IR@owner",
+  "VO-II@owner",
+  "VO-IT@owner",
+  "VO-RI@admin",
+  "VO-RO@admin",
+  "VO-BA@admin",
+  "SV-1@crm_manager",
+  "CRM-1@cmo",
+  "CRM-2a@cmo",
+  "CRM-2b@cmo",
+  "CRM-3@cmo",
+  "CRM-5@cmo",
+  "SM-1@cmo",
+  "SA-1@cmo",
+  "SA-2@cmo",
+  "SA-3@cmo",
+  "CMS-1@cmo",
+  "VS-1@cmo",
+  "BL-1@cmo",
+  "SV-2@cto",
+  "SM-2@sales_manager",
+  "COM-1@sales_manager",
+  "COM-2@sales_manager",
+  "COM-3@sales_manager",
+  "AI-1p@data_manager",
+  "CMS-2@digital_marketing_manager",
+  "VS-2@digital_marketing_manager",
+  "WA-1@digital_marketing_manager",
+  "WA-2@digital_marketing_manager"
  ],
  "flows_delegated": [
   "AD-1",
@@ -201,33 +252,33 @@
  "delegated_results": {
   "ads": {
    "desktop.en": {
-    "PASS": 414,
-    "FAIL": 4,
+    "PASS": 507,
+    "FAIL": 11,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 412,
-    "FAIL": 6,
+    "PASS": 411,
+    "FAIL": 7,
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 264,
-    "FAIL": 12,
+    "PASS": 344,
+    "FAIL": 11,
     "BLOCKED": 0
    },
    "desktop.sw": {
-    "PASS": 83,
-    "FAIL": 8,
+    "PASS": 89,
+    "FAIL": 2,
     "BLOCKED": 0
    },
    "mobile.tr": {
     "PASS": 245,
-    "FAIL": 12,
+    "FAIL": 10,
     "BLOCKED": 0
    },
    "mobile.sw": {
-    "PASS": 82,
-    "FAIL": 9,
+    "PASS": 90,
+    "FAIL": 1,
     "BLOCKED": 0
    }
   },
@@ -255,14 +306,14 @@
   },
   "social": {
    "desktop.en": {
-    "PASS": 1336,
-    "FAIL": 30,
-    "BLOCKED": 51
+    "PASS": 1072,
+    "FAIL": 19,
+    "BLOCKED": 38
    },
    "mobile.en": {
-    "PASS": 1538,
-    "FAIL": 27,
-    "BLOCKED": 64
+    "PASS": 1216,
+    "FAIL": 21,
+    "BLOCKED": 50
    },
    "desktop.sw": {
     "PASS": 96,

@@ -43,6 +43,7 @@ if sys.argv[1] == "sims":
     from tests.provider_sim.warehouse_app import create_warehouse_app
     from tests.provider_sim.card_app import create_card_app
     from tests.provider_sim.flutterwave_app import create_flutterwave_app
+    from tests.provider_sim.cbk_app import create_cbk_app   # VO-FX: stand-in for the CBK exchange-rate page
     # TikTok PULL_FROM_URL ownership: the simulator verifies this prefix; the walk serves its clip files from the https-media simulator
     from tests.provider_sim import social_app as _sa, social_m49_app as _sm
     _sa.VERIFIED_PREFIX = _sm.VERIFIED = os.environ.get("M52_MEDIA_BASE", "https://localhost:8766/social").rstrip("/") + "/videos/"
@@ -52,7 +53,7 @@ if sys.argv[1] == "sims":
     app = create_app()
     from tests.provider_sim.prospecting_m50_app import create_app as create_pros_app   # R23-9: Brave search + fixture pages; its result URLs are root paths
     app.router.routes.extend(r for r in create_pros_app().router.routes if getattr(r, "path", "").startswith(("/brave/", "/pdl/", "/site/")))
-    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", _aud), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app()), ("/pesapal", create_card_app()), ("/flw", create_flutterwave_app())):
+    for prefix, sub in (("/ads", create_ads_app()), ("/social", create_social_app()), ("/aud", _aud), ("/seo", create_seo_app()), ("/llm", create_llm_app()), ("/voice2", create_voice2_app()), ("/wh", create_warehouse_app()), ("/pesapal", create_card_app()), ("/flw", create_flutterwave_app()), ("/cbk", create_cbk_app())):
         app.mount(prefix, prefixed(prefix, sub))
     uvicorn.run(app, host="127.0.0.1", port=int(SIM.rsplit(":", 1)[1]))
     sys.exit()
@@ -122,6 +123,11 @@ elif phase == "web":
     vals.update({k: v for k, v in voice2_sim(f"{SIM}/voice2").items() if k != "PUBLIC_API_URL"})   # Twilio voice (click-to-call); keeps this backend's own public URL
     from tests.provider_sim.flutterwave_app import SIM_HASH as FLW_HASH   # FI-2: webhook verif-hash the Flutterwave simulator sends
     vals.update(FLUTTERWAVE_SECRET_HASH=FLW_HASH)
+    vals.update(CBK_RATES_URL=f"{SIM}/cbk/")   # VO-FX: the rate fetch reads the simulator, never the real CBK site
+    if os.environ.get("M52_PDF_RENDER"):   # VO-DT: local pdf-render sidecar (host:port) with a throwaway walk token
+        hp = os.environ["M52_PDF_RENDER"]
+        hosts = [h for h in (vals.get("INTERNAL_SERVICE_HOSTS") or os.environ.get("INTERNAL_SERVICE_HOSTS", "")).split(",") if h.strip()]
+        vals.update(PDF_RENDER_URL=f"http://{hp}", INTERNAL_SERVICE_HOSTS=",".join(hosts + [hp]), INTERNAL_SERVICE_TOKEN=os.environ["M52_INTERNAL_TOKEN"])
     if os.environ.get("M52_SMTP"):   # MK-1/MK-2: campaign mail goes to a local Mailpit (host:port of its SMTP side), no auth, no TLS
         host, port = os.environ["M52_SMTP"].rsplit(":", 1)
         vals.update(CRM_OUTBOUND_EMAIL_ENABLED=True, SMTP_HOST=host, SMTP_PORT=int(port), SMTP_USE_TLS=False, SMTP_USERNAME="")

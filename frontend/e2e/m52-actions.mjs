@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
+import { addVoFlows } from "./m52-vo-flows.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const safe = (s) => String(s).replace(/[^A-Za-z0-9._-]+/g, "_").slice(0, 90);
@@ -147,7 +148,7 @@ export function makeVariants(CAT) {
       parts.add(a);
       if (locale !== "en") { const tr = (CAT[locale] || {})[a] ?? index(locale).get(norm(a)); if (tr) parts.add(tr.replace(/[\s*…:.]+$/g, "")); }
     }
-    return new RegExp([...parts].map(esc).join("|"), "i");
+    return new RegExp([...parts].map((s) => esc(s).replace(/\\\{\w+\\\}/g, ".+?")).join("|"), "i");   // a catalogue placeholder ({total_amount}) matches the rendered value
   };
 }
 let PORTAL_CAT = null;
@@ -172,7 +173,7 @@ class Run {
     this.u = (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toLowerCase();
     this.log = []; this.mut = []; this.last = null; this.kept = {}; this.notes = []; this.shots = {};
   }
-  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{soon\}/g, iso(plus(3 + (parseInt(this.u, 36) % 40)))).replace(/\{mm\}/g, String(parseInt(this.u, 36) % 60).padStart(2, "0")).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 7900))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
+  x(s) { return typeof s === "string" ? s.replace(/\{k:(\w+)\}/g, (_, k) => this.kept[k] ?? "").replace(/\{u\}/g, this.u).replace(/\{soon\}/g, iso(plus(3 + (parseInt(this.u, 36) % 40)))).replace(/\{mm\}/g, String(parseInt(this.u, 36) % 60).padStart(2, "0")).replace(/\{hh\}/g, String(7 + (Math.floor(parseInt(this.u, 36) / 60) % 12)).padStart(2, "0")).replace(/\{yr\}/g, String(2100 + (parseInt(this.u, 36) % 7900))).replace(/\{mo\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12)).padStart(2, "0")).replace(/\{mi\}/g, String(1 + (Math.floor(parseInt(this.u, 36) / 7900) % 12))).replace(/\{me\}/g, "m52_" + this.flow.persona) : s; }   // {yr}: a year no earlier run used (one payroll run per month is refused); {me}: the persona's username
   xo(v) { return typeof v === "string" ? this.x(v) : Array.isArray(v) ? v.map((x) => this.xo(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, this.xo(x)])) : v; }
   async apiJson(method, url, body) {
     const r = await this.page.request.fetch(this.env.API + this.x(url), { method, headers: { "Content-Type": "application/json", Origin: this.env.BASE }, data: body === undefined ? undefined : JSON.stringify(this.xo(body)) });
@@ -348,8 +349,8 @@ class Run {
       case "fill": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
       case "select": { const el = await this.field(a); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
       case "pick": {   // EntityPicker combobox a: type b and choose the option that shows it ("first" = the first offered option)
-        const el = p.getByRole("combobox", { name: a }).first(); await el.click(); if (b !== "first") await el.fill(this.x(b));
-        const o = (b === "first" ? p.getByRole("option") : p.getByRole("option").filter({ hasText: this.x(b) })).and(p.locator(":not([aria-disabled=true])")).first();
+        const el = p.getByRole("combobox", { name: this.rx(a) }).first(); await el.click(); if (b !== "first") await el.fill(this.x(b));
+        const lb = p.getByRole("listbox"); const o = (b === "first" ? lb.getByRole("option") : lb.getByRole("option").filter({ hasText: this.x(b) })).and(p.locator(":not([aria-disabled=true])")).first();
         await o.waitFor({ timeout: 15000 }); const txt = (await o.innerText()).trim(); await o.click(); this.L(`pick "${a}" = ${txt}`); return;
       }
       case "check": { const el = await this.field(a); if (!el) throw new Error(`checkbox "${a}" not found`); await el.setChecked(true); this.L(`check "${a}"`); return; }
@@ -709,7 +710,7 @@ flow("VS-SALE", "log", "Van sale from the mobile POS: van, customer and loaded p
   ["click", "+ Add Item"], ["pick", "Product", "POVU lemon dish soap"], ["fill", "Qty", "2"], ["fill", "Unit Price", "250"], ["fill", "Tax %", "16"],
   ["expectText", "580.00"],   // 2 x 250 + 16 % tax
   ["act", "Confirm Sale", { expect: "POST /api/v1/van-sales/vans/.*/transactions" }], ["keep", "txn"], ["expectLast", "\"total_amount\""], ["expectText", "Transaction Created:"],
-  ["act", "Collect KES", { expect: "POST /api/v1/van-sales/transactions/.*/payments" }], ["expectText", "Payment Complete"],
+  ["act", "Collect KES {total_amount}", { expect: "POST /api/v1/van-sales/transactions/.*/payments" }], ["expectText", "Payment Complete"],
   ["api", "GET", "/api/v1/van-sales/transactions/{k:txn}", { contains: "\"txn_type\":\"SALE\"" }],
   ["api", "GET", "/api/v1/van-sales/transactions/{k:txn}", { contains: "580" }],
 ], { personas: ["field_van_seller"] });
@@ -739,7 +740,7 @@ flow("COM-1", "comm", "Two-way mail sync: Gmail connected by OAuth, inbound mail
   ["submit", "Send", { expect: "POST /api/v1/email/send" }], ["simSent", "google", "M52 {u} outbound"],
 ]);
 flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", [   // the modal's labels are not bound to its inputs, so fillAll cannot see the required ones: fill them by label
-  ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{soon}T10:{mm}"],
+  ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{soon}T{hh}:{mm}"],
   ["submit", "Schedule Meeting", { expect: "POST /api/v1/meetings" }], ["readback"],
 ]);
 flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/calls"], ["click", "Log Call"], ["fill", "Phone Number", "+254700555123"], ["fill", "Notes", "M52 {u} call summary"], ["check", "The other person agreed to this call being recorded"], ["fill", "How consent was given", "verbal at call start"], ["submit", "Log Call", { expect: "POST /api/v1/" }], ["readback"]]);
@@ -946,37 +947,41 @@ flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, valida
 // the CTO publishes it in the UI; the owner runs it; the CTO (not the runner) approves the parked step in the UI; the next
 // worker tick finishes the run and its trace shows the approved branch.
 flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path", [
-  ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} approval agent"], ["expectText", "pending"],
-  ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }], ["expectLast", "\"current_version\":1"],
-  ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }],   // R23-6: the run is started from the agent page, not the API
-  ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
-  ["goto", "/dashboard/ai/agents"], ["clickRow", "M52 {u}: send the POVU", "Approve", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }], ["expectLast", "\"status\":\"QUEUED\""],
-  ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
-  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s2\"", absent: "\"step\":\"s3\"" }],   // approved path ran, denial path did not
-  ["api", "GET", "/api/v1/ai-agents/gates", { absent: "M52 {u}: send the POVU weekly stock note?" }],   // the decided gate is no longer waiting
-], { personas: ["cto"], setup: [
+  // four eyes, three people: cto builds the agent and asks for publication, m52_owner (own browser session) publishes it in the UI
   ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} approval agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
     { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
     { id: "s2", type: "llm", prompt: "Confirm the note.", template: "M52 {u} note approved and sent." },
     { id: "s3", type: "llm", prompt: "Say it was denied.", template: "M52 {u} note denied." }] } }],
   ["api", "POST", "/api/v1/ai-agents/{k:ag}/versions/1/request", { contains: "M52 {u} approval agent" }],
-] });
-flow("AB-2", "ai", "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path", [
-  ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} denial agent"], ["expectText", "pending"],
-  ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }], ["expectLast", "\"current_version\":1"],
+  ["other", ["goto", "/dashboard/ai/agents"]], ["other", ["click", "M52 {u} approval agent"]], ["other", ["expectText", "pending"]],
+  ["other", ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }]], ["other", ["expectLast", "\"current_version\":1"]],
+  ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} approval agent"],
   ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }],   // R23-6: the run is started from the agent page, not the API
   ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
-  ["goto", "/dashboard/ai/agents"], ["clickRow", "M52 {u}: send the POVU", "Deny", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }], ["expectLast", "\"status\":\"QUEUED\""],
+  // four-eyes: neither the agent's owner nor the run's requester may decide its gate; cto owns and runs the agent, so m52_owner decides it in the UI
+  ["other", ["goto", "/dashboard/ai/agents"]], ["other", ["clickRow", "M52 {u}: send the POVU", "Approve", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }]], ["other", ["expectLast", "\"status\":\"QUEUED\""]],
   ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
-  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s3\"", absent: "\"step\":\"s2\"" }],   // the denial path ran, the approved path did not
+  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s2\"", absent: "\"step\":\"s3\"" }],   // approved path ran, denial path did not
   ["api", "GET", "/api/v1/ai-agents/gates", { absent: "M52 {u}: send the POVU weekly stock note?" }],   // the decided gate is no longer waiting
-], { personas: ["cto"], setup: [
+], { personas: ["cto"], setup: [] });
+flow("AB-2", "ai", "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path", [
+  // four eyes, three people: cto builds the agent and asks for publication, m52_owner (own browser session) publishes it in the UI
   ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} denial agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
     { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
     { id: "s2", type: "llm", prompt: "Confirm the note.", template: "M52 {u} note approved and sent." },
     { id: "s3", type: "llm", prompt: "Say it was denied.", template: "M52 {u} note denied." }] } }],
   ["api", "POST", "/api/v1/ai-agents/{k:ag}/versions/1/request", { contains: "M52 {u} denial agent" }],
-] });
+  ["other", ["goto", "/dashboard/ai/agents"]], ["other", ["click", "M52 {u} denial agent"]], ["other", ["expectText", "pending"]],
+  ["other", ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }]], ["other", ["expectLast", "\"current_version\":1"]],
+  ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} denial agent"],
+  ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }],   // R23-6: the run is started from the agent page, not the API
+  ["api", "GET", "/api/v1/ai-agents/gates", { contains: "M52 {u}: send the POVU weekly stock note?" }],
+  // four-eyes: neither the agent's owner nor the run's requester may decide its gate; cto owns and runs the agent, so m52_owner decides it in the UI
+  ["other", ["goto", "/dashboard/ai/agents"]], ["other", ["clickRow", "M52 {u}: send the POVU", "Deny", { expect: "POST /api/v1/ai-agents/gates/.*/decide" }]], ["other", ["expectLast", "\"status\":\"QUEUED\""]],
+  ["apiWait", "/api/v1/ai-agents/{k:ag}", { contains: "\"status\":\"DONE\"", seconds: 90 }],   // the version definition holds both note texts, so wait on the job status and read the trace steps
+  ["api", "GET", "/api/v1/ai-agents/{k:ag}", { contains: "\"step\":\"s3\"", absent: "\"step\":\"s2\"" }],   // the denial path ran, the approved path did not
+  ["api", "GET", "/api/v1/ai-agents/gates", { absent: "M52 {u}: send the POVU weekly stock note?" }],   // the decided gate is no longer waiting
+], { personas: ["cto"], setup: [] });
 flow("AI-4", "ai", "Content studio: generate a draft from a brief with a brand profile and submit it for approval", [
   ["goto", "/dashboard/marketing/content-studio"], ["wait", 1500], ["select", "Brand profile", "New profile…"], ["fill", "Profile name", "M52 {u} POVU AllClean voice"], ["fill", "Voice and style", "Plain, friendly, short sentences for shop owners."],
   ["submit", "Save profile", { expect: "POST /api/v1/content-studio/profiles" }], ["readback"], ["expectText", "Brand profile saved."],
@@ -1403,12 +1408,15 @@ flow("SE-A4", "sec", "Change password page (signed in)", [["authPage", "/auth/ch
 flow("SE-A5", "sec", "Security administration tab (signed in)", [["authPage", "/dashboard/security"]]);
 flow("SV-A1", "svc", "Public website chat widget (signed out)", [["authPage", "public:/chat"]]);
 
+addVoFlows(flow, { SIM_BASE });   // R23-18: proof flows for the ACTION_VISIBLE_ONLY controls (m52-vo-flows.mjs)
 // R23-4: flows the re-score found driven by the owner persona only also run as the business role that does the work
 const ROLE_VARIANTS = {
-  crm_manager: ["CRM-1", "CRM-2a", "CRM-2b", "CRM-3", "CRM-5", "SV-1", "SV-2"],
-  sales_manager: ["SM-1", "SM-2", "SA-1", "SA-2", "SA-3", "COM-1", "COM-2", "COM-3"],
+  crm_manager: ["SV-1"],
+  cmo: ["CRM-1", "CRM-2a", "CRM-2b", "CRM-3", "CRM-5", "SM-1", "SA-1", "SA-2", "SA-3", "CMS-1", "VS-1", "BL-1"],   // company-wide CRM editing (crm.edit_all: teams, custom object types, merges, quotas, workflows, routing) and publishing (marketing.approve) are the cmo role's; crm_manager edits records only
+  cto: ["SV-2"],   // knowledge-base authoring (knowledge_base.create/publish) sits with cto and admin
+  sales_manager: ["SM-2", "COM-1", "COM-2", "COM-3"],
   data_manager: ["AI-1p"],   // AI chat needs ai.view: sales roles do not have it
-  digital_marketing_manager: ["CMS-1", "CMS-2", "VS-1", "VS-2", "BL-1", "WA-1", "WA-2"],
+  digital_marketing_manager: ["CMS-2", "VS-2", "WA-1", "WA-2"],   // authors and measures; publishing needs marketing.approve (cmo)
 };
 for (const [role, ids] of Object.entries(ROLE_VARIANTS)) for (const id of ids) {
   const base = F.find((f) => f.id === id && f.persona === "owner"); if (!base) throw new Error(`ROLE_VARIANTS: no owner flow ${id}`);

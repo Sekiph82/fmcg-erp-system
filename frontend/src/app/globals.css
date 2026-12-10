@@ -322,6 +322,12 @@
   background: #0b1222 !important;
 }
 
+/* Pop-up lists (pickers, menus) float over buttons and fields: opaque too, or the controls below read through the options */
+[data-theme="dark"] [role="listbox"].bg-white,
+[data-theme="dark"] [role="menu"].bg-white {
+  background: #0b1222 !important;
+}
+
 [data-theme="dark"] .bg-gray-50 {
   background:           rgba(8, 20, 50, 0.65) !important;
   backdrop-filter:      blur(8px) !important;
