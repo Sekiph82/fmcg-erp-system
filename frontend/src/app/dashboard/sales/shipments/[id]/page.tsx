@@ -14,6 +14,7 @@ import { useToast } from "@/hooks/useToast";
 import { tx, getLocale } from "@/lib/i18n/core";
 import { apiClient } from "@/lib/api";
 import { ShipmentCrates } from "@/components/delivery/Crates";
+import { ShipmentScanPanel } from "@/components/delivery/ShipmentScanPanel";
 
 export default function ShipmentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -176,6 +177,10 @@ export default function ShipmentDetailPage() {
           </div>
         </div>
       )}
+
+      {shipment.lines?.length ? (
+        <ShipmentScanPanel lines={shipment.lines} canPick={canPickLines} onPick={(lineId) => pickLineMut.mutate(lineId)} />
+      ) : null}
 
       {/* Shipment Lines */}
       <div className="bg-white rounded-lg border">

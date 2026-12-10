@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { ScanInput } from "@/components/ScanInput";
+import { resolveBarcode } from "@/lib/barcode";
 import { ToastContainer } from "@/components/ui/Toast";
 import { useToast } from "@/hooks/useToast";
 import { tx, lx } from "@/lib/i18n/core";
@@ -57,6 +59,7 @@ function QCInspectionsTab() {
   const [open, setOpen] = useState(false);
   const [typeFilter, setTypeFilter] = useState<QCType | "">("");
   const [statusFilter, setStatusFilter] = useState<QCStatus | "">("");
+  const [scanNote, setScanNote] = useState("");
   const [form, setForm] = useState({
     inspection_no: "", qc_type: "INCOMING" as QCType,
     inspection_date: "", lot_number: "", batch_no: "",
@@ -209,6 +212,15 @@ function QCInspectionsTab() {
             ]} value={form.qc_type} onChange={(e) => setForm((f) => ({ ...f, qc_type: e.target.value as QCType }))} />
           </div>
           <Input label={tx("Inspection Date *")} type="date" onChange={(e) => setForm((f) => ({ ...f, inspection_date: e.target.value }))} required />
+          <ScanInput id="qc-lot-scan" label={tx("Scan the lot or supplier label (fills lot, item and batch)")} onScan={async (code) => {
+            try {
+              const { data: d } = await resolveBarcode(code);
+              setForm((f) => ({ ...f, lot_number: d.lot_number ?? f.lot_number, batch_no: (d.batch_number as string | undefined) ?? f.batch_no,
+                material_id: d.material_id ?? f.material_id, product_id: d.product_id ?? f.product_id }));
+              setScanNote(d.lot_number ? "" : tx("No lot on that label: type the lot number."));
+            } catch (e) { setScanNote((e as Error).message); }
+          }} />
+          {scanNote && <p role="alert" className="text-xs text-red-600">{scanNote}</p>}
           <div className="grid grid-cols-2 gap-4">
             <Input label={tx("Lot Number")} value={form.lot_number} onChange={(e) => setForm((f) => ({ ...f, lot_number: e.target.value }))} />
             <Input label={tx("Batch No")} value={form.batch_no} onChange={(e) => setForm((f) => ({ ...f, batch_no: e.target.value }))} />

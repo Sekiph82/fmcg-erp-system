@@ -2,6 +2,7 @@
 
 import { apiClient } from "@/lib/api";
 import { ScanInput } from "@/components/ScanInput";
+import { resolveBarcode, type BarcodeResolution } from "@/lib/barcode";
 import { useState, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
@@ -118,28 +119,43 @@ export default function PODetailPage() {
     onError: (e) => toast("error", tx("Failed"), extractApiError(e)),
   });
 
-  // M40.S01.T003: scan-driven receipt — an item scan adds one to its PO line; a lot scan sets the lot of the last item
+  // M40.S01.T003: scan-driven receipt — an item scan adds one to its PO line; a lot scan sets the lot of the last item.
+  // Every scan goes through the shared resolver: a supplier GS1 label ((10) lot, (17) expiry, (310n) net kg) fills
+  // the lot and expiry and receives the labelled weight in one scan.
   const [scanMsg, setScanMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const lastLine = useRef<number | null>(null);
+  const applyLot = (idx: number, d: BarcodeResolution["data"]) =>
+    setGrnLines((ls) => ls.map((r, i) => (i === idx ? { ...r, lot_number: d.lot_number ?? r.lot_number, expiry_date: d.expiry_date ?? r.expiry_date } : r)));
   const grnScan = async (code: string) => {
-    let hit: { id: string } | undefined;
-    try { hit = ((await apiClient.get("/api/v1/lookup/material", { params: { search: code, exact: true, limit: 5 } })).data as { id: string }[])[0]; }
-    catch { hit = undefined; }
-    const idx = hit ? grnLines.findIndex((l) => l.material_id === hit!.id) : -1;
-    if (idx < 0) { setScanMsg({ ok: false, text: hit ? tx("That item is not on this purchase order.") : `Unknown item code ${code}.` }); return; }
+    let hit: BarcodeResolution | undefined;
+    try { hit = await resolveBarcode(code); } catch (e) { setScanMsg({ ok: false, text: (e as Error).message }); return; }
+    const idx = hit.data.material_id ? grnLines.findIndex((l) => l.material_id === hit!.data.material_id) : -1;
+    if (idx < 0) { setScanMsg({ ok: false, text: hit.data.material_id ? tx("That item is not on this purchase order.") : tx("Scan a material code or the supplier label of a material.") }); return; }
     lastLine.current = idx;
+    const add = Number(hit.data.quantity) > 0 && hit.type === "GS1" ? Number(hit.data.quantity) : 1;
     setGrnLines((ls) => ls.map((r, i) => {
       if (i !== idx) return r;
-      const received = (parseFloat(r.received_quantity) || 0) + 1;
+      const received = (parseFloat(r.received_quantity) || 0) + add;
       return { ...r, received_quantity: String(received), accepted_quantity: String(Math.max(0, received - (parseFloat(r.rejected_quantity) || 0))) };
     }));
-    setScanMsg({ ok: true, text: `${grnLines[idx].material_name}: +1` });
+    if (hit.data.lot_number) applyLot(idx, hit.data);
+    setScanMsg({ ok: true, text: `${grnLines[idx].material_name}: +${add}${hit.data.lot_number ? ` · ${tx("Lot")} ${hit.data.lot_number}` : ""}` });
   };
-  const lotScan = (code: string) => {
+  const lotScan = async (code: string) => {
     if (lastLine.current === null) { setScanMsg({ ok: false, text: tx("Scan an item first, then its lot label.") }); return; }
     const li = lastLine.current;
-    setGrnLines((ls) => ls.map((r, i) => (i === li ? { ...r, lot_number: code } : r)));
-    setScanMsg({ ok: true, text: tx("Lot {code} set for {grnLines}", { code, grnLines: grnLines[li].material_name }) });
+    // a GS1 lot label gives lot + expiry; anything else is the supplier's lot number as printed (a new lot at receipt)
+    let d: BarcodeResolution["data"] = { lot_number: code };
+    try {
+      const r = await resolveBarcode(code);
+      if (r.data.material_id && r.data.material_id !== grnLines[li].material_id) {
+        setScanMsg({ ok: false, text: tx("That lot belongs to another material.") });
+        return;
+      }
+      if (r.data.lot_number) d = r.data;
+    } catch { /* unknown code: a new supplier lot number */ }
+    applyLot(li, d);
+    setScanMsg({ ok: true, text: tx("Lot {code} set for {grnLines}", { code: d.lot_number ?? code, grnLines: grnLines[li].material_name }) });
   };
 
   const createGRN = useMutation({

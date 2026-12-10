@@ -1,3 +1,4 @@
+import { BarcodeLookupError, resolveBarcode } from "@/lib/barcode";
 import { apiFetch } from "@/lib/api";
 const BASE = "/api/v1/shop-floor";
 
@@ -256,16 +257,8 @@ export const IMPACT_COLOR: Record<SFImpactLevel, string> = {
 
 // ── M37.S04 barcode flow types ──────────────────────────────────────────────────
 
-export interface BarcodeResolution {
-  code: string;
-  type: string; // PREPARED_LOT | LOT | GS1 | MATERIAL | PRODUCT | LOCATION
-  data: {
-    material_id?: string; material_code?: string; material_name?: string; uom?: string;
-    lot_number?: string; expiry_date?: string | null; is_quarantine?: boolean; is_expired?: boolean;
-    prepared_lot_no?: string; quantity?: number | null; consumed?: boolean; quality_status?: string;
-    [key: string]: unknown;
-  };
-}
+// one client resolver for every screen (lib/barcode): the shop floor uses it like the warehouse, POS and GRN screens
+export type { BarcodeResolution } from "@/lib/barcode";
 
 export interface PreparedLotLabel {
   prepared_lot_no: string;
@@ -300,6 +293,7 @@ export class ShopFloorRequestError extends Error {
 }
 
 export function describeShopFloorError(error: unknown): { message: string; requiresRefresh: boolean } {
+  if (error instanceof BarcodeLookupError) return { message: error.message, requiresRefresh: false };
   const status = error instanceof ShopFloorRequestError ? error.status : null;
   // Business-rule rejections (400) carry an operator-readable reason, e.g. a refused barcode scan.
   if (status === 400 && error instanceof ShopFloorRequestError && error.detail) return { message: error.detail, requiresRefresh: false };
@@ -433,8 +427,7 @@ export const sfApi = {
     { method: "POST", body: JSON.stringify(body) },
   ),
   // M37.S04 barcode-driven material flow
-  resolveBarcode: (code: string) =>
-    req<BarcodeResolution>(`/barcodes/resolve?code=${encodeURIComponent(code)}`),
+  resolveBarcode: (code: string) => resolveBarcode(code),
   scanConsume: (woId: string, body: { session_id: string; code: string; qty?: number; client_scanned_at: string }) =>
     req<SFOperationMaterial>(`/work-orders/${woId}/scan-consume`, { method: "POST", body: JSON.stringify(body) }),
   dispensingOrders: () => req<DispensingOrder[]>("/dispensing/orders"),
