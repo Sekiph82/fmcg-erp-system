@@ -16266,7 +16266,19 @@
   "Sponsored conversation URN (urn:li:sponsoredConversation:…)": "Sponsored conversation URN (urn:li:sponsoredConversation:…)",
   "Authorized TikTok post id (apply the creator's code under Creative assets)": "Authorized TikTok post id (apply the creator's code under Creative assets)",
   "TikTok Spark: apply a creator's authorization code": "TikTok Spark: apply a creator's authorization code",
-  "Authorization code from the post's creator": "Authorization code from the post's creator"
+  "Authorization code from the post's creator": "Authorization code from the post's creator",
+  "Predictive audience": "Predictive audience",
+  "Platform predictive audience": "Platform predictive audience",
+  "Lookalike audience size": "Lookalike audience size",
+  "Narrow": "Narrow",
+  "Broad": "Broad",
+  "Include the seed members": "Include the seed members",
+  "Location IDs (comma separated, optional)": "Location IDs (comma separated, optional)",
+  "Target location (LinkedIn URN)": "Target location (LinkedIn URN)",
+  "Desired audience count": "Desired audience count",
+  "Enter LinkedIn location URNs such as urn:li:geo:100710459 (Kenya), comma separated.": "Enter LinkedIn location URNs such as urn:li:geo:100710459 (Kenya), comma separated.",
+  "predictive audience in {locations}, desired {count}": "predictive audience in {locations}, desired {count}",
+  "lookalike size {size}": "lookalike size {size}"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -18292,7 +18304,7 @@
   "Backward Traceability": "Ufuatiliaji wa Nyuma wa Bidhaa",
   "Balance": "Salio",
   "Balance:": "Salio:",
-  "Balanced": "Uwiano",
+  "Balanced": "Sawia",
   "Balances are derived from posted output and transfer history.": "Salio hutokana na pato lililochapishwa na historia ya uhamisho.",
   "Bank": "Benki",
   "Bank API": "API ya Benki",
@@ -32535,7 +32547,19 @@
   "Sponsored conversation URN (urn:li:sponsoredConversation:…)": "URN ya mazungumzo yaliyofadhiliwa (urn:li:sponsoredConversation:…)",
   "Authorized TikTok post id (apply the creator's code under Creative assets)": "Kitambulisho cha chapisho la TikTok lililoidhinishwa (tumia msimbo wa mtayarishi chini ya Rasilimali za matangazo)",
   "TikTok Spark: apply a creator's authorization code": "TikTok Spark: tumia msimbo wa idhini wa mtayarishi",
-  "Authorization code from the post's creator": "Msimbo wa idhini kutoka kwa mtayarishi wa chapisho"
+  "Authorization code from the post's creator": "Msimbo wa idhini kutoka kwa mtayarishi wa chapisho",
+  "Predictive audience": "Kitu cha utabiri",
+  "Platform predictive audience": "Kitu cha utabiri cha jukwaa",
+  "Lookalike audience size": "Ukubwa wa lookalike",
+  "Narrow": "Finyu",
+  "Broad": "Pana",
+  "Include the seed members": "Jumuisha washiriki wa chanzo",
+  "Location IDs (comma separated, optional)": "Vitambulisho vya maeneo (tenganisha kwa koma, hiari)",
+  "Target location (LinkedIn URN)": "Eneo lengwa (LinkedIn URN)",
+  "Desired audience count": "Idadi ya hadhira inayotakiwa",
+  "Enter LinkedIn location URNs such as urn:li:geo:100710459 (Kenya), comma separated.": "Weka URN za maeneo ya LinkedIn kama urn:li:geo:100710459 (Kenya), zikitenganishwa kwa koma.",
+  "predictive audience in {locations}, desired {count}": "kitu cha utabiri katika {locations}, inayotakiwa {count}",
+  "lookalike size {size}": "ukubwa wa lookalike {size}"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48804,6 +48828,18 @@
   "Sponsored conversation URN (urn:li:sponsoredConversation:…)": "Sponsorlu konuşma URN'si (urn:li:sponsoredConversation:…)",
   "Authorized TikTok post id (apply the creator's code under Creative assets)": "Yetkilendirilmiş TikTok gönderi kimliği (yaratıcının kodunu Reklam varlıkları altında uygulayın)",
   "TikTok Spark: apply a creator's authorization code": "TikTok Spark: yaratıcının yetki kodunu uygula",
-  "Authorization code from the post's creator": "Gönderinin yaratıcısından gelen yetki kodu"
+  "Authorization code from the post's creator": "Gönderinin yaratıcısından gelen yetki kodu",
+  "Predictive audience": "Tahmine dayalı kitle",
+  "Platform predictive audience": "Platform tahmine dayalı kitle",
+  "Lookalike audience size": "Benzer kitle boyutu",
+  "Narrow": "Dar",
+  "Broad": "Geniş",
+  "Include the seed members": "Kaynak üyeleri dahil et",
+  "Location IDs (comma separated, optional)": "Konum kimlikleri (virgülle ayrılmış, isteğe bağlı)",
+  "Target location (LinkedIn URN)": "Hedef konum (LinkedIn URN)",
+  "Desired audience count": "İstenen kitle sayısı",
+  "Enter LinkedIn location URNs such as urn:li:geo:100710459 (Kenya), comma separated.": "urn:li:geo:100710459 (Kenya) gibi LinkedIn konum URN'lerini virgülle ayırarak girin.",
+  "predictive audience in {locations}, desired {count}": "{locations} için tahmine dayalı kitle, istenen {count}",
+  "lookalike size {size}": "benzer kitle boyutu {size}"
  }
 }

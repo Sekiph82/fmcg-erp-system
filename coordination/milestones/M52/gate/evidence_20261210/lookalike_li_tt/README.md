@@ -38,3 +38,15 @@ Date: 2026-12-10. Base commit when run: f22390e2 (+ the changes in this commit).
 - Frontend not changed: the sync page's "Platform lookalike" button sends only ratio. TikTok works with defaults (BALANCED); LinkedIn answers 422
   until the UI sends locations (LinkedIn location URNs). The lookalike card label still reads "lookalike ratio" for non-Meta.
 - Live LinkedIn/TikTok behaviour (status semantics, minimums, response ids) is simulator-checked only.
+
+## Follow-up: frontend (audience sync page)
+- frontend/src/app/dashboard/crm/audiences/sync/page.tsx: the lookalike control is now provider-specific. Meta: ratio (unchanged). TikTok: audience size
+  (Narrow/Balanced/Broad), include seed members, optional location IDs, button "Platform lookalike", card label "lookalike size X". LinkedIn: target location
+  URN input (default urn:li:geo:100710459 = Kenya, validated against urn:li:(geo|countryGroup|region):<id>, comma separated), desired audience count, button
+  "Platform predictive audience", card label "predictive audience in <urn>, desired N". Google: button stays disabled with the reason.
+- frontend/src/lib/i18n/messages/staff_ui.json: 12 new keys in en, sw, tr. tsc --noEmit clean, eslint on the page clean, i18n-report ok.
+- Browser check (own build :3255, backend :8264 phase audience with simulator-sized seed minimums, own simulators :8775; marketer m52_marketing_manager,
+  approver m52_cmo): ui/ui_check_log.txt + screenshots. LinkedIn: invalid "Kenya" blocked with a dialog; valid URN -> 201 draft -> approve -> Sync -> Poll READY,
+  provider_size 50, id 5062:5063. TikTok: NARROW + include source + location 6252001 -> draft -> approve -> Sync -> Poll READY, provider_size 25, id 5074.
+  (The first TikTok attempt timed out on a click in the driver script; the re-run passed. Both runs are in the log.)
+- Note for e2e owners: the LinkedIn button is now named "Platform predictive audience", so the social-ads-matrix lookalike cell for LinkedIn must look for it.

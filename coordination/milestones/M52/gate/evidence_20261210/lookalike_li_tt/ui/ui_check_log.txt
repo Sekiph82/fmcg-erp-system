@@ -1,0 +1,14 @@
+# UI check 2026-12-10: marketer persona creates LinkedIn + TikTok lookalikes on the audience sync page (own build :3255, backend :8264 phase audience, own simulators :8775)
+# first run: LinkedIn passed, TikTok step timed out on a click (transient, own page load); TikTok re-run passed
+linkedin seed card: POVU M52 desktop.enr2 retry PROCESSING SIMULATED LinkedIn · POVU Synthetic LinkedIn A · in sync 5 Segment: M52 desktop.enr2 retry · platform id 5059 · platform status: destination BUILDING, inputCount
+linkedin default location field: urn:li:geo:100710459
+linkedin invalid location -> dialog: Enter LinkedIn location URNs such as urn:li:geo:100710459 (Kenya), comma separated.
+linkedin status: Lookalike draft created; approve and sync it.
+linkedin lookalike card label: POVU M52 desktop.enr2 retry lookalike predictive DRAFT SIMULATED LinkedIn · POVU Synthetic LinkedIn A · predictive audience in urn:li:geo:100710459, desired 100
+linkedin lookalike after sync+poll: POVU M52 desktop.enr2 retry lookalike predictive READY SIMULATED LinkedIn · POVU Synthetic LinkedIn A · predictive audience in urn:li:geo:100710459, desired 100 Segment: M52 desktop.enr2 retry · platform id 5062:5063 · platform status: predictive audience 5063
+linkedin API readback: status=READY provider_size=50 external_id=5062:5063 spec={"locations":["urn:li:geo:100710459"],"desired_audience_count":100} origin=d474243d-7f58-442a-b660-b36d0d709100
+tiktok seed card: POVU M52 desktop.enr2 retry PROCESSING SIMULATED TikTok · POVU TikTok demo advertiser · in sync 5 Segment: M52 desktop.enr2 retry · platform id 5069 · platform status: is_valid=False cover_num=0 (proc
+tiktok status: Lookalike draft created; approve and sync it.
+tiktok lookalike card label: POVU M52 desktop.enr2 retry lookalike NARROW DRAFT SIMULATED TikTok · POVU TikTok demo advertiser · lookalike size NARROW Segment: M52 desktop.enr2 retry · plat
+tiktok lookalike after sync+poll: POVU M52 desktop.enr2 retry lookalike NARROW READY SIMULATED TikTok · POVU TikTok demo advertiser · lookalike size NARROW Segment: M52 desktop.enr2 retry · platform id 5074 · platform status: is_valid=True cover_num=25 (processing takes 30-60 min) · size ≥ 25 
+tiktok API readback: status=READY provider_size=25 external_id=5074 spec={"audience_size":"NARROW","include_source":true,"location_ids":["6252001"]} origin=04d4a82a-2180-454f-a890-c92a66ce4831

@@ -12,7 +12,7 @@ interface Account { id: string; provider: Provider; name: string; currency: stri
 interface Sync { id: string; audience_id: string; audience_name: string | null; account_id: string; account_name: string; provider: Provider; kind: string;
   name: string; external_id: string | null; status: string; mode: "LIVE" | "SIMULATED"; provider_status: string | null; provider_size: number | null;
   approval_status: string; requested_by: string | null; approved_by: string | null; created_by: string; last_error: string | null;
-  members: Record<string, number>; can_approve: boolean; spec: { ratio?: number }; origin_sync_id: string | null;
+  members: Record<string, number>; can_approve: boolean; spec: { ratio?: number; audience_size?: string; locations?: string[]; location_ids?: string[]; desired_audience_count?: number }; origin_sync_id: string | null;
   gate: { mode: string; transport: string; reasons: string[] } }
 interface Preview { add: number; remove: number; unchanged: number; size_after: number; blocked_no_consent: number; hash: string; sample_add: string[]; note: string | null;
   eligibility: { minimum: number; size_after: number; eligible: boolean; blocking: boolean; note: string } }
@@ -24,6 +24,7 @@ const err = (e: unknown) => {
   return typeof d === "string" ? d : d && typeof d === "object" && "detail" in d ? String((d as { detail: unknown }).detail)
     : e instanceof Error && e.message ? e.message : tx("Request failed.");
 };
+const LI_LOCATION = /^urn:li:(geo|countryGroup|region):[A-Za-z0-9_-]+$/;
 const input = "border rounded px-2 py-1 text-xs bg-white text-gray-900";
 const btn = "text-xs border rounded px-2 py-1 bg-white text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed";
 const chip = (s: string) => `text-[10px] font-semibold px-2 py-0.5 rounded ${
@@ -121,9 +122,18 @@ export default function AudienceSync() {
   );
 }
 
+const lookalikeSummary = (s: Sync) => s.provider === "linkedin"
+  ? tx("predictive audience in {locations}, desired {count}", { locations: (s.spec.locations ?? []).join(", "), count: s.spec.desired_audience_count ?? "-" })
+  : s.provider === "tiktok" ? tx("lookalike size {size}", { size: s.spec.audience_size ?? "BALANCED" })
+  : tx("lookalike ratio {ratio}", { ratio: s.spec.ratio });
+
 function SyncCard({ s, cap, busy, run }: { s: Sync; cap?: Cap; busy: boolean; run: (fn: () => Promise<unknown>, ok: string) => void }) {
   const [pv, setPv] = useState<Preview | null>(null);
   const [ratio, setRatio] = useState("0.01");
+  const [size, setSize] = useState("BALANCED");
+  const [includeSource, setIncludeSource] = useState(false);
+  const [locations, setLocations] = useState(s.provider === "linkedin" ? "urn:li:geo:100710459" : "");
+  const [desired, setDesired] = useState("");
   const [local, setLocal] = useState<{ label: string; note?: string; candidates: { name: string; score: number; reasons: string[] }[] } | null>(null);
   const u = `${API}/${s.id}`;
   const lookalike = s.kind === "LOOKALIKE";
@@ -134,7 +144,7 @@ function SyncCard({ s, cap, busy, run }: { s: Sync; cap?: Cap; busy: boolean; ru
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{s.name}</span><span className={chip(s.status)}>{s.status}</span>
         <span className={`text-[10px] px-2 py-0.5 rounded ${s.mode === "LIVE" ? "bg-red-600 text-white" : "bg-amber-100 text-amber-900"}`}>{s.mode}</span>
-        <span className="text-xs text-gray-500">{LABEL[s.provider]} · {s.account_name} · {lookalike ? tx("lookalike ratio {ratio}", { ratio: s.spec.ratio }) : counts}</span>
+        <span className="text-xs text-gray-500">{LABEL[s.provider]} · {s.account_name} · {lookalike ? lookalikeSummary(s) : counts}</span>
       </div>
       <p className="text-xs text-gray-500">{tx("Segment:")} {s.audience_name} {tx("· platform id")} {s.external_id ?? tx("not created yet")} {tx("· platform status:")} {s.provider_status ?? "—"}
         {s.provider_size != null ? tx(" · size ≥ {provider_size}", { provider_size: s.provider_size }) : ""} {tx("· approval:")} {s.approval_status.toLowerCase()}{s.approved_by ? tx(" by {approved_by}", { approved_by: s.approved_by }) : ""}</p>
@@ -158,9 +168,25 @@ function SyncCard({ s, cap, busy, run }: { s: Sync; cap?: Cap; busy: boolean; ru
           onClick={() => run(() => apiClient.post(`${u}/reconcile`), "Reconciled.")}>{tx("Reconcile")}</button>
         <button className={btn} disabled={busy || gone} onClick={() => { if (confirm(tx("Delete this audience on the platform? Members are removed from it."))) run(() => apiClient.delete(u), tx("Audience deleted.")); }}>{tx("Delete")}</button>
         {!lookalike && <>
-          <input aria-label={tx("Lookalike ratio")} className={`${input} w-16`} type="number" min="0.01" max="0.2" step="0.01" value={ratio} onChange={(e) => setRatio(e.target.value)} />
+          {s.provider === "meta" && <input aria-label={tx("Lookalike ratio")} className={`${input} w-16`} type="number" min="0.01" max="0.2" step="0.01" value={ratio} onChange={(e) => setRatio(e.target.value)} />}
+          {s.provider === "tiktok" && <>
+            <select aria-label={tx("Lookalike audience size")} className={input} value={size} onChange={(e) => setSize(e.target.value)}>
+              <option value="NARROW">{tx("Narrow")}</option><option value="BALANCED">{tx("Balanced")}</option><option value="BROAD">{tx("Broad")}</option></select>
+            <label className="text-xs flex items-center gap-1"><input type="checkbox" checked={includeSource} onChange={(e) => setIncludeSource(e.target.checked)} />{tx("Include the seed members")}</label>
+            <input aria-label={tx("Location IDs (comma separated, optional)")} className={`${input} w-40`} placeholder={tx("Location IDs (comma separated, optional)")} value={locations} onChange={(e) => setLocations(e.target.value)} /></>}
+          {s.provider === "linkedin" && <>
+            <input aria-label={tx("Target location (LinkedIn URN)")} className={`${input} w-52`} value={locations} onChange={(e) => setLocations(e.target.value)} />
+            <input aria-label={tx("Desired audience count")} className={`${input} w-28`} type="number" min="1" placeholder={tx("Desired audience count")} value={desired} onChange={(e) => setDesired(e.target.value)} /></>}
           <button className={btn} disabled={busy || gone || !cap?.operations.lookalike} title={cap?.operations.lookalike ? tx("Needs the list on the platform and at least the seed minimum.") : tx("Not available: {note}", { note: cap?.note ?? "no documented API" })}
-            onClick={() => run(() => apiClient.post(`${API}/lookalike`, { origin_sync_id: s.id, ratio: Number(ratio) }), tx("Lookalike draft created; approve and sync it."))}>{tx("Platform lookalike")}</button>
+            onClick={() => {
+              const locs = locations.split(",").map((x) => x.trim()).filter(Boolean);
+              if (s.provider === "linkedin" && (!locs.length || !locs.every((x) => LI_LOCATION.test(x)))) { alert(tx("Enter LinkedIn location URNs such as urn:li:geo:100710459 (Kenya), comma separated.")); return; }
+              const body: Record<string, unknown> = { origin_sync_id: s.id };
+              if (s.provider === "meta") body.ratio = Number(ratio);
+              if (s.provider === "tiktok") { body.audience_size = size; body.include_source = includeSource; body.locations = locs; }
+              if (s.provider === "linkedin") { body.locations = locs; if (desired) body.desired_audience_count = Number(desired); }
+              run(() => apiClient.post(`${API}/lookalike`, body), tx("Lookalike draft created; approve and sync it."));
+            }}>{s.provider === "linkedin" ? tx("Platform predictive audience") : tx("Platform lookalike")}</button>
           <button className={btn} disabled={busy} onClick={async () => { try { setLocal((await apiClient.get(`/api/v1/audiences/${s.audience_id}/similar`)).data); } catch (e) { alert(err(e)); } }}>{tx("Local similarity score")}</button></>}
       </div>
       {local && <div className="text-xs border rounded p-2 bg-gray-50"><p className="font-medium">{local.label}</p>{local.note && <p>{local.note}</p>}
