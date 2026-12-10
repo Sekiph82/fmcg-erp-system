@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-10T10:02:05.450Z",
+ "at": "2026-12-10T10:56:59.915Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,8 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 1116,
-  "BLOCKED": 6
+  "PASS": 1122
  },
  "flows_scripted": [
   "CRM-1",
@@ -316,22 +315,22 @@
     "BLOCKED": 50
    },
    "desktop.sw": {
-    "PASS": 436,
+    "PASS": 524,
     "FAIL": 14,
     "BLOCKED": 4
    },
    "desktop.tr": {
-    "PASS": 1118,
+    "PASS": 1121,
     "FAIL": 26,
     "BLOCKED": 20
    },
    "mobile.sw": {
-    "PASS": 96,
-    "FAIL": 5,
+    "PASS": 513,
+    "FAIL": 14,
     "BLOCKED": 4
    },
    "mobile.tr": {
-    "PASS": 991,
+    "PASS": 1119,
     "FAIL": 25,
     "BLOCKED": 22
    }

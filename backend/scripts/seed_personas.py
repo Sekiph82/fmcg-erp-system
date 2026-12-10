@@ -611,7 +611,8 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     # ---- M52 gate (closure items 5-6): data the action sweep, the --actions flows and the field/POD, portal and supplier rows need ----
     async def povu_products():
         for sku, nm, price in (("M52-DS-750", "POVU lemon dish soap 750 ml", "280"), ("M52-LD-1KG", "POVU laundry detergent 1 kg", "420"), ("M52-FC-2L", "POVU lavender floor cleaner 2 L", "560")):
-            await ensure(db, M["Product"], {"sku": sku}, {"name": nm, "category": "HOUSEHOLD", **({"unit_price": Decimal(price)} if "unit_price" in M["Product"].__table__.columns else {})})
+            extra = {"barcode": "2005200000018"} if sku == "M52-LD-1KG" else {}   # LM-3 camera scan: synthetic EAN-13, GS1 restricted-circulation prefix 200
+            await ensure(db, M["Product"], {"sku": sku}, {"name": nm, "category": "HOUSEHOLD", **extra, **({"unit_price": Decimal(price)} if "unit_price" in M["Product"].__table__.columns else {})})
 
     async def trip_stops():
         """one trip stop (shipment on the driver's trip) per driver login, so the field app has a stop to deliver and prove (POD)"""

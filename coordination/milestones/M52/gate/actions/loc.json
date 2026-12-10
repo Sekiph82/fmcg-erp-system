@@ -1,6 +1,6 @@
 {
  "category": "4.19 Localization / mobile",
- "updated": "2026-12-10T10:02:05.447Z",
+ "updated": "2026-12-10T10:56:59.910Z",
  "cells": {
   "LM-1|desktop.en": {
    "status": "PASS",
@@ -22,19 +22,31 @@
    "notes": []
   },
   "LM-3|desktop.en": {
-   "status": "BLOCKED",
-   "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
-   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 105,
+   "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
+   "ms": 11898,
    "click_log": [
-    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
+    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
+    "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
+    "3. own Chromium (Chrome/147.0.0.0, new headless, persistent non-incognito profile, desktop 1440 px), fake camera = synthetic Y4M of EAN-13 2005200000018",
+    "4. signed in as m52_owner in that browser",
+    "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
+    "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 fxvxar9\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/8ecca0be-940b-466c-92d2-652cf0b1175d -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "9. inventory > Stock Entry (IN): click the product picker's camera button",
+    "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
+    "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
    ],
    "xhr": [],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
+    "camera": "shots/LM-3/desktop-en-camera.jpg",
+    "before": "shots/LM-3/desktop-en-before.jpg",
     "after": "shots/LM-3/desktop-en-after.jpg"
    },
    "notes": []
@@ -59,19 +71,31 @@
    "notes": []
   },
   "LM-3|desktop.sw": {
-   "status": "BLOCKED",
-   "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
-   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 90,
+   "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
+   "ms": 12231,
    "click_log": [
-    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
+    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
+    "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
+    "3. own Chromium (Chrome/147.0.0.0, new headless, persistent non-incognito profile, desktop 1440 px), fake camera = synthetic Y4M of EAN-13 2005200000018",
+    "4. signed in as m52_owner in that browser",
+    "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
+    "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 fy7n3ei\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/68999875-2159-4070-909f-c8f51f565097 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "9. inventory > Stock Entry (IN): click the product picker's camera button",
+    "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
+    "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
    ],
    "xhr": [],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
+    "camera": "shots/LM-3/desktop-sw-camera.jpg",
+    "before": "shots/LM-3/desktop-sw-before.jpg",
     "after": "shots/LM-3/desktop-sw-after.jpg"
    },
    "notes": []
@@ -96,19 +120,31 @@
    "notes": []
   },
   "LM-3|desktop.tr": {
-   "status": "BLOCKED",
-   "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
-   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 78,
+   "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
+   "ms": 14345,
    "click_log": [
-    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
+    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
+    "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
+    "3. own Chromium (Chrome/147.0.0.0, new headless, persistent non-incognito profile, desktop 1440 px), fake camera = synthetic Y4M of EAN-13 2005200000018",
+    "4. signed in as m52_owner in that browser",
+    "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
+    "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 fyjcnyz\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/55b795a9-2ecf-4b81-bf63-53c1bb8c6998 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "9. inventory > Stock Entry (IN): click the product picker's camera button",
+    "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
+    "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
    ],
    "xhr": [],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
+    "camera": "shots/LM-3/desktop-tr-camera.jpg",
+    "before": "shots/LM-3/desktop-tr-before.jpg",
     "after": "shots/LM-3/desktop-tr-after.jpg"
    },
    "notes": []
@@ -133,19 +169,31 @@
    "notes": []
   },
   "LM-3|mobile.en": {
-   "status": "BLOCKED",
-   "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
-   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 56,
+   "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
+   "ms": 12438,
    "click_log": [
-    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
+    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
+    "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
+    "3. own Chromium (Chrome/147.0.0.0, new headless, persistent non-incognito profile, phone emulation 390 px, touch), fake camera = synthetic Y4M of EAN-13 2005200000018",
+    "4. signed in as m52_owner in that browser",
+    "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
+    "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 fywry0d\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/fd25252f-ebaf-4c5f-9ee0-9cb57d5db884 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "9. inventory > Stock Entry (IN): click the product picker's camera button",
+    "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
+    "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
    ],
    "xhr": [],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
+    "camera": "shots/LM-3/mobile-en-camera.jpg",
+    "before": "shots/LM-3/mobile-en-before.jpg",
     "after": "shots/LM-3/mobile-en-after.jpg"
    },
    "notes": []
@@ -170,19 +218,31 @@
    "notes": []
   },
   "LM-3|mobile.sw": {
-   "status": "BLOCKED",
-   "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
-   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 52,
+   "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
+   "ms": 13538,
    "click_log": [
-    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
+    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
+    "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
+    "3. own Chromium (Chrome/147.0.0.0, new headless, persistent non-incognito profile, phone emulation 390 px, touch), fake camera = synthetic Y4M of EAN-13 2005200000018",
+    "4. signed in as m52_owner in that browser",
+    "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
+    "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 fz8o60n\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/e7a48495-d193-4a98-870e-9f4389183467 -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "9. inventory > Stock Entry (IN): click the product picker's camera button",
+    "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
+    "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
    ],
    "xhr": [],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
+    "camera": "shots/LM-3/mobile-sw-camera.jpg",
+    "before": "shots/LM-3/mobile-sw-before.jpg",
     "after": "shots/LM-3/mobile-sw-after.jpg"
    },
    "notes": []
@@ -207,19 +267,31 @@
    "notes": []
   },
   "LM-3|mobile.tr": {
-   "status": "BLOCKED",
-   "reason": "manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.",
+   "status": "PASS",
+   "reason": "",
    "persona": "owner",
-   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
-   "ms": 45,
+   "flow": "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan",
+   "ms": 12454,
    "click_log": [
-    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)"
+    "1. manifest + sw.js checked (LM-4: caching limited to /_next/static/, /icons/; non-GET and cross-origin requests skipped)",
+    "2. fixture: product \"POVU laundry detergent 1 kg\" (M52-LD-1KG) has barcode 2005200000018",
+    "3. own Chromium (Chrome/147.0.0.0, new headless, persistent non-incognito profile, phone emulation 390 px, touch), fake camera = synthetic Y4M of EAN-13 2005200000018",
+    "4. signed in as m52_owner in that browser",
+    "5. service worker ready (scope http://localhost:3252/); after reload navigator.serviceWorker.controller = http://localhost:3252/sw.js",
+    "6. CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest /manifest.webmanifest parsed with 0 errors",
+    "7. Notification.permission = granted; CDP ServiceWorker.deliverPushMessage to registration 0; registration.getNotifications() shows \"POVU ERP M52 fzlhr2n\" / \"Synthetic POVU stock alert\" (opens /dashboard/notification-center)",
+    "8. backend access log: the service worker posted the \"shown\" receipt POST /api/v1/public/push/receipt/d44af828-0394-4acd-b1bf-bc530908caea -> 204 (random id, no delivery row: the endpoint answers the same for every id)",
+    "9. inventory > Stock Entry (IN): click the product picker's camera button",
+    "10. camera decoded 2005200000018 (zxing-wasm ponyfill); GET /api/v1/lookup/product?search=2005200000018&exact=true; picker shows \"POVU laundry detergent 1 kg\"",
+    "11. Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service"
    ],
    "xhr": [],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": null,
    "shots": {
+    "camera": "shots/LM-3/mobile-tr-camera.jpg",
+    "before": "shots/LM-3/mobile-tr-before.jpg",
     "after": "shots/LM-3/mobile-tr-after.jpg"
    },
    "notes": []

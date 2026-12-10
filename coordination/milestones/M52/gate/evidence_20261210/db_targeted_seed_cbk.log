@@ -1,0 +1,7 @@
+[1/5] PASS             test_m03_master_stewardship.py: 23 passed, 1 warning in 8.37s
+[2/5] PASS             test_m36_s03_t004_workflow_designer_db.py: 1 passed, 1 warning in 7.49s
+[3/5] PASS             test_m39_cbk_rates_db.py: 3 passed, 1 warning in 6.52s
+[4/5] PASS             test_m47_s01_t005_followups.py: 4 passed, 76 warnings in 22.69s
+[5/5] PASS             test_m47_s01_t008_automation_data.py: 9 passed, 1 warning in 9.85s
+TOTAL files=5 PASS=5
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261210_132427.md

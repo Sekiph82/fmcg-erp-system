@@ -1,0 +1,8 @@
+{"a11y":"LM-3|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1284}
+exit 0

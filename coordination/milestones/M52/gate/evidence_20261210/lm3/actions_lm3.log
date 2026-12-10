@@ -1,0 +1,8 @@
+{"flow":"LM-3|desktop.en","status":"PASS","reason":""}
+{"flow":"LM-3|desktop.sw","status":"PASS","reason":""}
+{"flow":"LM-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"LM-3|mobile.en","status":"PASS","reason":""}
+{"flow":"LM-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"LM-3|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1122}
+exit 0

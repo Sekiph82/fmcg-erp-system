@@ -1398,7 +1398,7 @@ flow("VO-PRA", "hr", "Calculated payroll run approved on its page after the brow
 
 // 4.19 Localization / mobile
 flow("LM-1", "loc", "No raw translation keys on key pages in this locale", [["rawKeyScan"]], { a11y: [["a11yPages", "KEY_PAGES"]] });
-flow("LM-3", "loc", "PWA manifest, service worker (no API caching), camera permission prompt", [["pwa"]],
+flow("LM-3", "loc", "PWA in Chromium: manifest, service worker (no API caching) controls the page, install criteria met, Web Push shown, camera barcode scan", [["pwa"]],
   { a11y: [["goto", "/dashboard/hr/attendance-reader"], ["wait", 2500], ["select", "This reader", "first"], ["clickTid", "barcode-scan-button", { ui: true }], ["wait", 1500]] });   // a11y: the camera scanner dialog
 
 // 4.20 Security
@@ -1486,10 +1486,102 @@ Run.prototype.extra = async function (name, a) {
       if (!/url\.origin\s*!==\s*self\.location\.origin\)\s*return/.test(st)) throw new Error("service worker does not skip cross-origin (API) requests");
     }
     this.L(`manifest + sw.js checked (LM-4: ${named ? "/api/ is named and never passed to cache.put/addAll" : "caching limited to " + prefixes.join(", ") + "; non-GET and cross-origin requests skipped"})`);
-    throw new Error("BLOCKED:manifest and service-worker checks PASSED; PWA install, Web Push and the camera scan need a real browser profile/device (headless Chromium cannot install or receive push). Not claimed.");
+    await pwaProofs(this);
+    return true;
   }
   return false;
 };
+
+/** LM-3 in Chromium (desktop, and phone emulation for the mobile viewport): the service worker controls the page, Chrome's own
+ * install criteria hold, a Web Push message is shown by our worker, and the camera scanner decodes an EAN-13 from a camera feed.
+ * Own browser: the full Chromium build in new headless mode (the default headless shell refuses the notification permission),
+ * a persistent (non-incognito) profile and a synthetic camera file (backend/scripts/m52_fake_camera_y4m.py). Not claimed: a physical phone, its OS install prompt
+ * and delivery through a real push service (FCM/APNs/Mozilla). */
+const LM3_EAN = "2005200000018";   // GS1 restricted-circulation number (synthetic), set on the seeded POVU laundry detergent
+async function pwaProofs(run) {
+  const { env } = run; const BASE = env.BASE;
+  const within = (ms, what, pr) => Promise.race([pr, sleep(ms).then(() => { throw new Error(`${what}: no answer in ${ms / 1000} s`); })]);   // a hang becomes a FAIL that names the step
+  let y4m = process.env.M52_FAKE_CAMERA_Y4M;
+  if (!y4m) {
+    y4m = path.join(os.tmpdir(), `m52-lm3-camera-${LM3_EAN}.y4m`);
+    if (!fs.existsSync(y4m)) execFileSync("python", [path.join(env.ROOT, "backend", "scripts", "m52_fake_camera_y4m.py"), y4m, "--code", LM3_EAN], { encoding: "utf8", timeout: 60000 });
+  }
+  if (!fs.existsSync(y4m)) throw new Error("fake camera video missing: " + y4m);
+  // fixture: the POVU product the camera shows carries this barcode (official API, idempotent)
+  const hit = (await run.apiJson("GET", "/api/v1/lookup/product?search=M52-LD-1KG&exact=true"))?.[0];
+  if (!hit?.id) throw new Error("seeded product M52-LD-1KG not found");
+  const prod = await run.apiJson("GET", `/api/v1/products/${hit.id}`);
+  if (prod.barcode !== LM3_EAN) { await run.apiJson("PATCH", `/api/v1/products/${hit.id}`, { barcode: LM3_EAN }); run.L(`fixture: PATCH /api/v1/products/${hit.id} barcode = ${LM3_EAN}`); }
+  run.L(`fixture: product "${prod.name}" (M52-LD-1KG) has barcode ${LM3_EAN}`);
+
+  // a persistent profile: Playwright's ordinary contexts are incognito, and Chrome never offers to install from incognito ("in-incognito")
+  const prof = fs.mkdtempSync(path.join(os.tmpdir(), "m52-lm3-profile-"));
+  const mobile = run.vp === "mobile";
+  let ctx = null;
+  try {
+    ctx = await within(60000, "launch Chromium (persistent profile)", env.chromium.launchPersistentContext(prof, { channel: "chromium", viewport: VPA[run.vp], isMobile: mobile, hasTouch: mobile,
+      args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${y4m}`] }));
+    await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) { /* storage blocked */ } }, run.locale);
+    await ctx.grantPermissions(["notifications", "camera"], { origin: BASE });
+    const p = ctx.pages()[0] || await ctx.newPage(); p.setDefaultTimeout(20000);
+    run.L(`own Chromium (${(await p.evaluate(() => navigator.userAgent)).match(/Chrome\/[\d.]+/)?.[0]}, new headless, persistent non-incognito profile, ${mobile ? "phone emulation 390 px, touch" : "desktop 1440 px"}), fake camera = synthetic Y4M of EAN-13 ${LM3_EAN}`);
+    const col = strictCollect(p, env);   // the same strict rule as the main page: no 4xx/5xx of ours, no page errors
+    const lg = await env.login(p, personaSpec(run.flow.persona)); if (!lg.ok) throw new Error("login in the PWA browser failed: " + lg.note);
+    run.L(`signed in as m52_${run.flow.persona} in that browser`);
+
+    // 1. service worker registers and controls the page
+    await p.goto(BASE + "/dashboard", { waitUntil: "load" }); await env.settle(p);
+    const scope = await within(30000, "navigator.serviceWorker.ready", p.evaluate(async () => (await navigator.serviceWorker.ready).scope));
+    await p.reload({ waitUntil: "load" }); await env.settle(p);
+    const ctl = await p.evaluate(() => navigator.serviceWorker.controller?.scriptURL || null);
+    if (!ctl || !/\/sw\.js$/.test(ctl)) throw new Error("after reload the page is not controlled by /sw.js: " + ctl);
+    run.L(`service worker ready (scope ${scope}); after reload navigator.serviceWorker.controller = ${ctl}`);
+
+    // 2. Chrome's own install criteria
+    const cdp = await ctx.newCDPSession(p);
+    const inst = await within(30000, "Page.getInstallabilityErrors", cdp.send("Page.getInstallabilityErrors"));
+    if (inst.installabilityErrors?.length) throw new Error("installability errors: " + JSON.stringify(inst.installabilityErrors).slice(0, 300));
+    const man = await within(30000, "Page.getAppManifest", cdp.send("Page.getAppManifest"));
+    if (man.errors?.length) throw new Error("manifest parse errors: " + JSON.stringify(man.errors).slice(0, 300));
+    run.L(`CDP Page.getInstallabilityErrors = [] (Chrome install criteria met), Page.getAppManifest ${man.url.replace(BASE, "")} parsed with 0 errors`);
+
+    // 3. Web Push shown by our worker (payload shape of web_push_service.send_to_users + receipt)
+    const regs = []; cdp.on("ServiceWorker.workerRegistrationUpdated", (e) => regs.push(...e.registrations));
+    await within(15000, "ServiceWorker.enable", cdp.send("ServiceWorker.enable"));
+    let reg = null; for (let i = 0; i < 20 && !reg; i++) { reg = regs.find((r) => r.scopeURL === BASE + "/" && !r.isDeleted); if (!reg) await sleep(250); }
+    if (!reg) throw new Error("CDP reported no service worker registration for " + BASE + "/");
+    const tag = `m52-lm3-${run.u}`, title = `POVU ERP M52 ${run.u}`;
+    const receiptId = crypto.randomUUID();
+    await within(15000, "ServiceWorker.deliverPushMessage", cdp.send("ServiceWorker.deliverPushMessage", { origin: BASE, registrationId: reg.registrationId, data: JSON.stringify({ title, body: "Synthetic POVU stock alert", url: "/dashboard/notification-center", tag, receipt: `${env.API}/api/v1/public/push/receipt/${receiptId}` }) }));
+    let shown = [];
+    for (let i = 0; i < 20; i++) { shown = await within(10000, "getNotifications", p.evaluate(async (t) => (await (await navigator.serviceWorker.ready).getNotifications({ tag: t })).map((n) => ({ title: n.title, body: n.body, url: n.data?.url })), tag)); if (shown.length) break; await sleep(250); }
+    if (!shown.some((n) => n.title === title)) throw new Error(`push not shown: getNotifications(${tag}) = ${JSON.stringify(shown)}`);
+    run.L(`Notification.permission = ${await p.evaluate(() => Notification.permission)}; CDP ServiceWorker.deliverPushMessage to registration ${reg.registrationId}; registration.getNotifications() shows "${shown[0].title}" / "${shown[0].body}" (opens ${shown[0].url})`);
+    // the worker's own fetch is not reported to Playwright: the backend access log (M52_BACKEND_LOG) shows whether it arrived
+    let rcpt = null;
+    for (let i = 0; i < 20 && !rcpt && process.env.M52_BACKEND_LOG; i++) { rcpt = (fs.readFileSync(process.env.M52_BACKEND_LOG, "utf8").match(new RegExp(`"POST /api/v1/public/push/receipt/${receiptId} HTTP/[\\d.]+" (\\d{3})`)) || [])[1] || null; if (!rcpt) await sleep(250); }
+    run.L(rcpt ? `backend access log: the service worker posted the "shown" receipt POST /api/v1/public/push/receipt/${receiptId} -> ${rcpt} (random id, no delivery row: the endpoint answers the same for every id)` : "device receipt POST not seen in the backend log (not claimed)");
+
+    // 4. camera scan: the stock-entry product picker reads the EAN-13 from the camera feed
+    await p.goto(BASE + "/dashboard/inventory", { waitUntil: "load" }); await env.settle(p);
+    await p.getByTestId("inventory-tab-entry").click();
+    const form = p.locator("form").filter({ has: p.getByTestId("barcode-scan-button") }).first();
+    const looked = [];
+    p.on("request", (rq) => { if (/\/api\/v1\/lookup\/product\?/.test(rq.url())) looked.push(decodeURIComponent(new URL(rq.url()).searchParams.get("search") || "")); });
+    await form.getByTestId("barcode-scan-button").first().click();
+    run.L(`inventory > Stock Entry (IN): click the product picker's camera button`);
+    const box = form.locator("input[role=combobox]").first();
+    let val = "";
+    for (let i = 0; i < 60; i++) { val = await box.inputValue().catch(() => ""); if (val.includes(prod.name)) break; await sleep(500); }
+    if (!val.includes(prod.name)) throw new Error(`camera scan did not pick the product: picker shows "${val}", lookups ${JSON.stringify(looked)}, scanner dialog open = ${await p.locator("[role=dialog] video").count()}`);
+    if (!looked.includes(LM3_EAN)) throw new Error(`picker shows the product but no lookup of ${LM3_EAN} was made: ${JSON.stringify(looked)}`);
+    const f = path.join(env.OUT, "shots", safe(run.flow.id), `${run.vp}-${run.locale}-camera.jpg`); fs.mkdirSync(path.dirname(f), { recursive: true });
+    await p.screenshot({ path: f, type: "jpeg", quality: 50 }).catch(() => {}); run.shots.camera = path.relative(env.OUT, f).replace(/\\/g, "/");
+    run.L(`camera decoded ${LM3_EAN} (${await p.evaluate(() => ("BarcodeDetector" in window ? "native BarcodeDetector" : "zxing-wasm ponyfill"))}); GET /api/v1/lookup/product?search=${LM3_EAN}&exact=true; picker shows "${val}"`);
+    col.stop(); if (col.net.length || col.errs.length) throw new Error("strict (PWA browser): " + [...col.net, ...col.errs].slice(0, 4).join(" ; "));
+    run.L("Scope: Chromium desktop + phone emulation. Not claimed: physical phone install prompt, OS notification tray, delivery via a real push service");
+  } finally { if (ctx) await within(30000, "close Chromium", ctx.close()).catch(() => {}); try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 5 }); } catch { /* a profile file still locked: left in the temp folder */ } }
+}
 
 // ---------------------------------------------------------------- running flows
 function personaSpec(key) {

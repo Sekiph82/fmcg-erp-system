@@ -1,6 +1,6 @@
 {
  "mode": "a11y",
- "at": "2026-12-10T10:20:34.459Z",
+ "at": "2026-12-10T10:58:59.209Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -251,33 +251,33 @@
  "delegated_results": {
   "ads": {
    "desktop.en": {
-    "PASS": 507,
-    "FAIL": 11,
+    "PASS": 433,
+    "FAIL": 8,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 411,
-    "FAIL": 7,
+    "PASS": 335,
+    "FAIL": 6,
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 344,
-    "FAIL": 11,
-    "BLOCKED": 0
-   },
-   "desktop.sw": {
-    "PASS": 89,
-    "FAIL": 2,
-    "BLOCKED": 0
-   },
-   "mobile.tr": {
-    "PASS": 245,
+    "PASS": 268,
     "FAIL": 10,
     "BLOCKED": 0
    },
+   "desktop.sw": {
+    "PASS": 14,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 172,
+    "FAIL": 8,
+    "BLOCKED": 0
+   },
    "mobile.sw": {
-    "PASS": 90,
-    "FAIL": 1,
+    "PASS": 14,
+    "FAIL": 0,
     "BLOCKED": 0
    }
   },
@@ -315,18 +315,18 @@
     "BLOCKED": 50
    },
    "desktop.sw": {
-    "PASS": 436,
-    "FAIL": 14,
+    "PASS": 533,
+    "FAIL": 5,
     "BLOCKED": 4
    },
    "desktop.tr": {
-    "PASS": 1118,
-    "FAIL": 26,
+    "PASS": 1122,
+    "FAIL": 25,
     "BLOCKED": 20
    },
    "mobile.sw": {
-    "PASS": 216,
-    "FAIL": 7,
+    "PASS": 533,
+    "FAIL": 5,
     "BLOCKED": 4
    },
    "mobile.tr": {
