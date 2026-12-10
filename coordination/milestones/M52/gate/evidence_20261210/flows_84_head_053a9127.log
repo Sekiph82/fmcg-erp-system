@@ -1,0 +1,85 @@
+# persona-matrix.mjs --flows --force at HEAD 053a9127, 2026-12-10T02:00:22Z
+{"flow":"en.desktop.cms_public_page","status":"PASS","note":"status 200 text POVU demo site POVU makes dish soap, laundry detergent and floor cleaner for Ke","ms":1734}
+{"flow":"en.desktop.lead_form_submit","status":"PASS","note":"submit answered 202 ","ms":1951}
+{"flow":"en.desktop.booking_page","status":"PASS","note":"booking answered 201; manage link returned","ms":3595}
+{"flow":"en.desktop.booking_manage_link","status":"PASS","note":"page text 215 chars; manage API 200; unknown token 404","ms":2080}
+{"flow":"en.desktop.survey_answer","status":"PASS","note":"answer 200; a second answer on the used link got 409","ms":1808}
+{"flow":"en.desktop.public_chat","status":"PASS","note":"session 201, message 201","ms":1882}
+{"flow":"en.desktop.signed_media_url","status":"PASS","note":"signed 200 image/png; tampered 404","ms":107}
+{"flow":"en.desktop.visitor_email_verification","status":"PASS","note":"request 200; wrong code 200; right code 200 {\"verified\":true}; replay 200 {\"verified\":false}","ms":466}
+{"flow":"en.desktop.saml_sso_login","status":"PASS","note":"signed in=true as m52_sso_user; http://localhost:3252/dashboard","ms":2263}
+{"flow":"en.desktop.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2839}
+{"flow":"en.desktop.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Language English Kiswahili Türkçe QUOTATION M52-Q-0001-en-d-r2 For Mama Njeri","ms":4852}
+{"flow":"en.desktop.docs_viewer","status":"PASS","note":"view recorded 200; text POVU document Language English Kiswahili Türkçe M52 POVU pr","ms":1678}
+{"flow":"en.desktop.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simulated: no real money moves (M-Pesa is not activated yet).\"","ms":2304}
+{"flow":"en.desktop.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 12/24/\"","ms":2020}
+{"flow":"en.mobile.cms_public_page","status":"PASS","note":"status 200 text POVU demo site POVU makes dish soap, laundry detergent and floor cleaner for Ke","ms":1714}
+{"flow":"en.mobile.lead_form_submit","status":"PASS","note":"submit answered 202 ","ms":1924}
+{"flow":"en.mobile.booking_page","status":"PASS","note":"booking answered 201; manage link returned","ms":3509}
+{"flow":"en.mobile.booking_manage_link","status":"PASS","note":"page text 215 chars; manage API 200; unknown token 404","ms":2012}
+{"flow":"en.mobile.survey_answer","status":"PASS","note":"answer 200; a second answer on the used link got 409","ms":1782}
+{"flow":"en.mobile.public_chat","status":"PASS","note":"session 201, message 201","ms":1899}
+{"flow":"en.mobile.signed_media_url","status":"PASS","note":"signed 200 image/png; tampered 404","ms":96}
+{"flow":"en.mobile.visitor_email_verification","status":"PASS","note":"request 200; wrong code 200; right code 200 {\"verified\":true}; replay 200 {\"verified\":false}","ms":481}
+{"flow":"en.mobile.saml_sso_login","status":"PASS","note":"signed in=true as m52_sso_user; http://localhost:3252/dashboard","ms":2177}
+{"flow":"en.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2831}
+{"flow":"en.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Language English Kiswahili Türkçe QUOTATION M52-Q-0001-en-m-r2 For Mama Njeri","ms":4610}
+{"flow":"en.mobile.docs_viewer","status":"PASS","note":"view recorded 200; text POVU document Language English Kiswahili Türkçe M52 POVU pr","ms":1668}
+{"flow":"en.mobile.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simulated: no real money moves (M-Pesa is not activated yet).\"","ms":2346}
+{"flow":"en.mobile.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 12/24/\"","ms":2051}
+{"flow":"sw.desktop.cms_public_page","status":"PASS","note":"status 200 text POVU demo site POVU makes dish soap, laundry detergent and floor cleaner for Ke","ms":1724}
+{"flow":"sw.desktop.lead_form_submit","status":"PASS","note":"submit answered 202 ","ms":1807}
+{"flow":"sw.desktop.booking_page","status":"PASS","note":"booking answered 201; manage link returned","ms":3459}
+{"flow":"sw.desktop.booking_manage_link","status":"PASS","note":"page text 211 chars; manage API 200; unknown token 404","ms":2055}
+{"flow":"sw.desktop.survey_answer","status":"PASS","note":"answer 200; a second answer on the used link got 409","ms":1783}
+{"flow":"sw.desktop.public_chat","status":"PASS","note":"session 201, message 201","ms":1899}
+{"flow":"sw.desktop.signed_media_url","status":"PASS","note":"signed 200 image/png; tampered 404","ms":91}
+{"flow":"sw.desktop.visitor_email_verification","status":"PASS","note":"request 200; wrong code 200; right code 200 {\"verified\":true}; replay 200 {\"verified\":false}","ms":454}
+{"flow":"sw.desktop.saml_sso_login","status":"PASS","note":"signed in=true as m52_sso_user; http://localhost:3252/dashboard","ms":2232}
+{"flow":"sw.desktop.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2831}
+{"flow":"sw.desktop.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Lugha English Kiswahili Türkçe NUKUU YA BEI M52-Q-0001-sw-d-r2 Kwa Mama Njeri","ms":4517}
+{"flow":"sw.desktop.docs_viewer","status":"PASS","note":"view recorded 200; text Hati ya POVU Lugha English Kiswahili Türkçe M52 POVU produc","ms":1677}
+{"flow":"sw.desktop.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Majaribio: hakuna pesa halisi inayohamishwa (M-Pesa bado haijawashwa).\"","ms":2335}
+{"flow":"sw.desktop.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 12/24/\"","ms":2039}
+{"flow":"sw.mobile.cms_public_page","status":"PASS","note":"status 200 text POVU demo site POVU makes dish soap, laundry detergent and floor cleaner for Ke","ms":1711}
+{"flow":"sw.mobile.lead_form_submit","status":"PASS","note":"submit answered 202 ","ms":1812}
+{"flow":"sw.mobile.booking_page","status":"PASS","note":"booking answered 201; manage link returned","ms":3500}
+{"flow":"sw.mobile.booking_manage_link","status":"PASS","note":"page text 210 chars; manage API 200; unknown token 404","ms":2011}
+{"flow":"sw.mobile.survey_answer","status":"PASS","note":"answer 200; a second answer on the used link got 409","ms":1799}
+{"flow":"sw.mobile.public_chat","status":"PASS","note":"session 201, message 201","ms":1863}
+{"flow":"sw.mobile.signed_media_url","status":"PASS","note":"signed 200 image/png; tampered 404","ms":89}
+{"flow":"sw.mobile.visitor_email_verification","status":"PASS","note":"request 200; wrong code 200; right code 200 {\"verified\":true}; replay 200 {\"verified\":false}","ms":476}
+{"flow":"sw.mobile.saml_sso_login","status":"PASS","note":"signed in=true as m52_sso_user; http://localhost:3252/dashboard","ms":2255}
+{"flow":"sw.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2900}
+{"flow":"sw.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Lugha English Kiswahili Türkçe NUKUU YA BEI M52-Q-0001-sw-m-r2 Kwa Mama Njeri","ms":4495}
+{"flow":"sw.mobile.docs_viewer","status":"PASS","note":"view recorded 200; text Hati ya POVU Lugha English Kiswahili Türkçe M52 POVU produc","ms":1665}
+{"flow":"sw.mobile.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Majaribio: hakuna pesa halisi inayohamishwa (M-Pesa bado haijawashwa).\"","ms":2279}
+{"flow":"sw.mobile.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 12/24/\"","ms":2016}
+{"flow":"tr.desktop.cms_public_page","status":"PASS","note":"status 200 text POVU demo site POVU makes dish soap, laundry detergent and floor cleaner for Ke","ms":1894}
+{"flow":"tr.desktop.lead_form_submit","status":"PASS","note":"submit answered 202 ","ms":1799}
+{"flow":"tr.desktop.booking_page","status":"PASS","note":"booking answered 201; manage link returned","ms":3467}
+{"flow":"tr.desktop.booking_manage_link","status":"PASS","note":"page text 216 chars; manage API 200; unknown token 404","ms":2027}
+{"flow":"tr.desktop.survey_answer","status":"PASS","note":"answer 200; a second answer on the used link got 409","ms":1774}
+{"flow":"tr.desktop.public_chat","status":"PASS","note":"session 201, message 201","ms":1864}
+{"flow":"tr.desktop.signed_media_url","status":"PASS","note":"signed 200 image/png; tampered 404","ms":89}
+{"flow":"tr.desktop.visitor_email_verification","status":"PASS","note":"request 200; wrong code 200; right code 200 {\"verified\":true}; replay 200 {\"verified\":false}","ms":475}
+{"flow":"tr.desktop.saml_sso_login","status":"PASS","note":"signed in=true as m52_sso_user; http://localhost:3252/dashboard","ms":2238}
+{"flow":"tr.desktop.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2833}
+{"flow":"tr.desktop.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Dil English Kiswahili Türkçe FİYAT TEKLİFİ M52-Q-0001-tr-d-r2 Mama Njeri Duka","ms":4562}
+{"flow":"tr.desktop.docs_viewer","status":"PASS","note":"view recorded 200; text POVU belgesi Dil English Kiswahili Türkçe M52 POVU product ","ms":1658}
+{"flow":"tr.desktop.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simülasyon: gerçek para aktarılmaz (M-Pesa henüz etkin değil).\"","ms":2288}
+{"flow":"tr.desktop.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 12/24/\"","ms":2067}
+{"flow":"tr.mobile.cms_public_page","status":"PASS","note":"status 200 text POVU demo site POVU makes dish soap, laundry detergent and floor cleaner for Ke","ms":1706}
+{"flow":"tr.mobile.lead_form_submit","status":"PASS","note":"submit answered 202 ","ms":1796}
+{"flow":"tr.mobile.booking_page","status":"PASS","note":"booking answered 201; manage link returned","ms":3512}
+{"flow":"tr.mobile.booking_manage_link","status":"PASS","note":"page text 216 chars; manage API 200; unknown token 404","ms":2029}
+{"flow":"tr.mobile.survey_answer","status":"PASS","note":"answer 200; a second answer on the used link got 409","ms":1778}
+{"flow":"tr.mobile.public_chat","status":"PASS","note":"session 201, message 201","ms":1905}
+{"flow":"tr.mobile.signed_media_url","status":"PASS","note":"signed 200 image/png; tampered 404","ms":92}
+{"flow":"tr.mobile.visitor_email_verification","status":"PASS","note":"request 200; wrong code 200; right code 200 {\"verified\":true}; replay 200 {\"verified\":false}","ms":456}
+{"flow":"tr.mobile.saml_sso_login","status":"PASS","note":"signed in=true as m52_sso_user; http://localhost:3252/dashboard","ms":2195}
+{"flow":"tr.mobile.saml_sso_privileged_refused","status":"PASS","note":"refused with \"Privileged accounts sign in with password and authenticator app (break-glass), not SSO.\"; session left=false","ms":2833}
+{"flow":"tr.mobile.quote_link_sign","status":"PASS","note":"decision 200; page after reload: Dil English Kiswahili Türkçe FİYAT TEKLİFİ M52-Q-0001-tr-m-r2 Mama Njeri Duka","ms":4507}
+{"flow":"tr.mobile.docs_viewer","status":"PASS","note":"view recorded 200; text POVU belgesi Dil English Kiswahili Türkçe M52 POVU product ","ms":1685}
+{"flow":"tr.mobile.pay_link_mpesa","status":"PASS","note":"M-Pesa request 200; message \"Simülasyon: gerçek para aktarılmaz (M-Pesa henüz etkin değil).\"","ms":2307}
+{"flow":"tr.mobile.video_message_view","status":"PASS","note":"metadata 200; unknown token 404; page \"POVU intro For Amina Test Available until 12/24/\"","ms":2022}
