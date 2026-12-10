@@ -25,6 +25,7 @@ class ReturnLineRead(BaseModel):
     product_id: uuid.UUID
     product_name: Optional[str] = None
     lot_id: Optional[uuid.UUID]
+    lot_number: Optional[str] = None
     quantity: Decimal
     unit: str
     unit_price: Decimal
@@ -70,3 +71,33 @@ class ReturnOrderRead(BaseModel):
     created_at: datetime
     lines: List[ReturnLineRead] = []
     line_count: int = 0
+
+
+class ReturnableLot(BaseModel):
+    lot_id: uuid.UUID
+    lot_number: Optional[str] = None
+    expiry_date: Optional[date] = None
+    shipped: Decimal
+    returned: Decimal
+    remaining: Decimal
+
+
+class ReturnableItem(BaseModel):
+    product_id: uuid.UUID
+    product_name: Optional[str] = None
+    sku: Optional[str] = None
+    barcode: Optional[str] = None
+    unit: str
+    unit_price: Decimal
+    sold: Decimal
+    returned: Decimal
+    remaining: Decimal
+    lots: List[ReturnableLot] = []
+
+
+class ReturnableRead(BaseModel):
+    """What can still be returned on a sales order (sold minus already returned)."""
+    so_id: uuid.UUID
+    order_no: str
+    customer_id: uuid.UUID
+    items: List[ReturnableItem] = []

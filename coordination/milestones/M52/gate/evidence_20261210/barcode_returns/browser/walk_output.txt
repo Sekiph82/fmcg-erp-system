@@ -1,0 +1,15 @@
+PASS order chosen: its customer is set - customer=POVU Duka Nakuru
+PASS GS1 label of a lot not shipped on the order is refused - Lot GEL-2612-C of POVU AllClean gel 1 L was not shipped on order SO-RT-0001.
+PASS EAN-13 of a product not sold on the order is refused - POVU Safi dish soap 500 ml was not sold on order SO-RT-0001.
+PASS GS1-128 case label (GS via Ctrl+]) adds lot A - Added: POVU AllClean gel 1 L GEL-2612-A × 1
+PASS second scan of the same label adds to the line - Added: POVU AllClean gel 1 L GEL-2612-A × 1
+PASS SSCC pallet holding more than may be returned is refused - Only 8 more of POVU AllClean gel 1 L can be returned on order SO-RT-0001 (sold 10, already returned 0, on this return 2).
+PASS hand entry above the lot cap is refused - Only 4 more of lot GEL-2612-B (POVU AllClean gel 1 L) can be returned on order SO-RT-0001 (shipped 4, already returned 0, on this return 0).
+PASS hand entry within the cap is added - Added: POVU AllClean gel 1 L GEL-2612-B × 2
+PASS two lines: lot A × 2 (scanned), lot B × 2 (by hand) - POVU AllClean gel 1 L · Lot GEL-2612-A2 PCSResaleableDamagedExpiredRemove | POVU AllClean gel 1 L · Lot GEL-2612-B2 PCSResaleableDamagedExpiredRemove
+PASS posted lines carry product, lot and quantity (no client price) - [{"lot":"f3ef2287","qty":2,"condition":"RESALEABLE"},{"lot":"546fb1a7","qty":2,"condition":"RESALEABLE"}]
+PASS return saved with 2 lines - 💥RET-RT-0001DRAFTPOVU Duka Nakuru · 2026-12-10 · DAMAGED2 lines
+PASS detail shows the lots - Return: RET-RT-0001×Customer: POVU Duka NakuruDate: 2026-12-10Reason: DAMAGEDStatus: DRAFTLinesPOVU AllClean gel 1 L· Lot GEL-2612-A· DAMAGED2 PCSRESALEABLEPOVU AllClean gel 1 L· Lot GEL-2612-B· DAMAG
+PASS submitted for approval - status SUBMITTED
+PASS second return sees what is left (lot A 4, lot B 2) - No lot | GEL-2612-A (left 4) | GEL-2612-B (left 2)
+EXIT=0

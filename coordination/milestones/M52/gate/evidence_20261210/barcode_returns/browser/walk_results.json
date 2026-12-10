@@ -1,0 +1,72 @@
+[
+ {
+  "name": "order chosen: its customer is set",
+  "ok": true,
+  "note": "customer=POVU Duka Nakuru"
+ },
+ {
+  "name": "GS1 label of a lot not shipped on the order is refused",
+  "ok": true,
+  "note": "Lot GEL-2612-C of POVU AllClean gel 1 L was not shipped on order SO-RT-0001."
+ },
+ {
+  "name": "EAN-13 of a product not sold on the order is refused",
+  "ok": true,
+  "note": "POVU Safi dish soap 500 ml was not sold on order SO-RT-0001."
+ },
+ {
+  "name": "GS1-128 case label (GS via Ctrl+]) adds lot A",
+  "ok": true,
+  "note": "Added: POVU AllClean gel 1 L GEL-2612-A × 1"
+ },
+ {
+  "name": "second scan of the same label adds to the line",
+  "ok": true,
+  "note": "Added: POVU AllClean gel 1 L GEL-2612-A × 1"
+ },
+ {
+  "name": "SSCC pallet holding more than may be returned is refused",
+  "ok": true,
+  "note": "Only 8 more of POVU AllClean gel 1 L can be returned on order SO-RT-0001 (sold 10, already returned 0, on this return 2)."
+ },
+ {
+  "name": "hand entry above the lot cap is refused",
+  "ok": true,
+  "note": "Only 4 more of lot GEL-2612-B (POVU AllClean gel 1 L) can be returned on order SO-RT-0001 (shipped 4, already returned 0, on this return 0)."
+ },
+ {
+  "name": "hand entry within the cap is added",
+  "ok": true,
+  "note": "Added: POVU AllClean gel 1 L GEL-2612-B × 2"
+ },
+ {
+  "name": "two lines: lot A × 2 (scanned), lot B × 2 (by hand)",
+  "ok": true,
+  "note": "POVU AllClean gel 1 L · Lot GEL-2612-A2 PCSResaleableDamagedExpiredRemove | POVU AllClean gel 1 L · Lot GEL-2612-B2 PCSResaleableDamagedExpiredRemove"
+ },
+ {
+  "name": "posted lines carry product, lot and quantity (no client price)",
+  "ok": true,
+  "note": "[{\"lot\":\"f3ef2287\",\"qty\":2,\"condition\":\"RESALEABLE\"},{\"lot\":\"546fb1a7\",\"qty\":2,\"condition\":\"RESALEABLE\"}]"
+ },
+ {
+  "name": "return saved with 2 lines",
+  "ok": true,
+  "note": "💥RET-RT-0001DRAFTPOVU Duka Nakuru · 2026-12-10 · DAMAGED2 lines"
+ },
+ {
+  "name": "detail shows the lots",
+  "ok": true,
+  "note": "Return: RET-RT-0001×Customer: POVU Duka NakuruDate: 2026-12-10Reason: DAMAGEDStatus: DRAFTLinesPOVU AllClean gel 1 L· Lot GEL-2612-A· DAMAGED2 PCSRESALEABLEPOVU AllClean gel 1 L· Lot GEL-2612-B· DAMAG"
+ },
+ {
+  "name": "submitted for approval",
+  "ok": true,
+  "note": "status SUBMITTED"
+ },
+ {
+  "name": "second return sees what is left (lot A 4, lot B 2)",
+  "ok": true,
+  "note": "No lot | GEL-2612-A (left 4) | GEL-2612-B (left 2)"
+ }
+]

@@ -11,10 +11,25 @@ from app.core.deps import get_current_user, require_permission
 from app.crud import returns_mgmt as crud
 from app.models.returns_mgmt import ReturnStatus
 from app.schemas.returns_mgmt import (
-    ReturnOrderCreate, ReturnOrderUpdate, ReturnOrderRead,
+    ReturnOrderCreate, ReturnOrderUpdate, ReturnOrderRead, ReturnableRead,
 )
+from app.services import return_lines_service
 
 router = APIRouter()
+
+
+def _read(r) -> ReturnOrderRead:
+    rd = ReturnOrderRead.model_validate(r)
+    if r.customer:
+        rd.customer_name = r.customer.name
+    rd.line_count = len(r.lines)
+    by_id = {line.id: line for line in r.lines}
+    for ld in rd.lines:
+        line = by_id.get(ld.id)
+        if line is not None:
+            ld.product_name = line.product.name if line.product else None
+            ld.lot_number = line.lot.lot_number if line.lot else None
+    return rd
 
 
 @router.get("/", response_model=List[ReturnOrderRead],
@@ -26,14 +41,17 @@ async def list_returns(
     db: AsyncSession = Depends(get_db),
 ):
     returns = await crud.list_returns(db, customer_id=customer_id, status=status, limit=limit)
-    result = []
-    for r in returns:
-        rd = ReturnOrderRead.model_validate(r)
-        if r.customer:
-            rd.customer_name = r.customer.name
-        rd.line_count = len(r.lines)
-        result.append(rd)
-    return result
+    return [_read(r) for r in returns]
+
+
+@router.get("/returnable", response_model=ReturnableRead,
+            dependencies=[Depends(require_permission("sales", "view"))])
+async def returnable_on_order(
+    original_so_id: uuid.UUID = Query(...),
+    db: AsyncSession = Depends(get_db),
+):
+    """Per product and lot: sold on the order, already returned, and what can still be returned."""
+    return await return_lines_service.returnable(db, original_so_id)
 
 
 @router.post("/", response_model=ReturnOrderRead, status_code=201,
@@ -43,9 +61,15 @@ async def create_return(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    ret = await crud.create_return(db, data, current_user.id)
+    from sqlalchemy import select
+    from app.models.returns_mgmt import ReturnOrder
+
+    if (await db.execute(select(ReturnOrder.id).where(ReturnOrder.return_no == data.return_no))).first() is not None:
+        raise HTTPException(status_code=409, detail="Return number already exists")
+    lines = await return_lines_service.check_lines(db, data)   # sold on the order, capped, prices from the invoice
+    ret = await crud.create_return(db, data.model_copy(update={"lines": lines}), current_user.id)
     await db.commit()
-    return ret
+    return _read(await crud.get_return(db, ret.id))
 
 
 @router.get("/{return_id}", response_model=ReturnOrderRead,
@@ -54,11 +78,7 @@ async def get_return(return_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
     ret = await crud.get_return(db, return_id)
     if not ret:
         raise HTTPException(status_code=404, detail="Return order not found")
-    rd = ReturnOrderRead.model_validate(ret)
-    if ret.customer:
-        rd.customer_name = ret.customer.name
-    rd.line_count = len(ret.lines)
-    return rd
+    return _read(ret)
 
 
 @router.patch("/{return_id}", response_model=ReturnOrderRead,
@@ -73,7 +93,7 @@ async def update_return(
         raise HTTPException(status_code=404, detail="Return order not found")
     ret = await crud.update_return(db, ret, data)
     await db.commit()
-    return ret
+    return _read(await crud.get_return(db, ret.id))
 
 
 @router.post("/{return_id}/approve",

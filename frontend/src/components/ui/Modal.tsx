@@ -13,9 +13,11 @@ interface ModalProps {
 export function Modal({ open, onClose, title, children }: ModalProps) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="glass-modal relative z-10 w-full max-w-lg p-6">
+    // the page scrolls inside the overlay: a form taller than a phone screen stays reachable (m-auto keeps it centred
+    // when it fits, without cutting off its top when it does not)
+    <div className="fixed inset-0 z-50 flex overflow-y-auto p-2 sm:p-4">
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="glass-modal relative z-10 m-auto w-full max-w-lg p-6">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
           <button

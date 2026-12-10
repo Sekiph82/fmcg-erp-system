@@ -538,7 +538,7 @@ async def billing_tick(db: AsyncSession, now: Optional[datetime] = None) -> int:
 
 async def verify_credit_note(db: AsyncSession, return_id) -> dict:
     """Returned quantities and prices must not exceed what was invoiced on the original order (net of earlier returns)."""
-    from app.models.returns_mgmt import ReturnLine, ReturnOrder
+    from app.models.returns_mgmt import ReturnLine, ReturnOrder, ReturnStatus
     from app.models.sales import Invoice, InvoiceLine
     r = await db.get(ReturnOrder, return_id)
     if r is None:
@@ -552,7 +552,8 @@ async def verify_credit_note(db: AsyncSession, return_id) -> dict:
         e["qty"] += Decimal(l.quantity)
         e["price"] = max(e["price"], Decimal(l.unit_price))
     earlier = dict((await db.execute(select(ReturnLine.product_id, func.sum(ReturnLine.quantity)).join(ReturnOrder, ReturnOrder.id == ReturnLine.return_id)
-                                     .where(ReturnOrder.original_so_id == r.original_so_id, ReturnOrder.id != r.id).group_by(ReturnLine.product_id))).all())
+                                     .where(ReturnOrder.original_so_id == r.original_so_id, ReturnOrder.id != r.id,
+                                            ReturnOrder.status != ReturnStatus.REJECTED).group_by(ReturnLine.product_id))).all())
     issues = []
     for l in (await db.execute(select(ReturnLine).where(ReturnLine.return_id == r.id))).scalars():
         inv = invoiced.get(l.product_id)

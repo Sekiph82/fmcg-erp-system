@@ -20,6 +20,7 @@ async def list_returns(
     q = select(ReturnOrder).options(
         selectinload(ReturnOrder.customer),
         selectinload(ReturnOrder.lines).selectinload(ReturnLine.product),
+        selectinload(ReturnOrder.lines).selectinload(ReturnLine.lot),
     )
     if customer_id:
         q = q.where(ReturnOrder.customer_id == customer_id)
@@ -35,10 +36,12 @@ async def get_return(db: AsyncSession, return_id: uuid.UUID) -> Optional[ReturnO
         .options(
             selectinload(ReturnOrder.customer),
             selectinload(ReturnOrder.lines).selectinload(ReturnLine.product),
+            selectinload(ReturnOrder.lines).selectinload(ReturnLine.lot),
             selectinload(ReturnOrder.created_by),
             selectinload(ReturnOrder.approved_by),
         )
         .where(ReturnOrder.id == return_id)
+        .execution_options(populate_existing=True)
     )
     return result.scalar_one_or_none()
 

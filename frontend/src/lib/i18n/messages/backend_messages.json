@@ -3745,7 +3745,17 @@
   "A stock, production, sales or label view right is required to resolve barcodes.": "A stock, production, sales or label view right is required to resolve barcodes.",
   "SSCC serial reference range is used up for this GS1 company prefix": "SSCC serial reference range is used up for this GS1 company prefix",
   "Scanned item is not the item of this task (scan the product barcode).": "Scanned item is not the item of this task (scan the product barcode).",
-  "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.": "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}."
+  "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.": "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.",
+  "Return number already exists": "Return number already exists",
+  "Order {order_no} belongs to another customer.": "Order {order_no} belongs to another customer.",
+  "Returned product not found": "Returned product not found",
+  "Return quantity must be greater than zero": "Return quantity must be greater than zero",
+  "{name} was not sold on order {order_no}.": "{name} was not sold on order {order_no}.",
+  "Only {left} {unit} of {name} can still be returned on order {order_no} (sold {sold_qty}, already returned {returned}).": "Only {left} {unit} of {name} can still be returned on order {order_no} (sold {sold_qty}, already returned {returned}).",
+  "Returned lot not found": "Returned lot not found",
+  "Lot {lot_no} is not a lot of {name}.": "Lot {lot_no} is not a lot of {name}.",
+  "Lot {lot_no} of {name} was not shipped on order {order_no}.": "Lot {lot_no} of {name} was not shipped on order {order_no}.",
+  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned})."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7493,7 +7503,17 @@
   "A stock, production, sales or label view right is required to resolve barcodes.": "Unahitaji haki ya kuona hisa, uzalishaji, mauzo au lebo ili kutambua misimbopau.",
   "SSCC serial reference range is used up for this GS1 company prefix": "Namba za mfululizo za SSCC zimekwisha kwa kiambishi hiki cha kampuni cha GS1",
   "Scanned item is not the item of this task (scan the product barcode).": "Bidhaa iliyoskaniwa si bidhaa ya kazi hii (skani msimbopau wa bidhaa).",
-  "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.": "Kundi si sahihi: umeskani {scanned_lot}, kazi hii ni kundi {lot_number}."
+  "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.": "Kundi si sahihi: umeskani {scanned_lot}, kazi hii ni kundi {lot_number}.",
+  "Return number already exists": "Nambari ya urejeshaji tayari ipo",
+  "Order {order_no} belongs to another customer.": "Agizo {order_no} ni la mteja mwingine.",
+  "Returned product not found": "Bidhaa iliyorejeshwa haikupatikana",
+  "Return quantity must be greater than zero": "Kiasi cha kurejesha lazima kiwe zaidi ya sifuri",
+  "{name} was not sold on order {order_no}.": "{name} haikuuzwa kwenye agizo {order_no}.",
+  "Only {left} {unit} of {name} can still be returned on order {order_no} (sold {sold_qty}, already returned {returned}).": "Ni {left} {unit} tu za {name} zinazoweza kurejeshwa bado kwenye agizo {order_no} (zimeuzwa {sold_qty}, zimesharejeshwa {returned}).",
+  "Returned lot not found": "Bechi iliyorejeshwa haikupatikana",
+  "Lot {lot_no} is not a lot of {name}.": "Bechi {lot_no} si bechi ya {name}.",
+  "Lot {lot_no} of {name} was not shipped on order {order_no}.": "Bechi {lot_no} ya {name} haikusafirishwa kwenye agizo {order_no}.",
+  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "Ni {left} tu za bechi {lot_no} ({name}) zinazoweza kurejeshwa bado kwenye agizo {order_no} (zimesafirishwa {shipped}, zimesharejeshwa {returned})."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11241,6 +11261,16 @@
   "A stock, production, sales or label view right is required to resolve barcodes.": "Barkodları çözmek için stok, üretim, satış veya etiket görüntüleme yetkisi gerekir.",
   "SSCC serial reference range is used up for this GS1 company prefix": "Bu GS1 firma önekinin SSCC seri numarası aralığı tükendi",
   "Scanned item is not the item of this task (scan the product barcode).": "Okutulan ürün bu görevin ürünü değil (ürün barkodunu okutun).",
-  "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.": "Yanlış parti: {scanned_lot} okutuldu, bu görevin partisi {lot_number}."
+  "Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.": "Yanlış parti: {scanned_lot} okutuldu, bu görevin partisi {lot_number}.",
+  "Return number already exists": "İade numarası zaten var",
+  "Order {order_no} belongs to another customer.": "{order_no} siparişi başka bir müşteriye ait.",
+  "Returned product not found": "İade edilen ürün bulunamadı",
+  "Return quantity must be greater than zero": "İade miktarı sıfırdan büyük olmalı",
+  "{name} was not sold on order {order_no}.": "{name}, {order_no} siparişinde satılmadı.",
+  "Only {left} {unit} of {name} can still be returned on order {order_no} (sold {sold_qty}, already returned {returned}).": "{order_no} siparişinde {name} ürününden en fazla {left} {unit} daha iade edilebilir (satılan {sold_qty}, iade edilmiş {returned}).",
+  "Returned lot not found": "İade edilen parti bulunamadı",
+  "Lot {lot_no} is not a lot of {name}.": "{lot_no} partisi {name} ürününe ait değil.",
+  "Lot {lot_no} of {name} was not shipped on order {order_no}.": "{name} ürününün {lot_no} partisi {order_no} siparişinde sevk edilmedi.",
+  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "{order_no} siparişinde {lot_no} partisinden ({name}) en fazla {left} daha iade edilebilir (sevk edilen {shipped}, iade edilmiş {returned})."
  }
 }

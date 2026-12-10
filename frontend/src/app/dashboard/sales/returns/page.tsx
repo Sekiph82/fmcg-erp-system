@@ -4,7 +4,8 @@ import { EntityPicker } from "@/components/EntityPicker";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { returnsApi, ReturnOrder, ReturnStatus, ReturnReason } from "@/lib/returns";
-import { salesApi } from "@/lib/sales";
+import { salesApi, extractApiError } from "@/lib/sales";
+import { ReturnLinesEditor, type DraftReturnLine } from "@/components/sales/ReturnLinesEditor";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -48,6 +49,8 @@ export default function ReturnsPage() {
   const [selected, setSelected] = useState<ReturnOrder | null>(null);
   const [filterStatus, setFilterStatus] = useState<ReturnStatus | "ALL">("ALL");
   const [form, setForm] = useState(emptyForm);
+  const [lines, setLines] = useState<DraftReturnLine[]>([]);
+  const [linesError, setLinesError] = useState("");
 
   const { data: returns = [], isLoading } = useQuery({
     queryKey: ["returns", filterStatus],
@@ -65,14 +68,35 @@ export default function ReturnsPage() {
         ...form,
         original_so_id: form.original_so_id || undefined,
         notes: form.notes || undefined,
-        lines: [],
+        lines: lines.map((l) => ({
+          product_id: l.product_id, lot_id: l.lot_id, quantity: l.quantity, unit: l.unit,
+          condition: l.condition, return_reason: l.return_reason,
+        })),
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["returns"] });
+      qc.invalidateQueries({ queryKey: ["returnable"] });
       setOpen(false);
       setForm(emptyForm);
+      setLines([]);
     },
   });
+
+  const submitReturn = useMutation({
+    mutationFn: (id: string) => returnsApi.update(id, { status: "SUBMITTED" }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["returns"] });
+      setSelected(null);
+    },
+  });
+
+  // a return against a sales order belongs to that order's customer; lines checked against another order are dropped
+  const chooseOrder = (id: string) => {
+    set("original_so_id", id);
+    setLines([]);
+    if (id) qc.fetchQuery({ queryKey: ["returnable", id], queryFn: () => returnsApi.returnable(id) })
+      .then((r) => set("customer_id", r.customer_id)).catch(() => undefined);
+  };
 
   const approve = useMutation({
     mutationFn: (id: string) => returnsApi.approve(id),
@@ -192,6 +216,7 @@ export default function ReturnsPage() {
                     <div key={l.id} className="flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2 text-xs">
                       <div>
                         <span className="font-medium">{l.product_name}</span>
+                        {l.lot_number && <span className="text-gray-500 ml-2">· {tx("Lot")} {l.lot_number}</span>}
                         {l.return_reason && <span className="text-gray-400 ml-2">· {l.return_reason.replace("_", " ")}</span>}
                       </div>
                       <div className="flex items-center gap-3 text-gray-600">
@@ -205,6 +230,14 @@ export default function ReturnsPage() {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {selected.status === "DRAFT" && selected.line_count > 0 && (
+              <div className="flex justify-end pt-2">
+                <Button onClick={() => submitReturn.mutate(selected.id)} loading={submitReturn.isPending}>
+                  {tx("Submit for approval")}
+                </Button>
               </div>
             )}
 
@@ -230,7 +263,12 @@ export default function ReturnsPage() {
 
       {/* Create Return Modal */}
       <Modal open={open} onClose={() => setOpen(false)} title={tx("New Return Order")}>
-        <form onSubmit={(e) => { e.preventDefault(); create.mutate(); }} className="space-y-4">
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          if (!lines.length) { setLinesError(tx("Add at least one line.")); return; }
+          setLinesError("");
+          create.mutate();
+        }} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <Input
               label={tx("Return No *")}
@@ -283,7 +321,10 @@ export default function ReturnsPage() {
             </div>
           </div>
 
-          <div><label className="block text-sm font-medium text-gray-700 mb-1">{tx("Original Sales Order (optional)")}</label><EntityPicker kind="sales_order" label={tx("Original sales order")} value={form.original_so_id} onChange={(id) => set("original_so_id", id)} /></div>
+          <div><label className="block text-sm font-medium text-gray-700 mb-1">{tx("Original Sales Order (optional)")}</label><EntityPicker kind="sales_order" label={tx("Original sales order")} value={form.original_so_id} onChange={chooseOrder} /></div>
+
+          <ReturnLinesEditor soId={form.original_so_id} lines={lines} onChange={setLines} reason={form.reason} />
+          {linesError && <p role="alert" className="text-sm text-red-600">{linesError}</p>}
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">{tx("Notes")}</label>
@@ -295,7 +336,7 @@ export default function ReturnsPage() {
             />
           </div>
 
-          {create.error && <p className="text-sm text-red-600">{tx("Failed to create return.")}</p>}
+          {create.error && <p role="alert" data-testid="return-create-error" className="text-sm text-red-600">{tx("Failed to create return.")} {extractApiError(create.error)}</p>}
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="secondary" type="button" onClick={() => setOpen(false)}>{tx("Cancel")}</Button>
             <Button type="submit" loading={create.isPending}>{tx("Create Return")}</Button>
