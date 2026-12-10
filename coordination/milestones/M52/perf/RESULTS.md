@@ -850,11 +850,14 @@ Same layout as runs 18-20. Started 5 minutes after the worker, back to back. Hos
 | 19 | 7 of 8 (list p99) | 4 of 8 | 0 / 0 | - | 2 / 2 |
 | 20 | 8 of 8 | 6 of 8 | 0 / 0 | - | 7 / 1 |
 | 21 | 8 of 8 | 8 of 8 | 0 / 0 | 2 of 8 | 0 / 1 |
-| 22 | 7 of 8 (sync p50 688 ms, budget 400) | 8 of 8 | 0 / 0 | 2 of 8 (both runs together: 4 of 16) | 0 / 2 |
+| 22 | 7 of 8 (sync p50 688 ms vs 400 and p95 1895 ms vs 1500) | 8 of 8 | 0 / 0 | 2 of 8 (both runs together: 4 of 16) | 0 / 2 |
 
 - Over five runs at the same code layout: 25 users met all 8 budgets in 3 runs and 7 of 8 in 2 (one class, a different one each
-  time); recovery met 8 of 8 in 3 runs. 0 errors at 25 users in every run. The misses move between classes and runs, which points to
-  run-to-run noise on this shared development host (driver, PostgreSQL, Docker and the backend on one machine), not a fixed slow path.
+  time); recovery met 8 of 8 in 3 runs. 0 errors at 25 users in every run. The misses move between classes and runs. That is consistent with
+  run-to-run noise on this shared development host (driver, PostgreSQL, Docker and the backend on one machine, RAM 96-98% used in
+  runs 21-22), but these runs do not isolate the cause: a slow path that shows only under memory pressure is not ruled out.
+  From run 23 on, load_driver.py writes code_sha, tree_dirty and ram_used_pct_at_start into each run JSON (runs 18-22 have no SHA
+  field; their code was 26126aa8-6894724c, perf paths unchanged between them).
   The 25-user verdict is therefore "8 of 8 most of the time, never below 7 of 8", not a stable 8 of 8.
 - Integrity after runs 21-22: 28 of 28 checks (522 driver writes, none lost): integrity_after_runs_21_22.json.
 - Not done: production-class server measurement (owner); 100-user budgets on two web workers.

@@ -1,0 +1,29 @@
+# a11y DI-2/DI-3/DI-4/AI-1p at d6e6e623 (backend phase web). Run 1 left E2E_API_URL unset, so DI-4 setup hit :8252 and its 6 cells FAILed (ECONNREFUSED); run 2 below re-ran DI-4 with E2E_API_URL=http://localhost:8262.
+## run 1
+{"a11y":"DI-2|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-3|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-2|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-3|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-2|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-3|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-2|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-3|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-2|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-3|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-2|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-3|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-1p|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":366,"FAIL":6,"BLOCKED":30}
+## run 2 (DI-4)
+{"a11y":"DI-4|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-4|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-4|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-4|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-4|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"DI-4|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":372,"BLOCKED":30}

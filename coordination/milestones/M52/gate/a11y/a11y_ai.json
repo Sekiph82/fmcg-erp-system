@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-07T11:36:25.811Z",
+ "updated": "2026-12-10T04:25:07.762Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -380,6 +380,24 @@
     "4. press Enter"
    ]
   },
+  "AI-1p|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ]
+  },
   "AI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -414,6 +432,24 @@
     "2. fill \"Customer search\" = Mama Njeri",
     "3. press Tab",
     "4. press Enter"
+   ]
+  },
+  "AI-1p|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ]
   },
   "AI-1|desktop.tr": {
@@ -452,6 +488,24 @@
     "4. press Enter"
    ]
   },
+  "AI-1p|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ]
+  },
   "AI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -486,6 +540,24 @@
     "2. fill \"Customer search\" = Mama Njeri",
     "3. press Tab",
     "4. press Enter"
+   ]
+  },
+  "AI-1p|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ]
   },
   "AI-1|mobile.sw": {
@@ -524,6 +596,24 @@
     "4. press Enter"
    ]
   },
+  "AI-1p|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
+   ]
+  },
   "AI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -558,6 +648,24 @@
     "2. fill \"Customer search\" = Mama Njeri",
     "3. press Tab",
     "4. press Enter"
+   ]
+  },
+  "AI-1p|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock",
+   "url": "/dashboard/ai?tab=chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-1p/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/ai?tab=chat",
+    "3. type \"Which POVU product sold most in Nairobi last month?\" in \"Ask about sales, inventory, orders, suppliers...\""
    ]
   }
  }

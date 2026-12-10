@@ -58,6 +58,14 @@ HEAVY = [
 WEIGHTS = [m[1] for m in MIX]
 
 
+def _git(*args):
+    # Stamp results with the code under test; "" when git is unavailable.
+    try:
+        return subprocess.run(["git", *args], capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
 def pct(xs, q):
     if not xs: return None
     xs = sorted(xs); k = min(len(xs) - 1, int(round(q / 100 * (len(xs) - 1))))
@@ -189,7 +197,9 @@ async def main():
             login_ms = round((time.perf_counter() - t) * 1000, 1)
             r.raise_for_status(); token = r.json()["access_token"]
     results = {"base": a.base, "include_heavy": a.include_heavy, "started": time.strftime("%Y-%m-%d %H:%M:%S"), "login_ms": login_ms,
-               "host": {"logical_cpus": psutil.cpu_count(), "ram_gb": round(psutil.virtual_memory().total / 1e9, 1)}, "phases": []}
+               "code_sha": _git("rev-parse", "HEAD"), "tree_dirty": bool(_git("status", "--porcelain", "--", "app")),
+               "host": {"logical_cpus": psutil.cpu_count(), "ram_gb": round(psutil.virtual_memory().total / 1e9, 1),
+                        "ram_used_pct_at_start": psutil.virtual_memory().percent}, "phases": []}
     for ph in a.phases.split(","):
         print(f"phase {ph}: {PHASE_USERS[ph]} users, {a.duration}s", flush=True)
         res = await run_phase(a.base, token, ph, PHASE_USERS[ph], a.duration, a.warmup)

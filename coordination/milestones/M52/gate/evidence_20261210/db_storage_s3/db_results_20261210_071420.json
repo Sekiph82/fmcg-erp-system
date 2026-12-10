@@ -1,0 +1,29 @@
+{
+  "sha": "d6e6e623fad168ba93e6d7b0e323cac26ab544b9",
+  "template": "m62_tmpl",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m51_s01_t010_storage.py",
+      "flags": [
+        "M51_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_dbd26374d94e039aec98",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 1 warning in 34.65s",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}

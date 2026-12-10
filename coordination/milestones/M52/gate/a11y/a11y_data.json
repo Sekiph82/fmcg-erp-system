@@ -1,6 +1,6 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-10T01:53:20.258Z",
+ "updated": "2026-12-10T04:25:07.763Z",
  "cells": {
   "DE-1|desktop.en": {
    "status": "PASS",
@@ -169,6 +169,77 @@
     "11. fill \"End date\" = 2026-11-30"
    ]
   },
+  "DI-2|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-2/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1wcis7m bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_1wcis7m",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+   ]
+  },
+  "DI-3|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wgabiy",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1wgabiy parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wgabiy"
+   ]
+  },
+  "DI-4|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-4/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30"
+   ]
+  },
   "DI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -207,6 +278,77 @@
    "contrast_manual": [],
    "shots": {
     "a11y": "shots/DI-5/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "DI-2|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-2/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1woautp bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_1woautp",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+   ]
+  },
+  "DI-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wr1fr4",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1wr1fr4 parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1wr1fr4"
+   ]
+  },
+  "DI-4|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-4/desktop-sw-a11y.jpg"
    },
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
@@ -275,6 +417,77 @@
     "11. fill \"End date\" = 2026-11-30"
    ]
   },
+  "DI-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-2/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1wym33t bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_1wym33t",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+   ]
+  },
+  "DI-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-3/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1x19fw9",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1x19fw9 parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1x19fw9"
+   ]
+  },
+  "DI-4|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-4/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30"
+   ]
+  },
   "DI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -313,6 +526,77 @@
    "contrast_manual": [],
    "shots": {
     "a11y": "shots/DI-5/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "DI-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-2/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1x8xt36 bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_1x8xt36",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+   ]
+  },
+  "DI-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xbsa60",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1xbsa60 parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xbsa60"
+   ]
+  },
+  "DI-4|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-4/mobile-en-a11y.jpg"
    },
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
@@ -381,6 +665,77 @@
     "11. fill \"End date\" = 2026-11-30"
    ]
   },
+  "DI-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-2/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1xj2vpd bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_1xj2vpd",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+   ]
+  },
+  "DI-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xlgtxe",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1xlgtxe parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xlgtxe"
+   ]
+  },
+  "DI-4|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-4/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30"
+   ]
+  },
   "DI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -419,6 +774,77 @@
    "contrast_manual": [],
    "shots": {
     "a11y": "shots/DI-5/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /seo/_control gsc_bulk_rows",
+    "3. open /dashboard/marketing/seo-pro",
+    "4. click \"Connect (read-only)\"",
+    "5. click \"Allow\"",
+    "6. open /dashboard/marketing/seo-pro",
+    "7. see text \"Connected as\"",
+    "8. click \"Load properties\"",
+    "9. select \"Property\" = https://povu-demo.test/",
+    "10. fill \"Start date\" = 2026-11-01",
+    "11. fill \"End date\" = 2026-11-30"
+   ]
+  },
+  "DI-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-2/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1xstmti bigquery",
+    "4. select \"Target kind\" = BIGQUERY",
+    "5. fill \"Project id\" = povu-demo-erp",
+    "6. fill \"Dataset\" = erp_m52_1xstmti",
+    "7. fill \"Location\" = US",
+    "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
+    "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
+    "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}"
+   ]
+  },
+  "DI-3|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
+   "url": "/dashboard/security/warehouse-exports",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-3/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. folder C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xv6bkp",
+    "2. open /dashboard/security/warehouse-exports",
+    "3. fill \"Target name\" = M52 1xv6bkp parquet",
+    "4. select \"Target kind\" = LOCAL_DIR",
+    "5. fill \"Folder\" = C:\\Users\\sekip\\AppData\\Local\\Temp\\m52-dw-1xv6bkp"
+   ]
+  },
+  "DI-4|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/DI-4/mobile-tr-a11y.jpg"
    },
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",

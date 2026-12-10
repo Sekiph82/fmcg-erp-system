@@ -1,0 +1,15 @@
+Ads DB tests re-run at committed HEAD d6e6e623 (contains 3d959cbf). git status --porcelain -- backend/app backend/tests: empty before the run. Closes re-score 21/22 item: db_ads/ was stamped 4abdf074 (working tree).
+
+sha256 of the code under test at d6e6e623:
+0fa89f24c808d1b45bd7c1696589735bb1136e4dae48d326fcd8de4cd6568111 *backend/app/api/v1/endpoints/ads.py
+97f3f6ab5faefb0d9bb10594dca88188c0c4fac65dabb2e639357744eea27064 *backend/app/services/ads_adapters.py
+773970c8c05b66e57b94c0eea94aa201e6610a2d65b83e9e76b22d2eaa570cf8 *backend/app/services/ads_creatives.py
+bfca87ad24412995c1b6886fd3ad7ec324e5a56d97cb23a66bf2012e9b57998b *backend/app/services/ads_lifecycle_service.py
+4083eb35fc73243c24378af42208206aad139d0864a948af10e383d9c94443e3 *backend/tests/provider_sim/ads_app.py
+813142d5645c8a2269bb7439343047141b70f57723f453aeaf1174b0811960f6 *backend/tests/test_m44_s01_t002_t005_ads.py
+63b113f8f2d1b1f98674ef62d35c28d7e607f9303370fc9892a54f24d1e29b07 *backend/tests/test_m48_s01_t001_meta_ads.py
+8d4d5c7beecfad6d287c7d7bdd1ee61b91bb08bb85fcad952a9f7c18106ac87e *backend/tests/test_m48_s01_t002_google_ads.py
+7afabdcd81f951234aa1822e7bc7dd346dfa9c084af22ed4ecbf17747ed8e9e7 *backend/tests/test_m48_s01_t003_linkedin_ads.py
+8e2ad005cd6e21401ef36e844894e6ade6207f8c19707ed67310814c798a5a60 *backend/tests/test_m48_s01_t004_tiktok_ads.py
+dffca9a55411d383677f979c3fc9ec60f650abdfe7ff82851d8c17fa24a4822d *backend/tests/test_m49_s01_t006_ads_lifecycle.py
+2c7397ea4978017ca6a5a9c3cefebc9cd08df5dddd0bb0e11e2e33453afbf9cb *backend/tests/test_m52_ads_creative_formats.py

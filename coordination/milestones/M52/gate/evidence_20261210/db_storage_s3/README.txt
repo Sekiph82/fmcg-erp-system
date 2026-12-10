@@ -1,0 +1,1 @@
+Storage DB test re-run at d6e6e623 with both skips removed: botocore installed (SigV4 cross-check) and a local S3-compatible server (moto_server on 127.0.0.1:9010; MinIO images could not be pulled: Docker Hub 'pull access denied', quay.io 401). Synthetic test key/secret only. Result 5 passed, 0 skipped (db_services/ run at 15d4e339 had 3 passed, 2 skipped for these two reasons).
