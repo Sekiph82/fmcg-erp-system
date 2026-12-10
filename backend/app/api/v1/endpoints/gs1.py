@@ -641,64 +641,53 @@ async def dispatch_validate(
     Decodes the barcode, looks up product from GTIN, returns validation result.
     Checks: known product, expected GTIN (if list provided), expiry date.
     """
-    from app.models.gs1 import ProductGS1Config, LotBarcodeRecord
+    from app.services import barcode_resolver
 
-    # Decode via existing service
     decoded = await svc.decode_and_validate(db, payload.barcode)
-
+    resolved = await barcode_resolver.resolve(db, payload.barcode) or {}
     result = {
         "barcode": payload.barcode,
         "decoded": decoded,
         "shipment_ref": payload.shipment_ref,
         "status": "UNKNOWN",
         "warnings": [],
-        "product_name": None,
-        "gtin": None,
-        "lot_number": None,
-        "expiry_date": None,
+        "product_id": resolved.get("product_id"),
+        "product_name": resolved.get("product_name"),
+        "gtin": resolved.get("gtin") or decoded.get("gtin"),
+        "lot_number": resolved.get("lot_number") or decoded.get("lot_number"),
+        "expiry_date": resolved.get("expiry_date"),
+        "sscc": resolved.get("sscc"),
+        "contents": resolved.get("contents"),
     }
+    if resolved.get("is_expired"):
+        result["warnings"].append(f"EXPIRED: product expired {resolved.get('expiry_date')}")
+    if resolved.get("is_quarantine"):
+        result["warnings"].append(f"QUARANTINE: lot {resolved.get('lot_number')} is on hold")
 
-    # Extract GTIN from decoded AIs
-    ais = decoded.get("application_identifiers", {}) if isinstance(decoded, dict) else {}
-    gtin = ais.get("01") or decoded.get("gtin") if isinstance(decoded, dict) else None
-    lot = ais.get("10") or decoded.get("lot_number") if isinstance(decoded, dict) else None
-    expiry_raw = ais.get("17") if isinstance(decoded, dict) else None
-
-    result["gtin"] = gtin
-    result["lot_number"] = lot
-
-    if expiry_raw:
-        result["expiry_date"] = f"20{expiry_raw[:2]}-{expiry_raw[2:4]}-{expiry_raw[4:]}"
-        # Warn if expiry in past
-        try:
-            from datetime import date
-            exp = date(int(f"20{expiry_raw[:2]}"), int(expiry_raw[2:4]), int(expiry_raw[4:]))
-            if exp < date.today():
-                result["warnings"].append(f"EXPIRED: product expired {exp.isoformat()}")
-        except Exception:
-            pass
-
-    # Look up product from GTIN
-    if gtin:
-        r = await db.execute(
-            select(ProductGS1Config).where(ProductGS1Config.gtin == gtin)
-        )
-        cfg = r.scalar_one_or_none()
-        if cfg:
-            result["product_name"] = cfg.product_sku_code or str(cfg.product_id)
-            # Check expected GTINs
-            if payload.expected_gtins and gtin not in payload.expected_gtins:
+    expected = {f for g in (payload.expected_gtins or []) for f in barcode_resolver.gtin_forms(str(g))}
+    if resolved.get("type") == "SSCC":
+        if resolved.get("sscc_id"):
+            result["status"] = "VALID"
+            gtins = {c["gtin"] for c in resolved.get("contents") or []}
+            if expected and gtins and not gtins & expected:
                 result["status"] = "NOT_EXPECTED"
-                result["warnings"].append(f"GTIN {gtin} not in expected list for this shipment")
-            else:
-                result["status"] = "VALID"
+                result["warnings"].append(f"Pallet {resolved['sscc']} holds none of the expected GTINs")
         else:
             result["status"] = "UNKNOWN_PRODUCT"
-            result["warnings"].append(f"GTIN {gtin} not found in product registry")
+            result["warnings"].append(f"SSCC {resolved['sscc']} is not a pallet of this company")
+    elif resolved.get("product_id"):
+        gtin = result["gtin"]
+        if expected and not (gtin and set(barcode_resolver.gtin_forms(gtin)) & expected):
+            result["status"] = "NOT_EXPECTED"
+            result["warnings"].append(f"{result['product_name']} is not in the expected list for this shipment")
+        else:
+            result["status"] = "VALID"
+    elif result["gtin"]:
+        result["status"] = "UNKNOWN_PRODUCT"
+        result["warnings"].append(f"GTIN {result['gtin']} not found in product registry")
     else:
         result["status"] = "DECODE_FAILED"
-        result["warnings"].append("Could not extract GTIN from barcode")
-
+        result["warnings"].append("Could not identify a product from this barcode")
     return result
 
 

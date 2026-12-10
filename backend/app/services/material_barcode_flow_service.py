@@ -8,22 +8,18 @@ No new tables: the dispense ↔ work-order link and the scan log live in `WOActi
 """
 from __future__ import annotations
 
-import re
 import uuid
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any, Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.integrations import BarcodeLabel
-from app.models.inventory import Lot
-from app.models.master import Material, Product
 from app.models.material_flow import PreparedLot, QualityStatus
 from app.models.production_execution import ExecOrderMaterial
 from app.models.shop_floor import WOActivityLog
-from app.services import gs1_service
+from app.services import barcode_resolver, gs1_service
 from app.services import production_execution_service as exec_svc
 from app.services import shop_floor_service as sf_svc
 
@@ -34,117 +30,12 @@ class ScanRejected(ValueError):
 
 # ── Resolution ────────────────────────────────────────────────────────────────
 
-def _lot_info(lot: Optional[Lot]) -> dict[str, Any]:
-    if lot is None:
-        return {}
-    expired = bool(lot.expiry_date and lot.expiry_date < date.today())
-    return {
-        "lot_id": str(lot.id),
-        "lot_number": lot.lot_number,
-        "batch_number": lot.batch_number,
-        "expiry_date": lot.expiry_date.isoformat() if lot.expiry_date else None,
-        "is_quarantine": bool(lot.is_quarantine),
-        "is_expired": expired,
-        "supplier_id": str(lot.supplier_id) if lot.supplier_id else None,
-    }
-
-
-async def _material_info(db: AsyncSession, material_id: Optional[uuid.UUID]) -> dict[str, Any]:
-    if material_id is None:
-        return {}
-    material = await db.get(Material, material_id)
-    if material is None:
-        return {"material_id": str(material_id)}
-    uom = material.uom.value if hasattr(material.uom, "value") else str(material.uom)
-    return {"material_id": str(material.id), "material_code": material.code,
-            "material_name": material.name, "uom": uom}
-
-
-def _gs1_weight(parsed: dict[str, str]) -> Optional[Decimal]:
-    for n in range(6):
-        raw = parsed.get(f"310{n}")
-        if raw and raw.isdigit():
-            return Decimal(raw) / (Decimal(10) ** n)
-    return None
-
-
-def _looks_gs1(code: str) -> bool:
-    return code.startswith("(") or code.startswith("]C1") or "\x1d" in code or bool(re.fullmatch(r"(01|02)\d{14}.*", code))
-
-
 async def resolve_code(
     db: AsyncSession, code: str, *, material_ids: Optional[set[uuid.UUID]] = None,
 ) -> Optional[dict[str, Any]]:
-    """Return everything the system knows about a scanned code, or None.
-
-    Order: prepared-lot label → registered barcode label → GS1 → lot number → material code →
-    product barcode/SKU. `material_ids` narrows an ambiguous lot number to the caller's materials.
-    """
-    code = (code or "").strip()
-    if not code:
-        return None
-
-    prepared = (await db.execute(select(PreparedLot).where(PreparedLot.prepared_lot_no == code))).scalar_one_or_none()
-    if prepared is not None:
-        lot = await db.get(Lot, prepared.source_lot_id) if prepared.source_lot_id else None
-        return {
-            "code": code, "type": "PREPARED_LOT",
-            "prepared_lot_id": str(prepared.id), "prepared_lot_no": prepared.prepared_lot_no,
-            "quantity": str(prepared.actual_quantity) if prepared.actual_quantity is not None else None,
-            "target_quantity": str(prepared.target_quantity), "prepared_uom": prepared.uom,
-            "consumed": prepared.consumed, "quality_status": prepared.quality_status.value,
-            "over_weigh": prepared.over_weigh, "under_weigh": prepared.under_weigh,
-            "weighed_at": prepared.weighed_at.isoformat() if prepared.weighed_at else None,
-            **await _material_info(db, prepared.material_id), **_lot_info(lot),
-        }
-
-    label = (await db.execute(select(BarcodeLabel).where(BarcodeLabel.barcode_value == code))).scalar_one_or_none()
-    if label is not None:
-        if label.entity_type == "LOT":
-            lot = await db.get(Lot, label.entity_id)
-            return {"code": code, "type": "LOT", **await _material_info(db, lot.material_id if lot else None), **_lot_info(lot)}
-        if label.entity_type == "MATERIAL":
-            return {"code": code, "type": "MATERIAL", **await _material_info(db, label.entity_id)}
-        return {"code": code, "type": label.entity_type, "entity_id": str(label.entity_id), "entity_name": label.entity_name}
-
-    if _looks_gs1(code):
-        parsed = gs1_service.parse_gs1_string(code.removeprefix("]C1"))
-        lot_no = parsed.get("10")
-        result: dict[str, Any] = {"code": code, "type": "GS1", "gs1": parsed, "gtin": parsed.get("01")}
-        weight = _gs1_weight(parsed)
-        if weight is not None:
-            result["quantity"] = str(weight)
-        if lot_no:
-            found = await _resolve_lot_number(db, lot_no, material_ids)
-            if found is not None:
-                result.update(await _material_info(db, found.material_id))
-                result.update(_lot_info(found))
-            else:
-                result["lot_number"] = lot_no
-        return result
-
-    lot = await _resolve_lot_number(db, code, material_ids)
-    if lot is not None:
-        return {"code": code, "type": "LOT", **await _material_info(db, lot.material_id), **_lot_info(lot)}
-
-    material = (await db.execute(select(Material).where(Material.code == code))).scalar_one_or_none()
-    if material is not None:
-        return {"code": code, "type": "MATERIAL", **await _material_info(db, material.id)}
-
-    product = (await db.execute(select(Product).where((Product.barcode == code) | (Product.sku == code)))).scalars().first()
-    if product is not None:
-        return {"code": code, "type": "PRODUCT", "product_id": str(product.id), "product_name": product.name, "sku": product.sku}
-    return None
-
-
-async def _resolve_lot_number(
-    db: AsyncSession, lot_number: str, material_ids: Optional[set[uuid.UUID]],
-) -> Optional[Lot]:
-    q = select(Lot).where(Lot.lot_number == lot_number, Lot.material_id.is_not(None))
-    lots = list((await db.execute(q)).scalars().all())
-    if material_ids:
-        lots = [lot for lot in lots if lot.material_id in material_ids]
-    return lots[0] if len(lots) == 1 else None
+    """Return everything the system knows about a scanned code, or None (the shared resolver,
+    `barcode_resolver.resolve`). `material_ids` narrows an ambiguous lot number to the caller's materials."""
+    return await barcode_resolver.resolve(db, code, material_ids=material_ids)
 
 
 # ── Dispensing (warehouse → work order) ───────────────────────────────────────

@@ -618,6 +618,7 @@ ENDPOINT_ROUTE_DEFINITIONS: tuple[EndpointRouteDefinition, ...] = (
     EndpointRouteDefinition(key="crm_workflows", route_prefix="/crm-workflows", import_path="app.api.v1.endpoints.crm_workflows", tags=('crm',)),
     EndpointRouteDefinition(key="crm_abm", route_prefix="/abm", import_path="app.api.v1.endpoints.crm_abm", tags=('crm',)),
     EndpointRouteDefinition(key="lookup", route_prefix="/lookup", import_path="app.api.v1.endpoints.lookup", tags=('lookup',)),
+    EndpointRouteDefinition(key="barcodes", route_prefix="/barcodes", import_path="app.api.v1.endpoints.barcodes", tags=('barcodes',)),  # one scan resolver for every screen
     EndpointRouteDefinition(key="nps_public", route_prefix="/public/nps", import_path="app.api.v1.endpoints.nps_public", tags=('crm',)),
     EndpointRouteDefinition(key="chat_public", route_prefix="/public/chat", import_path="app.api.v1.endpoints.chat_public", tags=('crm',)),
     EndpointRouteDefinition(key="kb_public", route_prefix="/public/kb", import_path="app.api.v1.endpoints.kb_public", tags=('knowledge-base',)),

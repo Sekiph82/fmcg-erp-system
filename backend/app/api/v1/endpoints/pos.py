@@ -757,27 +757,17 @@ _VAT = {"A": Decimal("0"), "B": Decimal("16"), "C": Decimal("0"), "D": Decimal("
 
 @router.get("/scan", response_model=POSScanRead)
 async def scan(code: str = Query(min_length=1, max_length=200), db: AsyncSession = Depends(get_db), _: User = Depends(get_current_user)):
-    """Barcode-first register: exact barcode or SKU, else a GS1 string ((01) GTIN with optional (10) lot / (17) expiry)."""
-    from app.models.gs1 import ProductGS1Config
+    """Barcode-first register: product barcode / SKU / GTIN, a GS1 string ((01) GTIN with optional (10) lot /
+    (17) expiry) or a product lot number — resolved by the shared barcode resolver."""
     from app.models.master import Product
-    from app.services.gs1_service import parse_gs1_string
-    code = code.strip()
-    product = (await db.execute(select(Product).where((Product.barcode == code) | (Product.sku == code)).limit(1))).scalar_one_or_none()
-    ai: dict = {}
-    if product is None:
-        ai = parse_gs1_string(code) if (code.startswith("(") or code.startswith("01") or "\x1d" in code) else {}
-        gtin = ai.get("01") or (code if code.isdigit() and len(code) in (8, 12, 13, 14) else None)
-        if gtin:
-            g14 = gtin.zfill(14)
-            product = (await db.execute(select(Product).join(ProductGS1Config, ProductGS1Config.product_id == Product.id).where(
-                ProductGS1Config.gtin.in_([g14, g14.lstrip("0"), g14[1:]])).limit(1))).scalar_one_or_none() or \
-                (await db.execute(select(Product).where(Product.barcode.in_([g14, g14[1:], gtin])).limit(1))).scalar_one_or_none()
+    from app.services import barcode_resolver
+    resolved = await barcode_resolver.resolve(db, code)
+    product = await db.get(Product, uuid.UUID(resolved["product_id"])) if resolved and resolved.get("product_id") else None
     if product is None:
         raise HTTPException(404, "No product matches this barcode")
-    exp = ai.get("17")
     return POSScanRead(product_id=product.id, name=product.name, sku=product.sku, unit_price=Decimal(product.selling_price or 0),
-                       tax_rate=_VAT.get(product.etims_tax_type or "B", Decimal("16")), lot_number=ai.get("10"),
-                       expiry=f"20{exp[:2]}-{exp[2:4]}-{exp[4:6]}" if exp and len(exp) == 6 else None)
+                       tax_rate=_VAT.get(product.etims_tax_type or "B", Decimal("16")), lot_number=resolved.get("lot_number"),
+                       expiry=resolved.get("expiry_date"))
 
 
 @router.get("/sales", response_model=List[POSSaleRead])

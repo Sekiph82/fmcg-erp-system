@@ -3,7 +3,7 @@ Barcode generation and scanning service.
 
 Generation: Produces a unique barcode value + minimal SVG rendering hint.
 Scanning: Looks up the associated entity (product, lot, location, material) by barcode value.
-Printing: Returns a print job record (placeholder — integrate with label printer SDK).
+Printing: network label printers (ZPL / TSPL) via label_printer_service.
 """
 from __future__ import annotations
 
@@ -39,45 +39,23 @@ def _generate_barcode_value(entity_type: str, entity_id: str) -> str:
     return f"{prefix}{short}"
 
 
-def _build_svg(barcode_value: str) -> str:
-    """
-    Generate a minimal CODE128-style SVG barcode for UI rendering.
-    Uses a simple bar-width encoding based on character codes.
-    This is a visual approximation suitable for display; for production printing
-    replace with a proper CODE128 library or label printer SDK output.
-    """
-    bar_width = 2
-    space_width = 2
-    height = 60
-    quiet_zone = 10
-
-    bars: list[tuple[bool, int]] = []
-    for char in barcode_value:
-        code = ord(char)
-        # Encode each character as 9 alternating bars/spaces (simplified)
-        bits = format(code & 0x7F, "07b")
-        for bit in bits:
-            bars.append((bit == "1", bar_width if bit == "1" else space_width))
-
-    total_width = quiet_zone * 2 + sum(w for _, w in bars)
-    rects = []
-    x = quiet_zone
-    for is_bar, width in bars:
-        if is_bar:
-            rects.append(f'<rect x="{x}" y="0" width="{width}" height="{height}" fill="#000"/>')
-        x += width
-
-    text_y = height + 14
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_width}" height="{height + 20}" '
-        f'viewBox="0 0 {total_width} {height + 20}">'
-        f'<rect width="{total_width}" height="{height + 20}" fill="white"/>'
-        + "".join(rects)
-        + f'<text x="{total_width // 2}" y="{text_y}" text-anchor="middle" '
-        f'font-family="monospace" font-size="10">{barcode_value}</text>'
-        f"</svg>"
-    )
-    return svg
+def _build_svg(barcode_value: str, barcode_format: BarcodeFormat | str = BarcodeFormat.CODE128) -> str:
+    """SVG markup of a real, scannable symbol for the label value: Code 128 (the generated values are alphanumeric),
+    or a QR code when the label's format is QR."""
+    import io
+    fmt = getattr(barcode_format, "value", barcode_format)
+    if fmt == "QR":
+        import qrcode
+        import qrcode.image.svg
+        img = qrcode.make(barcode_value, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2)
+        buf = io.BytesIO()
+        img.save(buf)
+        return buf.getvalue().decode()
+    import barcode as bc
+    from barcode.writer import SVGWriter
+    buf = io.BytesIO()
+    bc.get_barcode_class("code128")(barcode_value, writer=SVGWriter()).write(buf)
+    return buf.getvalue().decode()
 
 
 # ── Public API ────────────────────────────────────────────────────────────────
@@ -129,25 +107,31 @@ async def scan_barcode(
     db: AsyncSession,
     barcode_value: str,
 ) -> Optional[Dict[str, Any]]:
-    """
-    Look up entity by barcode value and return contextual data.
-    Returns None if barcode not found.
-    """
-    result = await db.execute(
-        select(BarcodeLabel).where(BarcodeLabel.barcode_value == barcode_value)
-    )
-    label = result.scalar_one_or_none()
-    if not label:
+    """Look up what a scanned code is (the shared resolver) and return contextual data.
+    Registered labels keep their entity; product barcodes, GS1 strings, lots, materials and locations resolve too.
+    Returns None if the code is unknown."""
+    from app.services import barcode_resolver
+    resolved = await barcode_resolver.resolve(db, barcode_value)
+    if not resolved:
         return None
-
-    details = await _fetch_entity_details(db, label.entity_type, label.entity_id)
-    return {
-        "barcode_value": label.barcode_value,
-        "entity_type": label.entity_type,
-        "entity_id": str(label.entity_id),
-        "entity_name": label.entity_name,
-        "details": details,
-    }
+    label = await get_label_by_barcode(db, resolved["code"])
+    if label is not None:
+        return {
+            "barcode_value": label.barcode_value,
+            "entity_type": label.entity_type,
+            "entity_id": str(label.entity_id),
+            "entity_name": label.entity_name,
+            "details": await _fetch_entity_details(db, label.entity_type, label.entity_id),
+        }
+    kind = resolved["type"]
+    entity_id = (resolved.get("lot_id") if kind in ("LOT", "GS1") and resolved.get("lot_id") else
+                 resolved.get("product_id") if resolved.get("product_id") else
+                 resolved.get("material_id") or resolved.get("location_id") or resolved.get("prepared_lot_id")
+                 or resolved.get("sscc_id") or "")
+    name = (resolved.get("product_name") or resolved.get("material_name") or resolved.get("location_name")
+            or resolved.get("prepared_lot_no") or resolved.get("sscc"))
+    return {"barcode_value": resolved["code"], "entity_type": kind, "entity_id": str(entity_id),
+            "entity_name": name, "details": {k: v for k, v in resolved.items() if k not in ("code", "type")}}
 
 
 async def record_print(db: AsyncSession, label: BarcodeLabel) -> BarcodeLabel:

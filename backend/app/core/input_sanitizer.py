@@ -8,7 +8,7 @@ Protections:
   - HTML/script tag stripping (XSS)
   - Null byte removal
   - Oversized string truncation (per-field 10 KB limit)
-  - Control character stripping
+  - Control character stripping (GS 0x1D kept: the GS1 barcode field separator)
 
 Note: SQL injection is prevented at the ORM layer (SQLAlchemy parameterized queries).
 This middleware adds defense-in-depth at the HTTP layer.
@@ -37,7 +37,8 @@ _SKIP_PATHS = {"/api/v1/bulk-import", "/api/v1/gs1", "/api/v1/documents",
 _FIELD_MAX_CHARS = 10_000          # max chars per string field
 _SCRIPT_RE = re.compile(r"<script[^>]*>.*?</script>", re.IGNORECASE | re.DOTALL)
 _TAG_RE = re.compile(r"<[^>]{0,200}>")   # strip any HTML tag (bounded to avoid ReDoS)
-_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")  # control chars (keep \t\n\r)
+# control chars (keep \t\n\r, and GS 0x1D: the GS1 FNC1 field separator a barcode scanner sends inside a scan)
+_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1c\x1e\x1f\x7f]")
 
 
 def _sanitize_value(v: Any) -> Any:

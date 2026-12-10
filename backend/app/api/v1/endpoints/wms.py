@@ -237,7 +237,9 @@ async def scan_location(
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    loc = await crud.get_location_by_barcode(db, barcode)
+    from app.services import barcode_resolver
+    found = await barcode_resolver.find_locations(db, barcode)
+    loc = await crud.get_location(db, found[0].id) if len(found) == 1 else None
     if not loc:
         raise HTTPException(404, f"No location found with barcode '{barcode}'")
 
@@ -269,8 +271,9 @@ async def scan_lot(
 ):
     from sqlalchemy import select as sel
     from app.models.inventory import Lot, Stock
-    r = await db.execute(sel(Lot).where(Lot.lot_number == lot_number))
-    lot = r.scalar_one_or_none()
+    from app.services import barcode_resolver
+    resolved = await barcode_resolver.resolve(db, lot_number)   # lot number, lot label or GS1 (10) lot
+    lot = await db.get(Lot, uuid.UUID(resolved["lot_id"])) if resolved and resolved.get("lot_id") else None
     if not lot:
         raise HTTPException(404, f"Lot '{lot_number}' not found")
 
@@ -305,8 +308,9 @@ async def scan_product(
     from sqlalchemy import select as sel
     from app.models.master import Product
     from app.models.inventory import Stock
-    r = await db.execute(sel(Product).where(Product.barcode == barcode))
-    product = r.scalar_one_or_none()
+    from app.services import barcode_resolver
+    resolved = await barcode_resolver.resolve(db, barcode)   # barcode, SKU, GTIN or GS1 string
+    product = await db.get(Product, uuid.UUID(resolved["product_id"])) if resolved and resolved.get("product_id") else None
     if not product:
         raise HTTPException(404, f"No product with barcode '{barcode}'")
     stocks = await db.execute(sel(Stock).where(Stock.product_id == product.id, Stock.quantity_on_hand > 0))
@@ -1250,23 +1254,27 @@ class ScanPutawayIn(BaseModel):
 
 
 async def _scan_location(db: AsyncSession, warehouse_id, code: str):
-    from sqlalchemy import func, or_, select
+    from app.services import barcode_resolver
 
-    from app.models.wms import StorageLocation, WarehouseZone
-
-    c = code.strip()
-    rows = (await db.execute(select(StorageLocation).join(WarehouseZone, WarehouseZone.id == StorageLocation.zone_id).where(
-        WarehouseZone.warehouse_id == warehouse_id, StorageLocation.is_active.is_(True),
-        or_(StorageLocation.barcode == c, func.upper(StorageLocation.code) == c.upper())))).scalars().all()
+    rows = await barcode_resolver.find_locations(db, code, warehouse_id)
     if len(rows) != 1:
         raise HTTPException(422, "Scanned location is not a location of this warehouse." if not rows else
                             "Location code is ambiguous; scan the location barcode.")
     return rows[0]
 
 
-def _item_matches(code: str, *candidates) -> bool:
-    c = code.strip().upper()
-    return any(x and str(x).strip().upper() == c for x in candidates)
+async def _scan_item(db: AsyncSession, code: str, *, product_id=None, material_id=None, lot_number=None) -> None:
+    """The scanned item must be the task's product / material (barcode, SKU, code, GTIN or a GS1 case label, all
+    through the shared resolver); a scanned lot must be the task's lot."""
+    from app.services import barcode_resolver
+
+    resolved = await barcode_resolver.resolve(db, code, product_ids=[product_id] if product_id else None,
+                                              material_ids=[material_id] if material_id else None)
+    if not barcode_resolver.same_item(resolved, product_id=product_id, material_id=material_id):
+        raise HTTPException(422, "Scanned item is not the item of this task (scan the product barcode).")
+    scanned_lot = resolved.get("lot_number")
+    if lot_number and scanned_lot and scanned_lot != lot_number:
+        raise HTTPException(422, f"Wrong lot: scanned {scanned_lot}, this task is lot {lot_number}.")
 
 
 @router.post("/picking/tasks/{task_id}/scan-confirm", response_model=PickingTaskRead)
@@ -1291,8 +1299,7 @@ async def scan_confirm_pick(task_id: uuid.UUID, body: ScanPickIn, db: AsyncSessi
     if task.from_location_id and loc.id != task.from_location_id:
         raise HTTPException(422, f"Wrong location: pick from {task.from_location.code}.")
     p = task.product
-    if not _item_matches(body.item_code, p.barcode if p else None, p.sku if p else None):
-        raise HTTPException(422, "Scanned item is not the product of this task (scan the product barcode).")
+    await _scan_item(db, body.item_code, product_id=task.product_id, lot_number=task.lot.lot_number if task.lot else None)
     await svc.enforce_fefo_pick(db, task, loc.id, current_user, body.fefo_override_reason)
     if body.picked_qty > task.requested_qty:
         raise HTTPException(422, "Picked quantity is more than requested.")
@@ -1344,9 +1351,8 @@ async def scan_execute_putaway(task_id: uuid.UUID, body: ScanPutawayIn, db: Asyn
     svc.ensure_wms_action_allowed(current_user, task.warehouse_id, "putaway")
     if task.assigned_to and task.assigned_to != current_user.id:
         raise HTTPException(403, "This task is assigned to someone else.")
-    item = task.product or task.material
-    if not _item_matches(body.item_code, getattr(item, "barcode", None), getattr(item, "sku", None), getattr(item, "code", None)):
-        raise HTTPException(422, "Scanned item is not the item of this task.")
+    await _scan_item(db, body.item_code, product_id=task.product_id, material_id=task.material_id,
+                     lot_number=task.lot_number)
     loc = await _scan_location(db, task.warehouse_id, body.location_code)
     execution = await svc.execute_putaway_task(db, task, PutawayExecuteRequest(
         actual_location_id=loc.id, override_reason=body.override_reason, notes="scan-confirmed"), current_user.id,

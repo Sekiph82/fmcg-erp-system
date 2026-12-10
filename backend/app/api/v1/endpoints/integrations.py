@@ -438,7 +438,7 @@ async def generate_barcode(
     )
     await db.commit()
     await db.refresh(label)
-    svg = barcode_svc._build_svg(label.barcode_value)
+    svg = barcode_svc._build_svg(label.barcode_value, label.barcode_format)
     return BarcodeGenerateResponse(
         barcode_value=label.barcode_value,
         barcode_format=label.barcode_format,

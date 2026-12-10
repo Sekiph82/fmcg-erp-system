@@ -104,59 +104,11 @@ def build_sscc_gs1_string(sscc_code: str) -> Tuple[str, str]:
 
 # ── GS1 String Parser ─────────────────────────────────────────────────────────
 
-_AI_LENGTHS: Dict[str, int] = {
-    "00": 18, "01": 14, "02": 14,
-    "10": -1, "11": 6, "13": 6, "15": 6, "17": 6,
-    "20": 2, "21": -1, "22": -1,
-    "30": -1, "310": 6, "311": 6,
-    # net weight kg with decimal indicator n (AI 310n), matched before the 3-digit form
-    **{f"310{n}": 6 for n in range(6)},
-    "37": -1,
-}
-
 def parse_gs1_string(gs1_str: str) -> Dict[str, str]:
-    """Parse a GS1 string (human-readable with parens or FNC1-separated)."""
-    result: Dict[str, str] = {}
-    s = gs1_str.strip()
-
-    if "(" in s:
-        # human-readable: (AI)VALUE(AI)VALUE...
-        import re
-        parts = re.split(r"\((\d{2,4})\)", s)
-        parts = [p for p in parts if p]
-        i = 0
-        while i < len(parts) - 1:
-            ai = parts[i]
-            val = parts[i + 1]
-            result[ai] = val.split("(")[0].strip()
-            i += 2
-    else:
-        # strip FNC1 chars
-        s = s.replace("\x1d", "")
-        pos = 0
-        while pos < len(s):
-            found = False
-            for ai_len in (4, 3, 2):
-                if pos + ai_len > len(s):
-                    continue
-                ai = s[pos: pos + ai_len]
-                if ai in _AI_LENGTHS:
-                    vlen = _AI_LENGTHS[ai]
-                    pos += ai_len
-                    if vlen == -1:
-                        end = s.find("\x1d", pos)
-                        val = s[pos:] if end == -1 else s[pos:end]
-                        pos = end + 1 if end != -1 else len(s)
-                    else:
-                        val = s[pos: pos + vlen]
-                        pos += vlen
-                    result[ai] = val
-                    found = True
-                    break
-            if not found:
-                break
-
-    return result
+    """Parse a GS1 element string (human-readable with parens, FNC1/GS-separated or with an AIM prefix such as ]C1).
+    The one parser lives in `barcode_resolver`; {} when the string is not valid GS1."""
+    from app.services.barcode_resolver import parse_gs1
+    return parse_gs1(gs1_str)
 
 
 # ── SSCC Generator ────────────────────────────────────────────────────────────
@@ -168,8 +120,13 @@ async def generate_sscc(
     """Increment SSCC counter and return (sscc_code, extension, serial_ref, check)."""
     config.sscc_serial_counter += 1
     await db.flush()
-    serial = str(config.sscc_serial_counter).zfill(9)
-    prefix = config.gs1_company_prefix.ljust(7, "0")[:7]
+    digits = (config.gs1_company_prefix or "").strip()
+    # extension + company prefix (7-12 digits, kept whole) + serial reference = 17 digits; never cut the prefix
+    prefix = digits if digits.isdigit() and 7 <= len(digits) <= 12 else digits.ljust(7, "0")[:7]
+    serial_len = 16 - len(prefix)
+    serial = str(config.sscc_serial_counter).zfill(serial_len)
+    if len(serial) > serial_len:
+        raise ValueError("SSCC serial reference range is used up for this GS1 company prefix")
     ext = str(config.extension_digit)
     sscc17 = ext + prefix + serial
     check = compute_sscc_check(sscc17)
@@ -179,29 +136,45 @@ async def generate_sscc(
 
 # ── Barcode Image Generation ──────────────────────────────────────────────────
 
+def _symbol_svg_b64(symbol) -> str:
+    from barcode.writer import SVGWriter
+    buf = io.BytesIO()
+    symbol.writer = SVGWriter()
+    symbol.write(buf)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
 def _generate_barcode_b64(value: str, barcode_type: str) -> Optional[str]:
+    """SVG (base64) of a real, scannable symbol — never a look-alike.
+
+    EAN13: `value` is a GTIN-13 (or GTIN-14 with a leading 0) whose check digit must be right.
+    GS1_128: `value` is a GS1 element string ("(01)…(10)…" or raw); encoded with FNC1 start and an FNC1
+    separator after every variable-length field, so a scanner returns the AIs unambiguously.
+    Anything else: plain Code 128 of `value`. Returns None if the value cannot be encoded.
+    """
+    import barcode as bc
+    from app.services.barcode_resolver import FNC1, element_string, parse_gs1_strict, valid_check_digit
+    kind = (barcode_type or "").upper().replace("-", "_")
     try:
-        import barcode as bc
-        from barcode.writer import SVGWriter
-        buf = io.BytesIO()
-        if barcode_type == "EAN13" and len(value) >= 12:
-            cls = bc.get_barcode_class("ean13")
-            b = cls(value[:12], writer=SVGWriter())
-            b.write(buf)
-            return base64.b64encode(buf.getvalue()).decode()
-        else:
-            cls = bc.get_barcode_class("code128")
-            b = cls(value, writer=SVGWriter())
-            b.write(buf)
-            return base64.b64encode(buf.getvalue()).decode()
+        if kind == "EAN13":
+            digits = value[1:] if len(value) == 14 and value.startswith("0") else value
+            if len(digits) != 13 or not valid_check_digit(digits):
+                return None
+            return _symbol_svg_b64(bc.get_barcode_class("ean13")(digits[:12]))
+        if kind in ("GS1_128", "GS1128", "EAN128"):
+            ai = parse_gs1_strict(value)
+            if not ai:
+                return None
+            return _symbol_svg_b64(bc.get_barcode_class("gs1_128")(element_string(ai, separator=FNC1)))
+        return _symbol_svg_b64(bc.get_barcode_class("code128")(value))
     except Exception:
-        return _generate_svg_barcode(value)
+        return None
 
 
 def _generate_qr_b64(payload: str) -> Optional[str]:
     try:
         import qrcode
-        qr = qrcode.QRCode(version=1, box_size=4, border=2)
+        qr = qrcode.QRCode(version=None, box_size=4, border=2)
         qr.add_data(payload)
         qr.make(fit=True)
         img = qr.make_image(fill_color="black", back_color="white")
@@ -210,26 +183,6 @@ def _generate_qr_b64(payload: str) -> Optional[str]:
         return base64.b64encode(buf.getvalue()).decode()
     except Exception:
         return None
-
-
-def _generate_svg_barcode(value: str) -> str:
-    """Minimal SVG barcode representation for display when python-barcode not available."""
-    bars = []
-    x = 10
-    for i, ch in enumerate(value):
-        w = 2 if ord(ch) % 2 == 0 else 3  # GS1 AI strings contain letters and brackets
-        if i % 2 == 0:
-            bars.append(f'<rect x="{x}" y="10" width="{w}" height="60" fill="black"/>')
-        x += w + 1
-    total_w = x + 10
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="80">'
-        f'<rect width="{total_w}" height="80" fill="white"/>'
-        + "".join(bars)
-        + f'<text x="{total_w//2}" y="78" text-anchor="middle" font-size="9">{value}</text>'
-        + "</svg>"
-    )
-    return base64.b64encode(svg.encode()).decode()
 
 
 # ── Sequence Helper ───────────────────────────────────────────────────────────
@@ -333,10 +286,7 @@ async def generate_barcode(
     )
     qr_payload = hr_string
 
-    barcode_img = _generate_barcode_b64(
-        gtin if barcode_type == "EAN13" else hr_string.replace("(", "").replace(")", ""),
-        barcode_type,
-    )
+    barcode_img = _generate_barcode_b64(gtin if barcode_type == "EAN13" else hr_string, barcode_type)
     qr_img = _generate_qr_b64(qr_payload)
 
     record_id = None
@@ -417,7 +367,7 @@ async def create_sscc_pallet(
         await db.flush()
 
     sscc_code, ext, serial, check = await generate_sscc(db, config)
-    sscc_img = _generate_barcode_b64(sscc_code, "GS1_128")
+    sscc_img = _generate_barcode_b64(f"(00){sscc_code}", "GS1_128")   # AI 00 + FNC1: a real SSCC symbol
 
     pallet = SSCCPallet(
         company_config_id=config.id,
@@ -686,28 +636,21 @@ async def decode_and_validate(db: AsyncSession, gs1_string: str) -> dict:
     matched_product = None
     matched_lot = None
 
+    from app.services import barcode_resolver
+    product_ids = None
     if gtin:
-        rp = await db.execute(
-            select(ProductGS1Config, Product.name.label("pname"))
-            .join(Product, ProductGS1Config.product_id == Product.id)
-            .where(ProductGS1Config.gtin == gtin)
-        )
-        row = rp.first()
-        if row:
-            cfg, pname = row
-            matched_product = {"product_id": str(cfg.product_id), "product_name": pname, "gtin": gtin}
+        product, _level = await barcode_resolver.find_product_by_gtin(db, gtin)
+        if product is not None:
+            matched_product = {"product_id": str(product.id), "product_name": product.name, "gtin": gtin}
+            product_ids = [product.id]
         else:
             errors.append(f"GTIN {gtin} not found in system")
 
     if lot:
-        rl = await db.execute(select(Lot).where(Lot.lot_number == lot).limit(1))
-        lot_obj = rl.scalar_one_or_none()
+        lot_obj = await barcode_resolver.find_lot(db, lot, product_ids=product_ids)
         if lot_obj:
-            if lot_obj.expiry_date:
-                from datetime import date as date_type
-                today = date_type.today()
-                if lot_obj.expiry_date < today:
-                    errors.append(f"Lot {lot} is expired (expiry: {lot_obj.expiry_date})")
+            if lot_obj.expiry_date and lot_obj.expiry_date < date.today():
+                errors.append(f"Lot {lot} is expired (expiry: {lot_obj.expiry_date})")
             matched_lot = {
                 "lot_id": str(lot_obj.id),
                 "lot_number": lot_obj.lot_number,

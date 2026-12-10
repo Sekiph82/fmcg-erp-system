@@ -193,11 +193,17 @@ async def pick_product(van_id: UUID, search: Optional[str] = Query(None, max_len
     await _van_for_actor(db, user, van_id)
     q = (select(Product).join(VanStock, VanStock.item_id == Product.id)
          .where(VanStock.van_id == van_id, VanStock.quantity > 0).distinct())
+    scanned = None
     if search and search.strip():
+        from app.services import barcode_resolver   # a scanned barcode / GTIN / GS1 case label names one product
+        hit = await barcode_resolver.resolve(db, search)
+        scanned = UUID(hit["product_id"]) if hit and hit.get("product_id") else None
         like = f"%{search.strip()}%"
-        q = q.where((Product.name.ilike(like)) | (Product.sku.ilike(like)) | (Product.barcode.ilike(like)))
+        cond = (Product.name.ilike(like)) | (Product.sku.ilike(like)) | (Product.barcode.ilike(like))
+        q = q.where(cond | (Product.id == scanned) if scanned else cond)
     rows = (await db.execute(q.order_by(Product.name).limit(limit))).scalars().all()
-    return [{"id": str(p.id), "label": p.name, "sub": p.sku} for p in rows]
+    return [{"id": str(p.id), "label": p.name, "sub": " · ".join(x for x in (p.sku, p.barcode) if x),
+             **({"scan_match": True} if p.id == scanned else {})} for p in rows]
 
 
 @router.get("/vans/{van_id}/pick/customer")
