@@ -1,5 +1,5 @@
 """Audience (customer list) lifecycle requests per ad platform (M49.S01.T011): create, add / remove members, status poll,
-delete and (Meta only) lookalike. Only SHA-256 hashes ever reach this module; the retry / idempotency / error mapping is
+delete and lookalike (Meta lookalike, LinkedIn predictive audience, TikTok lookalike). Only SHA-256 hashes ever reach this module; the retry / idempotency / error mapping is
 `ads_adapters.send` (writes are never re-sent after an unknown outcome; add / remove are idempotent at the provider).
 
 Official contracts (checked 2026-11-26):
@@ -17,11 +17,23 @@ Official contracts (checked 2026-11-26):
    https://learn.microsoft.com/en-us/linkedin/marketing/matched-audiences/create-and-manage-segments
    https://learn.microsoft.com/en-us/linkedin/marketing/matched-audiences/create-and-manage-segment-users
    POST /rest/dmpSegments, POST /rest/dmpSegments/<id>/users (X-RestLi-Method BATCH_CREATE, <=5,000, ADD|REMOVE,
-   SHA256_EMAIL), wait 5 s after creation, GET / DELETE /rest/dmpSegments/<id>. No lookalike API is documented.
+   SHA256_EMAIL), wait 5 s after creation, GET / DELETE /rest/dmpSegments/<id>.
+   Lookalike replacement (checked 2026-12-10): LinkedIn documents no "lookalike audience" API; the equivalent is the Predictive
+   Audiences API (seed -> AI-expanded audience): https://learn.microsoft.com/en-us/linkedin/marketing/matched-audiences/predictive-audiences
+   parent DMP segment with sourcePlatform LINKEDIN_BUSINESS_OBJECTIVE_BASED_AUDIENCES, then
+   POST /rest/dmpSegments/<parent>/businessObjectiveBasedAudiences {seeds: [urn:li:dmpSegment:<seed>], targetingFilter (a geo
+   filter is required), desiredAudienceCount} -> 201, id in header x-linkedin-id; GET .../<id>; DELETE .../<id>.
+   UNVERIFIED: the page documents no status field and no minimum seed size; readiness is read from the parent segment's
+   destinations[].status and the size is recommendedAudienceCount when present.
  TikTok API for Business v1.3: https://business-api.tiktok.com/portal/docs/upload-an-audience-file/v1.3 and update-an-audience/v1.3
    file upload (SHA256 CSV, header email_SHA256 / phone_SHA256) -> /dmp/custom_audience/create/ and /update/ (APPEND |
    REMOVE | REPLACE; resulting size < 1,000 fails; 24 updates per audience per rolling 24 h). UNVERIFIED: exact field names of
-   /dmp/custom_audience/get/ and /delete/ (page bodies not readable here) and any lookalike API (none used).
+   /dmp/custom_audience/get/ and /delete/ (page bodies not readable here).
+   Lookalike (checked 2026-12-10, https://business-api.tiktok.com/portal/docs/create-a-lookalike-audience/v1.3 - page body is
+   JS-rendered; field names taken from the official SDK https://github.com/tiktok/tiktok-business-api-sdk):
+   POST /open_api/v1.3/dmp/custom_audience/lookalike/create/ {advertiser_id, custom_audience_name (<=128), lookalike_spec:
+   {source_audience_id (>=100 members, not itself a lookalike), audience_size NARROW|BALANCED|BROAD, include_source,
+   location_ids, mobile_os, placements}}. UNVERIFIED: that the response data carries custom_audience_id (as audience create does).
 """
 from __future__ import annotations
 
@@ -47,11 +59,13 @@ MINIMUMS = {"meta": (100, False, "Meta needs a lookalike seed of at least 100 me
 CAPS = {  # what each provider's public API allows (T011)
     "meta": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": True, "conversions": True},
     "google": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": True},
-    "linkedin": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": True},
-    "tiktok": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": False, "conversions": True}}
+    "linkedin": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": True, "conversions": True},
+    "tiktok": {"create": True, "add": True, "remove": True, "delete": True, "status": True, "lookalike": True, "conversions": True}}
+SEED_MIN = {"meta": 100, "tiktok": 100, "linkedin": 300}   # meta / tiktok documented; linkedin = matched-audience minimum (predictive seed minimum not documented)
+TT_SIZES = ("NARROW", "BALANCED", "BROAD")
 NOTES = {"google": "Lookalike / similar segments are not offered through the Data Manager API; delete closes the list (UNVERIFIED).",
-         "linkedin": "No lookalike is implemented. Conversions go to the Conversions API (SHA256_EMAIL; simulator-checked, not live).",
-         "tiktok": "No lookalike is implemented (API UNVERIFIED). Conversions go to Events API /event/track/ (simulator-checked, not live).",
+         "linkedin": "LinkedIn has no lookalike API: the documented replacement is a Predictive Audience built from the seed segment (needs a geo filter; simulator-checked, not live). Conversions go to the Conversions API (SHA256_EMAIL; simulator-checked, not live).",
+         "tiktok": "Lookalike uses /dmp/custom_audience/lookalike/create/ (simulator-checked, not live; request field names from the official SDK). Conversions go to Events API /event/track/ (simulator-checked, not live).",
          "meta": "Conversion upload is the M47 Conversions API path."}
 
 
@@ -204,7 +218,10 @@ async def delete(provider: str, acct: str, ext: str) -> None:
         await send(a, Req("POST", a._url(f"customers/{acct.replace('-', '')}/userLists:mutate"), json={"operations": [
             {"update": {"resourceName": ext, "membershipStatus": "CLOSED"}, "updateMask": "membershipStatus"}]}), safe=False)
     elif provider == "linkedin":
-        await send(a, Req("DELETE", _li(f"dmpSegments/{ext}")), safe=False)
+        parent, _, pred = ext.partition(":")
+        if pred:        # predictive audience: delete it, then its parent segment
+            await send(a, Req("DELETE", _li(f"dmpSegments/{parent}/businessObjectiveBasedAudiences/{pred}")), safe=False)
+        await send(a, Req("DELETE", _li(f"dmpSegments/{parent}")), safe=False)
     else:
         await send(a, Req("POST", _tt("dmp/custom_audience/delete/"), json={"advertiser_id": acct, "custom_audience_ids": [ext]}),
                    safe=False)
@@ -231,10 +248,16 @@ async def status(provider: str, acct: str, ext: str, job: Optional[str]) -> dict
         return {"state": state, "size": None, "detail": f"request {job}: {', '.join(sts) or 'no status yet'}"
                                                          " (list matching can take hours; size is not reported here)"}
     if provider == "linkedin":
-        b, _ = await send(a, Req("GET", _li(f"dmpSegments/{quote(ext, safe='')}")), safe=True)
+        parent, _, pred = ext.partition(":")
+        b, _ = await send(a, Req("GET", _li(f"dmpSegments/{quote(parent, safe='')}")), safe=True)
         st = str(((b.get("destinations") or [{}])[0]).get("status") or "")
         state = "FAILED" if st in ("FAILED", "ERROR") else "READY" if st == "READY" else "PROCESSING"
-        return {"state": state, "size": None, "detail": f"destination {st or 'unknown'}, inputCount {b.get('inputCount')}"}
+        if not pred:
+            return {"state": state, "size": None, "detail": f"destination {st or 'unknown'}, inputCount {b.get('inputCount')}"}
+        p, _ = await send(a, Req("GET", _li(f"dmpSegments/{quote(parent, safe='')}/businessObjectiveBasedAudiences/{quote(pred, safe='')}")), safe=True)
+        rec = p.get("recommendedAudienceCount")
+        return {"state": state, "size": rec if isinstance(rec, int) and rec >= 0 else None,
+                "detail": f"predictive audience {pred}: destination {st or 'unknown'}, desired {p.get('desiredAudienceCount')}, recommended {rec}"}
     b, _ = await send(a, Req("GET", _tt("dmp/custom_audience/get/"), params={
         "advertiser_id": acct, "custom_audience_ids": json.dumps([ext])}), safe=True)
     row = (b.get("list") or [{}])[0]
@@ -243,17 +266,56 @@ async def status(provider: str, acct: str, ext: str, job: Optional[str]) -> dict
             "detail": f"is_valid={row.get('is_valid')} cover_num={row.get('cover_num')} (processing takes 30-60 min)"}
 
 
-async def lookalike(provider: str, acct: str, name: str, origin_ext: str, ratio: float) -> str:
-    """Meta only (documented). Other providers have no lookalike API we may call."""
+async def lookalike(provider: str, acct: str, name: str, origin_ext: str, spec: dict) -> str:
+    """Meta lookalike, TikTok lookalike, LinkedIn predictive audience (LinkedIn's documented replacement). Google has none."""
     if not CAPS[provider]["lookalike"]:
         raise AdsError("VALIDATION", f"{provider} has no documented lookalike API: nothing is created. {NOTES.get(provider, '')}")
     a = _adapter(provider)
+    if provider == "tiktok":
+        out, _ = await send(a, Req("POST", _tt("dmp/custom_audience/lookalike/create/"), json={
+            "advertiser_id": acct, "custom_audience_name": name[:128], "lookalike_spec": {
+                "source_audience_id": origin_ext, "audience_size": spec.get("audience_size") or "BALANCED",
+                "include_source": bool(spec.get("include_source", False)), "location_ids": list(spec.get("location_ids") or []),
+                "mobile_os": "ALL"}}), safe=False)
+        if not out.get("custom_audience_id"):
+            raise AdsError("UNKNOWN", "TikTok did not return the lookalike audience id: reconcile before sending again.")
+        return str(out["custom_audience_id"])
+    if provider == "linkedin":
+        return await _li_predictive(a, acct, name, origin_ext, spec)
     body, _ = await send(a, Req("POST", a._url(f"act_{acct}/customaudiences"), json={
         "name": name[:200], "subtype": "LOOKALIKE", "origin_audience_id": origin_ext,
-        "lookalike_spec": {"ratio": ratio}}), safe=False)
+        "lookalike_spec": {"ratio": spec["ratio"]}}), safe=False)
     if not body.get("id"):
         raise AdsError("UNKNOWN", "Meta did not return the lookalike audience id: reconcile before sending again.")
     return str(body["id"])
+
+
+async def _li_predictive(a, acct: str, name: str, seed: str, spec: dict) -> str:
+    """Parent DMP segment (sourcePlatform LINKEDIN_BUSINESS_OBJECTIVE_BASED_AUDIENCES) + predictive audience under it.
+    The external id is "<parent>:<predictive>"."""
+    _, h = await send(a, Req("POST", _li("dmpSegments"), json={
+        "name": name[:200], "sourcePlatform": "LINKEDIN_BUSINESS_OBJECTIVE_BASED_AUDIENCES", "account": f"urn:li:sponsoredAccount:{acct}",
+        "type": "USER", "destinations": [{"destination": "LINKEDIN"}]}), safe=False)
+    parent = h.get("x-restli-id") or ""
+    if not parent:
+        raise AdsError("UNKNOWN", "LinkedIn did not return the parent segment id: reconcile before sending again.")
+    body = {"seeds": [f"urn:li:dmpSegment:{seed}"], "targetingFilter": {"include": {"and": [
+        {"or": {"urn:li:adTargetingFacet:locations": list(spec.get("locations") or [])}}]}}}
+    if spec.get("desired_audience_count"):
+        body["desiredAudienceCount"] = int(spec["desired_audience_count"])
+    try:
+        _, h = await send(a, Req("POST", _li(f"dmpSegments/{parent}/businessObjectiveBasedAudiences"), json=body), safe=False)
+    except AdsError as e:
+        if e.kind != "UNKNOWN":                      # nothing was created under it: do not leave an empty parent behind
+            try:
+                await send(a, Req("DELETE", _li(f"dmpSegments/{parent}")), safe=False)
+            except Exception:
+                pass
+        raise
+    pred = h.get("x-linkedin-id") or (h.get("location") or "").rstrip("/").rsplit("/", 1)[-1]
+    if not pred:
+        raise AdsError("UNKNOWN", "LinkedIn did not return the predictive audience id: reconcile before sending again.")
+    return f"{parent}:{pred}"
 
 
 async def find(provider: str, acct: str, name: str) -> Optional[str]:

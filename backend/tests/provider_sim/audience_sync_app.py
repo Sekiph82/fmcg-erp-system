@@ -1,12 +1,13 @@
 """Local simulator for ad-platform audience lifecycles (M49.S01.T011), shaped like the documented APIs:
 Meta custom + lookalike audiences (POST|DELETE <aud>/users, DELETE <aud>, GET <aud>?fields=...), Google Data Manager API
 (audienceMembers:ingest / :remove, requestStatus:retrieve) with the Ads API userLists:mutate for the list itself,
-LinkedIn DMP segments (BATCH_CREATE users, GET / DELETE segment), TikTok custom audiences (file upload -> create /
-update APPEND|REMOVE|REPLACE, min size, get, delete). Every identifier must be a 64-char lower-case hex SHA-256: a raw
+LinkedIn DMP segments (BATCH_CREATE users, GET / DELETE segment) and Predictive Audiences (the lookalike replacement:
+parent segment + POST dmpSegments/<id>/businessObjectiveBasedAudiences, GET / DELETE), TikTok custom audiences (file upload ->
+create / update APPEND|REMOVE|REPLACE, min size, get, delete) and TikTok lookalike (dmp/custom_audience/lookalike/create/). Every identifier must be a 64-char lower-case hex SHA-256: a raw
 e-mail or phone is rejected. Synthetic and local only; tokens are those of ads_app.TOKENS.
 
 Control: POST /_control {"faults": {"meta": ["unknown"|"lost"|"auth"]}, "ready_after": n, "tiktok_min": n,
-"meta_lookalike_min": n}. "unknown" = the write is applied but answered 5xx; "lost" = 5xx, nothing applied.
+"meta_lookalike_min": n, "tiktok_lookalike_min": n, "linkedin_seed_min": n}. "unknown" = the write is applied but answered 5xx; "lost" = 5xx, nothing applied.
 GET /_control/audiences, GET /_control/calls (raw bodies, to prove no raw PII left the ERP).
 """
 from __future__ import annotations
@@ -28,7 +29,7 @@ HEX = re.compile(r"^[0-9a-f]{64}$")
 
 def create_audience_sync_app() -> FastAPI:
     app = FastAPI(title="POVU audience sync simulator (synthetic, local only)")
-    st = {"faults": {}, "calls": [], "aud": {}, "files": {}, "reqs": {}, "ready_after": 1, "tiktok_min": 1000, "meta_min": 100}
+    st = {"faults": {}, "calls": [], "aud": {}, "files": {}, "reqs": {}, "ready_after": 1, "tiktok_min": 1000, "meta_min": 100, "tt_look_min": 100, "li_seed_min": 300, "pred": {}}
     seq = itertools.count(5001)
     app.state.st = st
 
@@ -47,14 +48,19 @@ def create_audience_sync_app() -> FastAPI:
         for k in ("ready_after", "tiktok_min"):
             if k in b:
                 st[k] = int(b[k])
-        if "meta_lookalike_min" in b:
-            st["meta_min"] = int(b["meta_lookalike_min"])
+        for k, key in (("meta_lookalike_min", "meta_min"), ("tiktok_lookalike_min", "tt_look_min"), ("linkedin_seed_min", "li_seed_min")):
+            if k in b:
+                st[key] = int(b[k])
         return {"ok": True}
 
     @app.get("/_control/audiences")
     async def audiences():
-        return {k: {**{x: v[x] for x in ("provider", "acct", "kind", "name", "deleted")}, "members": sorted(v["members"])}
-                for k, v in st["aud"].items()}
+        return {k: {**{x: v[x] for x in ("provider", "acct", "kind", "name", "deleted")}, "members": sorted(v["members"]),
+                    **{x: v[x] for x in ("seed", "spec", "size") if x in v}} for k, v in st["aud"].items()}
+
+    @app.get("/_control/predictive")
+    async def predictive():
+        return st["pred"]
 
     @app.get("/_control/calls")
     async def calls():
@@ -262,16 +268,75 @@ def create_audience_sync_app() -> FastAPI:
         if err := li_gate(authorization, linkedin_version, x_restli_protocol_version, keep=True):
             return err
         if (not b.get("name") or not str(b.get("account", "")).startswith("urn:li:sponsoredAccount:") or b.get("type") != "USER"
-                or b.get("sourcePlatform") not in ("DIRECT_API", "AGENCY_API", "PARTNER_API")
+                or b.get("sourcePlatform") not in ("DIRECT_API", "AGENCY_API", "PARTNER_API", "LINKEDIN_BUSINESS_OBJECTIVE_BASED_AUDIENCES")
                 or b.get("destinations") != [{"destination": "LINKEDIN"}]):
             return li_err(400, "Invalid DMP segment")
         f = fault("linkedin")
         if f == "lost":
             return li_err(503, "Service unavailable")
         aid = new_aud("linkedin", b["account"].rsplit(":", 1)[-1], b["name"])
+        st["aud"][aid]["predictive_parent"] = b["sourcePlatform"] == "LINKEDIN_BUSINESS_OBJECTIVE_BASED_AUDIENCES"
         if f == "unknown":
             return li_err(500, "Internal server error")
         return Response(status_code=201, headers={"x-restli-id": aid})
+
+    @app.post("/linkedin/rest/dmpSegments/{pid}/businessObjectiveBasedAudiences")
+    async def li_pred_create(pid: str, request: Request, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None),
+                             x_restli_protocol_version: Optional[str] = Header(None)):
+        b = await request.json()
+        rec("linkedin_predictive_create", b)
+        if err := li_gate(authorization, linkedin_version, x_restli_protocol_version, keep=True):
+            return err
+        parent = get_aud(pid, "linkedin")
+        if parent is None:
+            return li_err(404, f"Entity with key {pid} is not found.")
+        if not parent.get("predictive_parent"):
+            return li_err(400, "sourcePlatform cannot be set to a value other than LINKEDIN_BUSINESS_OBJECTIVE_BASED_AUDIENCES")
+        seeds = b.get("seeds")
+        if not isinstance(seeds, list) or len(seeds) != 1 or not str(seeds[0]).startswith("urn:li:dmpSegment:"):
+            return li_err(400, "seeds must be urn:li:dmpSegment / adForm / llaPartnerConversion URNs")
+        seed = get_aud(str(seeds[0]).rsplit(":", 1)[-1], "linkedin")
+        locs = ((((b.get("targetingFilter") or {}).get("include") or {}).get("and") or [{}])[0].get("or") or {}).get("urn:li:adTargetingFacet:locations")
+        if seed is None or seed.get("predictive_parent") or not locs:
+            return li_err(400, "Seed segment not found, or a geo filter is missing from targetingFilter")
+        if len(seed["members"]) < st["li_seed_min"]:
+            return li_err(400, f"Seed segment has fewer than {st['li_seed_min']} members")
+        if b.get("desiredAudienceCount") is not None and (not isinstance(b["desiredAudienceCount"], int) or b["desiredAudienceCount"] < 1):
+            return li_err(400, "desiredAudienceCount must be a positive integer")
+        f = fault("linkedin")
+        if f == "lost":
+            return li_err(503, "Service unavailable")
+        rid = str(next(seq))
+        st["pred"][rid] = {"id": int(rid), "dmpSegmentId": int(pid), "seeds": seeds, "targetingFilter": b["targetingFilter"],
+                           "desiredAudienceCount": b.get("desiredAudienceCount"), "recommendedAudienceCount": len(seed["members"]) * 10,
+                           "deleted": False}
+        parent.update({"kind": "LOOKALIKE", "seed": str(seeds[0]).rsplit(":", 1)[-1], "spec": {"locations": locs, "desired": b.get("desiredAudienceCount")}})
+        if f == "unknown":
+            return li_err(500, "Internal server error")
+        return Response(status_code=201, headers={"x-restli-protocol-version": "2.0.0", "x-linkedin-id": rid,
+                                                  "location": f"/dmpSegments/{pid}/businessObjectiveBasedAudiences/{rid}"})
+
+    @app.get("/linkedin/rest/dmpSegments/{pid}/businessObjectiveBasedAudiences/{rid}")
+    async def li_pred_get(pid: str, rid: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None),
+                          x_restli_protocol_version: Optional[str] = Header(None)):
+        if err := li_gate(authorization, linkedin_version, x_restli_protocol_version, keep=True):
+            return err
+        p = st["pred"].get(rid)
+        if p is None or p["deleted"] or str(p["dmpSegmentId"]) != pid or get_aud(pid, "linkedin") is None:
+            return li_err(404, f"Entity with key {rid} is not found.")
+        return {k: v for k, v in p.items() if k != "deleted" and v is not None}
+
+    @app.delete("/linkedin/rest/dmpSegments/{pid}/businessObjectiveBasedAudiences/{rid}")
+    async def li_pred_del(pid: str, rid: str, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None),
+                          x_restli_protocol_version: Optional[str] = Header(None)):
+        rec("linkedin_predictive_delete", rid)
+        if err := li_gate(authorization, linkedin_version, x_restli_protocol_version, keep=True):
+            return err
+        p = st["pred"].get(rid)
+        if p is None or p["deleted"] or str(p["dmpSegmentId"]) != pid:
+            return li_err(404, f"Entity with key {rid} is not found.")
+        p["deleted"] = True
+        return Response(status_code=204)
 
     @app.get("/linkedin/rest/dmpSegments")
     async def li_find(request: Request, authorization: Optional[str] = Header(None), linkedin_version: Optional[str] = Header(None),
@@ -332,6 +397,9 @@ def create_audience_sync_app() -> FastAPI:
         if a is None:
             return li_err(404, "Entity not found")
         a["deleted"] = True
+        for p in st["pred"].values():      # documented: deleting a DMP segment deletes everything related to it
+            if str(p["dmpSegmentId"]) == sid:
+                p["deleted"] = True
         return Response(status_code=204)
 
     # ── TikTok ───────────────────────────────────────────────────────
@@ -382,6 +450,34 @@ def create_audience_sync_app() -> FastAPI:
             return tt(50000, "System error")
         return tt(0, "OK", {"custom_audience_id": aid})
 
+    @app.post("/tiktok/open_api/v1.3/dmp/custom_audience/lookalike/create/")
+    async def tt_lookalike(request: Request, access_token: Optional[str] = Header(None)):
+        b = await request.json()
+        rec("tiktok_lookalike_create", b)
+        if err := tt_gate(access_token, keep=True):
+            return err
+        spec = b.get("lookalike_spec")
+        name = b.get("custom_audience_name")
+        if not isinstance(spec, dict) or not name or len(name) > 128 or not b.get("advertiser_id"):
+            return tt(40002, "advertiser_id, custom_audience_name (<=128) and lookalike_spec are required")
+        src = get_aud(str(spec.get("source_audience_id")), "tiktok")
+        if src is None or src["kind"] != "CUSTOM" or src["acct"] != str(b["advertiser_id"]):
+            return tt(40002, "source_audience_id must be an existing non-lookalike custom audience of this advertiser")
+        if spec.get("audience_size", "BALANCED") not in ("NARROW", "BALANCED", "BROAD") or not isinstance(spec.get("include_source", False), bool) \
+                or not isinstance(spec.get("location_ids", []), list):
+            return tt(40002, "Invalid audience_size, include_source or location_ids")
+        if len(src["members"]) < st["tt_look_min"]:
+            return tt(40002, f"The source audience must have at least {st['tt_look_min']} members")
+        f = fault("tiktok")
+        if f == "lost":
+            return tt(50002, "Service is busy")
+        aid = new_aud("tiktok", str(b["advertiser_id"]), name, "LOOKALIKE")
+        mult = {"NARROW": 5, "BALANCED": 10, "BROAD": 20}[spec.get("audience_size", "BALANCED")]
+        st["aud"][aid].update({"seed": str(spec["source_audience_id"]), "spec": spec, "size": len(src["members"]) * mult})
+        if f == "unknown":
+            return tt(50000, "System error")
+        return tt(0, "OK", {"custom_audience_id": aid})
+
     @app.post("/tiktok/open_api/v1.3/dmp/custom_audience/update/")
     async def tt_update(request: Request, access_token: Optional[str] = Header(None)):
         b = await request.json()
@@ -426,7 +522,7 @@ def create_audience_sync_app() -> FastAPI:
             if a is not None and a["acct"] == advertiser_id:
                 a["reads"] += 1
                 ready = a["reads"] > st["ready_after"]
-                rows.append({"custom_audience_id": str(i), "name": a["name"], "is_valid": ready, "cover_num": len(a["members"]) if ready else 0})
+                rows.append({"custom_audience_id": str(i), "name": a["name"], "is_valid": ready, "cover_num": (a.get("size") or len(a["members"])) if ready else 0})
         return tt(0, "OK", {"list": rows})
 
     return app

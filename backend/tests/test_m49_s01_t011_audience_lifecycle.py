@@ -37,6 +37,8 @@ def sim(monkeypatch):
     monkeypatch.setattr(ad, "LI_WAIT", 0)
     monkeypatch.setitem(ad.MINIMUMS, "tiktok", (3, True, "TikTok test minimum"))     # documented 1,000; small for the simulator
     monkeypatch.setitem(ad.MINIMUMS, "meta", (3, False, "Meta test minimum"))        # documented 100
+    for prov, low in (("meta", 3), ("tiktok", 3), ("linkedin", 3)):               # documented seed minimums 100 / 100 / 300
+        monkeypatch.setitem(ad.SEED_MIN, prov, low)
     provider_http.set_test_transport(httpx.ASGITransport(app=app))
     yield app
     provider_http.set_test_transport(None)
@@ -259,7 +261,7 @@ async def test_t011_lookalike_only_where_documented_and_local_score_is_labelled(
         sim_out = (await ca.get(f"/api/v1/audiences/{aid}/similar")).json()
         assert "local similarity score" in sim_out["label"] and "not an ad-platform lookalike" in sim_out["label"]
 
-    for prov in ("google", "linkedin", "tiktok"):
+    for prov in ("google",):                       # no lookalike / similar-segment API on the Data Manager API
         async with client() as ca:
             p = await setup_account(prov)
             await login(ca, p["author"])
@@ -268,7 +270,8 @@ async def test_t011_lookalike_only_where_documented_and_local_score_is_labelled(
             assert r.status_code == 422 and "documents no lookalike API" in r.text, (prov, r.text)
             assert not [a for a in (await sim_aud(prov)).values() if a["kind"] == "LOOKALIKE"]
     caps = {c["provider"]: c for c in (await _caps())["providers"]}
-    assert caps["meta"]["operations"]["lookalike"] and not any(caps[x]["operations"]["lookalike"] for x in ("google", "linkedin", "tiktok"))
+    assert all(caps[x]["operations"]["lookalike"] for x in ("meta", "linkedin", "tiktok")) and not caps["google"]["operations"]["lookalike"]
+    assert "Predictive Audience" in caps["linkedin"]["note"]
     assert all(caps[x]["operations"]["conversions"] for x in ("meta", "google", "linkedin", "tiktok"))
 
 
@@ -300,3 +303,97 @@ async def test_t011_eligibility_blocks_and_export_switch_fails_closed(sim, monke
         r = await ca.post(f"{API}/{sid}/sync")
         assert r.status_code == 409 and "AUDIENCE_EXPORT_ENABLED" in r.text, r.text
         assert not (await control("/_control/calls"))
+
+
+async def _seed_synced(ca, cb, provider: str, tag: str, p: dict) -> tuple[str, str, dict]:
+    """A consented customer list (4 members) approved and sent to the simulator; returns (audience id, sync id, sync)."""
+    await control("/_control", {"tiktok_min": 3, "tiktok_lookalike_min": 3, "linkedin_seed_min": 3})   # documented 1,000 / 100 / 300
+    await make_people(tag)
+    aid = (await ca.post("/api/v1/audiences", json={"name": f"POVU Dish Soap {tag}", "require_consent": True,
+                                                      "rules": {"all": [{"field": "city", "op": "eq", "value": f"City-{tag}"}]}})).json()["id"]
+    sid = (await ca.post(API, json={"audience_id": aid, "account_id": p["account"]})).json()["id"]
+    return aid, sid, await approve_and_sync(ca, cb, sid)
+
+
+async def _build_lookalike(ca, cb, sid: str, body: dict) -> dict:
+    r = await ca.post(f"{API}/lookalike", json={"origin_sync_id": sid, **body})
+    assert r.status_code == 201, r.text
+    lid = r.json()["id"]
+    assert r.json()["kind"] == "LOOKALIKE" and r.json()["origin_sync_id"] == sid
+    assert (await ca.post(f"{API}/{lid}/approvals")).status_code == 200
+    assert (await cb.post(f"{API}/{lid}/decide", json={"ok": True})).status_code == 200
+    r = await ca.post(f"{API}/{lid}/sync")
+    assert r.status_code == 200, r.text
+    return r.json()["sync"]
+
+
+@M49
+async def test_r23_12_tiktok_lookalike_built_and_read_back(sim):
+    tag = uuid.uuid4().hex[:6]
+    async with client() as ca, client() as cb:
+        p = await setup_account("tiktok")
+        await login(ca, p["author"])
+        await login(cb, p["approver"])
+        aid, sid, seed = await _seed_synced(ca, cb, "tiktok", tag, p)
+        seed_ext = (await ca.get(f"{API}/{sid}")).json()["external_id"]
+        r = await ca.post(f"{API}/lookalike", json={"origin_sync_id": sid, "audience_size": "HUGE"})
+        assert r.status_code == 422 and "NARROW" in r.text, r.text
+        s = await _build_lookalike(ca, cb, sid, {"audience_size": "NARROW", "locations": ["6252001"], "include_source": True})
+        assert s["spec"] == {"audience_size": "NARROW", "include_source": True, "location_ids": ["6252001"]}
+        assert s["external_id"] and s["external_id"] != seed_ext and s["mode"] == "SIMULATED"
+        # what the simulator received: the documented body shape, the seed audience id, no raw PII
+        call = [c["body"] for c in await control("/_control/calls") if c["kind"] == "tiktok_lookalike_create"][0]
+        assert call["lookalike_spec"] == {"source_audience_id": seed_ext, "audience_size": "NARROW", "include_source": True,
+                                          "location_ids": ["6252001"], "mobile_os": "ALL"} and call["custom_audience_name"].startswith("POVU ")
+        made = [a for a in (await sim_aud("tiktok")).values() if a["kind"] == "LOOKALIKE"]
+        assert len(made) == 1 and made[0]["seed"] == seed_ext and made[0]["size"] == 4 * 5      # synthetic: NARROW = 5 x the seed
+        # read back from the provider (not from our own row): READY only when the provider says so, with its size
+        r = await ca.post(f"{API}/{s['id']}/poll")
+        assert r.status_code == 200, r.text
+        out = r.json()["sync"]
+        assert out["status"] == "READY" and out["provider_size"] == 20, out
+        assert out["external_id"] == s["external_id"] and out["origin_sync_id"] == sid
+        r = await ca.delete(f"{API}/{s['id']}")
+        assert r.status_code == 200 and r.json()["sync"]["status"] == "DELETED"
+        assert not [a for a in (await sim_aud("tiktok")).values() if a["kind"] == "LOOKALIKE"]
+        # a seed below TikTok's documented 100 members is refused by the provider and surfaced
+        sync2 = (await ca.post(f"{API}/lookalike", json={"origin_sync_id": sid})).json()
+        await control("/_control", {"tiktok_lookalike_min": 5})
+        assert (await ca.post(f"{API}/{sync2['id']}/approvals")).status_code == 200
+        assert (await cb.post(f"{API}/{sync2['id']}/decide", json={"ok": True})).status_code == 200
+        r = await ca.post(f"{API}/{sync2['id']}/sync")
+        assert r.status_code >= 400 and "at least 5 members" in r.text, r.text
+
+
+@M49
+async def test_r23_12_linkedin_predictive_audience_replaces_lookalike_and_is_read_back(sim):
+    tag = uuid.uuid4().hex[:6]
+    async with client() as ca, client() as cb:
+        p = await setup_account("linkedin")
+        await login(ca, p["author"])
+        await login(cb, p["approver"])
+        aid, sid, seed = await _seed_synced(ca, cb, "linkedin", tag, p)
+        seed_ext = (await ca.get(f"{API}/{sid}")).json()["external_id"]
+        r = await ca.post(f"{API}/lookalike", json={"origin_sync_id": sid})                   # the API requires a geo filter
+        assert r.status_code == 422 and "geo filter" in r.text, r.text
+        s = await _build_lookalike(ca, cb, sid, {"locations": ["urn:li:countryGroup:AS"], "desired_audience_count": 100})
+        parent, pred = s["external_id"].split(":")
+        calls = [c for c in await control("/_control/calls") if c["kind"] == "linkedin_predictive_create"]
+        assert calls[0]["body"] == {"seeds": [f"urn:li:dmpSegment:{seed_ext}"], "desiredAudienceCount": 100, "targetingFilter": {"include": {
+            "and": [{"or": {"urn:li:adTargetingFacet:locations": ["urn:li:countryGroup:AS"]}}]}}}
+        assert [c["body"]["sourcePlatform"] for c in await control("/_control/calls") if c["kind"] == "linkedin_create"][-1] == \
+            "LINKEDIN_BUSINESS_OBJECTIVE_BASED_AUDIENCES"
+        pa = (await control("/_control/predictive"))[pred]
+        assert pa["dmpSegmentId"] == int(parent) and pa["seeds"] == [f"urn:li:dmpSegment:{seed_ext}"] and pa["recommendedAudienceCount"] == 40
+        made = [a for a in (await sim_aud("linkedin")).values() if a["kind"] == "LOOKALIKE"]
+        assert len(made) == 1 and made[0]["seed"] == seed_ext
+        r = await ca.post(f"{API}/{s['id']}/poll")
+        assert r.status_code == 200, r.text
+        out = r.json()["sync"]
+        assert out["status"] == "READY" and out["provider_size"] == 40 and f"predictive audience {pred}" in out["provider_status"], out
+        r = await ca.delete(f"{API}/{s['id']}")
+        assert r.status_code == 200 and r.json()["sync"]["status"] == "DELETED", r.text
+        assert (await control("/_control/predictive"))[pred]["deleted"] is True
+        assert not [a for a in (await sim_aud("linkedin")).values() if a["kind"] == "LOOKALIKE"]
+        # the seed segment itself is untouched
+        assert (await ca.post(f"{API}/{sid}/poll")).json()["sync"]["status"] == "READY"

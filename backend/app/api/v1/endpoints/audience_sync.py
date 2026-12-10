@@ -104,16 +104,22 @@ async def create(body: CreateIn, db: AsyncSession = Depends(get_db), user=Depend
 
 class LookalikeIn(BaseModel):
     origin_sync_id: uuid.UUID
-    ratio: float = Field(0.01, ge=0.01, le=0.20)
+    ratio: float = Field(0.01, ge=0.01, le=0.20)                       # Meta
+    audience_size: Optional[str] = None                                # TikTok: NARROW | BALANCED | BROAD
+    include_source: bool = False                                       # TikTok
+    locations: list[str] = Field(default_factory=list)                # TikTok location_ids / LinkedIn location URNs (required there)
+    desired_audience_count: Optional[int] = Field(None, ge=1)         # LinkedIn
 
 
 @router.post("/lookalike", status_code=201)
 async def lookalike(body: LookalikeIn, db: AsyncSession = Depends(get_db), user=Depends(get_current_user)):
-    """Provider lookalike (Meta only, from a customer-list seed on the same account). Others are refused with the reason."""
+    """Provider lookalike (Meta, TikTok; LinkedIn = predictive audience) from a customer-list seed on the same account. Google is refused with the reason."""
     origin = await _get(db, body.origin_sync_id, user)
     try:
         s = await sv.create_sync(db, await db.get(MarketingAudience, origin.audience_id), await db.get(AdAccount, origin.account_id),
-                                 user, kind="LOOKALIKE", origin=origin, ratio=body.ratio)
+                                 user, kind="LOOKALIKE", origin=origin, ratio=body.ratio,
+                                 extra={"audience_size": body.audience_size, "include_source": body.include_source, "locations": body.locations,
+                                        "desired_audience_count": body.desired_audience_count})
         await db.commit()
     except ERRS as e:
         await db.rollback()

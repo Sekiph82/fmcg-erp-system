@@ -10,7 +10,8 @@ Rules kept here:
 - SIMULATED and LIVE are stored apart. LIVE needs the same switches as ad mutations (ads_service.gate) plus
   AUDIENCE_EXPORT_ENABLED. READY is only stored when the provider's own status says so.
 - A local similarity score (audience_service.similar) is a local score; a provider lookalike exists only where the API
-  documents one (Meta) and is created from a provider-side seed, never invented.
+  documents one (Meta lookalike, TikTok lookalike, LinkedIn predictive audience) and is created from a provider-side seed,
+  never invented.
 """
 from __future__ import annotations
 
@@ -114,7 +115,7 @@ async def preview(db: AsyncSession, sync: AudienceSync) -> dict:
 
 
 async def create_sync(db: AsyncSession, audience: MarketingAudience, acct: AdAccount, user, kind: str = "CUSTOM",
-                      origin: Optional[AudienceSync] = None, ratio: Optional[float] = None) -> AudienceSync:
+                      origin: Optional[AudienceSync] = None, ratio: Optional[float] = None, extra: Optional[dict] = None) -> AudienceSync:
     svc.require_member(user, await svc.control(db, acct))
     if kind == "LOOKALIKE":
         if not ad.CAPS[acct.provider]["lookalike"]:
@@ -122,16 +123,34 @@ async def create_sync(db: AsyncSession, audience: MarketingAudience, acct: AdAcc
                                f"The local similarity score on the audience is not a provider lookalike. {ad.NOTES.get(acct.provider, '')}")
         if origin is None or origin.provider != acct.provider or origin.account_id != acct.id or origin.kind != "CUSTOM":
             raise Refused(422, "A lookalike needs a customer-list seed on the same ad account.")
-        if ratio is None or not 0.01 <= ratio <= 0.20:
-            raise Refused(422, "Meta lookalike ratio must be between 0.01 and 0.20.")
-    name = (f"POVU {audience.name}" if kind == "CUSTOM" else f"POVU {audience.name} lookalike {ratio}")[:200]
+        extra = {k: v for k, v in (extra or {}).items() if v not in (None, [], "")}
+        if acct.provider == "meta":
+            if ratio is None or not 0.01 <= ratio <= 0.20:
+                raise Refused(422, "Meta lookalike ratio must be between 0.01 and 0.20.")
+            spec, label = {"ratio": ratio}, str(ratio)
+        elif acct.provider == "tiktok":
+            size = str(extra.get("audience_size") or "BALANCED").upper()
+            if size not in ad.TT_SIZES:
+                raise Refused(422, f"TikTok lookalike audience_size must be one of {', '.join(ad.TT_SIZES)}.")
+            spec, label = {"audience_size": size, "include_source": bool(extra.get("include_source", False)),
+                           "location_ids": list(extra.get("locations") or [])}, size
+        else:   # linkedin predictive audience: a geo filter is required by the API
+            if not extra.get("locations"):
+                raise Refused(422, "A LinkedIn predictive audience needs a geo filter: give locations "
+                                   "(LinkedIn location URNs, e.g. urn:li:geo:<id> or urn:li:countryGroup:<code>).")
+            spec, label = {"locations": list(extra["locations"])}, "predictive"
+            if extra.get("desired_audience_count"):
+                spec["desired_audience_count"] = int(extra["desired_audience_count"])
+    else:
+        spec = {}
+    name = (f"POVU {audience.name}" if kind == "CUSTOM" else f"POVU {audience.name} lookalike {label}")[:200]
     dup = (await db.execute(select(AudienceSync).where(
         AudienceSync.audience_id == audience.id, AudienceSync.account_id == acct.id, AudienceSync.kind == kind,
         AudienceSync.status != "DELETED", AudienceSync.origin_sync_id == (origin.id if origin else None)))).scalars().first()
     if dup is not None and kind == "CUSTOM":
         raise Refused(409, "This audience is already set up on that ad account.")
     s = AudienceSync(audience_id=audience.id, account_id=acct.id, provider=acct.provider, kind=kind, name=name,
-                     origin_sync_id=origin.id if origin else None, spec={"ratio": ratio} if ratio else {}, created_by=user.username)
+                     origin_sync_id=origin.id if origin else None, spec=spec, created_by=user.username)
     db.add(s)
     await db.flush()
     _audit(db, user, "audience_sync.created", s.id, {"provider": acct.provider, "kind": kind})
@@ -148,8 +167,8 @@ async def request_approval(db: AsyncSession, sync: AudienceSync, user) -> dict:
         seeds = len([m for m in (await sent_members(db, origin)).values() if m.state == "IN_SYNC"]) if origin else 0
         if not origin or not origin.external_id or origin.status in ("DELETED", "SIMULATED"):
             raise Refused(409, "The seed list is not on the provider (simulation sends nothing, so no lookalike can be derived).")
-        if seeds < ad.MINIMUMS["meta"][0]:
-            raise Refused(422, f"Meta needs at least {ad.MINIMUMS['meta'][0]} members in the seed audience; this one has {seeds}.")
+        if seeds < ad.SEED_MIN[sync.provider]:
+            raise Refused(422, f"{sync.provider} needs at least {ad.SEED_MIN[sync.provider]} members in the seed audience; this one has {seeds}.")
     else:
         if pv["add"] == 0 and pv["remove"] == 0:
             raise Refused(409, "Nothing to send: the audience already matches the provider.")
@@ -315,14 +334,14 @@ async def _run_lookalike(db, sync: AudienceSync, acct: AdAccount, user, mode: st
         raise Refused(409, "A provider lookalike needs a seed that exists on the provider; simulation sends nothing and "
                            "no lookalike is invented.")
     try:
-        sync.external_id = await ad.lookalike(sync.provider, acct.external_id, sync.name, origin.external_id, float(sync.spec["ratio"]))
+        sync.external_id = await ad.lookalike(sync.provider, acct.external_id, sync.name, origin.external_id, sync.spec)
     except (AdsError, EgressBlocked) as e:
         unknown = isinstance(e, AdsError) and e.kind == "UNKNOWN"
         sync.status, sync.last_error = ("UNKNOWN" if unknown else "FAILED"), str(e)[:500]
         await db.commit()
         raise e if isinstance(e, AdsError) else AdsError("PROVIDER", str(e))
     sync.approval_status, sync.status, sync.last_sync_at = "USED", "PROCESSING", datetime.now(timezone.utc)
-    _audit(db, user, "audience_sync.lookalike", sync.id, {"ratio": sync.spec.get("ratio")})
+    _audit(db, user, "audience_sync.lookalike", sync.id, {k: v for k, v in sync.spec.items() if k != "tt_ops"})
     await db.commit()
     await poll(db, sync)
     return {"status": sync.status, "mode": sync.mode, "added": 0, "removed": 0}
@@ -361,7 +380,8 @@ async def reconcile(db: AsyncSession, sync: AudienceSync, user) -> dict:
         have = await sent_members(db, sync)
         await _fill_google(db, sync, have)
         if not sync.external_id:
-            sync.external_id = await ad.find(sync.provider, acct.external_id, sync.name)
+            # a LinkedIn predictive audience hangs under a parent segment of the same name: the name alone proves nothing
+            sync.external_id = None if sync.kind == "LOOKALIKE" and sync.provider == "linkedin" else await ad.find(sync.provider, acct.external_id, sync.name)
             if not sync.external_id:
                 sync.status = "FAILED"
                 sync.last_error = "Not found on read-back: nothing was created (or the platform has no lookup; check its ads manager)."
