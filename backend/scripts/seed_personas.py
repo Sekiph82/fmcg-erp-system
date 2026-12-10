@@ -912,6 +912,20 @@ async def main():
         adm.is_superuser = True
         if TOTP_SEED:
             await set_2fa(db, adm)
+        # SE-A3 a11y: one persona that must enrol an authenticator at sign-in (a finance right, no 2FA). Reset to pending on
+        # every seed, so the enrolment page stays reachable after a run that completed enrolment.
+        enrol_role = await ensure_custom_role(db, "enrol_pending", ["finance.view"])
+        enrol = await upsert_user(db, "enrol_pending", "enrol-pending@povu-demo.example.com", "M52 2FA enrolment pending (synthetic)",
+                                  [enrol_role] if enrol_role else [])
+        pending = await one(db, User2FASettings, user_id=enrol.id)
+        if pending is not None:
+            await db.delete(pending)
+        # LM-3 a11y: the gate reader page shows its camera scan button only once a reader is chosen
+        from app.models.attendance_gate import AttendanceSite, AttendanceTerminal
+        site = await get_or_create(db, AttendanceSite, {"name": "M52 POVU Nairobi depot gate"}, {"lat": -1.2921, "lng": 36.8219})
+        term = await get_or_create(db, AttendanceTerminal, {"name": "M52 gate reader (entry)"}, {"site_id": site.id, "direction": "IN"})
+        for tbl, rid in (("attendance_sites", site.id), ("attendance_terminals", term.id)):   # tenant tables: the column default is the platform company
+            await db.execute(_t(f"update {tbl} set company_id = :c where id = :i"), {"c": fx["company"].id, "i": rid})
         # company resolution refuses a user without any UserCompanyAccess once a second company exists: every persona belongs to the default company
         # (company-member personas keep the role link_staff gave them)
         have = set((await db.execute(select(UserCompanyAccess.user_id))).scalars().all())

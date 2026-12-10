@@ -1,54 +1,258 @@
 {
  "category": "4.19 Localization / mobile",
- "updated": "2026-12-07T11:36:25.815Z",
+ "updated": "2026-12-10T05:19:25.713Z",
  "cells": {
   "LM-1|desktop.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "No raw translation keys on key pages in this locale",
+   "url": "/dashboard /dashboard/crm /dashboard/sales /dashboard/inventory /dashboard/finance /dashboard/hr /dashboard/production /dashboard/quality /dashboard/marketing /dashboard/helpdesk /dashboard/admin /dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "click_log": [
+    "1. open /dashboard, axe + contrast",
+    "2. open /dashboard/crm, axe + contrast",
+    "3. open /dashboard/sales, axe + contrast",
+    "4. open /dashboard/inventory, axe + contrast",
+    "5. open /dashboard/finance, axe + contrast",
+    "6. open /dashboard/hr, axe + contrast",
+    "7. open /dashboard/production, axe + contrast",
+    "8. open /dashboard/quality, axe + contrast",
+    "9. open /dashboard/marketing, axe + contrast",
+    "10. open /dashboard/helpdesk, axe + contrast",
+    "11. open /dashboard/admin, axe + contrast",
+    "12. open /dashboard/field, axe + contrast"
+   ]
   },
   "LM-3|desktop.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LM-3/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/hr/attendance-reader",
+    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Entry)",
+    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+   ]
   },
   "LM-1|desktop.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "No raw translation keys on key pages in this locale",
+   "url": "/dashboard /dashboard/crm /dashboard/sales /dashboard/inventory /dashboard/finance /dashboard/hr /dashboard/production /dashboard/quality /dashboard/marketing /dashboard/helpdesk /dashboard/admin /dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "click_log": [
+    "1. open /dashboard, axe + contrast",
+    "2. open /dashboard/crm, axe + contrast",
+    "3. open /dashboard/sales, axe + contrast",
+    "4. open /dashboard/inventory, axe + contrast",
+    "5. open /dashboard/finance, axe + contrast",
+    "6. open /dashboard/hr, axe + contrast",
+    "7. open /dashboard/production, axe + contrast",
+    "8. open /dashboard/quality, axe + contrast",
+    "9. open /dashboard/marketing, axe + contrast",
+    "10. open /dashboard/helpdesk, axe + contrast",
+    "11. open /dashboard/admin, axe + contrast",
+    "12. open /dashboard/field, axe + contrast"
+   ]
   },
   "LM-3|desktop.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LM-3/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/hr/attendance-reader",
+    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Kuingia)",
+    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+   ]
   },
   "LM-1|desktop.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "No raw translation keys on key pages in this locale",
+   "url": "/dashboard /dashboard/crm /dashboard/sales /dashboard/inventory /dashboard/finance /dashboard/hr /dashboard/production /dashboard/quality /dashboard/marketing /dashboard/helpdesk /dashboard/admin /dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "click_log": [
+    "1. open /dashboard, axe + contrast",
+    "2. open /dashboard/crm, axe + contrast",
+    "3. open /dashboard/sales, axe + contrast",
+    "4. open /dashboard/inventory, axe + contrast",
+    "5. open /dashboard/finance, axe + contrast",
+    "6. open /dashboard/hr, axe + contrast",
+    "7. open /dashboard/production, axe + contrast",
+    "8. open /dashboard/quality, axe + contrast",
+    "9. open /dashboard/marketing, axe + contrast",
+    "10. open /dashboard/helpdesk, axe + contrast",
+    "11. open /dashboard/admin, axe + contrast",
+    "12. open /dashboard/field, axe + contrast"
+   ]
   },
   "LM-3|desktop.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LM-3/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/hr/attendance-reader",
+    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Giriş)",
+    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+   ]
   },
   "LM-1|mobile.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "No raw translation keys on key pages in this locale",
+   "url": "/dashboard /dashboard/crm /dashboard/sales /dashboard/inventory /dashboard/finance /dashboard/hr /dashboard/production /dashboard/quality /dashboard/marketing /dashboard/helpdesk /dashboard/admin /dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "click_log": [
+    "1. open /dashboard, axe + contrast",
+    "2. open /dashboard/crm, axe + contrast",
+    "3. open /dashboard/sales, axe + contrast",
+    "4. open /dashboard/inventory, axe + contrast",
+    "5. open /dashboard/finance, axe + contrast",
+    "6. open /dashboard/hr, axe + contrast",
+    "7. open /dashboard/production, axe + contrast",
+    "8. open /dashboard/quality, axe + contrast",
+    "9. open /dashboard/marketing, axe + contrast",
+    "10. open /dashboard/helpdesk, axe + contrast",
+    "11. open /dashboard/admin, axe + contrast",
+    "12. open /dashboard/field, axe + contrast"
+   ]
   },
   "LM-3|mobile.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LM-3/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/hr/attendance-reader",
+    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Entry)",
+    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+   ]
   },
   "LM-1|mobile.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "No raw translation keys on key pages in this locale",
+   "url": "/dashboard /dashboard/crm /dashboard/sales /dashboard/inventory /dashboard/finance /dashboard/hr /dashboard/production /dashboard/quality /dashboard/marketing /dashboard/helpdesk /dashboard/admin /dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "click_log": [
+    "1. open /dashboard, axe + contrast",
+    "2. open /dashboard/crm, axe + contrast",
+    "3. open /dashboard/sales, axe + contrast",
+    "4. open /dashboard/inventory, axe + contrast",
+    "5. open /dashboard/finance, axe + contrast",
+    "6. open /dashboard/hr, axe + contrast",
+    "7. open /dashboard/production, axe + contrast",
+    "8. open /dashboard/quality, axe + contrast",
+    "9. open /dashboard/marketing, axe + contrast",
+    "10. open /dashboard/helpdesk, axe + contrast",
+    "11. open /dashboard/admin, axe + contrast",
+    "12. open /dashboard/field, axe + contrast"
+   ]
   },
   "LM-3|mobile.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LM-3/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/hr/attendance-reader",
+    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Kuingia)",
+    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+   ]
   },
   "LM-1|mobile.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "No raw translation keys on key pages in this locale",
+   "url": "/dashboard /dashboard/crm /dashboard/sales /dashboard/inventory /dashboard/finance /dashboard/hr /dashboard/production /dashboard/quality /dashboard/marketing /dashboard/helpdesk /dashboard/admin /dashboard/field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "click_log": [
+    "1. open /dashboard, axe + contrast",
+    "2. open /dashboard/crm, axe + contrast",
+    "3. open /dashboard/sales, axe + contrast",
+    "4. open /dashboard/inventory, axe + contrast",
+    "5. open /dashboard/finance, axe + contrast",
+    "6. open /dashboard/hr, axe + contrast",
+    "7. open /dashboard/production, axe + contrast",
+    "8. open /dashboard/quality, axe + contrast",
+    "9. open /dashboard/marketing, axe + contrast",
+    "10. open /dashboard/helpdesk, axe + contrast",
+    "11. open /dashboard/admin, axe + contrast",
+    "12. open /dashboard/field, axe + contrast"
+   ]
   },
   "LM-3|mobile.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "PWA manifest, service worker (no API caching), camera permission prompt",
+   "url": "/dashboard/hr/attendance-reader",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/LM-3/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/hr/attendance-reader",
+    "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Giriş)",
+    "3. click \"testid barcode-scan-button\" (opens UI, no write)"
+   ]
   }
  }
 }

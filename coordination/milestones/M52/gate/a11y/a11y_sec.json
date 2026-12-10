@@ -1,10 +1,15 @@
 {
  "category": "4.20 Security",
- "updated": "2026-12-07T11:36:25.816Z",
+ "updated": "2026-12-10T05:19:25.714Z",
  "cells": {
   "SE-1|desktop.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_sso_user",
+   "url": "/dashboard",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A1|desktop.en": {
    "status": "PASS",
@@ -25,8 +30,13 @@
    "contrast_manual": []
   },
   "SE-A3|desktop.en": {
-   "status": "BLOCKED",
-   "reason": "/auth/2fa/enroll redirects to /login for this session (the enrolment page needs a pending required-2FA setup token; every seeded persona is already enrolled)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_enrol_pending",
+   "url": "/auth/2fa/enroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A4|desktop.en": {
    "status": "PASS",
@@ -47,8 +57,13 @@
    "contrast_manual": []
   },
   "SE-1|desktop.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_sso_user",
+   "url": "/dashboard",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A1|desktop.sw": {
    "status": "PASS",
@@ -69,8 +84,13 @@
    "contrast_manual": []
   },
   "SE-A3|desktop.sw": {
-   "status": "BLOCKED",
-   "reason": "login failed: 2FA code refused"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_enrol_pending",
+   "url": "/auth/2fa/enroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A4|desktop.sw": {
    "status": "PASS",
@@ -91,8 +111,13 @@
    "contrast_manual": []
   },
   "SE-1|desktop.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_sso_user",
+   "url": "/dashboard",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A1|desktop.tr": {
    "status": "PASS",
@@ -113,8 +138,13 @@
    "contrast_manual": []
   },
   "SE-A3|desktop.tr": {
-   "status": "BLOCKED",
-   "reason": "login failed: 2FA code refused"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_enrol_pending",
+   "url": "/auth/2fa/enroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A4|desktop.tr": {
    "status": "PASS",
@@ -135,8 +165,13 @@
    "contrast_manual": []
   },
   "SE-1|mobile.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_sso_user",
+   "url": "/dashboard",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A1|mobile.en": {
    "status": "PASS",
@@ -157,8 +192,13 @@
    "contrast_manual": []
   },
   "SE-A3|mobile.en": {
-   "status": "BLOCKED",
-   "reason": "/auth/2fa/enroll redirects to /login for this session (the enrolment page needs a pending required-2FA setup token; every seeded persona is already enrolled)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_enrol_pending",
+   "url": "/auth/2fa/enroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A4|mobile.en": {
    "status": "PASS",
@@ -179,8 +219,13 @@
    "contrast_manual": []
   },
   "SE-1|mobile.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_sso_user",
+   "url": "/dashboard",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A1|mobile.sw": {
    "status": "PASS",
@@ -201,8 +246,13 @@
    "contrast_manual": []
   },
   "SE-A3|mobile.sw": {
-   "status": "BLOCKED",
-   "reason": "/auth/2fa/enroll redirects to /login for this session (the enrolment page needs a pending required-2FA setup token; every seeded persona is already enrolled)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_enrol_pending",
+   "url": "/auth/2fa/enroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A4|mobile.sw": {
    "status": "PASS",
@@ -223,8 +273,13 @@
    "contrast_manual": []
   },
   "SE-1|mobile.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_sso_user",
+   "url": "/dashboard",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A1|mobile.tr": {
    "status": "PASS",
@@ -245,8 +300,13 @@
    "contrast_manual": []
   },
   "SE-A3|mobile.tr": {
-   "status": "BLOCKED",
-   "reason": "/auth/2fa/enroll redirects to /login for this session (the enrolment page needs a pending required-2FA setup token; every seeded persona is already enrolled)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "m52_enrol_pending",
+   "url": "/auth/2fa/enroll",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SE-A4|mobile.tr": {
    "status": "PASS",

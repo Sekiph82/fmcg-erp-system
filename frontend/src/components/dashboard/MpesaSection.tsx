@@ -77,7 +77,7 @@ export function MpesaSection({ data }: MpesaSectionProps) {
             {xlate("View all →")}
           </Link>
         </div>
-        <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+        <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1" tabIndex={0} role="region" aria-label={xlate("Recent Transactions")}>
           {data.last_10.length === 0 ? (
             <p className="text-sm text-gray-400 py-2 text-center">{xlate("No transactions today")}</p>
           ) : (

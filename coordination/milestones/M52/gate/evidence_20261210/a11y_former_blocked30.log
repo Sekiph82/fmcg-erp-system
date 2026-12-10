@@ -1,0 +1,69 @@
+# The 30 formerly BLOCKED a11y cells (LM-1, LM-3, SE-1, SE-A3, SV-3 x 6) at 259d044e + working tree (driver, seed, CSS, aria fixes in this commit)
+## a11y_blocked30
+{"a11y":"SV-3|desktop.en","status":"PASS"}
+{"a11y":"LM-1|desktop.en","status":"FAIL","axe":3,"contrast":1}
+{"a11y":"SE-1|desktop.en","status":"FAIL"}
+{"a11y":"SE-A3|desktop.en","status":"PASS"}
+{"a11y":"SV-3|desktop.sw","status":"PASS"}
+{"a11y":"LM-1|desktop.sw","status":"FAIL","axe":3,"contrast":1}
+{"a11y":"SE-1|desktop.sw","status":"FAIL"}
+{"a11y":"SE-A3|desktop.sw","status":"PASS"}
+{"a11y":"SV-3|desktop.tr","status":"PASS"}
+{"a11y":"LM-1|desktop.tr","status":"FAIL","axe":3,"contrast":1}
+{"a11y":"SE-1|desktop.tr","status":"FAIL"}
+{"a11y":"SE-A3|desktop.tr","status":"PASS"}
+{"a11y":"SV-3|mobile.en","status":"PASS"}
+{"a11y":"LM-1|mobile.en","status":"FAIL","axe":2,"contrast":1}
+{"a11y":"SE-1|mobile.en","status":"PASS"}
+{"a11y":"SE-A3|mobile.en","status":"PASS"}
+{"a11y":"SV-3|mobile.sw","status":"PASS"}
+{"a11y":"LM-1|mobile.sw","status":"FAIL","axe":2,"contrast":1}
+{"a11y":"SE-1|mobile.sw","status":"PASS"}
+{"a11y":"SE-A3|mobile.sw","status":"PASS"}
+{"a11y":"SV-3|mobile.tr","status":"FAIL"}
+{"a11y":"LM-1|mobile.tr","status":"FAIL","axe":2,"contrast":1}
+{"a11y":"SE-1|mobile.tr","status":"PASS"}
+{"a11y":"SE-A3|mobile.tr","status":"PASS"}
+TOTAL {"PASS":386,"FAIL":16}
+## a11y_r2
+{"a11y":"SV-3|desktop.en","status":"FAIL"}
+{"a11y":"LM-1|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"SE-1|desktop.en","status":"PASS"}
+TOTAL {"PASS":386,"FAIL":16}
+## a11y_final30
+{"a11y":"SV-3|desktop.en","status":"PASS"}
+{"a11y":"LM-1|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SE-1|desktop.en","status":"PASS"}
+{"a11y":"SE-A3|desktop.en","status":"PASS"}
+{"a11y":"SV-3|desktop.sw","status":"PASS"}
+{"a11y":"LM-1|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SE-1|desktop.sw","status":"PASS"}
+{"a11y":"SE-A3|desktop.sw","status":"PASS"}
+{"a11y":"SV-3|desktop.tr","status":"PASS"}
+{"a11y":"LM-1|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SE-1|desktop.tr","status":"PASS"}
+{"a11y":"SE-A3|desktop.tr","status":"PASS"}
+{"a11y":"SV-3|mobile.en","status":"PASS"}
+{"a11y":"LM-1|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SE-1|mobile.en","status":"PASS"}
+{"a11y":"SE-A3|mobile.en","status":"PASS"}
+{"a11y":"SV-3|mobile.sw","status":"PASS"}
+{"a11y":"LM-1|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SE-1|mobile.sw","status":"PASS"}
+{"a11y":"SE-A3|mobile.sw","status":"PASS"}
+{"a11y":"SV-3|mobile.tr","status":"FAIL"}
+{"a11y":"LM-1|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SE-1|mobile.tr","status":"PASS"}
+{"a11y":"SE-A3|mobile.tr","status":"PASS"}
+TOTAL {"PASS":395,"FAIL":7}
+## a11y_sv3tr
+{"a11y":"SV-3|mobile.tr","status":"PASS"}
+TOTAL {"PASS":396,"FAIL":6}
+## a11y_lm3
+{"a11y":"LM-3|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"LM-3|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":402}

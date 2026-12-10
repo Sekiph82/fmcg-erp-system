@@ -342,7 +342,9 @@ class Run {
         if (name === "click") { this.L(`click "${this.x(a)}"`); await el.scrollIntoViewIfNeeded().catch(() => {}); await el.click({ timeout: 8000 }); await this.env.settle(p); return; }
         await this.doClick(el, this.x(a), b || {}); return;
       }
-      case "clickTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 15000 }); await this.doClick(el, "testid " + a, b || {}); return; }
+      case "clickTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 15000 });
+        if (b?.ui) { this.L(`click "testid ${a}" (opens UI, no write)`); await el.click({ timeout: 8000 }); await this.env.settle(p); return; }
+        await this.doClick(el, "testid " + a, b || {}); return; }
       case "fill": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
       case "select": { const el = await this.field(a); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
       case "check": { const el = await this.field(a); if (!el) throw new Error(`checkbox "${a}" not found`); await el.setChecked(true); this.L(`check "${a}"`); return; }
@@ -645,6 +647,7 @@ class Run {
 }
 
 const BACKEND_MSG = JSON.parse(fs.readFileSync(new URL("../src/lib/i18n/messages/backend_messages.json", import.meta.url), "utf8"));   // en/sw/tr texts of API messages
+const SAML_IDP = (process.env.M52_SAML_IDP_URL || "http://localhost:9440").replace(/\/$/, "");   // tests.provider_sim.saml_idp_m50_app
 const SIM_BASE = (process.env.M52_SIM_BASE || "http://127.0.0.1:8765").replace(/\/$/, "");   // m52_walk_sims.py sims
 const MAILPIT = (process.env.M52_MAILPIT || "http://127.0.0.1:48025").replace(/\/$/, "");   // Mailpit HTTP API; the backend's M52_SMTP is its SMTP side
 const FIXTURES = {   // generated on demand under gate/actions/fixtures (synthetic, tiny)
@@ -837,7 +840,7 @@ flow("SV-2", "svc", "Knowledge-base article drafted", [   // the editor's labels
   ["goto", "/dashboard/knowledge-base/articles"], ["click", "+ New Article"], ["fill", "e.g. How to create a Purchase Order", "M52 {u} refill guide"], ["fill", "Summary", "How to refill POVU dish soap {u}"],
   ["submit", "Save Draft", { expect: "POST /api/v1/kb/articles" }], ["readback"],
 ]);
-flow("SV-3", "svc", "Website chat answers and hands off (public flow)", [["flowResult", "public_chat"]]);
+flow("SV-3", "svc", "Website chat answers and hands off (public flow)", [["flowResult", "public_chat"]], { a11y: [["authPage", "chat"]] });
 
 // 4.9 Data / integration
 // DI-1/DI-2: a Snowflake / BigQuery target added in the UI with the warehouse simulator's synthetic demo credential (endpoint
@@ -1347,16 +1350,17 @@ flow("VO-PRA", "hr", "Calculated payroll run approved on its page after the brow
   ["api", "POST", "/api/v1/payroll-ke/runs/{k:run}/calculate"]] });
 
 // 4.19 Localization / mobile
-flow("LM-1", "loc", "No raw translation keys on key pages in this locale", [["rawKeyScan"]]);
-flow("LM-3", "loc", "PWA manifest, service worker (no API caching), camera permission prompt", [["pwa"]]);
+flow("LM-1", "loc", "No raw translation keys on key pages in this locale", [["rawKeyScan"]], { a11y: [["a11yPages", "KEY_PAGES"]] });
+flow("LM-3", "loc", "PWA manifest, service worker (no API caching), camera permission prompt", [["pwa"]],
+  { a11y: [["goto", "/dashboard/hr/attendance-reader"], ["wait", 2500], ["select", "This reader", "first"], ["clickTid", "barcode-scan-button", { ui: true }], ["wait", 1500]] });   // a11y: the camera scanner dialog
 
 // 4.20 Security
-flow("SE-1", "sec", "SAML sign-in against the simulator IdP (public flow)", [["flowResult", "saml_sso_login"]]);
+flow("SE-1", "sec", "SAML sign-in against the simulator IdP (public flow)", [["flowResult", "saml_sso_login"]], { a11y: [["authPage", "saml"]] });
 
 // authentication and public pages for --a11y only (axe; the other modes skip them): login, 2FA challenge, 2FA enrolment, forced/own password change, security monitor, public chat
 flow("SE-A1", "sec", "Login page (signed out)", [["authPage", "login"]]);
 flow("SE-A2", "sec", "2FA challenge page after the password step", [["authPage", "challenge"]]);
-flow("SE-A3", "sec", "2FA enrolment page (signed in)", [["authPage", "/auth/2fa/enroll"]]);
+flow("SE-A3", "sec", "2FA enrolment page (required enrolment at sign-in)", [["authPage", "enrol"]]);
 flow("SE-A4", "sec", "Change password page (signed in)", [["authPage", "/auth/change-password"]]);
 flow("SE-A5", "sec", "Security administration tab (signed in)", [["authPage", "/dashboard/security"]]);
 flow("SV-A1", "svc", "Public website chat widget (signed out)", [["authPage", "public:/chat"]]);
@@ -1561,17 +1565,36 @@ const CONTRAST_JS = () => {
 async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg) {
   const signedIn = what.startsWith("/");
   if (signedIn && !lg.ok) return { status: "BLOCKED", reason: "login failed: " + lg.note };
-  let own = null, p2;
+  let own = null, p2, who = signedIn ? "owner" : "anonymous";
   try {
     if (signedIn) { p2 = await ctx.newPage(); await p2.goto(env.BASE + what, { waitUntil: "load", timeout: 60000 }); }
     else {
       own = await browser.newContext({ viewport: VPA[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile" });
       await own.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
       p2 = await own.newPage(); p2.setDefaultTimeout(20000);
-      await p2.goto(env.BASE + (what.startsWith("public:") ? what.slice(7) : "/login"), { waitUntil: "load", timeout: 60000 }); await env.settle(p2);   // "public:/path": a signed-out public page
-      if (what === "challenge") {
-        await p2.getByTestId("login-username").fill("m52_owner"); await p2.getByTestId("login-password").fill(process.env.M52_PERSONA_PASSWORD || "");
-        await p2.getByTestId("login-submit").click(); await p2.waitForURL(/\/auth\/2fa/, { timeout: 60000 }); await env.settle(p2);
+      if (what === "saml") {   // SE-1: point the simulator IdP at the synthetic SSO user before the redirect
+        const ctl = await fetch(SAML_IDP + "/_control", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: "sso-user@povu-demo.example.com", groups: ["erp-crm"], tamper: "none" }) }).catch(() => null);
+        if (!ctl || !ctl.ok) return { status: "BLOCKED", reason: `simulator IdP not reachable at ${SAML_IDP}` };
+      }
+      await p2.goto(env.BASE + (what.startsWith("public:") ? what.slice(7) : what === "chat" ? "/chat" : "/login"), { waitUntil: "load", timeout: 60000 }); await env.settle(p2);   // "public:/path": a signed-out public page
+      if (what === "challenge" || what === "enrol") {   // enrol: m52_enrol_pending has a finance right and no authenticator, so sign-in sends it to enrolment
+        who = what === "enrol" ? "m52_enrol_pending" : who;
+        await p2.getByTestId("login-username").fill(what === "enrol" ? "m52_enrol_pending" : "m52_owner"); await p2.getByTestId("login-password").fill(process.env.M52_PERSONA_PASSWORD || "");
+        await p2.getByTestId("login-submit").click(); await p2.waitForURL(what === "enrol" ? /\/auth\/2fa\/enroll/ : /\/auth\/2fa/, { timeout: 60000 }); await env.settle(p2);
+      }
+      if (what === "saml") {   // SE-1: the screen the SSO sign-in lands on, signed in as the SSO user
+        who = "m52_sso_user";
+        await p2.getByTestId("login-saml").click(); await p2.waitForURL((u) => /\/dashboard/.test(u.toString()) && u.toString().startsWith(env.BASE), { timeout: 90000 });
+        await p2.getByTestId("sidebar").first().waitFor({ timeout: 25000 });
+      }
+      if (what === "chat") {   // SV-3: the conversation view after a visitor started a chat and sent a message
+        const inputs = p2.locator("input:not([type=checkbox]):not([aria-hidden])");
+        await inputs.nth(0).fill("Amina Test"); if ((await inputs.count()) > 1) await inputs.nth(1).fill(`chat-${Date.now()}@example.com`);
+        const cb = p2.locator("input[type=checkbox]"); if (await cb.count()) await cb.first().check();
+        await Promise.all([p2.waitForResponse((r) => /\/sessions$/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), p2.locator("button.bg-indigo-600, button[type=submit]").first().click()]);
+        const box = p2.locator("input:not([type=checkbox]):not([aria-hidden]), textarea").last(); await box.fill("Do you sell POVU dish soap refills?");
+        await Promise.all([p2.waitForResponse((r) => /\/messages/.test(r.url()) && r.request().method() === "POST", { timeout: 20000 }), box.press("Enter")]);
+        await sleep(1500);
       }
     }
     await env.settle(p2); await sleep(800);
@@ -1579,7 +1602,7 @@ async function authA11y(browser, env, ctx, what, vpName, locale, Axe, lg) {
     const ax = await new Axe({ page: p2 }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const bad = ax.violations.filter((v) => ["serious", "critical"].includes(v.impact));
     const con = await p2.evaluate(CONTRAST_JS).catch(() => []);
-    return { status: bad.length || con.length ? "FAIL" : "PASS", reason: bad.length || con.length ? `${bad.length} serious/critical axe rule(s), ${con.length} low-contrast control(s)` : "", persona: signedIn ? "owner" : "anonymous", url: p2.url().replace(env.BASE, ""),
+    return { status: bad.length || con.length ? "FAIL" : "PASS", reason: bad.length || con.length ? `${bad.length} serious/critical axe rule(s), ${con.length} low-contrast control(s)` : "", persona: who, url: p2.url().replace(env.BASE, ""),
       axe_serious_critical: bad.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) })), axe_minor_moderate: ax.violations.filter((v) => !["serious", "critical"].includes(v.impact)).map((v) => `${v.id}(${v.impact}) x${v.nodes.length}`), contrast_manual: con };
   } catch (e) { return { status: "FAIL", reason: "could not reach the page: " + String(e.message).slice(0, 200) }; }
   finally { await p2?.close().catch(() => {}); await own?.close().catch(() => {}); }
@@ -1594,7 +1617,24 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
   const lg = await env.login(page, spec);
   for (const f of flows) {
     const key = `${f.id}|${vpName}.${locale}`;
-    if (f.steps[0][0] === "authPage") { out[key] = await authA11y(browser, env, ctx, f.steps[0][1], vpName, locale, Axe, lg); console.log(JSON.stringify({ a11y: key, status: out[key].status })); continue; }
+    const first = (f.a11y || f.steps)[0];
+    if (first[0] === "authPage") { out[key] = await authA11y(browser, env, ctx, first[1], vpName, locale, Axe, lg); console.log(JSON.stringify({ a11y: key, status: out[key].status })); continue; }
+    if (first[0] === "a11yPages") {   // LM-1: the flow is a scan over several pages, so axe every one of them
+      if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
+      const p3 = await ctx.newPage(); const bad = [], con = [], minor = []; const pages = first[1] === "KEY_PAGES" ? KEY_PAGES : first[1];
+      try {
+        for (const u of pages) {
+          await p3.goto(env.BASE + u, { waitUntil: "load", timeout: 60000 }); await env.settle(p3); await sleep(800);
+          const ax = await new Axe({ page: p3 }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+          for (const v of ax.violations) (["serious", "critical"].includes(v.impact) ? bad : minor).push({ page: u, id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => `${n.target.join(" ")} ${String(n.html || "").slice(0, 140)}`) });
+          for (const c of await p3.evaluate(CONTRAST_JS).catch(() => [])) con.push({ page: u, ...c });
+        }
+        out[key] = { status: bad.length || con.length ? "FAIL" : "PASS", reason: bad.length || con.length ? `${bad.length} serious/critical axe rule(s), ${con.length} low-contrast control(s) over ${pages.length} pages` : "", persona, flow: f.title, url: pages.join(" "),
+          axe_serious_critical: bad, axe_minor_moderate: minor.map((v) => `${v.page} ${v.id}(${v.impact})`), contrast_manual: con, click_log: pages.map((u, i) => `${i + 1}. open ${u}, axe + contrast`) };
+      } catch (e) { out[key] = { status: "FAIL", reason: "could not reach a page: " + String(e.message).slice(0, 200), persona }; }
+      await p3.close().catch(() => {});
+      console.log(JSON.stringify({ a11y: key, status: out[key].status, axe: bad.length, contrast: con.length })); continue;
+    }
     if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
     const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale); const steps = f.a11y || f.steps;
     try {

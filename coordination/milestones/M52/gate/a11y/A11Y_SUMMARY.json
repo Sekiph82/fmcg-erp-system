@@ -1,6 +1,6 @@
 {
  "mode": "a11y",
- "at": "2026-12-10T04:25:07.772Z",
+ "at": "2026-12-10T05:19:25.715Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,8 +17,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 372,
-  "BLOCKED": 30
+  "PASS": 402
  },
  "flows_scripted": [
   "CRM-1",

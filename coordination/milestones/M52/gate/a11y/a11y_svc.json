@@ -1,6 +1,6 @@
 {
  "category": "4.8 Service",
- "updated": "2026-12-07T11:36:25.814Z",
+ "updated": "2026-12-10T05:19:25.711Z",
  "cells": {
   "SV-1|desktop.en": {
    "status": "PASS",
@@ -43,8 +43,13 @@
    ]
   },
   "SV-3|desktop.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "anonymous",
+   "url": "/chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SV-A1|desktop.en": {
    "status": "PASS",
@@ -96,8 +101,13 @@
    ]
   },
   "SV-3|desktop.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "anonymous",
+   "url": "/chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SV-A1|desktop.sw": {
    "status": "PASS",
@@ -149,8 +159,13 @@
    ]
   },
   "SV-3|desktop.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "anonymous",
+   "url": "/chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SV-A1|desktop.tr": {
    "status": "PASS",
@@ -202,8 +217,13 @@
    ]
   },
   "SV-3|mobile.en": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "anonymous",
+   "url": "/chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SV-A1|mobile.en": {
    "status": "PASS",
@@ -255,8 +275,13 @@
    ]
   },
   "SV-3|mobile.sw": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "anonymous",
+   "url": "/chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SV-A1|mobile.sw": {
    "status": "PASS",
@@ -308,8 +333,13 @@
    ]
   },
   "SV-3|mobile.tr": {
-   "status": "BLOCKED",
-   "reason": "no UI screen of its own (public flow / static check)"
+   "status": "PASS",
+   "reason": "",
+   "persona": "anonymous",
+   "url": "/chat",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": []
   },
   "SV-A1|mobile.tr": {
    "status": "PASS",
