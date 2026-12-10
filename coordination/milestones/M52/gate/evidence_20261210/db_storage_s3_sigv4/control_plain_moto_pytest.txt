@@ -1,0 +1,6 @@
+E       Failed: DID NOT RAISE S3Error
+
+tests\test_m51_s3_sigv4_enforcement.py:20: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_m51_s3_sigv4_enforcement.py::test_sigv4_enforced_wrong_secret_rejected
+1 failed in 3.09s

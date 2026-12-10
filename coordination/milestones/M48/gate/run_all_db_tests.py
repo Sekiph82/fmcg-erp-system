@@ -313,8 +313,8 @@ def write_report(results: list[dict], template: str) -> Path:
         totals[r["status"]] = totals.get(r["status"], 0) + 1
     tot_line = f"TOTAL files={len(results)} " + " ".join(f"{k}={v}" for k, v in sorted(totals.items()))
     (OUT_DIR / f"db_results_{stamp}.json").write_text(
-        json.dumps({"sha": sha, "template": template, "totals": totals, "results": results}, indent=2), encoding="utf-8")
-    md = [f"# DB-gated test run {stamp}", "", f"SHA `{sha}`, template `{template}`, container `{CONTAINER}`", "",
+        json.dumps({"sha": sha, "template": template, "s3_service": os.environ.get("GATE_S3_SERVICE", ""), "totals": totals, "results": results}, indent=2), encoding="utf-8")
+    md = [f"# DB-gated test run {stamp}", "", f"SHA `{sha}`, template `{template}`, container `{CONTAINER}`" + (f", S3 service `{os.environ['GATE_S3_SERVICE']}`" if os.environ.get("GATE_S3_SERVICE") else ""), "",
           "| file | flags | db name | status | summary / reason |", "|---|---|---|---|---|"]
     for r in results:
         why = r.get("summary") or r.get("note", "")

@@ -1,0 +1,30 @@
+{
+  "sha": "a68f3229fdedc9e7caed2dd3937d21b8dddb5ac5",
+  "template": "m62_tmpl",
+  "s3_service": "moto 5.2.7 server with IAM auth enforcement (INITIAL_NO_AUTH_ACTION_COUNT=3, SigV4 verified, 127.0.0.1:9011)",
+  "totals": {
+    "PASS": 1
+  },
+  "results": [
+    {
+      "file": "test_m51_s01_t010_storage.py",
+      "flags": [
+        "M51_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_830d07f3a818ae2892b8",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "5 passed, 1 warning in 78.94s (0:01:18)",
+      "counts": {
+        "passed": 5
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
