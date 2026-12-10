@@ -513,6 +513,7 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
     now = _dt.now(timezone.utc)
 
     async def quote_link():
+        from app.services import crm_document_service as docs_svc
         q = await ensure(db, M["Quotation"], {"quote_no": "M52-Q-0001"}, {"customer_id": fx["shops"][0].id, "quote_date": today})
         # offered for signature: SENT, with one POVU line and totals (a DRAFT without lines cannot be signed on /d)
         await ensure(db, M["QuotationLine"], {"quote_id": q.id, "line_no": 1}, {"description": "POVU lemon dish soap 750 ml", "qty": Decimal("12"),
@@ -527,7 +528,11 @@ async def seed_data_fixtures(db: AsyncSession, fx: dict, users: dict) -> tuple[d
         for loc in ("en", "sw", "tr"):   # one SENT quote + link per locale x viewport for --flows (a decided quote cannot be signed again)
             for vp in ("desktop", "mobile"):
                 qn = f"M52-Q-0001-{loc}-{vp[0]}"
-                qq = await ensure(db, M["Quotation"], {"quote_no": qn}, {"customer_id": fx["shops"][0].id, "quote_date": today})
+                for n in range(2, 100):   # a decided quote stays decided (audit): a re-seed offers the next unsigned one
+                    qq = await ensure(db, M["Quotation"], {"quote_no": qn}, {"customer_id": fx["shops"][0].id, "quote_date": today})
+                    if not await docs_svc.decision_for(db, qq.id):
+                        break
+                    qn = f"M52-Q-0001-{loc}-{vp[0]}-r{n}"
                 await ensure(db, M["QuotationLine"], {"quote_id": qq.id, "line_no": 1}, {"description": "POVU lemon dish soap 750 ml", "qty": Decimal("12"),
                                                                                           "unit_price": Decimal("280"), "line_total": Decimal("3360")})
                 qq.status, qq.total_amount, qq.tax_amount, qq.grand_total, qq.valid_until = q.status, q.total_amount, q.tax_amount, q.grand_total, q.valid_until
