@@ -111,6 +111,8 @@ async def setup(marker: str) -> str:
 
 
 def main() -> int:
+    if "m52_walk" not in os.environ.get("DATABASE_URL", ""):
+        sys.exit("refusing: DATABASE_URL is not the disposable m52_walk database")
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "setup":
         for attempt in range(4):   # the sim or the database can be busy while other walk runs share the stack

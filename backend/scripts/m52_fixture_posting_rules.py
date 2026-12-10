@@ -21,6 +21,8 @@ MANDATORY_KEY = "finance.posting_rules_mandatory"
 
 
 async def main(mode: str) -> int:
+    if "m52_walk" not in os.environ.get("DATABASE_URL", ""):
+        sys.exit("refusing: DATABASE_URL is not the disposable m52_walk database")
     if mode not in ("missing", "proposed"):
         print("usage: m52_fixture_posting_rules.py missing|proposed", file=sys.stderr)
         return 2

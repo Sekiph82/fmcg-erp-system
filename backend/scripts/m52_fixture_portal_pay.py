@@ -18,7 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 async def main(email: str) -> int:
-    conn = await asyncpg.connect(os.environ["DATABASE_URL"].replace("postgresql+asyncpg://", "postgresql://", 1))
+    if "m52_walk" not in os.environ.get("DATABASE_URL", ""):
+        sys.exit("refusing: DATABASE_URL is not the disposable m52_walk database")
+    conn =await asyncpg.connect(os.environ["DATABASE_URL"].replace("postgresql+asyncpg://", "postgresql://", 1))
     try:
         await conn.execute("update mpesa_transactions set status = 'FAILED' where status = 'PENDING' and so_id in (select id from sales_orders where order_no like 'M52-SO-%')")
         uid = await conn.fetchval("select id from portal_users where lower(email) = lower($1)", email)
