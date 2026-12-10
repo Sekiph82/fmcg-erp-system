@@ -1,0 +1,20 @@
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: pytest.ini
+plugins: asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+tests/test_m52_re21_local_whisper.py::test_local_engine_reports_available PASSED
+tests/test_m52_re21_local_whisper.py::test_local_transcription_runs_on_synthetic_audio PASSED
+tests/test_m52_re21_local_whisper.py::test_local_transcription_recognises_spoken_words transcript='hello this is the sales team calling about your order we will deliver twenty cartons of washing powder on monday morning please confirm the delivery address' wer=0.000
+PASSED
+tests/test_m52_re21_local_whisper.py::test_undecodable_audio_ends_as_a_clean_engine_failure PASSED
+tests/test_m52_re21_local_whisper.py::test_local_transcription_survives_telephone_band_noisy_audio telephone transcript='hello this is the sales team calling about your order we will deliver twenty cartons of washing powder on monday morning please confirm the delivery address'
+PASSED
+
+========================= 5 passed in 81.84s (0:01:21) =========================

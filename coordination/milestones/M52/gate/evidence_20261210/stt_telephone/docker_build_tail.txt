@@ -1,0 +1,40 @@
+#13 5.084 Requirement already satisfied: truststore>=0.10 in /usr/local/lib/python3.12/site-packages (from httpx2<3,>=2.0.0->huggingface-hub>=0.13->faster-whisper==1.1.1) (0.10.5)
+#13 5.091 Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/site-packages (from httpcore2==2.16.2->httpx2<3,>=2.0.0->huggingface-hub>=0.13->faster-whisper==1.1.1) (0.16.0)
+#13 5.128 Requirement already satisfied: humanfriendly>=9.1 in /usr/local/lib/python3.12/site-packages (from coloredlogs->onnxruntime<2,>=1.14->faster-whisper==1.1.1) (10.0)
+#13 5.142 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/site-packages (from sympy->onnxruntime<2,>=1.14->faster-whisper==1.1.1) (1.3.0)
+#13 5.182 Downloading faster_whisper-1.1.1-py3-none-any.whl (1.1 MB)
+#13 5.322    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 13.4 MB/s  0:00:00
+#13 5.356 Downloading av-13.1.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.4 MB)
+#13 8.027    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.4/34.4 MB 12.9 MB/s  0:00:02
+#13 8.063 Downloading ctranslate2-4.9.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (28.3 MB)
+#13 9.633    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.3/28.3 MB 18.1 MB/s  0:00:01
+#13 9.667 Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+#13 9.994    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 10.8 MB/s  0:00:00
+#13 10.03 Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+#13 10.10    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 14.7 MB/s  0:00:00
+#13 10.13 Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#13 10.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 17.1 MB/s  0:00:00
+#13 10.43 Downloading filelock-4.4.2-py3-none-any.whl (248 kB)
+#13 10.48 Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#13 11.03 Installing collected packages: hf-xet, fsspec, filelock, ctranslate2, av, huggingface-hub, tokenizers, faster-whisper
+#13 14.43 
+#13 14.44 Successfully installed av-13.1.0 ctranslate2-4.9.2 faster-whisper-1.1.1 filelock-4.4.2 fsspec-2026.9.0 hf-xet-1.8.2 huggingface-hub-2.6.0 tokenizers-0.23.3
+#13 14.44 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 DONE 16.3s
+
+#14 [ 9/10] COPY . .
+#14 DONE 6.0s
+
+#15 [10/10] RUN useradd --create-home --uid 10001 erp     && mkdir -p /var/lib/fmcg-erp/documents /var/lib/fmcg-erp/media    && chown -R erp:erp /var/lib/fmcg-erp /app
+#15 DONE 37.9s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 23.5s done
+#16 exporting manifest sha256:6b7d0dd55d5c4639f8979f5a3ef25fd88ccaa4aaa87f98e9adc85cc885376eb5 0.0s done
+#16 exporting config sha256:71782504f4ee4a94182d30257c87c6339d81996f80943bc86990a83154ce9371 0.0s done
+#16 exporting attestation manifest sha256:125d78e579d5a4c7b75cd0b2a50b74113b9cc3162bbfbc9e816ca949177d390b 0.0s done
+#16 exporting manifest list sha256:61bff8c90b210c69e169adbef50ad16a96faafc717620144cce9416e06be773a 0.0s done
+#16 naming to docker.io/library/m52-stt-test:latest
+#16 naming to docker.io/library/m52-stt-test:latest done
+#16 unpacking to docker.io/library/m52-stt-test:latest
