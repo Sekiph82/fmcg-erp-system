@@ -14,6 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 async def main(marker: str) -> None:
+    import os
+    url = os.environ.get("DATABASE_URL", "")
+    if "m52_walk" not in url:
+        sys.exit("refusing: DATABASE_URL is not the disposable m52_walk database")
+    if url.startswith("postgresql://"):
+        os.environ["DATABASE_URL"] = url.replace("postgresql://", "postgresql+asyncpg://", 1)
     from sqlalchemy import select, text
 
     from app.db.session import AsyncSessionLocal

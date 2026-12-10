@@ -380,7 +380,11 @@ class Run {
       case "clickRow": {   // click button b inside the row that holds the marker a
         const rx = new RegExp(esc(this.x(a)), "i");
         const row = p.locator("tr, li, [role=row], article, div").filter({ hasText: rx }).filter({ has: p.locator("button, a") }).last();
-        const el = await this.firstVisible(row.locator("button, a").filter({ hasText: this.rx(b) }), { enabled: true });
+        let el = null;   // the list may still be refetching after the write that created the row: retry for up to 10 s
+        for (let t = 0; t < 20 && !el; t++) {
+          el = await this.firstVisible(row.locator("button, a").filter({ hasText: this.rx(b) }), { enabled: true });
+          if (!el) await p.waitForTimeout(500);
+        }
         if (!el) throw new Error(`no "${b}" control in the row "${this.x(a)}"`);
         await this.doClick(el, `${b} @ ${this.x(a)}`, c || {}); return;
       }

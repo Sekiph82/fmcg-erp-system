@@ -85,7 +85,7 @@ function PayrollRunDetail({ id }: { id: string }) {
         ))}
       </div>
 
-      <div className="border rounded-lg bg-white overflow-x-auto">
+      <div className="border rounded-lg bg-white overflow-x-auto" tabIndex={0} role="region" aria-label={tx("Payroll lines")}>
         <table className="min-w-full text-sm">
           <thead className="bg-gray-50 text-xs text-gray-500">
             <tr>

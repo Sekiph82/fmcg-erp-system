@@ -9,6 +9,7 @@ import { tx } from "@/lib/i18n/core";
 //     and focus returns to the opener when it goes away;
 //  2. a form control without an accessible name takes it from its placeholder, the label/heading right before it, or its table column;
 //  3. a symbol-only button (x, check, arrows) gets a name; a `cursor-pointer` element with no interactive child becomes a keyboard button.
+//  4. a scroll box whose content overflows and holds nothing focusable becomes a tab stop, so the keyboard can scroll it (axe scrollable-region-focusable).
 // Names come from text already on screen (already localized), so nothing here is translated except the generic fallbacks.
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 const CLOSE = /^(close|dismiss|×|✕|✖|x)$/i;
@@ -50,6 +51,13 @@ function nameFor(c: HTMLElement): string {
 
 const BUDGET = 150;   // controls inspected per slice; the rest waits for the next frame
 
+const SCROLLER = ".overflow-auto,.overflow-x-auto,.overflow-y-auto,.overflow-scroll,.overflow-x-scroll,.overflow-y-scroll";
+
+function focusScroller(el: HTMLElement) {
+  if (el.hasAttribute("tabindex") || el.querySelector(FOCUSABLE)) return;
+  if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) el.tabIndex = 0;
+}
+
 /** Repair one added subtree (the element itself and its descendants). Returns how many nodes it looked at. */
 function repair(root: Element): number {
   let n = 0;
@@ -73,6 +81,9 @@ function repair(root: Element): number {
     el.setAttribute("role", "button");
     el.tabIndex = 0;
   });
+  all(SCROLLER).forEach((el) => { n++; focusScroller(el); });
+  const outer = root.parentElement?.closest<HTMLElement>(SCROLLER);   // rows loaded into an existing scroll box
+  if (outer) focusScroller(outer);
   return n;
 }
 

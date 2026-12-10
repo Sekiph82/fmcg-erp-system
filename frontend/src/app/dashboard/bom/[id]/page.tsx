@@ -252,7 +252,7 @@ export default function BOMDetailPage() {
                 <button onClick={doScale} disabled={!scalingQty} className="px-3 py-1.5 text-xs bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-40">{tx("Scale")}</button>
               </div>
               {scalingResult && (
-                <div className="mt-3 overflow-x-auto">
+                <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label={tx("Scaled BOM lines")}>
                   <p className="text-xs text-gray-400 mb-1">{tx("Scale factor: ×")}{scalingResult.scale_factor?.toFixed(3)}</p>
                   <table className="w-full text-xs">
                     <thead><tr className="text-gray-400">{["#", tx("Item"), tx("Original"), tx("Scaled"), tx("Adjusted"), "UOM"].map((h) => <th key={h} className="text-left pb-1 pr-2">{h}</th>)}</tr></thead>
@@ -285,7 +285,7 @@ export default function BOMDetailPage() {
               <button onClick={() => { setLineForm(emptyLine); setShowAddLine(true); }} className="px-3 py-1.5 text-xs bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">{tx("+ Add Line")}</button>
             </PermissionGuard>}
           </div>
-          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto">
+          <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-x-auto" tabIndex={0} role="region" aria-label={tx("BOM lines")}>
             <table className="w-full text-xs">
               <thead className="bg-gray-50">
                 <tr>

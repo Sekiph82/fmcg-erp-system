@@ -1,7 +1,415 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-10T06:26:42.572Z",
+ "updated": "2026-12-10T09:42:13.636Z",
  "cells": {
+  "VO-ER@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_admin/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 0e6e42f1-0527-43df-b61b-18fb0c6447c3",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 450b367f-c32f-4a28-a5a9-a084721e5a34",
+    "3. API GET /api/v1/esign/providers/envelopes row id=450b367f-c32f-4a28-a5a9-a084721e5a34: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-bajrl7y\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-bajrl7y\"",
+    "9. last response has 450b367f-c32f-4a28-a5a9-a084721e5a34",
+    "10. API GET /api/v1/esign/providers/envelopes row id=450b367f-c32f-4a28-a5a9-a084721e5a34: status=COMPLETED"
+   ]
+  },
+  "VO-EC@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_admin/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q fb43f09a-2eec-4bab-b664-f58a82da2c22",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 7b4dba4b-f95e-4012-af6a-4d0bfe0a83c0",
+    "3. API GET /api/v1/esign/providers/envelopes row id=7b4dba4b-f95e-4012-af6a-4d0bfe0a83c0: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-bb1nrrz\" = M52 bb1nrrz POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-bb1nrrz\"",
+    "8. last response has 7b4dba4b-f95e-4012-af6a-4d0bfe0a83c0",
+    "9. API GET /api/v1/esign/providers/envelopes row id=7b4dba4b-f95e-4012-af6a-4d0bfe0a83c0: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_admin/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 08fc72de-3715-48b4-9653-4ecca5166f17",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 crb402n POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=08fc72de-3715-48b4-9653-4ecca5166f17: status=APPROVED"
+   ]
+  },
+  "VO-ER@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_admin/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q a9207d8c-6d92-44cd-9d43-bd6d005ac148",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id ce99f316-b6c5-4745-af5a-638d4ffbce27",
+    "3. API GET /api/v1/esign/providers/envelopes row id=ce99f316-b6c5-4745-af5a-638d4ffbce27: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-bas353a\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-bas353a\"",
+    "9. last response has ce99f316-b6c5-4745-af5a-638d4ffbce27",
+    "10. API GET /api/v1/esign/providers/envelopes row id=ce99f316-b6c5-4745-af5a-638d4ffbce27: status=COMPLETED"
+   ]
+  },
+  "VO-EC@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_admin/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 2bbcb116-a624-44e8-b242-32700921d995",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 844d5468-9a16-4b68-9518-339843de962c",
+    "3. API GET /api/v1/esign/providers/envelopes row id=844d5468-9a16-4b68-9518-339843de962c: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-bb9mgkg\" = M52 bb9mgkg POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-bb9mgkg\"",
+    "8. last response has 844d5468-9a16-4b68-9518-339843de962c",
+    "9. API GET /api/v1/esign/providers/envelopes row id=844d5468-9a16-4b68-9518-339843de962c: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_admin/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 60429c64-e32c-4231-a693-7a4b1a6cfab6",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cro39y1 POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=60429c64-e32c-4231-a693-7a4b1a6cfab6: status=APPROVED"
+   ]
+  },
+  "VO-ER@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_admin/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q b5002f73-e9b6-4ada-9292-978a402cb4eb",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id c73da1b5-d214-4c10-91b4-b6ba21f4e1cf",
+    "3. API GET /api/v1/esign/providers/envelopes row id=c73da1b5-d214-4c10-91b4-b6ba21f4e1cf: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-bcpjh4j\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-bcpjh4j\"",
+    "9. last response has c73da1b5-d214-4c10-91b4-b6ba21f4e1cf",
+    "10. API GET /api/v1/esign/providers/envelopes row id=c73da1b5-d214-4c10-91b4-b6ba21f4e1cf: status=COMPLETED"
+   ]
+  },
+  "VO-EC@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_admin/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q bfa227d7-7cd0-4511-b811-b9623e93791e",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 6350b67d-1328-499d-b5f6-334ad9589044",
+    "3. API GET /api/v1/esign/providers/envelopes row id=6350b67d-1328-499d-b5f6-334ad9589044: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-bd8fjqi\" = M52 bd8fjqi POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-bd8fjqi\"",
+    "8. last response has 6350b67d-1328-499d-b5f6-334ad9589044",
+    "9. API GET /api/v1/esign/providers/envelopes row id=6350b67d-1328-499d-b5f6-334ad9589044: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_admin/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id ea53957d-35e7-47bb-b6d0-a51fbc07c288",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cs19nv0 POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=ea53957d-35e7-47bb-b6d0-a51fbc07c288: status=APPROVED"
+   ]
+  },
+  "VO-ER@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_admin/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 0ee51e49-8a72-4207-85d7-99b16963a9ff",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id d636d627-26bf-459e-8018-24b6dca9c299",
+    "3. API GET /api/v1/esign/providers/envelopes row id=d636d627-26bf-459e-8018-24b6dca9c299: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-bcwwky2\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-bcwwky2\"",
+    "9. last response has d636d627-26bf-459e-8018-24b6dca9c299",
+    "10. API GET /api/v1/esign/providers/envelopes row id=d636d627-26bf-459e-8018-24b6dca9c299: status=COMPLETED"
+   ]
+  },
+  "VO-EC@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_admin/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 4bb8a13e-de4d-4edd-b43d-253ce4fc54f4",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 04f5fe06-9e9a-4b9a-85d8-944863b9cdaf",
+    "3. API GET /api/v1/esign/providers/envelopes row id=04f5fe06-9e9a-4b9a-85d8-944863b9cdaf: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-bdfrikq\" = M52 bdfrikq POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-bdfrikq\"",
+    "8. last response has 04f5fe06-9e9a-4b9a-85d8-944863b9cdaf",
+    "9. API GET /api/v1/esign/providers/envelopes row id=04f5fe06-9e9a-4b9a-85d8-944863b9cdaf: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_admin/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 52fe2b10-84be-4332-9603-c42ebb537d95",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 csdrjh9 POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=52fe2b10-84be-4332-9603-c42ebb537d95: status=APPROVED"
+   ]
+  },
+  "VO-ER@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_admin/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 6a542f77-df87-45d1-8dfa-97cbea74927c",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id cf01d8cf-b2a8-4d03-b212-43a96330371a",
+    "3. API GET /api/v1/esign/providers/envelopes row id=cf01d8cf-b2a8-4d03-b212-43a96330371a: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-bf7a8ki\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-bf7a8ki\"",
+    "9. last response has cf01d8cf-b2a8-4d03-b212-43a96330371a",
+    "10. API GET /api/v1/esign/providers/envelopes row id=cf01d8cf-b2a8-4d03-b212-43a96330371a: status=COMPLETED"
+   ]
+  },
+  "VO-EC@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_admin/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 2ef96f68-2d39-42f2-b94b-48dd532938c3",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 969f8132-02ee-4414-8aed-a085dc40428f",
+    "3. API GET /api/v1/esign/providers/envelopes row id=969f8132-02ee-4414-8aed-a085dc40428f: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-bfzf73k\" = M52 bfzf73k POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-bfzf73k\"",
+    "8. last response has 969f8132-02ee-4414-8aed-a085dc40428f",
+    "9. API GET /api/v1/esign/providers/envelopes row id=969f8132-02ee-4414-8aed-a085dc40428f: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_admin/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 2bfab35d-9a2e-4ead-ad39-77e91cfd2a0c",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cspwpzs POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=2bfab35d-9a2e-4ead-ad39-77e91cfd2a0c: status=APPROVED"
+   ]
+  },
+  "VO-ER@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_admin/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 58ef2448-f206-4b8b-b0a9-f8455cd54bee",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id ccddbc5f-313d-464b-997b-99a4ecf81242",
+    "3. API GET /api/v1/esign/providers/envelopes row id=ccddbc5f-313d-464b-997b-99a4ecf81242: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-bfj2h7h\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-bfj2h7h\"",
+    "9. last response has ccddbc5f-313d-464b-997b-99a4ecf81242",
+    "10. API GET /api/v1/esign/providers/envelopes row id=ccddbc5f-313d-464b-997b-99a4ecf81242: status=COMPLETED"
+   ]
+  },
+  "VO-EC@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_admin/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 3506f171-0de3-4f7a-81e6-5118d0b88c5c",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id dc1fe214-c606-4f12-8569-98d8230750a8",
+    "3. API GET /api/v1/esign/providers/envelopes row id=dc1fe214-c606-4f12-8569-98d8230750a8: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-bgaruis\" = M52 bgaruis POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-bgaruis\"",
+    "8. last response has dc1fe214-c606-4f12-8569-98d8230750a8",
+    "9. API GET /api/v1/esign/providers/envelopes row id=dc1fe214-c606-4f12-8569-98d8230750a8: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_admin/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 45e0980f-e531-48b7-81c7-5f3939386fff",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 ct2hdmv POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=45e0980f-e531-48b7-81c7-5f3939386fff: status=APPROVED"
+   ]
+  },
   "DE-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -114,6 +522,300 @@
     "2. fill \"Source name\" = M52 3x62ko5 trade list",
     "3. fill \"Licence note\" = Synthetic POVU test list 3x62ko5, internal use",
     "4. fill \"CSV\" = company_name,city,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,,,,a3x62ko5@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,,,,b3x62ko5@povu-demo.example.com,+254711000002\n"
+   ]
+  },
+  "VO-ER@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_cto/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 1524aeb5-fe1d-402f-a299-6420c4c70377",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id fbc0a0b7-ade3-4a84-b52c-e719ad04f47a",
+    "3. API GET /api/v1/esign/providers/envelopes row id=fbc0a0b7-ade3-4a84-b52c-e719ad04f47a: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-b0tufep\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-b0tufep\"",
+    "9. last response has fbc0a0b7-ade3-4a84-b52c-e719ad04f47a",
+    "10. API GET /api/v1/esign/providers/envelopes row id=fbc0a0b7-ade3-4a84-b52c-e719ad04f47a: status=COMPLETED"
+   ]
+  },
+  "VO-EC@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_cto/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 367865da-12a9-4b8c-9433-b16e4d2b6eb5",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id dde4b2ce-0b0c-44bf-afe6-34c37474f4de",
+    "3. API GET /api/v1/esign/providers/envelopes row id=dde4b2ce-0b0c-44bf-afe6-34c37474f4de: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-ceimk5d\" = M52 ceimk5d POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-ceimk5d\"",
+    "8. last response has dde4b2ce-0b0c-44bf-afe6-34c37474f4de",
+    "9. API GET /api/v1/esign/providers/envelopes row id=dde4b2ce-0b0c-44bf-afe6-34c37474f4de: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-ER@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_cto/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q e2140006-09ff-4328-b132-49c09dcdb410",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id c8cdb9a9-fee7-4557-8a4e-d7c7e01a8fcc",
+    "3. API GET /api/v1/esign/providers/envelopes row id=c8cdb9a9-fee7-4557-8a4e-d7c7e01a8fcc: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-b15mwxb\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-b15mwxb\"",
+    "9. last response has c8cdb9a9-fee7-4557-8a4e-d7c7e01a8fcc",
+    "10. API GET /api/v1/esign/providers/envelopes row id=c8cdb9a9-fee7-4557-8a4e-d7c7e01a8fcc: status=COMPLETED"
+   ]
+  },
+  "VO-EC@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_cto/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q c51998c4-d8a2-4dae-b2a8-13f0a1c8482d",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 98f4f478-206f-4dfc-9263-96ae5ed0bbfd",
+    "3. API GET /api/v1/esign/providers/envelopes row id=98f4f478-206f-4dfc-9263-96ae5ed0bbfd: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-cf2mpcn\" = M52 cf2mpcn POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-cf2mpcn\"",
+    "8. last response has 98f4f478-206f-4dfc-9263-96ae5ed0bbfd",
+    "9. API GET /api/v1/esign/providers/envelopes row id=98f4f478-206f-4dfc-9263-96ae5ed0bbfd: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-ER@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_cto/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q acf9b952-c5b7-47ca-be8f-7f16af72e064",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 55e4900d-db71-4e7c-92d4-5331a8c11abb",
+    "3. API GET /api/v1/esign/providers/envelopes row id=55e4900d-db71-4e7c-92d4-5331a8c11abb: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-b2hbiml\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-b2hbiml\"",
+    "9. last response has 55e4900d-db71-4e7c-92d4-5331a8c11abb",
+    "10. API GET /api/v1/esign/providers/envelopes row id=55e4900d-db71-4e7c-92d4-5331a8c11abb: status=COMPLETED"
+   ]
+  },
+  "VO-EC@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_cto/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 5455b24a-5eac-4399-b3a7-61bb16ab6a1d",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 47555a6d-9228-4558-b773-394ad0ef4900",
+    "3. API GET /api/v1/esign/providers/envelopes row id=47555a6d-9228-4558-b773-394ad0ef4900: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-cfmre3z\" = M52 cfmre3z POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-cfmre3z\"",
+    "8. last response has 47555a6d-9228-4558-b773-394ad0ef4900",
+    "9. API GET /api/v1/esign/providers/envelopes row id=47555a6d-9228-4558-b773-394ad0ef4900: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-ER@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_cto/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 4f42df6a-886f-4bd0-81ed-bf5f34d81ffa",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id b9506999-c2bf-4341-b334-76f958d6692e",
+    "3. API GET /api/v1/esign/providers/envelopes row id=b9506999-c2bf-4341-b334-76f958d6692e: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-b30b0iq\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-b30b0iq\"",
+    "9. last response has b9506999-c2bf-4341-b334-76f958d6692e",
+    "10. API GET /api/v1/esign/providers/envelopes row id=b9506999-c2bf-4341-b334-76f958d6692e: status=COMPLETED"
+   ]
+  },
+  "VO-EC@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_cto/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 4eef5459-c318-460b-886e-df61ecb2f1ce",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 04cc537f-6f00-48b8-9c90-eaafce09ad64",
+    "3. API GET /api/v1/esign/providers/envelopes row id=04cc537f-6f00-48b8-9c90-eaafce09ad64: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-cg6mdgd\" = M52 cg6mdgd POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-cg6mdgd\"",
+    "8. last response has 04cc537f-6f00-48b8-9c90-eaafce09ad64",
+    "9. API GET /api/v1/esign/providers/envelopes row id=04cc537f-6f00-48b8-9c90-eaafce09ad64: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-ER@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_cto/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 0ecb81ae-c527-4243-8eb9-a46e42bdebb9",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id c0f210fd-b350-4bc4-bb39-679398f9275e",
+    "3. API GET /api/v1/esign/providers/envelopes row id=c0f210fd-b350-4bc4-bb39-679398f9275e: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-b432olp\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-b432olp\"",
+    "9. last response has c0f210fd-b350-4bc4-bb39-679398f9275e",
+    "10. API GET /api/v1/esign/providers/envelopes row id=c0f210fd-b350-4bc4-bb39-679398f9275e: status=COMPLETED"
+   ]
+  },
+  "VO-EC@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_cto/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 7da26673-90a4-45d2-8140-0d0ee7beab48",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id d2627e94-8b38-423d-82bd-4aa3b3131d73",
+    "3. API GET /api/v1/esign/providers/envelopes row id=d2627e94-8b38-423d-82bd-4aa3b3131d73: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-cgr60kc\" = M52 cgr60kc POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-cgr60kc\"",
+    "8. last response has d2627e94-8b38-423d-82bd-4aa3b3131d73",
+    "9. API GET /api/v1/esign/providers/envelopes row id=d2627e94-8b38-423d-82bd-4aa3b3131d73: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-ER@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_cto/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q f9c6673e-2666-4cd9-a118-bdb95a99a899",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 7dc69cc0-cdcb-434a-8a93-af13f1be415d",
+    "3. API GET /api/v1/esign/providers/envelopes row id=7dc69cc0-cdcb-434a-8a93-af13f1be415d: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-b4qrqjb\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-b4qrqjb\"",
+    "9. last response has 7dc69cc0-cdcb-434a-8a93-af13f1be415d",
+    "10. API GET /api/v1/esign/providers/envelopes row id=7dc69cc0-cdcb-434a-8a93-af13f1be415d: status=COMPLETED"
+   ]
+  },
+  "VO-EC@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_cto/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 0b64bab9-2052-414e-93d2-07b626d87cf1",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 01343956-045a-4ec3-bd73-d076085b9715",
+    "3. API GET /api/v1/esign/providers/envelopes row id=01343956-045a-4ec3-bd73-d076085b9715: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-chb0360\" = M52 chb0360 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-chb0360\"",
+    "8. last response has 01343956-045a-4ec3-bd73-d076085b9715",
+    "9. API GET /api/v1/esign/providers/envelopes row id=01343956-045a-4ec3-bd73-d076085b9715: status=VOIDED, provider_status=voided"
    ]
   },
   "DI-1|desktop.en": {
@@ -261,6 +963,74 @@
     "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
+  "VO-ER@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 22671fcf-636e-439e-94ca-7aabeb28f858",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 4fa6ed8c-8e8a-4955-9c3a-8d3e42622486",
+    "3. API GET /api/v1/esign/providers/envelopes row id=4fa6ed8c-8e8a-4955-9c3a-8d3e42622486: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-ai5zbh6\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-ai5zbh6\"",
+    "9. last response has 4fa6ed8c-8e8a-4955-9c3a-8d3e42622486",
+    "10. API GET /api/v1/esign/providers/envelopes row id=4fa6ed8c-8e8a-4955-9c3a-8d3e42622486: status=COMPLETED"
+   ]
+  },
+  "VO-EC@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q fea79035-02f2-46e9-9bf1-8a803db32968",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id b45805b2-ad32-4d02-acf7-7ab81a3afb7a",
+    "3. API GET /api/v1/esign/providers/envelopes row id=b45805b2-ad32-4d02-acf7-7ab81a3afb7a: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-cirowzk\" = M52 cirowzk POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-cirowzk\"",
+    "8. last response has b45805b2-ad32-4d02-acf7-7ab81a3afb7a",
+    "9. API GET /api/v1/esign/providers/envelopes row id=b45805b2-ad32-4d02-acf7-7ab81a3afb7a: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 4acef20e-9a73-4e6e-9c93-6f5e16c9134f",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cj3r5gv POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=4acef20e-9a73-4e6e-9c93-6f5e16c9134f: status=APPROVED"
+   ]
+  },
   "DI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -404,6 +1174,74 @@
     "14. see text \"26000\"",
     "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
     "16. simulator POST /seo/_control gsc_bulk_rows"
+   ]
+  },
+  "VO-ER@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 51f24001-e5f1-4c86-80ad-3906903daff9",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 1631ac1b-7183-4830-a672-3de37546b37f",
+    "3. API GET /api/v1/esign/providers/envelopes row id=1631ac1b-7183-4830-a672-3de37546b37f: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-aiy2n7c\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-aiy2n7c\"",
+    "9. last response has 1631ac1b-7183-4830-a672-3de37546b37f",
+    "10. API GET /api/v1/esign/providers/envelopes row id=1631ac1b-7183-4830-a672-3de37546b37f: status=COMPLETED"
+   ]
+  },
+  "VO-EC@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 39cde227-6554-4e59-849a-cf903d0f479e",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id de0cc50c-202c-43dd-939c-28e3ff585632",
+    "3. API GET /api/v1/esign/providers/envelopes row id=de0cc50c-202c-43dd-939c-28e3ff585632: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-ckcb1iy\" = M52 ckcb1iy POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-ckcb1iy\"",
+    "8. last response has de0cc50c-202c-43dd-939c-28e3ff585632",
+    "9. API GET /api/v1/esign/providers/envelopes row id=de0cc50c-202c-43dd-939c-28e3ff585632: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id d7b056e0-49df-4f8f-a920-d95e8368d56c",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 ckndkja POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=d7b056e0-49df-4f8f-a920-d95e8368d56c: status=APPROVED"
    ]
   },
   "DI-1|desktop.tr": {
@@ -551,6 +1389,74 @@
     "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
+  "VO-ER@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q e33e43cc-1716-4639-ae45-b3251710d95f",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 9a974229-6dee-44dc-80ac-411d7a5dbae2",
+    "3. API GET /api/v1/esign/providers/envelopes row id=9a974229-6dee-44dc-80ac-411d7a5dbae2: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-an438at\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-an438at\"",
+    "9. last response has 9a974229-6dee-44dc-80ac-411d7a5dbae2",
+    "10. API GET /api/v1/esign/providers/envelopes row id=9a974229-6dee-44dc-80ac-411d7a5dbae2: status=COMPLETED"
+   ]
+  },
+  "VO-EC@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 5cfe9a04-f22a-438f-a42e-79db01b306d3",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id da4cd087-23bc-4eb4-855e-ea32b4aaaba3",
+    "3. API GET /api/v1/esign/providers/envelopes row id=da4cd087-23bc-4eb4-855e-ea32b4aaaba3: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-clwi9ca\" = M52 clwi9ca POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-clwi9ca\"",
+    "8. last response has da4cd087-23bc-4eb4-855e-ea32b4aaaba3",
+    "9. API GET /api/v1/esign/providers/envelopes row id=da4cd087-23bc-4eb4-855e-ea32b4aaaba3: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 0706cb9d-9547-4a5f-bd77-3cd7e2ac254f",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cm8u1xb POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=0706cb9d-9547-4a5f-bd77-3cd7e2ac254f: status=APPROVED"
+   ]
+  },
   "DI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -694,6 +1600,74 @@
     "14. see text \"26000\"",
     "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
     "16. simulator POST /seo/_control gsc_bulk_rows"
+   ]
+  },
+  "VO-ER@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q ad78518b-ef33-4d5d-b8b9-128e0bee269f",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 8fd7e88d-dd6b-47c8-bbec-12b61df6d245",
+    "3. API GET /api/v1/esign/providers/envelopes row id=8fd7e88d-dd6b-47c8-bbec-12b61df6d245: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-angg46z\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-angg46z\"",
+    "9. last response has 8fd7e88d-dd6b-47c8-bbec-12b61df6d245",
+    "10. API GET /api/v1/esign/providers/envelopes row id=8fd7e88d-dd6b-47c8-bbec-12b61df6d245: status=COMPLETED"
+   ]
+  },
+  "VO-EC@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 3c8a4ed4-40db-4a76-b15d-160983cff726",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 8264f547-ec07-4fb5-a794-5c0b224e1999",
+    "3. API GET /api/v1/esign/providers/envelopes row id=8264f547-ec07-4fb5-a794-5c0b224e1999: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-cnfr1pf\" = M52 cnfr1pf POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-cnfr1pf\"",
+    "8. last response has 8264f547-ec07-4fb5-a794-5c0b224e1999",
+    "9. API GET /api/v1/esign/providers/envelopes row id=8264f547-ec07-4fb5-a794-5c0b224e1999: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 1d46b181-ec65-4c73-bc93-fe6553a5d9be",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cns5dxu POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=1d46b181-ec65-4c73-bc93-fe6553a5d9be: status=APPROVED"
    ]
   },
   "DI-1|mobile.sw": {
@@ -841,6 +1815,74 @@
     "16. simulator POST /seo/_control gsc_bulk_rows"
    ]
   },
+  "VO-ER@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 49b83df7-582e-4a90-b102-c27b40be30c2",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f27a7e5b-c6d2-433e-b697-13106b8756bc",
+    "3. API GET /api/v1/esign/providers/envelopes row id=f27a7e5b-c6d2-433e-b697-13106b8756bc: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-aryjh9u\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-aryjh9u\"",
+    "9. last response has f27a7e5b-c6d2-433e-b697-13106b8756bc",
+    "10. API GET /api/v1/esign/providers/envelopes row id=f27a7e5b-c6d2-433e-b697-13106b8756bc: status=COMPLETED"
+   ]
+  },
+  "VO-EC@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 3de6daea-13b1-4cda-b84f-c6badec0befb",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 894d500c-d4bd-4feb-ae8f-933e53f0f26c",
+    "3. API GET /api/v1/esign/providers/envelopes row id=894d500c-d4bd-4feb-ae8f-933e53f0f26c: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-coy2etu\" = M52 coy2etu POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-coy2etu\"",
+    "8. last response has 894d500c-d4bd-4feb-ae8f-933e53f0f26c",
+    "9. API GET /api/v1/esign/providers/envelopes row id=894d500c-d4bd-4feb-ae8f-933e53f0f26c: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 82272e64-b2b7-4c65-8221-eb70276e2a26",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cpa4sbs POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=82272e64-b2b7-4c65-8221-eb70276e2a26: status=APPROVED"
+   ]
+  },
   "DI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -984,6 +2026,74 @@
     "14. see text \"26000\"",
     "15. API GET /api/v1/seo-pro/gsc/snapshots -> 200 contains \"\"rows\":26000\"",
     "16. simulator POST /seo/_control gsc_bulk_rows"
+   ]
+  },
+  "VO-ER@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-ER_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 74b9db5f-9549-4239-80bc-7174c5b635c5",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id b7c980ca-a3d5-4364-981c-7d506fb92a1c",
+    "3. API GET /api/v1/esign/providers/envelopes row id=b7c980ca-a3d5-4364-981c-7d506fb92a1c: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. see text \"M52-Q-ES-asb5cz7\"",
+    "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
+    "8. click \"Refresh / reconcile @ M52-Q-ES-asb5cz7\"",
+    "9. last response has b7c980ca-a3d5-4364-981c-7d506fb92a1c",
+    "10. API GET /api/v1/esign/providers/envelopes row id=b7c980ca-a3d5-4364-981c-7d506fb92a1c: status=COMPLETED"
+   ]
+  },
+  "VO-EC@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
+   "url": "/dashboard/documents?tab=esign",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-EC_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 7e6bb446-8aa3-41cf-b603-aa30af797ac5",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id ab8602fc-d749-4eb9-b711-ded0543b4535",
+    "3. API GET /api/v1/esign/providers/envelopes row id=ab8602fc-d749-4eb9-b711-ded0543b4535: status=SENT",
+    "4. open /dashboard/documents?tab=esign",
+    "5. click \"DocuSign / Adobe Sign\"",
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-cqjdb46\" = M52 cqjdb46 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-cqjdb46\"",
+    "8. last response has ab8602fc-d749-4eb9-b711-ded0543b4535",
+    "9. API GET /api/v1/esign/providers/envelopes row id=ab8602fc-d749-4eb9-b711-ded0543b4535: status=VOIDED, provider_status=voided"
+   ]
+  },
+  "VO-DT@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Document template drafted by someone else approved on the templates page",
+   "url": "/dashboard/documents/templates",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-DT_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 7689cc88-1811-48fa-8112-95400821721b",
+    "2. open /dashboard/documents/templates",
+    "3. click \"Approve @ M52 cqvbfqz POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=7689cc88-1811-48fa-8112-95400821721b: status=APPROVED"
    ]
   }
  }

@@ -245,6 +245,7 @@ function MaterialsContent() {
           className="border rounded-lg px-3 py-2 text-sm w-56"
         />
         <select
+          aria-label={tx("Filter by material type")}
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as MaterialType | "")}
           className="border rounded-lg px-3 py-2 text-sm"

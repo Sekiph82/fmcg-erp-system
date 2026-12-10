@@ -108,12 +108,12 @@ export default function ReceiptScanPage() {
         <p className="text-slate-500 text-sm mt-0.5">{tx("Only values printed on the picture are filled in. Nothing is posted until a person checks them.")}</p>
       </div>
       <div className="glow-card p-5 flex flex-wrap items-center gap-3">
-        <select value={kind} onChange={(e) => setKind(e.target.value as OcrScan["doc_kind"])}
+        <select aria-label={tx("Document type")} value={kind} onChange={(e) => setKind(e.target.value as OcrScan["doc_kind"])}
           className="rounded bg-slate-900 border border-slate-700 px-2 py-1 text-sm">
           <option value="RECEIPT">{tx("Receipt")}</option>
           <option value="SUPPLIER_INVOICE">{tx("Supplier invoice")}</option>
         </select>
-        <input type="file" accept="image/jpeg,image/png" capture="environment" disabled={busy}
+        <input type="file" aria-label={tx("Receipt or invoice picture")} accept="image/jpeg,image/png" capture="environment" disabled={busy}
           onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ""; }} className="text-sm" />
         {busy && <span className="text-sm text-slate-400">{tx("Reading the picture…")}</span>}
         {msg && <span className="text-sm text-red-400">{msg}</span>}

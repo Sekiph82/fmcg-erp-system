@@ -144,7 +144,7 @@ function PayrollReportsContent() {
             <span className="text-xs text-gray-400">{tx("Export restricted")}</span>
           )}
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={tx("Statutory report lines")}>
           <table className="w-full text-sm">
             <thead className="bg-gray-50 text-gray-600 uppercase text-xs">
               <tr>

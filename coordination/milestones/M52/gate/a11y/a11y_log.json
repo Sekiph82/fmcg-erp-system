@@ -1,6 +1,6 @@
 {
  "category": "4.17 Logistics / field",
- "updated": "2026-12-10T06:26:42.574Z",
+ "updated": "2026-12-10T09:42:13.641Z",
  "cells": {
   "LG-1c|desktop.en": {
    "status": "PASS",
@@ -342,6 +342,150 @@
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Ziyaret edildi, sipariş yok"
+   ]
+  },
+  "VS-SALE@field_van_seller|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "url": "/dashboard/van-sales/pos",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-SALE_field_van_seller/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\""
+   ]
+  },
+  "VS-SALE@field_van_seller|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "url": "/dashboard/van-sales/pos",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-SALE_field_van_seller/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\""
+   ]
+  },
+  "VS-SALE@field_van_seller|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "url": "/dashboard/van-sales/pos",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-SALE_field_van_seller/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\""
+   ]
+  },
+  "VS-SALE@field_van_seller|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "url": "/dashboard/van-sales/pos",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-SALE_field_van_seller/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\""
+   ]
+  },
+  "VS-SALE@field_van_seller|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "url": "/dashboard/van-sales/pos",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-SALE_field_van_seller/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\""
+   ]
+  },
+  "VS-SALE@field_van_seller|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_van_seller",
+   "flow": "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van",
+   "url": "/dashboard/van-sales/pos",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-SALE_field_van_seller/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/van-sales/pos",
+    "2. select \"Van\" = M52-VAN-field_van_seller — KDD 052V",
+    "3. pick \"Customer\" = Cash customer (street sales)\nCASH-STREET",
+    "4. click \"+ Add Item\"",
+    "5. pick \"Product\" = POVU lemon dish soap 750 ml\nM52-DS-750",
+    "6. fill \"Qty\" = 2",
+    "7. fill \"Unit Price\" = 250",
+    "8. fill \"Tax %\" = 16",
+    "9. see text \"580.00\""
    ]
   },
   "LG-2|desktop.en": {

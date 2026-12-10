@@ -83,7 +83,8 @@ export default function CRMQuotasPage() {
             <div key={q.id} className="border rounded-lg p-3 bg-white text-sm space-y-1">
               <div className="flex justify-between gap-2"><span className="font-medium">{q.scope_label || q.scope_ref}</span>
                 <span className="text-xs text-gray-500">{q.scope_type} · {q.period_start} → {q.period_end}</span></div>
-              <div className="h-2 bg-gray-100 rounded relative overflow-hidden" aria-label={tx("Attainment")}>
+              <div className="h-2 bg-gray-100 rounded relative overflow-hidden" role="progressbar" aria-label={tx("Attainment")}
+                   aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.min(100, Math.max(0, (a.actual / (a.target || 1)) * 100)))}>
                 <div className="absolute h-2 bg-indigo-200" style={{ width: bar(a.projected) }} />
                 <div className="absolute h-2 bg-indigo-600" style={{ width: bar(a.actual) }} />
               </div>

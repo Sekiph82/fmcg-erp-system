@@ -1,7 +1,349 @@
 {
  "category": "4.3 Sales automation",
- "updated": "2026-12-10T06:26:42.577Z",
+ "updated": "2026-12-10T09:42:13.640Z",
  "cells": {
+  "SA-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 avjjxn4 Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi avjjxn4",
+    "5. fill \"Email\" = seq-avjjxn4@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 avnahv3"
+   ]
+  },
+  "SA-3@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 avptg6w round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 avptnz6 Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi avptnz6",
+    "5. fill \"Email\" = seq-avptnz6@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 avu3u74"
+   ]
+  },
+  "SA-3@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 avwmsec round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 axqn2r7 Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi axqn2r7",
+    "5. fill \"Email\" = seq-axqn2r7@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 axv94dc"
+   ]
+  },
+  "SA-3@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 axxs8ju round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 axptv2e Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi axptv2e",
+    "5. fill \"Email\" = seq-axptv2e@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 axtjom0"
+   ]
+  },
+  "SA-3@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 axw39rt round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 azs5zvm Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi azs5zvm",
+    "5. fill \"Email\" = seq-azs5zvm@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 azw0dsp"
+   ]
+  },
+  "SA-3@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 azz5pwb round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
+  "SA-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sequence created, record enrolled, reply stops it",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-1_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 azw6qot Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi azw6qot",
+    "5. fill \"Email\" = seq-azw6qot@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SA-2@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Workflow created, validated, published",
+   "url": "/dashboard/crm/workflows",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-2_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/workflows",
+    "2. fill \"New workflow name\" = M52 b00gbla"
+   ]
+  },
+  "SA-3@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Round-robin routing rule added",
+   "url": "/dashboard/crm/routing",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SA-3_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/routing",
+    "2. fill \"Rule name\" = M52 b02uu2p round robin",
+    "3. type \"M52\" in \"Add a person\"",
+    "4. pick the first suggestion"
+   ]
+  },
   "SA-1|desktop.en": {
    "status": "PASS",
    "reason": "",

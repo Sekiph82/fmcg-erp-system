@@ -1,0 +1,14 @@
+{"a11y":"MK-1s@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-2@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-1s@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-2@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-1s@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-2@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-1s@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-2@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-1s@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-2@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-1s@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"MK-2@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1260}
+exit 0

@@ -1,0 +1,1176 @@
+{"a11y":"CRM-5t|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-2w|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5t|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-2w|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-4b@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-4b@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-6|desktop.en","status":"FAIL","axe":2,"contrast":0}
+{"a11y":"AI-6|desktop.sw","status":"FAIL","axe":2,"contrast":0}
+{"a11y":"VO-PD@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SU@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SU@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MA@owner|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-RD@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@owner|desktop.en","status":"FAIL","axe":1,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-SUBP@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@owner|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-PRA@owner|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BS@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@owner|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRV@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRA@owner|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-ER@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@owner|desktop.en","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-IR@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-II@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@owner|desktop.sw","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-IT@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IR@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-II@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5t|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-2w|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IT@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5t|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-4b@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-2w|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-6|desktop.tr","status":"FAIL","axe":2,"contrast":0}
+{"a11y":"VO-PD@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-4b@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-6|mobile.en","status":"FAIL","axe":2,"contrast":0}
+{"a11y":"VO-SU@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MV@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SU@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-NPD@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@owner|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BX@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-IN@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@owner|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-BS@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@owner|mobile.en","status":"FAIL","axe":1,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-IL@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRA@owner|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@owner|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRP@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRA@owner|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRP@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@owner|desktop.tr","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-EC@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IR@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@owner|mobile.en","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-II@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IR@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IT@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-II@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IT@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5t|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-2w|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5t|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-2w|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-4b@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-6|mobile.sw","status":"FAIL","axe":2,"contrast":0}
+{"a11y":"AI-4b@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-6|mobile.tr","status":"FAIL","axe":2,"contrast":0}
+{"a11y":"VO-MV@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SU@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-SU@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-RA@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@owner|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-NPD@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@owner|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@owner|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BX@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-IN@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@owner|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-BS@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@owner|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-IL@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@owner|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-IL@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRA@owner|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@owner|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRP@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRA@owner|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRV@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@owner|mobile.sw","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-EC@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IR@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-II@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@owner|mobile.tr","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-IR@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IT@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-II@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-SALE@field_van_seller|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IT@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-SALE@field_van_seller|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-SALE@field_van_seller|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-SALE@field_van_seller|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-SALE@field_van_seller|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-SALE@field_van_seller|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6n|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6n|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-SC@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-IL@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-1@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2a@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-1@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2b@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-3@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2a@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2b@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-1@cmo|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"CRM-3@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-1@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-2@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-1@cmo|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"SA-3@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-1@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-1@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-2@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-1@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-3@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"BL-1@cmo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-1@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-1@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"BL-1@cmo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6n|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6n|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-SA@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-BS@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-1@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-1@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2a@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2a@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2b@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2b@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-3@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-3@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-1@cmo|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"SM-1@cmo|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"SA-1@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-1@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-2@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-2@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-3@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-3@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-1@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-1@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-1@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-1@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"BL-1@cmo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"BL-1@cmo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6n|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6n|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-SC@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SA@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+Traceback (most recent call last):
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 38, in <module>
+    asyncio.run(main(sys.argv[1]))
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\scripts\m52_fixture_trade_spend.py", line 19, in main
+    from app.db.session import AsyncSessionLocal
+  File "C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\db\session.py", line 20, in <module>
+    engine = create_async_engine(settings.DATABASE_URL, **_engine_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 128, in create_async_engine
+    sync_engine = _create_engine(url, **kw)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<sqlalchemy generated warned() wrapper for sqlalchemy.engine.create.create_engine>", line 2, in create_engine
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\util\deprecations.py", line 281, in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\engine\create.py", line 602, in create_engine
+    dbapi = dbapi_meth(**dbapi_args)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\dialects\postgresql\psycopg.py", line 772, in import_dbapi
+    import psycopg
+ModuleNotFoundError: No module named 'psycopg'
+{"a11y":"VO-IL@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BS@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-1@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-1@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2a@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2b@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2a@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-3@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-2b@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-5@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-3@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-1@cmo|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"CRM-5@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-1@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-1@cmo|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"SA-2@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-1@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-3@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-2@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-1@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SA-3@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-1@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-1@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"BL-1@cmo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-1@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"BL-1@cmo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-1@cto|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-1@cto|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-2@cto|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-5b@cto|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-2@cto|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-5b@cto|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@cto|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@cto|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-2@cto|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@cto|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-2@cto|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-1@cto|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-2@cto|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-1@cto|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-5b@cto|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-2@cto|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@cto|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-5b@cto|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@cto|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-2@cto|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@cto|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-2@cto|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-1@cto|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-2@cto|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-1@cto|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@cto|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AB-2@cto|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"AI-5b@cto|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@cto|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-2@cto|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@cto|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6r|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@cto|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6r|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-2@cto|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6r|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6r|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6r|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CRM-6r|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@coo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@coo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@coo|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@coo|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PD@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@coo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@coo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@coo|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@coo|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PD@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PD@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@coo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@coo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@coo|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@coo|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MV@warehouse_operator|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@warehouse_operator|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@warehouse_operator|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@warehouse_operator|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@warehouse_operator|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MV@warehouse_operator|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@admin|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@admin|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-ER@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@admin|desktop.en","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-DT@admin|desktop.sw","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-RI@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@admin|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@admin|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@admin|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BX@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@admin|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@admin|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-ER@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@admin|desktop.tr","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-RI@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@admin|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@admin|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RD@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BL@admin|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BL@admin|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BX@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BAI@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@admin|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@admin|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-ER@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-ER@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-EC@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-DT@admin|mobile.sw","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-DT@admin|mobile.tr","status":"FAIL","axe":3,"contrast":0}
+{"a11y":"VO-RI@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RI@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@admin|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BA@admin|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@quality_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@quality_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@quality_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@quality_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@quality_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@quality_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@quality_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@quality_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@quality_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@quality_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@quality_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@quality_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@quality_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@quality_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@quality_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@quality_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@quality_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@quality_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@quality_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@quality_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@quality_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@quality_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@quality_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@quality_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@production_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@production_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@production_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@production_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@production_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@production_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@production_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@production_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@production_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@production_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@production_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@production_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@production_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@production_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@production_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@production_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RA@production_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@production_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-NPD@production_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@production_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@production_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@production_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-RO@production_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@production_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBP@production_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@ceo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@ceo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@ceo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@ceo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@ceo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@ceo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@ceo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@ceo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@ceo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@ceo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@ceo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@ceo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@ceo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@ceo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@ceo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@ceo|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BX@ceo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@ceo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@ceo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@ceo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@ceo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SUBQ@ceo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@ceo|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRV@ceo|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-BX@read_only_auditor|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@read_only_auditor|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@read_only_auditor|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@read_only_auditor|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@read_only_auditor|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-BX@read_only_auditor|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@finance_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@finance_manager|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@finance_manager|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@finance_manager|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRP@finance_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@finance_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@finance_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@finance_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@finance_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@finance_manager|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@finance_manager|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@finance_manager|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRP@finance_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@finance_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@finance_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@finance_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@finance_manager|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@finance_manager|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@finance_manager|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@finance_manager|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@finance_manager|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRP@finance_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@finance_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@finance_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@finance_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@hr_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@hr_manager|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@hr_manager|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@hr_manager|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@hr_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@hr_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@hr_manager|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@hr_manager|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@hr_manager|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@hr_manager|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@hr_manager|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@hr_manager|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@hr_manager|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@hr_manager|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRA@hr_manager|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@payroll_officer|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@payroll_officer|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@payroll_officer|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRC@payroll_officer|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@payroll_officer|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRC@payroll_officer|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-IN@field_marketing_agent|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@field_marketing_agent|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@field_marketing_agent|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@field_marketing_agent|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@field_marketing_agent|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sso_user|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sso_user|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sso_user|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sso_user|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sso_user|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sso_user|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@crm_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-1@crm_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@crm_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-1@crm_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@crm_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-1@crm_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@crm_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-1@crm_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@crm_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-1@crm_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@crm_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SV-1@crm_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@regional_sales_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@regional_sales_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@regional_sales_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@regional_sales_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sales_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sales_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-2@sales_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-2@sales_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2@sales_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2@sales_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-3@sales_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-3@sales_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sales_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sales_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-2@sales_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-2@sales_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2@sales_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2@sales_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-3@sales_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-3@sales_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sales_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IN@sales_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-2@sales_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"SM-2@sales_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-1@sales_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2@sales_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-2@sales_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-3@sales_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"COM-3@sales_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@production_supervisor|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@production_supervisor|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@production_supervisor|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@production_supervisor|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@production_supervisor|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-WL@production_supervisor|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@brand_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@brand_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@brand_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@brand_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@brand_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@brand_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@brand_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@brand_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@brand_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@brand_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@brand_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@brand_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@digital_marketing_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@digital_marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@digital_marketing_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@digital_marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-2@digital_marketing_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-2@digital_marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2@digital_marketing_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2@digital_marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-1@digital_marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-2@digital_marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@digital_marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@digital_marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-2@digital_marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2@digital_marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-2@digital_marketing_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-1@digital_marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@digital_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-2@digital_marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@digital_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@digital_marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-2@digital_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@digital_marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2@digital_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-2@digital_marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-1@digital_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2@digital_marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-2@digital_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@digital_marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-1@digital_marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-2@digital_marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-IL@digital_marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@marketing_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"CMS-2@digital_marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VS-2@digital_marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-1@digital_marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"WA-2@digital_marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@trade_marketing_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@trade_marketing_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@trade_marketing_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@trade_marketing_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@trade_marketing_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-SC@trade_marketing_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MP@factory_manager|desktop.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@factory_manager|desktop.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@factory_manager|desktop.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@factory_manager|mobile.en","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@factory_manager|mobile.sw","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-MP@factory_manager|mobile.tr","status":"FAIL","axe":1,"contrast":0}
+{"a11y":"VO-PRP@cfo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@cfo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@cfo|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@cfo|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@cfo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@cfo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@cfo|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@cfo|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@cfo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRP@cfo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@cfo|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PRV@cfo|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":1114,"FAIL":146}
+exit 0

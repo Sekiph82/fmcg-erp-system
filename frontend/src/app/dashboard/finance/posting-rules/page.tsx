@@ -62,7 +62,7 @@ export default function PostingRulesPage() {
         )}
       </div>
       {typeof err?.response?.data?.detail === "string" && <p className="text-sm text-red-600">{err.response.data.detail}</p>}
-      <div className="border rounded-lg bg-white overflow-x-auto">
+      <div className="border rounded-lg bg-white overflow-x-auto" tabIndex={0} role="region" aria-label={tx("Posting rules")}>
         <table className="min-w-full text-sm">
           <thead className="bg-gray-50 text-xs text-gray-500"><tr>
             <th className="px-3 py-2 text-left">{tx("Event")}</th><th className="px-3 py-2 text-left">{tx("Status")}</th>

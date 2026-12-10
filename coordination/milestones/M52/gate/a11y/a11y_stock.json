@@ -1,7 +1,241 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-12-10T06:26:42.596Z",
+ "updated": "2026-12-10T09:42:13.641Z",
  "cells": {
+  "VO-PD@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_coo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 20ac439c-0f64-486e-964a-1e86cfbe9855",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = b5s320r",
+    "4. click \"Delete\" in the row \"b5s320r\""
+   ]
+  },
+  "VO-MV@coo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_coo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 46054dc5-cde2-4fdd-b780-00317c61eb83",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-b5yakdt\""
+   ]
+  },
+  "VO-PD@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_coo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id feb7dd6a-59fb-446b-a1b8-5a405d51fe7a",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = b5uicw0",
+    "4. click \"Delete\" in the row \"b5uicw0\""
+   ]
+  },
+  "VO-MV@coo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_coo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id d2ead2b8-c093-4fac-befe-c35d02c096ae",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-b60arlo\""
+   ]
+  },
+  "VO-PD@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_coo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id bdd29ecc-4a7e-4b64-9d44-855fce692b09",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = b6xcxek",
+    "4. click \"Delete\" in the row \"b6xcxek\""
+   ]
+  },
+  "VO-MV@coo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_coo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id ab39b1ba-2439-4af5-a883-c2b70d1a5cf7",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-b73hxj2\""
+   ]
+  },
+  "VO-PD@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_coo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id a17273e7-e17a-4076-bbd3-fba59bfce357",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = b6zrj8p",
+    "4. click \"Delete\" in the row \"b6zrj8p\""
+   ]
+  },
+  "VO-MV@coo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_coo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 8a224f04-baf1-4231-95ba-e0ab6c47e7ab",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-b756vxw\""
+   ]
+  },
+  "VO-PD@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_coo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 3c5913be-b9ba-4187-801a-d6a1ba2ce608",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = b82lwth",
+    "4. click \"Delete\" in the row \"b82lwth\""
+   ]
+  },
+  "VO-MV@coo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_coo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id fd5f0a51-5f31-4500-a76d-95f7a9b73629",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-b88js2q\""
+   ]
+  },
+  "VO-PD@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_coo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id aea0a240-2184-4995-b206-e04351febe12",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = b8512rx",
+    "4. click \"Delete\" in the row \"b8512rx\""
+   ]
+  },
+  "VO-MV@coo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "coo",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_coo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2f9c3a9d-ed36-41c2-b4ad-e6767df13e98",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-b8aewq4\""
+   ]
+  },
   "WH-1|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -42,6 +276,138 @@
     "3. press Enter",
     "4. open /dashboard/traceability/forward",
     "5. open /dashboard/traceability/backward"
+   ]
+  },
+  "VO-PD@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id b970863f-e0b4-4dc3-b0a9-0447318850d2",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = affcvww",
+    "4. click \"Delete\" in the row \"affcvww\""
+   ]
+  },
+  "VO-MV@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e69db948-ec97-4cbb-8988-e678500a1473",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-afifl82\""
+   ]
+  },
+  "VO-MA@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/materials",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MA_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 8e94599e-d534-4209-8050-2e2794058071",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = chsoie5",
+    "4. click \"Delete\" in the row \"chsoie5\""
+   ]
+  },
+  "VO-IR@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IR_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-ajgw53l"
+   ]
+  },
+  "VO-II@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-II_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 853000af-c357-4500-afdc-93a21e714762",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-ajk8r4k"
+   ]
+  },
+  "VO-IT@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IT_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2554be50-4f85-48ad-b0a3-94142861ac71",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 80977cef-6583-4eba-b2b0-736bfe40795e",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-ajoi1ry — M52 ajoi1ry POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-ajoi1ry"
    ]
   },
   "WH-1|desktop.sw": {
@@ -86,6 +452,138 @@
     "5. open /dashboard/traceability/backward"
    ]
   },
+  "VO-PD@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 7b145b03-d8db-4515-b73e-8f13e1431165",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = afie5ut",
+    "4. click \"Delete\" in the row \"afie5ut\""
+   ]
+  },
+  "VO-MV@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 953f727b-da47-4910-a63d-d587aaed61af",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-afleqie\""
+   ]
+  },
+  "VO-MA@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/materials",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MA_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 0762f72f-8b86-4c29-9402-7db71e36bb90",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = cjejcgo",
+    "4. click \"Delete\" in the row \"cjejcgo\""
+   ]
+  },
+  "VO-IR@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IR_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-ajqrysy"
+   ]
+  },
+  "VO-II@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-II_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 74a33053-bbef-4512-b5f5-d6631ea40c25",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-ajtyzac"
+   ]
+  },
+  "VO-IT@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IT_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 317385ce-c989-4652-b09a-82cd46194312",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 9c4a4a4c-01b7-4361-98c5-9fd9a73acf89",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-ak02t7q — M52 ak02t7q POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-ak02t7q"
+   ]
+  },
   "WH-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -126,6 +624,138 @@
     "3. press Enter",
     "4. open /dashboard/traceability/forward",
     "5. open /dashboard/traceability/backward"
+   ]
+  },
+  "VO-PD@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 3a2f1994-a2f7-4d1b-a458-49d5df73a992",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = akfln6z",
+    "4. click \"Delete\" in the row \"akfln6z\""
+   ]
+  },
+  "VO-MV@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 5bd62651-88db-4c9d-9fe2-dd7cfacc3240",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-akiiokr\""
+   ]
+  },
+  "VO-MA@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/materials",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MA_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id ba2f5447-4355-425f-9903-5c51741a31df",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = ckyknpv",
+    "4. click \"Delete\" in the row \"ckyknpv\""
+   ]
+  },
+  "VO-IR@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IR_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-aob9l60"
+   ]
+  },
+  "VO-II@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-II_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 67641382-8388-426c-a76e-b23768e2c7a8",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-aoeq0me"
+   ]
+  },
+  "VO-IT@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IT_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b9a3c6b5-7398-45b4-9a79-6bbc69358412",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 3e3c1789-d284-4add-8d4c-5b4dec823686",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-aoizdzs — M52 aoizdzs POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-aoizdzs"
    ]
   },
   "WH-1|mobile.en": {
@@ -170,6 +800,138 @@
     "5. open /dashboard/traceability/backward"
    ]
   },
+  "VO-PD@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 75ce9c70-ee90-4915-9517-9829291e47e5",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = akmxd3n",
+    "4. click \"Delete\" in the row \"akmxd3n\""
+   ]
+  },
+  "VO-MV@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id fe782bce-105f-4202-96f3-055bbed6ec0a",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-akpz0ha\""
+   ]
+  },
+  "VO-MA@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/materials",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MA_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 2ab20054-7996-45b8-aa41-99caf778af3d",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = cmka1v9",
+    "4. click \"Delete\" in the row \"cmka1v9\""
+   ]
+  },
+  "VO-IR@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IR_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-aohkzvq"
+   ]
+  },
+  "VO-II@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-II_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b672872b-3a2c-4782-905b-ea6fa3e32fde",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-aokv5k4"
+   ]
+  },
+  "VO-IT@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IT_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id b276a283-26b1-4d8e-8f60-05b6cf89795e",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 99ac71e8-12ef-478b-a683-3c8221985571",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-aook69a — M52 aook69a POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-aook69a"
+   ]
+  },
   "WH-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -212,6 +974,138 @@
     "5. open /dashboard/traceability/backward"
    ]
   },
+  "VO-PD@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 13ab1805-bd00-437b-9587-d883ff7ce473",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = ap9rw67",
+    "4. click \"Delete\" in the row \"ap9rw67\""
+   ]
+  },
+  "VO-MV@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id f817687d-29b9-4a1b-89e9-d98f9512296f",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-apcjbtr\""
+   ]
+  },
+  "VO-MA@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/materials",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MA_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id ee7a60d2-3950-4cb4-abdf-b4d041ac1b18",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = co1tgrl",
+    "4. click \"Delete\" in the row \"co1tgrl\""
+   ]
+  },
+  "VO-IR@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IR_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-at53bjb"
+   ]
+  },
+  "VO-II@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-II_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 9ff6fc77-76f8-4541-b876-47319780854c",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-at8j13p"
+   ]
+  },
+  "VO-IT@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IT_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 3d427fd0-f8ab-42ee-baf2-142a13800d6b",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 7bc30a38-7ee3-4147-b8b7-ef2884ac58d1",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-atcqco2 — M52 atcqco2 POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-atcqco2"
+   ]
+  },
   "WH-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -252,6 +1146,258 @@
     "3. press Enter",
     "4. open /dashboard/traceability/forward",
     "5. open /dashboard/traceability/backward"
+   ]
+  },
+  "VO-PD@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Product deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/products",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-PD_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/products -> id 6367912e-7fe9-4675-ab38-c3a612e5c8b4",
+    "2. open /dashboard/products",
+    "3. fill \"Search by name or SKU…\" = apfrrq1",
+    "4. click \"Delete\" in the row \"apfrrq1\""
+   ]
+  },
+  "VO-MV@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock movement reversed (immutable ledger): a linked reversal row is posted and the original is marked reversed",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4592fd49-463d-4d37-b054-cacbe8056f43",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. click \"Reverse\" in the row \"M52-MV-apii7o4\""
+   ]
+  },
+  "VO-MA@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Material deleted (deactivated) from its list row after confirmation",
+   "url": "/dashboard/materials",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MA_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/materials -> id 22c27ca7-93e4-4b5d-b655-160f45174c83",
+    "2. open /dashboard/materials",
+    "3. fill \"Search code or name…\" = cpkw3u0",
+    "4. click \"Delete\" in the row \"cpkw3u0\""
+   ]
+  },
+  "VO-IR@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IR_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-atcqvbt"
+   ]
+  },
+  "VO-II@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-II_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id dd5f1101-a2d1-4b37-ba59-7d44aae9c105",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-atfvbb8"
+   ]
+  },
+  "VO-IT@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "url": "/dashboard/inventory",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IT_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 8148679e-0762-47ee-b899-a00b8254a15d",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id cfdc82cc-7dc9-4dfd-9603-70a7b6a57b8e",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-atkc1n3 — M52 atkc1n3 POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-atkc1n3"
+   ]
+  },
+  "VO-MV@warehouse_operator|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_warehouse_operator/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 8a1d8b7f-8554-4408-a08b-9376cdace126",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. row \"M52-MV-b95m2to\" has no \"Reverse\""
+   ]
+  },
+  "VO-MV@warehouse_operator|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_warehouse_operator/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id ac8af49b-d6ea-40ea-a95f-6caa043435e5",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. row \"M52-MV-b97ha58\" has no \"Reverse\""
+   ]
+  },
+  "VO-MV@warehouse_operator|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_warehouse_operator/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 276267d3-6d85-49c0-b0e4-7e29b0d2390d",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. row \"M52-MV-b9d5pmo\" has no \"Reverse\""
+   ]
+  },
+  "VO-MV@warehouse_operator|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_warehouse_operator/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 929ba537-ba82-41b6-bf8d-14b51e2d97f7",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. row \"M52-MV-b9f51v5\" has no \"Reverse\""
+   ]
+  },
+  "VO-MV@warehouse_operator|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_warehouse_operator/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 067d8473-f1ad-4f79-94cb-b57d636802e2",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. row \"M52-MV-b9ks7z9\" has no \"Reverse\""
+   ]
+  },
+  "VO-MV@warehouse_operator|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "warehouse_operator",
+   "flow": "Stock movement Reverse is not offered where the warehouse scope does not allow it (operator scope: no delete)",
+   "url": "/dashboard/inventory?tab=movements",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-MV_warehouse_operator/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1eb16e8a-3539-4a3c-9acf-53966de960d1",
+    "4. open /dashboard/inventory?tab=movements",
+    "5. row \"M52-MV-b9mpka8\" has no \"Reverse\""
    ]
   }
  }

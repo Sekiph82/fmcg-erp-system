@@ -1,6 +1,6 @@
 {
  "category": "4.7 Marketing",
- "updated": "2026-12-10T08:18:59.682Z",
+ "updated": "2026-12-10T09:54:05.903Z",
  "cells": {
   "VO-SC@brand_manager|desktop.en": {
    "status": "PASS",
@@ -521,32 +521,32 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Second editor approves the campaign, it is sent and the mail arrives (Mailpit)",
-   "ms": 21182,
+   "ms": 18800,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 59633bd2-65b7-4ff1-9767-20009b4bdb35",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 4e1e86a0-69f3-475a-958c-6e6544b2e47a",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id d21eac38-2c6e-4d00-970e-073ce2fd0608",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 70bbb6bb-6ca9-4cb8-8b4b-fd923626eb52",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 682d0605-01eb-45c8-8f3b-8249902cb6ca",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 7d8c4492-040e-47af-81b1-398601b2f05c",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zucvtf8 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zucvtf8",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dmn29nv send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dmn29nv",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zucvtf8 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dmn29nv mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zucvtf8 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dmn29nv send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zucvtf8 send\"",
+    "15. click \"Approve @ dmn29nv send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zucvtf8 send\"",
+    "17. click \"Send now @ dmn29nv send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zucvtf8\" to mk-zucvtf8@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zucvtf8 send\""
+    "19. Mailpit: \"POVU dish soap dmn29nv\" to mk-dmn29nv@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 dmn29nv send\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/9a3615a4-3dce-4dc4-8179-af450df9d97b/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/9a3615a4-3dce-4dc4-8179-af450df9d97b/schedule"
+    "200 POST /api/v1/crm/email-campaigns/d1260ced-9a97-4aa4-b9c7-b1b4354cf349/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/d1260ced-9a97-4aa4-b9c7-b1b4354cf349/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -562,33 +562,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "One-click List-Unsubscribe from the sent mail is honoured and read back as consent",
-   "ms": 21470,
+   "ms": 19263,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 1694904f-9fe7-4b66-bb51-bdcabf286bad",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 1b687038-fe20-4c09-93a3-96805304ba18",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 9e6a90b5-c9f9-4c0b-8398-de82d7c8ce6b",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id aafb4dd1-f6fb-4c13-bcf5-bc06e72c68c5",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id e807176d-6a1d-497e-8904-9aa07e134179",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 55c87338-721a-46b6-b197-1f46723c3285",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zut9ktu send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zut9ktu",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dn1mbbq send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dn1mbbq",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zut9ktu mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dn1mbbq mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zut9ktu send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dn1mbbq send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zut9ktu send\"",
+    "15. click \"Approve @ dn1mbbq send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zut9ktu send\"",
+    "17. click \"Send now @ dn1mbbq send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zut9ktu\" to mk-zut9ktu@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap dn1mbbq\" to mk-dn1mbbq@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-zut9ktu@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-dn1mbbq@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/4fcf09fc-0298-4ade-a4e8-88846a8e64bf/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/4fcf09fc-0298-4ade-a4e8-88846a8e64bf/schedule"
+    "200 POST /api/v1/crm/email-campaigns/d23d8d20-fd99-4b9e-bb97-86b03981817c/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/d23d8d20-fd99-4b9e-bb97-86b03981817c/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -740,32 +740,32 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Second editor approves the campaign, it is sent and the mail arrives (Mailpit)",
-   "ms": 22122,
+   "ms": 10559,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id d75ba10f-19b0-4b20-8932-10e04ea76905",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id e89d3e58-fec5-45b1-a5f1-cf921169c8b7",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 15394cc0-b21e-4ae8-b251-4ff1e1bb194c",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 7a4f6bf0-627d-4a61-aa51-ee7e78d75ed2",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 0c2515ca-5bd4-45af-b705-c0953881185d",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id a9d52463-a7a0-4c3e-981e-48d7f44836bb",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zzbrn3h send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zzbrn3h",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dnko3dk send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dnko3dk",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zzbrn3h mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dnko3dk mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zzbrn3h send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dnko3dk send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zzbrn3h send\"",
+    "15. click \"Approve @ dnko3dk send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zzbrn3h send\"",
+    "17. click \"Send now @ dnko3dk send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zzbrn3h\" to mk-zzbrn3h@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zzbrn3h send\""
+    "19. Mailpit: \"POVU dish soap dnko3dk\" to mk-dnko3dk@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 dnko3dk send\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/96e9fa3d-94eb-4825-8372-d3f9d5bdd49e/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/96e9fa3d-94eb-4825-8372-d3f9d5bdd49e/schedule"
+    "200 POST /api/v1/crm/email-campaigns/100e0be2-dec5-48af-85bc-b423f8739838/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/100e0be2-dec5-48af-85bc-b423f8739838/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -781,33 +781,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "One-click List-Unsubscribe from the sent mail is honoured and read back as consent",
-   "ms": 14872,
+   "ms": 16674,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id d9dd7fa2-6e21-445c-a35f-234af5e68e72",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id b9a8af68-fc6f-4b4c-94b5-3f96fe12e04e",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 0dab4e82-691f-4edd-a0ef-d8aed20b07bc",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 5f2c570d-d051-4b9c-8126-8188abda63d9",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 8fae9241-98f2-45e2-9430-ca627eec01d7",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 2bdc9f7e-5249-4fdd-b33f-533faa242b07",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zvdqg4q send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zvdqg4q",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dnsuzig send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dnsuzig",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zvdqg4q mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dnsuzig mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zvdqg4q send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dnsuzig send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zvdqg4q send\"",
+    "15. click \"Approve @ dnsuzig send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zvdqg4q send\"",
+    "17. click \"Send now @ dnsuzig send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zvdqg4q\" to mk-zvdqg4q@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap dnsuzig\" to mk-dnsuzig@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-zvdqg4q@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-dnsuzig@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/16fec39b-5454-47ad-850d-015bb9313597/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/16fec39b-5454-47ad-850d-015bb9313597/schedule"
+    "200 POST /api/v1/crm/email-campaigns/ea1a09b6-7620-4039-9260-ecc8b8a09728/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/ea1a09b6-7620-4039-9260-ecc8b8a09728/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -959,32 +959,32 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Second editor approves the campaign, it is sent and the mail arrives (Mailpit)",
-   "ms": 15582,
+   "ms": 10376,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id e2ab806f-4bd1-45e1-b3ec-c6e1209acf75",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 355a1087-10de-4fb6-9a41-626b532a1486",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id b8ea8907-db20-419d-ac41-cc8ef1894f7e",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id a0671720-7e04-4087-b294-06179984565c",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 41130ae8-f771-4f19-8884-8f959db1477d",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id f55c7b00-3264-450a-8e3d-746a02c9d0b9",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zvsz70k send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zvsz70k",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 do9u8jh send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap do9u8jh",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zvsz70k mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 do9u8jh mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zvsz70k send\"",
+    "setup (m52_owner): 13. click \"Request approval @ do9u8jh send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zvsz70k send\"",
+    "15. click \"Approve @ do9u8jh send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zvsz70k send\"",
+    "17. click \"Send now @ do9u8jh send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zvsz70k\" to mk-zvsz70k@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zvsz70k send\""
+    "19. Mailpit: \"POVU dish soap do9u8jh\" to mk-do9u8jh@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 do9u8jh send\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/82619f4c-fef2-47c5-8280-de59601615e3/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/82619f4c-fef2-47c5-8280-de59601615e3/schedule"
+    "200 POST /api/v1/crm/email-campaigns/9892b459-a275-4d42-b28d-0415cf904be0/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/9892b459-a275-4d42-b28d-0415cf904be0/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1000,33 +1000,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "One-click List-Unsubscribe from the sent mail is honoured and read back as consent",
-   "ms": 21520,
+   "ms": 16932,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 7d7394ad-042e-42b7-aa17-0fea56ea3dce",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 17ea806e-9412-40ac-ab33-1a8c92429c10",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 08453890-fd6a-45e0-8c12-32cc5a9ae9e6",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 28928bbd-56a6-4c8f-b666-951250e253ad",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 1a809402-abb8-4e54-bcd5-e15a2a5cf328",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id d7f52fdd-11ea-48a2-ab0e-d695cf137818",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zw51d8p send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zw51d8p",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dohw8lp send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dohw8lp",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zw51d8p mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dohw8lp mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zw51d8p send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dohw8lp send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zw51d8p send\"",
+    "15. click \"Approve @ dohw8lp send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zw51d8p send\"",
+    "17. click \"Send now @ dohw8lp send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zw51d8p\" to mk-zw51d8p@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap dohw8lp\" to mk-dohw8lp@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-zw51d8p@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-dohw8lp@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/1ede7cd7-e146-4f91-b2c1-dd38e29aad28/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/1ede7cd7-e146-4f91-b2c1-dd38e29aad28/schedule"
+    "200 POST /api/v1/crm/email-campaigns/acbc15d1-03ee-4a0a-acee-797b6df60d59/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/acbc15d1-03ee-4a0a-acee-797b6df60d59/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1178,32 +1178,32 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Second editor approves the campaign, it is sent and the mail arrives (Mailpit)",
-   "ms": 14623,
+   "ms": 10164,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id ed4a1a09-9105-4f78-a055-8c8b63ca9a14",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id f5c840ff-b3c4-4b95-bb73-af5199c0eb9f",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id d6b6c366-836d-491b-a836-27668ff83ca1",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id c48429c1-cfd3-4b60-90ef-00ef6377bba3",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id fabd1888-4681-4155-b6d4-a59bc321a538",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 59075130-c50c-4e84-b8e9-a7248533d3ad",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zwperw8 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zwperw8",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 doz3bn8 send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap doz3bn8",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zwperw8 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 doz3bn8 mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zwperw8 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ doz3bn8 send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zwperw8 send\"",
+    "15. click \"Approve @ doz3bn8 send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zwperw8 send\"",
+    "17. click \"Send now @ doz3bn8 send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zwperw8\" to mk-zwperw8@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zwperw8 send\""
+    "19. Mailpit: \"POVU dish soap doz3bn8\" to mk-doz3bn8@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 doz3bn8 send\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/0a0ff72f-38ff-44df-a7bf-2795c6302bca/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/0a0ff72f-38ff-44df-a7bf-2795c6302bca/schedule"
+    "200 POST /api/v1/crm/email-campaigns/588428aa-3593-40e4-8e3d-2995bd2253a3/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/588428aa-3593-40e4-8e3d-2995bd2253a3/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1219,33 +1219,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "One-click List-Unsubscribe from the sent mail is honoured and read back as consent",
-   "ms": 24618,
+   "ms": 16602,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id efce97b3-af02-43df-98d5-fa9eb02b9fa7",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 832f482e-b5d2-45c1-a426-e8e07ea1c923",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 4ac8a747-5d6e-4841-932f-a6421c1a7092",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id faa3c9f9-fbc1-425a-9062-10bc18b78f03",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id a8455f23-b9f0-400a-9b01-98206a619e1a",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 0a295288-632e-4ab7-be3d-e5407ac01b72",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zx0q9hh send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zx0q9hh",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dp6zhn0 send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dp6zhn0",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zx0q9hh mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dp6zhn0 mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zx0q9hh send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dp6zhn0 send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zx0q9hh send\"",
+    "15. click \"Approve @ dp6zhn0 send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zx0q9hh send\"",
+    "17. click \"Send now @ dp6zhn0 send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zx0q9hh\" to mk-zx0q9hh@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap dp6zhn0\" to mk-dp6zhn0@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-zx0q9hh@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-dp6zhn0@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/4d22ed6e-d211-44da-9b3b-adec29d8056a/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/4d22ed6e-d211-44da-9b3b-adec29d8056a/schedule"
+    "200 POST /api/v1/crm/email-campaigns/d29b6bbf-60f1-4bda-b2c7-6d7f1854903d/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/d29b6bbf-60f1-4bda-b2c7-6d7f1854903d/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1397,32 +1397,32 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Second editor approves the campaign, it is sent and the mail arrives (Mailpit)",
-   "ms": 14933,
+   "ms": 10595,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 53fd6c30-d13e-4a2b-8e71-d13c44c1c2c6",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 8a6e534d-52b2-4b16-8361-5a16cfff3e22",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 9bb90ff3-a169-417c-a2e7-c803d6121f43",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 34eb5a63-a317-4b28-a9d4-42d65763e85b",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id bb9be549-1fa1-450a-8b32-d8dc17e99a15",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id e0abe572-58b7-4c26-9548-384788736197",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zxngble send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zxngble",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dpnxdfs send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dpnxdfs",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zxngble mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dpnxdfs mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zxngble send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dpnxdfs send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zxngble send\"",
+    "15. click \"Approve @ dpnxdfs send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zxngble send\"",
+    "17. click \"Send now @ dpnxdfs send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zxngble\" to mk-zxngble@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zxngble send\""
+    "19. Mailpit: \"POVU dish soap dpnxdfs\" to mk-dpnxdfs@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 dpnxdfs send\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/2ff842d5-79ca-4162-9bf8-d125f1b4c595/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/2ff842d5-79ca-4162-9bf8-d125f1b4c595/schedule"
+    "200 POST /api/v1/crm/email-campaigns/c3c17488-9d19-4cc4-929f-c09362473449/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/c3c17488-9d19-4cc4-929f-c09362473449/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1438,33 +1438,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "One-click List-Unsubscribe from the sent mail is honoured and read back as consent",
-   "ms": 21417,
+   "ms": 16618,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 16882058-1496-4180-a436-8120f961d8b0",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 4ae27168-8e1e-4457-bd0e-054030573d71",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id a521bc38-42a9-43d1-b8d1-829ea83e0354",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 573cec01-b951-4d68-a2ce-94344f1e0e1a",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 223e0692-68ae-43fc-b63e-deb435c36fb2",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 6905db77-579b-4198-9bb9-2bb47a4e9822",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zxz0hb5 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zxz0hb5",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dpw5xti send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dpw5xti",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zxz0hb5 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dpw5xti mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zxz0hb5 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dpw5xti send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zxz0hb5 send\"",
+    "15. click \"Approve @ dpw5xti send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zxz0hb5 send\"",
+    "17. click \"Send now @ dpw5xti send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zxz0hb5\" to mk-zxz0hb5@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap dpw5xti\" to mk-dpw5xti@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-zxz0hb5@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-dpw5xti@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/328adfe2-02d9-47a4-a07e-bbc5a5769837/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/328adfe2-02d9-47a4-a07e-bbc5a5769837/schedule"
+    "200 POST /api/v1/crm/email-campaigns/ac8674f1-bf78-481e-b316-1038803affaa/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/ac8674f1-bf78-481e-b316-1038803affaa/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1616,32 +1616,32 @@
    "reason": "",
    "persona": "cmo",
    "flow": "Second editor approves the campaign, it is sent and the mail arrives (Mailpit)",
-   "ms": 14944,
+   "ms": 11683,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 1ae979c7-3a21-45a7-aa63-df01b1669c1f",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 4e095cb7-fdb3-4e50-a037-076809ad47ef",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id b4fc4c22-f844-4331-b1f5-a4ebfcb236b4",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id d25ae145-2229-44ea-8d0b-3d6f7e51812d",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id 66348828-02b4-4658-9bc0-94fda30f660e",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 58e0f23f-371c-48d4-bba4-fe864320184b",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zyjck08 send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zyjck08",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dqd8d4j send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dqd8d4j",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zyjck08 mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dqd8d4j mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zyjck08 send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dqd8d4j send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zyjck08 send\"",
+    "15. click \"Approve @ dqd8d4j send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zyjck08 send\"",
+    "17. click \"Send now @ dqd8d4j send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zyjck08\" to mk-zyjck08@povu-demo.test, List-Unsubscribe one-click header present",
-    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 zyjck08 send\""
+    "19. Mailpit: \"POVU dish soap dqd8d4j\" to mk-dqd8d4j@povu-demo.test, List-Unsubscribe one-click header present",
+    "20. API GET /api/v1/crm/email-campaigns -> 200 contains \"M52 dqd8d4j send\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/42616642-87fb-447e-9c9a-c45a10795f37/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/42616642-87fb-447e-9c9a-c45a10795f37/schedule"
+    "200 POST /api/v1/crm/email-campaigns/caf80353-3c0a-41e4-9764-330fce587d25/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/caf80353-3c0a-41e4-9764-330fce587d25/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1657,33 +1657,33 @@
    "reason": "",
    "persona": "cmo",
    "flow": "One-click List-Unsubscribe from the sent mail is honoured and read back as consent",
-   "ms": 15068,
+   "ms": 16677,
    "click_log": [
     "setup (m52_owner): 1. found co \"POVU\" in GET /api/v1/crm/email-campaigns/companies",
-    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 3c031fd1-7ff8-435f-badf-f7dd0e587fce",
-    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id ef0cc94f-b4e3-435a-aa42-7c522c054a2c",
-    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 7076f6b0-6a5c-47a7-b193-a2387be5154f",
+    "setup (m52_owner): 2. API POST /api/v1/marketing/segments -> id 376b8e09-c4e4-45d1-9aea-72b6fffbc612",
+    "setup (m52_owner): 3. API POST /api/v1/sales/customers/ -> id f77b2dd0-7ee0-42c7-80b5-ebc3b2c7f480",
+    "setup (m52_owner): 4. API POST /api/v1/marketing/crm -> id 88403740-a35b-4e94-a030-c4f1c8ef84cc",
     "setup (m52_owner): 5. API POST /api/v1/crm/consents -> 200 contains \"SUBSCRIBED\"",
     "setup (m52_owner): 6. open /dashboard/crm/email-campaigns",
-    "setup (m52_owner): 7. fill \"Campaign name\" = M52 zzx3jqt send",
-    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap zzx3jqt",
+    "setup (m52_owner): 7. fill \"Campaign name\" = M52 dqmbbea send",
+    "setup (m52_owner): 8. fill \"Campaign subject\" = POVU dish soap dqmbbea",
     "setup (m52_owner): 9. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
-    "setup (m52_owner): 10. select \"Segment\" = M52 zzx3jqt mail test (1)",
+    "setup (m52_owner): 10. select \"Segment\" = M52 dqmbbea mail test (1)",
     "setup (m52_owner): 11. select \"Company\" = POVU Demo Kenya Ltd",
     "setup (m52_owner): 12. click \"Save draft\"",
-    "setup (m52_owner): 13. click \"Request approval @ zzx3jqt send\"",
+    "setup (m52_owner): 13. click \"Request approval @ dqmbbea send\"",
     "14. open /dashboard/crm/email-campaigns",
-    "15. click \"Approve @ zzx3jqt send\"",
+    "15. click \"Approve @ dqmbbea send\"",
     "16. last response has \"approval_status\":\"APPROVED\"",
-    "17. click \"Send now @ zzx3jqt send\"",
+    "17. click \"Send now @ dqmbbea send\"",
     "18. last response has \"status\":\"SCHEDULED\"",
-    "19. Mailpit: \"POVU dish soap zzx3jqt\" to mk-zzx3jqt@povu-demo.test, List-Unsubscribe one-click header present",
+    "19. Mailpit: \"POVU dish soap dqmbbea\" to mk-dqmbbea@povu-demo.test, List-Unsubscribe one-click header present",
     "20. one-click unsubscribe POST /api/v1/public/unsubscribe -> 200, GET reads back unsubscribed",
-    "21. API GET /api/v1/crm/consents?email=mk-zzx3jqt@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
+    "21. API GET /api/v1/crm/consents?email=mk-dqmbbea@povu-demo.test -> 200 contains \"\"status\":\"UNSUBSCRIBED\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/crm/email-campaigns/6adf26a1-bdc4-425c-a43d-0f2b4f1722b4/approval/approve",
-    "200 POST /api/v1/crm/email-campaigns/6adf26a1-bdc4-425c-a43d-0f2b4f1722b4/schedule"
+    "200 POST /api/v1/crm/email-campaigns/7f1faac2-9b1b-4265-b44a-4439cbbfa6f2/approval/approve",
+    "200 POST /api/v1/crm/email-campaigns/7f1faac2-9b1b-4265-b44a-4439cbbfa6f2/schedule"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2731,30 +2731,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 4529,
+   "ms": 3955,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 lintrqv spring",
-    "3. fill \"Campaign subject\" = POVU spring clean lintrqv",
+    "2. fill \"Campaign name\" = M52 dbsc00m spring",
+    "3. fill \"Campaign subject\" = POVU spring clean dbsc00m",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"lintrqv\"",
-    "9. click \"Request approval @ lintrqv\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"dbsc00m\"",
+    "9. click \"Request approval @ dbsc00m\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/4f28fa56-d0ce-48e6-b90d-0129ed970d5a/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/534d2321-6042-42f4-9a0c-b2c66e84d00a/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 41340
+    "bytes": 25584
    },
    "shots": {
     "before": "shots/MK-1/desktop-en-before.jpg",
@@ -2767,11 +2767,11 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1617,
+   "ms": 1413,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
-    "3. see text \"✓ reconciles with order totals\"",
+    "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
    "xhr": [],
@@ -2789,13 +2789,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12714,
+   "ms": 12241,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/466cab2a-f104-4922-a056-355ea69d6276 contains \"lisom97\""
+    "5. backend readback GET /api/v1/marketing/campaigns/1aa53884-e2a6-43cf-bb49-d83281b648c5 contains \"dbwks4x\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -2803,8 +2803,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/466cab2a-f104-4922-a056-355ea69d6276",
-    "contains": "lisom97",
+    "url": "/api/v1/marketing/campaigns/1aa53884-e2a6-43cf-bb49-d83281b648c5",
+    "contains": "dbwks4x",
     "bytes": 662
    },
    "shots": {
@@ -3032,30 +3032,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 5838,
+   "ms": 4512,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 lpy0bo5 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean lpy0bo5",
+    "2. fill \"Campaign name\" = M52 dc80j6s spring",
+    "3. fill \"Campaign subject\" = POVU spring clean dc80j6s",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"lpy0bo5\"",
-    "9. click \"Request approval @ lpy0bo5\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"dc80j6s\"",
+    "9. click \"Request approval @ dc80j6s\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/3a63335e-d0cf-4347-8041-18669fa0b08e/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/240338b3-2270-41a8-b535-498235498c7c/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 41957
+    "bytes": 26217
    },
    "shots": {
     "before": "shots/MK-1/desktop-sw-before.jpg",
@@ -3068,11 +3068,11 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1903,
+   "ms": 1664,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Mstari (mgawanyo sawa)",
-    "3. see text \"✓ reconciles with order totals\"",
+    "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
    "xhr": [],
@@ -3090,13 +3090,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12942,
+   "ms": 11955,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/c2a2919f-c795-445e-bdbe-4382ba3e186b contains \"lq43gdj\""
+    "5. backend readback GET /api/v1/marketing/campaigns/068573ee-3284-47f6-986a-4d8a1e81f630 contains \"dccw54p\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3104,8 +3104,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/c2a2919f-c795-445e-bdbe-4382ba3e186b",
-    "contains": "lq43gdj",
+    "url": "/api/v1/marketing/campaigns/068573ee-3284-47f6-986a-4d8a1e81f630",
+    "contains": "dccw54p",
     "bytes": 664
    },
    "shots": {
@@ -3333,30 +3333,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 6007,
+   "ms": 4211,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 lxcc97r spring",
-    "3. fill \"Campaign subject\" = POVU spring clean lxcc97r",
+    "2. fill \"Campaign name\" = M52 dco672o spring",
+    "3. fill \"Campaign subject\" = POVU spring clean dco672o",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"lxcc97r\"",
-    "9. click \"Request approval @ lxcc97r\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"dco672o\"",
+    "9. click \"Request approval @ dco672o\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/e9cc2d18-d874-4976-8803-99875cf6d089/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/924df95c-fcda-4b21-9a00-a98d2ca83b95/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 42574
+    "bytes": 26850
    },
    "shots": {
     "before": "shots/MK-1/desktop-tr-before.jpg",
@@ -3369,11 +3369,11 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 2983,
+   "ms": 1538,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
-    "3. see text \"✓ reconciles with order totals\"",
+    "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
    "xhr": [],
@@ -3391,13 +3391,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12847,
+   "ms": 12489,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/ed605a40-6747-4609-b6ea-70e60904d984 contains \"lxjdtjo\""
+    "5. backend readback GET /api/v1/marketing/campaigns/cbaeffa9-6699-49b7-a055-182028e4e1a1 contains \"dcspdz0\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3405,8 +3405,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/ed605a40-6747-4609-b6ea-70e60904d984",
-    "contains": "lxjdtjo",
+    "url": "/api/v1/marketing/campaigns/cbaeffa9-6699-49b7-a055-182028e4e1a1",
+    "contains": "dcspdz0",
     "bytes": 660
    },
    "shots": {
@@ -3634,30 +3634,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 5691,
+   "ms": 3903,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 m4zodc3 spring",
-    "3. fill \"Campaign subject\" = POVU spring clean m4zodc3",
+    "2. fill \"Campaign name\" = M52 dd4f6u1 spring",
+    "3. fill \"Campaign subject\" = POVU spring clean dd4f6u1",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"m4zodc3\"",
-    "9. click \"Request approval @ m4zodc3\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"dd4f6u1\"",
+    "9. click \"Request approval @ dd4f6u1\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/53de464e-f1b3-47df-89c1-c1149103f543/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/bfacea87-6503-4bd8-8b36-9c65fc35fdcf/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 43191
+    "bytes": 27483
    },
    "shots": {
     "before": "shots/MK-1/mobile-en-before.jpg",
@@ -3670,11 +3670,11 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1537,
+   "ms": 1413,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Linear (equal split)",
-    "3. see text \"✓ reconciles with order totals\"",
+    "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
    "xhr": [],
@@ -3692,13 +3692,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12694,
+   "ms": 11943,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/eacef129-844a-4a51-899b-de43b789312e contains \"m55d8pu\""
+    "5. backend readback GET /api/v1/marketing/campaigns/84991f37-bb4a-4980-8da3-fb5133ec37b6 contains \"dd8mtbu\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -3706,8 +3706,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/eacef129-844a-4a51-899b-de43b789312e",
-    "contains": "m55d8pu",
+    "url": "/api/v1/marketing/campaigns/84991f37-bb4a-4980-8da3-fb5133ec37b6",
+    "contains": "dd8mtbu",
     "bytes": 662
    },
    "shots": {
@@ -3935,30 +3935,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 3634,
+   "ms": 3989,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 mbjub8v spring",
-    "3. fill \"Campaign subject\" = POVU spring clean mbjub8v",
+    "2. fill \"Campaign name\" = M52 ddju31c spring",
+    "3. fill \"Campaign subject\" = POVU spring clean ddju31c",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"mbjub8v\"",
-    "9. click \"Request approval @ mbjub8v\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"ddju31c\"",
+    "9. click \"Request approval @ ddju31c\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/f7ea88ad-9dad-4f8b-b3df-57d45173d313/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/698b101a-66bf-4709-9e83-cb85046c959f/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 43808
+    "bytes": 28116
    },
    "shots": {
     "before": "shots/MK-1/mobile-sw-before.jpg",
@@ -3971,11 +3971,11 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1515,
+   "ms": 1454,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Mstari (mgawanyo sawa)",
-    "3. see text \"✓ reconciles with order totals\"",
+    "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
    "xhr": [],
@@ -3993,13 +3993,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12399,
+   "ms": 11950,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/40dee68a-27f8-411c-bfb2-40123288ce34 contains \"mbnwltg\""
+    "5. backend readback GET /api/v1/marketing/campaigns/79a43647-68a8-4f8b-8299-719f9f900b31 contains \"ddo4v17\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -4007,8 +4007,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/40dee68a-27f8-411c-bfb2-40123288ce34",
-    "contains": "mbnwltg",
+    "url": "/api/v1/marketing/campaigns/79a43647-68a8-4f8b-8299-719f9f900b31",
+    "contains": "ddo4v17",
     "bytes": 664
    },
    "shots": {
@@ -4236,30 +4236,30 @@
    "reason": "",
    "persona": "owner",
    "flow": "E-mail campaign draft saved and submitted for approval",
-   "ms": 4180,
+   "ms": 4014,
    "click_log": [
     "1. open /dashboard/crm/email-campaigns",
-    "2. fill \"Campaign name\" = M52 mhfvgfl spring",
-    "3. fill \"Campaign subject\" = POVU spring clean mhfvgfl",
+    "2. fill \"Campaign name\" = M52 ddzfgql spring",
+    "3. fill \"Campaign subject\" = POVU spring clean ddzfgql",
     "4. fill \"Campaign body\" = Hello {contact_name}, POVU dish soap is back.",
     "5. select \"Segment\" = M52 Nairobi duka owners (0)",
     "6. select \"Company\" = POVU Demo Kenya Ltd",
     "7. click \"Save draft\"",
-    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"mhfvgfl\"",
-    "9. click \"Request approval @ mhfvgfl\"",
+    "8. backend readback GET /api/v1/crm/email-campaigns?limit=200 contains \"ddzfgql\"",
+    "9. click \"Request approval @ ddzfgql\"",
     "10. see text \"Sent for approval\"",
     "11. backend readback GET /api/v1/crm/email-campaigns contains \"PENDING\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/email-campaigns",
-    "200 POST /api/v1/crm/email-campaigns/72aa70d7-d609-4123-ac54-526f17dd4603/approval/request"
+    "200 POST /api/v1/crm/email-campaigns/5ce69b9a-1385-4a26-bcdd-4d9010e338b8/approval/request"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/email-campaigns",
     "contains": "PENDING",
-    "bytes": 44425
+    "bytes": 28749
    },
    "shots": {
     "before": "shots/MK-1/mobile-tr-before.jpg",
@@ -4272,11 +4272,11 @@
    "reason": "",
    "persona": "owner",
    "flow": "Attribution report reconciles with order totals",
-   "ms": 1428,
+   "ms": 1592,
    "click_log": [
     "1. open /dashboard/crm/attribution",
     "2. select \"Model\" = Doğrusal (eşit bölüşüm)",
-    "3. see text \"✓ reconciles with order totals\"",
+    "3. see text \"✓ reconciles with order totals\" [ASCII: \"\\u2713 reconciles with order totals\"]",
     "4. no text \"⚠ does not reconcile\""
    ],
    "xhr": [],
@@ -4294,13 +4294,13 @@
    "reason": "",
    "persona": "owner",
    "flow": "Marketing campaign created",
-   "ms": 12044,
+   "ms": 12243,
    "click_log": [
     "1. open /dashboard/marketing/campaigns",
     "2. click \"+ New Campaign\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create|Save\"",
-    "5. backend readback GET /api/v1/marketing/campaigns/60bbc933-d1f4-4cd7-8545-1846260da141 contains \"mhkarr7\""
+    "5. backend readback GET /api/v1/marketing/campaigns/760fcdeb-9109-452a-99cc-581ab94ed6a2 contains \"de3v96b\""
    ],
    "xhr": [
     "201 POST /api/v1/marketing/campaigns"
@@ -4308,8 +4308,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/marketing/campaigns/60bbc933-d1f4-4cd7-8545-1846260da141",
-    "contains": "mhkarr7",
+    "url": "/api/v1/marketing/campaigns/760fcdeb-9109-452a-99cc-581ab94ed6a2",
+    "contains": "de3v96b",
     "bytes": 660
    },
    "shots": {

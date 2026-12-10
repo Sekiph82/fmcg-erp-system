@@ -1,7 +1,577 @@
 {
  "category": "4.12 CMS",
- "updated": "2026-12-10T06:26:42.593Z",
+ "updated": "2026-12-10T09:42:13.640Z",
  "cells": {
+  "CMS-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-1_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 avsw3pd refill guide"
+   ]
+  },
+  "VS-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 avvmp4s refill stations"
+   ]
+  },
+  "BL-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 avy50mp refill tips",
+    "3. select \"Page kind\" = Blog post"
+   ]
+  },
+  "CMS-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-1_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 avzki6z refill guide"
+   ]
+  },
+  "VS-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 aw1v14k refill stations"
+   ]
+  },
+  "BL-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 aw54bve refill tips",
+    "3. select \"Page kind\" = Chapisho la blogu"
+   ]
+  },
+  "CMS-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-1_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 ay0owk4 refill guide"
+   ]
+  },
+  "VS-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 ay3f6vb refill stations"
+   ]
+  },
+  "BL-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 ay62lr6 refill tips",
+    "3. select \"Page kind\" = Blog yazısı"
+   ]
+  },
+  "CMS-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-1_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 axyw3eu refill guide"
+   ]
+  },
+  "VS-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 ay1j6a8 refill stations"
+   ]
+  },
+  "BL-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 ay45sh6 refill tips",
+    "3. select \"Page kind\" = Blog post"
+   ]
+  },
+  "CMS-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-1_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 b027o8r refill guide"
+   ]
+  },
+  "VS-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 b04nfgb refill stations"
+   ]
+  },
+  "BL-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 b074i2n refill tips",
+    "3. select \"Page kind\" = Chapisho la blogu"
+   ]
+  },
+  "CMS-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Page draft saved, then published",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-1_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 b05jfv3 refill guide"
+   ]
+  },
+  "VS-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Visual editor: section with heading and text built and reordered, saved, published, served publicly",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-1_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 b087imi refill stations"
+   ]
+  },
+  "BL-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Blog post written with author and meta tags, published, served publicly with its meta and BlogPosting structured data",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/BL-1_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 b0ar2uh refill tips",
+    "3. select \"Page kind\" = Blog yazısı"
+   ]
+  },
+  "CMS-2@digital_marketing_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2_digital_marketing_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 bzw5q1p AEO set",
+    "5. select \"Language\" = English",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Configured AI provider (costs money)",
+    "11. check \"I accept the provider terms and call cost for this set\""
+   ]
+  },
+  "VS-2@digital_marketing_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2_digital_marketing_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 bzypizo conflict page"
+   ]
+  },
+  "CMS-2@digital_marketing_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2_digital_marketing_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 bzxp4vr AEO set",
+    "5. select \"Language\" = Kiingereza",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
+    "11. check \"I accept the provider terms and call cost for this set\""
+   ]
+  },
+  "VS-2@digital_marketing_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2_digital_marketing_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 c009tux conflict page"
+   ]
+  },
+  "CMS-2@digital_marketing_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2_digital_marketing_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 c0nw10z AEO set",
+    "5. select \"Language\" = İngilizce",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
+    "11. check \"I accept the provider terms and call cost for this set\""
+   ]
+  },
+  "VS-2@digital_marketing_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2_digital_marketing_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 c0qkce1 conflict page"
+   ]
+  },
+  "CMS-2@digital_marketing_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2_digital_marketing_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 c178z0f AEO set",
+    "5. select \"Language\" = English",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Configured AI provider (costs money)",
+    "11. check \"I accept the provider terms and call cost for this set\""
+   ]
+  },
+  "VS-2@digital_marketing_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2_digital_marketing_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 c19rlif conflict page"
+   ]
+  },
+  "CMS-2@digital_marketing_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2_digital_marketing_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 c1eb2ot AEO set",
+    "5. select \"Language\" = Kiingereza",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Mtoa huduma wa AI aliyesanidiwa (una gharama)",
+    "11. check \"I accept the provider terms and call cost for this set\""
+   ]
+  },
+  "VS-2@digital_marketing_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2_digital_marketing_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 c1gvsrr conflict page"
+   ]
+  },
+  "CMS-2@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back",
+   "url": "/dashboard/marketing/seo-pro",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CMS-2_digital_marketing_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. simulator POST /llm/_control/reply text",
+    "2. open /dashboard/marketing/seo-pro",
+    "3. click \"AEO measurement\"",
+    "4. fill \"Set name\" = M52 c1x280i AEO set",
+    "5. select \"Language\" = İngilizce",
+    "6. fill \"Prompts\" = Which dish soap should a Nairobi shop stock?",
+    "7. fill \"Brand terms\" = POVU",
+    "8. fill \"Brand domains\" = povu-demo.test",
+    "9. fill \"Competitors\" = RivalSoap",
+    "10. select \"Provider\" = Yapılandırılmış yapay zeka sağlayıcısı (ücretli)",
+    "11. check \"I accept the provider terms and call cost for this set\""
+   ]
+  },
+  "VS-2@digital_marketing_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "digital_marketing_manager",
+   "flow": "Two editors on one page: the later save over the other editor's newer save is refused (409) and nothing is overwritten",
+   "url": "/dashboard/marketing/website",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VS-2_digital_marketing_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/marketing/website",
+    "2. fill \"New page title\" = M52 c1zthnp conflict page"
+   ]
+  },
   "CMS-1|desktop.en": {
    "status": "PASS",
    "reason": "",

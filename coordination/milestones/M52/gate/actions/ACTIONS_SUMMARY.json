@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-10T08:18:59.697Z",
+ "at": "2026-12-10T09:54:05.918Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -306,23 +306,23 @@
   },
   "social": {
    "desktop.en": {
-    "PASS": 1072,
+    "PASS": 1284,
     "FAIL": 19,
     "BLOCKED": 38
    },
    "mobile.en": {
-    "PASS": 1216,
+    "PASS": 1565,
     "FAIL": 21,
     "BLOCKED": 50
    },
    "desktop.sw": {
-    "PASS": 96,
-    "FAIL": 5,
+    "PASS": 436,
+    "FAIL": 14,
     "BLOCKED": 4
    },
    "desktop.tr": {
-    "PASS": 770,
-    "FAIL": 25,
+    "PASS": 1118,
+    "FAIL": 26,
     "BLOCKED": 20
    },
    "mobile.sw": {
@@ -331,7 +331,7 @@
     "BLOCKED": 4
    },
    "mobile.tr": {
-    "PASS": 770,
+    "PASS": 885,
     "FAIL": 25,
     "BLOCKED": 22
    }

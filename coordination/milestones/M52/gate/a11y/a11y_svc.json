@@ -1,7 +1,247 @@
 {
  "category": "4.8 Service",
- "updated": "2026-12-10T06:26:42.592Z",
+ "updated": "2026-12-10T09:42:13.642Z",
  "cells": {
+  "SV-1@crm_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1_crm_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 btovwpl leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = LOW",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-1@crm_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1_crm_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 btvh6az leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Chini",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-1@crm_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1_crm_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 bu52kvw leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Düşük",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-1@crm_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1_crm_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 buab1uo leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = LOW",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-1@crm_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1_crm_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 bum4teh leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Chini",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-1@crm_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "url": "/dashboard/helpdesk/tickets",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-1_crm_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 buqrrkq leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Düşük",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "SV-2@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2_cto/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 b1mdoqs refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap b1mdoqs"
+   ]
+  },
+  "SV-2@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2_cto/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 b20zee0 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap b20zee0"
+   ]
+  },
+  "SV-2@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2_cto/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 b3a77bf refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap b3a77bf"
+   ]
+  },
+  "SV-2@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2_cto/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 b3oidwl refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap b3oidwl"
+   ]
+  },
+  "SV-2@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2_cto/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 b4ywrlf refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap b4ywrlf"
+   ]
+  },
+  "SV-2@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Knowledge-base article drafted",
+   "url": "/dashboard/knowledge-base/articles/new",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SV-2_cto/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 b5gif7a refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap b5gif7a"
+   ]
+  },
   "SV-1|desktop.en": {
    "status": "PASS",
    "reason": "",

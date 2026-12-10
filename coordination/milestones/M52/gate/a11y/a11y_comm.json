@@ -1,7 +1,157 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-12-10T06:26:42.576Z",
+ "updated": "2026-12-10T09:42:13.639Z",
  "cells": {
+  "SM-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Company",
+    "4. fill \"Scope id\" = M52ca5r3sr",
+    "5. fill \"Label\" = M52 ca5r3sr quota",
+    "6. fill \"From\" = 5307-01-01",
+    "7. fill \"To\" = 5307-12-31",
+    "8. select \"Period\" = YEAR",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Kampuni",
+    "4. fill \"Scope id\" = M52caz1yj1",
+    "5. fill \"Label\" = M52 caz1yj1 quota",
+    "6. fill \"From\" = 3557-01-01",
+    "7. fill \"To\" = 3557-12-31",
+    "8. select \"Period\" = Mwaka",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Şirket",
+    "4. fill \"Scope id\" = M52cbt4yo2",
+    "5. fill \"Label\" = M52 cbt4yo2 quota",
+    "6. fill \"From\" = 3786-01-01",
+    "7. fill \"To\" = 3786-12-31",
+    "8. select \"Period\" = Yıl",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Company",
+    "4. fill \"Scope id\" = M52cckulv4",
+    "5. fill \"Label\" = M52 cckulv4 quota",
+    "6. fill \"From\" = 3080-01-01",
+    "7. fill \"To\" = 3080-12-31",
+    "8. select \"Period\" = YEAR",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Kampuni",
+    "4. fill \"Scope id\" = M52cddq21v",
+    "5. fill \"Label\" = M52 cddq21v quota",
+    "6. fill \"From\" = 9443-01-01",
+    "7. fill \"To\" = 9443-12-31",
+    "8. select \"Period\" = Mwaka",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
+  "SM-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
+   "url": "/dashboard/crm/quotas",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-1_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/quotas",
+    "2. click \"+ Quota\"",
+    "3. select \"Scope\" = Şirket",
+    "4. fill \"Scope id\" = M52ce7uyq3",
+    "5. fill \"Label\" = M52 ce7uyq3 quota",
+    "6. fill \"From\" = 3691-01-01",
+    "7. fill \"To\" = 3691-12-31",
+    "8. select \"Period\" = Yıl",
+    "9. select \"Currency\" = KES",
+    "10. fill \"Target\" = 1000000"
+   ]
+  },
   "COM-2|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -738,6 +888,492 @@
    "click_log": [
     "1. open /dashboard/crm/forecast",
     "2. fill \"Snapshot label\" = M52 6xgq3y2 forecast"
+   ]
+  },
+  "SM-2@sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2_sales_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 bwkddya forecast"
+   ]
+  },
+  "COM-1@sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1_sales_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-d3b7ir5@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "COM-2@sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2_sales_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 bwtdqcs meeting",
+    "4. fill \"Date & Time *\" = 2027-01-18T12:16"
+   ]
+  },
+  "COM-3@sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3_sales_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 bwwqq7m call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "SM-2@sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2_sales_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 bwnbxl0 forecast"
+   ]
+  },
+  "COM-1@sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1_sales_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-d3gqsaq@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "COM-2@sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2_sales_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 bwtuczd meeting",
+    "4. fill \"Date & Time *\" = 2026-12-30T18:37"
+   ]
+  },
+  "COM-3@sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3_sales_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 bwx7f3f call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "SM-2@sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2_sales_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 bxaqadj forecast"
+   ]
+  },
+  "COM-1@sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1_sales_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-d3midie@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "COM-2@sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2_sales_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 bxi0gfu meeting",
+    "4. fill \"Date & Time *\" = 2026-12-31T09:18"
+   ]
+  },
+  "COM-3@sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3_sales_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 bxkkvqy call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "SM-2@sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2_sales_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 bxaq1iv forecast"
+   ]
+  },
+  "COM-1@sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1_sales_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-d3syovw@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "COM-2@sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2_sales_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 bxgo9px meeting",
+    "4. fill \"Date & Time *\" = 2027-01-03T15:21"
+   ]
+  },
+  "COM-3@sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3_sales_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 bxj6nae call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "SM-2@sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2_sales_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 bxyw5y7 forecast"
+   ]
+  },
+  "COM-1@sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1_sales_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-d3yl7zn@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "COM-2@sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2_sales_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 by6cp96 meeting",
+    "4. fill \"Date & Time *\" = 2026-12-31T17:18"
+   ]
+  },
+  "COM-3@sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3_sales_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 by9ctkc call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
+   ]
+  },
+  "SM-2@sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
+   "url": "/dashboard/crm/forecast",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/SM-2_sales_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/forecast",
+    "2. fill \"Snapshot label\" = M52 by19vxn forecast"
+   ]
+  },
+  "COM-1@sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
+   "url": "/dashboard/communication?oauth=connected&provider=google&purpose=mail&tab=email",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-1_sales_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
+    "2. simulator POST /_control email",
+    "3. open /dashboard/email",
+    "4. click \"Connect\"",
+    "5. click \"Allow\"",
+    "6. see text \"connected\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-d441x9a@povu-demo.test\"",
+    "8. simulator POST /_control deliver",
+    "9. click \"m52-\""
+   ]
+  },
+  "COM-2@sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Meeting created with time zone, saved to the calendar",
+   "url": "/dashboard/communication?tab=meetings",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-2_sales_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/meetings",
+    "2. click \"+ Schedule Meeting\"",
+    "3. fill \"Title *\" = M52 by8a1qd meeting",
+    "4. fill \"Date & Time *\" = 2026-12-26T13:13"
+   ]
+  },
+  "COM-3@sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Call logged with consent flag",
+   "url": "/dashboard/communication?tab=calls",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/COM-3_sales_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/calls",
+    "2. click \"Log Call\"",
+    "3. fill \"Phone Number\" = +254700555123",
+    "4. fill \"Notes\" = M52 byb2fox call summary",
+    "5. check \"The other person agreed to this call being recorded\"",
+    "6. fill \"How consent was given\" = verbal at call start"
    ]
   }
  }

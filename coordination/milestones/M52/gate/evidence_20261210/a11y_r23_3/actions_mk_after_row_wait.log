@@ -1,0 +1,14 @@
+{"flow":"MK-1s@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"MK-1s@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":1092,"BLOCKED":6}
+exit 0

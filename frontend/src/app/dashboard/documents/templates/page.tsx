@@ -61,6 +61,36 @@ function Designer() {
     return () => { gone = true; };
   }, [docType, locale, source]);
 
+  // a11y patch for the third-party designer DOM (antd + dnd-kit): name icon-only buttons, make the canvas scroller
+  // keyboard-reachable and drop role=button from dnd-kit wrappers that contain interactive children.
+  useEffect(() => {
+    const root = box.current;
+    if (!root) return;
+    const patch = () => {
+      root.querySelectorAll<HTMLElement>("button").forEach((b) => {
+        if (b.getAttribute("aria-label") || b.textContent?.trim() || b.getAttribute("aria-labelledby")) return;
+        const icon = b.querySelector<HTMLElement>("[aria-label], [class*='anticon-']");
+        const iconName = (icon?.className?.toString().match(/anticon-([a-z-]+)/) || [])[1];
+        const label = b.title || icon?.getAttribute("aria-label")
+          || (b.classList.contains("pdfme-designer-sidebar-toggle") ? tx("Toggle sidebar")
+            : b.classList.contains("ant-dropdown-trigger") ? tx("More options")
+              : iconName ? iconName.replace(/-/g, " ") : tx("Designer action"));
+        b.setAttribute("aria-label", label);
+      });
+      root.querySelectorAll<HTMLElement>(".pdfme-designer-canvas").forEach((c) => {
+        if (c.tabIndex < 0) c.tabIndex = 0;
+        if (!c.getAttribute("aria-label")) { c.setAttribute("role", "region"); c.setAttribute("aria-label", tx("Template canvas")); }
+      });
+      root.querySelectorAll<HTMLElement>("[role='button'][aria-roledescription='draggable']").forEach((d) => {
+        if (d.querySelector("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])")) d.removeAttribute("role");
+      });
+    };
+    patch();
+    const mo = new MutationObserver(patch);
+    mo.observe(root, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
+
   useEffect(() => () => { designer.current?.destroy(); designer.current = null; }, []);
   useEffect(() => () => { if (pdfUrl) URL.revokeObjectURL(pdfUrl); }, [pdfUrl]);
 

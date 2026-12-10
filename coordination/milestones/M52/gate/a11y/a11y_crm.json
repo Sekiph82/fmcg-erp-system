@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-12-10T06:26:42.573Z",
+ "updated": "2026-12-10T09:42:13.639Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -18,6 +18,142 @@
     "1. open /dashboard/crm/prospecting",
     "2. fill \"Name\" = M52 3h5j8m1 POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6n|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6n/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 aufjoj6 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzaufjoj6nomatch"
+   ]
+  },
+  "VO-IN@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "CRM-1@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 av250un Duka",
+    "4. fill \"Contact Person\" = Amina av250un",
+    "5. fill \"Email\" = lead-av250un@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 av5oyno field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52av9c0ws",
+    "4. fill \"Type label\" = M52 av9c0ws",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-3@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup avbysoo",
+    "3. fill \"E-mail\" = dup-avbysoo@example.com"
+   ]
+  },
+  "CRM-5@cmo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5_cmo/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Taveemgu",
+    "3. fill \"Name\" = M52 Team aveemgu"
    ]
   },
   "CRM-6|desktop.sw": {
@@ -38,6 +174,142 @@
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
+  "CRM-6n|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6n/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 aukra7t no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzaukra7tnomatch"
+   ]
+  },
+  "VO-IN@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "CRM-1@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 av7ah86 Duka",
+    "4. fill \"Contact Person\" = Amina av7ah86",
+    "5. fill \"Email\" = lead-av7ah86@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 avb2z0t field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52avf3x3u",
+    "4. fill \"Type label\" = M52 avf3x3u",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-3@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup avhvr9y",
+    "3. fill \"E-mail\" = dup-avhvr9y@example.com"
+   ]
+  },
+  "CRM-5@cmo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5_cmo/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tavkdedh",
+    "3. fill \"Name\" = M52 Team avkdedh"
+   ]
+  },
   "CRM-6|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -54,6 +326,142 @@
     "1. open /dashboard/crm/prospecting",
     "2. fill \"Name\" = M52 3wyve6l POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6n|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6n/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 awhk4am no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzawhk4amnomatch"
+   ]
+  },
+  "VO-IN@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "CRM-1@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 ax6mxcf Duka",
+    "4. fill \"Contact Person\" = Amina ax6mxcf",
+    "5. fill \"Email\" = lead-ax6mxcf@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 axb1t1b field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52axf08ai",
+    "4. fill \"Type label\" = M52 axf08ai",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-3@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup axi0zyg",
+    "3. fill \"E-mail\" = dup-axi0zyg@example.com"
+   ]
+  },
+  "CRM-5@cmo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5_cmo/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Taxkwvz1",
+    "3. fill \"Name\" = M52 Team axkwvz1"
    ]
   },
   "CRM-6|mobile.en": {
@@ -74,6 +482,142 @@
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
+  "CRM-6n|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6n/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 awlc5r2 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzawlc5r2nomatch"
+   ]
+  },
+  "VO-IN@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "CRM-1@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 ax7wcn5 Duka",
+    "4. fill \"Contact Person\" = Amina ax7wcn5",
+    "5. fill \"Email\" = lead-ax7wcn5@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 axbg0b9 field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52axf6kix",
+    "4. fill \"Type label\" = M52 axf6kix",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-3@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup axhx53u",
+    "3. fill \"E-mail\" = dup-axhx53u@example.com"
+   ]
+  },
+  "CRM-5@cmo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5_cmo/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Taxkpl8p",
+    "3. fill \"Name\" = M52 Team axkpl8p"
+   ]
+  },
   "CRM-6|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -92,6 +636,142 @@
     "3. fill \"Keywords, comma separated\" = POVU"
    ]
   },
+  "CRM-6n|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6n/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 ayo73m0 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzayo73m0nomatch"
+   ]
+  },
+  "VO-IN@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "CRM-1@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 az9hi03 Duka",
+    "4. fill \"Contact Person\" = Amina az9hi03",
+    "5. fill \"Email\" = lead-az9hi03@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 azdhhgo field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52azhtdug",
+    "4. fill \"Type label\" = M52 azhtdug",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-3@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup azkq8x8",
+    "3. fill \"E-mail\" = dup-azkq8x8@example.com"
+   ]
+  },
+  "CRM-5@cmo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5_cmo/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tazn1elh",
+    "3. fill \"Name\" = M52 Team azn1elh"
+   ]
+  },
   "CRM-6|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -108,6 +788,370 @@
     "1. open /dashboard/crm/prospecting",
     "2. fill \"Name\" = M52 3x7y5y1 POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6n|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Prospecting agent: a profile that matches nobody returns an empty run with guidance",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6n/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 ayq467m no-match profile",
+    "3. fill \"Keywords, comma separated\" = zzayq467mnomatch"
+   ]
+  },
+  "VO-IN@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "CRM-1@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Lead -> qualify -> opportunity -> won -> customer, stage history",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-1_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 azdntfw Duka",
+    "4. fill \"Contact Person\" = Amina azdntfw",
+    "5. fill \"Email\" = lead-azdntfw@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "CRM-2a@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom field created, then listed",
+   "url": "/dashboard/custom-fields/new-field",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2a_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/custom-fields",
+    "2. click \"+ Create Field\"",
+    "3. select \"Module / Entity Type\" = Customer",
+    "4. fill \"Field Label\" = M52 azhmztw field",
+    "5. click \"Next\"",
+    "6. click \"Next\""
+   ]
+  },
+  "CRM-2b@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Custom object type and record",
+   "url": "/dashboard/crm/objects",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-2b_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/objects",
+    "2. click \"Define a new object type (CRM administrators)\"",
+    "3. fill \"Type key\" = m52azluwzm",
+    "4. fill \"Type label\" = M52 azluwzm",
+    "5. fill \"Field key\" = serial",
+    "6. fill \"Field label\" = Serial"
+   ]
+  },
+  "CRM-3@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Duplicate contacts merged, merge logged and undoable",
+   "url": "/dashboard/crm/contacts",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-3_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/contacts",
+    "2. fill \"Full name\" = M52 Dup azocaps",
+    "3. fill \"E-mail\" = dup-azocaps@example.com"
+   ]
+  },
+  "CRM-5@cmo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cmo",
+   "flow": "Bulk edit: temperature and sales team set on all listed leads at once",
+   "url": "/dashboard/crm/views",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5_cmo/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/views",
+    "2. fill \"Code\" = M52Tazqqt3g",
+    "3. fill \"Name\" = M52 Team azqqt3g"
+   ]
+  },
+  "VO-IN@crm_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_crm_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@crm_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_crm_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@crm_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_crm_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@crm_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_crm_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@crm_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_crm_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@crm_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "crm_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_crm_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@field_marketing_agent|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_marketing_agent",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_field_marketing_agent/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@field_marketing_agent|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_marketing_agent",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_field_marketing_agent/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@field_marketing_agent|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_marketing_agent",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_field_marketing_agent/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@field_marketing_agent|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_marketing_agent",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_field_marketing_agent/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@field_marketing_agent|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_marketing_agent",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_field_marketing_agent/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@field_marketing_agent|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "field_marketing_agent",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_field_marketing_agent/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ]
   },
   "CRM-1|desktop.en": {
@@ -209,6 +1253,46 @@
     "3. fill \"E-mail\" = dup-3cgpnee@example.com"
    ]
   },
+  "CRM-5t|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5t/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 aev2c3y Territory Duka",
+    "4. fill \"Contact Person\" = Baraka aev2c3y",
+    "5. fill \"Email\" = terr-aev2c3y@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "VO-IN@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
   "CRM-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -306,6 +1390,46 @@
     "1. open /dashboard/crm/contacts",
     "2. fill \"Full name\" = M52 Dup 3j54sgz",
     "3. fill \"E-mail\" = dup-3j54sgz@example.com"
+   ]
+  },
+  "CRM-5t|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5t/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 aeysu5s Territory Duka",
+    "4. fill \"Contact Person\" = Baraka aeysu5s",
+    "5. fill \"Email\" = terr-aeysu5s@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "VO-IN@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ]
   },
   "CRM-1|desktop.tr": {
@@ -407,6 +1531,46 @@
     "3. fill \"E-mail\" = dup-3r4gfrh@example.com"
    ]
   },
+  "CRM-5t|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5t/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 ajuzst5 Territory Duka",
+    "4. fill \"Contact Person\" = Baraka ajuzst5",
+    "5. fill \"Email\" = terr-ajuzst5@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "VO-IN@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
   "CRM-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -504,6 +1668,46 @@
     "1. open /dashboard/crm/contacts",
     "2. fill \"Full name\" = M52 Dup 3eoovdm",
     "3. fill \"E-mail\" = dup-3eoovdm@example.com"
+   ]
+  },
+  "CRM-5t|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5t/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 ak79uye Territory Duka",
+    "4. fill \"Contact Person\" = Baraka ak79uye",
+    "5. fill \"Email\" = terr-ak79uye@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "VO-IN@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ]
   },
   "CRM-1|mobile.sw": {
@@ -605,6 +1809,46 @@
     "3. fill \"E-mail\" = dup-3m0oh4f@example.com"
    ]
   },
+  "CRM-5t|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5t/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 aopjtvg Territory Duka",
+    "4. fill \"Contact Person\" = Baraka aopjtvg",
+    "5. fill \"Email\" = terr-aopjtvg@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "VO-IN@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
   "CRM-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -702,6 +1946,496 @@
     "1. open /dashboard/crm/contacts",
     "2. fill \"Full name\" = M52 Dup 3ty9npt",
     "3. fill \"E-mail\" = dup-3ty9npt@example.com"
+   ]
+  },
+  "CRM-5t|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead",
+   "url": "/dashboard/crm/leads",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-5t/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/leads",
+    "2. click \"+ New Lead\"",
+    "3. fill \"Company Name\" = M52 aovz9lb Territory Duka",
+    "4. fill \"Contact Person\" = Baraka aovz9lb",
+    "5. fill \"Email\" = terr-aovz9lb@example.com",
+    "6. fill 0 required field(s) with synthetic values"
+   ]
+  },
+  "VO-IN@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@regional_sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_regional_sales_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@regional_sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_regional_sales_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@regional_sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_regional_sales_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@regional_sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_regional_sales_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@regional_sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_regional_sales_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@regional_sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "regional_sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_regional_sales_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@sales_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sales_manager/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@sales_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sales_manager/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@sales_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sales_manager/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@sales_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sales_manager/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@sales_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sales_manager/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@sales_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_manager",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sales_manager/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "CRM-6r|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6r/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 b5ayyzr denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6r|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6r/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 b5ermw4 denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6r|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6r/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 b5j7g2s denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6r|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6r/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 b5llksb denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6r|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6r/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 b5n7x3c denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "CRM-6r|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sales_order_desk",
+   "flow": "Prospecting agent: a CRM reader without edit rights is refused saving a profile",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/CRM-6r/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/prospecting",
+    "2. fill \"Name\" = M52 b5pkk8o denied profile",
+    "3. fill \"Keywords, comma separated\" = POVU"
+   ]
+  },
+  "VO-IN@sso_user|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sso_user",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sso_user/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@sso_user|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sso_user",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sso_user/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@sso_user|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sso_user",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sso_user/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@sso_user|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sso_user",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sso_user/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+   ]
+  },
+  "VO-IN@sso_user|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sso_user",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sso_user/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+   ]
+  },
+  "VO-IN@sso_user|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "sso_user",
+   "flow": "Inbox conversation reassigned from its row; the list shows the new assignee",
+   "url": "/dashboard/crm/inbox",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/VO-IN_sso_user/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/crm/inbox",
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ]
   }
  }

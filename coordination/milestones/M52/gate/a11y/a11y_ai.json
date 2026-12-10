@@ -1,6 +1,6 @@
 {
  "category": "4.10 AI",
- "updated": "2026-12-10T06:26:42.570Z",
+ "updated": "2026-12-10T09:42:13.638Z",
  "cells": {
   "AI-4|desktop.en": {
    "status": "PASS",
@@ -154,6 +154,75 @@
     "7. fill \"company_cost_per_day\" = 7.25"
    ]
   },
+  "AB-1@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-1_cto/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id e536fb93-c0c6-429c-8031-d652918a8d91",
+    "2. API POST /api/v1/ai-agents/e536fb93-c0c6-429c-8031-d652918a8d91/versions/1/request -> 200 contains \"M52 b0c4lwz approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b0c4lwz approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b0c4lwz approval agent\""
+   ]
+  },
+  "AB-2@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-2_cto/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 6e63fce9-1086-44d1-93fb-186322774c82",
+    "2. API POST /api/v1/ai-agents/6e63fce9-1086-44d1-93fb-186322774c82/versions/1/request -> 200 contains \"M52 b0kbm84 denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b0kbm84 denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b0kbm84 denial agent\""
+   ]
+  },
+  "AI-5b@cto|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-5b_cto/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id af900a55-5b71-42a3-9a94-86624dcf3de2",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/af900a55-5b71-42a3-9a94-86624dcf3de2/versions/1/request -> 200 contains \"M52 cecj6g5 budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 cecj6g5 budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\""
+   ]
+  },
   "AI-3|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -190,6 +259,75 @@
     "5. see text \"Cap / day\"",
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
+   ]
+  },
+  "AB-1@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-1_cto/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 1e9b6835-988e-4754-8871-d0cc791f15f7",
+    "2. API POST /api/v1/ai-agents/1e9b6835-988e-4754-8871-d0cc791f15f7/versions/1/request -> 200 contains \"M52 b0g0a01 approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b0g0a01 approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b0g0a01 approval agent\""
+   ]
+  },
+  "AB-2@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-2_cto/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 68176556-2c4d-4df1-9a03-3da30651e891",
+    "2. API POST /api/v1/ai-agents/68176556-2c4d-4df1-9a03-3da30651e891/versions/1/request -> 200 contains \"M52 b0okppa denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b0okppa denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b0okppa denial agent\""
+   ]
+  },
+  "AI-5b@cto|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-5b_cto/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id db0e210c-1006-4205-8ecf-0614d835cacf",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/db0e210c-1006-4205-8ecf-0614d835cacf/versions/1/request -> 200 contains \"M52 cex1e0c budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 cex1e0c budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\""
    ]
   },
   "AI-3|desktop.tr": {
@@ -230,6 +368,75 @@
     "7. fill \"company_cost_per_day\" = 7.25"
    ]
   },
+  "AB-1@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-1_cto/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 73b5e52c-5da4-44ba-88f0-699afc9bd235",
+    "2. API POST /api/v1/ai-agents/73b5e52c-5da4-44ba-88f0-699afc9bd235/versions/1/request -> 200 contains \"M52 b1z0hho approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b1z0hho approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b1z0hho approval agent\""
+   ]
+  },
+  "AB-2@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-2_cto/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 8036fa27-6db2-4758-8ed5-f813a853dbe7",
+    "2. API POST /api/v1/ai-agents/8036fa27-6db2-4758-8ed5-f813a853dbe7/versions/1/request -> 200 contains \"M52 b26nr9p denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b26nr9p denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b26nr9p denial agent\""
+   ]
+  },
+  "AI-5b@cto|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-5b_cto/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 2c44b752-4f72-4bf9-94c4-d038478201a1",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/2c44b752-4f72-4bf9-94c4-d038478201a1/versions/1/request -> 200 contains \"M52 cfgp0ke budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 cfgp0ke budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\""
+   ]
+  },
   "AI-3|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -266,6 +473,75 @@
     "5. see text \"Cap / day\"",
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
+   ]
+  },
+  "AB-1@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-1_cto/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 3742ee93-909d-4401-8956-8e5016baa8e1",
+    "2. API POST /api/v1/ai-agents/3742ee93-909d-4401-8956-8e5016baa8e1/versions/1/request -> 200 contains \"M52 b26m02s approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b26m02s approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b26m02s approval agent\""
+   ]
+  },
+  "AB-2@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-2_cto/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id aac6cff7-e74c-45f8-8ec4-300ae9d080a8",
+    "2. API POST /api/v1/ai-agents/aac6cff7-e74c-45f8-8ec4-300ae9d080a8/versions/1/request -> 200 contains \"M52 b2e1uot denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b2e1uot denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b2e1uot denial agent\""
+   ]
+  },
+  "AI-5b@cto|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-5b_cto/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 08ffd814-1471-4b1f-bbac-af3fdf01b9f3",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/08ffd814-1471-4b1f-bbac-af3fdf01b9f3/versions/1/request -> 200 contains \"M52 cg11cj0 budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 cg11cj0 budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\""
    ]
   },
   "AI-3|mobile.sw": {
@@ -306,6 +582,75 @@
     "7. fill \"company_cost_per_day\" = 7.25"
    ]
   },
+  "AB-1@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-1_cto/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id f9246f50-bc76-44b8-ad46-6fb99a61f8e8",
+    "2. API POST /api/v1/ai-agents/f9246f50-bc76-44b8-ad46-6fb99a61f8e8/versions/1/request -> 200 contains \"M52 b3movq9 approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b3movq9 approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b3movq9 approval agent\""
+   ]
+  },
+  "AB-2@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-2_cto/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 25165939-6bcb-4cd9-9833-facce99ba01d",
+    "2. API POST /api/v1/ai-agents/25165939-6bcb-4cd9-9833-facce99ba01d/versions/1/request -> 200 contains \"M52 b3v27a9 denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b3v27a9 denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b3v27a9 denial agent\""
+   ]
+  },
+  "AI-5b@cto|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-5b_cto/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id f18b0233-ebce-4137-89e0-f8a27d75946e",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/f18b0233-ebce-4137-89e0-f8a27d75946e/versions/1/request -> 200 contains \"M52 cgkqmi3 budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 cgkqmi3 budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\""
+   ]
+  },
   "AI-3|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -342,6 +687,75 @@
     "5. see text \"Cap / day\"",
     "6. see text \"Spent\"",
     "7. fill \"company_cost_per_day\" = 7.25"
+   ]
+  },
+  "AB-1@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-1_cto/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 1428cd78-6f85-4f8d-9360-eeec9c8b5ac5",
+    "2. API POST /api/v1/ai-agents/1428cd78-6f85-4f8d-9360-eeec9c8b5ac5/versions/1/request -> 200 contains \"M52 b3um81v approval agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b3um81v approval agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b3um81v approval agent\""
+   ]
+  },
+  "AB-2@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AB-2_cto/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. API POST /api/v1/ai-agents -> id 82367d44-a2a1-454f-8f97-335706a06f2b",
+    "2. API POST /api/v1/ai-agents/82367d44-a2a1-454f-8f97-335706a06f2b/versions/1/request -> 200 contains \"M52 b42hajt denial agent\"",
+    "3. as m52_owner: 1. open /dashboard/ai/agents",
+    "4. as m52_owner: 2. click \"M52 b42hajt denial agent\"",
+    "5. as m52_owner: 3. see text \"pending\"",
+    "6. as m52_owner: 4. click \"Approve @ pending\"",
+    "7. as m52_owner: 5. last response has \"current_version\":1",
+    "8. open /dashboard/ai/agents",
+    "9. click \"M52 b42hajt denial agent\""
+   ]
+  },
+  "AI-5b@cto|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cto",
+   "flow": "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored",
+   "url": "/dashboard/ai/agents",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-5b_cto/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/ai-agents -> id 4a281e1b-f1c7-4c87-a8af-3ae4d9d4cb4c",
+    "setup (m52_owner): 2. API POST /api/v1/ai-agents/4a281e1b-f1c7-4c87-a8af-3ae4d9d4cb4c/versions/1/request -> 200 contains \"M52 ch5akx8 budget agent\"",
+    "3. open /dashboard/ai/agents",
+    "4. click \"M52 ch5akx8 budget agent\"",
+    "5. see text \"pending\"",
+    "6. click \"Approve @ pending\""
    ]
   },
   "AI-1p@data_manager|desktop.en": {
@@ -527,6 +941,72 @@
     "6. last response has M52 609pwko provider answer"
    ]
   },
+  "AI-2w|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2w/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru"
+   ]
+  },
+  "AI-4b@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "url": "/dashboard/marketing/content-studio",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-4b_owner/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 4a800981-ca35-44aa-b6c8-71136f7cc4c1",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id c001652d-a4d7-49ac-a4eb-25d9fd6e635a",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/c001652d-a4d7-49ac-a4eb-25d9fd6e635a/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id aff26a21-6be5-496d-81cb-1cd0c3810110",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 af3tru0\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"c001652d-a4d7-49ac-a4eb-25d9fd6e635a\"",
+    "13. fill \"Website page id\" = aff26a21-6be5-496d-81cb-1cd0c3810110"
+   ]
+  },
+  "AI-6|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Receipt OCR on a local fixture: the real OCR engine reads a synthetic POVU receipt into a draft, a person saves the reviewed values",
+   "url": "/dashboard/expenses/receipt-ocr",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-6/desktop-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/expenses/receipt-ocr",
+    "2. upload povu-receipt-ocr.png",
+    "3. see text \"POVU Safi Supplies\"",
+    "4. see text \"read from the picture\"",
+    "5. see text \"Subtotal + VAT = total\""
+   ]
+  },
   "AI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -582,6 +1062,72 @@
     "4. click \"Send\"",
     "5. see text \"M52 62920i1 provider answer\"",
     "6. last response has M52 62920i1 provider answer"
+   ]
+  },
+  "AI-2w|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2w/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru"
+   ]
+  },
+  "AI-4b@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "url": "/dashboard/marketing/content-studio",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-4b_owner/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id aebb9e9c-3bde-472b-86b0-c09bda1f832e",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id d8165bd2-7404-4737-9612-36bf6e79ac24",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/d8165bd2-7404-4737-9612-36bf6e79ac24/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id e74c1cae-ae1a-4fd4-a8fa-b8d700e41573",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 af6nyxz\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"d8165bd2-7404-4737-9612-36bf6e79ac24\"",
+    "13. fill \"Website page id\" = e74c1cae-ae1a-4fd4-a8fa-b8d700e41573"
+   ]
+  },
+  "AI-6|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Receipt OCR on a local fixture: the real OCR engine reads a synthetic POVU receipt into a draft, a person saves the reviewed values",
+   "url": "/dashboard/expenses/receipt-ocr",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-6/desktop-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/expenses/receipt-ocr",
+    "2. upload povu-receipt-ocr.png",
+    "3. see text \"POVU Safi Supplies\"",
+    "4. see text \"read from the picture\"",
+    "5. see text \"Subtotal + VAT = total\""
    ]
   },
   "AI-1|desktop.tr": {
@@ -641,6 +1187,72 @@
     "6. last response has M52 644vcbi provider answer"
    ]
   },
+  "AI-2w|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2w/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru"
+   ]
+  },
+  "AI-4b@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "url": "/dashboard/marketing/content-studio",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-4b_owner/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 05235ade-f4b8-411e-b483-f84639b9c2fb",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id 683deb7a-9c82-4578-bcd7-8a9806e227e2",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/683deb7a-9c82-4578-bcd7-8a9806e227e2/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id ced2145d-df17-4375-b5fc-669e4757ebc8",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 ak3jy2k\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"683deb7a-9c82-4578-bcd7-8a9806e227e2\"",
+    "13. fill \"Website page id\" = ced2145d-df17-4375-b5fc-669e4757ebc8"
+   ]
+  },
+  "AI-6|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Receipt OCR on a local fixture: the real OCR engine reads a synthetic POVU receipt into a draft, a person saves the reviewed values",
+   "url": "/dashboard/expenses/receipt-ocr",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-6/desktop-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/expenses/receipt-ocr",
+    "2. upload povu-receipt-ocr.png",
+    "3. see text \"POVU Safi Supplies\"",
+    "4. see text \"read from the picture\"",
+    "5. see text \"Subtotal + VAT = total\""
+   ]
+  },
   "AI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -696,6 +1308,72 @@
     "4. click \"Send\"",
     "5. see text \"M52 65j5qjs provider answer\"",
     "6. last response has M52 65j5qjs provider answer"
+   ]
+  },
+  "AI-2w|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2w/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru"
+   ]
+  },
+  "AI-4b@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "url": "/dashboard/marketing/content-studio",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-4b_owner/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 09975bc0-673b-43e6-96db-0639b3e70919",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id b722b355-c54b-4e4e-aa5d-33b0491121fe",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/b722b355-c54b-4e4e-aa5d-33b0491121fe/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id e5cbb2b7-8bce-45de-8931-92ac87eab398",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 akdmpsk\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"b722b355-c54b-4e4e-aa5d-33b0491121fe\"",
+    "13. fill \"Website page id\" = e5cbb2b7-8bce-45de-8931-92ac87eab398"
+   ]
+  },
+  "AI-6|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Receipt OCR on a local fixture: the real OCR engine reads a synthetic POVU receipt into a draft, a person saves the reviewed values",
+   "url": "/dashboard/expenses/receipt-ocr",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-6/mobile-en-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/expenses/receipt-ocr",
+    "2. upload povu-receipt-ocr.png",
+    "3. see text \"POVU Safi Supplies\"",
+    "4. see text \"read from the picture\"",
+    "5. see text \"Subtotal + VAT = total\""
    ]
   },
   "AI-1|mobile.sw": {
@@ -755,6 +1433,72 @@
     "6. last response has M52 66si1qa provider answer"
    ]
   },
+  "AI-2w|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2w/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru"
+   ]
+  },
+  "AI-4b@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "url": "/dashboard/marketing/content-studio",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-4b_owner/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id f1b0aa27-67d2-4956-a9ba-86308356fefd",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id c025939d-2421-4236-8208-93413f8be486",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/c025939d-2421-4236-8208-93413f8be486/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id 9d12ec3b-8fa3-4302-84f5-b8e31d0ef99d",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 aoxrq2m\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"c025939d-2421-4236-8208-93413f8be486\"",
+    "13. fill \"Website page id\" = 9d12ec3b-8fa3-4302-84f5-b8e31d0ef99d"
+   ]
+  },
+  "AI-6|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Receipt OCR on a local fixture: the real OCR engine reads a synthetic POVU receipt into a draft, a person saves the reviewed values",
+   "url": "/dashboard/expenses/receipt-ocr",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-6/mobile-sw-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/expenses/receipt-ocr",
+    "2. upload povu-receipt-ocr.png",
+    "3. see text \"POVU Safi Supplies\"",
+    "4. see text \"read from the picture\"",
+    "5. see text \"Subtotal + VAT = total\""
+   ]
+  },
   "AI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -810,6 +1554,72 @@
     "4. click \"Send\"",
     "5. see text \"M52 682wn05 provider answer\"",
     "6. last response has M52 682wn05 provider answer"
+   ]
+  },
+  "AI-2w|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back",
+   "url": "/dashboard/crm/prospecting",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-2w/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. API PUT /api/v1/prospecting-agent/settings/SEARCH -> 200",
+    "2. open /dashboard/crm/prospecting",
+    "3. fill \"Search query\" = Duka Moja Nakuru"
+   ]
+  },
+  "AI-4b@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Content studio: a second role approves the submitted draft and hands it off to a website page draft",
+   "url": "/dashboard/marketing/content-studio",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-4b_owner/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "setup (m52_cmo): 1. simulator POST /llm/_control/reply text",
+    "setup (m52_cmo): 2. API POST /api/v1/content-studio/profiles -> id 5114424f-5d91-44e6-8317-6f84ae561575",
+    "setup (m52_cmo): 3. API POST /api/v1/content-studio/drafts -> id a8f98266-8145-42e1-ad51-ecb73c44ffde",
+    "setup (m52_cmo): 4. API POST /api/v1/content-studio/drafts/a8f98266-8145-42e1-ad51-ecb73c44ffde/submit -> 200 contains \"IN_REVIEW\"",
+    "5. found site \"POVU\" in GET /api/v1/cms/sites",
+    "6. API POST /api/v1/cms/pages -> id 3fedd35b-0884-4b3c-aa81-dcc5d7a2f206",
+    "7. open /dashboard/marketing/content-studio",
+    "8. click \"M52 ap4f1vr\"",
+    "9. see text \"IN_REVIEW\"",
+    "10. click \"Approve\"",
+    "11. last response has \"status\":\"APPROVED\"",
+    "12. API GET /api/v1/content-studio/drafts?status=APPROVED -> 200 contains \"a8f98266-8145-42e1-ad51-ecb73c44ffde\"",
+    "13. fill \"Website page id\" = 3fedd35b-0884-4b3c-aa81-dcc5d7a2f206"
+   ]
+  },
+  "AI-6|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Receipt OCR on a local fixture: the real OCR engine reads a synthetic POVU receipt into a draft, a person saves the reviewed values",
+   "url": "/dashboard/expenses/receipt-ocr",
+   "axe_serious_critical": [],
+   "axe_minor_moderate": [],
+   "contrast_manual": [],
+   "shots": {
+    "a11y": "shots/AI-6/mobile-tr-a11y.jpg"
+   },
+   "click_log": [
+    "1. open /dashboard/expenses/receipt-ocr",
+    "2. upload povu-receipt-ocr.png",
+    "3. see text \"POVU Safi Supplies\"",
+    "4. see text \"read from the picture\"",
+    "5. see text \"Subtotal + VAT = total\""
    ]
   }
  }

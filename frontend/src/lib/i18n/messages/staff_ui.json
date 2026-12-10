@@ -16322,7 +16322,20 @@
   "Scan to add (product, GS1 case label, lot label or pallet SSCC)": "Scan to add (product, GS1 case label, lot label or pallet SSCC)",
   "Sold {sold} · already returned {returned} · left {left}": "Sold {sold} · already returned {returned} · left {left}",
   "left {left}": "left {left}",
-  "{item} was not sold on order {order}.": "{item} was not sold on order {order}."
+  "{item} was not sold on order {order}.": "{item} was not sold on order {order}.",
+  "Document type": "Document type",
+  "Receipt or invoice picture": "Receipt or invoice picture",
+  "Filter by material type": "Filter by material type",
+  "Statutory report lines": "Statutory report lines",
+  "Payroll lines": "Payroll lines",
+  "BOM lines": "BOM lines",
+  "Scaled BOM lines": "Scaled BOM lines",
+  "Prediction horizon": "Prediction horizon",
+  "Toggle sidebar": "Toggle sidebar",
+  "More options": "More options",
+  "Designer action": "Designer action",
+  "Template canvas": "Template canvas",
+  "Posting rules": "Posting rules"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32647,7 +32660,20 @@
   "Scan to add (product, GS1 case label, lot label or pallet SSCC)": "Changanua ili kuongeza (bidhaa, lebo ya GS1 ya katoni, lebo ya bechi au SSCC ya paleti)",
   "Sold {sold} · already returned {returned} · left {left}": "Zimeuzwa {sold} · zimesharejeshwa {returned} · zimebaki {left}",
   "left {left}": "zimebaki {left}",
-  "{item} was not sold on order {order}.": "{item} haikuuzwa kwenye agizo {order}."
+  "{item} was not sold on order {order}.": "{item} haikuuzwa kwenye agizo {order}.",
+  "Document type": "Aina ya hati",
+  "Receipt or invoice picture": "Picha ya risiti au ankara",
+  "Filter by material type": "Chuja kwa aina ya malighafi",
+  "Statutory report lines": "Mistari ya ripoti za kisheria",
+  "Payroll lines": "Mistari ya mishahara",
+  "BOM lines": "Mistari ya BOM",
+  "Scaled BOM lines": "Mistari ya BOM iliyopimwa",
+  "Prediction horizon": "Kipindi cha utabiri",
+  "Toggle sidebar": "Badilisha upau wa pembeni",
+  "More options": "Chaguo zaidi",
+  "Designer action": "Kitendo cha kibuni",
+  "Template canvas": "Turubai ya kiolezo",
+  "Posting rules": "Kanuni za kuingiza hesabu"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -48972,6 +48998,19 @@
   "Scan to add (product, GS1 case label, lot label or pallet SSCC)": "Eklemek için okutun (ürün, GS1 koli etiketi, parti etiketi veya palet SSCC)",
   "Sold {sold} · already returned {returned} · left {left}": "Satılan {sold} · iade edilmiş {returned} · kalan {left}",
   "left {left}": "kalan {left}",
-  "{item} was not sold on order {order}.": "{item}, {order} siparişinde satılmadı."
+  "{item} was not sold on order {order}.": "{item}, {order} siparişinde satılmadı.",
+  "Document type": "Belge türü",
+  "Receipt or invoice picture": "Fiş veya fatura resmi",
+  "Filter by material type": "Malzeme türüne göre filtrele",
+  "Statutory report lines": "Yasal rapor satırları",
+  "Payroll lines": "Bordro satırları",
+  "BOM lines": "Ürün reçetesi satırları",
+  "Scaled BOM lines": "Ölçeklenmiş reçete satırları",
+  "Prediction horizon": "Tahmin ufku",
+  "Toggle sidebar": "Kenar çubuğunu aç/kapat",
+  "More options": "Daha fazla seçenek",
+  "Designer action": "Tasarımcı eylemi",
+  "Template canvas": "Şablon tuvali",
+  "Posting rules": "Kayıt kuralları"
  }
 }
