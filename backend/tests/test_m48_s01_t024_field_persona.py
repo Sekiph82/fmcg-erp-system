@@ -48,7 +48,7 @@ async def _setup():
     from app.models.dunning import DunningCase, DunningCaseStatus
     from app.models.sales import Customer, CustomerChannel, Invoice, InvoiceStatus, SalesOrder, SOStatus
     from app.models.user import User
-    from app.models.van_sales import Van, VanVisit
+    from app.models.van_sales import Van, VanStock, VanVisit
 
     s = uuid.uuid4().hex[:8]
     async with AsyncSessionLocal() as db:
@@ -96,6 +96,7 @@ async def _setup():
         await db.flush()
         visits = [VanVisit(van_id=van.id, customer_id=cust["c1"].id, route_date=date.today(), sequence_no=n) for n in (1, 2, 3, 4)]
         db.add_all(visits)
+        db.add(VanStock(van_id=van.id, item_id=product.id, quantity=Decimal("100")))  # a sale above what the van holds is refused
         await db.commit()
         return SimpleNamespace(U={k: _as(u, *PERMS.get(k, ())) for k, u in users.items()}, c={k: v.id for k, v in cust.items()},
                                inv={k: v.id for k, v in invs.items()}, van=van.id, v1=visits[0].id, v2=visits[1].id,
