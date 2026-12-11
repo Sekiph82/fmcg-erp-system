@@ -16360,7 +16360,12 @@
   "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).": "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).",
   "Backorder": "Backorder",
   "Promise date": "Promise date",
-  "No planned supply covers it": "No planned supply covers it"
+  "No planned supply covers it": "No planned supply covers it",
+  "Backorder added to production.": "Backorder added to production.",
+  "Production could not take the backorder; the reason is shown on the line.": "Production could not take the backorder; the reason is shown on the line.",
+  "Added to production": "Added to production",
+  "Not added to production": "Not added to production",
+  "Add backorder to production": "Add backorder to production"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32723,7 +32728,12 @@
   "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).": "Kiasi kilicho wazi kisichofunikwa na stoo iliyohifadhiwa, na tarehe ya kwanza uzalishaji au manunuzi yaliyopangwa yanaweza kukifunika (oda zilizothibitishwa mapema zinahudumiwa kwanza).",
   "Backorder": "Inasubiri stoo",
   "Promise date": "Tarehe ya ahadi",
-  "No planned supply covers it": "Hakuna mzigo uliopangwa unaokifunika"
+  "No planned supply covers it": "Hakuna mzigo uliopangwa unaokifunika",
+  "Backorder added to production.": "Kiasi kinachosubiri kimeongezwa kwenye uzalishaji.",
+  "Production could not take the backorder; the reason is shown on the line.": "Uzalishaji haukuweza kuchukua kiasi kinachosubiri; sababu imeonyeshwa kwenye mstari.",
+  "Added to production": "Imeongezwa kwenye uzalishaji",
+  "Not added to production": "Haijaongezwa kwenye uzalishaji",
+  "Add backorder to production": "Ongeza kinachosubiri kwenye uzalishaji"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49086,6 +49096,11 @@
   "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).": "Ayrılmış stokla karşılanmayan açık miktar ve planlı üretim ya da satınalmanın bunu karşılayabileceği ilk tarih (önce onaylanan siparişlere önce verilir).",
   "Backorder": "Beklemede",
   "Promise date": "Söz tarihi",
-  "No planned supply covers it": "Bunu karşılayan planlı giriş yok"
+  "No planned supply covers it": "Bunu karşılayan planlı giriş yok",
+  "Backorder added to production.": "Bekleyen miktar üretime eklendi.",
+  "Production could not take the backorder; the reason is shown on the line.": "Üretim bekleyen miktarı alamadı; nedeni satırda yazıyor.",
+  "Added to production": "Üretime eklendi",
+  "Not added to production": "Üretime eklenmedi",
+  "Add backorder to production": "Bekleyeni üretime ekle"
  }
 }

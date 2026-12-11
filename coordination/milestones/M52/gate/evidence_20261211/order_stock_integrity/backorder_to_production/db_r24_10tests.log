@@ -1,0 +1,17 @@
+C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..........                                                               [100%]
+============================== warnings summary ===============================
+tests/test_r24_order_stock_integrity_db.py::test_scenario_a_three_distributors_race_for_100_with_2000_planned_next_week
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\tests\test_r24_order_stock_integrity_db.py:37: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+    product = Product(sku=f"POVU-SH06-{s}", name=f"POVU Shampoo 0.6 L {s}", category=ProductCategory.OTHER,
+
+tests/test_r24_order_stock_integrity_db.py::test_two_van_sales_cannot_sell_more_than_the_van_holds
+tests/test_r24_order_stock_integrity_db.py::test_two_van_sales_cannot_sell_more_than_the_van_holds
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\van_sales_service.py:36: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    ts = datetime.utcnow().strftime("%Y%m%d%H%M%S")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 3 warnings in 11.49s

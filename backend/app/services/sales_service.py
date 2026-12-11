@@ -406,6 +406,10 @@ async def confirm_so(db: AsyncSession, so: SalesOrder, user_id: uuid.UUID) -> Sa
         except HTTPException as exc:
             if not (isinstance(exc.detail, dict) and exc.detail.get("error") == "INSUFFICIENT_STOCK"):
                 raise
+    # What stock could not cover goes to production when recipe materials and capacity allow (line keeps the reason
+    # when not).
+    from app.services import backorder_production_service
+    await backorder_production_service.plan_backorders(db, so, user_id)
     return so
 
 
@@ -544,6 +548,9 @@ async def cancel_so(db: AsyncSession, so: SalesOrder) -> SalesOrder:
     # Release any reservation (a partly reserved order is still CONFIRMED)
     if so.status in (SOStatus.CONFIRMED, SOStatus.ALLOCATED) and so.warehouse_id:
         await _release_so_allocation(db, so)
+    if so.status in (SOStatus.CONFIRMED, SOStatus.ALLOCATED):
+        from app.services import backorder_production_service
+        await backorder_production_service.release_for_cancelled_order(db, so)
     so.status = SOStatus.CANCELLED
     await db.flush()
     return so

@@ -74,6 +74,27 @@ async def _order(db, s, n, product, customer, qty, wh=None, status="DRAFT", pric
     return so
 
 
+async def _recipe_with_base(db, s, product, base_kg_on_hand, per_unit=Decimal("0.5")):
+    """Approved recipe: `per_unit` KG POVU shampoo base per bottle; `base_kg_on_hand` KG of it in a raw warehouse."""
+    from app.models.inventory import Stock, StockType
+    from app.models.master import Material, MaterialType, UnitOfMeasure, Warehouse, WarehouseType
+    from app.models.recipe import Recipe, RecipeItem, RecipeStatus
+
+    base = Material(code=f"POVU-BASE-{s}", name=f"POVU shampoo base {s}", material_type=MaterialType.RAW,
+                    uom=UnitOfMeasure.KG)
+    raw_wh = Warehouse(code=f"POVU-RAW-{s}", name=f"POVU raw warehouse {s}", warehouse_type=WarehouseType.RAW_MATERIAL)
+    recipe = Recipe(product_id=product.id, version="1", name=f"POVU shampoo recipe {s}", status=RecipeStatus.APPROVED,
+                    is_active=True)
+    db.add_all([base, raw_wh, recipe])
+    await db.flush()
+    db.add(RecipeItem(recipe_id=recipe.id, material_id=base.id, line_no=1, quantity=per_unit, unit="KG"))
+    db.add(Stock(stock_type=StockType.MATERIAL, warehouse_id=raw_wh.id, material_id=base.id,
+                 quantity_on_hand=base_kg_on_hand, quantity_reserved=Decimal("0"), quantity_available=base_kg_on_hand,
+                 is_blocked=False))
+    await db.flush()
+    return recipe
+
+
 async def _confirm_in_own_session(so_id):
     """One request: its own session, loads the order like the endpoint does, confirms, commits."""
     from app.db.session import AsyncSessionLocal
@@ -105,7 +126,6 @@ async def test_scenario_a_three_distributors_race_for_100_with_2000_planned_next
     from app.db.session import AsyncSessionLocal
     from app.models.inventory import Stock
     from app.models.production import ProductionOrder, ProductionOrderStatus
-    from app.models.recipe import Recipe, RecipeStatus
     from app.models.sales import SOStatus
     from app.services import atp_service
 
@@ -114,17 +134,16 @@ async def test_scenario_a_three_distributors_race_for_100_with_2000_planned_next
         product, wh = await _ctx(db, s)
         stock = await _stock(db, product, wh, Decimal("100"))
         orders = [await _order(db, s, n, product, await _customer(db, s, n), Decimal("1000"), wh) for n in range(3)]
-        recipe = Recipe(product_id=product.id, version="1", name=f"POVU shampoo recipe {s}", status=RecipeStatus.APPROVED,
-                        is_active=True)
-        db.add(recipe)
-        await db.flush()
+        # 0.5 KG POVU base per bottle, 3000 KG usable: enough for 4900 bottles
+        recipe = await _recipe_with_base(db, s, product, Decimal("3000"))
         next_week = datetime.now(timezone.utc) + timedelta(days=7)
-        db.add(ProductionOrder(order_no=f"POVU-PO-{s}", product_id=product.id, recipe_id=recipe.id,
+        plan = ProductionOrder(order_no=f"POVU-PO-{s}", product_id=product.id, recipe_id=recipe.id,
                                planned_quantity=Decimal("2000"), uom="PCS", status=ProductionOrderStatus.PLANNED,
                                target_warehouse_id=wh.id, scheduled_start=next_week - timedelta(days=1),
-                               scheduled_end=next_week))
+                               scheduled_end=next_week)
+        db.add(plan)
         await db.commit()
-        ids, stock_id, wh_id, pid = [o.id for o in orders], stock.id, wh.id, product.id
+        ids, stock_id, wh_id, pid, plan_id = [o.id for o in orders], stock.id, wh.id, product.id, plan.id
 
     results = await asyncio.gather(*[_confirm_in_own_session(i) for i in ids])
     assert results == ["ok", "ok", "ok"]          # all three are accepted as orders ...
@@ -138,19 +157,27 @@ async def test_scenario_a_three_distributors_race_for_100_with_2000_planned_next
                                                                                        Decimal("0.000"))
         assert all(so.status == SOStatus.CONFIRMED for so, _ in rows)    # none is fully reserved: 2900 stays on backorder
 
-        # promise from next week's 2000, in confirmation order: earlier orders are served first
-        queue = sorted(rows, key=lambda r: r[0].confirmed_at)
-        ahead, promised = Decimal("0"), []
-        for so, line in queue:
+        # the 2900 backorder went to production: next week's 2000 grew to 4900 (materials are enough, no capacity model)
+        plan = await db.get(ProductionOrder, plan_id, populate_existing=True)
+        assert plan.planned_quantity == Decimal("4900.000"), plan.planned_quantity
+        assert plan.status == ProductionOrderStatus.PLANNED
+        assert sorted(float(line.production_planned_qty) for _, line in rows) == [900.0, 1000.0, 1000.0]
+        assert all(line.production_order_id == plan_id for _, line in rows)
+        assert all("added to production order" in line.production_plan_note for _, line in rows)
+        # so every order can be promised next week, earlier confirmations first
+        for so, line in sorted(rows, key=lambda r: r[0].confirmed_at):
             open_qty = line.ordered_quantity - line.allocated_quantity
             p = await atp_service.promise(db, pid, open_qty, wh_id, exclude_so_id=so.id, confirmed_before=so.confirmed_at)
-            expected = next_week.date().isoformat() if Decimal("2000") - ahead >= open_qty else None
-            assert p["promise_date"] == expected, (p, ahead, open_qty)
+            assert p["promise_date"] == next_week.date().isoformat(), p
             assert p["free_now"] == 0.0
-            promised.append(p["promise_date"])
-            ahead += open_qty
-        assert promised.count(None) >= 1           # 2900 open > 2000 planned: the last in the queue cannot be promised
-        assert any(promised)                       # the first in the queue gets next week's date
+
+    # confirming again hands nothing twice
+    async with AsyncSessionLocal() as db:
+        from app.models.sales import SalesOrder
+        from app.services import backorder_production_service
+        so = await db.get(SalesOrder, ids[0])
+        assert await backorder_production_service.plan_backorders(db, so, None) == []
+        await db.rollback()
 
 
 @pytest.mark.asyncio
@@ -169,6 +196,10 @@ async def test_scenario_b_ten_customers_race_for_5_with_no_supply():
 
     results = await asyncio.gather(*[_confirm_in_own_session(i) for i in ids])
     assert results == ["ok"] * 10
+
+    async with AsyncSessionLocal() as db:   # nothing planned and no recipe: production cannot take the backorder, says why
+        notes = {line.production_plan_note for _, line in await _lines(db, ids) if line.allocated_quantity == 0}
+        assert notes == {"No approved active recipe for this product: production cannot be planned."}, notes
 
     async with AsyncSessionLocal() as db:
         st = await db.get(Stock, stock_id)
@@ -365,3 +396,123 @@ async def test_two_van_sales_cannot_sell_more_than_the_van_holds():
     async with AsyncSessionLocal() as db:
         left = (await db.execute(select(VanStock.quantity).where(VanStock.van_id == van_id))).scalar_one()
         assert left == Decimal("2.000")             # 5 - 3; the second sale of 3 was refused, not clamped to zero
+
+
+async def _planned(db, s, product, wh, recipe, qty, days=7, status="PLANNED"):
+    from app.models.production import ProductionOrder, ProductionOrderStatus
+
+    end = datetime.now(timezone.utc) + timedelta(days=days)
+    po = ProductionOrder(order_no=f"POVU-PO-{s}-{uuid4().hex[:4]}", product_id=product.id, recipe_id=recipe.id,
+                         planned_quantity=qty, uom="PCS", status=ProductionOrderStatus(status), target_warehouse_id=wh.id,
+                         scheduled_start=end - timedelta(days=1), scheduled_end=end)
+    db.add(po)
+    await db.flush()
+    return po
+
+
+@pytest.mark.asyncio
+async def test_backorder_is_not_added_to_production_when_materials_are_short():
+    from app.db.session import AsyncSessionLocal
+    from app.models.production import ProductionOrder
+
+    s = uuid4().hex[:10]
+    async with AsyncSessionLocal() as db:
+        product, wh = await _ctx(db, s)
+        await _stock(db, product, wh, Decimal("100"))
+        recipe = await _recipe_with_base(db, s, product, Decimal("1200"))      # 2000 + 900 bottles need 1450 KG
+        plan = await _planned(db, s, product, wh, recipe, Decimal("2000"))
+        so = await _order(db, s, 1, product, await _customer(db, s, 1), Decimal("1000"), wh)
+        await db.commit()
+        so_id, plan_id = so.id, plan.id
+
+    assert await _confirm_in_own_session(so_id) == "ok"     # the order is still accepted
+    async with AsyncSessionLocal() as db:
+        plan = await db.get(ProductionOrder, plan_id)
+        (_, line), = await _lines(db, [so_id])
+        assert plan.planned_quantity == Decimal("2000.000")                    # plan unchanged
+        assert line.allocated_quantity == Decimal("100.000") and line.production_planned_qty == 0
+        assert line.production_plan_note.startswith("Material POVU shampoo base") and "is short: 1450.000 KG" in \
+            line.production_plan_note, line.production_plan_note
+
+
+@pytest.mark.asyncio
+async def test_backorder_makes_a_new_production_order_unless_the_work_center_is_full():
+    from app.db.session import AsyncSessionLocal
+    from app.models.master import Product, ProductCategory, UnitOfMeasure
+    from app.models.production import ProductionOrder, ProductionOrderStatus
+    from app.models.production_advanced import Routing, RoutingStep, WorkCenter
+
+    s = uuid4().hex[:10]
+    async with AsyncSessionLocal() as db:
+        product, wh = await _ctx(db, s)
+        recipe = await _recipe_with_base(db, s, product, Decimal("5000"))
+        line_wc = WorkCenter(work_center_id=f"POVU-FILL-{s}", name=f"POVU filler {s}", capacity=Decimal("100"))
+        other = Product(sku=f"POVU-SH04-{s}", name=f"POVU Shampoo 0.4 L {s}", category=ProductCategory.OTHER,
+                        uom=UnitOfMeasure.PCS)
+        db.add_all([line_wc, other])
+        await db.flush()
+        for p in (product, other):
+            r = Routing(routing_id=f"POVU-RT-{p.sku}", product_id=p.id, is_active=True)
+            db.add(r)
+            await db.flush()
+            db.add(RoutingStep(routing_id=r.id, step_number=1, operation="Filling", work_center_id=line_wc.id))
+        await db.flush()
+        free_so = await _order(db, s, 1, product, await _customer(db, s, 1), Decimal("300"), wh)
+        await db.commit()
+        free_id, other_id, recipe_id = free_so.id, other.id, recipe.id
+
+    # filler free: a new PLANNED order of 300 is made (3 h at 100/h fits the first shift)
+    assert await _confirm_in_own_session(free_id) == "ok"
+    async with AsyncSessionLocal() as db:
+        (_, line), = await _lines(db, [free_id])
+        po = await db.get(ProductionOrder, line.production_order_id)
+        assert (po.planned_quantity, po.status, po.recipe_id) == (Decimal("300.000"), ProductionOrderStatus.PLANNED, recipe_id)
+        assert line.production_planned_qty == Decimal("300.000")
+        # now fill the filler: a released 0.4 L run of 3000 (30 h) over the same window
+        db.add(ProductionOrder(order_no=f"POVU-PO-OTHER-{s}", product_id=other_id, recipe_id=recipe_id,
+                               planned_quantity=Decimal("3000"), uom="PCS", status=ProductionOrderStatus.RELEASED,
+                               target_warehouse_id=po.target_warehouse_id, scheduled_start=po.scheduled_start - timedelta(hours=2),
+                               scheduled_end=po.scheduled_end + timedelta(hours=2)))
+        product = await db.get(Product, po.product_id)
+        from app.models.master import Warehouse
+        wh = await db.get(Warehouse, po.target_warehouse_id)
+        full_so = await _order(db, s, 2, product, await _customer(db, s, 2), Decimal("200"), wh)
+        await db.commit()
+        full_id, first_po_id = full_so.id, po.id
+
+    assert await _confirm_in_own_session(full_id) == "ok"
+    async with AsyncSessionLocal() as db:
+        (_, line), = await _lines(db, [full_id])
+        po = await db.get(ProductionOrder, first_po_id, populate_existing=True)
+        assert po.planned_quantity == Decimal("300.000")                       # not grown
+        assert line.production_planned_qty == 0
+        assert line.production_plan_note.startswith("Capacity is short: Work center POVU filler"), line.production_plan_note
+
+
+@pytest.mark.asyncio
+async def test_cancelled_order_takes_its_backorder_back_out_of_production():
+    from app.db.session import AsyncSessionLocal
+    from app.models.production import ProductionOrder
+    from app.models.sales import SalesOrder
+    from app.services import sales_service
+
+    s = uuid4().hex[:10]
+    async with AsyncSessionLocal() as db:
+        product, wh = await _ctx(db, s)
+        recipe = await _recipe_with_base(db, s, product, Decimal("5000"))
+        plan = await _planned(db, s, product, wh, recipe, Decimal("2000"))
+        so = await _order(db, s, 1, product, await _customer(db, s, 1), Decimal("1000"), wh)
+        await db.commit()
+        so_id, plan_id = so.id, plan.id
+
+    assert await _confirm_in_own_session(so_id) == "ok"
+    async with AsyncSessionLocal() as db:
+        assert (await db.get(ProductionOrder, plan_id)).planned_quantity == Decimal("3000.000")
+        so = await db.get(SalesOrder, so_id)
+        await sales_service.cancel_so(db, so)
+        await db.commit()
+    async with AsyncSessionLocal() as db:
+        plan = await db.get(ProductionOrder, plan_id)
+        (_, line), = await _lines(db, [so_id])
+        assert plan.planned_quantity == Decimal("2000.000")
+        assert line.production_planned_qty == 0 and "taken back out" in line.production_plan_note

@@ -1010,8 +1010,30 @@ async def order_available_to_promise(
         lines.append({"line_no": line.line_no, "product_id": str(line.product_id),
                       "ordered": float(line.ordered_quantity), "reserved": float(line.allocated_quantity),
                       "shipped": float(line.shipped_quantity), "backorder": float(open_qty),
-                      "promise_date": p["promise_date"] if p else None, "note": p["note"] if p else "Reserved in full."})
+                      "promise_date": p["promise_date"] if p else None, "note": p["note"] if p else "Reserved in full.",
+                      "production_planned": float(line.production_planned_qty or 0),
+                      "production_note": line.production_plan_note})
     return {"so_id": str(so.id), "order_no": so.order_no, "status": so.status.value, "lines": lines}
+
+
+@router.post("/orders/{so_id}/plan-backorder")
+async def plan_order_backorder(
+    so_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Retry handing the order's backorder to production (after materials arrived, a recipe was approved, ...)."""
+    from app.services import backorder_production_service
+
+    so = await crud.get_so(db, so_id)
+    if not so:
+        raise HTTPException(404, "Sales order not found")
+    _require_so_action(current_user, so, "edit")
+    if so.status not in (SOStatus.CONFIRMED, SOStatus.ALLOCATED):
+        raise HTTPException(422, "Only a confirmed order can hand its backorder to production.")
+    results = await backorder_production_service.plan_backorders(db, so, current_user.id)
+    await db.commit()
+    return {"so_id": str(so.id), "lines": results}
 
 
 # ── Order Margin ──────────────────────────────────────────────────────────────

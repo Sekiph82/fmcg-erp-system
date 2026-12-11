@@ -81,6 +81,16 @@ export default function SODetailPage() {
     onError: (e) => toast("error", extractApiError(e)),
   });
 
+  const planBoMut = useMutation({
+    mutationFn: () => salesApi.planBackorder(id),
+    onSuccess: (r) => {
+      qc.invalidateQueries({ queryKey: ["sales-order-atp", id] });
+      const ok = r.lines.filter((l) => l.planned).length;
+      toast(ok ? "success" : "error", ok ? xlate("Backorder added to production.") : xlate("Production could not take the backorder; the reason is shown on the line."));
+    },
+    onError: (e) => toast("error", extractApiError(e)),
+  });
+
   const cancelMut = useMutation({
     mutationFn: () => salesApi.cancelOrder(id),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["sales-order", id] }); toast("success", xlate("Order cancelled")); },
@@ -320,8 +330,19 @@ export default function SODetailPage() {
                 <span className={l.promise_date ? "text-green-700" : "text-red-700"}>
                   {l.promise_date ? `${xlate("Promise date")}: ${l.promise_date}` : xlate("No planned supply covers it")}
                 </span>
+                {l.production_planned > 0 && (
+                  <span className="text-blue-700">{xlate("Added to production")}: <b>{l.production_planned.toLocaleString()}</b></span>)}
+                {l.production_note && l.production_planned < l.backorder && (
+                  <span className="w-full text-xs text-amber-700">{xlate("Not added to production")}: {l.production_note}</span>)}
               </li>))}
           </ul>
+          {atp.lines.some((l) => l.backorder > l.production_planned) && (
+            <div className="px-6 py-3 border-t">
+              <button type="button" onClick={() => planBoMut.mutate()} disabled={planBoMut.isPending}
+                className="text-sm px-3 py-1.5 rounded border border-blue-600 text-blue-700 hover:bg-blue-50 disabled:opacity-50">
+                {xlate("Add backorder to production")}
+              </button>
+            </div>)}
         </div>
       )}
 

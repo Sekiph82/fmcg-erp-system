@@ -408,6 +408,11 @@ export const salesApi = {
     const res = await apiClient.get<OrderAtp>(`/api/v1/sales/orders/${id}/atp`);
     return res.data;
   },
+  /** Retry handing the order's backorder to production (materials arrived, recipe approved, capacity freed). */
+  async planBackorder(id: string): Promise<{ so_id: string; lines: { line_no: number; planned: boolean; note: string }[] }> {
+    const res = await apiClient.post(`/api/v1/sales/orders/${id}/plan-backorder`, {});
+    return res.data;
+  },
   async cancelOrder(id: string): Promise<SalesOrder> {
     const res = await apiClient.post<SalesOrder>(`/api/v1/sales/orders/${id}/cancel`, {});
     return res.data;
@@ -515,5 +520,5 @@ export function extractApiError(error: unknown): string {
 }
 
 export interface OrderAtpLine { line_no: number; product_id: string; ordered: number; reserved: number; shipped: number;
-  backorder: number; promise_date: string | null; note: string }
+  backorder: number; promise_date: string | null; note: string; production_planned: number; production_note: string | null }
 export interface OrderAtp { so_id: string; order_no: string; status: string; lines: OrderAtpLine[] }

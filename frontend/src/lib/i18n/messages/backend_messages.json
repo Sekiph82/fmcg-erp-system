@@ -3763,7 +3763,8 @@
   "Shipment line product does not match order line {line_no}": "Shipment line product does not match order line {line_no}",
   "Shipment line quantity must be greater than zero": "Shipment line quantity must be greater than zero",
   "Shipment line refers to a line of another order": "Shipment line refers to a line of another order",
-  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse."
+  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.",
+  "Only a confirmed order can hand its backorder to production.": "Only a confirmed order can hand its backorder to production."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7529,7 +7530,8 @@
   "Shipment line product does not match order line {line_no}": "Bidhaa ya mstari wa usafirishaji hailingani na mstari wa oda {line_no}",
   "Shipment line quantity must be greater than zero": "Kiasi cha mstari wa usafirishaji lazima kiwe zaidi ya sifuri",
   "Shipment line refers to a line of another order": "Mstari wa usafirishaji unarejelea mstari wa oda nyingine",
-  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "Oda hii tayari ina stoo iliyohifadhiwa katika ghala jingine; hifadhi kilichobaki kutoka ghala hilo."
+  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "Oda hii tayari ina stoo iliyohifadhiwa katika ghala jingine; hifadhi kilichobaki kutoka ghala hilo.",
+  "Only a confirmed order can hand its backorder to production.": "Ni oda iliyothibitishwa pekee inayoweza kupeleka kiasi kinachosubiri kwenye uzalishaji."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11295,6 +11297,7 @@
   "Shipment line product does not match order line {line_no}": "Sevkiyat satırındaki ürün {line_no} numaralı sipariş satırıyla eşleşmiyor",
   "Shipment line quantity must be greater than zero": "Sevkiyat satırı miktarı sıfırdan büyük olmalı",
   "Shipment line refers to a line of another order": "Sevkiyat satırı başka bir siparişin satırını gösteriyor",
-  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "Bu sipariş için başka bir depoda zaten stok ayrılmış; kalanını o depodan tahsis edin."
+  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "Bu sipariş için başka bir depoda zaten stok ayrılmış; kalanını o depodan tahsis edin.",
+  "Only a confirmed order can hand its backorder to production.": "Bekleyen miktarı yalnızca onaylı sipariş üretime verebilir."
  }
 }

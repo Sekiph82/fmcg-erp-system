@@ -214,6 +214,11 @@ class SOLine(Base, TimestampMixin):
     shipped_quantity = Column(Numeric(14, 3), nullable=False, default=0)
     cost_price = Column(Numeric(14, 4), nullable=True)
     notes = Column(Text, nullable=True)
+    # backorder handed to production (20270102_0145): quantity taken on, the production order, why the rest was not
+    production_planned_qty = Column(Numeric(14, 3), nullable=False, default=0, server_default="0")
+    production_order_id = Column(UUID(as_uuid=True), ForeignKey("production_orders.id", ondelete="SET NULL"), nullable=True,
+                                 index=True)
+    production_plan_note = Column(Text, nullable=True)
 
     so = relationship("SalesOrder", back_populates="lines")
     product = relationship("Product")
