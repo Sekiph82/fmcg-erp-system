@@ -1,0 +1,309 @@
+  PASS    social.linkedin.(network).channel_add.marketer mobile.tr 
+== linkedin/text mobile.tr
+  PASS    social.linkedin.text.create_draft.marketer mobile.tr 
+  PASS    social.linkedin.text.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.linkedin.text.request_approval.marketer mobile.tr 
+  PASS    social.linkedin.text.self_approval_refused.marketer mobile.tr 
+  PASS    social.linkedin.text.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.linkedin.text.submit.marketer mobile.tr 
+  PASS    social.linkedin.text.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+  PASS    social.linkedin.(network).delete_published.marketer mobile.tr - the network confirmed the delete; the card shows DELETED
+== linkedin/link mobile.tr
+  PASS    social.linkedin.link.create_draft.marketer mobile.tr 
+  PASS    social.linkedin.link.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.linkedin.link.request_approval.marketer mobile.tr 
+  PASS    social.linkedin.link.self_approval_refused.marketer mobile.tr 
+  PASS    social.linkedin.link.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.linkedin.link.submit.marketer mobile.tr 
+  PASS    social.linkedin.link.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== linkedin/image mobile.tr
+  PASS    social.linkedin.image.create_draft.marketer mobile.tr 
+  PASS    social.linkedin.image.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.linkedin.image.request_approval.marketer mobile.tr 
+  PASS    social.linkedin.image.self_approval_refused.marketer mobile.tr 
+  PASS    social.linkedin.image.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.linkedin.image.submit.marketer mobile.tr 
+  PASS    social.linkedin.image.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== linkedin/images mobile.tr
+  PASS    social.linkedin.images.create_draft.marketer mobile.tr 
+  PASS    social.linkedin.images.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.linkedin.images.request_approval.marketer mobile.tr 
+  PASS    social.linkedin.images.self_approval_refused.marketer mobile.tr 
+  PASS    social.linkedin.images.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.linkedin.images.submit.marketer mobile.tr 
+  PASS    social.linkedin.images.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== linkedin/video mobile.tr
+  PASS    social.linkedin.video.create_draft.marketer mobile.tr 
+  PASS    social.linkedin.video.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.linkedin.video.request_approval.marketer mobile.tr 
+  PASS    social.linkedin.video.self_approval_refused.marketer mobile.tr 
+  PASS    social.linkedin.video.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.linkedin.video.submit.marketer mobile.tr 
+  PASS    social.linkedin.video.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== linkedin/document mobile.tr
+  PASS    social.linkedin.document.create_draft.marketer mobile.tr 
+  PASS    social.linkedin.document.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.linkedin.document.request_approval.marketer mobile.tr 
+  PASS    social.linkedin.document.self_approval_refused.marketer mobile.tr 
+  PASS    social.linkedin.document.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.linkedin.document.submit.marketer mobile.tr 
+  PASS    social.linkedin.document.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== linkedin/poll mobile.tr
+  PASS    social.linkedin.poll.create_draft.marketer mobile.tr 
+  PASS    social.linkedin.poll.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.linkedin.poll.request_approval.marketer mobile.tr 
+  PASS    social.linkedin.poll.self_approval_refused.marketer mobile.tr 
+  PASS    social.linkedin.poll.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.linkedin.poll.submit.marketer mobile.tr 
+  PASS    social.linkedin.poll.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== linkedin network-level operations mobile.tr
+  PASS    social.linkedin.(network).failure_injection_failed.marketer mobile.tr 
+  PASS    social.linkedin.(network).retry_after_failure.marketer mobile.tr 
+  PASS    social.linkedin.(network).edit_after_approval_new_version.marketer mobile.tr 
+  PASS    social.linkedin.(network).cancel.marketer mobile.tr 
+  PASS    social.linkedin.(network).double_click_submit_no_duplicate.marketer mobile.tr - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.linkedin.text.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.linkedin.(network).publish_quota_stated.marketer mobile.tr - capabilities tab states the limit: "Publish quota: at most 150 posts per day"
+  PASS    social.linkedin.carousel.disabled_in_ui.marketer mobile.tr - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.linkedin.(comments).moderate_read.marketer mobile.tr - Poll now answered: "Sorgulandı."
+  PASS    social.linkedin.(comments).moderate_hide.marketer mobile.tr - capability table says "hide NO" with the official reason
+  PASS    social.linkedin.(network).insights_refresh.marketer mobile.tr - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.linkedin.text.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.linkedin.link.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.linkedin.image.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.linkedin.images.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.linkedin.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.linkedin.document.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.linkedin.poll.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 6 of 500 posts; sample: Another post on this channel at 2026-12-20T14:03:00+00:00 (within 30 minutes).
+  PASS    social.linkedin.(comments).moderate_reply.marketer mobile.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.linkedin.(comments).moderate_delete.marketer mobile.tr - status "Ağda silindi."
+  PASS    social.x.(network).channel_add.marketer mobile.tr 
+== x/text mobile.tr
+  PASS    social.x.text.create_draft.marketer mobile.tr 
+  PASS    social.x.text.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.tr 
+  PASS    social.x.text.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.text.submit.marketer mobile.tr 
+  PASS    social.x.text.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer mobile.tr - the network confirmed the delete; the card shows DELETED
+== x/link mobile.tr
+  PASS    social.x.link.create_draft.marketer mobile.tr 
+  PASS    social.x.link.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer mobile.tr 
+  PASS    social.x.link.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.link.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.link.submit.marketer mobile.tr 
+  PASS    social.x.link.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x/image mobile.tr
+  PASS    social.x.image.create_draft.marketer mobile.tr 
+  PASS    social.x.image.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer mobile.tr 
+  PASS    social.x.image.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.image.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.image.submit.marketer mobile.tr 
+  PASS    social.x.image.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x/gif mobile.tr
+  PASS    social.x.gif.create_draft.marketer mobile.tr 
+  PASS    social.x.gif.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer mobile.tr 
+  PASS    social.x.gif.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.gif.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.gif.submit.marketer mobile.tr 
+  PASS    social.x.gif.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x/video mobile.tr
+  PASS    social.x.video.create_draft.marketer mobile.tr 
+  PASS    social.x.video.schedule.marketer mobile.tr - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer mobile.tr 
+  PASS    social.x.video.self_approval_refused.marketer mobile.tr 
+  PASS    social.x.video.approve_by_second_editor.second_editor mobile.tr 
+  PASS    social.x.video.submit.marketer mobile.tr 
+  PASS    social.x.video.poll_confirm.marketer mobile.tr - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.tr - no LIVE badge; simulated wording present: true
+== x network-level operations mobile.tr
+  PASS    social.x.(network).failure_injection_failed.marketer mobile.tr 
+  PASS    social.x.(network).retry_after_failure.marketer mobile.tr 
+  PASS    social.x.(network).edit_after_approval_new_version.marketer mobile.tr 
+  PASS    social.x.(network).cancel.marketer mobile.tr 
+  PASS    social.x.(network).double_click_submit_no_duplicate.marketer mobile.tr - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.x.text.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.(network).publish_quota_stated.marketer mobile.tr - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer mobile.tr - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.tr - Poll now answered: "Sorgulandı."
+  PASS    social.x.(comments).moderate_delete.marketer mobile.tr - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.tr - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.tr - status "Yalnızca pazarlama editörleri."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 6 of 500 posts; sample: Another post on this channel at 2026-12-20T14:03:00+00:00 (within 30 minutes).
+  PASS    social.x.(comments).moderate_reply.marketer mobile.tr - reply flow: draft, second-person approval, send; status "Yanıt gönderildi."
+  PASS    social.x.(comments).moderate_hide.marketer mobile.tr - status "Ağda gizlendi."
+  PASS    social.linkedin.(network).channel_add.marketer mobile.sw 
+== linkedin/text mobile.sw
+  PASS    social.linkedin.text.create_draft.marketer mobile.sw 
+  PASS    social.linkedin.text.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.linkedin.text.request_approval.marketer mobile.sw 
+  PASS    social.linkedin.text.self_approval_refused.marketer mobile.sw 
+  PASS    social.linkedin.text.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.linkedin.text.submit.marketer mobile.sw 
+  PASS    social.linkedin.text.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+  PASS    social.linkedin.(network).delete_published.marketer mobile.sw - the network confirmed the delete; the card shows DELETED
+== linkedin/link mobile.sw
+  PASS    social.linkedin.link.create_draft.marketer mobile.sw 
+  PASS    social.linkedin.link.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.linkedin.link.request_approval.marketer mobile.sw 
+  PASS    social.linkedin.link.self_approval_refused.marketer mobile.sw 
+  PASS    social.linkedin.link.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.linkedin.link.submit.marketer mobile.sw 
+  PASS    social.linkedin.link.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== linkedin/image mobile.sw
+  PASS    social.linkedin.image.create_draft.marketer mobile.sw 
+  PASS    social.linkedin.image.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.linkedin.image.request_approval.marketer mobile.sw 
+  PASS    social.linkedin.image.self_approval_refused.marketer mobile.sw 
+  PASS    social.linkedin.image.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.linkedin.image.submit.marketer mobile.sw 
+  PASS    social.linkedin.image.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== linkedin/images mobile.sw
+  PASS    social.linkedin.images.create_draft.marketer mobile.sw 
+  PASS    social.linkedin.images.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.linkedin.images.request_approval.marketer mobile.sw 
+  PASS    social.linkedin.images.self_approval_refused.marketer mobile.sw 
+  PASS    social.linkedin.images.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.linkedin.images.submit.marketer mobile.sw 
+  PASS    social.linkedin.images.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== linkedin/video mobile.sw
+  PASS    social.linkedin.video.create_draft.marketer mobile.sw 
+  PASS    social.linkedin.video.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.linkedin.video.request_approval.marketer mobile.sw 
+  PASS    social.linkedin.video.self_approval_refused.marketer mobile.sw 
+  PASS    social.linkedin.video.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.linkedin.video.submit.marketer mobile.sw 
+  PASS    social.linkedin.video.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== linkedin/document mobile.sw
+  PASS    social.linkedin.document.create_draft.marketer mobile.sw 
+  PASS    social.linkedin.document.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.linkedin.document.request_approval.marketer mobile.sw 
+  PASS    social.linkedin.document.self_approval_refused.marketer mobile.sw 
+  PASS    social.linkedin.document.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.linkedin.document.submit.marketer mobile.sw 
+  PASS    social.linkedin.document.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=processing,published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== linkedin/poll mobile.sw
+  PASS    social.linkedin.poll.create_draft.marketer mobile.sw 
+  PASS    social.linkedin.poll.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.linkedin.poll.request_approval.marketer mobile.sw 
+  PASS    social.linkedin.poll.self_approval_refused.marketer mobile.sw 
+  PASS    social.linkedin.poll.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.linkedin.poll.submit.marketer mobile.sw 
+  PASS    social.linkedin.poll.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=published
+  PASS    social.linkedin.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== linkedin network-level operations mobile.sw
+  PASS    social.linkedin.(network).failure_injection_failed.marketer mobile.sw 
+  PASS    social.linkedin.(network).retry_after_failure.marketer mobile.sw 
+  PASS    social.linkedin.(network).edit_after_approval_new_version.marketer mobile.sw 
+  PASS    social.linkedin.(network).cancel.marketer mobile.sw 
+  PASS    social.linkedin.(network).double_click_submit_no_duplicate.marketer mobile.sw - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.linkedin.text.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.linkedin.(network).publish_quota_stated.marketer mobile.sw - capabilities tab states the limit: "Publish quota: at most 150 posts per day"
+  PASS    social.linkedin.carousel.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.linkedin.(comments).moderate_read.marketer mobile.sw - Poll now answered: "Imeulizwa."
+  PASS    social.linkedin.(comments).moderate_hide.marketer mobile.sw - capability table says "hide NO" with the official reason
+  PASS    social.linkedin.(network).insights_refresh.marketer mobile.sw - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.linkedin.text.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.linkedin.link.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.linkedin.image.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.linkedin.images.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.linkedin.video.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.linkedin.document.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.linkedin.poll.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 6 of 500 posts; sample: Another post on this channel at 2026-12-20T14:03:00+00:00 (within 30 minutes).
+  PASS    social.linkedin.(comments).moderate_reply.marketer mobile.sw - reply flow: draft, second-person approval, send; status "Jibu limetumwa."
+  PASS    social.linkedin.(comments).moderate_delete.marketer mobile.sw - status "Imefutwa kwenye mtandao."
+  PASS    social.x.(network).channel_add.marketer mobile.sw 
+== x/text mobile.sw
+  PASS    social.x.text.create_draft.marketer mobile.sw 
+  PASS    social.x.text.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.text.request_approval.marketer mobile.sw 
+  PASS    social.x.text.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.text.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.text.submit.marketer mobile.sw 
+  PASS    social.x.text.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+  PASS    social.x.(network).delete_published.marketer mobile.sw - the network confirmed the delete; the card shows DELETED
+== x/link mobile.sw
+  PASS    social.x.link.create_draft.marketer mobile.sw 
+  PASS    social.x.link.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.link.request_approval.marketer mobile.sw 
+  PASS    social.x.link.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.link.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.link.submit.marketer mobile.sw 
+  PASS    social.x.link.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/image mobile.sw
+  PASS    social.x.image.create_draft.marketer mobile.sw 
+  PASS    social.x.image.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.image.request_approval.marketer mobile.sw 
+  PASS    social.x.image.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.image.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.image.submit.marketer mobile.sw 
+  PASS    social.x.image.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/gif mobile.sw
+  PASS    social.x.gif.create_draft.marketer mobile.sw 
+  PASS    social.x.gif.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.gif.request_approval.marketer mobile.sw 
+  PASS    social.x.gif.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.gif.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.gif.submit.marketer mobile.sw 
+  PASS    social.x.gif.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x/video mobile.sw
+  PASS    social.x.video.create_draft.marketer mobile.sw 
+  PASS    social.x.video.schedule.marketer mobile.sw - scheduled time shown on the card
+  PASS    social.x.video.request_approval.marketer mobile.sw 
+  PASS    social.x.video.self_approval_refused.marketer mobile.sw 
+  PASS    social.x.video.approve_by_second_editor.second_editor mobile.sw 
+  PASS    social.x.video.submit.marketer mobile.sw 
+  PASS    social.x.video.poll_confirm.marketer mobile.sw - final=PUBLISHED seen=
+  PASS    social.x.(network).never_live_badge.marketer mobile.sw - no LIVE badge; simulated wording present: true
+== x network-level operations mobile.sw
+  PASS    social.x.(network).failure_injection_failed.marketer mobile.sw 
+  PASS    social.x.(network).retry_after_failure.marketer mobile.sw 
+  PASS    social.x.(network).edit_after_approval_new_version.marketer mobile.sw 
+  PASS    social.x.(network).cancel.marketer mobile.sw 
+  PASS    social.x.(network).double_click_submit_no_duplicate.marketer mobile.sw - no post of this network has more than one claim (every Submit now was double-clicked)
+  PASS    social.x.text.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.(network).publish_quota_stated.marketer mobile.sw - capabilities tab states the limit: "Publish quota: at most 500 posts per day"
+  PASS    social.x.story.disabled_in_ui.marketer mobile.sw - option disabled=true; tooltip is the official reason: true; capability table shows the reason: true
+  PASS    social.x.(comments).moderate_read.marketer mobile.sw - Poll now answered: "Imeulizwa."
+  PASS    social.x.(comments).moderate_delete.marketer mobile.sw - capability table says "delete NO" with the official reason
+  PASS    social.x.(network).insights_refresh.marketer mobile.sw - metrics (or the documented empty answer) shown; nothing estimated
+  PASS    social.x.text.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.link.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.image.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.gif.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+  PASS    social.x.video.create_draft.restricted mobile.sw - status "Wahariri wa masoko pekee."; posts created by the restricted user: 0
+   conflict warnings per post: longest list 6 of 500 posts; sample: Another post on this channel at 2026-12-20T14:03:00+00:00 (within 30 minutes).
+  PASS    social.x.(comments).moderate_reply.marketer mobile.sw - reply flow: draft, second-person approval, send; status "Jibu limetumwa."
+  PASS    social.x.(comments).moderate_hide.marketer mobile.sw - status "Imefichwa kwenye mtandao."
+exit 0

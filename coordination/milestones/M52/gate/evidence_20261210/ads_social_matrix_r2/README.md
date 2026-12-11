@@ -28,7 +28,22 @@ Owner asked: fix the untranslated campaign statuses and make the ads `account_ad
 
 ## Tallies (consolidated result files in `personas/results/social_ads/`)
 ads 462, ads-formats 300, audience 366, studio 42, ads-tier 6: all PASS, 0 FAIL/BLOCKED/SKIP.
-Social: first full run after the posts fix 2092 PASS / 2 FAIL (double click); full re-run with the click guard and
-the stricter submit cell recorded in `logs/j_social.log` when it finishes.
+Social: first full run after the posts fix 2092 PASS / 2 FAIL (double click). Second full run (not kept as final):
+64 FAIL, all sw submit cells: the card was read before the slower list reload showed the new state; the submit cell
+now waits for the submitted state and names the card text on failure. Social card states (exported, submitting,
+submitted, processing, unknown, published, failed, pending approval, cancelled, deleted) were still English and are
+now translated (`crm/social/page.tsx` + tr/sw keys).
+
+Third full run on the rebuilt frontend (`logs/social_full_run3.log`): 2075 PASS / 14 FAIL / 5 BLOCKED of 2094 cells,
+all in mobile.tr / mobile.sw, two test-environment causes:
+- LinkedIn: the walk DB had run the matrix twice that day, so the app's own LinkedIn 150 posts/day counter was full and
+  the app correctly refused to send ("our own posts.create counter is at 150/150 for today; not sent to the
+  provider"). Test-env reset: today's rows of `m49_social_quota_use` deleted on the walk DB only
+  (`logs/social_rerun3_quota_reset.log`).
+- X comments: the driver built synthetic mention ids as `Date.now() % 1e9`, which wrapped at 14:40 UTC, so the new ids
+  were below the channel's since_id cursor and the poll correctly skipped them. Ids are now `Date.now() * 1000 + i`.
+Re-run of linkedin + x, mobile, tr + sw (`logs/social_rerun3_linkedin_x_mobile_trsw.log`): 252 cells, all PASS.
+Merged into `social-entrsw-desktopmobile.json` (overlay file `social-trsw-mobile-linkedinx.json` kept):
+**social 2094 PASS, 0 FAIL / 0 BLOCKED / 0 SKIP**.
 
 No-DB backend suite: `logs/nodb.log` 2509 passed, 0 failed.

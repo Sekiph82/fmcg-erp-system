@@ -31,8 +31,10 @@ const NO_DELETE: Record<string, string> = lx(() => ({
   instagram: tx("Instagram has no call that deletes published media: delete the post in the Instagram app."),
   tiktok: tx("TikTok has no call that deletes a published video: delete it in the TikTok app."),
 }));
-const STATE_TEXT: Record<string, string> = { EXPORTED: "exported / delivered as a draft — not published", SUBMITTING: "submitting…", SUBMITTED: "submitted — not live yet", PROCESSING: "processing at the network — not live yet",
-  UNKNOWN: "outcome unknown — reconciling", PUBLISHED: "published (confirmed by the network)", FAILED: "failed / rejected" };
+const STATE_TEXT: Record<string, string> = lx(() => ({ EXPORTED: tx("exported / delivered as a draft — not published"), SUBMITTING: tx("submitting…"),
+  SUBMITTED: tx("submitted — not live yet"), PROCESSING: tx("processing at the network — not live yet"), UNKNOWN: tx("outcome unknown — reconciling"),
+  PUBLISHED: tx("published (confirmed by the network)"), FAILED: tx("failed / rejected"), DRAFT: tx("draft"), PENDING_APPROVAL: tx("pending approval"),
+  APPROVED: tx("approved"), REJECTED: tx("rejected"), CANCELLED: tx("cancelled"), SCHEDULED: tx("scheduled"), DELETED: tx("deleted") }));
 const STATE_CLS: Record<string, string> = { PUBLISHED: "bg-emerald-100 text-emerald-800", FAILED: "bg-red-100 text-red-800", UNKNOWN: "bg-amber-100 text-amber-800",
   SUBMITTED: "bg-sky-100 text-sky-800", PROCESSING: "bg-sky-100 text-sky-800", SUBMITTING: "bg-sky-100 text-sky-800" };
 const PRIVACY: Record<string, string> = lx(() => ({ PUBLIC_TO_EVERYONE: tx("Everyone"), MUTUAL_FOLLOW_FRIENDS: tx("Friends"), FOLLOWER_OF_CREATOR: tx("Followers"), SELF_ONLY: tx("Only me (private)") }));

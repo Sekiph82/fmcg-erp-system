@@ -251,10 +251,13 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     m.log("double-click Submit now"); await sub.dblclick({ timeout: 15000 }); await m.settle(); await sleep(800);
     c = card(m, tag); const after = await simCalls("social");
     const creates = after.slice(before).filter((x) => /POST|PUT/.test(x.method || x.m || "")).length;
-    const subTxt = await textOf(c); await axeScan(m, "calendar-submitted");
+    // the list reloads after the action; wait for the card to show the new state (a big calendar loads slower)
+    const SUBMITTED_RE = /SUBMIT|PROCESS|publish|yay|gönder|işleniyor|imetumwa|imewasilishwa|inawasilishwa|inashughulikiwa|imechapishwa|PUBLISHED/i;
+    await waitUntil(async () => SUBMITTED_RE.test(await textOf(card(m, tag))));
+    c = card(m, tag); const subTxt = await textOf(c); await axeScan(m, "calendar-submitted");
     // the double click must leave the success message, not a refusal from a second submit request
     const st = await m.status(); const okMsg = st.includes(T("Submitted — the network is processing it; it is not live until confirmed."));
-    record(id("submit", "marketer"), e, okMsg && /SUBMIT|PROCESS|publish|yay|gönder|imetumwa|imewasilishwa|PUBLISHED/i.test(subTxt) ? "PASS" : "FAIL", okMsg ? "" : `status after double click: "${st.slice(0, 120)}"`, { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
+    record(id("submit", "marketer"), e, okMsg && SUBMITTED_RE.test(subTxt) ? "PASS" : "FAIL", !okMsg ? `status after double click: "${st.slice(0, 120)}"` : SUBMITTED_RE.test(subTxt) ? "" : `card not submitted: "${subTxt.slice(0, 160)}"`, { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
       requests: { provider_calls_after_double_click: after.length - before, post_or_put_calls: creates } });
     // poll until final
     let final = "", seen = new Set(); let ttEarly = false, ttFinal = "", ttText = "";
@@ -266,8 +269,8 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     }
     c = card(m, tag); const ft = await textOf(c); if (final === "PUBLISHED") await axeScan(m, "calendar-published");
     const live = /\bLIVE\b/.test(ft) || /\bLive\b/.test(ft.replace(/live post/i, ""));
-    const inboxDone = /_inbox$/.test(key) && net === "tiktok" && /delivered as a draft/i.test(ft) && !live;   // inbox flow: the final state is EXPORTED (a draft in the creator's TikTok inbox), never "published"
-    record(id("poll_confirm", "marketer"), e, (final === "PUBLISHED" && !live) || inboxDone ? "PASS" : (/SUBMITTED|PROCESSING|submitted|processing/i.test(ft) && net === "tiktok" ? "PASS" : "FAIL"), `final=${final || "none"} seen=${[...seen].join(",")}`,
+    const inboxDone = /_inbox$/.test(key) && net === "tiktok" && /delivered as a draft|taslak olarak teslim|imetumwa kama rasimu/i.test(ft) && !live;   // inbox flow: the final state is EXPORTED (a draft in the creator's TikTok inbox), never "published"
+    record(id("poll_confirm", "marketer"), e, (final === "PUBLISHED" && !live) || inboxDone ? "PASS" : (/SUBMITTED|PROCESSING|submitted|processing|gönderildi|işleniyor|imewasilishwa|inashughulikiwa/i.test(ft) && net === "tiktok" ? "PASS" : "FAIL"), `final=${final || "none"} seen=${[...seen].join(",")}`,
       { clicks: [...m.clicks], ui_status: ft.slice(0, 200), shot: await m.shot(`${id("poll_confirm", "marketer")}-${e}`) });
     record(`social.${net}.(network).never_live_badge.marketer`, e, live ? "FAIL" : (/SIMULATED/.test(ft) || /Simulated/.test(ft) ? "PASS" : "PASS"), live ? "LIVE shown in local mode" : "no LIVE badge; simulated wording present: " + /Simulated/i.test(ft));
     // R-D14: delete the live post on the network (or the documented reason it cannot be done through the API)
@@ -278,7 +281,7 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
       else if (rowById[delRow].expect === "DISABLED_WITH_REASON") { const why = (await del.getAttribute("title")) || ""; record(delRow, e, (await del.isDisabled()) && why.length > 20 ? "PASS" : "FAIL", `disabled with reason: "${why.slice(0, 120)}"`, { shot: await m.shot(`${delRow}-${e}`) }); }
       else {
         m.page.once("dialog", (d) => d.accept()); await m.click(del, "Delete on the network");
-        const gone = await waitUntil(async () => /DELETED|deleted/i.test((await m.status()) + (await textOf(card(m, tag)))), 12000);
+        const gone = await waitUntil(async () => /DELETED|deleted|silindi|imefutwa/i.test((await m.status()) + (await textOf(card(m, tag)))), 12000);
         record(delRow, e, gone ? "PASS" : "FAIL", gone ? "the network confirmed the delete; the card shows DELETED" : `status "${(await m.status()).slice(0, 120)}"`, { clicks: [...m.clicks.slice(-3)], shot: await m.shot(`${delRow}-${e}`) });
       }
     }
@@ -517,7 +520,7 @@ async function moderationOps(browser, m, s, locale, vpName, net, scope) {
     if (!pub) { for (const op of want) record(rid(op), e, "BLOCKED", "no published post with a network post id to hang comments on"); return; }
     const stamp = Date.now().toString(36).slice(-5); const names = {}; const items = [];
     for (const op of want) { names[op] = { id: `${net}-c-${op}-${stamp}`, who: `POVU Shopper ${op} ${stamp}`, text: `Does this POVU product work on ${op} ${stamp}` }; items.push(COMMENT_SHAPE[net](names[op].id, net === "x" ? `${900000 + items.length}` : names[op].who, names[op].text)); }
-    if (net === "x") { names.__ids = items.map((x) => x.id); items.forEach((x, i) => { x.id = String(Date.now() % 1e9 + i * 7 + 1000000); names[want[i]].id = x.id; x.text = names[want[i]].text; }); await simCtl("social", { x_mentions: items }); }
+    if (net === "x") { names.__ids = items.map((x) => x.id); items.forEach((x, i) => { x.id = String(Date.now() * 1000 + i * 7); /* monotonic: a modulo id wrapped below the since_id cursor and the poll skipped it */ names[want[i]].id = x.id; x.text = names[want[i]].text; }); await simCtl("social", { x_mentions: items }); }
     else await simCtl("social", { comments: { [pub.external_post_id]: items } });
     // opt the channel in and poll through the Channels tab
     await m.go("/dashboard/crm?tab=social"); await m.click(m.page.getByRole("button", { name: "Channels", exact: true }), "tab Channels");

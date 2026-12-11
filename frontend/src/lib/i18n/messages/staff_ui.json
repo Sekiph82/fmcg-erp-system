@@ -16365,7 +16365,17 @@
   "Production could not take the backorder; the reason is shown on the line.": "Production could not take the backorder; the reason is shown on the line.",
   "Added to production": "Added to production",
   "Not added to production": "Not added to production",
-  "Add backorder to production": "Add backorder to production"
+  "Add backorder to production": "Add backorder to production",
+  "exported / delivered as a draft — not published": "exported / delivered as a draft — not published",
+  "submitting…": "submitting…",
+  "submitted — not live yet": "submitted — not live yet",
+  "processing at the network — not live yet": "processing at the network — not live yet",
+  "outcome unknown — reconciling": "outcome unknown — reconciling",
+  "published (confirmed by the network)": "published (confirmed by the network)",
+  "failed / rejected": "failed / rejected",
+  "pending approval": "pending approval",
+  "cancelled": "cancelled",
+  "deleted": "deleted"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32733,7 +32743,17 @@
   "Production could not take the backorder; the reason is shown on the line.": "Uzalishaji haukuweza kuchukua kiasi kinachosubiri; sababu imeonyeshwa kwenye mstari.",
   "Added to production": "Imeongezwa kwenye uzalishaji",
   "Not added to production": "Haijaongezwa kwenye uzalishaji",
-  "Add backorder to production": "Ongeza kinachosubiri kwenye uzalishaji"
+  "Add backorder to production": "Ongeza kinachosubiri kwenye uzalishaji",
+  "exported / delivered as a draft — not published": "imehamishwa / imetumwa kama rasimu — haijachapishwa",
+  "submitting…": "inawasilishwa…",
+  "submitted — not live yet": "imewasilishwa — bado haiko hai",
+  "processing at the network — not live yet": "inashughulikiwa na mtandao — bado haiko hai",
+  "outcome unknown — reconciling": "matokeo hayajulikani — yanapatanishwa",
+  "published (confirmed by the network)": "imechapishwa (imethibitishwa na mtandao)",
+  "failed / rejected": "imeshindwa / imekataliwa",
+  "pending approval": "inasubiri idhini",
+  "cancelled": "imeghairiwa",
+  "deleted": "imefutwa"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49101,6 +49121,16 @@
   "Production could not take the backorder; the reason is shown on the line.": "Üretim bekleyen miktarı alamadı; nedeni satırda yazıyor.",
   "Added to production": "Üretime eklendi",
   "Not added to production": "Üretime eklenmedi",
-  "Add backorder to production": "Bekleyeni üretime ekle"
+  "Add backorder to production": "Bekleyeni üretime ekle",
+  "exported / delivered as a draft — not published": "dışa aktarıldı / taslak olarak teslim edildi — yayınlanmadı",
+  "submitting…": "gönderiliyor…",
+  "submitted — not live yet": "gönderildi — henüz yayında değil",
+  "processing at the network — not live yet": "ağda işleniyor — henüz yayında değil",
+  "outcome unknown — reconciling": "sonuç belirsiz — mutabakat yapılıyor",
+  "published (confirmed by the network)": "yayınlandı (ağ tarafından onaylandı)",
+  "failed / rejected": "başarısız / reddedildi",
+  "pending approval": "onay bekliyor",
+  "cancelled": "iptal edildi",
+  "deleted": "silindi"
  }
 }
