@@ -151,6 +151,9 @@ function OrderTab({ me, fail, onPlaced }: { me: PortalMe; fail: (e: unknown) => 
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{i.name}</p>
                 <p className="text-xs text-gray-500 break-words">{i.sku} · {i.uom}{i.units_per_carton > 1 ? ` · ${t("portal.catalog.perCarton", { n: i.units_per_carton })}` : ""} · {f.money(i.unit_price, me.currency)}</p>
+                {i.availability && <p className={`text-xs ${i.availability === "in_stock" ? "text-green-700" : "text-amber-700"}`}>
+                  {i.availability === "in_stock" ? t("portal.catalog.inStock")
+                    : i.next_supply_date ? t("portal.catalog.nextSupply", { date: f.date(i.next_supply_date) }) : t("portal.catalog.backorder")}</p>}
               </div>
               <input type="number" min={0} step={1} inputMode="numeric" aria-label={t("portal.catalog.qtyOf", { name: i.name })} disabled={!me.can_order}
                 value={cart[i.product_id]?.qty ?? ""} onChange={(e) => setQty(i, Math.max(0, Number(e.target.value) || 0))}
@@ -175,6 +178,7 @@ function OrderTab({ me, fail, onPlaced }: { me: PortalMe; fail: (e: unknown) => 
         <button onClick={place} disabled={busy || !me.can_order || lines.length === 0}
           className="w-full py-2.5 rounded-lg bg-indigo-600 text-white font-medium disabled:opacity-50">{busy ? t("portal.sending") : t("portal.cart.place")}</button>
         <p className="text-xs text-gray-400">{t("portal.cart.note")}</p>
+        {lines.some((l) => l.item.availability === "on_backorder") && <p className="text-xs text-amber-700">{t("portal.cart.backorderNote")}</p>}
       </aside>
     </div>
   );

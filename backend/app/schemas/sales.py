@@ -391,6 +391,8 @@ class PaymentRead(BaseModel):
 
 class AllocateSORequest(BaseModel):
     warehouse_id: uuid.UUID
+    # reserve what is free and keep the rest open as a backorder (default: all or nothing)
+    allow_partial: bool = False
 
 
 class DispatchShipmentRequest(BaseModel):

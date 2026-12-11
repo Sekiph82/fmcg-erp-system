@@ -1,0 +1,12 @@
+[1/10] PASS             test_m05_s03_t001_reservation_integrity_db.py: 9 passed, 1 warning in 8.98s
+[2/10] PASS             test_m05_s03_t002_transaction_integrity_db.py: 7 passed, 12 warnings in 10.44s
+[3/10] PASS             test_m05_s03_t003_stock_concurrency_db.py: 5 passed, 13 warnings in 9.00s
+[4/10] PASS             test_m07_s03_t001_order_to_cash_db.py: 2 passed, 1 warning in 8.01s
+[5/10] PASS             test_m38_s01_distributor_portal_db.py: 6 passed, 128 warnings in 32.68s
+[6/10] PASS             test_m39_invoicing_db.py: 6 passed, 1 warning in 9.02s
+[7/10] PASS             test_m52_s01_t006_authz_db.py: 9 passed, 86 warnings in 24.92s
+[8/10] PASS             test_m54_connect_van_map_db.py: 1 passed, 77 warnings in 19.63s
+[9/10] PASS             test_m59_van_day_end_db.py: 1 passed, 82 warnings in 21.54s
+[10/10] PASS             test_r24_order_stock_integrity_db.py: 7 passed, 3 warnings in 8.69s
+TOTAL files=10 PASS=10
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261211_125440.md

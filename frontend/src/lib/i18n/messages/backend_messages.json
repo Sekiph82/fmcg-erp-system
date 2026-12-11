@@ -3755,7 +3755,15 @@
   "Returned lot not found": "Returned lot not found",
   "Lot {lot_no} is not a lot of {name}.": "Lot {lot_no} is not a lot of {name}.",
   "Lot {lot_no} of {name} was not shipped on order {order_no}.": "Lot {lot_no} of {name} was not shipped on order {order_no}.",
-  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned})."
+  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).",
+  "No free stock for any line of this order in this warehouse; nothing was reserved.": "No free stock for any line of this order in this warehouse; nothing was reserved.",
+  "Order line {line_no} has {left} left to ship (ordered {ordered}, shipped {shipped}, on open shipments {on_open}); this shipment asks for {qty}.": "Order line {line_no} has {left} left to ship (ordered {ordered}, shipped {shipped}, on open shipments {on_open}); this shipment asks for {qty}.",
+  "Product {product_id} is not on this order": "Product {product_id} is not on this order",
+  "Shipment line for product {product_id} needs {quantity}; this order holds {own} reserved and only {more_free} more is free. The rest is reserved for other orders. Allocate the order first.": "Shipment line for product {product_id} needs {quantity}; this order holds {own} reserved and only {more_free} more is free. The rest is reserved for other orders. Allocate the order first.",
+  "Shipment line product does not match order line {line_no}": "Shipment line product does not match order line {line_no}",
+  "Shipment line quantity must be greater than zero": "Shipment line quantity must be greater than zero",
+  "Shipment line refers to a line of another order": "Shipment line refers to a line of another order",
+  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse."
  },
  "sw": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' lazima iwe orodha ya hadi masharti 20.",
@@ -7513,7 +7521,15 @@
   "Returned lot not found": "Bechi iliyorejeshwa haikupatikana",
   "Lot {lot_no} is not a lot of {name}.": "Bechi {lot_no} si bechi ya {name}.",
   "Lot {lot_no} of {name} was not shipped on order {order_no}.": "Bechi {lot_no} ya {name} haikusafirishwa kwenye agizo {order_no}.",
-  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "Ni {left} tu za bechi {lot_no} ({name}) zinazoweza kurejeshwa bado kwenye agizo {order_no} (zimesafirishwa {shipped}, zimesharejeshwa {returned})."
+  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "Ni {left} tu za bechi {lot_no} ({name}) zinazoweza kurejeshwa bado kwenye agizo {order_no} (zimesafirishwa {shipped}, zimesharejeshwa {returned}).",
+  "No free stock for any line of this order in this warehouse; nothing was reserved.": "Hakuna stoo iliyo huru kwa mstari wowote wa oda hii katika ghala hili; hakuna kilichohifadhiwa.",
+  "Order line {line_no} has {left} left to ship (ordered {ordered}, shipped {shipped}, on open shipments {on_open}); this shipment asks for {qty}.": "Mstari wa oda {line_no} umebaki na {left} wa kusafirisha (imeagizwa {ordered}, imesafirishwa {shipped}, kwenye usafirishaji ulio wazi {on_open}); usafirishaji huu unaomba {qty}.",
+  "Product {product_id} is not on this order": "Bidhaa {product_id} haimo kwenye oda hii",
+  "Shipment line for product {product_id} needs {quantity}; this order holds {own} reserved and only {more_free} more is free. The rest is reserved for other orders. Allocate the order first.": "Mstari wa usafirishaji wa bidhaa {product_id} unahitaji {quantity}; oda hii ina {own} iliyohifadhiwa na {more_free} tu zaidi ziko huru. Kilichobaki kimehifadhiwa kwa oda nyingine. Hifadhi stoo kwa oda kwanza.",
+  "Shipment line product does not match order line {line_no}": "Bidhaa ya mstari wa usafirishaji hailingani na mstari wa oda {line_no}",
+  "Shipment line quantity must be greater than zero": "Kiasi cha mstari wa usafirishaji lazima kiwe zaidi ya sifuri",
+  "Shipment line refers to a line of another order": "Mstari wa usafirishaji unarejelea mstari wa oda nyingine",
+  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "Oda hii tayari ina stoo iliyohifadhiwa katika ghala jingine; hifadhi kilichobaki kutoka ghala hilo."
  },
  "tr": {
   "'{part}' must be a list of up to 20 conditions.": "'{part}' en fazla 20 koşuldan oluşan bir liste olmalıdır.",
@@ -11271,6 +11287,14 @@
   "Returned lot not found": "İade edilen parti bulunamadı",
   "Lot {lot_no} is not a lot of {name}.": "{lot_no} partisi {name} ürününe ait değil.",
   "Lot {lot_no} of {name} was not shipped on order {order_no}.": "{name} ürününün {lot_no} partisi {order_no} siparişinde sevk edilmedi.",
-  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "{order_no} siparişinde {lot_no} partisinden ({name}) en fazla {left} daha iade edilebilir (sevk edilen {shipped}, iade edilmiş {returned})."
+  "Only {left} of lot {lot_no} ({name}) can still be returned on order {order_no} (shipped {shipped}, already returned {returned}).": "{order_no} siparişinde {lot_no} partisinden ({name}) en fazla {left} daha iade edilebilir (sevk edilen {shipped}, iade edilmiş {returned}).",
+  "No free stock for any line of this order in this warehouse; nothing was reserved.": "Bu depoda bu siparişin hiçbir satırı için boş stok yok; hiçbir şey ayrılmadı.",
+  "Order line {line_no} has {left} left to ship (ordered {ordered}, shipped {shipped}, on open shipments {on_open}); this shipment asks for {qty}.": "Sipariş satırı {line_no} için sevk edilecek {left} kaldı (sipariş {ordered}, sevk edilen {shipped}, açık sevkiyatlarda {on_open}); bu sevkiyat {qty} istiyor.",
+  "Product {product_id} is not on this order": "{product_id} ürünü bu siparişte yok",
+  "Shipment line for product {product_id} needs {quantity}; this order holds {own} reserved and only {more_free} more is free. The rest is reserved for other orders. Allocate the order first.": "{product_id} ürünü için sevkiyat satırı {quantity} istiyor; bu siparişin {own} ayrılmış stoku var ve yalnızca {more_free} daha boşta. Kalanı başka siparişlere ayrılmış. Önce siparişe stok tahsis edin.",
+  "Shipment line product does not match order line {line_no}": "Sevkiyat satırındaki ürün {line_no} numaralı sipariş satırıyla eşleşmiyor",
+  "Shipment line quantity must be greater than zero": "Sevkiyat satırı miktarı sıfırdan büyük olmalı",
+  "Shipment line refers to a line of another order": "Sevkiyat satırı başka bir siparişin satırını gösteriyor",
+  "This order already holds stock reserved in another warehouse; allocate the rest from that warehouse.": "Bu sipariş için başka bir depoda zaten stok ayrılmış; kalanını o depodan tahsis edin."
  }
 }

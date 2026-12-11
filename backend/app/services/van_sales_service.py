@@ -101,7 +101,7 @@ async def load_stock(
                 VanStock.van_id == van.id,
                 VanStock.item_id == line.item_id,
                 VanStock.batch_id == line.batch_id,
-            )
+            ).order_by(VanStock.id).with_for_update().execution_options(populate_existing=True)
         )
         vs = existing.scalars().first()
         if vs:
@@ -155,20 +155,29 @@ async def cash_customer(db: AsyncSession) -> Customer:
     return c
 
 
+class VanStockShortage(Exception):
+    """A van sale needs more than the van holds (not a ValueError: sync counts ValueError as a duplicate)."""
+
+
 async def _deduct_van_stock(
     db: AsyncSession, van_id: uuid.UUID, item_id: uuid.UUID,
     batch_id: Optional[uuid.UUID], qty: Decimal, txn_no: str
 ) -> None:
+    # lock the van's stock row: two sales on one van at the same moment are applied one after the other, and a sale
+    # above what the van holds is refused instead of being clamped to zero (which hid the shortage)
     result = await db.execute(
         select(VanStock).where(
             VanStock.van_id == van_id,
             VanStock.item_id == item_id,
-            VanStock.batch_id == batch_id,
-        )
+            VanStock.batch_id.is_(None) if batch_id is None else VanStock.batch_id == batch_id,
+        ).order_by(VanStock.id).with_for_update().execution_options(populate_existing=True)
     )
     vs = result.scalars().first()
-    if vs:
-        vs.quantity = max(Decimal("0"), vs.quantity - qty)
+    held = (vs.quantity - (vs.reserved_qty or Decimal("0"))) if vs else Decimal("0")
+    if held < qty:
+        raise VanStockShortage(f"Van holds {max(held, Decimal('0'))} of item {item_id}; the sale needs {qty}. "
+                               "Load the van or record the count difference first.")
+    vs.quantity = vs.quantity - qty
     mov = VanStockMovement(
         van_id=van_id, item_id=item_id, batch_id=batch_id,
         movement_type="SALE", quantity=-qty, reference_no=txn_no,
@@ -185,7 +194,7 @@ async def _add_van_stock(
             VanStock.van_id == van_id,
             VanStock.item_id == item_id,
             VanStock.batch_id == batch_id,
-        )
+        ).order_by(VanStock.id).with_for_update().execution_options(populate_existing=True)
     )
     vs = result.scalars().first()
     if vs:
@@ -366,11 +375,12 @@ async def create_transaction(
         )
         db.add(line)
 
-        # Adjust van stock
+    # Adjust van stock, rows in one fixed order so two transactions on one van cannot deadlock
+    for lp in sorted(payload.lines, key=lambda x: (str(x.item_id), str(x.batch_id or ""))):
         if payload.txn_type == TxnType.SALE.value:
-            await _deduct_van_stock(db, van.id, lp.item_id, lp.batch_id, qty, txn.txn_no)
+            await _deduct_van_stock(db, van.id, lp.item_id, lp.batch_id, _D(lp.quantity), txn.txn_no)
         elif payload.txn_type == TxnType.RETURN.value:
-            await _add_van_stock(db, van.id, lp.item_id, lp.batch_id, qty, txn.txn_no, lp.uom)
+            await _add_van_stock(db, van.id, lp.item_id, lp.batch_id, _D(lp.quantity), txn.txn_no, lp.uom)
 
     await db.commit()
     await db.refresh(txn)

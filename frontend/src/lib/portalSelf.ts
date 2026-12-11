@@ -29,7 +29,8 @@ export interface PortalMe {
   id: string; full_name: string; email: string; role: string; can_order: boolean; can_pay?: boolean; account_code: string;
   account_type: string; can_view_prices: boolean; customer_name: string | null; currency: string; linked: boolean;
 }
-export interface CatalogItem { product_id: string; sku: string; name: string; uom: string; units_per_carton: number; unit_price: number | null }
+export interface CatalogItem { product_id: string; sku: string; name: string; uom: string; units_per_carton: number; unit_price: number | null;
+  availability?: "in_stock" | "on_backorder"; next_supply_date?: string | null }
 export interface PortalOrder {
   id: string; order_no: string; order_date: string; requested_delivery_date: string; status: string; currency: string;
   payment_method: string; payment_status: string; line_count: number; total: number | null;

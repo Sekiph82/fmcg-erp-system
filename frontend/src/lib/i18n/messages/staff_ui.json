@@ -16353,7 +16353,14 @@
   "Requeued.": "Requeued.",
   "Retried.": "Retried.",
   "Stopped.": "Stopped.",
-  "Updated.": "Updated."
+  "Updated.": "Updated.",
+  "Free stock reserved; the rest stays on backorder.": "Free stock reserved; the rest stays on backorder.",
+  "Reserve what is free now and keep the rest on backorder": "Reserve what is free now and keep the rest on backorder",
+  "Backorder and promise dates": "Backorder and promise dates",
+  "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).": "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).",
+  "Backorder": "Backorder",
+  "Promise date": "Promise date",
+  "No planned supply covers it": "No planned supply covers it"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32709,7 +32716,14 @@
   "Requeued.": "Imerudishwa kwenye foleni.",
   "Retried.": "Imejaribiwa tena.",
   "Stopped.": "Imesimamishwa.",
-  "Updated.": "Imesasishwa."
+  "Updated.": "Imesasishwa.",
+  "Free stock reserved; the rest stays on backorder.": "Stoo iliyopo imehifadhiwa; kiasi kilichobaki kinasubiri stoo.",
+  "Reserve what is free now and keep the rest on backorder": "Hifadhi kilichopo sasa, kilichobaki kisubiri stoo",
+  "Backorder and promise dates": "Oda zinazosubiri stoo na tarehe za ahadi",
+  "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).": "Kiasi kilicho wazi kisichofunikwa na stoo iliyohifadhiwa, na tarehe ya kwanza uzalishaji au manunuzi yaliyopangwa yanaweza kukifunika (oda zilizothibitishwa mapema zinahudumiwa kwanza).",
+  "Backorder": "Inasubiri stoo",
+  "Promise date": "Tarehe ya ahadi",
+  "No planned supply covers it": "Hakuna mzigo uliopangwa unaokifunika"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49065,6 +49079,13 @@
   "Requeued.": "Yeniden kuyruğa alındı.",
   "Retried.": "Yeniden denendi.",
   "Stopped.": "Durduruldu.",
-  "Updated.": "Güncellendi."
+  "Updated.": "Güncellendi.",
+  "Free stock reserved; the rest stays on backorder.": "Boştaki stok ayrıldı; kalanı beklemede (backorder).",
+  "Reserve what is free now and keep the rest on backorder": "Şu an boşta olanı ayır, kalanı beklemede tut",
+  "Backorder and promise dates": "Bekleyen miktar ve söz tarihleri",
+  "Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).": "Ayrılmış stokla karşılanmayan açık miktar ve planlı üretim ya da satınalmanın bunu karşılayabileceği ilk tarih (önce onaylanan siparişlere önce verilir).",
+  "Backorder": "Beklemede",
+  "Promise date": "Söz tarihi",
+  "No planned supply covers it": "Bunu karşılayan planlı giriş yok"
  }
 }

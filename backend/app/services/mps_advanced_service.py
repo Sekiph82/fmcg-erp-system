@@ -112,12 +112,19 @@ async def project_demand_and_supply(
         cursor += timedelta(days=1)
 
     sales_company_scope = SalesOrder.company_id.is_(None) if warehouse.company_id is None else SalesOrder.company_id == warehouse.company_id
+    # Confirmed orders not yet tied to a warehouse (portal / field orders before allocation) are demand too: they count
+    # here when this is the only active warehouse of the company, where they can only be served from.
+    wh_scope = Warehouse.company_id.is_(None) if warehouse.company_id is None else Warehouse.company_id == warehouse.company_id
+    only_wh = (await db.execute(select(func.count(Warehouse.id)).where(Warehouse.is_active.is_(True), wh_scope))).scalar() == 1
+    wh_filter = (SalesOrder.warehouse_id == warehouse.id)
+    if only_wh:
+        wh_filter = wh_filter | SalesOrder.warehouse_id.is_(None)
     order_rows = (await db.execute(
         select(SalesOrder, SOLine)
         .join(SOLine, SOLine.so_id == SalesOrder.id)
         .where(
             SalesOrder.status.in_(_OPEN_SALES_STATUSES),
-            SalesOrder.warehouse_id == warehouse.id,
+            wh_filter,
             sales_company_scope,
             SalesOrder.requested_delivery_date >= plan.start_date,
             SalesOrder.requested_delivery_date <= plan.end_date,

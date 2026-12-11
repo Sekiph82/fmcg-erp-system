@@ -1,0 +1,41 @@
+[1/39] PASS             test_m05_s03_t001_reservation_integrity_db.py: 9 passed, 1 warning in 11.43s
+[2/39] PASS             test_m05_s03_t002_transaction_integrity_db.py: 7 passed, 12 warnings in 11.26s
+[3/39] PASS             test_m05_s03_t003_stock_concurrency_db.py: 5 passed, 13 warnings in 10.12s
+[4/39] PASS             test_m07_s03_t001_order_to_cash_db.py: 2 passed, 1 warning in 8.95s
+[5/39] PASS             test_m17_s02_t005_graphql_db.py: 1 passed, 1 warning in 7.41s
+[6/39] SERVICE_REQUIRED test_m17_s02_t005_mqtt_db.py: MQTT_TEST_BROKER_URL: MQTT broker (Mosquitto), e.g. mqtt://127.0.0.1:51883
+[7/39] PASS             test_m17_s02_t005_shopify_db.py: 1 passed, 1 warning in 9.70s
+[8/39] PASS             test_m21_s05_t002_mps_mrp_integration_db.py: 1 passed, 1 warning in 8.81s
+[9/39] PASS             test_m22_s03_t004_mps_schedule_linkage_db.py: 3 passed, 1 warning in 8.04s
+[10/39] PASS             test_m22_s04_t003_cross_module_transaction_db.py: 2 passed, 1 warning in 9.02s
+[11/39] PASS             test_m24_s01_t001_material_reservation_db.py: 9 passed, 17 warnings in 10.12s
+[12/39] PASS             test_m25_s01_t001_shipment_linkage_db.py: 1 passed, 76 warnings in 24.05s
+[13/39] PASS             test_m25_s01_t002_shipment_ownership_db.py: 1 passed, 76 warnings in 24.14s
+[14/39] PASS             test_m25_s01_t003_customs_milestones_db.py: 1 passed, 77 warnings in 22.39s
+[15/39] PASS             test_m25_s01_t004_receipt_closure_db.py: 1 passed, 77 warnings in 21.56s
+[16/39] PASS             test_m27_s02_t004_dispatch_gate_db.py: 1 passed, 1 warning in 8.31s
+[17/39] PASS             test_m27_s04_t002_cross_module_blocking_db.py: 1 passed, 1 warning in 7.51s
+[18/39] PASS             test_m35_s06_t003_receive_to_dispatch_db.py: 2 passed, 26 warnings in 11.59s
+[19/39] PASS             test_m36_s02_sales_intelligence_db.py: 1 passed, 1 warning in 7.72s
+[20/39] PASS             test_m36_s02_t001_lead_capture_db.py: 1 passed, 77 warnings in 23.64s
+[21/39] PASS             test_m36_s02_t005_bounce_db.py: 1 passed, 1 warning in 7.58s
+[22/39] SERVICE_REQUIRED test_m36_s02_t005_campaigns_db.py: SMTP_TEST_SERVER: SMTP sink (Mailpit), e.g. 127.0.0.1:51025
+[23/39] PASS             test_m38_s01_distributor_portal_db.py: 6 passed, 128 warnings in 38.60s
+[24/39] PASS             test_m38_s02_field_app_db.py: 1 passed, 96 warnings in 24.68s
+[25/39] PASS             test_m38_s06_scan_pick_putaway_db.py: 3 passed, 76 warnings in 27.78s
+[26/39] PASS             test_m39_invoicing_db.py: 6 passed, 1 warning in 8.79s
+[27/39] PASS             test_m43_s01_t007_quotas_db.py: 1 passed, 1 warning in 6.42s
+[28/39] PASS             test_m52_s01_t003_closeout_db.py: 7 passed, 1 warning in 13.92s
+[29/39] PASS             test_m52_s01_t003_followups_db.py: 11 passed, 1 warning in 22.30s
+[30/39] PASS             test_m52_s01_t003_job_claims.py: 6 passed, 1 warning in 6.86s
+[31/39] FAIL             test_m52_s01_t006_authz_db.py: 1 failed, 8 passed, 85 warnings in 24.96s
+[32/39] PASS             test_m52_s01_t016_fifo_cogs_returns_db.py: 4 passed, 1 warning in 9.21s
+[33/39] PASS             test_m52_s01_t016_mpesa_so_db.py: 7 passed, 1 warning in 7.08s
+[34/39] PASS             test_m52_s01_t016_review_fixes_db.py: 14 passed, 1 warning in 20.00s
+[35/39] PASS             test_m54_connect_offers_db.py: 1 passed, 1 warning in 7.70s
+[36/39] PASS             test_m54_connect_orders_db.py: 1 passed, 81 warnings in 21.69s
+[37/39] PASS             test_m54_connect_van_map_db.py: 1 passed, 77 warnings in 20.50s
+[38/39] PASS             test_m59_van_day_end_db.py: 1 passed, 82 warnings in 20.79s
+[39/39] FAIL             test_r24_order_stock_integrity_db.py: 3 failed, 4 passed, 3 warnings in 9.20s
+TOTAL files=39 FAIL=2 PASS=35 SERVICE_REQUIRED=2
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261211_124848.md

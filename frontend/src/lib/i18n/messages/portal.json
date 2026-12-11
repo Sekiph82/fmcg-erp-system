@@ -186,7 +186,11 @@
     "portal.su.located": "Location added ({lat}, {lng})",
     "portal.su.noLocation": "Location not available — you can still send the request; our team will confirm the address.",
     "portal.su.send": "Send request",
-    "portal.su.back": "Back to sign-in"
+    "portal.su.back": "Back to sign-in",
+    "portal.catalog.inStock": "In stock",
+    "portal.catalog.backorder": "On backorder",
+    "portal.catalog.nextSupply": "On backorder · next supply {date}",
+    "portal.cart.backorderNote": "Items on backorder are confirmed by our team and delivered when stock arrives."
   },
   "sw": {
     "portal.nav.label": "Sehemu za lango",
@@ -375,7 +379,11 @@
     "portal.su.located": "Mahali pameongezwa ({lat}, {lng})",
     "portal.su.noLocation": "Mahali hapapatikani — bado unaweza kutuma ombi; timu yetu itathibitisha anwani.",
     "portal.su.send": "Tuma ombi",
-    "portal.su.back": "Rudi kwenye ukurasa wa kuingia"
+    "portal.su.back": "Rudi kwenye ukurasa wa kuingia",
+    "portal.catalog.inStock": "Ipo stoo",
+    "portal.catalog.backorder": "Inasubiri stoo",
+    "portal.catalog.nextSupply": "Inasubiri stoo · mzigo ujao {date}",
+    "portal.cart.backorderNote": "Bidhaa zinazosubiri stoo zinathibitishwa na timu yetu na kuletwa stoo ikifika."
   },
   "tr": {
     "portal.nav.label": "Portal bölümleri",
@@ -564,6 +572,10 @@
     "portal.su.located": "Konum eklendi ({lat}, {lng})",
     "portal.su.noLocation": "Konum alınamadı — talebinizi yine de gönderebilirsiniz; ekibimiz adresi teyit edecek.",
     "portal.su.send": "Talebi gönder",
-    "portal.su.back": "Giriş sayfasına dön"
+    "portal.su.back": "Giriş sayfasına dön",
+    "portal.catalog.inStock": "Stokta var",
+    "portal.catalog.backorder": "Beklemede (stok yok)",
+    "portal.catalog.nextSupply": "Beklemede · sonraki giriş {date}",
+    "portal.cart.backorderNote": "Stokta olmayan ürünler ekibimizce onaylanır, stok gelince teslim edilir."
   }
 }

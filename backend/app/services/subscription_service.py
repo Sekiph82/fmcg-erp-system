@@ -360,10 +360,12 @@ async def generate_order(
         await db.refresh(log)
         return log
 
+    # AUTO_CONFIRM orders are created as DRAFT and then confirmed through the normal confirm step below, so they pass
+    # the same discount, credit-limit and stock-reservation rules as any other order
     so_status = {
         GenerationMode.DRAFT_ONLY.value: "DRAFT",
         GenerationMode.APPROVAL_REQUIRED.value: "PENDING_APPROVAL",
-        GenerationMode.AUTO_CONFIRM.value: "CONFIRMED",
+        GenerationMode.AUTO_CONFIRM.value: "DRAFT",
     }.get(template.generation_mode, "DRAFT")
 
     so = SalesOrder(
@@ -385,6 +387,19 @@ async def generate_order(
             uom=line.uom,
         )
         db.add(so_line)
+
+    if template.generation_mode == GenerationMode.AUTO_CONFIRM.value:
+        from fastapi import HTTPException
+        from app.services import sales_service
+
+        await db.flush()
+        so = (await db.execute(select(SalesOrder).options(selectinload(SalesOrder.lines), selectinload(SalesOrder.customer))
+                               .where(SalesOrder.id == so.id).execution_options(populate_existing=True))).scalar_one()
+        try:
+            so = await sales_service.confirm_so(db, so, user_id)
+        except HTTPException as exc:
+            detail = exc.detail.get("message") if isinstance(exc.detail, dict) else exc.detail
+            warnings = list(warnings or []) + [f"Order left as DRAFT, not confirmed: {detail}"]
 
     gen_status = (
         GenerationStatus.PENDING_APPROVAL.value

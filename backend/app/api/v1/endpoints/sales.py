@@ -482,7 +482,7 @@ async def allocate_order(
     if not so:
         raise HTTPException(404, "Sales order not found")
     _require_so_action(current_user, so, "edit")
-    so = await svc.allocate_so(db, so, body.warehouse_id, current_user.id)
+    so = await svc.allocate_so(db, so, body.warehouse_id, current_user.id, allow_partial=body.allow_partial)
     await db.commit()
     so = await crud.get_so(db, so_id)
     return _build_so_detail(so)
@@ -531,6 +531,7 @@ async def create_shipment(
         raise HTTPException(422, f"SO must be CONFIRMED/ALLOCATED/PICKING, is {so.status.value}")
     data = body.model_dump()
     data["lines"] = [l.model_dump() for l in body.lines]
+    await svc.check_shipment_lines(db, so, data["lines"])
     s = await crud.create_shipment(db, data, created_by_id=current_user.id)
     await db.commit()
     s = await crud.get_shipment(db, s.id)
@@ -966,6 +967,51 @@ async def credit_check(
     if not result:
         raise HTTPException(404, "Customer not found")
     return result
+
+
+# ── Available to promise ──────────────────────────────────────────────────────
+
+@router.get("/atp")
+async def available_to_promise(
+    product_id: uuid.UUID,
+    quantity: Decimal = Query(..., gt=0),
+    warehouse_id: Optional[uuid.UUID] = None,
+    horizon_days: int = Query(60, ge=1, le=365),
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Free stock now, open orders ahead in the queue, planned production / purchase supply, and the first date the
+    quantity can be promised."""
+    from app.services import atp_service
+
+    return await atp_service.promise(db, product_id, quantity, warehouse_id, horizon_days)
+
+
+@router.get("/orders/{so_id}/atp")
+async def order_available_to_promise(
+    so_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Per open line of the order: what is reserved, what is still open (backorder) and when it can be promised."""
+    from app.services import atp_service
+
+    so = await crud.get_so(db, so_id)
+    if not so:
+        raise HTTPException(404, "Sales order not found")
+    _require_so_action(current_user, so, "view")
+    lines = []
+    for line in sorted(so.lines, key=lambda x: x.line_no):
+        open_qty = max(line.ordered_quantity - max(line.allocated_quantity, line.shipped_quantity), Decimal("0"))
+        p = None
+        if open_qty > 0:
+            p = await atp_service.promise(db, line.product_id, open_qty, so.warehouse_id, exclude_so_id=so.id,
+                                          confirmed_before=so.confirmed_at)
+        lines.append({"line_no": line.line_no, "product_id": str(line.product_id),
+                      "ordered": float(line.ordered_quantity), "reserved": float(line.allocated_quantity),
+                      "shipped": float(line.shipped_quantity), "backorder": float(open_qty),
+                      "promise_date": p["promise_date"] if p else None, "note": p["note"] if p else "Reserved in full."})
+    return {"so_id": str(so.id), "order_no": so.order_no, "status": so.status.value, "lines": lines}
 
 
 # ── Order Margin ──────────────────────────────────────────────────────────────

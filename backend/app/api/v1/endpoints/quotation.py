@@ -446,11 +446,19 @@ async def convert_to_so(
     if q.status != QuoteStatus.ACCEPTED:
         raise HTTPException(422, "Only ACCEPTED quotes can be converted to Sales Orders")
 
-    # Generate SO number
+    # Generate SO number: converts are serialised by a transaction lock and a taken number is skipped, so two
+    # quotes converted at the same moment never get the same order number
+    from sqlalchemy import text as _sql_text
+
+    await db.execute(_sql_text("SELECT pg_advisory_xact_lock(hashtext('quotation_so_no'))"))
     so_count_r = await db.execute(select(func.count(SalesOrder.id)))
     so_count = so_count_r.scalar() or 0
     today = date.today()
-    so_no = f"SO-{today.strftime('%Y%m%d')}-{str(so_count + 1).zfill(4)}"
+    seq = so_count + 1
+    so_no = f"SO-{today.strftime('%Y%m%d')}-{str(seq).zfill(4)}"
+    while (await db.execute(select(SalesOrder.id).where(SalesOrder.order_no == so_no))).first() is not None:
+        seq += 1
+        so_no = f"SO-{today.strftime('%Y%m%d')}-{str(seq).zfill(4)}"
 
     so = SalesOrder(
         order_no=so_no,

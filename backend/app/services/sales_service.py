@@ -374,13 +374,18 @@ async def confirm_so(db: AsyncSession, so: SalesOrder, user_id: uuid.UUID) -> Sa
     from app.services import discount_approval_service as disc
 
     disc.ensure_approved(so, "confirm it")
-    # Credit limit check
+    # Credit limit check. The customer row is locked so two orders of one customer confirmed at the same moment are
+    # checked one after the other, and exposure counts confirmed-but-not-invoiced orders, not only unpaid invoices.
     if so.customer and so.customer.credit_limit is not None:
+        from app.models.sales import Customer
+
+        await db.execute(select(Customer.id).where(Customer.id == so.customer_id).with_for_update())
         order_value = sum(
             l.ordered_quantity * l.unit_price * (1 - l.discount_pct) * (1 + l.tax_rate)
             for l in so.lines
         )
         outstanding = await _get_customer_outstanding(db, so.customer_id)
+        outstanding += await _get_customer_open_order_value(db, so.customer_id, exclude_so_id=so.id)
         if outstanding + order_value > so.customer.credit_limit:
             available = max(so.customer.credit_limit - outstanding, Decimal("0"))
             raise HTTPException(
@@ -393,7 +398,39 @@ async def confirm_so(db: AsyncSession, so: SalesOrder, user_id: uuid.UUID) -> Sa
     so.confirmed_by_id = user_id
     so.confirmed_at = datetime.now(timezone.utc)
     await db.flush()
+    # An order that names its warehouse reserves the free stock at confirmation, first come first served; what is
+    # not free stays open as a backorder for a later allocate.
+    if so.warehouse_id:
+        try:
+            so = await allocate_so(db, so, so.warehouse_id, user_id, allow_partial=True)
+        except HTTPException as exc:
+            if not (isinstance(exc.detail, dict) and exc.detail.get("error") == "INSUFFICIENT_STOCK"):
+                raise
     return so
+
+
+async def _get_customer_open_order_value(db: AsyncSession, customer_id: uuid.UUID,
+                                         exclude_so_id: Optional[uuid.UUID] = None) -> Decimal:
+    """Value of confirmed orders not yet invoiced: the unshipped part of open orders plus dispatched shipments that
+    have no invoice yet."""
+    from sqlalchemy import func
+
+    gross = SOLine.unit_price * (1 - SOLine.discount_pct) * (1 + SOLine.tax_rate)
+    open_statuses = [SOStatus.CONFIRMED, SOStatus.ALLOCATED, SOStatus.PICKING, SOStatus.SHIPPED]
+    q1 = (select(func.coalesce(func.sum(func.greatest(SOLine.ordered_quantity - SOLine.shipped_quantity, 0) * gross), 0))
+          .join(SalesOrder, SalesOrder.id == SOLine.so_id)
+          .where(SalesOrder.customer_id == customer_id, SalesOrder.status.in_(open_statuses)))
+    q2 = (select(func.coalesce(func.sum(ShipmentLine.quantity * gross), 0))
+          .join(SOLine, SOLine.id == ShipmentLine.so_line_id)
+          .join(Shipment, Shipment.id == ShipmentLine.shipment_id)
+          .join(SalesOrder, SalesOrder.id == Shipment.so_id)
+          .where(SalesOrder.customer_id == customer_id, SalesOrder.status.in_(open_statuses),
+                 Shipment.status.in_([ShipmentStatus.DISPATCHED, ShipmentStatus.DELIVERED]),
+                 ~select(Invoice.id).where(Invoice.shipment_id == Shipment.id).exists()))
+    if exclude_so_id is not None:
+        q1 = q1.where(SalesOrder.id != exclude_so_id)
+        q2 = q2.where(SalesOrder.id != exclude_so_id)
+    return Decimal((await db.execute(q1)).scalar() or 0) + Decimal((await db.execute(q2)).scalar() or 0)
 
 
 async def _get_customer_outstanding(db: AsyncSession, customer_id: uuid.UUID) -> Decimal:
@@ -414,7 +451,11 @@ async def allocate_so(
     so: SalesOrder,
     warehouse_id: uuid.UUID,
     user_id: uuid.UUID,
+    allow_partial: bool = False,
 ) -> SalesOrder:
+    """Reserve stock for the order's open quantity. All-or-nothing by default; with allow_partial the free stock is
+    reserved and the rest stays open as a backorder (the order stays CONFIRMED until every line is reserved, and a
+    later allocate tops it up). An order reserves from one warehouse."""
     # Serialize allocation attempts for the same order before reading its lines.
     # Stock-row locks alone protect competing orders but do not prevent two stale
     # requests for this same order from reserving the same line twice.
@@ -429,8 +470,13 @@ async def allocate_so(
         .execution_options(populate_existing=True)
     )
     lines = list(lines_result.scalars().all())
+    if so.warehouse_id and so.warehouse_id != warehouse_id and any(l.allocated_quantity > 0 for l in lines):
+        raise HTTPException(422, "This order already holds stock reserved in another warehouse; "
+                                 "allocate the rest from that warehouse.")
 
-    for line in lines:
+    reserved_any = False
+    # lock stock rows product by product in one fixed order, so two orders sharing products cannot deadlock
+    for line in sorted(lines, key=lambda x: (str(x.product_id), x.line_no)):
         qty_needed = line.ordered_quantity - line.allocated_quantity
         if qty_needed <= 0:
             continue
@@ -444,13 +490,18 @@ async def allocate_so(
         result = await db.execute(
             select(Stock)
             .where(and_(*filters))
+            .order_by(Stock.id)
             .with_for_update()
             .execution_options(populate_existing=True)
         )
         stocks = list(result.scalars().all())
         available = sum(s.quantity_available for s in stocks)
 
-        if available < qty_needed:
+        if allow_partial:
+            qty_needed = min(qty_needed, max(available, Decimal("0")))
+            if qty_needed <= 0:
+                continue
+        elif available < qty_needed:
             raise HTTPException(
                 422,
                 detail={
@@ -471,10 +522,18 @@ async def allocate_so(
             stock.quantity_available -= alloc
             remaining -= alloc
 
-        line.allocated_quantity = line.ordered_quantity
+        line.allocated_quantity += qty_needed
+        reserved_any = True
 
-    so.status = SOStatus.ALLOCATED
-    so.warehouse_id = warehouse_id
+    if allow_partial and not reserved_any and all(l.allocated_quantity <= 0 for l in lines):
+        raise HTTPException(422, detail={
+            "error": "INSUFFICIENT_STOCK",
+            "message": "No free stock for any line of this order in this warehouse; nothing was reserved.",
+        })
+    if reserved_any or any(l.allocated_quantity > 0 for l in lines):
+        so.warehouse_id = warehouse_id
+    if all(l.allocated_quantity >= l.ordered_quantity for l in lines):
+        so.status = SOStatus.ALLOCATED
     await db.flush()
     return so
 
@@ -482,8 +541,8 @@ async def allocate_so(
 async def cancel_so(db: AsyncSession, so: SalesOrder) -> SalesOrder:
     so = await _lock_sales_order_for_update(db, so)
     _assert_so(so, SOStatus.DRAFT, SOStatus.CONFIRMED, SOStatus.ALLOCATED)
-    # If allocated, release reservations
-    if so.status == SOStatus.ALLOCATED and so.warehouse_id:
+    # Release any reservation (a partly reserved order is still CONFIRMED)
+    if so.status in (SOStatus.CONFIRMED, SOStatus.ALLOCATED) and so.warehouse_id:
         await _release_so_allocation(db, so)
     so.status = SOStatus.CANCELLED
     await db.flush()
@@ -527,6 +586,51 @@ async def _release_so_allocation(db: AsyncSession, so: SalesOrder) -> None:
 
 
 # ── Shipment Lifecycle ────────────────────────────────────────────────────────
+
+async def check_shipment_lines(db: AsyncSession, so: SalesOrder, lines: list[dict]) -> None:
+    """A shipment may only carry products of its order, in positive quantities, and never more than the order still
+    has to ship (ordered - shipped - already on open shipments). The order row is locked so two shipments created at
+    the same moment cannot both claim the same remainder. Lines without so_line_id are matched to the order's line
+    for that product."""
+    from sqlalchemy import func
+
+    await _lock_sales_order_for_update(db, so)
+    so_lines = list((await db.execute(select(SOLine).where(SOLine.so_id == so.id).order_by(SOLine.line_no))).scalars())
+    by_id = {l.id: l for l in so_lines}
+    open_qty = dict((await db.execute(
+        select(ShipmentLine.so_line_id, func.coalesce(func.sum(ShipmentLine.quantity), 0))
+        .join(Shipment, Shipment.id == ShipmentLine.shipment_id)
+        .where(Shipment.so_id == so.id,
+               Shipment.status.in_([ShipmentStatus.PENDING, ShipmentStatus.PICKING, ShipmentStatus.PACKED]),
+               ShipmentLine.so_line_id.is_not(None))
+        .group_by(ShipmentLine.so_line_id)
+    )).all())
+    claimed: dict = {}
+    for ld in lines:
+        if Decimal(ld["quantity"]) <= 0:
+            raise HTTPException(422, "Shipment line quantity must be greater than zero")
+        sol = by_id.get(ld.get("so_line_id")) if ld.get("so_line_id") else None
+        if ld.get("so_line_id") and sol is None:
+            raise HTTPException(422, "Shipment line refers to a line of another order")
+        if sol is None:
+            sol = next((l for l in so_lines if l.product_id == ld["product_id"]), None)
+            if sol is None:
+                raise HTTPException(422, f"Product {ld['product_id']} is not on this order")
+            ld["so_line_id"] = sol.id
+        if sol.product_id != ld["product_id"]:
+            raise HTTPException(422, f"Shipment line product does not match order line {sol.line_no}")
+        claimed[sol.id] = claimed.get(sol.id, Decimal("0")) + Decimal(ld["quantity"])
+    for sid, qty in claimed.items():
+        sol = by_id[sid]
+        on_open = Decimal(open_qty.get(sid, 0))
+        left = max(sol.ordered_quantity - sol.shipped_quantity - on_open, Decimal("0"))
+        if qty > left:
+            line_no, ordered, shipped = sol.line_no, sol.ordered_quantity, sol.shipped_quantity
+            raise HTTPException(422, detail={
+                "error": "OVER_SHIPMENT",
+                "message": f"Order line {line_no} has {left} left to ship (ordered {ordered}, shipped {shipped}, "
+                           f"on open shipments {on_open}); this shipment asks for {qty}.",
+            })
 
 async def start_picking(db: AsyncSession, shipment: Shipment) -> Shipment:
     locked = (await db.execute(select(Shipment.status).where(Shipment.id == shipment.id).with_for_update())).scalar_one()
@@ -641,29 +745,24 @@ async def dispatch_shipment(
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    for line in shipment.lines:
-        # ISSUE stock movement
-        filters = [
-            Stock.warehouse_id == shipment.warehouse_id,
-            Stock.product_id == line.product_id,
-            Stock.stock_type == StockType.PRODUCT,
-            Stock.is_blocked == False,  # noqa: E712
-        ]
-        if line.lot_id:
-            filters.append(Stock.lot_id == line.lot_id)
-
+    for line in sorted(shipment.lines, key=lambda x: (str(x.product_id), str(x.lot_id or ""))):
+        # ISSUE stock movement. Lock every usable row of the product in the warehouse (rows in a fixed order so two
+        # dispatches cannot deadlock); the line may only consume this order's own reservation plus free stock, never
+        # stock reserved for another order.
         stock_result = await db.execute(
             select(Stock)
-            .where(and_(*filters))
+            .where(and_(
+                Stock.warehouse_id == shipment.warehouse_id,
+                Stock.product_id == line.product_id,
+                Stock.stock_type == StockType.PRODUCT,
+                Stock.is_blocked == False,  # noqa: E712
+            ))
+            .order_by(Stock.id)
             .with_for_update()
             .execution_options(populate_existing=True)
         )
-        stocks = list(stock_result.scalars().all())
-        available = sum(
-            s.quantity_on_hand - (s.quantity_reserved - min(s.quantity_reserved, line.quantity))
-            for s in stocks
-        )
-        # Simpler: just check quantity_on_hand total
+        all_rows = list(stock_result.scalars().all())
+        stocks = [s for s in all_rows if not line.lot_id or s.lot_id == line.lot_id]
         total_on_hand = sum(s.quantity_on_hand for s in stocks)
         if total_on_hand < line.quantity:
             raise HTTPException(
@@ -672,15 +771,48 @@ async def dispatch_shipment(
                 f"On hand: {total_on_hand}, required: {line.quantity}"
             )
 
+        so_line = None
+        if line.so_line_id:
+            so_line = (await db.execute(
+                select(SOLine).where(SOLine.id == line.so_line_id).with_for_update()
+                .execution_options(populate_existing=True)
+            )).scalar_one_or_none()
+        own = Decimal("0")
+        if so_line is not None:
+            own = max(min(so_line.allocated_quantity - so_line.shipped_quantity, line.quantity), Decimal("0"))
+        # release this order's reservation (rows the line ships from first), then the rows must hold the line freely
+        release = own
+        for stock in stocks + [s for s in all_rows if s not in stocks]:
+            if release <= 0:
+                break
+            r = min(stock.quantity_reserved, release)
+            stock.quantity_reserved -= r
+            release -= r
+        free = sum(max(s.quantity_on_hand - s.quantity_reserved, Decimal("0")) for s in stocks)
+        if free < line.quantity:
+            product_id, quantity, more_free = line.product_id, line.quantity, max(free - own, Decimal("0"))
+            raise HTTPException(
+                422,
+                detail={
+                    "error": "STOCK_RESERVED_FOR_OTHER_ORDERS",
+                    "message": f"Shipment line for product {product_id} needs {quantity}; this order holds "
+                               f"{own} reserved and only {more_free} more is free. "
+                               "The rest is reserved for other orders. Allocate the order first.",
+                    "required": float(line.quantity),
+                    "free": float(free),
+                },
+            )
+
         remaining = line.quantity
         for stock in stocks:
             if remaining <= 0:
                 break
-            deduct = min(stock.quantity_on_hand, remaining)
+            deduct = min(max(stock.quantity_on_hand - stock.quantity_reserved, Decimal("0")), remaining)
             stock.quantity_on_hand -= deduct
-            stock.quantity_reserved = max(stock.quantity_reserved - deduct, Decimal("0"))
-            stock.quantity_available = stock.quantity_on_hand - stock.quantity_reserved
+            stock.quantity_available = max(stock.quantity_on_hand - stock.quantity_reserved, Decimal("0"))
             remaining -= deduct
+        for stock in all_rows:
+            stock.quantity_available = max(stock.quantity_on_hand - stock.quantity_reserved, Decimal("0"))
 
         movement = StockMovement(
             reference_number=shipment.shipment_no,

@@ -377,14 +377,20 @@ async def catalog(search: Optional[str] = Query(None, max_length=100), page: int
         q = q.where(or_(Product.name.ilike(like), Product.sku.ilike(like)))
     rows = (await db.execute(q.order_by(Product.name).offset((page - 1) * 50).limit(50))).scalars().all()
     dist = _distributor_id(user)
+    from app.services import atp_service
+
+    # coarse availability only (no stock figures): in stock now, or on backorder with the next planned supply date
+    avail = await atp_service.availability_flags(db, [p.id for p in rows])
     items = []
     for p in rows:
         price = await _price(db, p, customer, dist, Decimal("1"))
         if price is None:
             continue  # not orderable without a price
+        a = avail.get(str(p.id), {"status": "on_backorder", "next_supply_date": None})
         items.append({"product_id": str(p.id), "sku": p.sku, "name": p.name, "uom": p.uom.value,
                       "units_per_carton": p.units_per_carton,
-                      "unit_price": float(price) if user.account.can_view_prices else None})
+                      "unit_price": float(price) if user.account.can_view_prices else None,
+                      "availability": a["status"], "next_supply_date": a["next_supply_date"]})
     if page == 1 and not search:   # M47.S01.T008: a catalogue visit is a product-usage signal for customer health
         await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.OTHER, "catalog_view")
         await db.commit()

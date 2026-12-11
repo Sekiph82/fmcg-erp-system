@@ -399,8 +399,13 @@ export const salesApi = {
     const res = await apiClient.post<SalesOrder>(`/api/v1/sales/orders/${id}/confirm`, {});
     return res.data;
   },
-  async allocateOrder(id: string, warehouse_id: string): Promise<SalesOrder> {
-    const res = await apiClient.post<SalesOrder>(`/api/v1/sales/orders/${id}/allocate`, { warehouse_id });
+  async allocateOrder(id: string, warehouse_id: string, allow_partial = false): Promise<SalesOrder> {
+    const res = await apiClient.post<SalesOrder>(`/api/v1/sales/orders/${id}/allocate`, { warehouse_id, allow_partial });
+    return res.data;
+  },
+  /** Per open line: reserved, backorder and the first date it can be promised from planned supply. */
+  async orderAtp(id: string): Promise<OrderAtp> {
+    const res = await apiClient.get<OrderAtp>(`/api/v1/sales/orders/${id}/atp`);
     return res.data;
   },
   async cancelOrder(id: string): Promise<SalesOrder> {
@@ -508,3 +513,7 @@ export function extractApiError(error: unknown): string {
   if (typeof detail === "object" && detail?.message) return detail.message;
   return "An error occurred";
 }
+
+export interface OrderAtpLine { line_no: number; product_id: string; ordered: number; reserved: number; shipped: number;
+  backorder: number; promise_date: string | null; note: string }
+export interface OrderAtp { so_id: string; order_no: string; status: string; lines: OrderAtpLine[] }

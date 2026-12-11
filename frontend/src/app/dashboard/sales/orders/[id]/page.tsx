@@ -23,6 +23,7 @@ export default function SODetailPage() {
 
   const [showAllocate, setShowAllocate] = useState(false);
   const [allocWarehouse, setAllocWarehouse] = useState("");
+  const [allocPartial, setAllocPartial] = useState(false);
 
   const [showShipment, setShowShipment] = useState(false);
   const [shipForm, setShipForm] = useState({
@@ -51,11 +52,17 @@ export default function SODetailPage() {
     enabled: !!so && so.payment_method === "mpesa",
   });
 
+  const { data: atp } = useQuery({
+    queryKey: ["sales-order-atp", id],
+    queryFn: () => salesApi.orderAtp(id),
+    enabled: !!so && ["CONFIRMED", "ALLOCATED", "PICKING"].includes(so.status),
+  });
+
   const warehouseOpts = warehouses.map((w: any) => ({ value: w.id, label: w.name }));
 
   const confirmMut = useMutation({
     mutationFn: () => salesApi.confirmOrder(id),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["sales-order", id] }); toast("success", xlate("Order confirmed")); },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["sales-order", id] }); qc.invalidateQueries({ queryKey: ["sales-order-atp", id] }); toast("success", xlate("Order confirmed")); },
     onError: (e) => toast("error", extractApiError(e)),
   });
 
@@ -66,8 +73,11 @@ export default function SODetailPage() {
   });
 
   const allocateMut = useMutation({
-    mutationFn: () => salesApi.allocateOrder(id, allocWarehouse),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ["sales-order", id] }); setShowAllocate(false); toast("success", xlate("Stock allocated")); },
+    mutationFn: () => salesApi.allocateOrder(id, allocWarehouse, allocPartial),
+    onSuccess: (r) => {
+      qc.invalidateQueries({ queryKey: ["sales-order", id] }); qc.invalidateQueries({ queryKey: ["sales-order-atp", id] }); setShowAllocate(false);
+      toast("success", r.status === "ALLOCATED" ? xlate("Stock allocated") : xlate("Free stock reserved; the rest stays on backorder."));
+    },
     onError: (e) => toast("error", extractApiError(e)),
   });
 
@@ -295,6 +305,26 @@ export default function SODetailPage() {
         </div>
       </div>
 
+      {/* Backorder and promise dates (available to promise) */}
+      {atp && atp.lines.some((l) => l.backorder > 0) && (
+        <div className="bg-white rounded-lg border">
+          <div className="px-6 py-4 border-b">
+            <h2 className="font-semibold text-gray-900">{xlate("Backorder and promise dates")}</h2>
+            <p className="text-xs text-gray-500">{xlate("Open quantity not covered by reserved stock, and the first date planned production or purchases can cover it (orders confirmed earlier are served first).")}</p>
+          </div>
+          <ul className="divide-y text-sm">
+            {atp.lines.filter((l) => l.backorder > 0).map((l) => (
+              <li key={l.line_no} className="px-6 py-2 flex flex-wrap gap-x-4">
+                <span>#{l.line_no}</span>
+                <span>{xlate("Backorder")}: <b>{l.backorder.toLocaleString()}</b></span>
+                <span className={l.promise_date ? "text-green-700" : "text-red-700"}>
+                  {l.promise_date ? `${xlate("Promise date")}: ${l.promise_date}` : xlate("No planned supply covers it")}
+                </span>
+              </li>))}
+          </ul>
+        </div>
+      )}
+
       {/* Shipments */}
       {so.shipments && so.shipments.length > 0 && (
         <div className="bg-white rounded-lg border">
@@ -393,6 +423,10 @@ export default function SODetailPage() {
         <div className="space-y-4">
           <p className="text-sm text-gray-600">{xlate("Select a warehouse to reserve stock for this order.")}</p>
           <Select label={xlate("Warehouse")} options={warehouseOpts} value={allocWarehouse} onChange={(e) => setAllocWarehouse(e.target.value)} />
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={allocPartial} onChange={(e) => setAllocPartial(e.target.checked)} />
+            {xlate("Reserve what is free now and keep the rest on backorder")}
+          </label>
           <div className="flex justify-end gap-3">
             <Button variant="secondary" onClick={() => setShowAllocate(false)}>{xlate("Cancel")}</Button>
             <Button onClick={() => allocateMut.mutate()} disabled={allocateMut.isPending || !allocWarehouse}>

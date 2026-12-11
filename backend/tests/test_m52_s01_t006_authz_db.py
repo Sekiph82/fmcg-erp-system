@@ -244,6 +244,10 @@ async def test_van_sale_and_payment_are_audited_for_the_driver_only():
     V = "/api/v1/van-sales"
     sale = {"customer_id": str(d.cust_id), "txn_type": "SALE", "txn_datetime": "2026-11-26T09:00:00.000Z",
             "offline_id": f"pos-{d.s}", "lines": [{"item_id": str(d.product), "quantity": "2", "unit_price": "120"}]}
+    from app.models.van_sales import VanStock
+    async with AsyncSessionLocal() as db:      # the van holds the goods it sells (a sale above van stock is refused)
+        db.add(VanStock(van_id=d.van, item_id=d.product, quantity=Decimal("5")))
+        await db.commit()
     async with _Client(app, d.U) as k:
         assert (await k.who("other").post(f"{V}/vans/{d.van}/transactions", json=sale)).status_code == 403
         assert (await k.who("other").post(f"{V}/vans/{d.van}/sync", json={"transactions": []})).status_code == 403

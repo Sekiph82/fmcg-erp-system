@@ -316,6 +316,9 @@ async def create_transaction(
             txn = await svc.create_transaction(db, v, payload, user_id=user.id)
         except ValueError as e:
             raise HTTPException(status_code=409, detail=str(e))
+        except svc.VanStockShortage as e:
+            await db.rollback()
+            raise HTTPException(status_code=422, detail={"error": "VAN_STOCK_SHORT", "message": str(e)})
         return await svc.get_transaction(db, txn.id)  # lines/payments loaded (TxnOut cannot lazy-load in async)
 
 
