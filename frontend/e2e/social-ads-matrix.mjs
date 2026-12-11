@@ -14,6 +14,7 @@
 import { chromium } from "playwright";
 import { createHmac } from "node:crypto";
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -251,7 +252,9 @@ async function socialFormat(m, s, locale, vpName, net, key, f, tagBase) {
     c = card(m, tag); const after = await simCalls("social");
     const creates = after.slice(before).filter((x) => /POST|PUT/.test(x.method || x.m || "")).length;
     const subTxt = await textOf(c); await axeScan(m, "calendar-submitted");
-    record(id("submit", "marketer"), e, /SUBMIT|PROCESS|publish|yay|gönder|imetumwa|imewasilishwa|submitted|PUBLISHED/i.test(subTxt + (await m.status())) ? "PASS" : "FAIL", "", { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
+    // the double click must leave the success message, not a refusal from a second submit request
+    const st = await m.status(); const okMsg = st.includes(T("Submitted — the network is processing it; it is not live until confirmed."));
+    record(id("submit", "marketer"), e, okMsg && /SUBMIT|PROCESS|publish|yay|gönder|imetumwa|imewasilishwa|PUBLISHED/i.test(subTxt) ? "PASS" : "FAIL", okMsg ? "" : `status after double click: "${st.slice(0, 120)}"`, { clicks: [...m.clicks], ui_status: (await m.status()).slice(0, 160), shot: await m.shot(`${id("submit", "marketer")}-${e}`),
       requests: { provider_calls_after_double_click: after.length - before, post_or_put_calls: creates } });
     // poll until final
     let final = "", seen = new Set(); let ttEarly = false, ttFinal = "", ttText = "";
@@ -563,13 +566,21 @@ const PROV_LABEL = { meta: "Meta", google: "Google Ads", linkedin: "LinkedIn", t
 const hasIds = (u, text) => { const [pre, post] = u.T("id {provider_id}").split("{provider_id}"); const esc = (x) => x.split("").map((ch) => (/[A-Za-z0-9 ]/.test(ch) ? ch : "\\" + ch)).join(""); return new RegExp(esc(pre) + String.raw`\S+` + esc(post)).test(text); };
 const treeCard = (u, name) => u.page.locator("article", { hasText: name }).first();
 
-async function adsSetupAccount(m, provider) {
+// fresh: the account_add cell itself. A test-only fixture removes this provider's account from the walk DB first, so the add is a real
+// 201 in this run (not a 409 left over from an earlier run), and the account is read back from GET /ads/accounts.
+async function adsSetupAccount(m, provider, { fresh = false } = {}) {
+  if (fresh) execFileSync("python", [path.join(ROOT, "backend", "scripts", "m52_fixture_ads_account_reset.py"), provider], { env: process.env, encoding: "utf8", timeout: 60000 });
   const disc = await (await m.page.request.get(`${API}/api/v1/ads/providers/${provider}/accounts`)).json().catch(() => []);
   const first = (Array.isArray(disc) ? disc[0] : null) ?? (provider === "tiktok" ? { external_id: "7000000000000000009", name: "POVU TikTok demo advertiser", currency: "USD", time_zone: "Africa/Nairobi" } : null);   // TikTok advertiser ids come from the authorised app, not from discovery
   if (!first) return { error: "the simulator returned no account" };
   const ext = String(first.external_id ?? first.id ?? "").replace(/^act_/, "");
   const r = await m.page.request.post(`${API}/api/v1/ads/accounts`, { data: { provider, external_id: ext, name: first.name || `POVU ${provider} demo`, currency: first.currency || "USD", time_zone: first.time_zone || "Africa/Nairobi" }, headers: { Origin: BASE } });
-  return { ok: r.status() === 201 || r.status() === 409, status: r.status() };
+  if (!fresh) return { ok: r.status() === 201 || r.status() === 409, status: r.status() };
+  if (r.status() !== 201) return { ok: false, status: r.status(), error: `add answered ${r.status()}, expected 201 after the reset` };
+  const made = await r.json().catch(() => ({}));
+  const list = await (await m.page.request.get(`${API}/api/v1/ads/accounts`)).json().catch(() => []);
+  const back = (Array.isArray(list) ? list : []).find((x) => x.id === made.id && x.provider === provider && String(x.external_id) === ext);
+  return back ? { ok: true, status: 201, readback: `account ${ext} (${back.name}) listed by GET /ads/accounts` } : { ok: false, status: 201, error: "added (201) but not listed by GET /ads/accounts" };
 }
 
 async function selectAccount(u, provider) {
@@ -615,8 +626,8 @@ async function adsProvider(browser, locale, vpName, provider, tagBase) {
   const name = `${tagBase} POVU ${provider}`; globalThis.__want = null;
   try {
     if (!flag("no-reset")) await simReset("ads");
-    const setup = await adsSetupAccount(m, provider);
-    record(id("account_add", "marketer"), e, setup.ok ? "PASS" : "FAIL", setup.ok ? `setup call ${setup.status}` : setup.error || `status ${setup.status}`);
+    const setup = await adsSetupAccount(m, provider, { fresh: true });
+    record(id("account_add", "marketer"), e, setup.ok ? "PASS" : "FAIL", setup.ok ? `added: ${setup.status}; ${setup.readback}` : setup.error || `status ${setup.status}`);
     // admin: caps + members through the UI, then confirm LIVE is not activated
     await adm.go("/dashboard/marketing/ads/campaigns"); await selectAccount(adm, provider);
     await adm.page.getByLabel(T("Daily cap"), { exact: true }).fill("100000"); await adm.page.getByLabel(T("Monthly cap"), { exact: true }).fill("3000000");

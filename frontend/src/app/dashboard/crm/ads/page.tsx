@@ -90,9 +90,9 @@ export default function AdsPage() {
           <li key={d.id} className="border-t pt-1 flex flex-wrap gap-2 items-center"><b>{d.name}</b><span>{d.objective} · {d.daily_budget}{tx("/day ·")} {d.status.toLowerCase()}</span>
             {d.validation && <span className={d.validation.ok === false ? "text-red-600" : "text-emerald-700"}>{d.validation.ok === false ? tx("Not valid: {problems}", { problems: (d.validation.problems ?? []).join(" ") || "see platform response" }) : d.validation.provider_checked ? tx("Checked by the platform") : tx("Passed local checks")}</span>}
             {(d.status === "DRAFT" || d.status === "REJECTED") && <button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/ads/drafts/${d.id}/request`), tx("Sent for approval."))}>{tx("Request approval")}</button>}
-            {d.status === "PENDING" && <><button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/ads/drafts/${d.id}/approve`), "Approved.")}>{tx("Approve")}</button>
-              <button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/ads/drafts/${d.id}/reject`), "Rejected.")}>{tx("Reject")}</button></>}
-            <button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/ads/drafts/${d.id}/validate`), "Validated.")}>{tx("Validate")}</button>
+            {d.status === "PENDING" && <><button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/ads/drafts/${d.id}/approve`), tx("Approved."))}>{tx("Approve")}</button>
+              <button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/ads/drafts/${d.id}/reject`), tx("Rejected."))}>{tx("Reject")}</button></>}
+            <button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/ads/drafts/${d.id}/validate`), tx("Validated."))}>{tx("Validate")}</button>
           </li>))}</ul>
       </section>
     </div>

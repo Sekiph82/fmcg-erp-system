@@ -365,8 +365,8 @@ function TreeCard({ t, busy, run }: { t: AdCampaignTree; busy: boolean; run: (fn
           <tr key={a.id} className="border-t"><td>{a.action}</td><td>{tx("v")}{a.budget_version}</td><td>{a.daily_budget}</td><td className="font-mono">{a.hash}</td>
             <td>{a.status}</td><td>{a.requested_by}{a.decided_by ? ` → ${a.decided_by}` : ""}</td>
             <td className="text-right">{a.status === "PENDING" && <>
-              <button className="underline mr-2 disabled:opacity-40" disabled={busy || t.actions.approve !== null} title={t.actions.approve ?? ""} onClick={() => run(() => adCampaignsApi.decide(a.id, true), "Approved.")}>{tx("Approve")}</button>
-              <button className="underline disabled:opacity-40" disabled={busy || t.actions.approve !== null} title={t.actions.approve ?? ""} onClick={() => run(() => adCampaignsApi.decide(a.id, false), "Rejected.")}>{tx("Reject")}</button>
+              <button className="underline mr-2 disabled:opacity-40" disabled={busy || t.actions.approve !== null} title={t.actions.approve ?? ""} onClick={() => run(() => adCampaignsApi.decide(a.id, true), tx("Approved."))}>{tx("Approve")}</button>
+              <button className="underline disabled:opacity-40" disabled={busy || t.actions.approve !== null} title={t.actions.approve ?? ""} onClick={() => run(() => adCampaignsApi.decide(a.id, false), tx("Rejected."))}>{tx("Reject")}</button>
               {t.actions.approve && <div className="text-[10px] text-gray-500">{t.actions.approve}</div>}</>}</td></tr>))}</tbody></table>}
 
       <button className="text-xs underline" onClick={async () => setLedger(ledger ? null : (await adCampaignsApi.mutations(t.id)).data)}>{ledger ? tx("Hide") : tx("Show")} {tx("provider call ledger")}</button>

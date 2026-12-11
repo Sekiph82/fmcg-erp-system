@@ -101,7 +101,7 @@ export default function CRMSequencesPage() {
       {selected && (
         <div className="bg-white rounded-xl border shadow-sm p-4 space-y-3 overflow-x-auto">
           <h2 className="font-semibold text-gray-800">{selected.name}{tx(": enrolments")}</h2>
-          <form aria-label={tx("Enroll record")} className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); act(() => crmApi.enrollInSequence(selected.id, recordId), "Enrolled."); }}>
+          <form aria-label={tx("Enroll record")} className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); act(() => crmApi.enrollInSequence(selected.id, recordId), tx("Enrolled.")); }}>
             <select aria-label={tx("Record to enroll")} required value={recordId} onChange={(e) => setRecordId(e.target.value)} className={input}>
               <option value="">{tx("Choose an open record with an e-mail…")}</option>
               {leads.map((l) => <option key={l.id} value={l.id}>{l.company_name} — {l.contact_email}</option>)}
@@ -116,7 +116,7 @@ export default function CRMSequencesPage() {
                   <td className="py-1.5"><Link className="underline" href={`/dashboard/crm/records/${en.crm_record_id}`}>{en.company_name}</Link></td>
                   <td>{en.email}</td><td>{en.status}{en.stop_reason ? ` — ${en.stop_reason}` : ""}</td>
                   <td>{en.status === "ACTIVE" ? tx("step {next_step_no}, {date}", { next_step_no: en.next_step_no, date: new Date(en.next_due_at).toLocaleString() }) : "—"}</td>
-                  <td>{en.status === "ACTIVE" && <button className="text-xs underline" onClick={() => act(() => crmApi.stopEnrollment(en.id, "contact replied (logged by rep)"), "Stopped.")}>{tx("Mark replied")}</button>}</td>
+                  <td>{en.status === "ACTIVE" && <button className="text-xs underline" onClick={() => act(() => crmApi.stopEnrollment(en.id, "contact replied (logged by rep)"), tx("Stopped."))}>{tx("Mark replied")}</button>}</td>
                 </tr>
               ))}</tbody>
             </table>

@@ -19,7 +19,7 @@ function errText(e: any): string {
 function useAction() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const run = async (fn: () => Promise<any>, okText = "Done.") => {
+  const run = async (fn: () => Promise<any>, okText = tx("Done.")) => {
     setBusy(true); setMsg(null);
     try { const r = await fn(); setMsg({ ok: true, text: okText }); return r; }
     catch (e) { setMsg({ ok: false, text: errText(e) }); }
@@ -71,7 +71,7 @@ function Gsc() {
             const r = await apiClient.post(`${P}/gsc/analytics`, { site_url: site, start_date: range.start, end_date: range.end, dimensions: dims.split(","), paginate: true,
               filters: country ? [{ dimension: "country", operator: "equals", expression: country }] : [] });
             setData(r.data);
-          }, "Fetched.")}>{tx("Fetch / refresh")}</button>
+          }, tx("Fetched."))}>{tx("Fetch / refresh")}</button>
         </div>
         {data && <>
           <p className="text-xs text-slate-400">{data.row_count} {tx("rows · source")} {data.source} {tx("· fetched")} {data.fetched_at}{data.stale ? tx(" · STALE ({stale_reason})", { stale_reason: data.stale_reason }) : ""}{data.incomplete_from ? tx(" · incomplete from {incomplete_from}", { incomplete_from: data.incomplete_from }) : ""}{data.truncated ? tx(" · only the first 50,000 rows were fetched: narrow the dates or filters") : ""}</p>
@@ -89,12 +89,12 @@ function Gsc() {
           <span>{s.feedpath}</span><span className="text-slate-400">{s.status}{s.result ? ` · ${s.result}` : ""}</span>
           {s.status === "PENDING" && <>
             <button className={btn} disabled={busy} onClick={() => run(async () => { await apiClient.post(`${P}/gsc/submissions/${s.id}/decide`, { approve: true }); await loadSubs(); }, tx("Decision recorded."))}>{tx("Approve and submit")}</button>
-            <button className="px-3 py-2 rounded-lg border border-slate-600 text-sm" disabled={busy} onClick={() => run(async () => { await apiClient.post(`${P}/gsc/submissions/${s.id}/decide`, { approve: false }); await loadSubs(); }, "Rejected.")}>{tx("Reject")}</button></>}
+            <button className="px-3 py-2 rounded-lg border border-slate-600 text-sm" disabled={busy} onClick={() => run(async () => { await apiClient.post(`${P}/gsc/submissions/${s.id}/decide`, { approve: false }); await loadSubs(); }, tx("Rejected."))}>{tx("Reject")}</button></>}
           {s.status === "SUBMITTED" && <button className="underline text-sm" onClick={() => run(async () => { const r = await apiClient.get(`${P}/gsc/sitemaps/status`, { params: { site_url: s.site_url, feedpath: s.feedpath } }); setInspect(r.data); }, tx("Status read from Search Console."))}>{tx("Read status")}</button>}
         </li>)}</ul>
         <div className="flex flex-wrap gap-2">
           <input aria-label={tx("URL to inspect")} className={`${inp} flex-1 min-w-[16rem]`} placeholder={tx("URL to inspect")} value={inspectUrl} onChange={(e) => setInspectUrl(e.target.value)} />
-          <button className={btn} disabled={busy || !connected || !site || !inspectUrl} onClick={() => run(async () => { const r = await apiClient.post(`${P}/gsc/inspect`, { site_url: site, url: inspectUrl }); setInspect(r.data); }, "Inspected.")}>{tx("Inspect URL")}</button>
+          <button className={btn} disabled={busy || !connected || !site || !inspectUrl} onClick={() => run(async () => { const r = await apiClient.post(`${P}/gsc/inspect`, { site_url: site, url: inspectUrl }); setInspect(r.data); }, tx("Inspected."))}>{tx("Inspect URL")}</button>
         </div>
         {inspect && <pre className="text-xs bg-[#0b1120] rounded p-2 overflow-auto">{JSON.stringify(inspect.summary ?? inspect, null, 2)}</pre>}
         {note}
@@ -126,7 +126,7 @@ function Crawler() {
         <h2 className="font-semibold">{tx("Authorised sites")}</h2>
         <p className="text-sm text-slate-400">{tx("Only sites listed here are ever fetched. robots.txt is honoured and off-site links are not followed.")}</p>
         <ul className="text-sm">{sites.map((s) => <li key={s.id} className="flex gap-2">{s.origin} <span className="text-slate-400">{s.kind}</span>
-          <button className="underline text-red-400" onClick={() => run(async () => { await apiClient.delete(`${P}/sites/${s.id}`); load(); }, "Removed.")}>{tx("Remove")}</button></li>)}</ul>
+          <button className="underline text-red-400" onClick={() => run(async () => { await apiClient.delete(`${P}/sites/${s.id}`); load(); }, tx("Removed."))}>{tx("Remove")}</button></li>)}</ul>
         <div className="flex flex-wrap gap-2 items-center">
           <input aria-label={tx("Site origin")} className={`${inp} w-72`} placeholder="https://www.example.com" value={origin} onChange={(e) => setOrigin(e.target.value)} />
           <label className="text-sm flex gap-1 items-center"><input type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} /> {tx("I own this site or am authorised to audit it")}</label>
@@ -159,7 +159,7 @@ function Crawler() {
         <p className="text-sm text-slate-400">{tx("Columns: keyword (required), volume, difficulty (0-100), cpc, locale, intent. No paid keyword API is connected.")}</p>
         <input aria-label={tx("CSV supplier")} className={inp} placeholder={tx("Supplier name")} value={kwSource} onChange={(e) => setKwSource(e.target.value)} />
         <textarea aria-label="CSV" className={`${inp} w-full h-28 font-mono`} value={csv} onChange={(e) => setCsv(e.target.value)} />
-        <button className={btn} disabled={busy || !kwSource} onClick={() => run(async () => { const r = await apiClient.post(`${P}/keywords/import`, { csv_text: csv, source: kwSource }); return r.data; }, "Imported.")}>{tx("Import")}</button>
+        <button className={btn} disabled={busy || !kwSource} onClick={() => run(async () => { const r = await apiClient.post(`${P}/keywords/import`, { csv_text: csv, source: kwSource }); return r.data; }, tx("Imported."))}>{tx("Import")}</button>
       </div>
     </div>
   );

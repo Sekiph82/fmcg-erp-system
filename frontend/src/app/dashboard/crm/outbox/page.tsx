@@ -78,7 +78,7 @@ export default function CRMOutboxPage() {
                 <tr key={m.id} className="border-t">
                   <td className="py-1.5">{new Date(m.created_at).toLocaleString()}</td><td>{m.to_email}</td><td>{m.subject}</td><td>{m.purpose}</td>
                   <td className={STATUS_STYLE[m.status] ?? ""} title={m.status_reason ?? undefined}>{m.status}{m.status_reason ? ` — ${m.status_reason}` : ""}</td>
-                  <td>{m.status === "QUEUED" && <button className="text-xs underline" onClick={() => act(() => crmApi.cancelEmail(m.id), "Cancelled.")}>{tx("Cancel")}</button>}</td>
+                  <td>{m.status === "QUEUED" && <button className="text-xs underline" onClick={() => act(() => crmApi.cancelEmail(m.id), tx("Cancelled."))}>{tx("Cancel")}</button>}</td>
                 </tr>
               ))}
             </tbody>

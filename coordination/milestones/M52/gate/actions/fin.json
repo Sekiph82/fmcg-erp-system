@@ -1,6 +1,6 @@
 {
  "category": "4.11 CPQ / finance",
- "updated": "2026-12-10T10:56:59.885Z",
+ "updated": "2026-12-10T14:15:14.283Z",
  "cells": {
   "VO-FX@accountant|desktop.en": {
    "status": "PASS",
@@ -149,6 +149,174 @@
    "shots": {
     "before": "shots/VO-FX_accountant/mobile-tr-before.jpg",
     "after": "shots/VO-FX_accountant/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@ceo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2537,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_ceo/desktop-en-before.jpg",
+    "after": "shots/VO-PRV_ceo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@ceo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2529,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_ceo/desktop-sw-before.jpg",
+    "after": "shots/VO-PRV_ceo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@ceo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2531,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_ceo/desktop-tr-before.jpg",
+    "after": "shots/VO-PRV_ceo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@ceo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2300,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_ceo/mobile-en-before.jpg",
+    "after": "shots/VO-PRV_ceo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@ceo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2435,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_ceo/mobile-sw-before.jpg",
+    "after": "shots/VO-PRV_ceo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@ceo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "ceo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2416,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_ceo/mobile-tr-before.jpg",
+    "after": "shots/VO-PRV_ceo/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -307,6 +475,60 @@
    },
    "notes": []
   },
+  "VO-PRP@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2210,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_cfo/desktop-en-before.jpg",
+    "after": "shots/VO-PRP_cfo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@cfo|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2316,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_cfo/desktop-en-before.jpg",
+    "after": "shots/VO-PRV_cfo/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "FI-2a@cfo|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -459,6 +681,60 @@
    "shots": {
     "before": "shots/VO-FX_cfo/desktop-sw-before.jpg",
     "after": "shots/VO-FX_cfo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2270,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_cfo/desktop-sw-before.jpg",
+    "after": "shots/VO-PRP_cfo/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@cfo|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2487,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_cfo/desktop-sw-before.jpg",
+    "after": "shots/VO-PRV_cfo/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -617,6 +893,60 @@
    },
    "notes": []
   },
+  "VO-PRP@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2288,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_cfo/desktop-tr-before.jpg",
+    "after": "shots/VO-PRP_cfo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@cfo|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2357,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_cfo/desktop-tr-before.jpg",
+    "after": "shots/VO-PRV_cfo/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "FI-2a@cfo|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -769,6 +1099,60 @@
    "shots": {
     "before": "shots/VO-FX_cfo/mobile-en-before.jpg",
     "after": "shots/VO-FX_cfo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2166,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_cfo/mobile-en-before.jpg",
+    "after": "shots/VO-PRP_cfo/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@cfo|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2526,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_cfo/mobile-en-before.jpg",
+    "after": "shots/VO-PRV_cfo/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -927,6 +1311,60 @@
    },
    "notes": []
   },
+  "VO-PRP@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2225,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_cfo/mobile-sw-before.jpg",
+    "after": "shots/VO-PRP_cfo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@cfo|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2341,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_cfo/mobile-sw-before.jpg",
+    "after": "shots/VO-PRV_cfo/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "FI-2a@cfo|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1082,6 +1520,60 @@
    },
    "notes": []
   },
+  "VO-PRP@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2239,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_cfo/mobile-tr-before.jpg",
+    "after": "shots/VO-PRP_cfo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@cfo|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "cfo",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2290,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_cfo/mobile-tr-before.jpg",
+    "after": "shots/VO-PRV_cfo/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
   "VO-FX@finance_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
@@ -1104,6 +1596,60 @@
    "shots": {
     "before": "shots/VO-FX_finance_manager/desktop-en-before.jpg",
     "after": "shots/VO-FX_finance_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@finance_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2251,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_finance_manager/desktop-en-before.jpg",
+    "after": "shots/VO-PRP_finance_manager/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@finance_manager|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2885,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_finance_manager/desktop-en-before.jpg",
+    "after": "shots/VO-PRV_finance_manager/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -1132,6 +1678,60 @@
    },
    "notes": []
   },
+  "VO-PRP@finance_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2216,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_finance_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-PRP_finance_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@finance_manager|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2400,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_finance_manager/desktop-sw-before.jpg",
+    "after": "shots/VO-PRV_finance_manager/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-FX@finance_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
@@ -1154,6 +1754,60 @@
    "shots": {
     "before": "shots/VO-FX_finance_manager/desktop-tr-before.jpg",
     "after": "shots/VO-FX_finance_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@finance_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2302,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_finance_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-PRP_finance_manager/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@finance_manager|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2425,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_finance_manager/desktop-tr-before.jpg",
+    "after": "shots/VO-PRV_finance_manager/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -1182,6 +1836,60 @@
    },
    "notes": []
   },
+  "VO-PRP@finance_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2149,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_finance_manager/mobile-en-before.jpg",
+    "after": "shots/VO-PRP_finance_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@finance_manager|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2296,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_finance_manager/mobile-en-before.jpg",
+    "after": "shots/VO-PRV_finance_manager/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
   "VO-FX@finance_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
@@ -1207,6 +1915,60 @@
    },
    "notes": []
   },
+  "VO-PRP@finance_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2172,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_finance_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-PRP_finance_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@finance_manager|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2366,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_finance_manager/mobile-sw-before.jpg",
+    "after": "shots/VO-PRV_finance_manager/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "VO-FX@finance_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1229,6 +1991,60 @@
    "shots": {
     "before": "shots/VO-FX_finance_manager/mobile-tr-before.jpg",
     "after": "shots/VO-FX_finance_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@finance_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2191,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_finance_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-PRP_finance_manager/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@finance_manager|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "finance_manager",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2274,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_finance_manager/mobile-tr-before.jpg",
+    "after": "shots/VO-PRV_finance_manager/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1318,6 +2134,60 @@
    },
    "notes": []
   },
+  "VO-PRP@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 3275,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_owner/desktop-en-before.jpg",
+    "after": "shots/VO-PRP_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2595,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_owner/desktop-en-before.jpg",
+    "after": "shots/VO-PRV_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "FI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -1401,6 +2271,60 @@
    "shots": {
     "before": "shots/VO-FX_owner/desktop-sw-before.jpg",
     "after": "shots/VO-FX_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 3071,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-PRP_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2788,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-PRV_owner/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -1490,6 +2414,60 @@
    },
    "notes": []
   },
+  "VO-PRP@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2486,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-PRP_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2649,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-PRV_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "FI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -1573,6 +2551,60 @@
    "shots": {
     "before": "shots/VO-FX_owner/mobile-en-before.jpg",
     "after": "shots/VO-FX_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2205,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_owner/mobile-en-before.jpg",
+    "after": "shots/VO-PRP_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2438,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_owner/mobile-en-before.jpg",
+    "after": "shots/VO-PRV_owner/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -1662,6 +2694,60 @@
    },
    "notes": []
   },
+  "VO-PRP@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2357,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-PRP_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2520,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-PRV_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "FI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1745,6 +2831,60 @@
    "shots": {
     "before": "shots/VO-FX_owner/mobile-tr-before.jpg",
     "after": "shots/VO-FX_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRP@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the missing rule is proposed from the screen and listed as a proposed draft",
+   "ms": 2360,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = missing",
+    "3. open /dashboard/finance/posting-rules",
+    "4. click \"Propose the missing\"",
+    "5. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.event = VAN_CASH_DIFFERENCE",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.11.status = proposed"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/propose"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRP_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-PRP_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-PRV@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Posting rules: the proposed set is approved after the browser confirmation; the rules turn active and mandatory (then put back as drafts)",
+   "ms": 2484,
+   "click_log": [
+    "1. fixture m52_fixture_posting_rules.py -> co 0d3167f7-995a-47fd-9edb-a724a0ade8c6",
+    "2. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = proposed",
+    "3. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = false",
+    "4. open /dashboard/finance/posting-rules",
+    "5. click \"Approve the rule set (\"",
+    "6. API GET /api/v1/finance/accounting/posting-rules/catalog: rules.0.status = active",
+    "7. API GET /api/v1/finance/accounting/posting-rules/catalog: mandatory = true",
+    "8. fixture m52_fixture_posting_rules.py -> co2 0d3167f7-995a-47fd-9edb-a724a0ade8c6"
+   ],
+   "xhr": [
+    "200 POST /api/v1/finance/accounting/posting-rules/approve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-PRV_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-PRV_owner/mobile-tr-after.jpg"
    },
    "notes": []
   }

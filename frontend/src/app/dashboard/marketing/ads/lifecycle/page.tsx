@@ -172,9 +172,9 @@ function CampaignBlock({ cm, canApprove, busy, run }: { cm: Campaign; canApprove
         {ACTION.map(([a, label]) => <button key={a} className={btn} disabled={busy || cm.actions[a] !== null} title={cm.actions[a] ?? ""}
           onClick={() => run(() => call(a), `${label}: done.`)}>{label}</button>)}
         <button className={btn} disabled={busy || !pending || !canApprove || cm.actions.approve !== null} title={cm.actions.approve ?? ""}
-          onClick={() => pending && run(() => apiClient.post(`/api/v1/ads/approvals/${pending.id}/decide`, { ok: true }), "Approved.")}>{tx("Approve")} {pending?.action.toLowerCase() ?? ""}</button>
+          onClick={() => pending && run(() => apiClient.post(`/api/v1/ads/approvals/${pending.id}/decide`, { ok: true }), tx("Approved."))}>{tx("Approve")} {pending?.action.toLowerCase() ?? ""}</button>
         <button className={btn} disabled={busy || !pending || !canApprove || cm.actions.approve !== null} title={cm.actions.approve ?? ""}
-          onClick={() => pending && run(() => apiClient.post(`/api/v1/ads/approvals/${pending.id}/decide`, { ok: false }), "Rejected.")}>{tx("Reject")}</button>
+          onClick={() => pending && run(() => apiClient.post(`/api/v1/ads/approvals/${pending.id}/decide`, { ok: false }), tx("Rejected."))}>{tx("Reject")}</button>
         <input aria-label={tx("New daily budget")} className={`${input} w-24`} type="number" min="0.01" step="0.01" placeholder={tx("New budget")} value={budget} onChange={(e) => setBudget(e.target.value)} />
         <button className={btn} disabled={busy || !budget || cm.actions.edit_budget !== null} title={cm.actions.edit_budget ?? ""}
           onClick={() => run(() => apiClient.post(`${base}/budget`, { daily_budget: budget }), tx("New budget version saved; it needs approval."))}>{tx("Save budget version")}</button>

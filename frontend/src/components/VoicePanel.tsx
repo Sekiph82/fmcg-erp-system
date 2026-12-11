@@ -57,7 +57,7 @@ export function VoicePanel() {
             {!caps.voicemail_drop && <> {tx("Voicemail drop: not available (")}{caps.voicemail_drop_reason})</>}
           </p>
         )}
-        <form className="flex flex-wrap gap-2 items-end" onSubmit={(e) => { e.preventDefault(); run(() => apiClient.put("/api/v1/calls/me/phone", phone), "Saved."); }}>
+        <form className="flex flex-wrap gap-2 items-end" onSubmit={(e) => { e.preventDefault(); run(() => apiClient.put("/api/v1/calls/me/phone", phone), tx("Saved.")); }}>
           <label className="text-xs">{tx("My answering phone")}<input className="border rounded px-2 py-1 text-sm block" value={phone.phone_number}
             placeholder="+2547…" onChange={(e) => setPhone({ ...phone, phone_number: e.target.value })} /></label>
           <label className="text-xs flex items-center gap-1"><input type="checkbox" checked={phone.available}

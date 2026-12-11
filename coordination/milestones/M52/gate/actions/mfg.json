@@ -1,6 +1,6 @@
 {
  "category": "4.13 Manufacturing",
- "updated": "2026-12-10T10:56:59.887Z",
+ "updated": "2026-12-10T14:15:14.284Z",
  "cells": {
   "VO-RD@admin|desktop.en": {
    "status": "PASS",
@@ -133,16 +133,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1834,
+   "ms": 2267,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 818553d2-e3a8-4f06-9d09-5637f61f2b45",
-    "setup (m52_owner): 2. API POST /api/v1/bom/818553d2-e3a8-4f06-9d09-5637f61f2b45/lines -> 201",
-    "3. open /dashboard/bom/818553d2-e3a8-4f06-9d09-5637f61f2b45",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 4f65cca1-e643-4400-99fc-0e1f1ebffa63",
+    "setup (m52_owner): 2. API POST /api/v1/bom/4f65cca1-e643-4400-99fc-0e1f1ebffa63/lines -> 201",
+    "3. open /dashboard/bom/4f65cca1-e643-4400-99fc-0e1f1ebffa63",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/818553d2-e3a8-4f06-9d09-5637f61f2b45/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/4f65cca1-e643-4400-99fc-0e1f1ebffa63/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/818553d2-e3a8-4f06-9d09-5637f61f2b45/run-ai"
+    "200 POST /api/v1/bom/4f65cca1-e643-4400-99fc-0e1f1ebffa63/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -204,6 +204,85 @@
    "shots": {
     "before": "shots/VO-MP_admin/desktop-en-before.jpg",
     "after": "shots/VO-MP_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 3240,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 62a7c0ba-a84b-4958-b8bc-9e39be426603",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e31bef87-391e-4d78-8af5-ff51642dc190",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/62a7c0ba-a84b-4958-b8bc-9e39be426603/items -> id 546a4397-c0b5-492d-86a2-20a7ea527c97",
+    "5. open /dashboard/recipes/62a7c0ba-a84b-4958-b8bc-9e39be426603",
+    "6. click \"Remove @ mxsywnx\"",
+    "7. API GET /api/v1/recipes/62a7c0ba-a84b-4958-b8bc-9e39be426603 -> 200 lacks \"546a4397-c0b5-492d-86a2-20a7ea527c97\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/62a7c0ba-a84b-4958-b8bc-9e39be426603/items/546a4397-c0b5-492d-86a2-20a7ea527c97"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_admin/desktop-en-before.jpg",
+    "after": "shots/VO-RI_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 3432,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id ea9e9bbb-fdfd-4e25-b18b-6250d420d6f1",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id d4138709-be89-4dd9-a58e-e7337384cab7",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/ea9e9bbb-fdfd-4e25-b18b-6250d420d6f1/items -> id ba6e103d-8933-49c4-a49e-84fc2af7af69",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/ea9e9bbb-fdfd-4e25-b18b-6250d420d6f1/approve -> 200",
+    "6. open /dashboard/recipes/ea9e9bbb-fdfd-4e25-b18b-6250d420d6f1",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/ea9e9bbb-fdfd-4e25-b18b-6250d420d6f1 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/ea9e9bbb-fdfd-4e25-b18b-6250d420d6f1/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_admin/desktop-en-before.jpg",
+    "after": "shots/VO-RO_admin/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@admin|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 2189,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 051e6358-4bc4-4877-8cbc-d719f21eb632",
+    "2. open /dashboard/bom/051e6358-4bc4-4877-8cbc-d719f21eb632",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/051e6358-4bc4-4877-8cbc-d719f21eb632 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/051e6358-4bc4-4877-8cbc-d719f21eb632/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_admin/desktop-en-before.jpg",
+    "after": "shots/VO-BA_admin/desktop-en-after.jpg"
    },
    "notes": []
   },
@@ -338,16 +417,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1854,
+   "ms": 1930,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id f4b198ca-2977-4ab4-a48a-3b936c623890",
-    "setup (m52_owner): 2. API POST /api/v1/bom/f4b198ca-2977-4ab4-a48a-3b936c623890/lines -> 201",
-    "3. open /dashboard/bom/f4b198ca-2977-4ab4-a48a-3b936c623890",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id cd7bb567-7ac4-41ef-a492-c0ee62377315",
+    "setup (m52_owner): 2. API POST /api/v1/bom/cd7bb567-7ac4-41ef-a492-c0ee62377315/lines -> 201",
+    "3. open /dashboard/bom/cd7bb567-7ac4-41ef-a492-c0ee62377315",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/f4b198ca-2977-4ab4-a48a-3b936c623890/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/cd7bb567-7ac4-41ef-a492-c0ee62377315/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/f4b198ca-2977-4ab4-a48a-3b936c623890/run-ai"
+    "200 POST /api/v1/bom/cd7bb567-7ac4-41ef-a492-c0ee62377315/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -409,6 +488,85 @@
    "shots": {
     "before": "shots/VO-MP_admin/desktop-sw-before.jpg",
     "after": "shots/VO-MP_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2759,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 77544bb3-cbc5-41dd-beca-d23e71be0bac",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 2bfa2be3-4ca8-452c-b49e-8d3b0f69dafb",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/77544bb3-cbc5-41dd-beca-d23e71be0bac/items -> id 2e2b4049-b6b1-421f-bc0c-368f324d405d",
+    "5. open /dashboard/recipes/77544bb3-cbc5-41dd-beca-d23e71be0bac",
+    "6. click \"Remove @ mybo21a\"",
+    "7. API GET /api/v1/recipes/77544bb3-cbc5-41dd-beca-d23e71be0bac -> 200 lacks \"2e2b4049-b6b1-421f-bc0c-368f324d405d\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/77544bb3-cbc5-41dd-beca-d23e71be0bac/items/2e2b4049-b6b1-421f-bc0c-368f324d405d"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-RI_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2837,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3e6cbbb6-bf8b-469f-8d1a-32589908673a",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 2abca8bd-e44c-428b-a22d-d395bbe412bb",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/3e6cbbb6-bf8b-469f-8d1a-32589908673a/items -> id 63c80360-3cd9-4e42-9e36-64fe8a598cbf",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/3e6cbbb6-bf8b-469f-8d1a-32589908673a/approve -> 200",
+    "6. open /dashboard/recipes/3e6cbbb6-bf8b-469f-8d1a-32589908673a",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/3e6cbbb6-bf8b-469f-8d1a-32589908673a -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/3e6cbbb6-bf8b-469f-8d1a-32589908673a/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-RO_admin/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@admin|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 1889,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 6f68228c-d885-4582-a8c3-71c2c7118e7b",
+    "2. open /dashboard/bom/6f68228c-d885-4582-a8c3-71c2c7118e7b",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/6f68228c-d885-4582-a8c3-71c2c7118e7b -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/6f68228c-d885-4582-a8c3-71c2c7118e7b/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_admin/desktop-sw-before.jpg",
+    "after": "shots/VO-BA_admin/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -543,16 +701,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1781,
+   "ms": 1841,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id d18400a6-1959-4472-8d11-6b8a0b0faad6",
-    "setup (m52_owner): 2. API POST /api/v1/bom/d18400a6-1959-4472-8d11-6b8a0b0faad6/lines -> 201",
-    "3. open /dashboard/bom/d18400a6-1959-4472-8d11-6b8a0b0faad6",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 373d5a9b-b0d5-4314-91e7-a7e365cbeb40",
+    "setup (m52_owner): 2. API POST /api/v1/bom/373d5a9b-b0d5-4314-91e7-a7e365cbeb40/lines -> 201",
+    "3. open /dashboard/bom/373d5a9b-b0d5-4314-91e7-a7e365cbeb40",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/d18400a6-1959-4472-8d11-6b8a0b0faad6/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/373d5a9b-b0d5-4314-91e7-a7e365cbeb40/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/d18400a6-1959-4472-8d11-6b8a0b0faad6/run-ai"
+    "200 POST /api/v1/bom/373d5a9b-b0d5-4314-91e7-a7e365cbeb40/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -614,6 +772,85 @@
    "shots": {
     "before": "shots/VO-MP_admin/desktop-tr-before.jpg",
     "after": "shots/VO-MP_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2698,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e239fce6-d5b1-4031-af12-0ca8fb9a2e0a",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c594ca36-db29-4efd-9fb1-4a6d763b5c9a",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/e239fce6-d5b1-4031-af12-0ca8fb9a2e0a/items -> id 0d5fe7f0-a914-4404-86be-dd9a882251d2",
+    "5. open /dashboard/recipes/e239fce6-d5b1-4031-af12-0ca8fb9a2e0a",
+    "6. click \"Remove @ mystr2q\"",
+    "7. API GET /api/v1/recipes/e239fce6-d5b1-4031-af12-0ca8fb9a2e0a -> 200 lacks \"0d5fe7f0-a914-4404-86be-dd9a882251d2\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/e239fce6-d5b1-4031-af12-0ca8fb9a2e0a/items/0d5fe7f0-a914-4404-86be-dd9a882251d2"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-RI_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2829,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id fbcd56f6-4b3b-491b-976a-5d87d326999d",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id f095d299-e9e3-435a-8c0a-6f92939154bd",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/fbcd56f6-4b3b-491b-976a-5d87d326999d/items -> id 33ef3ef8-adad-49ee-9044-ae434484eb46",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/fbcd56f6-4b3b-491b-976a-5d87d326999d/approve -> 200",
+    "6. open /dashboard/recipes/fbcd56f6-4b3b-491b-976a-5d87d326999d",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/fbcd56f6-4b3b-491b-976a-5d87d326999d -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/fbcd56f6-4b3b-491b-976a-5d87d326999d/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-RO_admin/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@admin|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 1755,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 3b1f438f-7d42-494f-90ff-db40f6e6c134",
+    "2. open /dashboard/bom/3b1f438f-7d42-494f-90ff-db40f6e6c134",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/3b1f438f-7d42-494f-90ff-db40f6e6c134 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/3b1f438f-7d42-494f-90ff-db40f6e6c134/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_admin/desktop-tr-before.jpg",
+    "after": "shots/VO-BA_admin/desktop-tr-after.jpg"
    },
    "notes": []
   },
@@ -748,16 +985,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1737,
+   "ms": 1656,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 9df58e46-ee69-4e07-b88a-aa420848a976",
-    "setup (m52_owner): 2. API POST /api/v1/bom/9df58e46-ee69-4e07-b88a-aa420848a976/lines -> 201",
-    "3. open /dashboard/bom/9df58e46-ee69-4e07-b88a-aa420848a976",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id dfaa3735-ea61-4ec9-b087-77fdfe44681d",
+    "setup (m52_owner): 2. API POST /api/v1/bom/dfaa3735-ea61-4ec9-b087-77fdfe44681d/lines -> 201",
+    "3. open /dashboard/bom/dfaa3735-ea61-4ec9-b087-77fdfe44681d",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/9df58e46-ee69-4e07-b88a-aa420848a976/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/dfaa3735-ea61-4ec9-b087-77fdfe44681d/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/9df58e46-ee69-4e07-b88a-aa420848a976/run-ai"
+    "200 POST /api/v1/bom/dfaa3735-ea61-4ec9-b087-77fdfe44681d/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -819,6 +1056,85 @@
    "shots": {
     "before": "shots/VO-MP_admin/mobile-en-before.jpg",
     "after": "shots/VO-MP_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2416,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 1aa1bbf6-3810-4ec9-8090-8ca9fb540cb1",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c43a5783-44d3-470b-bd5b-ce4b72b77ea5",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/1aa1bbf6-3810-4ec9-8090-8ca9fb540cb1/items -> id 5ea56b58-7840-43ce-b7d0-eae3bb66a041",
+    "5. open /dashboard/recipes/1aa1bbf6-3810-4ec9-8090-8ca9fb540cb1",
+    "6. click \"Remove @ mz9ms9j\"",
+    "7. API GET /api/v1/recipes/1aa1bbf6-3810-4ec9-8090-8ca9fb540cb1 -> 200 lacks \"5ea56b58-7840-43ce-b7d0-eae3bb66a041\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/1aa1bbf6-3810-4ec9-8090-8ca9fb540cb1/items/5ea56b58-7840-43ce-b7d0-eae3bb66a041"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_admin/mobile-en-before.jpg",
+    "after": "shots/VO-RI_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2693,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 82dc482d-cd1d-45b6-9363-b5bc363cf284",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 863b054b-d2e9-46d6-a27f-64e7ebe3ed1a",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/82dc482d-cd1d-45b6-9363-b5bc363cf284/items -> id 2ebe503c-b663-4556-9e19-b4e0d39f0b35",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/82dc482d-cd1d-45b6-9363-b5bc363cf284/approve -> 200",
+    "6. open /dashboard/recipes/82dc482d-cd1d-45b6-9363-b5bc363cf284",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/82dc482d-cd1d-45b6-9363-b5bc363cf284 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/82dc482d-cd1d-45b6-9363-b5bc363cf284/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_admin/mobile-en-before.jpg",
+    "after": "shots/VO-RO_admin/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@admin|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 1662,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id b7bae731-88c2-4cfe-bc30-4b76e3035a9e",
+    "2. open /dashboard/bom/b7bae731-88c2-4cfe-bc30-4b76e3035a9e",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/b7bae731-88c2-4cfe-bc30-4b76e3035a9e -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/b7bae731-88c2-4cfe-bc30-4b76e3035a9e/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_admin/mobile-en-before.jpg",
+    "after": "shots/VO-BA_admin/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -953,16 +1269,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1786,
+   "ms": 1787,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 6e3479a9-a7e2-4cfd-8a54-e7cb1e215562",
-    "setup (m52_owner): 2. API POST /api/v1/bom/6e3479a9-a7e2-4cfd-8a54-e7cb1e215562/lines -> 201",
-    "3. open /dashboard/bom/6e3479a9-a7e2-4cfd-8a54-e7cb1e215562",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 0c381196-c6be-4bf9-b4d3-b4121ba41abb",
+    "setup (m52_owner): 2. API POST /api/v1/bom/0c381196-c6be-4bf9-b4d3-b4121ba41abb/lines -> 201",
+    "3. open /dashboard/bom/0c381196-c6be-4bf9-b4d3-b4121ba41abb",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/6e3479a9-a7e2-4cfd-8a54-e7cb1e215562/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/0c381196-c6be-4bf9-b4d3-b4121ba41abb/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/6e3479a9-a7e2-4cfd-8a54-e7cb1e215562/run-ai"
+    "200 POST /api/v1/bom/0c381196-c6be-4bf9-b4d3-b4121ba41abb/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1024,6 +1340,85 @@
    "shots": {
     "before": "shots/VO-MP_admin/mobile-sw-before.jpg",
     "after": "shots/VO-MP_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2541,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id eebb96c2-e168-4961-95c2-fc78cd363486",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 8b72d926-cecb-4033-85b8-58f7d687e9d8",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/eebb96c2-e168-4961-95c2-fc78cd363486/items -> id fddba5e6-0089-43f6-abbc-96970f4df32c",
+    "5. open /dashboard/recipes/eebb96c2-e168-4961-95c2-fc78cd363486",
+    "6. click \"Remove @ mzq5tuu\"",
+    "7. API GET /api/v1/recipes/eebb96c2-e168-4961-95c2-fc78cd363486 -> 200 lacks \"fddba5e6-0089-43f6-abbc-96970f4df32c\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/eebb96c2-e168-4961-95c2-fc78cd363486/items/fddba5e6-0089-43f6-abbc-96970f4df32c"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-RI_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2564,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 4f96c4a5-9fc2-4417-86b3-f3e5a5cce920",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id cdf034f6-d17d-4839-90c7-589563de8b00",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/4f96c4a5-9fc2-4417-86b3-f3e5a5cce920/items -> id 3ba9224f-e45d-40b1-826f-63c74b55af0c",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/4f96c4a5-9fc2-4417-86b3-f3e5a5cce920/approve -> 200",
+    "6. open /dashboard/recipes/4f96c4a5-9fc2-4417-86b3-f3e5a5cce920",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/4f96c4a5-9fc2-4417-86b3-f3e5a5cce920 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/4f96c4a5-9fc2-4417-86b3-f3e5a5cce920/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-RO_admin/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@admin|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 1869,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 4966b311-4ec5-448d-958d-127cac513b91",
+    "2. open /dashboard/bom/4966b311-4ec5-448d-958d-127cac513b91",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/4966b311-4ec5-448d-958d-127cac513b91 -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/4966b311-4ec5-448d-958d-127cac513b91/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_admin/mobile-sw-before.jpg",
+    "after": "shots/VO-BA_admin/mobile-sw-after.jpg"
    },
    "notes": []
   },
@@ -1158,16 +1553,16 @@
    "reason": "",
    "persona": "admin",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1884,
+   "ms": 1752,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id fe6e3236-58b8-41b6-817b-10929ae609ab",
-    "setup (m52_owner): 2. API POST /api/v1/bom/fe6e3236-58b8-41b6-817b-10929ae609ab/lines -> 201",
-    "3. open /dashboard/bom/fe6e3236-58b8-41b6-817b-10929ae609ab",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id d07b72de-f6d9-4b75-bfdb-f03b4f1712ed",
+    "setup (m52_owner): 2. API POST /api/v1/bom/d07b72de-f6d9-4b75-bfdb-f03b4f1712ed/lines -> 201",
+    "3. open /dashboard/bom/d07b72de-f6d9-4b75-bfdb-f03b4f1712ed",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/fe6e3236-58b8-41b6-817b-10929ae609ab/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/d07b72de-f6d9-4b75-bfdb-f03b4f1712ed/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/fe6e3236-58b8-41b6-817b-10929ae609ab/run-ai"
+    "200 POST /api/v1/bom/d07b72de-f6d9-4b75-bfdb-f03b4f1712ed/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1229,6 +1624,85 @@
    "shots": {
     "before": "shots/VO-MP_admin/mobile-tr-before.jpg",
     "after": "shots/VO-MP_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RI@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
+   "ms": 2634,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 1e780385-613c-48e8-8f58-32e7e0383ae1",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 2fce829f-4e86-4f66-aa77-ad4c9f55e97a",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/1e780385-613c-48e8-8f58-32e7e0383ae1/items -> id f2e69d26-a5f9-4722-9106-b2b55106c3a1",
+    "5. open /dashboard/recipes/1e780385-613c-48e8-8f58-32e7e0383ae1",
+    "6. click \"Remove @ n06u041\"",
+    "7. API GET /api/v1/recipes/1e780385-613c-48e8-8f58-32e7e0383ae1 -> 200 lacks \"f2e69d26-a5f9-4722-9106-b2b55106c3a1\""
+   ],
+   "xhr": [
+    "204 DELETE /api/v1/recipes/1e780385-613c-48e8-8f58-32e7e0383ae1/items/f2e69d26-a5f9-4722-9106-b2b55106c3a1"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RI_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-RI_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-RO@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "Approved recipe marked obsolete after the browser confirmation",
+   "ms": 2688,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 7ffe7499-a2f9-4264-b42b-ea534debc4db",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 6527df0a-c287-4f8c-8c76-c94af6f4e6a6",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/7ffe7499-a2f9-4264-b42b-ea534debc4db/items -> id a64c0361-1941-47b4-8dc6-b0d13a986ed0",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/7ffe7499-a2f9-4264-b42b-ea534debc4db/approve -> 200",
+    "6. open /dashboard/recipes/7ffe7499-a2f9-4264-b42b-ea534debc4db",
+    "7. click \"Mark Obsolete\"",
+    "8. API GET /api/v1/recipes/7ffe7499-a2f9-4264-b42b-ea534debc4db -> 200 contains \"\"status\":\"OBSOLETE\"\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/recipes/7ffe7499-a2f9-4264-b42b-ea534debc4db/obsolete"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-RO_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-RO_admin/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-BA@admin|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "admin",
+   "flow": "BOM archived after the browser confirmation",
+   "ms": 1801,
+   "click_log": [
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 10cf40b4-4fef-4af7-805c-3b6844047ceb",
+    "2. open /dashboard/bom/10cf40b4-4fef-4af7-805c-3b6844047ceb",
+    "3. click \"Archive\"",
+    "4. API GET /api/v1/bom/10cf40b4-4fef-4af7-805c-3b6844047ceb -> 200 contains \"ARCHIVED\""
+   ],
+   "xhr": [
+    "200 POST /api/v1/bom/10cf40b4-4fef-4af7-805c-3b6844047ceb/archive"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-BA_admin/mobile-tr-before.jpg",
+    "after": "shots/VO-BA_admin/mobile-tr-after.jpg"
    },
    "notes": []
   },
@@ -1818,19 +2292,19 @@
    "reason": "",
    "persona": "coo",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2631,
+   "ms": 3434,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 249b77d7-5a9c-4ae6-b832-be66009b0e52",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id d10bf83f-fa6e-40b7-8efb-c491254fc295",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/249b77d7-5a9c-4ae6-b832-be66009b0e52/items -> id 7dba134e-8951-41b7-b91d-6cf4dbdb7f9c",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/249b77d7-5a9c-4ae6-b832-be66009b0e52/approve -> 200",
-    "6. open /dashboard/recipes/249b77d7-5a9c-4ae6-b832-be66009b0e52",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 8648845a-4aae-420a-a959-3d986a762b43",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 5227192a-3326-4e0f-98d5-614de5731d6a",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/8648845a-4aae-420a-a959-3d986a762b43/items -> id 18b45f27-e10f-4f6f-a602-0584d02327d3",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/8648845a-4aae-420a-a959-3d986a762b43/approve -> 200",
+    "6. open /dashboard/recipes/8648845a-4aae-420a-a959-3d986a762b43",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/249b77d7-5a9c-4ae6-b832-be66009b0e52 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/8648845a-4aae-420a-a959-3d986a762b43 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/249b77d7-5a9c-4ae6-b832-be66009b0e52/obsolete"
+    "200 POST /api/v1/recipes/8648845a-4aae-420a-a959-3d986a762b43/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1846,15 +2320,15 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 1843,
+   "ms": 1813,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id b519a3aa-310c-4153-a61b-9a6a338c7f56",
-    "2. open /dashboard/bom/b519a3aa-310c-4153-a61b-9a6a338c7f56",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 81ed708b-36c5-4fc7-843c-dba6b09199d1",
+    "2. open /dashboard/bom/81ed708b-36c5-4fc7-843c-dba6b09199d1",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/b519a3aa-310c-4153-a61b-9a6a338c7f56 -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/81ed708b-36c5-4fc7-843c-dba6b09199d1 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/b519a3aa-310c-4153-a61b-9a6a338c7f56/archive"
+    "200 POST /api/v1/bom/81ed708b-36c5-4fc7-843c-dba6b09199d1/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1870,16 +2344,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1819,
+   "ms": 1795,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id b13698a5-ab2b-4f0a-ab32-2494fb37a6e6",
-    "setup (m52_owner): 2. API POST /api/v1/bom/b13698a5-ab2b-4f0a-ab32-2494fb37a6e6/lines -> 201",
-    "3. open /dashboard/bom/b13698a5-ab2b-4f0a-ab32-2494fb37a6e6",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 8a5185f3-5385-4d13-bc67-8148a5530b72",
+    "setup (m52_owner): 2. API POST /api/v1/bom/8a5185f3-5385-4d13-bc67-8148a5530b72/lines -> 201",
+    "3. open /dashboard/bom/8a5185f3-5385-4d13-bc67-8148a5530b72",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/b13698a5-ab2b-4f0a-ab32-2494fb37a6e6/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/8a5185f3-5385-4d13-bc67-8148a5530b72/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/b13698a5-ab2b-4f0a-ab32-2494fb37a6e6/run-ai"
+    "200 POST /api/v1/bom/8a5185f3-5385-4d13-bc67-8148a5530b72/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2081,19 +2555,19 @@
    "reason": "",
    "persona": "coo",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2861,
+   "ms": 3071,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 68b6cf76-9206-457d-85f7-caefbc30138e",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 05835c98-6803-4a27-bad0-f6bffc05b16f",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/68b6cf76-9206-457d-85f7-caefbc30138e/items -> id e68c28a7-89c5-4ff5-a837-00ae652863fc",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/68b6cf76-9206-457d-85f7-caefbc30138e/approve -> 200",
-    "6. open /dashboard/recipes/68b6cf76-9206-457d-85f7-caefbc30138e",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id cdd36511-f371-42a9-98f1-54dcac996d32",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 322cbda5-a730-4e8d-8029-e38522cf383e",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/cdd36511-f371-42a9-98f1-54dcac996d32/items -> id 34fa5f46-5fa5-4c53-814a-18b88e990b16",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/cdd36511-f371-42a9-98f1-54dcac996d32/approve -> 200",
+    "6. open /dashboard/recipes/cdd36511-f371-42a9-98f1-54dcac996d32",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/68b6cf76-9206-457d-85f7-caefbc30138e -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/cdd36511-f371-42a9-98f1-54dcac996d32 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/68b6cf76-9206-457d-85f7-caefbc30138e/obsolete"
+    "200 POST /api/v1/recipes/cdd36511-f371-42a9-98f1-54dcac996d32/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2109,15 +2583,15 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 2328,
+   "ms": 1939,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id f4cacd68-e89f-44e2-949a-bba7bf71c5cb",
-    "2. open /dashboard/bom/f4cacd68-e89f-44e2-949a-bba7bf71c5cb",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 3ea77dab-a944-482a-ac1a-cc8937863a7e",
+    "2. open /dashboard/bom/3ea77dab-a944-482a-ac1a-cc8937863a7e",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/f4cacd68-e89f-44e2-949a-bba7bf71c5cb -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/3ea77dab-a944-482a-ac1a-cc8937863a7e -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/f4cacd68-e89f-44e2-949a-bba7bf71c5cb/archive"
+    "200 POST /api/v1/bom/3ea77dab-a944-482a-ac1a-cc8937863a7e/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2133,16 +2607,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1946,
+   "ms": 1920,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id b14d9fe3-3d56-4133-9542-a585d6f1134a",
-    "setup (m52_owner): 2. API POST /api/v1/bom/b14d9fe3-3d56-4133-9542-a585d6f1134a/lines -> 201",
-    "3. open /dashboard/bom/b14d9fe3-3d56-4133-9542-a585d6f1134a",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 5cb88dec-7b02-4c6c-babb-73dd41091208",
+    "setup (m52_owner): 2. API POST /api/v1/bom/5cb88dec-7b02-4c6c-babb-73dd41091208/lines -> 201",
+    "3. open /dashboard/bom/5cb88dec-7b02-4c6c-babb-73dd41091208",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/b14d9fe3-3d56-4133-9542-a585d6f1134a/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/5cb88dec-7b02-4c6c-babb-73dd41091208/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/b14d9fe3-3d56-4133-9542-a585d6f1134a/run-ai"
+    "200 POST /api/v1/bom/5cb88dec-7b02-4c6c-babb-73dd41091208/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2344,19 +2818,19 @@
    "reason": "",
    "persona": "coo",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2998,
+   "ms": 3105,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 03437ae1-490d-4d21-9739-5df4413a6b30",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e4608165-50c4-49fd-bd12-36fd1a9ae8f2",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/03437ae1-490d-4d21-9739-5df4413a6b30/items -> id 8ccce1d7-4457-42cb-9a71-e5ccd61716eb",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/03437ae1-490d-4d21-9739-5df4413a6b30/approve -> 200",
-    "6. open /dashboard/recipes/03437ae1-490d-4d21-9739-5df4413a6b30",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id f5011c23-5c6e-4284-a42e-14e244f40352",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 7b2d3507-ea8e-49b3-bf44-79ddac3e3088",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/f5011c23-5c6e-4284-a42e-14e244f40352/items -> id 63cc9caf-78ef-4fdd-b4af-8d8f52e3c384",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/f5011c23-5c6e-4284-a42e-14e244f40352/approve -> 200",
+    "6. open /dashboard/recipes/f5011c23-5c6e-4284-a42e-14e244f40352",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/03437ae1-490d-4d21-9739-5df4413a6b30 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/f5011c23-5c6e-4284-a42e-14e244f40352 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/03437ae1-490d-4d21-9739-5df4413a6b30/obsolete"
+    "200 POST /api/v1/recipes/f5011c23-5c6e-4284-a42e-14e244f40352/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2372,15 +2846,15 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 1854,
+   "ms": 1827,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 0417174d-794f-4d52-a0b1-e05b99b43a14",
-    "2. open /dashboard/bom/0417174d-794f-4d52-a0b1-e05b99b43a14",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id eabbf5ab-3837-47e4-aac4-f91e114597de",
+    "2. open /dashboard/bom/eabbf5ab-3837-47e4-aac4-f91e114597de",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/0417174d-794f-4d52-a0b1-e05b99b43a14 -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/eabbf5ab-3837-47e4-aac4-f91e114597de -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/0417174d-794f-4d52-a0b1-e05b99b43a14/archive"
+    "200 POST /api/v1/bom/eabbf5ab-3837-47e4-aac4-f91e114597de/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2396,16 +2870,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1890,
+   "ms": 1906,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id d49cfc15-d686-4e4e-8fc1-151ca990e290",
-    "setup (m52_owner): 2. API POST /api/v1/bom/d49cfc15-d686-4e4e-8fc1-151ca990e290/lines -> 201",
-    "3. open /dashboard/bom/d49cfc15-d686-4e4e-8fc1-151ca990e290",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 2f463bf8-1fd1-45cc-8b59-b575b5a29fb0",
+    "setup (m52_owner): 2. API POST /api/v1/bom/2f463bf8-1fd1-45cc-8b59-b575b5a29fb0/lines -> 201",
+    "3. open /dashboard/bom/2f463bf8-1fd1-45cc-8b59-b575b5a29fb0",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/d49cfc15-d686-4e4e-8fc1-151ca990e290/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/2f463bf8-1fd1-45cc-8b59-b575b5a29fb0/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/d49cfc15-d686-4e4e-8fc1-151ca990e290/run-ai"
+    "200 POST /api/v1/bom/2f463bf8-1fd1-45cc-8b59-b575b5a29fb0/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2607,19 +3081,19 @@
    "reason": "",
    "persona": "coo",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 3005,
+   "ms": 2705,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 0c782578-89ac-4b2b-8578-929762d92a62",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1cf2bfbf-2b38-4a67-8421-cc3c08674bfb",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/0c782578-89ac-4b2b-8578-929762d92a62/items -> id f6ee5a39-5d18-41f5-a557-2289ae298c7d",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/0c782578-89ac-4b2b-8578-929762d92a62/approve -> 200",
-    "6. open /dashboard/recipes/0c782578-89ac-4b2b-8578-929762d92a62",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 2890ec02-8c97-4644-a06b-a79b4c2688f1",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id b7bd8fe7-3877-45da-8757-d043f3ee295d",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/2890ec02-8c97-4644-a06b-a79b4c2688f1/items -> id 2b8dd277-d760-4444-8b59-1583068d9eca",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/2890ec02-8c97-4644-a06b-a79b4c2688f1/approve -> 200",
+    "6. open /dashboard/recipes/2890ec02-8c97-4644-a06b-a79b4c2688f1",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/0c782578-89ac-4b2b-8578-929762d92a62 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/2890ec02-8c97-4644-a06b-a79b4c2688f1 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/0c782578-89ac-4b2b-8578-929762d92a62/obsolete"
+    "200 POST /api/v1/recipes/2890ec02-8c97-4644-a06b-a79b4c2688f1/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2635,15 +3109,15 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 2281,
+   "ms": 1735,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 0f77787a-cc36-4738-b989-48bd6054ccad",
-    "2. open /dashboard/bom/0f77787a-cc36-4738-b989-48bd6054ccad",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 1b6f70d2-36d0-41fa-8f2b-8957c805bc96",
+    "2. open /dashboard/bom/1b6f70d2-36d0-41fa-8f2b-8957c805bc96",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/0f77787a-cc36-4738-b989-48bd6054ccad -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/1b6f70d2-36d0-41fa-8f2b-8957c805bc96 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/0f77787a-cc36-4738-b989-48bd6054ccad/archive"
+    "200 POST /api/v1/bom/1b6f70d2-36d0-41fa-8f2b-8957c805bc96/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2659,16 +3133,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1848,
+   "ms": 1704,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 04317a03-0262-40aa-8179-96e66dac131d",
-    "setup (m52_owner): 2. API POST /api/v1/bom/04317a03-0262-40aa-8179-96e66dac131d/lines -> 201",
-    "3. open /dashboard/bom/04317a03-0262-40aa-8179-96e66dac131d",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 47a469fe-8df6-413d-ac74-0e90f3c2edf1",
+    "setup (m52_owner): 2. API POST /api/v1/bom/47a469fe-8df6-413d-ac74-0e90f3c2edf1/lines -> 201",
+    "3. open /dashboard/bom/47a469fe-8df6-413d-ac74-0e90f3c2edf1",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/04317a03-0262-40aa-8179-96e66dac131d/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/47a469fe-8df6-413d-ac74-0e90f3c2edf1/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/04317a03-0262-40aa-8179-96e66dac131d/run-ai"
+    "200 POST /api/v1/bom/47a469fe-8df6-413d-ac74-0e90f3c2edf1/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2870,19 +3344,19 @@
    "reason": "",
    "persona": "coo",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2856,
+   "ms": 2823,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a49db8e3-fd12-40fd-be72-eeb3ad8e625a",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 40314b09-8c36-495b-b3ac-9188396dcccf",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/a49db8e3-fd12-40fd-be72-eeb3ad8e625a/items -> id a4f10069-f9ad-45a1-9abc-4763b09f590b",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/a49db8e3-fd12-40fd-be72-eeb3ad8e625a/approve -> 200",
-    "6. open /dashboard/recipes/a49db8e3-fd12-40fd-be72-eeb3ad8e625a",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 9be83e40-93ee-4841-b1a4-85821b1d90cc",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 519e5306-4658-4c56-8555-657b125db088",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/9be83e40-93ee-4841-b1a4-85821b1d90cc/items -> id 4b972a9a-aaab-40af-8be7-7cab297040f9",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/9be83e40-93ee-4841-b1a4-85821b1d90cc/approve -> 200",
+    "6. open /dashboard/recipes/9be83e40-93ee-4841-b1a4-85821b1d90cc",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/a49db8e3-fd12-40fd-be72-eeb3ad8e625a -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/9be83e40-93ee-4841-b1a4-85821b1d90cc -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/a49db8e3-fd12-40fd-be72-eeb3ad8e625a/obsolete"
+    "200 POST /api/v1/recipes/9be83e40-93ee-4841-b1a4-85821b1d90cc/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2898,15 +3372,15 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 2118,
+   "ms": 1746,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id e49c8805-7d9d-409b-9d22-bff5f46ef46b",
-    "2. open /dashboard/bom/e49c8805-7d9d-409b-9d22-bff5f46ef46b",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 819dcae7-469d-4111-948e-c8ffd59d3c8f",
+    "2. open /dashboard/bom/819dcae7-469d-4111-948e-c8ffd59d3c8f",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/e49c8805-7d9d-409b-9d22-bff5f46ef46b -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/819dcae7-469d-4111-948e-c8ffd59d3c8f -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/e49c8805-7d9d-409b-9d22-bff5f46ef46b/archive"
+    "200 POST /api/v1/bom/819dcae7-469d-4111-948e-c8ffd59d3c8f/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2922,16 +3396,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1770,
+   "ms": 1834,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 754f488b-0c89-4010-9134-7e2ac0b1c37d",
-    "setup (m52_owner): 2. API POST /api/v1/bom/754f488b-0c89-4010-9134-7e2ac0b1c37d/lines -> 201",
-    "3. open /dashboard/bom/754f488b-0c89-4010-9134-7e2ac0b1c37d",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 3e25ce8d-9cd1-4dc1-b8a6-2962c69192ae",
+    "setup (m52_owner): 2. API POST /api/v1/bom/3e25ce8d-9cd1-4dc1-b8a6-2962c69192ae/lines -> 201",
+    "3. open /dashboard/bom/3e25ce8d-9cd1-4dc1-b8a6-2962c69192ae",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/754f488b-0c89-4010-9134-7e2ac0b1c37d/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/3e25ce8d-9cd1-4dc1-b8a6-2962c69192ae/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/754f488b-0c89-4010-9134-7e2ac0b1c37d/run-ai"
+    "200 POST /api/v1/bom/3e25ce8d-9cd1-4dc1-b8a6-2962c69192ae/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3133,19 +3607,19 @@
    "reason": "",
    "persona": "coo",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2847,
+   "ms": 3621,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 2291a53c-629e-4fac-90ca-f215e30fd288",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 7433d768-885e-46b0-ab86-29d4d1a4376c",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/2291a53c-629e-4fac-90ca-f215e30fd288/items -> id a0c5dcb2-1f17-4504-9534-e458f301e585",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/2291a53c-629e-4fac-90ca-f215e30fd288/approve -> 200",
-    "6. open /dashboard/recipes/2291a53c-629e-4fac-90ca-f215e30fd288",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 78ee9ca1-4599-4acc-9619-7c565081d01e",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id f42e44ce-e327-4364-9211-68b3ba137b61",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/78ee9ca1-4599-4acc-9619-7c565081d01e/items -> id 714ea768-0322-4728-9998-e445867c2bb9",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/78ee9ca1-4599-4acc-9619-7c565081d01e/approve -> 200",
+    "6. open /dashboard/recipes/78ee9ca1-4599-4acc-9619-7c565081d01e",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/2291a53c-629e-4fac-90ca-f215e30fd288 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/78ee9ca1-4599-4acc-9619-7c565081d01e -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/2291a53c-629e-4fac-90ca-f215e30fd288/obsolete"
+    "200 POST /api/v1/recipes/78ee9ca1-4599-4acc-9619-7c565081d01e/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3161,15 +3635,15 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 1864,
+   "ms": 1915,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 1955fe0e-9c1d-436a-a7d8-2253af2dee02",
-    "2. open /dashboard/bom/1955fe0e-9c1d-436a-a7d8-2253af2dee02",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 19417960-c382-4121-acd9-b53d0e4fbe04",
+    "2. open /dashboard/bom/19417960-c382-4121-acd9-b53d0e4fbe04",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/1955fe0e-9c1d-436a-a7d8-2253af2dee02 -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/19417960-c382-4121-acd9-b53d0e4fbe04 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/1955fe0e-9c1d-436a-a7d8-2253af2dee02/archive"
+    "200 POST /api/v1/bom/19417960-c382-4121-acd9-b53d0e4fbe04/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3185,16 +3659,16 @@
    "reason": "",
    "persona": "coo",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 1877,
+   "ms": 1806,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id af0dee0b-f184-41a4-8638-123e4a7e53e1",
-    "setup (m52_owner): 2. API POST /api/v1/bom/af0dee0b-f184-41a4-8638-123e4a7e53e1/lines -> 201",
-    "3. open /dashboard/bom/af0dee0b-f184-41a4-8638-123e4a7e53e1",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id e0ec9574-4c1e-44f5-9a60-9297964bafaa",
+    "setup (m52_owner): 2. API POST /api/v1/bom/e0ec9574-4c1e-44f5-9a60-9297964bafaa/lines -> 201",
+    "3. open /dashboard/bom/e0ec9574-4c1e-44f5-9a60-9297964bafaa",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/af0dee0b-f184-41a4-8638-123e4a7e53e1/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/e0ec9574-4c1e-44f5-9a60-9297964bafaa/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/af0dee0b-f184-41a4-8638-123e4a7e53e1/run-ai"
+    "200 POST /api/v1/bom/e0ec9574-4c1e-44f5-9a60-9297964bafaa/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3647,18 +4121,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
-   "ms": 3393,
+   "ms": 3247,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id d638726f-6673-47e7-95cc-7c732d4ce485",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id bd7147e5-c9f6-490a-958c-0e6aae33b5d4",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/d638726f-6673-47e7-95cc-7c732d4ce485/items -> id 854c4df4-c4dc-46de-8aee-48c01dda1df2",
-    "5. open /dashboard/recipes/d638726f-6673-47e7-95cc-7c732d4ce485",
-    "6. click \"Remove @ llwj026\"",
-    "7. API GET /api/v1/recipes/d638726f-6673-47e7-95cc-7c732d4ce485 -> 200"
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id da7e1ac6-b5cc-4dad-b39e-16c1a5069c02",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 53476b57-f863-4656-9ecf-ae2843021361",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/da7e1ac6-b5cc-4dad-b39e-16c1a5069c02/items -> id 5d748b23-6cec-47ad-a9e0-7c96c987bb17",
+    "5. open /dashboard/recipes/da7e1ac6-b5cc-4dad-b39e-16c1a5069c02",
+    "6. click \"Remove @ mvu4r1o\"",
+    "7. API GET /api/v1/recipes/da7e1ac6-b5cc-4dad-b39e-16c1a5069c02 -> 200 lacks \"5d748b23-6cec-47ad-a9e0-7c96c987bb17\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/recipes/d638726f-6673-47e7-95cc-7c732d4ce485/items/854c4df4-c4dc-46de-8aee-48c01dda1df2"
+    "204 DELETE /api/v1/recipes/da7e1ac6-b5cc-4dad-b39e-16c1a5069c02/items/5d748b23-6cec-47ad-a9e0-7c96c987bb17"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3674,19 +4148,19 @@
    "reason": "",
    "persona": "owner",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 4577,
+   "ms": 3310,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id afe50e6c-4f86-4f16-9abd-40baa1a4609a",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id c9ff9643-bb95-4470-8f84-abfe264dc5af",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/afe50e6c-4f86-4f16-9abd-40baa1a4609a/items -> id fea8fe57-2472-43b5-af94-433ae79af058",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/afe50e6c-4f86-4f16-9abd-40baa1a4609a/approve -> 200",
-    "6. open /dashboard/recipes/afe50e6c-4f86-4f16-9abd-40baa1a4609a",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 09d61a47-c32d-4472-8df7-ef40a790d858",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 2a7a5844-a4d6-4567-b81c-a983c6718371",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/09d61a47-c32d-4472-8df7-ef40a790d858/items -> id 8f4098f7-e436-40f5-a6f1-b8c8bfbeb0da",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/09d61a47-c32d-4472-8df7-ef40a790d858/approve -> 200",
+    "6. open /dashboard/recipes/09d61a47-c32d-4472-8df7-ef40a790d858",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/afe50e6c-4f86-4f16-9abd-40baa1a4609a -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/09d61a47-c32d-4472-8df7-ef40a790d858 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/afe50e6c-4f86-4f16-9abd-40baa1a4609a/obsolete"
+    "200 POST /api/v1/recipes/09d61a47-c32d-4472-8df7-ef40a790d858/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3702,15 +4176,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 2803,
+   "ms": 1813,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id c8666b09-9be0-4d1b-a347-80bb2d056356",
-    "2. open /dashboard/bom/c8666b09-9be0-4d1b-a347-80bb2d056356",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 793e2789-ba28-4cca-bdf4-050844ff3590",
+    "2. open /dashboard/bom/793e2789-ba28-4cca-bdf4-050844ff3590",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/c8666b09-9be0-4d1b-a347-80bb2d056356 -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/793e2789-ba28-4cca-bdf4-050844ff3590 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/c8666b09-9be0-4d1b-a347-80bb2d056356/archive"
+    "200 POST /api/v1/bom/793e2789-ba28-4cca-bdf4-050844ff3590/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3726,16 +4200,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 2492,
+   "ms": 1822,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id d33c3c7c-c831-4cfa-8ce7-5e19d426a184",
-    "setup (m52_owner): 2. API POST /api/v1/bom/d33c3c7c-c831-4cfa-8ce7-5e19d426a184/lines -> 201",
-    "3. open /dashboard/bom/d33c3c7c-c831-4cfa-8ce7-5e19d426a184",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 62cb32b4-7fcb-4f12-8518-bf24db09bb75",
+    "setup (m52_owner): 2. API POST /api/v1/bom/62cb32b4-7fcb-4f12-8518-bf24db09bb75/lines -> 201",
+    "3. open /dashboard/bom/62cb32b4-7fcb-4f12-8518-bf24db09bb75",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/d33c3c7c-c831-4cfa-8ce7-5e19d426a184/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/62cb32b4-7fcb-4f12-8518-bf24db09bb75/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/d33c3c7c-c831-4cfa-8ce7-5e19d426a184/run-ai"
+    "200 POST /api/v1/bom/62cb32b4-7fcb-4f12-8518-bf24db09bb75/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4050,18 +4524,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
-   "ms": 4163,
+   "ms": 2742,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id eb28f54a-192b-4855-a897-742ae2021d3a",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e39e7cd9-e44a-4417-97b2-b3e5ddfe0430",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/eb28f54a-192b-4855-a897-742ae2021d3a/items -> id 438694cb-fc90-45ff-baad-063c89634328",
-    "5. open /dashboard/recipes/eb28f54a-192b-4855-a897-742ae2021d3a",
-    "6. click \"Remove @ lt7trce\"",
-    "7. API GET /api/v1/recipes/eb28f54a-192b-4855-a897-742ae2021d3a -> 200"
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id d996dec2-f8bd-44c7-a0fa-9c679c084cd5",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id f6eef3a1-94c1-451c-95ae-3466af222c28",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/d996dec2-f8bd-44c7-a0fa-9c679c084cd5/items -> id 345abdf2-48ab-47c3-ba05-13ee9a7947b3",
+    "5. open /dashboard/recipes/d996dec2-f8bd-44c7-a0fa-9c679c084cd5",
+    "6. click \"Remove @ mw3yqqf\"",
+    "7. API GET /api/v1/recipes/d996dec2-f8bd-44c7-a0fa-9c679c084cd5 -> 200 lacks \"345abdf2-48ab-47c3-ba05-13ee9a7947b3\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/recipes/eb28f54a-192b-4855-a897-742ae2021d3a/items/438694cb-fc90-45ff-baad-063c89634328"
+    "204 DELETE /api/v1/recipes/d996dec2-f8bd-44c7-a0fa-9c679c084cd5/items/345abdf2-48ab-47c3-ba05-13ee9a7947b3"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4077,19 +4551,19 @@
    "reason": "",
    "persona": "owner",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 3855,
+   "ms": 2927,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 5444f680-97df-4e9f-8fa1-9e6037cdedd3",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 6c44ca0d-19b1-4818-ad79-192a15eb1253",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/5444f680-97df-4e9f-8fa1-9e6037cdedd3/items -> id 570f1e11-44da-4715-91c1-fe28c90ad991",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/5444f680-97df-4e9f-8fa1-9e6037cdedd3/approve -> 200",
-    "6. open /dashboard/recipes/5444f680-97df-4e9f-8fa1-9e6037cdedd3",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a7f1142d-b48b-41ee-b5bf-ad4451f309a1",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id e0dbef10-e9ca-457e-838b-ba6f56a03027",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/a7f1142d-b48b-41ee-b5bf-ad4451f309a1/items -> id 5ce9859e-4612-4fe7-b0a8-7825297354d1",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/a7f1142d-b48b-41ee-b5bf-ad4451f309a1/approve -> 200",
+    "6. open /dashboard/recipes/a7f1142d-b48b-41ee-b5bf-ad4451f309a1",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/5444f680-97df-4e9f-8fa1-9e6037cdedd3 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/a7f1142d-b48b-41ee-b5bf-ad4451f309a1 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/5444f680-97df-4e9f-8fa1-9e6037cdedd3/obsolete"
+    "200 POST /api/v1/recipes/a7f1142d-b48b-41ee-b5bf-ad4451f309a1/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4105,15 +4579,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 3032,
+   "ms": 1885,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id c1df7dca-9b95-4738-a927-5a6c1c9b99fa",
-    "2. open /dashboard/bom/c1df7dca-9b95-4738-a927-5a6c1c9b99fa",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 742c7e57-e221-449b-9f44-99d25f53598a",
+    "2. open /dashboard/bom/742c7e57-e221-449b-9f44-99d25f53598a",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/c1df7dca-9b95-4738-a927-5a6c1c9b99fa -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/742c7e57-e221-449b-9f44-99d25f53598a -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/c1df7dca-9b95-4738-a927-5a6c1c9b99fa/archive"
+    "200 POST /api/v1/bom/742c7e57-e221-449b-9f44-99d25f53598a/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4129,16 +4603,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 2529,
+   "ms": 2111,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 7ad89702-affe-4197-b57e-a8a767527f50",
-    "setup (m52_owner): 2. API POST /api/v1/bom/7ad89702-affe-4197-b57e-a8a767527f50/lines -> 201",
-    "3. open /dashboard/bom/7ad89702-affe-4197-b57e-a8a767527f50",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 71fb5d46-0b19-40aa-b493-dd54e50c6827",
+    "setup (m52_owner): 2. API POST /api/v1/bom/71fb5d46-0b19-40aa-b493-dd54e50c6827/lines -> 201",
+    "3. open /dashboard/bom/71fb5d46-0b19-40aa-b493-dd54e50c6827",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/7ad89702-affe-4197-b57e-a8a767527f50/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/71fb5d46-0b19-40aa-b493-dd54e50c6827/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/7ad89702-affe-4197-b57e-a8a767527f50/run-ai"
+    "200 POST /api/v1/bom/71fb5d46-0b19-40aa-b493-dd54e50c6827/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4453,18 +4927,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
-   "ms": 3625,
+   "ms": 3447,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 141c3cdb-7c61-43c5-9481-02d720152e95",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id c4a158aa-8c1f-442a-b34a-c7d02432d490",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/141c3cdb-7c61-43c5-9481-02d720152e95/items -> id 49146a25-5ee4-4854-8fe3-9f2578d3bf22",
-    "5. open /dashboard/recipes/141c3cdb-7c61-43c5-9481-02d720152e95",
-    "6. click \"Remove @ m13f0dx\"",
-    "7. API GET /api/v1/recipes/141c3cdb-7c61-43c5-9481-02d720152e95 -> 200"
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 5b905333-2dd3-41b1-a246-8b7afe73038d",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ad52e9d1-bbcb-40d6-a2cb-e76d4d60cf5d",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/5b905333-2dd3-41b1-a246-8b7afe73038d/items -> id 04e23d2f-f466-4e1a-8e12-fd13c85a6195",
+    "5. open /dashboard/recipes/5b905333-2dd3-41b1-a246-8b7afe73038d",
+    "6. click \"Remove @ mwdg1az\"",
+    "7. API GET /api/v1/recipes/5b905333-2dd3-41b1-a246-8b7afe73038d -> 200 lacks \"04e23d2f-f466-4e1a-8e12-fd13c85a6195\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/recipes/141c3cdb-7c61-43c5-9481-02d720152e95/items/49146a25-5ee4-4854-8fe3-9f2578d3bf22"
+    "204 DELETE /api/v1/recipes/5b905333-2dd3-41b1-a246-8b7afe73038d/items/04e23d2f-f466-4e1a-8e12-fd13c85a6195"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4480,19 +4954,19 @@
    "reason": "",
    "persona": "owner",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 3557,
+   "ms": 2807,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b4b5b0c3-2dd6-4f4d-953e-e0c63f5bb415",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id c65211c6-4fe7-4100-87d7-126f85c1fbe4",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/b4b5b0c3-2dd6-4f4d-953e-e0c63f5bb415/items -> id 67d344da-647c-489d-86c7-20943ffc8321",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/b4b5b0c3-2dd6-4f4d-953e-e0c63f5bb415/approve -> 200",
-    "6. open /dashboard/recipes/b4b5b0c3-2dd6-4f4d-953e-e0c63f5bb415",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 03d2a13f-78a8-4a5f-8f21-981ba34159c9",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 33ed81d9-c64e-4f73-b020-f33b5c206af1",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/03d2a13f-78a8-4a5f-8f21-981ba34159c9/items -> id 2d518968-4cdd-4e30-9ef2-4343f1465de3",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/03d2a13f-78a8-4a5f-8f21-981ba34159c9/approve -> 200",
+    "6. open /dashboard/recipes/03d2a13f-78a8-4a5f-8f21-981ba34159c9",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/b4b5b0c3-2dd6-4f4d-953e-e0c63f5bb415 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/03d2a13f-78a8-4a5f-8f21-981ba34159c9 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/b4b5b0c3-2dd6-4f4d-953e-e0c63f5bb415/obsolete"
+    "200 POST /api/v1/recipes/03d2a13f-78a8-4a5f-8f21-981ba34159c9/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4508,15 +4982,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 2960,
+   "ms": 1803,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 7cbccc4d-d4bb-4584-99d3-dd32c98e7c50",
-    "2. open /dashboard/bom/7cbccc4d-d4bb-4584-99d3-dd32c98e7c50",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 5105c7ce-390f-4d8b-8abe-767519d064d0",
+    "2. open /dashboard/bom/5105c7ce-390f-4d8b-8abe-767519d064d0",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/7cbccc4d-d4bb-4584-99d3-dd32c98e7c50 -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/5105c7ce-390f-4d8b-8abe-767519d064d0 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/7cbccc4d-d4bb-4584-99d3-dd32c98e7c50/archive"
+    "200 POST /api/v1/bom/5105c7ce-390f-4d8b-8abe-767519d064d0/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4532,16 +5006,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 2611,
+   "ms": 1933,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id ab96b6ab-4939-47b4-93fe-cf47f577d0c2",
-    "setup (m52_owner): 2. API POST /api/v1/bom/ab96b6ab-4939-47b4-93fe-cf47f577d0c2/lines -> 201",
-    "3. open /dashboard/bom/ab96b6ab-4939-47b4-93fe-cf47f577d0c2",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 87a0fc11-8cf8-4720-b49e-8e3f4440fc62",
+    "setup (m52_owner): 2. API POST /api/v1/bom/87a0fc11-8cf8-4720-b49e-8e3f4440fc62/lines -> 201",
+    "3. open /dashboard/bom/87a0fc11-8cf8-4720-b49e-8e3f4440fc62",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/ab96b6ab-4939-47b4-93fe-cf47f577d0c2/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/87a0fc11-8cf8-4720-b49e-8e3f4440fc62/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/ab96b6ab-4939-47b4-93fe-cf47f577d0c2/run-ai"
+    "200 POST /api/v1/bom/87a0fc11-8cf8-4720-b49e-8e3f4440fc62/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4856,18 +5330,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
-   "ms": 3339,
+   "ms": 2533,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b36624f2-a039-4c81-826a-335bbe60545d",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1765e3bc-573d-48a7-b728-a2c8f2690b84",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/b36624f2-a039-4c81-826a-335bbe60545d/items -> id 704a5bdc-5a96-4df3-840e-b8024cedc89c",
-    "5. open /dashboard/recipes/b36624f2-a039-4c81-826a-335bbe60545d",
-    "6. click \"Remove @ m7z1l39\"",
-    "7. API GET /api/v1/recipes/b36624f2-a039-4c81-826a-335bbe60545d -> 200"
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id df98b05d-7b6c-4807-a897-149d65819e08",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id d35ccab2-1e7d-4ac9-adf5-e077ab26241c",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/df98b05d-7b6c-4807-a897-149d65819e08/items -> id 37c5df3b-ec03-45ba-84b2-65895245dc46",
+    "5. open /dashboard/recipes/df98b05d-7b6c-4807-a897-149d65819e08",
+    "6. click \"Remove @ mwn5ogl\"",
+    "7. API GET /api/v1/recipes/df98b05d-7b6c-4807-a897-149d65819e08 -> 200 lacks \"37c5df3b-ec03-45ba-84b2-65895245dc46\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/recipes/b36624f2-a039-4c81-826a-335bbe60545d/items/704a5bdc-5a96-4df3-840e-b8024cedc89c"
+    "204 DELETE /api/v1/recipes/df98b05d-7b6c-4807-a897-149d65819e08/items/37c5df3b-ec03-45ba-84b2-65895245dc46"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4883,19 +5357,19 @@
    "reason": "",
    "persona": "owner",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 3416,
+   "ms": 2625,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 2ce92457-f802-4fa6-af24-663449c89ace",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id cfa638f1-2f72-4ece-b7d6-8fbb61b84b0a",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/2ce92457-f802-4fa6-af24-663449c89ace/items -> id f4d05fac-e97b-4203-9869-f13998dc0309",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/2ce92457-f802-4fa6-af24-663449c89ace/approve -> 200",
-    "6. open /dashboard/recipes/2ce92457-f802-4fa6-af24-663449c89ace",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 566b6b75-2c71-4d3c-b1dc-2284d839a1db",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c80d135d-4b41-4e7e-91c2-078e06a5d574",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/566b6b75-2c71-4d3c-b1dc-2284d839a1db/items -> id b13bb866-aee7-4451-9b98-61569744fb15",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/566b6b75-2c71-4d3c-b1dc-2284d839a1db/approve -> 200",
+    "6. open /dashboard/recipes/566b6b75-2c71-4d3c-b1dc-2284d839a1db",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/2ce92457-f802-4fa6-af24-663449c89ace -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/566b6b75-2c71-4d3c-b1dc-2284d839a1db -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/2ce92457-f802-4fa6-af24-663449c89ace/obsolete"
+    "200 POST /api/v1/recipes/566b6b75-2c71-4d3c-b1dc-2284d839a1db/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4911,15 +5385,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 2364,
+   "ms": 1738,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 97d91d5a-acb8-4056-a6f8-bb5e27a615a3",
-    "2. open /dashboard/bom/97d91d5a-acb8-4056-a6f8-bb5e27a615a3",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 3fe06651-036c-43a1-9017-6dda4a9f80c4",
+    "2. open /dashboard/bom/3fe06651-036c-43a1-9017-6dda4a9f80c4",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/97d91d5a-acb8-4056-a6f8-bb5e27a615a3 -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/3fe06651-036c-43a1-9017-6dda4a9f80c4 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/97d91d5a-acb8-4056-a6f8-bb5e27a615a3/archive"
+    "200 POST /api/v1/bom/3fe06651-036c-43a1-9017-6dda4a9f80c4/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -4935,16 +5409,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 2310,
+   "ms": 1752,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 860b6c79-336e-4688-979e-9917055572cb",
-    "setup (m52_owner): 2. API POST /api/v1/bom/860b6c79-336e-4688-979e-9917055572cb/lines -> 201",
-    "3. open /dashboard/bom/860b6c79-336e-4688-979e-9917055572cb",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 7f48b0d1-ab29-4c8a-aef6-9cded53b62c6",
+    "setup (m52_owner): 2. API POST /api/v1/bom/7f48b0d1-ab29-4c8a-aef6-9cded53b62c6/lines -> 201",
+    "3. open /dashboard/bom/7f48b0d1-ab29-4c8a-aef6-9cded53b62c6",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/860b6c79-336e-4688-979e-9917055572cb/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/7f48b0d1-ab29-4c8a-aef6-9cded53b62c6/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/860b6c79-336e-4688-979e-9917055572cb/run-ai"
+    "200 POST /api/v1/bom/7f48b0d1-ab29-4c8a-aef6-9cded53b62c6/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5259,18 +5733,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
-   "ms": 2923,
+   "ms": 3585,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 9e592f2d-bed1-4497-9e5e-7b974f42c38c",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id a4a04099-4c8f-4e40-9c30-fe23c00ef238",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/9e592f2d-bed1-4497-9e5e-7b974f42c38c/items -> id 02e09fcc-bacb-44f3-bedb-643d51e076fd",
-    "5. open /dashboard/recipes/9e592f2d-bed1-4497-9e5e-7b974f42c38c",
-    "6. click \"Remove @ me2yd70\"",
-    "7. API GET /api/v1/recipes/9e592f2d-bed1-4497-9e5e-7b974f42c38c -> 200"
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 8321beb1-0d76-4502-8425-95930dbef2e5",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id cb2fba49-50e4-4703-b38d-b6f0a9ef4d4d",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/8321beb1-0d76-4502-8425-95930dbef2e5/items -> id 9a79332e-feb0-41a3-81b1-8c2a04aea7ce",
+    "5. open /dashboard/recipes/8321beb1-0d76-4502-8425-95930dbef2e5",
+    "6. click \"Remove @ mwvuakf\"",
+    "7. API GET /api/v1/recipes/8321beb1-0d76-4502-8425-95930dbef2e5 -> 200 lacks \"9a79332e-feb0-41a3-81b1-8c2a04aea7ce\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/recipes/9e592f2d-bed1-4497-9e5e-7b974f42c38c/items/02e09fcc-bacb-44f3-bedb-643d51e076fd"
+    "204 DELETE /api/v1/recipes/8321beb1-0d76-4502-8425-95930dbef2e5/items/9a79332e-feb0-41a3-81b1-8c2a04aea7ce"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5286,19 +5760,19 @@
    "reason": "",
    "persona": "owner",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2843,
+   "ms": 2798,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 675a9b8f-c76c-4ff2-b4f1-a45d6b8dd63a",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e7018513-f7bf-4d9f-b74c-3861b90be27f",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/675a9b8f-c76c-4ff2-b4f1-a45d6b8dd63a/items -> id ea8a1f5a-9256-4dfc-95f3-d824a60305b1",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/675a9b8f-c76c-4ff2-b4f1-a45d6b8dd63a/approve -> 200",
-    "6. open /dashboard/recipes/675a9b8f-c76c-4ff2-b4f1-a45d6b8dd63a",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b98b1f87-980d-47ea-b397-878901bb7601",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 8aafe645-e232-4817-a954-88b8b75f2104",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/b98b1f87-980d-47ea-b397-878901bb7601/items -> id a32fa09b-2f87-427e-a8d6-4fd157e136ab",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/b98b1f87-980d-47ea-b397-878901bb7601/approve -> 200",
+    "6. open /dashboard/recipes/b98b1f87-980d-47ea-b397-878901bb7601",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/675a9b8f-c76c-4ff2-b4f1-a45d6b8dd63a -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/b98b1f87-980d-47ea-b397-878901bb7601 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/675a9b8f-c76c-4ff2-b4f1-a45d6b8dd63a/obsolete"
+    "200 POST /api/v1/recipes/b98b1f87-980d-47ea-b397-878901bb7601/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5314,15 +5788,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 2082,
+   "ms": 1896,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id f712319f-3540-4520-a915-ee5604cc30a5",
-    "2. open /dashboard/bom/f712319f-3540-4520-a915-ee5604cc30a5",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id 7f1157a9-4cd4-4db0-8c58-aed63544c3e8",
+    "2. open /dashboard/bom/7f1157a9-4cd4-4db0-8c58-aed63544c3e8",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/f712319f-3540-4520-a915-ee5604cc30a5 -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/7f1157a9-4cd4-4db0-8c58-aed63544c3e8 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/f712319f-3540-4520-a915-ee5604cc30a5/archive"
+    "200 POST /api/v1/bom/7f1157a9-4cd4-4db0-8c58-aed63544c3e8/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5338,16 +5812,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 2165,
+   "ms": 2137,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 0e9c2394-7862-4a52-b034-a32f9ce2640f",
-    "setup (m52_owner): 2. API POST /api/v1/bom/0e9c2394-7862-4a52-b034-a32f9ce2640f/lines -> 201",
-    "3. open /dashboard/bom/0e9c2394-7862-4a52-b034-a32f9ce2640f",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id c365d387-d1ff-422f-84d3-dd8aa95a3002",
+    "setup (m52_owner): 2. API POST /api/v1/bom/c365d387-d1ff-422f-84d3-dd8aa95a3002/lines -> 201",
+    "3. open /dashboard/bom/c365d387-d1ff-422f-84d3-dd8aa95a3002",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/0e9c2394-7862-4a52-b034-a32f9ce2640f/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/c365d387-d1ff-422f-84d3-dd8aa95a3002/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/0e9c2394-7862-4a52-b034-a32f9ce2640f/run-ai"
+    "200 POST /api/v1/bom/c365d387-d1ff-422f-84d3-dd8aa95a3002/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5662,18 +6136,18 @@
    "reason": "",
    "persona": "owner",
    "flow": "Draft recipe item removed on the recipe page after the browser confirmation",
-   "ms": 2873,
+   "ms": 2678,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id bc6e6767-d64b-48ae-9b4a-ba626383b8be",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 07ab3095-4903-4f95-88fe-55930392c91e",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/bc6e6767-d64b-48ae-9b4a-ba626383b8be/items -> id aece0f28-cc00-40ea-a553-c3b8885e45d0",
-    "5. open /dashboard/recipes/bc6e6767-d64b-48ae-9b4a-ba626383b8be",
-    "6. click \"Remove @ mjzxfin\"",
-    "7. API GET /api/v1/recipes/bc6e6767-d64b-48ae-9b4a-ba626383b8be -> 200"
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id d1600ded-eb6e-4cb1-9571-842c67764b78",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 371e9f36-9fc3-480a-84e8-f849961b1ca0",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/d1600ded-eb6e-4cb1-9571-842c67764b78/items -> id c8ea7581-66e2-44a0-9c7f-86c133b07330",
+    "5. open /dashboard/recipes/d1600ded-eb6e-4cb1-9571-842c67764b78",
+    "6. click \"Remove @ mx62he6\"",
+    "7. API GET /api/v1/recipes/d1600ded-eb6e-4cb1-9571-842c67764b78 -> 200 lacks \"c8ea7581-66e2-44a0-9c7f-86c133b07330\""
    ],
    "xhr": [
-    "204 DELETE /api/v1/recipes/bc6e6767-d64b-48ae-9b4a-ba626383b8be/items/aece0f28-cc00-40ea-a553-c3b8885e45d0"
+    "204 DELETE /api/v1/recipes/d1600ded-eb6e-4cb1-9571-842c67764b78/items/c8ea7581-66e2-44a0-9c7f-86c133b07330"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5689,19 +6163,19 @@
    "reason": "",
    "persona": "owner",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2863,
+   "ms": 2858,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id fd582691-499a-4151-9305-235234de8bdc",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 3db9c09b-2dc5-4877-8a3d-fc2102da78c5",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/fd582691-499a-4151-9305-235234de8bdc/items -> id 735aedff-51bb-44bb-896c-d269ed234998",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/fd582691-499a-4151-9305-235234de8bdc/approve -> 200",
-    "6. open /dashboard/recipes/fd582691-499a-4151-9305-235234de8bdc",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 8b19ee9c-ca1d-484f-bba8-71ed44561625",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 0d8b2445-4e56-4367-bc3b-c9f0657ab711",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/8b19ee9c-ca1d-484f-bba8-71ed44561625/items -> id c753ea37-159a-4645-912c-f6fdf4b006ce",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/8b19ee9c-ca1d-484f-bba8-71ed44561625/approve -> 200",
+    "6. open /dashboard/recipes/8b19ee9c-ca1d-484f-bba8-71ed44561625",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/fd582691-499a-4151-9305-235234de8bdc -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/8b19ee9c-ca1d-484f-bba8-71ed44561625 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/fd582691-499a-4151-9305-235234de8bdc/obsolete"
+    "200 POST /api/v1/recipes/8b19ee9c-ca1d-484f-bba8-71ed44561625/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5717,15 +6191,15 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM archived after the browser confirmation",
-   "ms": 1963,
+   "ms": 1922,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id c37e1cae-1974-4137-b875-363ba8ca883d",
-    "2. open /dashboard/bom/c37e1cae-1974-4137-b875-363ba8ca883d",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id dff273e4-3aaf-4e6e-86a9-bfac05f627e1",
+    "2. open /dashboard/bom/dff273e4-3aaf-4e6e-86a9-bfac05f627e1",
     "3. click \"Archive\"",
-    "4. API GET /api/v1/bom/c37e1cae-1974-4137-b875-363ba8ca883d -> 200 contains \"ARCHIVED\""
+    "4. API GET /api/v1/bom/dff273e4-3aaf-4e6e-86a9-bfac05f627e1 -> 200 contains \"ARCHIVED\""
    ],
    "xhr": [
-    "200 POST /api/v1/bom/c37e1cae-1974-4137-b875-363ba8ca883d/archive"
+    "200 POST /api/v1/bom/dff273e4-3aaf-4e6e-86a9-bfac05f627e1/archive"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5741,16 +6215,16 @@
    "reason": "",
    "persona": "owner",
    "flow": "BOM AI review run from the BOM page; its recommendations are listed",
-   "ms": 2057,
+   "ms": 2015,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/bom -> id 89181f14-5afc-4efd-b935-7f14796686c9",
-    "setup (m52_owner): 2. API POST /api/v1/bom/89181f14-5afc-4efd-b935-7f14796686c9/lines -> 201",
-    "3. open /dashboard/bom/89181f14-5afc-4efd-b935-7f14796686c9",
+    "setup (m52_owner): 1. API POST /api/v1/bom -> id e7047457-db29-4bc2-a1dd-71d76f6381e7",
+    "setup (m52_owner): 2. API POST /api/v1/bom/e7047457-db29-4bc2-a1dd-71d76f6381e7/lines -> 201",
+    "3. open /dashboard/bom/e7047457-db29-4bc2-a1dd-71d76f6381e7",
     "4. click \"Run AI\"",
-    "5. API GET /api/v1/bom/89181f14-5afc-4efd-b935-7f14796686c9/ai-recommendations -> 200"
+    "5. API GET /api/v1/bom/e7047457-db29-4bc2-a1dd-71d76f6381e7/ai-recommendations -> 200"
    ],
    "xhr": [
-    "200 POST /api/v1/bom/89181f14-5afc-4efd-b935-7f14796686c9/run-ai"
+    "200 POST /api/v1/bom/e7047457-db29-4bc2-a1dd-71d76f6381e7/run-ai"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -5924,19 +6398,19 @@
    "reason": "",
    "persona": "production_manager",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2537,
+   "ms": 2724,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a17199aa-f178-44b5-bed7-859576edceb0",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id e11cefeb-ce0a-4589-b7c3-ebf315d9137f",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/a17199aa-f178-44b5-bed7-859576edceb0/items -> id 97056e55-e579-4788-ba26-6c13e3964eaa",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/a17199aa-f178-44b5-bed7-859576edceb0/approve -> 200",
-    "6. open /dashboard/recipes/a17199aa-f178-44b5-bed7-859576edceb0",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 70b96517-548f-42fa-a671-68ee259a2002",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 81ab3ce6-9024-4af2-9cf7-0750bfe57f62",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/70b96517-548f-42fa-a671-68ee259a2002/items -> id 0a0cb76b-8359-4e82-8f89-e9f81d148790",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/70b96517-548f-42fa-a671-68ee259a2002/approve -> 200",
+    "6. open /dashboard/recipes/70b96517-548f-42fa-a671-68ee259a2002",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/a17199aa-f178-44b5-bed7-859576edceb0 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/70b96517-548f-42fa-a671-68ee259a2002 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/a17199aa-f178-44b5-bed7-859576edceb0/obsolete"
+    "200 POST /api/v1/recipes/70b96517-548f-42fa-a671-68ee259a2002/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -6056,19 +6530,19 @@
    "reason": "",
    "persona": "production_manager",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2638,
+   "ms": 2640,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id e474d040-a799-4983-b962-e1d775b63256",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 398f28c3-defb-4c9d-a490-4ff0992d0c75",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/e474d040-a799-4983-b962-e1d775b63256/items -> id 2665b3de-f055-44d6-bcc4-a4c38ac87bd2",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/e474d040-a799-4983-b962-e1d775b63256/approve -> 200",
-    "6. open /dashboard/recipes/e474d040-a799-4983-b962-e1d775b63256",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 84dbac9f-cf36-42ac-9324-c421916d8aff",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ed5b1e83-7ebb-4d75-874a-6892a51ae6d5",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/84dbac9f-cf36-42ac-9324-c421916d8aff/items -> id 5d7f5e16-ea8b-496a-9a3a-b101ee0efa5b",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/84dbac9f-cf36-42ac-9324-c421916d8aff/approve -> 200",
+    "6. open /dashboard/recipes/84dbac9f-cf36-42ac-9324-c421916d8aff",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/e474d040-a799-4983-b962-e1d775b63256 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/84dbac9f-cf36-42ac-9324-c421916d8aff -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/e474d040-a799-4983-b962-e1d775b63256/obsolete"
+    "200 POST /api/v1/recipes/84dbac9f-cf36-42ac-9324-c421916d8aff/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -6188,19 +6662,19 @@
    "reason": "",
    "persona": "production_manager",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2722,
+   "ms": 2775,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id b91b5e39-d0ff-4875-9885-1ffffe9082c2",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 1e847681-1450-44a3-b137-6524fd458580",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/b91b5e39-d0ff-4875-9885-1ffffe9082c2/items -> id 99174bc6-46ea-4b36-8375-4f20b503fa89",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/b91b5e39-d0ff-4875-9885-1ffffe9082c2/approve -> 200",
-    "6. open /dashboard/recipes/b91b5e39-d0ff-4875-9885-1ffffe9082c2",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 4fe91140-4024-4303-9e10-1bd31335c9d7",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id ed2071bd-506e-490a-93cb-925bdff95ecc",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/4fe91140-4024-4303-9e10-1bd31335c9d7/items -> id 0b3839e3-5ea5-49e9-85fe-98ccd4336297",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/4fe91140-4024-4303-9e10-1bd31335c9d7/approve -> 200",
+    "6. open /dashboard/recipes/4fe91140-4024-4303-9e10-1bd31335c9d7",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/b91b5e39-d0ff-4875-9885-1ffffe9082c2 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/4fe91140-4024-4303-9e10-1bd31335c9d7 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/b91b5e39-d0ff-4875-9885-1ffffe9082c2/obsolete"
+    "200 POST /api/v1/recipes/4fe91140-4024-4303-9e10-1bd31335c9d7/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -6320,19 +6794,19 @@
    "reason": "",
    "persona": "production_manager",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2559,
+   "ms": 2573,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 38c1838c-9469-4429-833c-1e3b0291b7e9",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 6206ae39-7fdb-44d4-977d-3633c362cf95",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/38c1838c-9469-4429-833c-1e3b0291b7e9/items -> id 11696500-1e8f-4bc4-8f09-a2d36ca2db73",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/38c1838c-9469-4429-833c-1e3b0291b7e9/approve -> 200",
-    "6. open /dashboard/recipes/38c1838c-9469-4429-833c-1e3b0291b7e9",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id a67b73d5-92f9-4192-a371-f866eb5f6382",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 566593bb-ea5c-4e4b-a057-a7f15ff98ea3",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/a67b73d5-92f9-4192-a371-f866eb5f6382/items -> id d9516444-1d16-466f-9d95-9f3d06c967fa",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/a67b73d5-92f9-4192-a371-f866eb5f6382/approve -> 200",
+    "6. open /dashboard/recipes/a67b73d5-92f9-4192-a371-f866eb5f6382",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/38c1838c-9469-4429-833c-1e3b0291b7e9 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/a67b73d5-92f9-4192-a371-f866eb5f6382 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/38c1838c-9469-4429-833c-1e3b0291b7e9/obsolete"
+    "200 POST /api/v1/recipes/a67b73d5-92f9-4192-a371-f866eb5f6382/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -6452,19 +6926,19 @@
    "reason": "",
    "persona": "production_manager",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2735,
+   "ms": 2701,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 27eff819-1bd8-443d-ac21-a18556f94458",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id 39019e29-04a1-44ab-9be5-cf3dcdb6d2e3",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/27eff819-1bd8-443d-ac21-a18556f94458/items -> id e7f2a011-d318-4812-8c98-7ea87b3e2fa4",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/27eff819-1bd8-443d-ac21-a18556f94458/approve -> 200",
-    "6. open /dashboard/recipes/27eff819-1bd8-443d-ac21-a18556f94458",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id cd0aa0f6-e16c-4b50-b7bb-3a76560cae7c",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id c7763ac1-2270-4cde-9723-506485b1986d",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/cd0aa0f6-e16c-4b50-b7bb-3a76560cae7c/items -> id 4bcd69c4-c25c-4570-a832-dae8c9653c25",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/cd0aa0f6-e16c-4b50-b7bb-3a76560cae7c/approve -> 200",
+    "6. open /dashboard/recipes/cd0aa0f6-e16c-4b50-b7bb-3a76560cae7c",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/27eff819-1bd8-443d-ac21-a18556f94458 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/cd0aa0f6-e16c-4b50-b7bb-3a76560cae7c -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/27eff819-1bd8-443d-ac21-a18556f94458/obsolete"
+    "200 POST /api/v1/recipes/cd0aa0f6-e16c-4b50-b7bb-3a76560cae7c/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -6584,19 +7058,19 @@
    "reason": "",
    "persona": "production_manager",
    "flow": "Approved recipe marked obsolete after the browser confirmation",
-   "ms": 2766,
+   "ms": 2970,
    "click_log": [
     "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
-    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 3ed84e4f-a312-4279-9017-fc8651b353c7",
-    "setup (m52_owner): 3. API POST /api/v1/materials -> id b6f92a88-1b53-4f7d-92ca-c51428d1d001",
-    "setup (m52_owner): 4. API POST /api/v1/recipes/3ed84e4f-a312-4279-9017-fc8651b353c7/items -> id 0580b794-2c97-40ee-aba1-cdcc1bf6ad17",
-    "setup (m52_owner): 5. API POST /api/v1/recipes/3ed84e4f-a312-4279-9017-fc8651b353c7/approve -> 200",
-    "6. open /dashboard/recipes/3ed84e4f-a312-4279-9017-fc8651b353c7",
+    "setup (m52_owner): 2. API POST /api/v1/recipes/ -> id 67f8c2cd-e1fd-4969-93f7-5dddf75d5d70",
+    "setup (m52_owner): 3. API POST /api/v1/materials -> id 7bf5d99e-e980-44d6-aa2b-9531cc156522",
+    "setup (m52_owner): 4. API POST /api/v1/recipes/67f8c2cd-e1fd-4969-93f7-5dddf75d5d70/items -> id 7b6bb5eb-f828-4e1d-891d-e65ab79b1cbf",
+    "setup (m52_owner): 5. API POST /api/v1/recipes/67f8c2cd-e1fd-4969-93f7-5dddf75d5d70/approve -> 200",
+    "6. open /dashboard/recipes/67f8c2cd-e1fd-4969-93f7-5dddf75d5d70",
     "7. click \"Mark Obsolete\"",
-    "8. API GET /api/v1/recipes/3ed84e4f-a312-4279-9017-fc8651b353c7 -> 200 contains \"\"status\":\"OBSOLETE\"\""
+    "8. API GET /api/v1/recipes/67f8c2cd-e1fd-4969-93f7-5dddf75d5d70 -> 200 contains \"\"status\":\"OBSOLETE\"\""
    ],
    "xhr": [
-    "200 POST /api/v1/recipes/3ed84e4f-a312-4279-9017-fc8651b353c7/obsolete"
+    "200 POST /api/v1/recipes/67f8c2cd-e1fd-4969-93f7-5dddf75d5d70/obsolete"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],

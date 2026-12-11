@@ -1,7 +1,7 @@
 "use client";
 // M44.S01.T006–T008 social: channels, composer + calendar with approval/versions, listening inbox.
 // M48.S01.T005 asynchronous publish states (submitted is not live), TikTok creator options + consent, submit/refresh/cancel.
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiClient } from "@/lib/api";
 import { tx, lx } from "@/lib/i18n/core";
 import { enumLabel } from "@/lib/enum-labels";
@@ -204,7 +204,12 @@ export default function SocialPage() {
   }, [posts]);
   const input = "border rounded px-2 py-1 text-xs";
   const modeOf = (p: Post) => p.publish_mode ?? (p.route === "API" ? channels.find((c) => c.id === p.channel_id)?.mode ?? null : null);
-  const act = (p: Post, a: string, ok: string) => run(() => apiClient.post(`/api/v1/social/posts/${p.id}/${a}`), ok);
+  // one request per post action at a time: a double click must not send a second submit that the server then refuses
+  const inFlight = useRef(new Set<string>());
+  const act = async (p: Post, a: string, ok: string) => {
+    const k = `${p.id}:${a}`; if (inFlight.current.has(k)) return;
+    inFlight.current.add(k); try { await run(() => apiClient.post(`/api/v1/social/posts/${p.id}/${a}`), ok); } finally { inFlight.current.delete(k); }
+  };
   const setMedia = (i: number, patch: Partial<MediaRow>) => setDraft({ ...draft, media: draft.media.map((m, j) => (j === i ? { ...m, ...patch } : m)) });
   const visibleFields = FIELDS.filter((d) => d.nets === ch?.network && (!d.fmts || d.fmts.includes(draft.format)) && !(d.key === "resumable" && ch?.options.ig_login !== "facebook"));
   const itemAct = (i: Item, path: string, body: unknown, ok: string) => run(() => apiClient.post(`/api/v1/social/inbox/${i.id}/${path}`, body), ok);
@@ -229,11 +234,11 @@ export default function SocialPage() {
           <li key={c.id} className="flex flex-wrap gap-2 items-center border-t pt-1"><b>{c.name}</b><span>{c.network} · {c.time_zone} · {c.publishing === "API" ? tx("publishes by API") : tx("manual export")}</span>
             <label className="flex items-center gap-1"><input type="checkbox" checked={c.listen_enabled} onChange={(e) => run(() => apiClient.patch(`/api/v1/social/channels/${c.id}/listening`, null, { params: { enabled: e.target.checked } }), tx("Listening updated."))} /> {tx("listen")}</label>
             <button className="underline disabled:opacity-50 disabled:no-underline" disabled={!c.listen_enabled || !rd?.available} title={!c.listen_enabled ? tx("Turn listening on first (opt-in).") : rd?.available ? "" : rd?.note}
-              onClick={() => run(async () => { const r = await apiClient.post(`/api/v1/social/channels/${c.id}/poll`); setMsg(r.data.reason ?? tx("Read {stored} new item(s).", { stored: r.data.stored })); }, "Polled.")}>{tx("Poll now")}</button>
+              onClick={() => run(async () => { const r = await apiClient.post(`/api/v1/social/channels/${c.id}/poll`); setMsg(r.data.reason ?? tx("Read {stored} new item(s).", { stored: r.data.stored })); }, tx("Polled."))}>{tx("Poll now")}</button>
             {rd && !rd.available && <span className="text-red-700">{rd.note}</span>}
-            {c.network === "x" && <select aria-label={tx("X tier")} className={input} value={String(c.options.x_tier ?? "")} onChange={(e) => e.target.value && run(() => apiClient.patch(`/api/v1/social/channels/${c.id}/options`, { x_tier: e.target.value }), "Saved.")}><option value="">{tx("X access tier…")}</option>{[["pay_per_use", "pay_per_use"], ["basic", tx("basic")], ["pro", tx("pro")], ["enterprise", tx("enterprise")]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>}
-            {c.network === "instagram" && <select aria-label={tx("Instagram login path")} className={input} value={String(c.options.ig_login ?? "instagram")} onChange={(e) => run(() => apiClient.patch(`/api/v1/social/channels/${c.id}/options`, { ig_login: e.target.value }), "Saved.")}><option value="instagram">{tx("Instagram Login")}</option><option value="facebook">{tx("Facebook Login (resumable upload)")}</option></select>}
-            {c.network === "youtube" && <label className="flex items-center gap-1"><input type="checkbox" checked={!!c.options.youtube_project_verified} onChange={(e) => run(() => apiClient.patch(`/api/v1/social/channels/${c.id}/options`, { youtube_project_verified: e.target.checked }), "Saved.")} /> {tx("API project verified by Google")}</label>}
+            {c.network === "x" && <select aria-label={tx("X tier")} className={input} value={String(c.options.x_tier ?? "")} onChange={(e) => e.target.value && run(() => apiClient.patch(`/api/v1/social/channels/${c.id}/options`, { x_tier: e.target.value }), tx("Saved."))}><option value="">{tx("X access tier…")}</option>{[["pay_per_use", "pay_per_use"], ["basic", tx("basic")], ["pro", tx("pro")], ["enterprise", tx("enterprise")]].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>}
+            {c.network === "instagram" && <select aria-label={tx("Instagram login path")} className={input} value={String(c.options.ig_login ?? "instagram")} onChange={(e) => run(() => apiClient.patch(`/api/v1/social/channels/${c.id}/options`, { ig_login: e.target.value }), tx("Saved."))}><option value="instagram">{tx("Instagram Login")}</option><option value="facebook">{tx("Facebook Login (resumable upload)")}</option></select>}
+            {c.network === "youtube" && <label className="flex items-center gap-1"><input type="checkbox" checked={!!c.options.youtube_project_verified} onChange={(e) => run(() => apiClient.patch(`/api/v1/social/channels/${c.id}/options`, { youtube_project_verified: e.target.checked }), tx("Saved."))} /> {tx("API project verified by Google")}</label>}
           </li>); })}</ul>
       </section>}
 
@@ -304,7 +309,7 @@ export default function SocialPage() {
                     setDraft({ channel_id: p.channel_id, format: p.format ?? "", text: p.text, media: p.media.map((m) => ({ url: m.url, kind: m.kind, alt_text: m.alt_text ?? "", thumbnail_url: m.thumbnail_url ?? "" })), link: p.link ?? "", campaign_tag: p.campaign_tag ?? "",
                       when: p.scheduled_at ? new Date(p.scheduled_at).toLocaleString("sv-SE", { timeZone: p.time_zone }).slice(0, 16).replace(" ", "T") : "", key: newKey(), fopts: {} }); }}>{tx("Edit")}</button>}
                   {p.status === "DRAFT" && <button className="underline" onClick={() => act(p, "request", tx("Sent for approval."))}>{tx("Request approval")}</button>}
-                  {p.status === "PENDING" && <><button className="underline" onClick={() => act(p, "approve", "Approved.")}>{tx("Approve")}</button><button className="underline" onClick={() => act(p, "reject", "Rejected.")}>{tx("Reject")}</button></>}
+                  {p.status === "PENDING" && <><button className="underline" onClick={() => act(p, "approve", tx("Approved."))}>{tx("Approve")}</button><button className="underline" onClick={() => act(p, "reject", tx("Rejected."))}>{tx("Reject")}</button></>}
                   {p.status === "APPROVED" && p.approved && <button className="underline disabled:opacity-50 disabled:no-underline" disabled={p.route !== "API" || p.problems.length > 0}
                     title={p.route !== "API" ? tx("Publishing by API is not enabled for this network") : p.problems.join(" ")}
                     onClick={() => act(p, "submit", tx("Submitted — the network is processing it; it is not live until confirmed."))}>{tx("Submit now")}</button>}
@@ -331,7 +336,7 @@ export default function SocialPage() {
         </div>
         <details className="border rounded p-2 bg-white"><summary className="text-xs cursor-pointer">{tx("Import comments (CSV)")}</summary>
           <textarea aria-label="CSV" rows={4} className={`${input} w-full mt-1`} placeholder={tx("network,kind,external_id,author,text,url,occurred_at")} value={csv} onChange={(e) => setCsv(e.target.value)} />
-          <button className="border rounded px-3 py-1 text-xs" onClick={() => run(async () => { const r = await apiClient.post("/api/v1/social/inbox/import", { csv }); setMsg(tx("Imported {stored}, duplicates {duplicates}, rejected {rejected}.", { stored: r.data.stored, duplicates: r.data.duplicates, rejected: r.data.rejected })); }, "Imported.")}>{tx("Import")}</button></details>
+          <button className="border rounded px-3 py-1 text-xs" onClick={() => run(async () => { const r = await apiClient.post("/api/v1/social/inbox/import", { csv }); setMsg(tx("Imported {stored}, duplicates {duplicates}, rejected {rejected}.", { stored: r.data.stored, duplicates: r.data.duplicates, rejected: r.data.rejected })); }, tx("Imported."))}>{tx("Import")}</button></details>
         {items.length === 0 && <p className="text-xs text-gray-500">{tx("Nothing in the inbox.")}</p>}
         <ul className="space-y-2">{items.map((i) => (
           <li key={i.id} className="border rounded p-2 bg-white text-xs space-y-1">
@@ -342,7 +347,7 @@ export default function SocialPage() {
             <p>{i.text ?? <i>{tx("Deleted (by the author, the network, retention or opt-out).")}</i>}</p>
             {(i.evidence.positive?.length || i.evidence.negative?.length) ? <p className="text-gray-500">{tx("Because of the words:")} {[...(i.evidence.positive ?? []), ...(i.evidence.negative ?? [])].join(", ")}{i.evidence.source ? tx(" · source {network} {external_id} via {via}", { network: i.evidence.source.network, external_id: i.evidence.source.external_id, via: i.evidence.source.via.toLowerCase() }) : ""}{tx(". Keyword tags are an aid, not a verdict.")}</p> : null}
             {i.status !== "DELETED" && <>
-              <div className="flex gap-2 items-center"><input aria-label={tx("Assign to")} placeholder={tx("Assign to (username)")} className={input} defaultValue={i.assigned_to ?? ""} onBlur={(e) => e.target.value !== (i.assigned_to ?? "") && run(() => apiClient.patch(`/api/v1/social/inbox/${i.id}`, { assigned_to: e.target.value || null }), "Assigned.")} />
+              <div className="flex gap-2 items-center"><input aria-label={tx("Assign to")} placeholder={tx("Assign to (username)")} className={input} defaultValue={i.assigned_to ?? ""} onBlur={(e) => e.target.value !== (i.assigned_to ?? "") && run(() => apiClient.patch(`/api/v1/social/inbox/${i.id}`, { assigned_to: e.target.value || null }), tx("Assigned."))} />
                 <button className="underline" onClick={() => { if (window.confirm(tx("Erase this author's items on {network} and never store them again?", { network: i.network })) && i.author) run(() => apiClient.post("/api/v1/social/inbox/optout", { network: i.network, author: i.author, reason: "author opt-out" }), tx("Author opted out.")); }}>{tx("Opt this author out")}</button></div>
               <textarea aria-label={tx("Reply draft")} rows={2} className={`${input} w-full`} defaultValue={i.reply_draft ?? ""} disabled={!i.ops.reply.available || ["SENT", "SENDING"].includes(i.reply_status ?? "")}
                 onBlur={(e) => e.target.value !== (i.reply_draft ?? "") && run(() => apiClient.patch(`/api/v1/social/inbox/${i.id}`, { reply_draft: e.target.value }), tx("Draft saved."))} />
@@ -353,7 +358,7 @@ export default function SocialPage() {
                 <button className="underline disabled:opacity-50 disabled:no-underline" disabled={!i.ops.reply.available || !i.reply_draft || !["DRAFT", "FAILED"].includes(i.reply_status ?? "")} title={i.ops.reply.available ? "" : i.ops.reply.reason} onClick={() => itemAct(i, "reply/request", null, tx("Reply sent for approval."))}>{tx("Request reply approval")}</button>
                 {i.reply_status === "PENDING" && <><button className="underline" onClick={() => itemAct(i, "reply/approve", null, tx("Reply approved (a second person is required)."))}>{tx("Approve reply")}</button><button className="underline" onClick={() => itemAct(i, "reply/reject", null, tx("Reply sent back to draft."))}>{tx("Reject reply")}</button></>}
                 {i.reply_status === "APPROVED" && <button className="underline" onClick={() => itemAct(i, "reply/send", null, tx("Reply sent."))}>{tx("Send approved reply")}</button>}
-                {(["ASSIGNED", "REPLIED", "DONE"] as const).map((s) => <button key={s} className="underline" onClick={() => run(() => apiClient.patch(`/api/v1/social/inbox/${i.id}`, { status: s }), "Updated.")}>{s === "REPLIED" ? tx("mark replied by hand") : s.toLowerCase()}</button>)}
+                {(["ASSIGNED", "REPLIED", "DONE"] as const).map((s) => <button key={s} className="underline" onClick={() => run(() => apiClient.patch(`/api/v1/social/inbox/${i.id}`, { status: s }), tx("Updated."))}>{s === "REPLIED" ? tx("mark replied by hand") : s.toLowerCase()}</button>)}
                 {(["hide", "delete"] as const).map((op) => <button key={op} className="underline text-red-700 disabled:opacity-50 disabled:no-underline disabled:text-gray-500" disabled={!i.ops[op].available || (op === "hide" && i.provider_state === "HIDDEN")} title={i.ops[op].available ? "" : i.ops[op].reason}
                   onClick={() => { const reason = window.prompt(tx("Why {op} this comment on {network}? {op2}", { op, network: i.network, op2: op === "delete" ? tx("This cannot be undone.") : "" })); if (reason && reason.length >= 3) itemAct(i, `moderate/${op}`, { confirm: true, reason }, op === "hide" ? tx("Hidden on the network.") : tx("Deleted on the network.")); }}>{op} {tx("on")} {i.network}</button>)}
               </div>

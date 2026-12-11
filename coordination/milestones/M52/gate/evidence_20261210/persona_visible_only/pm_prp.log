@@ -1,0 +1,19 @@
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.owner","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.cfo","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.cfo","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.cfo","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.cfo","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.cfo","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.cfo","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.finance_manager","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.finance_manager","locale":"en","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.finance_manager","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.finance_manager","locale":"sw","vpName":"mobile","ran":1,"PASS":1}
+{"pid":"S.finance_manager","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.finance_manager","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+TOTAL {"PASS":18}

@@ -1,0 +1,573 @@
+C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  1%]
+............................................s........................... [  3%]
+..s...s................................................................. [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+................................sssssssssssssss...sss...s............... [ 15%]
+........s.........s.ssssssssssssssssssssssssssssss.....sssssssssssssssss [ 17%]
+sss..................sss.ssss............ss.....ss.sssssssssss.sssssssss [ 19%]
+sss...................................................................ss [ 21%]
+.........ss..s..sssssssssssssss.s......................s........s.....s. [ 23%]
+......sss....................sssssssssssssssssssssssssssssssss.......... [ 25%]
+..............................................s...........ssssssssssssss [ 27%]
+sssssssssssssssssssssssssssssssss..................................s...s [ 29%]
+.......s.sssssssssssssss.sssssss..ssssss................................ [ 31%]
+..........................sssssss...........ss............s......ss..... [ 33%]
+.s.....ss.......ssss.....................................ss............. [ 35%]
+........................................................................ [ 37%]
+...............................................sss.s.s.s................ [ 39%]
+.sss......ss..s.........................................ss.............s [ 41%]
+............s........................................................... [ 43%]
+......ss..s...s..s..s..s..s.s..............s....ssssss.................. [ 45%]
+sssssssssssssssssssss.s.ss.............................................. [ 47%]
+................................................................ss...... [ 49%]
+.................................s.....sssssssssssssssssssssssssssssss.s [ 51%]
+sssssssssssssss..sssssss.ssssssssssss.ssssssssssssssssssss.........sssss [ 53%]
+s.sssssssssssssss...sssssssss..ssss.s...ssssss................s....ss.s. [ 55%]
+s...s..ss..ss.s..s...ss.s..ss.ss..ss.sss.s.s.s.ss.s.ssss.s..s...ssss.sss [ 57%]
+sssss...sssss.......ss......sssssssss..ssssss....sssss.sssssss....ssssss [ 59%]
+..ss.s......sssssss.....ss....ss...ss.s..sssssssss....ss..........ss.... [ 61%]
+.....s.......ssss.sssssssssssssssssss...ssss..sssssssss....sssssssssssss [ 63%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssss.sssssssss.sssssss.s [ 65%]
+sssssssss.sssssssssssssssss.ssssss......sss.....ss.ss.ss....s.sss....... [ 67%]
+.....ssssss..sss..........sssss....sssssssssss....sssssss...s..s..ss.... [ 69%]
+.......ss....................s...sssss.sss.ss...ss...................... [ 71%]
+.......................s.ssssss..sssss..sss....ss..sssssssss.sss....ssss [ 73%]
+...sss.sss.ss....s...................................................... [ 75%]
+.......s............................ss....sss................s..s....... [ 77%]
+ss..........s.....................................ssss.ss..s.......ssss. [ 79%]
+...ssss.............................sss.ssss..sss....ssss...........ssss [ 81%]
+..sssss.....sssssssss...ssssss............sssssssss.......ssssssss.ss.s. [ 83%]
+.....ssss.......ssssssssssssssss.sssssssssssssssss.sssssssssssss...sssss [ 85%]
+ssssssss.......ss.sssssssssssss.ssssssss..sss.sssssssssssssssssssssss... [ 87%]
+.ssssssssssss...........sssssss............ssssssssssssssssssssss....... [ 89%]
+........ss.s.sssss.ssss..........................................ssssss. [ 91%]
+...sssss...s..sssss....s.......................sss.ssss................. [ 93%]
+......ssssss............................................................ [ 95%]
+.............................s.......................................... [ 97%]
+........................................................................ [ 99%]
+.............s......                                                     [100%]
+============================== warnings summary ===============================
+app\schemas\report_builder.py:28
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:28: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFieldOut(BaseModel):
+
+app\schemas\report_builder.py:54
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:54: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportFilterOut(BaseModel):
+
+app\schemas\report_builder.py:75
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:75: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CalcFieldOut(BaseModel):
+
+app\schemas\report_builder.py:96
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:96: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+app\schemas\report_builder.py:137
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:137: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReportOut(BaseModel):
+
+app\schemas\report_builder.py:195
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:195: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class WidgetOut(BaseModel):
+
+app\schemas\report_builder.py:223
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:223: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DashboardOut(BaseModel):
+
+app\schemas\report_builder.py:240
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:240: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RBAIRecOut(BaseModel):
+
+app\schemas\report_builder.py:261
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\report_builder.py:261: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleRunLogRead(BaseModel):
+
+app\crud\chemical_treatment.py:151
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\crud\chemical_treatment.py:151: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1) (This warning originated from the `configure_mappers()` process, which was invoked automatically in response to a user-initiated operation.)
+    selectinload(TreatmentChemicalRecord.asset),
+
+app\schemas\machine_operator.py:63
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:63: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineOut(MachineCreate):
+
+app\schemas\machine_operator.py:87
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class OperatorProfileOut(OperatorProfileCreate):
+
+app\schemas\machine_operator.py:112
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamOut(TeamCreate):
+
+app\schemas\machine_operator.py:120
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:120: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TeamMemberOut(BaseModel):
+
+app\schemas\machine_operator.py:147
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:147: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillCertOut(SkillCertCreate):
+
+app\schemas\machine_operator.py:177
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:177: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MachineSkillRequirementOut(BaseModel):
+
+app\schemas\machine_operator.py:225
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:225: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(AssignmentCreate):
+
+app\schemas\machine_operator.py:237
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:237: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentHistoryOut(BaseModel):
+
+app\schemas\machine_operator.py:265
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:265: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class RuntimeLogOut(RuntimeLogCreate):
+
+app\schemas\machine_operator.py:308
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:308: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class LaborTimeOut(LaborTimeCreate):
+
+app\schemas\machine_operator.py:322
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:322: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PerformanceSnapshotOut(BaseModel):
+
+app\schemas\machine_operator.py:553
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:553: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DowntimeIntelOut(DowntimeIntelCreate):
+
+app\schemas\machine_operator.py:576
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:576: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SupervisorReviewOut(SupervisorReviewCreate):
+
+app\schemas\machine_operator.py:587
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\machine_operator.py:587: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MOAIRecOut(BaseModel):
+
+app\schemas\material_flow.py:31
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:31: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowStageOut(FlowStageCreate):
+
+app\schemas\material_flow.py:68
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowLineOut(FlowLineCreate):
+
+app\schemas\material_flow.py:95
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:95: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FlowTransactionOut(BaseModel):
+
+app\schemas\material_flow.py:224
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:224: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationLineOut(ReservationLineCreate):
+
+app\schemas\material_flow.py:247
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:247: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReservationOut(BaseModel):
+
+app\schemas\material_flow.py:301
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:301: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ConsumptionOut(BaseModel):
+
+app\schemas\material_flow.py:351
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:351: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreparedLotOut(PreparedLotCreate):
+
+app\schemas\material_flow.py:391
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:391: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TankOut(BaseModel):
+
+app\schemas\material_flow.py:421
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:421: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationLineOut(BaseModel):
+
+app\schemas\material_flow.py:443
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:443: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ReconciliationOut(BaseModel):
+
+app\schemas\material_flow.py:474
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\material_flow.py:474: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class MFAIRecOut(BaseModel):
+
+app\schemas\qms.py:23
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:23: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_id: str = Field(min_length=1, max_length=50, strip_whitespace=True)
+
+app\schemas\qms.py:24
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:24: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+app\schemas\qms.py:25
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: str = Field(min_length=1, max_length=100, strip_whitespace=True)
+
+app\schemas\qms.py:54
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:54: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_name: Optional[str] = Field(default=None, min_length=1, max_length=200, strip_whitespace=True)
+
+app\schemas\qms.py:55
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:55: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    instrument_type: Optional[str] = Field(default=None, min_length=1, max_length=100, strip_whitespace=True)
+
+app\schemas\qms.py:126
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:126: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    calibration_authority: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+app\schemas\qms.py:127
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\qms.py:127: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'strip_whitespace'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    certificate_ref: str = Field(min_length=1, max_length=200, strip_whitespace=True)
+
+app\api\v1\endpoints\allergen.py:133
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:133: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    entity_type: str = Query("material", regex="^(material|product)$"),
+
+app\api\v1\endpoints\allergen.py:402
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\allergen.py:402: FastAPIDeprecationWarning: `regex` has been deprecated, please use `pattern` instead
+    review_type: str = Query(..., regex="^(label|qc)$"),
+
+app\schemas\appraisals.py:38
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:38: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalPeriodOut(BaseModel):
+
+app\schemas\appraisals.py:69
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:69: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalTemplateOut(BaseModel):
+
+app\schemas\appraisals.py:107
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:107: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KPILineOut(BaseModel):
+
+app\schemas\appraisals.py:142
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:142: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CompetencyLineOut(BaseModel):
+
+app\schemas\appraisals.py:176
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:176: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class DevelopmentPlanOut(BaseModel):
+
+app\schemas\appraisals.py:234
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:234: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AppraisalRecordOut(BaseModel):
+
+app\schemas\appraisals.py:285
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\appraisals.py:285: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class APAIRecOut(BaseModel):
+
+app\schemas\training.py:32
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:32: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SkillOut(BaseModel):
+
+app\schemas\training.py:65
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:65: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EmployeeSkillOut(BaseModel):
+
+app\schemas\training.py:112
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TrainingProgramOut(BaseModel):
+
+app\schemas\training.py:154
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:154: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SessionOut(BaseModel):
+
+app\schemas\training.py:192
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:192: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class AssignmentOut(BaseModel):
+
+app\schemas\training.py:236
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:236: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CertificationOut(BaseModel):
+
+app\schemas\training.py:270
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:270: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class FeedbackOut(BaseModel):
+
+app\schemas\training.py:307
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\training.py:307: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TRAIRecOut(BaseModel):
+
+app\schemas\timesheets.py:45
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:45: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetLineOut(BaseModel):
+
+app\schemas\timesheets.py:68
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:68: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ApprovalLogOut(BaseModel):
+
+app\schemas\timesheets.py:130
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:130: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TimesheetOut(BaseModel):
+
+app\schemas\timesheets.py:183
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\timesheets.py:183: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TSAIRecOut(BaseModel):
+
+app\schemas\kanban.py:34
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:34: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ColumnOut(BaseModel):
+
+app\schemas\kanban.py:58
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CommentOut(BaseModel):
+
+app\schemas\kanban.py:72
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:72: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ActivityOut(BaseModel):
+
+app\schemas\kanban.py:121
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:121: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class CardOut(BaseModel):
+
+app\schemas\kanban.py:166
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:166: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class BoardOut(BaseModel):
+
+app\schemas\kanban.py:200
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\kanban.py:200: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class KBAIRecOut(BaseModel):
+
+app\schemas\notifications.py:51
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:51: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NotificationOut(BaseModel):
+
+app\schemas\notifications.py:86
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:86: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class PreferenceOut(BaseModel):
+
+app\schemas\notifications.py:112
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:112: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class TemplateOut(BaseModel):
+
+app\schemas\notifications.py:144
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:144: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class ScheduleOut(BaseModel):
+
+app\schemas\notifications.py:180
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\notifications.py:180: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class NCNotifAIRecOut(BaseModel):
+
+app\schemas\esign.py:13
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:13: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRecordRead(BaseModel):
+
+app\schemas\esign.py:58
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\schemas\esign.py:58: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class SignatureRequestRead(BaseModel):
+
+..\..\..\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\alembic\config.py:604
+tests/test_migrations.py::test_single_migration_head
+tests/test_migrations.py::test_all_migrations_have_downgrade
+tests/test_migrations.py::test_no_duplicate_revision_ids
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+tests/test_gap010_crm_sales_commercial_access.py::test_gap010_quote_convert_requires_status_permission_and_scope
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\tests\test_gap010_crm_sales_commercial_access.py:193: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    ensure_commercial_action_allowed(sales_manager, draft_quote, "convert")
+
+tests/test_gap011_hrms_payroll_access.py::test_gap011_payroll_status_locks_and_admin_bypass
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\tests\test_gap011_hrms_payroll_access.py:159: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    ensure_hr_action_allowed(payroll_approver, draft_run, "approve", module="payroll")
+
+tests/test_gap016_api_docs_metadata.py::test_openapi_has_title
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\fastapi\openapi\utils.py:295: UserWarning: Duplicate Operation ID receive_inbound_webhook_api_v1_webhooks_inbound__endpoint_path__post for function receive_inbound_webhook at C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\webhooks.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_gap016_api_docs_metadata.py::test_openapi_has_title
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\fastapi\openapi\utils.py:295: UserWarning: Duplicate Operation ID serve_api_v1_public_media_files__token__get for function serve at C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\m51_media_public.py
+    warnings.warn(message, stacklevel=1)
+
+tests/test_load_simulation.py: 1 warning
+tests/test_m52_rf_partner_change_password.py: 2 warnings
+tests/test_otp.py: 3 warnings
+tests/test_security.py: 4 warnings
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_load_simulation.py::TestPerformanceBenchmarks::test_token_decode_fast
+tests/test_otp.py::TestSetupToken::test_roundtrip
+tests/test_otp.py::TestSetupToken::test_login_token_rejected_as_setup
+tests/test_otp.py::TestSetupToken::test_setup_token_rejected_as_login
+tests/test_security.py::TestJWTBehavior::test_valid_token_decodes_to_subject
+tests/test_security.py::TestJWTBehavior::test_expired_token_returns_none
+tests/test_security.py::TestJWTBehavior::test_tampered_signature_returns_none
+tests/test_security.py::TestJWTBehavior::test_wrong_secret_returns_none
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:370: InsecureKeyLengthWarning: The HMAC key is 8 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/test_load_simulation.py::TestPerformanceBenchmarks::test_blocklist_lookup_fast
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\tests\test_load_simulation.py:292: RuntimeWarning: coroutine 'is_blocked' was never awaited
+    is_blocked("some-non-existent-token-xyz")
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_m28_traceability_verification.py::test_recall_scope_from_raw_lot
+tests/test_m28_traceability_verification.py::test_recall_scope_recalculation_replaces_lines
+tests/test_m28_traceability_verification.py::test_containment_blocks_stock_and_places_holds
+tests/test_m28_traceability_verification.py::test_customer_containment_list
+tests/test_m28_traceability_verification.py::test_recall_status_change_is_logged
+tests/test_m28_traceability_verification.py::test_recovery_pct_counts_returned_and_destroyed
+tests/test_m28_traceability_verification.py::test_close_recall_records_time_to_contain_and_effectiveness
+tests/test_m28_traceability_verification.py::test_regulatory_report_summarises_scope
+tests/test_m28_traceability_verification.py::test_mock_recall_end_to_end
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\tests\test_m28_traceability_verification.py:289: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    initiation_datetime=datetime.utcnow() - timedelta(hours=3))
+
+tests/test_m28_traceability_verification.py::test_recall_scope_from_raw_lot
+tests/test_m28_traceability_verification.py::test_recall_scope_recalculation_replaces_lines
+tests/test_m28_traceability_verification.py::test_recall_scope_recalculation_replaces_lines
+tests/test_m28_traceability_verification.py::test_containment_blocks_stock_and_places_holds
+tests/test_m28_traceability_verification.py::test_customer_containment_list
+tests/test_m28_traceability_verification.py::test_regulatory_report_summarises_scope
+tests/test_m28_traceability_verification.py::test_mock_recall_end_to_end
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:171: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    start_time = datetime.utcnow()
+
+tests/test_m28_traceability_verification.py::test_recall_scope_from_raw_lot
+tests/test_m28_traceability_verification.py::test_recall_scope_recalculation_replaces_lines
+tests/test_m28_traceability_verification.py::test_recall_scope_recalculation_replaces_lines
+tests/test_m28_traceability_verification.py::test_containment_blocks_stock_and_places_holds
+tests/test_m28_traceability_verification.py::test_customer_containment_list
+tests/test_m28_traceability_verification.py::test_regulatory_report_summarises_scope
+tests/test_m28_traceability_verification.py::test_mock_recall_end_to_end
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:232: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    recall.scope_calculated_at = datetime.utcnow()
+
+tests/test_m28_traceability_verification.py::test_recall_scope_from_raw_lot
+tests/test_m28_traceability_verification.py::test_recall_scope_recalculation_replaces_lines
+tests/test_m28_traceability_verification.py::test_recall_scope_recalculation_replaces_lines
+tests/test_m28_traceability_verification.py::test_containment_blocks_stock_and_places_holds
+tests/test_m28_traceability_verification.py::test_customer_containment_list
+tests/test_m28_traceability_verification.py::test_regulatory_report_summarises_scope
+tests/test_m28_traceability_verification.py::test_mock_recall_end_to_end
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:237: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    trace_secs = (datetime.utcnow() - start_time).total_seconds()
+
+tests/test_m28_traceability_verification.py::test_containment_blocks_stock_and_places_holds
+tests/test_m28_traceability_verification.py::test_containment_blocks_stock_and_places_holds
+tests/test_m28_traceability_verification.py::test_mock_recall_end_to_end
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:266: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_m28_traceability_verification.py::test_recall_status_change_is_logged
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:127: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_m28_traceability_verification.py::test_close_recall_records_time_to_contain_and_effectiveness
+tests/test_m28_traceability_verification.py::test_mock_recall_end_to_end
+tests/test_m35_qa_enterprise_api.py::test_complaint_capa_is_created_once_and_recall_close_waits_for_it
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:497: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    now = datetime.utcnow()
+
+tests/test_m28_traceability_verification.py::test_mock_recall_end_to_end
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:395: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    ci.notification_sent_at = datetime.utcnow()
+
+tests/test_m35_qa_enterprise_api.py::test_complaint_capa_is_created_once_and_recall_close_waits_for_it
+tests/test_m35_qa_enterprise_api.py::test_complaint_capa_is_created_once_and_recall_close_waits_for_it
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\sqlalchemy\sql\schema.py:4362: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore[call-arg, no-any-return, no-untyped-call]  # noqa: E501
+
+tests/test_m35_qa_enterprise_api.py::test_complaint_capa_is_created_once_and_recall_close_waits_for_it
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\tests\test_m35_qa_enterprise_api.py:404: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    initiation_datetime=datetime.utcnow()))
+
+tests/test_m48_s01_t001_meta_ads.py::test_meta_tree_payloads_paused_minor_units
+  C:\Users\sekip\AppData\Local\Programs\Python\Python312\Lib\copy.py:61: RuntimeWarning: coroutine 'Connection._cancel' was never awaited
+    def copy(x):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_m50_s01_t010_saml.py::test_library_present_and_metadata_valid
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\onelogin\saml2\utils.py:450: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    data = datetime.utcnow() + timedelta
+
+tests/test_m52_npd_gate_approver.py: 1 warning
+tests/test_m57_reference_numbers.py: 2000 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\npd_workflow.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"NPD-{datetime.utcnow().strftime('%Y%m')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m52_npd_gate_approver.py::test_gate_approver_is_the_signed_in_user_not_the_typed_name
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\npd_workflow.py:247: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    gate.approved_at = datetime.utcnow()
+
+tests/test_m52_rf_crm5_bulk_edit.py::test_record_status_that_forbids_edit_refuses_the_batch
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\crm_pipeline.py:243: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    ensure_commercial_action_allowed(current_user, rec, "edit", "crm")
+
+tests/test_m57_reference_numbers.py: 2001 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\market_intelligence.py:26: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"OBS-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m57_reference_numbers.py: 2001 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\brand_assets.py:40: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"DA-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m57_reference_numbers.py: 2001 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\regulatory_certs.py:28: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"CERT-{datetime.utcnow().strftime('%Y%m')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m57_reference_numbers.py: 2001 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\copacking.py:28: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m57_reference_numbers.py: 2001 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\api\v1\endpoints\containers.py:29: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m57_reference_numbers.py: 2000 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\contracts_service.py:34: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"CT-{datetime.utcnow().strftime('%Y%m')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m57_reference_numbers.py: 2000 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\recall_service.py:44: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"{prefix}-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
+
+tests/test_m57_reference_numbers.py: 2000 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\van_sales_service.py:36: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    ts = datetime.utcnow().strftime("%Y%m%d%H%M%S")
+
+tests/test_m57_reference_numbers.py: 2000 warnings
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\van_sales_service.py:42: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return f"RCP-{datetime.utcnow().strftime('%Y%m%d')}-{secrets.token_hex(4).upper()}"
+
+tests/test_security.py::TestJWTBehavior::test_wrong_secret_returns_none
+  C:\Users\sekip\AppData\Local\Temp\claude\f1dd17e88af255b2\01ec6d4a-cc22-4238-9fe1-48b09d22e914\scratchpad\gatevenv\Lib\site-packages\jwt\api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 23 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_batch_posted
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\utility_integration_service.py:114: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(journal_entry)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_batch_posted
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\utility_integration_service.py:134: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(debit_line)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_batch_posted
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\utility_integration_service.py:135: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(credit_line)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_batch_posted
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\utility_integration_service.py:142: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(bill)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_task017_2_idempotency.py::test_first_call_creates_journal_and_marks_batch_posted
+  C:\Users\sekip\Desktop\fmcg-erp-system\backend\app\services\utility_integration_service.py:144: RuntimeWarning: coroutine 'AsyncMockMixin._execute_mock_call' was never awaited
+    db.add(batch)
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2509 passed, 1112 skipped, 20160 warnings in 164.51s (0:02:44)

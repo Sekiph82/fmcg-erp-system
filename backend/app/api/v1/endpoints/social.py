@@ -197,12 +197,15 @@ async def _post(db, pid: uuid.UUID, lock: bool = False) -> SocialPost:
 async def posts(start: Optional[datetime] = None, end: Optional[datetime] = None, campaign_tag: Optional[str] = None,
                 db: AsyncSession = Depends(get_db)):
     """Calendar: posts in a window (plus unscheduled drafts when no window is given)."""
-    q = select(SocialPost).order_by(SocialPost.scheduled_at.asc().nullsfirst())
+    q = select(SocialPost)
     if start and end:
         q = q.where(SocialPost.scheduled_at.between(start, end))
     if campaign_tag:
         q = q.where(SocialPost.campaign_tag == campaign_tag)
-    return [await _out(db, p) for p in (await db.execute(q.limit(500))).scalars()]
+    # the 500-row page holds the most recently created posts (a post just saved is never cut off by older ones), shown by time as before
+    rows = list((await db.execute(q.order_by(SocialPost.created_at.desc()).limit(500))).scalars())
+    rows.sort(key=lambda p: (p.scheduled_at is not None, p.scheduled_at.timestamp() if p.scheduled_at else 0.0))
+    return [await _out(db, p) for p in rows]
 
 
 @router.post("/posts", status_code=201)

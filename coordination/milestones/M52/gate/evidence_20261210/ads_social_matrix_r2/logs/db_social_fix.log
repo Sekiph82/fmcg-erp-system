@@ -1,0 +1,5 @@
+[1/3] PASS             test_m49_s01_t012_marketing_studio.py: 2 passed, 80 warnings in 22.96s
+[2/3] PASS             test_m56_social_dm_db.py: 7 passed, 96 warnings in 21.62s
+[3/3] PASS             test_r23_social_posts_page_db.py: 1 passed, 1 warning in 6.57s
+TOTAL files=3 PASS=3
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261211_061546.md

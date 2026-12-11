@@ -1,0 +1,613 @@
+== ads meta desktop.en
+  PASS    ads.meta.campaign.account_add.marketer desktop.en - added: 201; account 1001 (POVU Synthetic Meta) listed by GET /ads/accounts
+  PASS    ads.meta.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.meta.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.live_never_reached.marketer desktop.en - badge text: M52vnxjjden POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/day · bu
+  PASS    ads.meta.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.meta.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.meta.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.meta.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.meta.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.meta.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. |  meta – Ad set (povu-d33703978e) id 2382050 ACTIVE └ Ad creative M52vnxjjden POVU meta – Ad c
+  PASS    ads.meta.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault: hout a resume request. Resume Needs an approved resume request. Pause Only a running campaign can be paused. Reque
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows; 2 meta campaign(s) from the sync, each shown as a Meta row
+== ads google desktop.en
+  PASS    ads.google.campaign.account_add.marketer desktop.en - added: 201; account 4445556666 (POVU Synthetic Google) listed by GET /ads/accounts
+  PASS    ads.google.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.google.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.live_never_reached.marketer desktop.en - badge text: M52vnxjjden POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/day · budge
+  PASS    ads.google.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.google.campaign.validate_only.marketer desktop.en - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.google.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.google.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.google.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.google.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. | (povu-5583306502) id customers/4445556666/adGroups/2063 ENABLED └ Responsive search ad M52vnx
+  PASS    ads.google.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault: a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign can be 
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows; 1 google campaign(s) from the sync, each shown as a Google Ads row
+== ads linkedin desktop.en
+  PASS    ads.linkedin.campaign.account_add.marketer desktop.en - added: 201; account 5001 (POVU Synthetic LinkedIn A) listed by GET /ads/accounts
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer desktop.en - badge text: M52vnxjjden POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/da
+  PASS    ads.linkedin.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.linkedin.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. | ampaign M52vnxjjden POVU linkedin – Campaign (povu-6a243cf46b) id 2067 ACTIVE (RUNNABLE) └ Cr
+  PASS    ads.linkedin.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault: eds an approved resume request. Pause Only a running campaign can be paused. Request budget approval No new budget
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok desktop.en
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.en - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.en - badge text: M52vnxjjden POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/day · budget v1 
+  PASS    ads.tiktok.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.en 
+  FAIL    ads.tiktok.campaign.submit_mutation.marketer desktop.en - nodes not created: M52vnxjjden POVU tiktok
+SIMULATED
+UNKNOWN
+TikTok · REACH · 50 USD/day · budget v1 (sent v0)
+
+TikTok: System error (code 5
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  ads exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjden POVU tiktok' }).first().getByRole('button', { name: 'Approve', exact: true }).first()[22m
+
+    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-ma
+  FAIL    ads.tiktok.campaign.create_paused_draft.marketer desktop.en - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjde
+== ads meta desktop.tr
+  PASS    ads.meta.campaign.account_add.marketer desktop.tr - added: 201; account 1001 (POVU Synthetic Meta) listed by GET /ads/accounts
+  PASS    ads.meta.campaign.account_controls_and_activation.admin desktop.tr - status "Kontroller kaydedildi."
+  PASS    ads.meta.campaign.create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.meta.campaign.live_never_reached.marketer desktop.tr - badge text: M52vnxjjdtr POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/gün · bü
+  PASS    ads.meta.campaign.validate.marketer desktop.tr - Doğrulandı.
+  PASS    ads.meta.campaign.request_submit_approval.marketer desktop.tr 
+  PASS    ads.meta.campaign.self_approval_refused.marketer desktop.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted desktop.tr - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted desktop.tr - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver desktop.tr 
+  PASS    ads.meta.campaign.submit_mutation.marketer desktop.tr 
+  PASS    ads.meta.campaign.ledger_visible.marketer desktop.tr - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer desktop.tr - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer desktop.tr - Devam gönderildi.
+  PASS    ads.meta.campaign.pause.marketer desktop.tr - Duraklatıldı.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer desktop.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | 4b776d) kimlik 2382075 ACTIVE └ Ad creative M52vnxjjdtr POVU meta – Ad creative (povu-d58608
+  PASS    ads.meta.campaign.reconcile.marketer desktop.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.tr - after the injected fault:  Devam et Needs an approved resume request. Duraklat Only a running campaign can be paused. Bütçe onayı iste No ne
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.tr - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer desktop.tr - status "Son 7 gün eşitlendi."; performance section has rows; 2 meta campaign(s) from the sync, each shown as a Meta row
+== ads google desktop.tr
+  PASS    ads.google.campaign.account_add.marketer desktop.tr - added: 201; account 4445556666 (POVU Synthetic Google) listed by GET /ads/accounts
+  PASS    ads.google.campaign.account_controls_and_activation.admin desktop.tr - status "Kontroller kaydedildi."
+  PASS    ads.google.campaign.create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.live_never_reached.marketer desktop.tr - badge text: M52vnxjjdtr POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/gün · bütçe
+  PASS    ads.google.campaign.validate.marketer desktop.tr - Doğrulandı.
+  PASS    ads.google.campaign.validate_only.marketer desktop.tr - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer desktop.tr 
+  PASS    ads.google.campaign.self_approval_refused.marketer desktop.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted desktop.tr - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted desktop.tr - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver desktop.tr 
+  PASS    ads.google.campaign.submit_mutation.marketer desktop.tr 
+  PASS    ads.google.campaign.ledger_visible.marketer desktop.tr - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer desktop.tr - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer desktop.tr - Devam gönderildi.
+  PASS    ads.google.campaign.pause.marketer desktop.tr - Duraklatıldı.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer desktop.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | lik customers/4445556666/adGroups/2088 ENABLED └ Responsive search ad M52vnxjjdtr POVU googl
+  PASS    ads.google.campaign.reconcile.marketer desktop.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.tr - after the injected fault: aign without a resume request. Devam et Reconcile first. Duraklat Only a running campaign can be paused. Bütçe ona
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.tr - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer desktop.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 google campaign(s) from the sync, each shown as a Google Ads row
+== ads linkedin desktop.tr
+  PASS    ads.linkedin.campaign.account_add.marketer desktop.tr - added: 201; account 5001 (POVU Synthetic LinkedIn A) listed by GET /ads/accounts
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin desktop.tr - status "Kontroller kaydedildi."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer desktop.tr - badge text: M52vnxjjdtr POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/gü
+  PASS    ads.linkedin.campaign.validate.marketer desktop.tr - Doğrulandı.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer desktop.tr 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer desktop.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted desktop.tr - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted desktop.tr - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver desktop.tr 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer desktop.tr 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer desktop.tr - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer desktop.tr - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer desktop.tr - Devam gönderildi.
+  PASS    ads.linkedin.campaign.pause.marketer desktop.tr - Duraklatıldı.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer desktop.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | OVU linkedin – Campaign (povu-aaa544cb78) kimlik 2092 ACTIVE (RUNNABLE) └ Creative M52vnxjjd
+  PASS    ads.linkedin.campaign.reconcile.marketer desktop.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.tr - after the injected fault: me request. Duraklat Only a running campaign can be paused. Bütçe onayı iste No new budget version waiting to be r
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.tr - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer desktop.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok desktop.tr
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.tr - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.tr - status "Kontroller kaydedildi."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.tr - badge text: M52vnxjjdtr POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/gün · bütçe v1 (
+  PASS    ads.tiktok.campaign.validate.marketer desktop.tr - Doğrulandı.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.tr 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.tr - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.tr - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.tr 
+  FAIL    ads.tiktok.campaign.submit_mutation.marketer desktop.tr - nodes not created: M52vnxjjdtr POVU tiktok
+SIMULATED
+UNKNOWN
+TikTok · REACH · 50 USD/gün · bütçe v1 (gönderildi v0)
+
+TikTok: System error (c
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.tr - ledger rows show SIMULATED mode only
+  ads exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjdtr POVU tiktok' }).first().getByRole('button', { name: 'Onayla', exact: true }).first()[22m
+
+    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-mat
+  FAIL    ads.tiktok.campaign.create_paused_draft.marketer desktop.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjdt
+== ads meta desktop.sw
+  PASS    ads.meta.campaign.account_add.marketer desktop.sw - added: 201; account 1001 (POVU Synthetic Meta) listed by GET /ads/accounts
+  PASS    ads.meta.campaign.account_controls_and_activation.admin desktop.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.meta.campaign.create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.meta.campaign.live_never_reached.marketer desktop.sw - badge text: M52vnxjjdsw POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/siku · b
+  PASS    ads.meta.campaign.validate.marketer desktop.sw - Imethibitishwa.
+  PASS    ads.meta.campaign.request_submit_approval.marketer desktop.sw 
+  PASS    ads.meta.campaign.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted desktop.sw - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted desktop.sw - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver desktop.sw 
+  PASS    ads.meta.campaign.submit_mutation.marketer desktop.sw 
+  PASS    ads.meta.campaign.ledger_visible.marketer desktop.sw - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer desktop.sw - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer desktop.sw - Kuendelea kumetumwa.
+  PASS    ads.meta.campaign.pause.marketer desktop.sw - Imesimamishwa.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer desktop.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | eative M52vnxjjdsw POVU meta – Ad creative (povu-b1a0d97817) kitambulisho 2382101 
+  PASS    ads.meta.campaign.reconcile.marketer desktop.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.sw - after the injected fault: eeds an approved resume request. Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budge
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer desktop.sw - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer desktop.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 2 meta campaign(s) from the sync, each shown as a Meta row
+== ads google desktop.sw
+  PASS    ads.google.campaign.account_add.marketer desktop.sw - added: 201; account 4445556666 (POVU Synthetic Google) listed by GET /ads/accounts
+  PASS    ads.google.campaign.account_controls_and_activation.admin desktop.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.google.campaign.create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.live_never_reached.marketer desktop.sw - badge text: M52vnxjjdsw POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/siku · baje
+  PASS    ads.google.campaign.validate.marketer desktop.sw - Imethibitishwa.
+  PASS    ads.google.campaign.validate_only.marketer desktop.sw - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer desktop.sw 
+  PASS    ads.google.campaign.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted desktop.sw - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted desktop.sw - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver desktop.sw 
+  PASS    ads.google.campaign.submit_mutation.marketer desktop.sw 
+  PASS    ads.google.campaign.ledger_visible.marketer desktop.sw - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer desktop.sw - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer desktop.sw - Kuendelea kumetumwa.
+  PASS    ads.google.campaign.pause.marketer desktop.sw - Imesimamishwa.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer desktop.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | ps/2113 ENABLED └ Responsive search ad M52vnxjjdsw POVU google – Responsive search
+  PASS    ads.google.campaign.reconcile.marketer desktop.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.sw - after the injected fault: ut a resume request. Endelea Reconcile first. Sitisha Only a running campaign can be paused. Omba idhini ya bajeti
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer desktop.sw - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer desktop.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 google campaign(s) from the sync, each shown as a Google Ads row
+== ads linkedin desktop.sw
+  PASS    ads.linkedin.campaign.account_add.marketer desktop.sw - added: 201; account 5001 (POVU Synthetic LinkedIn A) listed by GET /ads/accounts
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin desktop.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer desktop.sw - badge text: M52vnxjjdsw POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/si
+  PASS    ads.linkedin.campaign.validate.marketer desktop.sw - Imethibitishwa.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer desktop.sw 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted desktop.sw - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted desktop.sw - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver desktop.sw 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer desktop.sw 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer desktop.sw - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer desktop.sw - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer desktop.sw - Kuendelea kumetumwa.
+  PASS    ads.linkedin.campaign.pause.marketer desktop.sw - Imesimamishwa.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer desktop.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | 90f) kitambulisho 2117 ACTIVE (RUNNABLE) └ Creative M52vnxjjdsw POVU linkedin – Cr
+  PASS    ads.linkedin.campaign.reconcile.marketer desktop.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.sw - after the injected fault:  Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budget version waiting to be requeste
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer desktop.sw - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer desktop.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok desktop.sw
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.sw - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.sw - badge text: M52vnxjjdsw POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/siku · bajeti v1
+  PASS    ads.tiktok.campaign.validate.marketer desktop.sw - Imethibitishwa.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.sw 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.sw - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.sw - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.sw 
+  FAIL    ads.tiktok.campaign.submit_mutation.marketer desktop.sw - nodes not created: M52vnxjjdsw POVU tiktok
+SIMULATED
+UNKNOWN
+TikTok · REACH · 50 USD/siku · bajeti v1 (imetumwa v0)
+
+TikTok: System error (c
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.sw - ledger rows show SIMULATED mode only
+  ads exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjdsw POVU tiktok' }).first().getByRole('button', { name: 'Idhinisha', exact: true }).first()[22m
+
+    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-
+  FAIL    ads.tiktok.campaign.create_paused_draft.marketer desktop.sw - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjds
+== ads meta mobile.en
+  PASS    ads.meta.campaign.account_add.marketer mobile.en - added: 201; account 1001 (POVU Synthetic Meta) listed by GET /ads/accounts
+  PASS    ads.meta.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.meta.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.meta.campaign.live_never_reached.marketer mobile.en - badge text: M52vnxjjmen POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/day · bu
+  PASS    ads.meta.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.meta.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.meta.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.meta.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.meta.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.meta.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. |  meta – Ad set (povu-f205b753fe) id 2382125 ACTIVE └ Ad creative M52vnxjjmen POVU meta – Ad c
+  PASS    ads.meta.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault: hout a resume request. Resume Needs an approved resume request. Pause Only a running campaign can be paused. Reque
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows; 2 meta campaign(s) from the sync, each shown as a Meta row
+== ads google mobile.en
+  PASS    ads.google.campaign.account_add.marketer mobile.en - added: 201; account 4445556666 (POVU Synthetic Google) listed by GET /ads/accounts
+  PASS    ads.google.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.google.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.google.campaign.live_never_reached.marketer mobile.en - badge text: M52vnxjjmen POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/day · budge
+  PASS    ads.google.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.google.campaign.validate_only.marketer mobile.en - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.google.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.google.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.google.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.google.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. | (povu-7ba00fa3e3) id customers/4445556666/adGroups/2138 ENABLED └ Responsive search ad M52vnx
+  PASS    ads.google.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault: a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign can be 
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows; 1 google campaign(s) from the sync, each shown as a Google Ads row
+== ads linkedin mobile.en
+  PASS    ads.linkedin.campaign.account_add.marketer mobile.en - added: 201; account 5001 (POVU Synthetic LinkedIn A) listed by GET /ads/accounts
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer mobile.en - badge text: M52vnxjjmen POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/da
+  PASS    ads.linkedin.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.linkedin.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. | ampaign M52vnxjjmen POVU linkedin – Campaign (povu-5558ee896e) id 2142 ACTIVE (RUNNABLE) └ Cr
+  PASS    ads.linkedin.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault: eds an approved resume request. Pause Only a running campaign can be paused. Request budget approval No new budget
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok mobile.en
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.en - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.en - badge text: M52vnxjjmen POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/day · budget v1 
+  PASS    ads.tiktok.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.en 
+  FAIL    ads.tiktok.campaign.submit_mutation.marketer mobile.en - nodes not created: M52vnxjjmen POVU tiktok
+SIMULATED
+UNKNOWN
+TikTok · REACH · 50 USD/day · budget v1 (sent v0)
+
+TikTok: System error (code 5
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  ads exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmen POVU tiktok' }).first().getByRole('button', { name: 'Approve', exact: true }).first()[22m
+
+    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-ma
+  FAIL    ads.tiktok.campaign.create_paused_draft.marketer mobile.en - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjme
+== ads meta mobile.tr
+  PASS    ads.meta.campaign.account_add.marketer mobile.tr - added: 201; account 1001 (POVU Synthetic Meta) listed by GET /ads/accounts
+  PASS    ads.meta.campaign.account_controls_and_activation.admin mobile.tr - status "Kontroller kaydedildi."
+  PASS    ads.meta.campaign.create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.meta.campaign.live_never_reached.marketer mobile.tr - badge text: M52vnxjjmtr POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/gün · bü
+  PASS    ads.meta.campaign.validate.marketer mobile.tr - Doğrulandı.
+  PASS    ads.meta.campaign.request_submit_approval.marketer mobile.tr 
+  PASS    ads.meta.campaign.self_approval_refused.marketer mobile.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted mobile.tr - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted mobile.tr - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver mobile.tr 
+  PASS    ads.meta.campaign.submit_mutation.marketer mobile.tr 
+  PASS    ads.meta.campaign.ledger_visible.marketer mobile.tr - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer mobile.tr - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer mobile.tr - Devam gönderildi.
+  PASS    ads.meta.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | de0923) kimlik 2382150 ACTIVE └ Ad creative M52vnxjjmtr POVU meta – Ad creative (povu-2cd303
+  PASS    ads.meta.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault:  Devam et Needs an approved resume request. Duraklat Only a running campaign can be paused. Bütçe onayı iste No ne
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 2 meta campaign(s) from the sync, each shown as a Meta row
+== ads google mobile.tr
+  PASS    ads.google.campaign.account_add.marketer mobile.tr - added: 201; account 4445556666 (POVU Synthetic Google) listed by GET /ads/accounts
+  PASS    ads.google.campaign.account_controls_and_activation.admin mobile.tr - status "Kontroller kaydedildi."
+  PASS    ads.google.campaign.create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.google.campaign.live_never_reached.marketer mobile.tr - badge text: M52vnxjjmtr POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/gün · bütçe
+  PASS    ads.google.campaign.validate.marketer mobile.tr - Doğrulandı.
+  PASS    ads.google.campaign.validate_only.marketer mobile.tr - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer mobile.tr 
+  PASS    ads.google.campaign.self_approval_refused.marketer mobile.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted mobile.tr - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted mobile.tr - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver mobile.tr 
+  PASS    ads.google.campaign.submit_mutation.marketer mobile.tr 
+  PASS    ads.google.campaign.ledger_visible.marketer mobile.tr - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer mobile.tr - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer mobile.tr - Devam gönderildi.
+  PASS    ads.google.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | lik customers/4445556666/adGroups/2163 ENABLED └ Responsive search ad M52vnxjjmtr POVU googl
+  PASS    ads.google.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: aign without a resume request. Devam et Reconcile first. Duraklat Only a running campaign can be paused. Bütçe ona
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 google campaign(s) from the sync, each shown as a Google Ads row
+== ads linkedin mobile.tr
+  PASS    ads.linkedin.campaign.account_add.marketer mobile.tr - added: 201; account 5001 (POVU Synthetic LinkedIn A) listed by GET /ads/accounts
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin mobile.tr - status "Kontroller kaydedildi."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer mobile.tr - badge text: M52vnxjjmtr POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/gü
+  PASS    ads.linkedin.campaign.validate.marketer mobile.tr - Doğrulandı.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer mobile.tr 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer mobile.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted mobile.tr - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted mobile.tr - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver mobile.tr 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer mobile.tr 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer mobile.tr - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer mobile.tr - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer mobile.tr - Devam gönderildi.
+  PASS    ads.linkedin.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | OVU linkedin – Campaign (povu-24c7c0ca84) kimlik 2167 ACTIVE (RUNNABLE) └ Creative M52vnxjjm
+  PASS    ads.linkedin.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: me request. Duraklat Only a running campaign can be paused. Bütçe onayı iste No new budget version waiting to be r
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok mobile.tr
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.tr - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.tr - status "Kontroller kaydedildi."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.tr - badge text: M52vnxjjmtr POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/gün · bütçe v1 (
+  PASS    ads.tiktok.campaign.validate.marketer mobile.tr - Doğrulandı.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.tr 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.tr - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.tr - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.tr 
+  FAIL    ads.tiktok.campaign.submit_mutation.marketer mobile.tr - nodes not created: M52vnxjjmtr POVU tiktok
+SIMULATED
+UNKNOWN
+TikTok · REACH · 50 USD/gün · bütçe v1 (gönderildi v0)
+
+TikTok: System error (c
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.tr - ledger rows show SIMULATED mode only
+  ads exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmtr POVU tiktok' }).first().getByRole('button', { name: 'Onayla', exact: true }).first()[22m
+
+    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-mat
+  FAIL    ads.tiktok.campaign.create_paused_draft.marketer mobile.tr - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmt
+== ads meta mobile.sw
+  PASS    ads.meta.campaign.account_add.marketer mobile.sw - added: 201; account 1001 (POVU Synthetic Meta) listed by GET /ads/accounts
+  PASS    ads.meta.campaign.account_controls_and_activation.admin mobile.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.meta.campaign.create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.meta.campaign.live_never_reached.marketer mobile.sw - badge text: M52vnxjjmsw POVU meta
+SIMULATED
+DRAFT
+Meta · OUTCOME_AWARENESS · 20 KES/siku · b
+  PASS    ads.meta.campaign.validate.marketer mobile.sw - Imethibitishwa.
+  PASS    ads.meta.campaign.request_submit_approval.marketer mobile.sw 
+  PASS    ads.meta.campaign.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.meta.campaign.approve_by_second_person.restricted mobile.sw - restricted user cannot approve
+  PASS    ads.meta.campaign.create_paused_draft.restricted mobile.sw - status "", campaigns created: 0
+  PASS    ads.meta.campaign.approve_by_second_person.approver mobile.sw 
+  PASS    ads.meta.campaign.submit_mutation.marketer mobile.sw 
+  PASS    ads.meta.campaign.ledger_visible.marketer mobile.sw - ledger rows show SIMULATED mode only
+  PASS    ads.meta.campaign.request_resume_approval.marketer mobile.sw - resume approval requested and approved by the second person
+  PASS    ads.meta.campaign.resume.marketer mobile.sw - Kuendelea kumetumwa.
+  PASS    ads.meta.campaign.pause.marketer mobile.sw - Imesimamishwa.
+  PASS    ads.meta.campaign.edit_budget_new_version.marketer mobile.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | eative M52vnxjjmsw POVU meta – Ad creative (povu-d9eff8da2f) kitambulisho 2382176 
+  PASS    ads.meta.campaign.reconcile.marketer mobile.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.sw - after the injected fault: eeds an approved resume request. Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budge
+  PASS    ads.meta.campaign.failure_injection_then_retry.marketer mobile.sw - fault shown: true ("Meta: Permissions error"); retry created the nodes: true
+  PASS    ads.meta.campaign.reporting_sync_shown.marketer mobile.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 2 meta campaign(s) from the sync, each shown as a Meta row
+== ads google mobile.sw
+  PASS    ads.google.campaign.account_add.marketer mobile.sw - added: 201; account 4445556666 (POVU Synthetic Google) listed by GET /ads/accounts
+  PASS    ads.google.campaign.account_controls_and_activation.admin mobile.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.google.campaign.create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.google.campaign.live_never_reached.marketer mobile.sw - badge text: M52vnxjjmsw POVU google
+SIMULATED
+DRAFT
+Google Ads · SEARCH · 20 KES/siku · baje
+  PASS    ads.google.campaign.validate.marketer mobile.sw - Imethibitishwa.
+  PASS    ads.google.campaign.validate_only.marketer mobile.sw - the card states the platform's validate-only call checked it
+  PASS    ads.google.campaign.request_submit_approval.marketer mobile.sw 
+  PASS    ads.google.campaign.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.google.campaign.approve_by_second_person.restricted mobile.sw - restricted user cannot approve
+  PASS    ads.google.campaign.create_paused_draft.restricted mobile.sw - status "", campaigns created: 0
+  PASS    ads.google.campaign.approve_by_second_person.approver mobile.sw 
+  PASS    ads.google.campaign.submit_mutation.marketer mobile.sw 
+  PASS    ads.google.campaign.ledger_visible.marketer mobile.sw - ledger rows show SIMULATED mode only
+  PASS    ads.google.campaign.request_resume_approval.marketer mobile.sw - resume approval requested and approved by the second person
+  PASS    ads.google.campaign.resume.marketer mobile.sw - Kuendelea kumetumwa.
+  PASS    ads.google.campaign.pause.marketer mobile.sw - Imesimamishwa.
+  PASS    ads.google.campaign.edit_budget_new_version.marketer mobile.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | ps/2188 ENABLED └ Responsive search ad M52vnxjjmsw POVU google – Responsive search
+  PASS    ads.google.campaign.reconcile.marketer mobile.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.sw - after the injected fault: ut a resume request. Endelea Reconcile first. Sitisha Only a running campaign can be paused. Omba idhini ya bajeti
+  PASS    ads.google.campaign.failure_injection_then_retry.marketer mobile.sw - fault shown: true ("Google Ads: Internal error encountered."); retry created the nodes: true
+  PASS    ads.google.campaign.reporting_sync_shown.marketer mobile.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 google campaign(s) from the sync, each shown as a Google Ads row
+== ads linkedin mobile.sw
+  PASS    ads.linkedin.campaign.account_add.marketer mobile.sw - added: 201; account 5001 (POVU Synthetic LinkedIn A) listed by GET /ads/accounts
+  PASS    ads.linkedin.campaign.account_controls_and_activation.admin mobile.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.linkedin.campaign.create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.linkedin.campaign.live_never_reached.marketer mobile.sw - badge text: M52vnxjjmsw POVU linkedin
+SIMULATED
+DRAFT
+LinkedIn · BRAND_AWARENESS · 20 USD/si
+  PASS    ads.linkedin.campaign.validate.marketer mobile.sw - Imethibitishwa.
+  PASS    ads.linkedin.campaign.request_submit_approval.marketer mobile.sw 
+  PASS    ads.linkedin.campaign.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.linkedin.campaign.approve_by_second_person.restricted mobile.sw - restricted user cannot approve
+  PASS    ads.linkedin.campaign.create_paused_draft.restricted mobile.sw - status "", campaigns created: 0
+  PASS    ads.linkedin.campaign.approve_by_second_person.approver mobile.sw 
+  PASS    ads.linkedin.campaign.submit_mutation.marketer mobile.sw 
+  PASS    ads.linkedin.campaign.ledger_visible.marketer mobile.sw - ledger rows show SIMULATED mode only
+  PASS    ads.linkedin.campaign.request_resume_approval.marketer mobile.sw - resume approval requested and approved by the second person
+  PASS    ads.linkedin.campaign.resume.marketer mobile.sw - Kuendelea kumetumwa.
+  PASS    ads.linkedin.campaign.pause.marketer mobile.sw - Imesimamishwa.
+  PASS    ads.linkedin.campaign.edit_budget_new_version.marketer mobile.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | 52e) kitambulisho 2192 ACTIVE (RUNNABLE) └ Creative M52vnxjjmsw POVU linkedin – Cr
+  PASS    ads.linkedin.campaign.reconcile.marketer mobile.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.sw - after the injected fault:  Sitisha Only a running campaign can be paused. Omba idhini ya bajeti No new budget version waiting to be requeste
+  PASS    ads.linkedin.campaign.failure_injection_then_retry.marketer mobile.sw - fault shown: true ("LinkedIn: Not enough permissions to access: adAnalytics"); retry created the nodes: true
+  PASS    ads.linkedin.campaign.reporting_sync_shown.marketer mobile.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 linkedin campaign(s) from the sync, each shown as a LinkedIn row
+== ads tiktok mobile.sw
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.sw - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.sw - badge text: M52vnxjjmsw POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/siku · bajeti v1
+  PASS    ads.tiktok.campaign.validate.marketer mobile.sw - Imethibitishwa.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.sw 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.sw - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.sw - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.sw 
+  FAIL    ads.tiktok.campaign.submit_mutation.marketer mobile.sw - nodes not created: M52vnxjjmsw POVU tiktok
+SIMULATED
+UNKNOWN
+TikTok · REACH · 50 USD/siku · bajeti v1 (imetumwa v0)
+
+TikTok: System error (c
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.sw - ledger rows show SIMULATED mode only
+  ads exception locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjmsw POVU tiktok' }).first().getByRole('button', { name: 'Idhinisha', exact: true }).first()[22m
+
+    at User.click (C:\Users\sekip\Desktop\fmcg-erp-system\frontend\e2e\social-ads-
+  FAIL    ads.tiktok.campaign.create_paused_draft.marketer mobile.sw - driver exception: locator.evaluate: Timeout 25000ms exceeded.
+Call log:
+[2m  - waiting for locator('article').filter({ hasText: 'M52vnxjjms
+exit 0

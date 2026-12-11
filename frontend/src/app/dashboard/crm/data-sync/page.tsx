@@ -110,7 +110,7 @@ function M50Panels({ msg, reload }: { msg: (m: string) => void; reload: () => vo
       {props.length === 0 ? <p className="text-xs text-gray-500">{tx("Nothing is waiting.")}</p> : <ul className="text-xs divide-y">{props.map((p) => <li key={p.id} className="py-1 flex flex-wrap justify-between gap-2">
         <span>{p.target.replace("_", " ")} <b>{p.key}</b> · {p.payload.lines.length} {tx("line(s) ·")} {p.status.toLowerCase()} {tx("· proposed by")} {p.proposed_by ?? "?"}{p.error ? ` · ${p.error}` : ""}{p.applied_ref ? tx(" · draft created") : ""}</span>
         {p.status === "PENDING" && <span className="flex gap-2"><button className="underline" onClick={() => act(apiClient.post(`/api/v1/data-sync/proposals/${p.id}/approve`, { payload_hash: p.payload_hash }), tx("Approved: draft created."))}>{tx("Approve")}</button>
-          <button className="underline" onClick={() => act(apiClient.post(`/api/v1/data-sync/proposals/${p.id}/reject`), "Rejected.")}>{tx("Reject")}</button></span>}</li>)}</ul>}
+          <button className="underline" onClick={() => act(apiClient.post(`/api/v1/data-sync/proposals/${p.id}/reject`), tx("Rejected."))}>{tx("Reject")}</button></span>}</li>)}</ul>}
       <h3 className="font-semibold">{tx("Open conflicts (the ERP value was kept)")}</h3>
       {confs.length === 0 ? <p className="text-xs text-gray-500">{tx("None.")}</p> : <ul className="text-xs divide-y">{confs.map((c) => <li key={c.id} className="py-1 flex flex-wrap justify-between gap-2">
         <span>{c.target} <b>{c.key}</b> · {c.field}{tx(": ERP “")}{c.erp_value ?? "∅"}{tx("” vs source “")}{c.source_value ?? "∅"}”</span>

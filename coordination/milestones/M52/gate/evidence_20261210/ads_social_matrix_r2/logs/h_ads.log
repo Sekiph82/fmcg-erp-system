@@ -1,0 +1,145 @@
+== ads tiktok desktop.en
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.en - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.en - status "Controls saved."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.en - badge text: M525scguden POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/day · budget v1 
+  PASS    ads.tiktok.campaign.validate.marketer desktop.en - Validated.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.en 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.en - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.en - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.en 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer desktop.en 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.en - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer desktop.en - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer desktop.en - Resume sent.
+  PASS    ads.tiktok.campaign.pause.marketer desktop.en - Paused.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer desktop.en - New budget version saved; it needs approval. | tiktok (povu-f3b5597c5c) id 7000001001 DISABLE └ Ad group M525scguden POVU tiktok – Ad group 
+  PASS    ads.tiktok.campaign.reconcile.marketer desktop.en - Reconciled by read-back.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.en - after the injected fault:  Only a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign c
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.en - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer desktop.en - status "Synced the last 7 days."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== ads tiktok desktop.tr
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.tr - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.tr - status "Kontroller kaydedildi."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.tr - badge text: M525scgudtr POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/gün · bütçe v1 (
+  PASS    ads.tiktok.campaign.validate.marketer desktop.tr - Doğrulandı.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.tr 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.tr - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.tr - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.tr 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer desktop.tr 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.tr - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer desktop.tr - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer desktop.tr - Devam gönderildi.
+  PASS    ads.tiktok.campaign.pause.marketer desktop.tr - Duraklatıldı.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer desktop.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | kimlik 7000001027 DISABLE └ Ad group M525scgudtr POVU tiktok – Ad group (povu-b6631154b4) ki
+  PASS    ads.tiktok.campaign.reconcile.marketer desktop.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.tr - after the injected fault: d campaign without a resume request. Devam et Reconcile first. Duraklat Only a running campaign can be paused. Büt
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.tr - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer desktop.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== ads tiktok desktop.sw
+  PASS    ads.tiktok.campaign.account_add.marketer desktop.sw - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin desktop.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer desktop.sw - badge text: M525scgudsw POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/siku · bajeti v1
+  PASS    ads.tiktok.campaign.validate.marketer desktop.sw - Imethibitishwa.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer desktop.sw 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer desktop.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted desktop.sw - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted desktop.sw - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver desktop.sw 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer desktop.sw 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer desktop.sw - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer desktop.sw - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer desktop.sw - Kuendelea kumetumwa.
+  PASS    ads.tiktok.campaign.pause.marketer desktop.sw - Imesimamishwa.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer desktop.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | M525scgudsw POVU tiktok – Ad group (povu-f7c6b366c3) kitambulisho 7000001055 ENABL
+  PASS    ads.tiktok.campaign.reconcile.marketer desktop.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.sw - after the injected fault:  without a resume request. Endelea Reconcile first. Sitisha Only a running campaign can be paused. Omba idhini ya 
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer desktop.sw - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer desktop.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== ads tiktok mobile.en
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.en - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.en - status "Controls saved."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.en - badge text: M525scgumen POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/day · budget v1 
+  PASS    ads.tiktok.campaign.validate.marketer mobile.en - Validated.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.en 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.en - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.en - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.en - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.en 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer mobile.en 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.en - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer mobile.en - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer mobile.en - Resume sent.
+  PASS    ads.tiktok.campaign.pause.marketer mobile.en - Paused.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.en - New budget version saved; it needs approval. | tiktok (povu-61ee07904f) id 7000001079 DISABLE └ Ad group M525scgumen POVU tiktok – Ad group 
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.en - Reconciled by read-back.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.en - after the injected fault:  Only a created, paused campaign without a resume request. Resume Reconcile first. Pause Only a running campaign c
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.en - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.en - status "Synced the last 7 days."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== ads tiktok mobile.tr
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.tr - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.tr - status "Kontroller kaydedildi."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.tr - badge text: M525scgumtr POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/gün · bütçe v1 (
+  PASS    ads.tiktok.campaign.validate.marketer mobile.tr - Doğrulandı.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.tr 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.tr - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.tr - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.tr - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.tr 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer mobile.tr 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.tr - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer mobile.tr - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer mobile.tr - Devam gönderildi.
+  PASS    ads.tiktok.campaign.pause.marketer mobile.tr - Duraklatıldı.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.tr - Yeni bütçe sürümü kaydedildi; onay gerekiyor. | kimlik 7000001105 DISABLE └ Ad group M525scgumtr POVU tiktok – Ad group (povu-d7f899bcbd) ki
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.tr - Geri okumayla mutabakat sağlandı.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - after the injected fault: d campaign without a resume request. Devam et Reconcile first. Duraklat Only a running campaign can be paused. Büt
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.tr - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.tr - status "Son 7 gün eşitlendi."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+== ads tiktok mobile.sw
+  PASS    ads.tiktok.campaign.account_add.marketer mobile.sw - added: 201; account 7000000000000000009 (POVU TikTok demo advertiser) listed by GET /ads/accounts
+  PASS    ads.tiktok.campaign.account_controls_and_activation.admin mobile.sw - status "Vidhibiti vimehifadhiwa."
+  PASS    ads.tiktok.campaign.create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."
+  PASS    ads.tiktok.campaign.live_never_reached.marketer mobile.sw - badge text: M525scgumsw POVU tiktok
+SIMULATED
+DRAFT
+TikTok · REACH · 50 USD/siku · bajeti v1
+  PASS    ads.tiktok.campaign.validate.marketer mobile.sw - Imethibitishwa.
+  PASS    ads.tiktok.campaign.request_submit_approval.marketer mobile.sw 
+  PASS    ads.tiktok.campaign.self_approval_refused.marketer mobile.sw - the requester's Approve button is disabled with a reason
+  PASS    ads.tiktok.campaign.approve_by_second_person.restricted mobile.sw - restricted user cannot approve
+  PASS    ads.tiktok.campaign.create_paused_draft.restricted mobile.sw - status "", campaigns created: 0
+  PASS    ads.tiktok.campaign.approve_by_second_person.approver mobile.sw 
+  PASS    ads.tiktok.campaign.submit_mutation.marketer mobile.sw 
+  PASS    ads.tiktok.campaign.ledger_visible.marketer mobile.sw - ledger rows show SIMULATED mode only
+  PASS    ads.tiktok.campaign.request_resume_approval.marketer mobile.sw - resume approval requested and approved by the second person
+  PASS    ads.tiktok.campaign.resume.marketer mobile.sw - Kuendelea kumetumwa.
+  PASS    ads.tiktok.campaign.pause.marketer mobile.sw - Imesimamishwa.
+  PASS    ads.tiktok.campaign.edit_budget_new_version.marketer mobile.sw - Toleo jipya la bajeti limehifadhiwa; linahitaji idhini. | M525scgumsw POVU tiktok – Ad group (povu-d43cc6ea27) kitambulisho 7000001133 ENABL
+  PASS    ads.tiktok.campaign.reconcile.marketer mobile.sw - Imelinganishwa kwa kusoma tena.
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.sw - after the injected fault:  without a resume request. Endelea Reconcile first. Sitisha Only a running campaign can be paused. Omba idhini ya 
+  PASS    ads.tiktok.campaign.failure_injection_then_retry.marketer mobile.sw - fault shown: true ("TikTok: System error (code 50000)"); retry created the nodes: true
+  PASS    ads.tiktok.campaign.reporting_sync_shown.marketer mobile.sw - status "Imesawazisha siku 7 zilizopita."; performance section has rows; 1 tiktok campaign(s) from the sync, each shown as a TikTok row
+exit 0

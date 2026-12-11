@@ -84,7 +84,7 @@ export function TranscriptReview({ callId, hasConsentedRecording }: { callId: st
           <div className="flex gap-2">
             <button className={btn} disabled={busy || job.status !== "DONE" || job.review_status === "REVIEWED"} title={job.status !== "DONE" ? tx("Only a finished transcript can be approved.") : undefined}
               onClick={() => act(() => apiClient.post(`${BASE}/${job.id}/approve`), tx("Approved: coaching can now use this transcript."))}>{tx("Approve for coaching")}</button>
-            {job.status === "FAILED" && <button className={btn} disabled={busy} onClick={() => act(() => apiClient.post(`${BASE}/${job.id}/retry`), "Retried.")}>{tx("Retry")}</button>}
+            {job.status === "FAILED" && <button className={btn} disabled={busy} onClick={() => act(() => apiClient.post(`${BASE}/${job.id}/retry`), tx("Retried."))}>{tx("Retry")}</button>}
             <button className="rounded border border-red-300 text-red-700 px-2 py-1 text-xs disabled:opacity-40" disabled={busy || job.status === "WITHDRAWN"}
               onClick={() => { if (confirm(tx("Withdraw this transcript? The text, edits and coaching notes quoted from it are deleted."))) act(() => apiClient.post(`${BASE}/${job.id}/withdraw`), tx("Transcript withdrawn.")); }}>{tx("Withdraw")}</button>
           </div>

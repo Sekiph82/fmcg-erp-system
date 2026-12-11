@@ -55,7 +55,8 @@ def ensure_sim() -> None:
         return
     backend = Path(__file__).resolve().parents[1]
     code = f"import uvicorn; from tests.provider_sim.esign_app import create_esign_app; uvicorn.run(create_esign_app(), host='127.0.0.1', port={SIM_PORT}, log_level='warning')"
-    flags = (subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt" else 0
+    # CREATE_NO_WINDOW, not DETACHED_PROCESS: a venv python.exe re-launches the base interpreter, which would open a visible console
+    flags = (subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt" else 0
     subprocess.Popen([sys.executable, "-c", code], cwd=str(backend), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                      creationflags=flags, close_fds=True, start_new_session=os.name != "nt")
     for _ in range(60):

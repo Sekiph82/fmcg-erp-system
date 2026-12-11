@@ -159,13 +159,13 @@ function SyncCard({ s, cap, busy, run }: { s: Sync; cap?: Cap; busy: boolean; ru
         {!lookalike && <button className={btn} disabled={busy || gone} onClick={async () => { try { setPv((await apiClient.get(`${u}/preview`)).data); } catch (e) { setPv(null); alert(err(e)); } }}>{tx("Preview")}</button>}
         <button className={btn} disabled={busy || gone || s.approval_status === "PENDING"} onClick={() => run(() => apiClient.post(`${u}/approvals`), tx("Approval requested."))}>{tx("Request approval")}</button>
         <button className={btn} disabled={busy || s.approval_status !== "PENDING" || !s.can_approve} title={s.approval_status !== "PENDING" ? tx("Nothing waiting for approval.") : s.can_approve ? "" : tx("Needs marketing.approve and must not be the requester or author.")}
-          onClick={() => run(() => apiClient.post(`${u}/decide`, { ok: true }), "Approved.")}>{tx("Approve")}</button>
-        <button className={btn} disabled={busy || s.approval_status !== "PENDING" || !s.can_approve} onClick={() => run(() => apiClient.post(`${u}/decide`, { ok: false }), "Rejected.")}>{tx("Reject")}</button>
+          onClick={() => run(() => apiClient.post(`${u}/decide`, { ok: true }), tx("Approved."))}>{tx("Approve")}</button>
+        <button className={btn} disabled={busy || s.approval_status !== "PENDING" || !s.can_approve} onClick={() => run(() => apiClient.post(`${u}/decide`, { ok: false }), tx("Rejected."))}>{tx("Reject")}</button>
         <button className={btn} disabled={busy || s.approval_status !== "APPROVED"} title={s.approval_status === "APPROVED" ? "" : tx("Needs an approved request.")}
           onClick={() => run(() => apiClient.post(`${u}/sync`), tx("Synced; read the platform status next."))}>{tx("Sync")}</button>
         <button className={btn} disabled={busy || !s.external_id || gone} onClick={() => run(() => apiClient.post(`${u}/poll`), tx("Status read from the platform."))}>{tx("Poll status")}</button>
         <button className={btn} disabled={busy || !["UNKNOWN", "FAILED"].includes(s.status)} title={tx("Re-sends pending member changes (idempotent) and reads the status.")}
-          onClick={() => run(() => apiClient.post(`${u}/reconcile`), "Reconciled.")}>{tx("Reconcile")}</button>
+          onClick={() => run(() => apiClient.post(`${u}/reconcile`), tx("Reconciled."))}>{tx("Reconcile")}</button>
         <button className={btn} disabled={busy || gone} onClick={() => { if (confirm(tx("Delete this audience on the platform? Members are removed from it."))) run(() => apiClient.delete(u), tx("Audience deleted.")); }}>{tx("Delete")}</button>
         {!lookalike && <>
           {s.provider === "meta" && <input aria-label={tx("Lookalike ratio")} className={`${input} w-16`} type="number" min="0.01" max="0.2" step="0.01" value={ratio} onChange={(e) => setRatio(e.target.value)} />}

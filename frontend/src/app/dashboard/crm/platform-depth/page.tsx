@@ -44,7 +44,7 @@ export default function CrmPlatformDepthPage() {
         {formId && <div className="flex flex-wrap gap-3 text-xs">{SKIPPABLE.map((k) => (
           <label key={k} className="flex items-center gap-1"><input type="checkbox" checked={skip.includes(k)}
             onChange={(e) => setSkip(e.target.checked ? [...skip, k] : skip.filter((x) => x !== k))} />{tx("skip")} {k} {tx("if known")}</label>))}
-          <button className="border rounded px-2" onClick={() => run(apiClient.put(`/api/v1/platform-depth/lead-forms/${formId}/skip-if-known`, { fields: skip }), "Saved.")}>{tx("Save")}</button></div>}
+          <button className="border rounded px-2" onClick={() => run(apiClient.put(`/api/v1/platform-depth/lead-forms/${formId}/skip-if-known`, { fields: skip }), tx("Saved."))}>{tx("Save")}</button></div>}
       </section>
 
       <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold">{tx("Smart contact properties")}</h3>
@@ -55,7 +55,7 @@ export default function CrmPlatformDepthPage() {
       <section className="border rounded p-3 bg-white space-y-2"><h3 className="font-semibold">{tx("Slack")}</h3>
         {routes && <p className="text-xs text-gray-500">{tx("Approve / Reject buttons:")} {routes.signing_secret_configured ? tx("signing secret configured") : tx("NOT CONFIGURED (no SLACK_SIGNING_SECRET)")}.</p>}
         {routes && <table className="text-xs w-full"><tbody>{routes.routes.map((r) => <tr key={r.id} className="border-t"><td className="p-1">{r.event_type}</td><td>{r.channel_label}</td><td>{r.webhook}</td><td>{r.active ? tx("on") : tx("off")}</td>
-          <td><button className="underline text-red-600" onClick={() => run(apiClient.delete(`/api/v1/platform-depth/slack/routes/${r.event_type}`).then(loadRoutes), "Removed.")}>{tx("Remove")}</button></td></tr>)}</tbody></table>}
+          <td><button className="underline text-red-600" onClick={() => run(apiClient.delete(`/api/v1/platform-depth/slack/routes/${r.event_type}`).then(loadRoutes), tx("Removed."))}>{tx("Remove")}</button></td></tr>)}</tbody></table>}
         {routes && <form className="flex flex-wrap gap-2 text-xs" onSubmit={(e) => { e.preventDefault(); run(apiClient.put("/api/v1/platform-depth/slack/routes", route).then(loadRoutes), tx("Route saved.")); }}>
           <select aria-label={tx("Event")} className="border rounded px-1" value={route.event_type} onChange={(e) => setRoute({ ...route, event_type: e.target.value })}>{EVENTS.map((x) => <option key={x} value={x}>{enumLabel(x)}</option>)}</select>
           <input aria-label={tx("Channel")} className="border rounded px-1 w-28" required placeholder="#approvals" value={route.channel_label} onChange={(e) => setRoute({ ...route, channel_label: e.target.value })} />
@@ -63,8 +63,8 @@ export default function CrmPlatformDepthPage() {
           <button className="border rounded px-2">{tx("Save route")}</button></form>}
         <div className="flex flex-wrap gap-2 text-xs items-center"><span>{tx("My Slack user:")} {mine ?? tx("not linked")}</span>
           <input aria-label={tx("Slack user id")} className="border rounded px-1 w-32" placeholder="U0123ABC" value={link} onChange={(e) => setLink(e.target.value.trim())} />
-          <button className="border rounded px-2" onClick={() => run(apiClient.put("/api/v1/platform-depth/slack/link", { slack_user_id: link }).then(() => setMine(link)), "Linked.")}>{tx("Link")}</button>
-          {mine && <button className="underline" onClick={() => run(apiClient.delete("/api/v1/platform-depth/slack/link").then(() => setMine(null)), "Unlinked.")}>{tx("Unlink")}</button>}</div>
+          <button className="border rounded px-2" onClick={() => run(apiClient.put("/api/v1/platform-depth/slack/link", { slack_user_id: link }).then(() => setMine(link)), tx("Linked."))}>{tx("Link")}</button>
+          {mine && <button className="underline" onClick={() => run(apiClient.delete("/api/v1/platform-depth/slack/link").then(() => setMine(null)), tx("Unlinked."))}>{tx("Unlink")}</button>}</div>
       </section>
     </div>
   );

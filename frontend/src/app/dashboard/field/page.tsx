@@ -9,7 +9,7 @@ import {
 import { tx, lx } from "@/lib/i18n/core";
 
 type Tab = "route" | "collect" | "trips" | "audits";
-const OUTCOMES: [string, string][] = lx(() => [["NO_ORDER", tx("Visited, no order")], ["ORDERED", "Ordered"], ["CUSTOMER_CLOSED", tx("Shop closed")], ["CREDIT_HOLD", tx("Credit hold")], ["NOT_FOUND", tx("Could not find shop")]]);
+const OUTCOMES: [string, string][] = lx(() => [["NO_ORDER", tx("Visited, no order")], ["ORDERED", tx("Ordered")], ["CUSTOMER_CLOSED", tx("Shop closed")], ["CREDIT_HOLD", tx("Credit hold")], ["NOT_FOUND", tx("Could not find shop")]]);
 const box = "bg-white rounded-xl border p-3";
 const btn = "px-3 py-2 rounded-lg text-sm font-medium disabled:opacity-50";
 const input = "border rounded-lg px-2 py-2 text-sm w-full";
@@ -248,7 +248,7 @@ function CollectForm({ stop, say, fail, reload }: Say & { stop: Pick<Stop, "cust
   async function stk() {
     if (!form.invoice_id) return;
     setBusy(true);
-    try { await fpost(`/field/invoices/${form.invoice_id}/stk`, { phone: form.mpesa_phone, amount: form.amount }); say(true, "M-Pesa request sent to the customer's phone."); }
+    try { await fpost(`/field/invoices/${form.invoice_id}/stk`, { phone: form.mpesa_phone, amount: form.amount }); say(true, tx("M-Pesa request sent to the customer's phone.")); }
     catch (e) { fail(e); } finally { setBusy(false); }
   }
   return (

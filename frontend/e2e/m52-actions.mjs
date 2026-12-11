@@ -1330,15 +1330,15 @@ const APPROVED_RECIPE = [...RECIPE, ["apiKeep", "ma", "POST /api/v1/materials", 
 flow("VO-RI", "mfg", "Draft recipe item removed on the recipe page after the browser confirmation", [
   ["goto", "/dashboard/recipes/{k:rec}"], ["clickRow", "{u}", "Remove", { expect: "DELETE /api/v1/recipes/[^/]+/items/" }],
   ["api", "GET", "/api/v1/recipes/{k:rec}", { absent: "{k:item}" }],
-], { personas: ["owner"], setup: APPROVED_RECIPE });
+], { personas: ["owner", "admin"], setup: APPROVED_RECIPE });
 flow("VO-RO", "mfg", "Approved recipe marked obsolete after the browser confirmation", [
   ["goto", "/dashboard/recipes/{k:rec}"], ["act", "Mark Obsolete", { expect: "POST /api/v1/recipes/[^/]+/obsolete" }],
   ["api", "GET", "/api/v1/recipes/{k:rec}", { contains: "\"status\":\"OBSOLETE\"" }],
-], { personas: ["owner", "coo", "production_manager"], setup: [...APPROVED_RECIPE, ["api", "POST", "/api/v1/recipes/{k:rec}/approve"]] });
+], { personas: ["owner", "coo", "production_manager", "admin"], setup: [...APPROVED_RECIPE, ["api", "POST", "/api/v1/recipes/{k:rec}/approve"]] });
 flow("VO-BA", "mfg", "BOM archived after the browser confirmation", [
   ["goto", "/dashboard/bom/{k:bom}"], ["act", "Archive", { expect: "POST /api/v1/bom/[^/]+/archive" }],
   ["api", "GET", "/api/v1/bom/{k:bom}", { contains: "ARCHIVED" }],
-], { personas: ["owner", "coo"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM to archive" }]] });
+], { personas: ["owner", "coo", "admin"], setup: [["apiKeep", "bom", "POST /api/v1/bom", { bom_name: "M52 {u} POVU BOM to archive" }]] });
 flow("VO-BAI", "mfg", "BOM AI review run from the BOM page; its recommendations are listed", [
   ["goto", "/dashboard/bom/{k:bom}"], ["act", "Run AI", { expect: "POST /api/v1/bom/[^/]+/run-ai" }],
   ["api", "GET", "/api/v1/bom/{k:bom}/ai-recommendations", { status: 200 }],

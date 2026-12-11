@@ -125,7 +125,7 @@ export default function MediaStudioPage() {
         {i.document_id && <div>{tx("Asset library document")} {i.document_id}</div>}
         {i.status === "GENERATED" && <div className="space-x-2 pt-1">
           <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/images/${i.id}/review`, { approve: true }), tx("Approved: usable in e-mail, social, CMS and ads."))}>{tx("Approve")}</button>
-          <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/images/${i.id}/review`, { approve: false }), "Discarded.")}>{tx("Discard")}</button></div>}
+          <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/images/${i.id}/review`, { approve: false }), tx("Discarded."))}>{tx("Discard")}</button></div>}
       </li>)}</ul>
     </section>
 
@@ -150,7 +150,7 @@ export default function MediaStudioPage() {
         {j.result?.timing != null && <div className="text-gray-500">{String(j.result.cues)} {tx("cues ·")} {String(j.result.timing)}</div>}
         <span className="space-x-2 ml-2">
           {j.has_captions && [tx("vtt"), tx("srt")].map((f) => <button key={f} className="underline" onClick={() => void save(j.id, f)}>{f.toUpperCase()}</button>)}
-          {(j.status === "QUEUED" || j.status === "RUNNING") && <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/jobs/${j.id}/cancel`), "Cancelled.")}>{tx("Cancel")}</button>}</span>
+          {(j.status === "QUEUED" || j.status === "RUNNING") && <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/jobs/${j.id}/cancel`), tx("Cancelled."))}>{tx("Cancel")}</button>}</span>
       </li>)}</ul>
     </section>
 
@@ -165,9 +165,9 @@ export default function MediaStudioPage() {
         <span className={`px-1 rounded ${badge(o.status)}`}>{o.status}</span> <b>{o.file_name}</b> · {mb(o.size)} {tx("· scan")} {o.scan_status} · {o.approval} · {o.backend}
         <span className="space-x-2 ml-2">
           <button className="border rounded px-2 disabled:opacity-40" disabled={o.status !== "READY"} title={o.status !== "READY" ? tx("Only clean, ready files can be played") : ""} onClick={() => void play(o)}>{tx("Play")}</button>
-          {o.approval === "DRAFT" && o.status === "READY" && <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/storage/objects/${o.id}/approve`), "Approved.")}>{tx("Approve")}</button>}
+          {o.approval === "DRAFT" && o.status === "READY" && <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/storage/objects/${o.id}/approve`), tx("Approved."))}>{tx("Approve")}</button>}
           <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/storage/objects/${o.id}/revoke`), tx("All issued links revoked."))}>{tx("Revoke links")}</button>
-          <button className="border rounded px-2" onClick={() => { if (confirm(tx("Delete {file_name}? This removes the stored file.", { file_name: o.file_name }))) void act(apiClient.delete(`${B}/storage/objects/${o.id}`), "Deleted."); }}>{tx("Delete")}</button></span>
+          <button className="border rounded px-2" onClick={() => { if (confirm(tx("Delete {file_name}? This removes the stored file.", { file_name: o.file_name }))) void act(apiClient.delete(`${B}/storage/objects/${o.id}`), tx("Deleted.")); }}>{tx("Delete")}</button></span>
       </li>)}</ul>
       <div className="space-x-2 pt-1">
         <button className="border rounded px-2" onClick={() => void act(apiClient.post(`${B}/storage/backups`), tx("Backup finished."))}>{tx("Back up now")}</button>

@@ -60,8 +60,8 @@ export default function CRMRoutingPage() {
         {approvals.length === 0 && <p className="text-gray-500">{tx("Nothing waiting.")}</p>}
         {approvals.map((a) => (
           <div key={a.id} className="border-b py-1 flex flex-wrap gap-2 items-center">{tx("Deal")} {a.record_id.slice(0, 8)} {tx("→ stage")} {a.stage_id.slice(0, 8)} · {new Date(a.requested_at).toLocaleString()}
-            <button className="text-green-700 underline" onClick={() => act(() => apiClient.post(`/api/v1/crm-routing/approvals/${a.id}/decision`, { approve: true }), "Approved.")}>{tx("Approve")}</button>
-            <button className="underline" onClick={() => { const reason = prompt(tx("Reason?")) ?? ""; act(() => apiClient.post(`/api/v1/crm-routing/approvals/${a.id}/decision`, { approve: false, reason }), "Rejected."); }}>{tx("Reject")}</button>
+            <button className="text-green-700 underline" onClick={() => act(() => apiClient.post(`/api/v1/crm-routing/approvals/${a.id}/decision`, { approve: true }), tx("Approved."))}>{tx("Approve")}</button>
+            <button className="underline" onClick={() => { const reason = prompt(tx("Reason?")) ?? ""; act(() => apiClient.post(`/api/v1/crm-routing/approvals/${a.id}/decision`, { approve: false, reason }), tx("Rejected.")); }}>{tx("Reject")}</button>
           </div>))}
         <form className="space-y-1 pt-2 border-t" onSubmit={(e) => { e.preventDefault();
           act(() => apiClient.post("/api/v1/crm-routing/approval-rules", { name: ap.name, stage_id: ap.stage_id, min_expected_revenue: ap.min_expected_revenue ? +ap.min_expected_revenue : null }), tx("Approval rule added.")); }}>

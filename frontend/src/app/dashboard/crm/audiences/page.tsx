@@ -87,12 +87,12 @@ export default function AudiencesPage() {
             <tr key={a.id} className="border-t"><td className="p-2">{a.name}</td><td>{a.member_count}</td><td>{a.blocked_count}</td>
               <td>{a.computed_at ? new Date(a.computed_at).toLocaleString() : "—"}</td>
               <td className="space-x-2 whitespace-nowrap pr-2 text-right">
-                <button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/audiences/${a.id}/recompute`), "Recomputed.")}>{tx("Recompute")}</button>
+                <button className="underline" onClick={() => run(() => apiClient.post(`/api/v1/audiences/${a.id}/recompute`), tx("Recomputed."))}>{tx("Recompute")}</button>
                 <button className="underline" onClick={() => run(async () => setSim((await apiClient.get(`/api/v1/audiences/${a.id}/similar`)).data))}>{tx("Similar customers")}</button>
                 <button className="underline" onClick={() => run(() => download(a))}>{tx("Hashed export")}</button>
                 <button className="underline" onClick={() => run(() => push(`/api/v1/audiences/${a.id}/upload/meta`))}>{tx("Upload to Meta")}</button>
                 <button className="underline" onClick={() => run(() => push(`/api/v1/audiences/${a.id}/upload/google`))}>{tx("Upload to Google")}</button>
-                <button className="underline text-red-600" onClick={() => { if (confirm(tx("Delete audience {name}?", { name: a.name }))) run(() => apiClient.delete(`/api/v1/audiences/${a.id}`), "Deleted."); }}>{tx("Delete")}</button>
+                <button className="underline text-red-600" onClick={() => { if (confirm(tx("Delete audience {name}?", { name: a.name }))) run(() => apiClient.delete(`/api/v1/audiences/${a.id}`), tx("Deleted.")); }}>{tx("Delete")}</button>
               </td></tr>))}</tbody>
         </table>
       <div className="flex gap-2 text-xs"><span className="text-gray-500">{tx("Offline conversions (won deals, paid invoices; consented e-mails only, hashed):")}</span>

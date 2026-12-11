@@ -1,0 +1,79 @@
+== ads formats tiktok desktop.en
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.en - Asset v1157 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.en - Asset i1161 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer desktop.en - Asset 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer desktop.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer desktop.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver desktop.en - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 2:07:04 AM."; expected 20 s
+== ads formats tiktok desktop.tr
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.tr - Varlık v1208 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.tr - Varlık i1212 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer desktop.tr - Varlık 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer desktop.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer desktop.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verifie
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver desktop.tr - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.tr - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.tr - shown: "The platform is rate limiting this account. Wait 20 s and try again after 2:09:14 AM."; expected 20 s
+== ads formats tiktok desktop.sw
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer desktop.sw - Mali v1259 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer desktop.sw - Mali i1263 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer desktop.sw - Mali 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer desktop.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer desktop.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver desktop.sw - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer desktop.sw - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer desktop.sw - review text: "Mtoa huduma alikataa tangazo hili: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer desktop.sw - shown: "The platform is rate limiting this account. Wait 20 s and try again after 2:11:26 AM."; expected 20 s
+== ads formats tiktok mobile.en
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.en - Asset v1310 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.en - Asset i1314 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer mobile.en - Asset 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.en - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.en - status "Campaign draft created (paused, not sent)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.en - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.en - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.en - review text: "Provider rejected this ad: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.en - shown: "The platform is rate limiting this account. Wait 20 s and try again after 2:13:32 AM."; expected 20 s
+== ads formats tiktok mobile.tr
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.tr - Varlık v1361 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.tr - Varlık i1365 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer mobile.tr - Varlık 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.tr - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.tr - status "Kampanya taslağı oluşturuldu (duraklatıldı, gönderilmedi)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verifie
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.tr - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.tr - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.tr - review text: "Sağlayıcı bu reklamı reddetti: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.tr - shown: "The platform is rate limiting this account. Wait 20 s and try again after 2:15:44 AM."; expected 20 s
+== ads formats tiktok mobile.sw
+  PASS    ads.tiktok.campaign.asset_tiktok_video_upload_poll_ready.marketer mobile.sw - Mali v1412 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_image_upload_poll_ready.marketer mobile.sw - Mali i1416 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.asset_tiktok_spark_auth_upload_poll_ready.marketer mobile.sw - Mali 7311000000000000001 · READYUse in this campaign
+  PASS    ads.tiktok.campaign.format_carousel_ads_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_carousel_ads_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=carousel_ads; image_ids, music_id verified
+  PASS    ads.tiktok.campaign.format_carousel_ads_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the carousel_ads object: CAROUSEL_ADS image_ids + music_id
+  PASS    ads.tiktok.campaign.format_spark_ads_cap_refused.marketer mobile.sw - status "Daily budget above the guardrail (50.0 in account currency). Raise ADS_MAX_DAILY_BUDGET only with owner approval.", campaigns create
+  PASS    ads.tiktok.campaign.format_spark_ads_create_paused_draft.marketer mobile.sw - status "Rasimu ya kampeni imeundwa (imesitishwa, haijatumwa)."; stored draft spec.format=spark_ads; tiktok_item_id, identity_id verified
+  PASS    ads.tiktok.campaign.format_spark_ads_two_person_approval_submit.approver mobile.sw - approved by a second person, created paused on the simulator; provider received the spark_ads object: AUTH_CODE spark post
+  PASS    ads.tiktok.campaign.review_pending_then_final.marketer mobile.sw - the card shows the review as pending after submit
+  PASS    ads.tiktok.campaign.review_rejection_reason_shown.marketer mobile.sw - review text: "Mtoa huduma alikataa tangazo hili: Ad text contains a prohibited claim"
+  PASS    ads.tiktok.campaign.rate_limit_retry_time_shown.marketer mobile.sw - shown: "The platform is rate limiting this account. Wait 20 s and try again after 2:17:57 AM."; expected 20 s
+exit 0

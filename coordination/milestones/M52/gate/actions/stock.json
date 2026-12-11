@@ -1,6 +1,6 @@
 {
  "category": "4.14 Stock / warehouse",
- "updated": "2026-12-10T10:56:59.905Z",
+ "updated": "2026-12-10T14:15:14.295Z",
  "cells": {
   "VO-PD@coo|desktop.en": {
    "status": "PASS",
@@ -484,6 +484,101 @@
    },
    "notes": []
   },
+  "VO-IR@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "ms": 3456,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-mhd2mz7",
+    "8. click \"Receive Stock\"",
+    "9. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-RC-mhd2mz7\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IR_owner/desktop-en-before.jpg",
+    "after": "shots/VO-IR_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-II@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "ms": 3633,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 650c93a5-d6b5-41bf-96ae-77e8ba912f81",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-mhfrzqg",
+    "11. click \"Issue Stock\"",
+    "12. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-IS-mhfrzqg\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-II_owner/desktop-en-before.jpg",
+    "after": "shots/VO-II_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IT@owner|desktop.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "ms": 3721,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1efcbd2a-3013-4216-a714-2cbd21603f0d",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 6b07081d-443b-4554-91a6-c61166799dde",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-mhim6la — M52 mhim6la POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-mhim6la",
+    "13. click \"Transfer Stock\"",
+    "14. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-TR-mhim6la\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/transfer"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IT_owner/desktop-en-before.jpg",
+    "after": "shots/VO-IT_owner/desktop-en-after.jpg"
+   },
+   "notes": []
+  },
   "WH-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
@@ -639,6 +734,101 @@
    "shots": {
     "before": "shots/VO-MA_owner/desktop-sw-before.jpg",
     "after": "shots/VO-MA_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IR@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "ms": 3296,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-mica47k",
+    "8. click \"Receive Stock\"",
+    "9. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-RC-mica47k\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IR_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-IR_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-II@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "ms": 4316,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id bd58b92b-f6d4-4d19-a8c9-47e750cc403f",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-mieuwtn",
+    "11. click \"Issue Stock\"",
+    "12. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-IS-mieuwtn\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-II_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-II_owner/desktop-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IT@owner|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "ms": 3720,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 1ef8901f-0a3d-4839-9460-43af6e1bc4d2",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id bccfdfbc-2e23-4fb3-97d4-b6648fa7bbbe",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-mii8418 — M52 mii8418 POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-mii8418",
+    "13. click \"Transfer Stock\"",
+    "14. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-TR-mii8418\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/transfer"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IT_owner/desktop-sw-before.jpg",
+    "after": "shots/VO-IT_owner/desktop-sw-after.jpg"
    },
    "notes": []
   },
@@ -800,6 +990,101 @@
    },
    "notes": []
   },
+  "VO-IR@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "ms": 3992,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-mjbpmvm",
+    "8. click \"Receive Stock\"",
+    "9. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-RC-mjbpmvm\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IR_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-IR_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-II@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "ms": 3750,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id d280bc3f-8ba5-4d6f-97ac-b9cc370da0a7",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-mjetv89",
+    "11. click \"Issue Stock\"",
+    "12. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-IS-mjetv89\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-II_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-II_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IT@owner|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "ms": 3941,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 4d35c7e4-99ba-4018-80b3-2bb4fe449774",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id a37461d5-0ac0-46b1-b01d-91c09f010406",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-mjhr9pd — M52 mjhr9pd POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-mjhr9pd",
+    "13. click \"Transfer Stock\"",
+    "14. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-TR-mjhr9pd\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/transfer"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IT_owner/desktop-tr-before.jpg",
+    "after": "shots/VO-IT_owner/desktop-tr-after.jpg"
+   },
+   "notes": []
+  },
   "WH-1|mobile.en": {
    "status": "PASS",
    "reason": "",
@@ -955,6 +1240,101 @@
    "shots": {
     "before": "shots/VO-MA_owner/mobile-en-before.jpg",
     "after": "shots/VO-MA_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IR@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "ms": 3693,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-mkakc5x",
+    "8. click \"Receive Stock\"",
+    "9. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-RC-mkakc5x\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IR_owner/mobile-en-before.jpg",
+    "after": "shots/VO-IR_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-II@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "ms": 3557,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 9289b08b-391b-4d88-b00d-8b2e91e059b2",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-mkdgt1m",
+    "11. click \"Issue Stock\"",
+    "12. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-IS-mkdgt1m\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-II_owner/mobile-en-before.jpg",
+    "after": "shots/VO-II_owner/mobile-en-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IT@owner|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "ms": 3584,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id d2a4820c-9d66-45f2-9ea1-18aaf38f5311",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id df166b71-4d1e-4bca-8494-b079d06175ed",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-mkg8ysh — M52 mkg8ysh POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-mkg8ysh",
+    "13. click \"Transfer Stock\"",
+    "14. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-TR-mkg8ysh\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/transfer"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IT_owner/mobile-en-before.jpg",
+    "after": "shots/VO-IT_owner/mobile-en-after.jpg"
    },
    "notes": []
   },
@@ -1116,6 +1496,101 @@
    },
    "notes": []
   },
+  "VO-IR@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "ms": 3283,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-ml8u5mz",
+    "8. click \"Receive Stock\"",
+    "9. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-RC-ml8u5mz\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IR_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-IR_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-II@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "ms": 3639,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id aa04d7d4-2d2b-4aa6-9366-d44b320bff70",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-mlbep7q",
+    "11. click \"Issue Stock\"",
+    "12. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-IS-mlbep7q\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-II_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-II_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IT@owner|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "ms": 3699,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 2d56ffcb-03f2-43cc-bfd1-3c734433dc22",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 6ecddcf5-9a18-4359-a3f3-f170c16e7922",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-mle9247 — M52 mle9247 POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-mle9247",
+    "13. click \"Transfer Stock\"",
+    "14. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-TR-mle9247\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/transfer"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IT_owner/mobile-sw-before.jpg",
+    "after": "shots/VO-IT_owner/mobile-sw-after.jpg"
+   },
+   "notes": []
+  },
   "WH-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
@@ -1271,6 +1746,101 @@
    "shots": {
     "before": "shots/VO-MA_owner/mobile-tr-before.jpg",
     "after": "shots/VO-MA_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IR@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock received through the Stock Entry form; the movement is in the ledger",
+   "ms": 3214,
+   "click_log": [
+    "1. open /dashboard/inventory",
+    "2. click \"Stock Entry (IN)\"",
+    "3. type \"M52-DS-750\" in \"Product\"",
+    "4. pick the first suggestion",
+    "5. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "6. fill \"Quantity *\" = 3",
+    "7. fill \"Reference # *\" = M52-RC-mm79nua",
+    "8. click \"Receive Stock\"",
+    "9. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-RC-mm79nua\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/entry"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IR_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-IR_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-II@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock issued through the Stock Issue form; the movement is in the ledger",
+   "ms": 3668,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id 0d60d379-2b90-4fe9-9185-f0f73f08ab0f",
+    "4. open /dashboard/inventory",
+    "5. click \"Stock Issue (OUT)\"",
+    "6. type \"M52-DS-750\" in \"Product\"",
+    "7. pick the first suggestion",
+    "8. select \"Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "9. fill \"Quantity *\" = 1",
+    "10. fill \"Reference # *\" = M52-IS-mm9s8xq",
+    "11. click \"Issue Stock\"",
+    "12. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-IS-mm9s8xq\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/issue"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-II_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-II_owner/mobile-tr-after.jpg"
+   },
+   "notes": []
+  },
+  "VO-IT@owner|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Stock transferred between two warehouses through the Transfer form; the movement is in the ledger",
+   "ms": 3729,
+   "click_log": [
+    "setup (m52_owner): 1. found prod \"M52-DS-750\" in GET /api/v1/products?limit=200",
+    "setup (m52_owner): 2. found wh \"M52-WH-1\" in GET /api/v1/warehouses?limit=200",
+    "setup (m52_owner): 3. API POST /api/v1/inventory/stock/entry -> id e012acbf-d5ca-496f-8a9b-d3180ed069d7",
+    "setup (m52_owner): 4. API POST /api/v1/warehouses/ -> id 0fc11d19-05ee-4b88-ba66-3404c759df37",
+    "5. open /dashboard/inventory",
+    "6. click \"testid inventory-tab-transfer\" (opens UI, no write)",
+    "7. type \"M52-DS-750\" in \"Product\"",
+    "8. pick the first suggestion",
+    "9. select \"From Warehouse *\" = M52-WH-1 — POVU Demo Main Warehouse",
+    "10. select \"To Warehouse *\" = M52-WT-mmcnj34 — M52 mmcnj34 POVU transfer depot",
+    "11. fill \"Quantity *\" = 1",
+    "12. fill \"Reference # *\" = M52-TR-mmcnj34",
+    "13. click \"Transfer Stock\"",
+    "14. API GET /api/v1/inventory/movements?limit=200 -> 200 contains \"M52-TR-mmcnj34\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/inventory/stock/transfer"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/VO-IT_owner/mobile-tr-before.jpg",
+    "after": "shots/VO-IT_owner/mobile-tr-after.jpg"
    },
    "notes": []
   },

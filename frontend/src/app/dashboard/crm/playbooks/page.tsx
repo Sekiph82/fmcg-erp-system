@@ -48,7 +48,7 @@ export default function CRMPlaybooksPage() {
               <div className="flex flex-wrap gap-2">
                 {p.status === "DRAFT" && <button className="underline" onClick={() => act(() => apiClient.post(`/api/v1/crm-playbooks/${p.id}/lifecycle/submit`), tx("Sent for approval."))}>{tx("Submit")}</button>}
                 {p.status === "PENDING_APPROVAL" && <>
-                  <button className="underline text-green-700" onClick={() => act(() => apiClient.post(`/api/v1/crm-playbooks/${p.id}/lifecycle/approve`), "Published.")}>{tx("Approve")}</button>
+                  <button className="underline text-green-700" onClick={() => act(() => apiClient.post(`/api/v1/crm-playbooks/${p.id}/lifecycle/approve`), tx("Published."))}>{tx("Approve")}</button>
                   <button className="underline" onClick={() => act(() => apiClient.post(`/api/v1/crm-playbooks/${p.id}/lifecycle/reject`), tx("Back to draft."))}>{tx("Reject")}</button></>}
                 {p.status === "PUBLISHED" && <button className="underline" onClick={() => act(() => apiClient.post(`/api/v1/crm-playbooks/${p.id}/lifecycle/new-version`), tx("New draft version created."))}>{tx("New version")}</button>}
                 <button className="underline" onClick={async () => { try { const r = (await apiClient.get(`/api/v1/crm-playbooks/${p.family_id}/report`)).data;
