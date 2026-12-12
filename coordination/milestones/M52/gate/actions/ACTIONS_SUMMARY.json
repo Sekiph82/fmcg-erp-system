@@ -1,6 +1,6 @@
 {
  "mode": "actions",
- "at": "2026-12-10T14:15:14.300Z",
+ "at": "2026-12-12T09:04:41.974Z",
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -328,7 +328,7 @@
     "BLOCKED": 0
    },
    "desktop.sw": {
-    "PASS": 349,
+    "PASS": 359,
     "FAIL": 0,
     "BLOCKED": 0
    },
@@ -338,12 +338,12 @@
     "BLOCKED": 0
    },
    "mobile.tr": {
-    "PASS": 349,
+    "PASS": 475,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.sw": {
-    "PASS": 349,
+    "PASS": 475,
     "FAIL": 0,
     "BLOCKED": 0
    }
