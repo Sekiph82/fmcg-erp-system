@@ -648,7 +648,11 @@ async function openRow(page, rowId, locale) {   // reads only: writes are aborte
   try {
     for (const v of o.select || []) { await page.locator("main select").evaluateAll((els, val) => { const el = els.find((e) => [...e.options].some((x) => x.value === val)); if (el) el.dataset.m52pick = "1"; }, v); await page.locator("main select[data-m52pick]").first().selectOption(v).catch(() => {}); await sleep(900); }
     if (o.pickFirst) { const sel = page.locator(o.pickFirst).first(); await sel.waitFor({ timeout: 15000 }).catch(() => {}); const v = await sel.evaluate((e) => [...e.options].find((x) => x.value && !x.disabled)?.value || "").catch(() => ""); if (v) await sel.selectOption(v).catch(() => {}); await sleep(900); }
-    if (o.rowClick) { const row = page.locator("main tr, main li, main [role=row]").filter({ hasText: o.rowClick[0] }).first(); await row.locator("button, a").filter({ hasText: tr(locale, o.rowClick[1]) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
+    if (o.rowClick) {
+      // a list that shows only its newest rows: find an older record through the page's own search box
+      const box = page.locator('main input[type="search"]').first();
+      if (!(await page.locator("main tr, main li, main [role=row]").filter({ hasText: o.rowClick[0] }).count()) && await box.count()) { await box.fill(o.rowClick[0]); await sleep(1500); }
+      const row = page.locator("main tr, main li, main [role=row]").filter({ hasText: o.rowClick[0] }).first(); await row.locator("button, a").filter({ hasText: tr(locale, o.rowClick[1]) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
     for (const l of o.clicks || []) { await page.locator("main button, main [role=tab], main a").filter({ hasText: tr(locale, l) }).first().click({ timeout: 5000 }).catch(() => {}); await sleep(800); }
     for (const sel of o.check || []) { await page.locator(sel).first().check({ timeout: 5000 }).catch(() => {}); await sleep(300); }
     for (const [lab, val] of o.fills || []) { await page.getByLabel(tr(locale, lab)).first().fill(val, { timeout: 5000 }).catch(() => {}); await sleep(200); }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useDeferredValue, useState } from "react";
 import { CPQPanel } from "@/components/sales/CPQPanel";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -439,9 +439,11 @@ export default function QuotesPage() {
   const [editTarget, setEditTarget] = useState<Quotation | null>(null);
 
   const { data: dash } = useQuery({ queryKey: ["quotes", "dashboard"], queryFn: quoteApi.dashboard });
+  const [search, setSearch] = useState("");
+  const searchTerm = useDeferredValue(search.trim());
   const { data: quotes = [], isLoading } = useQuery({
-    queryKey: ["quotes", statusFilter],
-    queryFn: () => quoteApi.list(statusFilter ? { status: statusFilter } : undefined),
+    queryKey: ["quotes", statusFilter, searchTerm],
+    queryFn: () => quoteApi.list({ status: statusFilter || undefined, search: searchTerm || undefined }),
   });
   const { data: customers = [] } = useQuery({ queryKey: ["customers"], queryFn: () => salesApi.listCustomers() });
   const { data: products = [] } = useQuery({ queryKey: ["products-all"], queryFn: () => productsApi.list() });
@@ -489,6 +491,14 @@ export default function QuotesPage() {
             {s}
           </button>
         ))}
+        <input
+          type="search"
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          placeholder={tx("Search quote no. or customer")}
+          aria-label={tx("Search quotes")}
+          className="ml-auto border rounded-lg px-3 py-1.5 text-base sm:text-sm min-w-[12rem]"
+        />
       </div>
 
       {/* Table */}

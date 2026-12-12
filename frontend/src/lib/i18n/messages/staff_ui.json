@@ -16375,7 +16375,9 @@
   "failed / rejected": "failed / rejected",
   "pending approval": "pending approval",
   "cancelled": "cancelled",
-  "deleted": "deleted"
+  "deleted": "deleted",
+  "Search quote no. or customer": "Search quote no. or customer",
+  "Search quotes": "Search quotes"
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32753,7 +32755,9 @@
   "failed / rejected": "imeshindwa / imekataliwa",
   "pending approval": "inasubiri idhini",
   "cancelled": "imeghairiwa",
-  "deleted": "imefutwa"
+  "deleted": "imefutwa",
+  "Search quote no. or customer": "Tafuta nambari ya nukuu au mteja",
+  "Search quotes": "Tafuta nukuu"
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49131,6 +49135,8 @@
   "failed / rejected": "başarısız / reddedildi",
   "pending approval": "onay bekliyor",
   "cancelled": "iptal edildi",
-  "deleted": "silindi"
+  "deleted": "silindi",
+  "Search quote no. or customer": "Teklif no. veya müşteri ara",
+  "Search quotes": "Teklif ara"
  }
 }

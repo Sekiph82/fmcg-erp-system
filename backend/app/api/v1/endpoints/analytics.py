@@ -1025,7 +1025,7 @@ async def mpesa_analytics(
         ExceptionRow(
             id=str(t.id),
             label=f"KES {_f(t.amount):,.0f} — {t.phone_number}",
-            detail=t.failure_reason or "Unknown reason",
+            detail=t.result_description or "Unknown reason",
             severity="medium",
             href="/dashboard/finance/mpesa",
         )

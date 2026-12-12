@@ -97,9 +97,10 @@ async function req<T>(url: string, opts?: RequestInit): Promise<T> {
 }
 
 export const quoteApi = {
-  list: (params?: { status?: QuoteStatus; customer_id?: string }) => {
+  list: (params?: { status?: QuoteStatus; customer_id?: string; search?: string }) => {
     const q = new URLSearchParams();
     if (params?.status) q.set("status", params.status);
+    if (params?.search) q.set("search", params.search);
     if (params?.customer_id) q.set("customer_id", params.customer_id);
     return req<Quotation[]>(`${BASE}/?${q}`);
   },

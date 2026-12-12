@@ -121,6 +121,7 @@ async def _get_or_404(db: AsyncSession, quote_id: uuid.UUID) -> Quotation:
 async def list_quotes(
     customer_id: Optional[uuid.UUID] = None,
     status: Optional[QuoteStatus] = None,
+    search: Optional[str] = Query(None, max_length=100, description="part of the quote number or customer name"),
     skip: int = 0,
     limit: int = Query(50, le=200),
     db: AsyncSession = Depends(get_db),
@@ -139,6 +140,11 @@ async def list_quotes(
         q = q.where(Quotation.customer_id == customer_id)
     if status:
         q = q.where(Quotation.status == status)
+    if search and search.strip():
+        # the page shows the newest rows only, so an older quote is found by its number or customer
+        like = "%" + search.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        q = q.where(Quotation.quote_no.ilike(like, escape="\\")
+                    | Quotation.customer_id.in_(select(Customer.id).where(Customer.name.ilike(like, escape="\\"))))
     quotes = list((await db.execute(q)).scalars().all())
     quotes = [qt for qt in quotes if can_view_record(current_user, "sales", qt)]
     return [await _build_read(db, qt, current_user) for qt in quotes]
