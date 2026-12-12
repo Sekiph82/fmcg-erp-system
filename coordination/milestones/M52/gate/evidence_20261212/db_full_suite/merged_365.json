@@ -1,0 +1,1476 @@
+{
+ "sha": "",
+ "template": "m62_tmpl",
+ "files": 365,
+ "totals": {
+  "PASS": 365
+ },
+ "by_part": {
+  "part1": 145,
+  "part2": 219,
+  "part3_clamav": 1
+ },
+ "s3_service": "moto_server SigV4-enforcing 127.0.0.1:9011",
+ "per_file": {
+  "test_bom_explosion_nested_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_document_storage_pipeline.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_esign_user_signatures_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m02_refresh_token_rotation.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m02_security_runtime.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m03_master_duplicate_detection.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m03_master_lifecycle.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m03_master_referential_integrity.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m03_master_stewardship.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m03_recipe_version_effective_dates.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m05_s03_t001_reservation_integrity_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m05_s03_t002_transaction_integrity_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m05_s03_t003_stock_concurrency_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m06_s03_t001_three_way_match_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m06_s03_t003_supplier_performance_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m07_s03_t001_order_to_cash_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m08_s03_t001_transition_guards_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m08_s03_t002_production_inventory_atomicity_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m08_s03_t003_qc_finance_closure.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m09_s02_t004_bom_version_effective_governance_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m10_s02_t004_lot_hold_release_transaction_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m13_landed_cost_posting.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m13_period_close_rehearsal.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m17_s02_t003_bank_statement_import_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m17_s02_t004_label_dispatch_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m17_s02_t005_graphql_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m17_s02_t005_mqtt_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m17_s02_t005_shopify_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m19_s02_t002_company_isolation.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m20_auth_transaction_boundary.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m20_postgres_scenario_savepoint.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m20_s01_t001_v03_mps_remediation.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m20_strict_findings.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m20_v03_acceptance.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s01_t002_conversion_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s01_t003_package_components_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s01_t004_profile_versions_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s02_t001_expected_yield_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s02_t002_loss_categories_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s03_t002_multi_output_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s03_t003_substitution_governance_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s05_t002_mps_mrp_integration_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m21_s05_t003_costing_integration_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s02_t001_routing_sequence_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s02_t002_work_order_split_merge_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s02_t003_partial_backorder_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s02_t004_work_order_rework_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s03_t001_subcontract_work_order_link_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s03_t002_work_order_predecessors_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s03_t003_material_release_gate_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s03_t004_mps_schedule_linkage_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s04_t001_lifecycle_state_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m22_s04_t003_cross_module_transaction_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m23_s03_t003_execution_idempotency.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m23_s04_t003_shop_floor_integration_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s01_t001_material_reservation_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s02_t001_material_issue_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s02_t002_actual_consumption_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s02_t003_material_return_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s02_t004_material_scrap_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s03_t001_wip_location_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s03_t002_bulk_transfer_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s03_t003_finished_goods_receipt_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s03_t004_packaging_genealogy_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s04_t001_atomic_posting_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s04_t002_genealogy_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m24_s04_t003_reversal_guards_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s01_t001_shipment_linkage_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s01_t002_shipment_ownership_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s01_t003_customs_milestones_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s01_t004_receipt_closure_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s02_t002_volume_migration_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s02_t003_landed_cost_actuals.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s02_t004_currency_rates.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s03_t001_inventory_valuation.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s03_t002_landed_cost_variance_posting.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m25_s03_t003_landed_cost_reconciliation.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s01_t001_gate_definition_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s02_t001_receiving_gate_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s02_t002_production_gate_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s02_t003_finished_goods_release_gate_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s02_t004_dispatch_gate_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s03_t001_hold_quarantine_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s03_t002_waiver_approval_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s03_t003_ncr_capa_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s03_t004_gate_audit_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m27_s04_t002_cross_module_blocking_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m28_s04_t003_deep_genealogy_perf_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s01_t001_api_client_registry.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s01_t002_credential_lifecycle.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s01_t003_scope_rate_policy.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s01_t004_partner_audit_usage.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s02_t002_event_schema_governance_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s02_t003_event_idempotency_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s02_t004_transactional_outbox_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s03_t003_dead_letter_replay_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s03_t004_webhook_secret_rotation_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m31_s04_t003_failure_replay_idempotency_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s01_t001_sourcing_event.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s01_t002_rfq_bids.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s01_t003_rfq_evaluation_matrix.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s01_t004_rfq_award_approval.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s02_t001_bpa_governance.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s02_t002_bpa_price_breaks.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s02_t003_bpa_release_orders.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s02_t004_contract_consumption.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s03_t003_supplier_governance_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s03_t004_supplier_capa_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s04_t001_invoice_match_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s04_t002_tolerance_exception_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s04_t003_landed_cost_linkage_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s04_t004_purchase_invoice_posting_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s05_t001_sourcing_workflow_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s05_t002_supplier_scorecard_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m34_s05_t003_three_way_finance_workflow_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m35_s06_t003_receive_to_dispatch_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_outbound_consent_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s01_t001_mailbox_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s01_t002_sequences_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s01_t003_inbox_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s01_t004_crm_automation_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s01_t005_meetings_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s02_sales_intelligence_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s02_t001_lead_capture_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s02_t005_bounce_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s02_t005_campaigns_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s03_customer_timeline_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s03_t001_document_links_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s03_t003_quick_notes_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s03_t004_workflow_designer_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s03_t005_live_chat_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s04_t001_copilot_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s04_t002_telephony_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s04_t004_portal_ticket_files_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s04_t005_kb_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s05_t001_attribution_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s05_t002_landing_ab_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s05_t003_integration_console_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s05_t004_conversation_intel_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m36_s05_t005_abm_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m37_s03_t001_web_push_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m37_s04_barcode_material_flow_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m38_clamav_scan_db.py": {
+   "part": "part3_clamav",
+   "status": "PASS"
+  },
+  "test_m38_s01_distributor_portal_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m38_s02_field_app_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m38_s04_ess_self_db.py": {
+   "part": "part1",
+   "status": "PASS"
+  },
+  "test_m38_s05_supplier_portal_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m38_s06_scan_pick_putaway_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m39_cbk_rates_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m39_invoicing_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m39_payroll_gl_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m39_screen_endpoints_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m40_review_fixes_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m40_s01_t001_feedback_loyalty_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m40_s01_t002_technician_jobs_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m40_s01_t004_shelf_check_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m40_s02_t001_approval_inbox_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m40_s02_t001_lookup_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m40_s02_t001_route_guard_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m41_s01_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m42_business_cards_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s00_t004_harness.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t001_t002_oauth_mail_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t003_t004_calendar_sync_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t005_booking_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t006_engagement_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t007_quotas_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t008_t009_voice_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t010_playbooks_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t011_pipelines_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t012_deal_score_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t013_workspace_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t014_routing_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t015_contacts_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t016_teams_views_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m43_s01_t017_coaching_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t002_t005_ads.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t006_t008_social.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t009_web_analytics_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t010_audiences_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t011_deliverability_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t012_governance_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t013_messaging.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m44_s01_t014_residuals.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t001_t003_customer_data.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t004_t006_customer_intel.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t007_service_agent.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t008_t009_agents.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t010_dedupe_merge.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t011_data_sync.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t012_t022_tokens_addin_mcp.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t013_sales_docs.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t014_cpq.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t015_custom_objects.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t016_sso.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t017_sensitive.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t018_config_bundle.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t019_service_desk.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t020_warehouse_export.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t021_payment_links.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t023_impersonation.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m45_s01_t024_carryovers.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m46_s01_content_hub.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m46_s01_t008_carryovers.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t002_integrated_flow.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t003_audit_fixes.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t005_followups.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t005_review_fixes.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t006_carryovers.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t007_content_hub_depth.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t008_automation_data.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t009_sales_depth.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t010_platform_depth.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t011_datasets.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m47_s01_t011_event_tags.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t001_meta_ads.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t002_google_ads.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t003_linkedin_ads.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t004_tiktok_ads.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t005_social_publish_state.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t006_brand_context.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t007_snowflake.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t008_bigquery.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t009_esign_providers.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t010_card_payments.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t013_mobile_admin_permissions.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t014_scan_flows.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t018_t019_transfer_replay_count_ambiguity.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t021_discount_levels.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t022_consent_outbound.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t023_crm_authz_ai.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m48_s01_t024_field_persona.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t001_recurring_meetings.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t002_calendar_webhooks.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t003_shared_mailboxes.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t004_contact_center.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t005_transcription.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t006_ads_lifecycle.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t007_facebook_instagram.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t008_linkedin.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t009_youtube_x_tiktok.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t010_listening_moderation.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t011_audience_lifecycle.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t012_marketing_studio.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m49_s01_t013_review_fixes.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t001_prospecting_agent.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t002_research.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t003_enrichment.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t004_intent_feed.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t005_service_agent.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t006_support_qa.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t007_agent_workflow.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t008_budget_concurrency.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t009_common_data_sync.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t010_parquet_ocr.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t010_saml.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t011_addin.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t012_ai_eval.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m50_s01_t013_review_fixes.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t001_layout_editor.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t003_gsc.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t004_seo_crawler.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t005_aeo.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t006_images.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t007_media.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t009_visitor_verify.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t010_storage.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m51_s01_t011_review_fixes.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_ads_creative_formats.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_ai_token_accounting_per_provider.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_auth_snapshot.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_barcode_resolver_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_campaign_companies.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_chemical_kpi_scope.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_fk_indexes_after_tenancy.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_outbound_smtp_retry.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_re22_flutterwave.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_re22_mpesa_reversal.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_return_lines_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_crm2_custom_fields.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_crm3_merge_history.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_lg3_collection_self_confirm.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_mf2_mrp_shortfall_to_pr.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_mk1_campaign_chain.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_mk2_sms_optout.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_mk2_whatsapp_consent.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_mk4_send_time_suppression.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_sa1_sequence_bounce.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_sa3_routing_unavailable.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_sa5_workflow_crash_resume.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_se4_populated_downgrade.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_sv1_portal_reply_reopens.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_rf_sv5_sla_escalation_once.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t003_closeout_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t003_followups_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t003_job_claims.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t004_dead_letter_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t006_authz_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t013_integrated_regression.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t016_fifo_cogs_returns_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t016_mpesa_so_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t016_review_fixes_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_s01_t017_tenancy_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_sales_summary_set_based.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_session_activity_write_interval.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_social_state_machines.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_substitute_group_create.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m52_user_directory.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m53_connect_deprovision.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m53_connect_phone_otp.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_approver_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_assistant_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_live_delivery_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_notices_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_offers_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_orders_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_push_gateway_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_room_ai.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_supplier_events_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_connect_van_map_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_ops_alerts_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_partner_events_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m54_web_push_delivery_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_crates_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_document_ocr_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_document_templates_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_job_heartbeats_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_pos_cashup_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_pos_completion_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_social_dm_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_textback_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_voice_ai_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m56_voice_campaign_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_allocation_journal.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_artifact_storage.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_artwork_stage_rbac.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_audit_row_seal.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_bom_governance.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_business_events.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_canonical_downtime.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_canonical_links.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_change_feed.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_commands.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_crosswalks.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_formula_release_import.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_fx_single_source.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_g30_carryover.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_identity_bearer.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_layered_stores.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_load_optimizer.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_mpesa_callback_checks.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_mpesa_ledger.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_packaging_qc_evidence.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_packaging_release_import.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_recipe_bom_link.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_review_fixes.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_stock_movement_reversal.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_stock_semantics.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_supplier_price_revisions.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m57_sync_health.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m58_attendance_gate_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_m59_van_day_end_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_r23_social_posts_page_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_r24_order_stock_integrity_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  },
+  "test_waste_recipe_standard_loss_db.py": {
+   "part": "part2",
+   "status": "PASS"
+  }
+ }
+}
