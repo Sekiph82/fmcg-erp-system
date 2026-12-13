@@ -1,8 +1,12 @@
 """Render load_driver JSON results as Markdown: python perf/report.py run.json [run2.json ...] > report.md"""
-import json, sys
+import json, os, sys
 
 for path in sys.argv[1:]:
     d = json.load(open(path))
+    if d.get("kind") == "profile":   # perf/profile_driver.py capacity ramp
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from profile_report import render
+        print(render(d, path.replace(chr(92), "/").rsplit("/", 1)[-1])); continue
     print(f"### {path.replace(chr(92), '/').rsplit('/', 1)[-1]}  ({d['started']}, host {d['host']['logical_cpus']} logical CPUs / {d['host']['ram_gb']} GB, heavy endpoints {'included' if d.get('include_heavy') else 'excluded'})\n")
     print("| phase | users | req | req/s | errors | backend CPU max | backend RSS max MB | host CPU max | host RAM max |\n|---|---|---|---|---|---|---|---|---|")
     for p in d["phases"]:

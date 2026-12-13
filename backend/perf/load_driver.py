@@ -235,4 +235,5 @@ async def main():
     json.dump(results, open(a.out, "w"), indent=1)
 
 
-asyncio.run(main())
+if __name__ == "__main__":   # profile_driver.py imports BUDGETS / pct / _git / _tree_dirty from here
+    asyncio.run(main())

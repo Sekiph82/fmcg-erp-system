@@ -8,6 +8,7 @@ import asyncpg
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dsn", required=True); ap.add_argument("--manifest", required=True)
     ap.add_argument("--writes", type=int, default=0, help="successful POST /crm-contacts count reported by the driver (all phases, incl. warm-up)")
+    ap.add_argument("--field-orders", type=int, default=0, help="field_orders_ok reported by profile_driver.py (DRAFT orders, offline_id 'field:pfk-...')")
     ap.add_argument("--out"); a = ap.parse_args()
     m = json.load(open(a.manifest)); con = await asyncpg.connect(a.dsn); checks = []
 
@@ -17,12 +18,18 @@ async def main():
     # committed, so the tagged count must be >= the successes the driver saw (nothing lost) and the seed rows must be untouched.
     tagged = await con.fetchval("select count(*) from crm_contacts where notes='m52-perf-write'")
     rec("driver writes not lost", tagged >= a.writes, f"driver saw {a.writes} successful writes, DB has {tagged} tagged rows")
+    # profile_driver.py field orders: DRAFT sales orders (no invoice, no stock move) tagged offline_id 'field:pfk-%'; same rule as above
+    pf = "s.offline_id like 'field:pfk-%'"
+    fo = await con.fetchval(f"select count(*) from sales_orders s where {pf}")
+    fl = await con.fetchval(f"select count(*) from so_lines l join sales_orders s on s.id=l.so_id where {pf}")
+    rec("profile field orders not lost", fo >= a.field_orders, f"driver saw {a.field_orders} successful field orders, DB has {fo} tagged orders")
+    extra = {"crm_contacts": tagged, "sales_orders": fo, "so_lines": fl}
     for t, n in m["counts"].items():
-        got = await con.fetchval(f"select count(*) from {t}") - (tagged if t == "crm_contacts" else 0)
+        got = await con.fetchval(f"select count(*) from {t}") - extra.get(t, 0)
         rec(f"count {t} (seed rows)", got == n, f"expected {n}, got {got}")
     for k, sql in {"invoice_total": "select sum(total_amount) from invoices", "invoice_paid": "select sum(paid_amount) from invoices",
                    "stock_on_hand": "select sum(quantity_on_hand) from stocks", "movement_qty": "select sum(quantity) from stock_movements",
-                   "so_line_qty": "select sum(ordered_quantity) from so_lines"}.items():
+                   "so_line_qty": f"select sum(l.ordered_quantity) from so_lines l join sales_orders s on s.id=l.so_id where coalesce(s.offline_id, '') not like 'field:pfk-%'"}.items():
         got = str(await con.fetchval(sql)); rec(f"sum {k}", got == m["sums"][k], f"expected {m['sums'][k]}, got {got}")
     for name, sql in {
         "orphan invoices (so)": "select count(*) from invoices i left join sales_orders s on s.id=i.so_id where s.id is null",
