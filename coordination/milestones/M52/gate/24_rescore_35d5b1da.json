@@ -1,0 +1,498 @@
+{
+ "commit": "35d5b1da",
+ "previous_commit": "5143e09d",
+ "date": "2026-12-13",
+ "threshold": 9.0,
+ "method": "Independent read-only re-score, same 29 categories, 0-10 scale and method as 23_rescore_5143e09d.json. Judged only from committed files at 35d5b1da (git archive of coordination/milestones/M52 at 35d5b1da, git log/diff 5143e09d..35d5b1da: 37 commits, 593 files); uncommitted working-tree files ignored. Recounted by script: personas/results 93 persona files, 70 494 cells all PASS; forced_run_b87180e5.log JSON lines sum to 70 494 (70 490 PASS, 3 BLOCKED, 1 FAIL) and retry_4_cells.log 4 PASS; gate/actions 1248 PASS + 10 DELEGATED (matches ACTIONS_SUMMARY); gate/a11y 1284 PASS + 10 DELEGATED, 0 PASS cell with axe serious/critical or contrast findings, all 214 flows_scripted have cells (matches A11Y_SUMMARY cell_status); social_ads result files 462+300+6+366+2094+42 = 3270 PASS; DB full suite db_results JSON 365 PASS + 1 FAIL at 32f751bd and 2 PASS at 53b212ff, 0 skip_reasons, 1640 tests passed; perf run 23 JSON code_sha e21eabb4 tree_dirty false and integrity delta 2909 -> 3200 = 291 driver writes. Read click logs of CRM-5t, VS-2, AI-2w, DE-1, VS-SALE, AB-1, SE-1, SE-A3, SV-3, AI-1p, DI-2, DI-4; scanned all gate JSON for U+FFFD (none). Verified app code unchanged b87180e5..35d5b1da except one test file and the persona harness. Same owner decisions applied without penalty.",
+ "owner_decisions_applied": [
+  "Ads, social and audience judged on simulators, English only (sw/tr FAIL/PENDING cells there listed, not penalised)",
+  "Performance judged as best achievable on the development machine",
+  "Open owner items, not penalised: Kiswahili native review, owner Turkish review, real-phone testing, production-server measurement, live CPQ, live enrichment"
+ ],
+ "average": 9.21,
+ "previous_average": 9.07,
+ "count_at_or_above_9": 28,
+ "below_threshold_ascending": [
+  {
+   "name": "Performans ve ölçeklenebilirlik",
+   "score": 8.9
+  }
+ ],
+ "categories": [
+  {
+   "name": "Smart CRM",
+   "previous": 9.0,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/crm.json (CRM-5t: territory created in the UI, 'Select all' + 'Apply to selected' bulk edit, readback GET /crm/records shows territory_id; CRM-1/2a/2b/3/5@cmo, VO-IN@crm_manager/sales_manager/regional_sales_manager/field_marketing_agent/sso_user)",
+    "coordination/milestones/M52/gate/a11y/a11y_crm.json (126 PASS, 0 axe/contrast)",
+    "coordination/milestones/M52/gate/evidence_20261210/actions_r23_4/"
+   ],
+   "points_lost": [
+    "Closed: territory bulk edit clicked in a browser with readback (R23-5); CRM flows now run by non-owner personas (R23-4)",
+    "CRM-5t itself still owner persona only",
+    "Action cells are a merge over several SHAs (2e6f4351..5a9fc2d9), not one run at the final app SHA b87180e5"
+   ]
+  },
+  {
+   "name": "Satış yönetimi",
+   "previous": 9.0,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (SM-1@cmo, SM-2@sales_manager)",
+    "coordination/milestones/M52/gate/evidence_20261213/db_full_suite/logs/part1_366_files.log (test_r24_order_stock_integrity_db 10 passed, test_r24_quote_search_db 1 passed)",
+    "git 3a296411, d41afd25, b87180e5 (stock reservation on confirm, backorder, ATP, quote search fix)"
+   ],
+   "points_lost": [
+    "Closed: SM flows by non-owner personas",
+    "New order reservation/backorder/ATP feature is proven by DB tests and persona page visits only, not by an action-matrix flow with UI readback"
+   ]
+  },
+  {
+   "name": "Satış otomasyonu",
+   "previous": 9.0,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/auto.json (SA-1/SA-2/SA-3@cmo, 36 PASS)",
+    "coordination/milestones/M52/gate/a11y/a11y_auto.json (36 PASS)"
+   ],
+   "points_lost": [
+    "Closed: non-owner persona (cmo) runs",
+    "Only one non-owner persona"
+   ]
+  },
+  {
+   "name": "E-posta ve takvim entegrasyonu",
+   "previous": 9.2,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/comm.json (COM-1/COM-2/COM-3@sales_manager)",
+    "coordination/milestones/M52/gate/a11y/a11y_comm.json (66 PASS)"
+   ],
+   "points_lost": [
+    "Closed: non-owner persona runs",
+    "Mail/calendar providers simulator-only (accepted)"
+   ]
+  },
+  {
+   "name": "Telefon ve görüşme yönetimi",
+   "previous": 8.9,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261210/stt_telephone/README.md, pytest_host.txt (5 passed), pytest_in_docker.txt (5 passed in the INSTALL_LOCAL_STT=true Dockerfile.prod image), docker_build_tail.txt",
+    "coordination/milestones/M52/gate/evidence_20261210/stt_telephone/nodb_suite.txt (5 passed, 11 skipped)"
+   ],
+   "points_lost": [
+    "Closed: INSTALL_LOCAL_STT image built and the local-STT test run inside it; telephone-band (8 kHz, 300-3400 Hz, ~20 dB SNR) fixture transcribed word-for-word",
+    "The telephone fixture is the same synthetic TTS voice band-limited plus white noise, not recorded human or real-line audio",
+    "nodb_suite.txt shows 11 skipped tests with no reason recorded in the README",
+    "Real-phone testing is an owner item (not penalised)"
+   ]
+  },
+  {
+   "name": "Reklam yönetimi",
+   "previous": 9.3,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/social_ads/ads-entrsw-desktopmobile.json (462 PASS), ads-formats-entrsw-desktopmobile.json (300 PASS; create cells read back stored spec.format and format fields, submit cells name the provider object e.g. child_attachments x2, video_data.video_id, product_set_id), ads-tier (6 PASS)",
+    "coordination/milestones/M52/gate/evidence_20261210/ads_social_matrix_r2/README.md and logs/ (account_add requires 201 + GET /ads/accounts readback; failing first runs kept)"
+   ],
+   "points_lost": [
+    "Closed: browser draft/submit cells assert format-specific objects; account_add no longer passes on 409",
+    "personas/SOCIAL_ADS_MATRIX.json/.md not regenerated (still totals PASS 2292 / PENDING 914 / FAIL 39 / BLOCKED 17) and A11Y_SUMMARY.json delegated_results still hold the pre-R23-11 ads FAIL counts; result files are the only proof",
+    "Matrix ran 2026-12-10, before later app commits (3a296411..b87180e5, none in ads code)",
+    "Result shots are not committed (gitignored)"
+   ]
+  },
+  {
+   "name": "Hedef kitle yönetimi",
+   "previous": 9.1,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/social_ads/audience-entrsw-desktopmobile.json (366 PASS; linkedin/tiktok platform_lookalike cells 'Lookalike draft created')",
+    "coordination/milestones/M52/gate/evidence_20261210/lookalike_li_tt/README.md, db_results/db_results_20261210_092019.* (test_m49_s01_t011 9 passed), ui/*.png (READY readback)"
+   ],
+   "points_lost": [
+    "Closed: LinkedIn predictive audience and TikTok lookalike built, read back READY and deleted on the simulators, UI controls in en/tr/sw",
+    "TikTok response field custom_audience_id marked UNVERIFIED in the README (taken from the SDK, docs page unreadable)",
+    "SOCIAL_ADS_MATRIX.json rows still expect DISABLED_WITH_REASON for these two cells (stale)"
+   ]
+  },
+  {
+   "name": "Sosyal medya otomasyonu",
+   "previous": 9.2,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/social_ads/social-entrsw-desktopmobile.json (2094 PASS, merged_from) + social-trsw-mobile-linkedinx.json (252 PASS overlay)",
+    "coordination/milestones/M52/gate/evidence_20261210/ads_social_matrix_r2/logs/social_full_run3.log (2075 PASS / 14 FAIL / 5 BLOCKED kept), social_rerun3_quota_reset.log, db_social_fix.log/db_social_prefix.log"
+   ],
+   "points_lost": [
+    "Closed: sw/tr social cells now PASS; two real app bugs fixed with a DB test (posts page returned oldest 500; double submit)",
+    "Final 2094 PASS is a merge: run 3 had 19 non-PASS cells cleared by a walk-DB quota reset and a driver id fix, then re-run of 252 cells",
+    "Listed, not penalised: English-only judgement for social"
+   ]
+  },
+  {
+   "name": "E-posta pazarlaması",
+   "previous": 9.2,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/a11y/a11y_mkt.json (150 PASS incl. MK-1s@cmo, MK-2@cmo)",
+    "coordination/milestones/M52/gate/actions/mkt.json (150 PASS; WA-1/WA-2@digital_marketing_manager)"
+   ],
+   "points_lost": [
+    "Closed: MK-1s/MK-2 have a11y cells; every A11Y_SUMMARY flows_scripted entry now has a cell (recounted: 214 scripted, 0 without cell)",
+    "a11y screenshots referenced by cells are gitignored, only click logs are committed"
+   ]
+  },
+  {
+   "name": "Web analitiği",
+   "previous": 9.1,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/a11y/a11y_data.json (DI-4 click log runs through 'Fetch / refresh', row_count 26000, scan after the result)",
+    "coordination/milestones/M52/gate/actions/mkt.json (WA-1/WA-2@digital_marketing_manager)"
+   ],
+   "points_lost": [
+    "Closed: DI-4 result view scanned; web analytics run by a non-owner persona",
+    "GSC data simulator-only (accepted)"
+   ]
+  },
+  {
+   "name": "Müşteri hizmetleri",
+   "previous": 9.1,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/a11y/a11y_svc.json (SV-3 6 cells with click_log incl. 'aged 1 synthetic driver chat session(s)'; SV-A1 cells)",
+    "coordination/milestones/M52/gate/a11y/shots/SV-3/*.jpg (6 committed)",
+    "backend/scripts/m52_age_chats.py (refuses any DB but m52_walk, touches only chat-*@example.com rows)",
+    "coordination/milestones/M52/gate/actions/svc.json (SV-1@crm_manager, SV-2@cto)",
+    "coordination/milestones/M52/gate/evidence_20261210/a11y_r23_1_r23_2.log"
+   ],
+   "points_lost": [
+    "Closed: SV-3 click log, screenshots and logged chat aging (R23-1); SV-1/SV-2 non-owner",
+    "SV-A1 a11y cells (6) carry no click_log",
+    "Chat aging is still a direct DB edit to get under the 5-per-hour cap (now guarded and logged)"
+   ]
+  },
+  {
+   "name": "AI Prospecting",
+   "previous": 9.0,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/crm.json (CRM-6@cmo, CRM-6n@cmo, CRM-6r@sales_order_desk)",
+    "coordination/milestones/M52/gate/a11y/a11y_crm.json (CRM-6, CRM-6n, CRM-6r PASS)"
+   ],
+   "points_lost": [
+    "Non-owner personas run prospecting and its a11y cells",
+    "Seeded deterministic data only (live data owner item, not penalised)"
+   ]
+  },
+  {
+   "name": "AI müşteri araştırması",
+   "previous": 9.0,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-2w: licensed search, two pages fetched under safe-fetch, facts compared, research docs read back)",
+    "coordination/milestones/M52/gate/evidence_20261210/actions_r23_4/"
+   ],
+   "points_lost": [
+    "Closed: web research path driven on the simulators in the browser (R23-9)",
+    "AI-2w owner persona only; search provider settings set by API PUT before the UI steps"
+   ]
+  },
+  {
+   "name": "Veri zenginleştirme",
+   "previous": 9.0,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/data.json (DE-1 6 cells: click log '· conflict' stored as real UTF-8 with an ASCII escape; recounted 0 U+FFFD in all gate/actions and gate/a11y JSON)"
+   ],
+   "points_lost": [
+    "Closed: DE-1 mojibake (R23-10)",
+    "Live enrichment owner item (not penalised); CSV-import source only"
+   ]
+  },
+  {
+   "name": "AI müşteri hizmetleri",
+   "previous": 9.0,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/a11y/a11y_ai.json (AI-1p click log: click 'Send', see provider answer, then scan; AI-1p@data_manager 6 PASS)",
+    "coordination/milestones/M52/gate/actions/ai.json (AI-1p@data_manager)"
+   ],
+   "points_lost": [
+    "Closed: provider answer bubble scanned (R23-2); non-owner persona",
+    "LLM answer from the simulator (accepted)"
+   ]
+  },
+  {
+   "name": "AI Agent Builder",
+   "previous": 9.0,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AB-1@cto, AB-2@cto: second person approves the version and the gate in the UI, run started with 'Run published v', status DONE and step s2 without s3 read back)",
+    "coordination/milestones/M52/gate/a11y/a11y_ai.json (AB-1@cto, AB-2@cto cells)"
+   ],
+   "points_lost": [
+    "Closed: run started from the UI, AB a11y cells, agent-run readback",
+    "Agent creation and version request are still API setup steps (click log steps 1-2)"
+   ]
+  },
+  {
+   "name": "AI yönetişim ve maliyet kontrolü",
+   "previous": 9.0,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/a11y/a11y_ai.json (AI-5b@cto cells)",
+    "coordination/milestones/M52/gate/actions/ai.json (AI-5, AI-5b@cto)"
+   ],
+   "points_lost": [
+    "Closed: AI-5b a11y cells",
+    "cto persona only"
+   ]
+  },
+  {
+   "name": "Veri yönetimi ve entegrasyon",
+   "previous": 9.3,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/a11y/a11y_data.json (DI-2 click log through 'Sync now', status DONE, warehouse simulator table 31 rows read back; credential shown as '[private key redacted]')",
+    "coordination/milestones/M52/gate/evidence_20261210/a11y_r23_1_r23_2.log",
+    "coordination/milestones/M52/gate/actions/data.json (VO-ER/VO-EC/VO-DT@admin, @cto)"
+   ],
+   "points_lost": [
+    "Closed: DI-2/DI-3 job run and result rows scanned (R23-2)",
+    "Warehouse targets simulator-only (accepted)"
+   ]
+  },
+  {
+   "name": "Advanced CPQ",
+   "previous": 9.2,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "git b87180e5 (quote list search fix) and coordination/milestones/M52/gate/evidence_20261213/db_full_suite/logs/part1_366_files.log (test_r24_quote_search_db 1 passed)",
+    "coordination/milestones/M52/personas/results/_flows.json"
+   ],
+   "points_lost": [
+    "No material change; live CPQ owner item (not penalised)"
+   ]
+  },
+  {
+   "name": "CMS altyapısı",
+   "previous": 9.0,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (CMS-1@cmo, CMS-2@digital_marketing_manager)",
+    "coordination/milestones/M52/gate/a11y/a11y_cms.json (60 PASS)"
+   ],
+   "points_lost": [
+    "Closed: non-owner personas",
+    "Only two non-owner personas"
+   ]
+  },
+  {
+   "name": "Görsel web sitesi tasarımı",
+   "previous": 9.2,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (VS-2: second editor 'as m52_cmo' in its own browser context saves, the stale save gets the conflict message, readback has the other editor's title and updated_by m52_cmo; VS-1@cmo, VS-2@digital_marketing_manager)"
+   ],
+   "points_lost": [
+    "Closed: second editor is a second browser context, not an API call (R23-8)"
+   ]
+  },
+  {
+   "name": "Blog ve SEO",
+   "previous": 9.0,
+   "score": 9.1,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (BL-1@cmo)",
+    "coordination/milestones/M52/gate/a11y/a11y_data.json (DI-4/DI-5 seo-pro)"
+   ],
+   "points_lost": [
+    "Closed: blog by a non-owner persona",
+    "SEO pages (DI-4/DI-5) still owner persona only"
+   ]
+  },
+  {
+   "name": "AI içerik üretimi",
+   "previous": 9.0,
+   "score": 9.0,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/ai.json (AI-4@cmo, AI-4b@owner unchanged)",
+    "coordination/milestones/M52/gate/a11y/a11y_ai.json (AI-4b@owner cells added)"
+   ],
+   "points_lost": [
+    "Only an a11y cell added; no new content-generation evidence"
+   ]
+  },
+  {
+   "name": "Çok dilli arayüz",
+   "previous": 9.0,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261212/lm1_raw_key/README.md and act_lm1.log (LM-1 6/6 PASS at 5a9fc2d9, 12 key pages, no raw keys)",
+    "coordination/milestones/M52/personas/results/social_ads/*.json (sw/tr ads, social, audience cells all PASS)",
+    "frontend/src/lib/i18n/messages/staff_ui.json (+341 lines; status literals wrapped in 19 files)"
+   ],
+   "points_lost": [
+    "Closed: raw-key check re-run at a recent SHA; sw/tr social/ads cells no longer FAIL/PENDING in the result files",
+    "LM-1 ran at 5a9fc2d9; b87180e5 later changed quotes page strings (not re-checked by LM-1, covered only by the forced persona run)",
+    "Kiswahili native and owner Turkish review remain owner items (not penalised)"
+   ]
+  },
+  {
+   "name": "AEO yazılım altyapısı",
+   "previous": 9.0,
+   "score": 9.2,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/actions/cms.json (CMS-2@digital_marketing_manager: AEO set created and run in the UI)",
+    "coordination/milestones/M52/gate/a11y/a11y_cms.json (CMS-2@digital_marketing_manager cells, re-run after the stored audit change)"
+   ],
+   "points_lost": [
+    "Closed: set creation and run through the UI; CMS-2 a11y re-run (R23-7)"
+   ]
+  },
+  {
+   "name": "Mobil uygulama ve kullanıcı deneyimi",
+   "previous": 9.1,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/personas/results/*.json (recounted: 93 personas, 70 494 cells, all PASS)",
+    "coordination/milestones/M52/gate/evidence_20261212/persona_forced/forced_run_b87180e5.log (first line b87180e5; JSON lines sum ran 70 494 = PASS 70 490 + BLOCKED 3 + FAIL 1) and retry_4_cells.log (4 PASS)",
+    "coordination/milestones/M52/gate/evidence_20261210/lm3/README.md, a11y_lm3.log, actions_lm3.log (SW control, installability, push display, fake-camera EAN scan)",
+    "coordination/milestones/M52/gate/evidence_20261210/persona_visible_only/README.md"
+   ],
+   "points_lost": [
+    "Closed: one forced run at one SHA over all 93 personas x 3 locales x 2 viewports; ACTION_VISIBLE_ONLY cleared; LM-3 checked in Chromium",
+    "Final 70 494 PASS includes a 4-cell retry after a harness change (pickFirst wait) committed later in 32f751bd; retry log is stamped b87180e5",
+    "Stale summaries: gate/actions/COVERAGE_AUDIT.json (2026-12-03: BLOCKED 1445, ACTION_VISIBLE_ONLY 66) and personas/COVERAGE_AUDIT.md (ACTION_VISIBLE_ONLY 598) were not regenerated",
+    "Real phone is an owner item (not penalised)"
+   ]
+  },
+  {
+   "name": "Güvenlik ve veri izolasyonu",
+   "previous": 9.2,
+   "score": 9.4,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261210/db_storage_s3_sigv4/README.md, sigv4_enforcement_pytest.txt (wrong secret 403 SignatureDoesNotMatch), control_plain_moto_pytest.txt (fails on plain moto), db_results_20261210_091154.json (s3_service recorded)",
+    "coordination/milestones/M52/gate/a11y/a11y_sec.json (SE-1 as m52_sso_user and SE-A3 as m52_enrol_pending with click logs) and a11y/shots/SE-1, SE-A3",
+    "coordination/milestones/M52/gate/evidence_20261213/db_full_suite/db_results/db_results_20261213_072355.json (sha 32f751bd, 365 PASS + 1 FAIL, counts passed 1640, 0 skipped) and db_results_20261213_072512.json (sha 53b212ff, 2 PASS)",
+    "git show 53b212ff (test-only change, 1 file)"
+   ],
+   "points_lost": [
+    "Closed: SigV4 enforced and proven by a negative control; full DB suite at a frozen SHA with service record; SE-1/SE-A3 click logs and screenshots",
+    "Full DB suite is in two parts across two SHAs (app code identical, verified: 32f751bd..53b212ff touches only the test file); db_results record sha but no tree_dirty flag, so the 'clean tree' is asserted in the README only",
+    "SE-A1/SE-A2/SE-A4/SE-A5 a11y cells (24) have no click_log"
+   ]
+  },
+  {
+   "name": "Performans ve ölçeklenebilirlik",
+   "previous": 8.9,
+   "score": 8.9,
+   "threshold": 9.0,
+   "at_threshold": false,
+   "evidence_checked": [
+    "coordination/milestones/M52/perf/run_23_head_shipped_web_plus_worker.json (code_sha e21eabb4, tree_dirty false, ram_used_pct_at_start 92.1, backlog_drain_seconds_after_stress 3.3) and .md",
+    "coordination/milestones/M52/perf/RESULTS.md 'Run 23' (table matches the .md)",
+    "coordination/milestones/M52/perf/integrity_after_run_23.json (28/28; tagged rows 2909 -> 3200 = +291, equal to the driver's 291 writes)",
+    "coordination/milestones/M52/gate/evidence_20261210/perf_tree_dirty/",
+    "coordination/milestones/M52/gate/evidence_20261210/stock_recon_perf/bench_before_after.txt (median warm 8922 ms -> 1205 ms, identical rows)"
+   ],
+   "points_lost": [
+    "Closed: SHA stamp now tested by a real run; tree_dirty path fixed",
+    "Run 23 25-user nominal 8/8 (runs 18-23: 8/8 in 4 of 6), but recovery fell to 5/8 (list/dashboard/write p99 10.9-11.4 s); the 'stress queue tail' explanation is plausible but not shown by a repeat run",
+    "100 users 3 of 8 classes inside budget (list, crm, search, sync, write fail); 250 users 0.27% errors",
+    "Host RAM 92-96% during the run; production-class server is an owner item (not penalised)"
+   ]
+  },
+  {
+   "name": "Üretim, MES, finans, depo ve diğer ERP modülleri",
+   "previous": 9.0,
+   "score": 9.3,
+   "threshold": 9.0,
+   "at_threshold": true,
+   "evidence_checked": [
+    "coordination/milestones/M52/gate/evidence_20261213/db_full_suite/README.md and db_results (367/367 files PASS at 32f751bd/53b212ff)",
+    "coordination/milestones/M52/gate/evidence_20261212/db_full_suite/ (365/365 at 5a9fc2d9)",
+    "coordination/milestones/M52/gate/actions/log.json (VS-SALE@field_van_seller: van, customer, product, confirm, collect cash, transaction SALE and 580 read back)",
+    "coordination/milestones/M52/gate/evidence_20261210/stock_recon_perf/ (6/6 gate files PASS, old vs new rows identical)",
+    "coordination/milestones/M52/gate/evidence_20261210/barcode_audit/, barcode_returns/"
+   ],
+   "points_lost": [
+    "Closed: full DB suite at one frozen app SHA; van sales as an action flow with readbacks; stock reconciliation optimised (R23-16/17/19)",
+    "Order reservation/backorder/production hand-off and return-line entry are new and proven by DB tests and walk evidence, not by gate action flows"
+   ]
+  }
+ ],
+ "discrepancies": [
+  "Closed from re-score 23: SE-1/SE-A3/SV-3 cells now have click_log and committed screenshots (gate/a11y/shots, 18 files) and the chat aging is logged in the SV-3 click log (R23-1); AI-1p is scanned after the answer and DI-2/DI-3/DI-4 after the job/result (R23-2); every scripted flow incl. MK-1s, MK-2, AB-1, AB-2, AI-4b, AI-5b, CRM-6n, CRM-6r, AI-6 and 87 VO-* now has a11y cells (recounted 214/214); storage S3 now on a SigV4-enforcing moto with a negative control and s3_service in db_results (R23-14); full DB suite now at a frozen SHA (R23-19).",
+  "Still open from re-score 23: A11Y_SUMMARY.json delegated_results still hold the old ads/audience/social FAIL and BLOCKED counts (e.g. social desktop.en FAIL 19 / BLOCKED 38) although the social_ads result files are all PASS; A11Y_SUMMARY 'at' is still 2026-12-10T10:58 though the file was rewritten in later commits.",
+  "personas/SOCIAL_ADS_MATRIX.json and .md were not regenerated after R23-11/R23-12: totals PASS 2292 / PENDING 914 / FAIL 39 / BLOCKED 17 / NOT_BUILT_DISABLED 8, and the LinkedIn/TikTok platform_lookalike rows still expect DISABLED_WITH_REASON while the result cells say 'Lookalike draft created'. The 3270 PASS claim is true of the result files only.",
+  "gate/actions/COVERAGE_AUDIT.json (at 2026-12-03: BLOCKED 1445, ACTION_VISIBLE_ONLY 66) and personas/COVERAGE_AUDIT.md (ACTION_VISIBLE_ONLY 598) are stale and contradict the 70 494 PASS result files.",
+  "R23-18 final 70 494 PASS includes a 4-cell retry run after a persona-matrix.mjs harness change (pickFirst waits) that was committed only in 32f751bd; retry_4_cells.log is stamped b87180e5 without noting the uncommitted harness change.",
+  "Social 2094 PASS is a merge: full run 3 had 14 FAIL + 5 BLOCKED cleared by deleting the day's m49_social_quota_use rows on the walk DB and a driver id fix, then a 252-cell re-run overlay; the delegated a11y (axe) of ads/social pages was not re-run.",
+  "Gate action (1248) and a11y (1284) cells are merged across commits 2e6f4351..5a9fc2d9 and earlier; app code changed afterwards (3a296411, d41afd25 order reservation/backorder, 8fbc2759 returns, b87180e5) and only the forced persona run and the DB suite ran at the final app SHA.",
+  "The R23 a11y logs (evidence_20261210/a11y_r23_1_r23_2.log, a11y_r23_3/*.log) carry no code SHA line, unlike forced_run_b87180e5.log, so the SHA of the 1284 a11y cells cannot be proven from the files.",
+  "1266 of 1284 a11y PASS cells reference shots/<flow>/*.jpg that are gitignored (gate/a11y/.gitignore 'shots/'); only the 18 R23-1 screenshots are committed. 30 a11y PASS cells (SE-A1, SE-A2, SE-A4, SE-A5, SV-A1) have no click_log.",
+  "stt_telephone/nodb_suite.txt reports '5 passed, 11 skipped' with no skip reason in the README (zero-SKIP rule); the telephone fixture is the synthetic TTS voice band-limited with added noise, not recorded speech.",
+  "Perf run 23 recovery phase 5/8 (three p99 about 11 s) after runs 21-22 had 8/8; attributed to the stress queue tail (backlog drain 3.3 s) but not confirmed by a repeat; 100 users 3/8. integrity 'driver writes not lost' check is tagged >= driver count on a cumulative table; the exact delta (2909 -> 3200 = 291) does match.",
+  "DB full suite db_results record sha and s3_service but no tree_dirty; the clean tree and env -i claim is README-only. Part 1 (32f751bd) and part 2 (53b212ff) differ only in backend/tests/test_m45_s01_t007_service_agent.py (verified).",
+  "lookalike_li_tt README marks the TikTok lookalike response field custom_audience_id as UNVERIFIED (simulator built from the SDK, docs page unreadable)."
+ ]
+}
