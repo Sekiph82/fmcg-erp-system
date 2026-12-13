@@ -1,0 +1,35 @@
+{
+ "env_id": "0144bbf5-d1f9-4625-a82d-0d0107e1ed3e",
+ "mode": "LIVE",
+ "status": "COMPLETED",
+ "provider_status": "completed",
+ "provider_ref": "c8602e5c-81f1-843f-81f8-c0ce1ecd0cf6",
+ "provider_certified": true,
+ "erp_applied": "Quotation accepted from the signed DocuSign eSignature copy.",
+ "error": null,
+ "signed_sha256": "620daef2392435c4daaed9255f54640be633b6ac01602a2f3218878a82fa5754",
+ "evidence_sha256": "5a11aa644b020f42b4c870d050bf9c5acd597f21656f60dd990a2f81b70a752a",
+ "timeline": [
+  {
+   "at": "2026-12-13T07:27:58.700727+00:00",
+   "status": "CLAIMED",
+   "via": "send",
+   "note": "Ledger claim before the provider call",
+   "provider_status": null
+  },
+  {
+   "at": "2026-12-13T07:28:04.191510+00:00",
+   "status": "SENT",
+   "via": "send",
+   "note": "DocuSign eSignature envelope c8602e5c-81f1-843f-81f8-c0ce1ecd0cf6",
+   "provider_status": "sent"
+  },
+  {
+   "at": "2026-12-13T07:30:18.433204+00:00",
+   "status": "COMPLETED",
+   "via": "user",
+   "note": "Signed document 620daef23924\u2026, evidence 5a11aa644b02\u2026. Quotation accepted from the signed DocuSign eSignature copy.",
+   "provider_status": "completed"
+  }
+ ]
+}
