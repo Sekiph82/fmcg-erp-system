@@ -1,0 +1,4 @@
+FAILED tests/test_m52_backend_message_catalog.py::test_every_backend_text_is_in_the_catalogue
+1 failed, 2527 passed, 1123 skipped, 20160 warnings in 194.74s (0:03:14)
+
+[exited with code 0]

@@ -544,6 +544,7 @@
 [data-theme="dark"] .bg-teal-100   { background: rgba(20,184,166,0.11) !important; box-shadow: 0 0 10px rgba(20,184,166,0.18), 0 0 0 1px rgba(20,184,166,0.22); }
 [data-theme="dark"] .bg-rose-100   { background: rgba(244,63,94,0.11)  !important; box-shadow: 0 0 10px rgba(244,63,94,0.18), 0 0 0 1px rgba(244,63,94,0.22); }
 [data-theme="dark"] .bg-amber-100  { background: rgba(245,158,11,0.11) !important; box-shadow: 0 0 10px rgba(245,158,11,0.16), 0 0 0 1px rgba(245,158,11,0.20); }
+[data-theme="dark"] .bg-emerald-100 { background: rgba(16,185,129,0.11) !important; box-shadow: 0 0 10px rgba(16,185,129,0.16), 0 0 0 1px rgba(16,185,129,0.20); }   /* AI mode badge: dark-theme light text sat on the light-theme surface */
 
 /* ── Semantic text colors ────────────────────────────────────────────────── */
 [data-theme="dark"] .text-green-700 { color: #4ade80 !important; }

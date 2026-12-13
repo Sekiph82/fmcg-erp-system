@@ -310,9 +310,22 @@ async def list_approval_history(db: AsyncSession, header_id: uuid.UUID) -> List[
 
 # ── Price Resolution Engine ───────────────────────────────────────────────────
 
-async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
+async def resolve_price(db: AsyncSession, req: PriceResolveRequest, *, margin: bool = True,
+                        cache: Optional[dict] = None) -> dict:
+    """margin=False skips the unit-cost/margin check (callers that only need the price). cache: a dict shared by calls for
+    many products of one customer in one request; the candidate price-list headers do not depend on the product, so they are
+    read once instead of once per product (field catalog: 60 products)."""
     today = req.as_of_date or _today()
     resolution_path: List[str] = []
+
+    async def _candidates(key, make_q) -> list:
+        k = (key, today, req.customer_id, req.distributor_id, req.channel, req.region)
+        if cache is not None and k in cache:
+            return cache[k]
+        found = list((await db.execute(make_q())).scalars())
+        if cache is not None:
+            cache[k] = found
+        return found
 
     def _active_headers_q():
         return and_(
@@ -360,14 +373,11 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
     # 1. Customer-specific
     if req.customer_id:
         resolution_path.append("Checking customer-specific price list")
-        rows = await db.execute(
-            select(PLHeader).where(
+        for hdr in await _candidates("customer", lambda: select(PLHeader).where(
                 _active_headers_q(),
                 PLHeader.pl_type == PLType.CUSTOMER_SPECIFIC,
                 PLHeader.customer_id == req.customer_id,
-            ).order_by(PLHeader.priority_rank).limit(5)
-        )
-        for hdr in rows.scalars():
+            ).order_by(PLHeader.priority_rank).limit(5)):
             line = await _find_line(hdr)
             if line:
                 price, tiered = await _apply_tier(line, req.quantity)
@@ -397,7 +407,7 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
             filters.append(PLAssignment.region == req.region)
         if filters:
             asn_q = asn_q.where(or_(*filters))
-            assignments = list((await db.execute(asn_q.order_by(PLAssignment.priority_rank).limit(10))).scalars())
+            assignments = await _candidates("assignment", lambda: asn_q.order_by(PLAssignment.priority_rank).limit(10))
             for asn in assignments:
                 hdr = await get_header(db, asn.header_id)
                 if hdr and hdr.status == PLStatus.ACTIVE:
@@ -414,13 +424,10 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
     # 3. Promo price
     if not found_price:
         resolution_path.append("Checking promotional price lists")
-        rows = await db.execute(
-            select(PLHeader).where(
+        for hdr in await _candidates("promo", lambda: select(PLHeader).where(
                 _active_headers_q(),
                 PLHeader.pl_type == PLType.PROMO,
-            ).order_by(PLHeader.priority_rank).limit(5)
-        )
-        for hdr in rows.scalars():
+            ).order_by(PLHeader.priority_rank).limit(5)):
             line = await _find_line(hdr)
             if line:
                 price, tiered = await _apply_tier(line, req.quantity)
@@ -437,10 +444,8 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
         chan_cond = PLHeader.channel == req.channel if req.channel else None
         reg_cond = PLHeader.region == req.region if req.region else None
         cond = or_(*[c for c in [chan_cond, reg_cond] if c is not None])
-        rows = await db.execute(
-            select(PLHeader).where(_active_headers_q(), cond).order_by(PLHeader.priority_rank).limit(5)
-        )
-        for hdr in rows.scalars():
+        for hdr in await _candidates("channel_region", lambda: select(PLHeader).where(
+                _active_headers_q(), cond).order_by(PLHeader.priority_rank).limit(5)):
             line = await _find_line(hdr)
             if line:
                 price, tiered = await _apply_tier(line, req.quantity)
@@ -454,13 +459,10 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
     # 5. Default / Standard list
     if not found_price:
         resolution_path.append("Falling back to default price list")
-        rows = await db.execute(
-            select(PLHeader).where(
+        for hdr in await _candidates("default", lambda: select(PLHeader).where(
                 _active_headers_q(),
                 or_(PLHeader.default_flag == True, PLHeader.pl_type == PLType.STANDARD),
-            ).order_by(PLHeader.priority_rank).limit(3)
-        )
-        for hdr in rows.scalars():
+            ).order_by(PLHeader.priority_rank).limit(3)):
             line = await _find_line(hdr)
             if line:
                 price, tiered = await _apply_tier(line, req.quantity)
@@ -481,7 +483,7 @@ async def resolve_price(db: AsyncSession, req: PriceResolveRequest) -> dict:
     # M57.S01.T021 (audit E14): the one authoritative unit cost (product_costs had no `unit_cost`: the check raised AttributeError
     # as soon as a cost roll-up existed for the product)
     from app.services.costing_authority import product_unit_cost
-    cost_price, cost_source = await product_unit_cost(db, req.product_id)
+    cost_price, cost_source = await product_unit_cost(db, req.product_id) if margin else (None, None)
     if cost_price is not None and found_price and float(found_price) > 0:
         if cost_price > 0:
             resolution_path.append(f"Unit cost {cost_price} from {cost_source}")

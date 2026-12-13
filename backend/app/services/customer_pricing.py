@@ -27,13 +27,15 @@ async def convert(db: AsyncSession, amount: Decimal, from_currency: str, to_curr
     return (amount * src / dst).quantize(Decimal("0.01"))
 
 
-async def unit_price(db: AsyncSession, product, customer, distributor_id, quantity: Decimal) -> Optional[Decimal]:
+async def unit_price(db: AsyncSession, product, customer, distributor_id, quantity: Decimal,
+                     cache: Optional[dict] = None) -> Optional[Decimal]:
+    """cache: pass one dict when pricing many products for the same customer in one request (see resolve_price)."""
     from app.schemas.price_list import PriceResolveRequest
     from app.services.price_list_service import resolve_price
 
     res = await resolve_price(db, PriceResolveRequest(product_id=product.id, quantity=quantity, uom=product.uom.value,
                                                       customer_id=customer.id, distributor_id=distributor_id,
-                                                      currency=customer.currency))
+                                                      currency=customer.currency), margin=False, cache=cache)
     price = Decimal(str(res.get("effective_price") or res.get("unit_price") or 0))
     if price > 0 and res.get("source_price_list"):
         list_currency = res.get("currency") or customer.currency

@@ -353,9 +353,9 @@ async def catalog(customer_id: uuid.UUID, search: Optional[str] = Query(None, ma
     q = select(Product).where(Product.is_active.is_(True))
     if search:
         q = q.where(or_(Product.name.ilike(f"%{search.strip()}%"), Product.sku.ilike(f"%{search.strip()}%")))
-    items = []
+    items, cache = [], {}
     for p in (await db.execute(q.order_by(Product.name).limit(60))).scalars():
-        price = await unit_price(db, p, customer, None, Decimal("1"))
+        price = await unit_price(db, p, customer, None, Decimal("1"), cache=cache)
         if price is not None:
             items.append({"product_id": str(p.id), "sku": p.sku, "name": p.name, "uom": p.uom.value, "unit_price": float(price)})
     return {"currency": customer.currency, "items": items}
