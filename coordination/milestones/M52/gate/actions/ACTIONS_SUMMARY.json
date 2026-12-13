@@ -1,6 +1,25 @@
 {
  "mode": "actions",
- "at": "2026-12-12T09:04:41.974Z",
+ "at": "2026-12-13T23:11:40.189Z",
+ "code_state_start": {
+  "sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+  "tree_dirty": true,
+  "dirty_paths": [
+   "M frontend/e2e/m52-actions.mjs",
+   " M frontend/e2e/m52-vo-flows.mjs"
+  ]
+ },
+ "code_state_end": {
+  "sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+  "tree_dirty": true,
+  "dirty_paths": [
+   "M frontend/e2e/m52-actions.mjs",
+   " M frontend/e2e/m52-vo-flows.mjs"
+  ]
+ },
+ "cells_by_code_sha": {
+  "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f+dirty": 1242
+ },
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +36,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 1248
+  "PASS": 1242
  },
  "flows_scripted": [
   "CRM-1",

@@ -1,0 +1,10 @@
+code: 98cfa62b166e0f4f6985afe36c3828fbbfefbb7f tree_dirty=True
+[1/7] PASS             test_m48_s01_t009_esign_providers.py: 11 passed, 88 warnings in 28.66s
+[2/7] PASS             test_m51_s01_t003_gsc.py: 7 passed, 1 warning in 19.01s
+[3/7] PASS             test_m51_s01_t004_seo_crawler.py: 7 passed, 1 warning in 16.42s
+[4/7] PASS             test_m51_s01_t005_aeo.py: 5 passed, 1 warning in 10.84s
+[5/7] PASS             test_m51_s01_t009_visitor_verify.py: 7 passed, 1 warning in 17.32s
+[6/7] PASS             test_m51_s01_t011_review_fixes.py: 25 passed, 79 warnings in 49.90s
+[7/7] PASS             test_m52_ai_token_accounting_per_provider.py: 1 passed, 1 warning in 7.00s
+TOTAL files=7 PASS=7
+report: <home>\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_235301.md

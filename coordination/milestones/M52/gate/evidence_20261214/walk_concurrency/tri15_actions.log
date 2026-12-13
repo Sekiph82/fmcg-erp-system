@@ -1,0 +1,33 @@
+code: 98cfa62b166e0f4f6985afe36c3828fbbfefbb7f tree_dirty=true
+{"flow":"VO-DT@admin|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-5@cmo|desktop.en","status":"FAIL","reason":"GET /api/v1/crm/leads?temperature=HOT body lacks \"\"sales_team_id\":\"M52Tg46zrxr\"\""}
+{"flow":"CRM-5|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-DT@admin|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-5@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-5t|desktop.en","status":"PASS","reason":""}
+{"flow":"VO-DT@admin|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-DT@owner|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-5@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-DT@admin|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-5@cmo|mobile.en","status":"FAIL","reason":"GET /api/v1/crm/leads?temperature=HOT body lacks \"\"sales_team_id\":\"M52Tg4zro0p\"\""}
+{"flow":"VO-DT@admin|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-5|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-DT@admin|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-5@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-5t|desktop.sw","status":"PASS","reason":""}
+{"flow":"VO-DT@owner|desktop.sw","status":"PASS","reason":""}
+{"flow":"CRM-5@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-5|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-5t|desktop.tr","status":"PASS","reason":""}
+{"flow":"VO-DT@owner|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-5|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-5t|mobile.en","status":"PASS","reason":""}
+{"flow":"VO-DT@owner|mobile.en","status":"PASS","reason":""}
+{"flow":"CRM-5|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-5t|mobile.sw","status":"PASS","reason":""}
+{"flow":"VO-DT@owner|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-5|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-5t|mobile.tr","status":"PASS","reason":""}
+{"flow":"VO-DT@owner|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":353,"FAIL":2}
+exit 0

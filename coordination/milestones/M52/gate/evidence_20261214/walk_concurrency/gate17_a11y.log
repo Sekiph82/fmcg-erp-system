@@ -1,0 +1,9 @@
+code: 98cfa62b166e0f4f6985afe36c3828fbbfefbb7f tree_dirty=true
+{"a11y":"SV-3|desktop.en","status":"PASS"}
+{"a11y":"SV-3|desktop.sw","status":"PASS"}
+{"a11y":"SV-3|desktop.tr","status":"PASS"}
+{"a11y":"SV-3|mobile.en","status":"PASS"}
+{"a11y":"SV-3|mobile.sw","status":"PASS"}
+{"a11y":"SV-3|mobile.tr","status":"PASS"}
+TOTAL {"PASS":1278}
+exit 0

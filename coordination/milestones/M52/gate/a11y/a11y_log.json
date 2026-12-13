@@ -1,6 +1,6 @@
 {
  "category": "4.17 Logistics / field",
- "updated": "2026-12-10T10:58:59.200Z",
+ "updated": "2026-12-13T23:12:26.783Z",
  "cells": {
   "LG-1c|desktop.en": {
    "status": "PASS",
@@ -17,11 +17,13 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · due 2026-11-29 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · due 2026-12-06 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Cash",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1c|desktop.sw": {
    "status": "PASS",
@@ -38,11 +40,13 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-12-06 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Fedha Taslimu",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1c|desktop.tr": {
    "status": "PASS",
@@ -59,11 +63,13 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-11-29 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-12-06 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Nakit",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1c|mobile.en": {
    "status": "PASS",
@@ -80,11 +86,13 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · due 2026-11-29 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · due 2026-12-06 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Cash",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1c|mobile.sw": {
    "status": "PASS",
@@ -101,11 +109,13 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-11-29 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · inatakiwa 2026-12-06 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Fedha Taslimu",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1c|mobile.tr": {
    "status": "PASS",
@@ -122,11 +132,13 @@
    "click_log": [
     "1. open /dashboard/field",
     "2. open row \"Mama Njeri\"",
-    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-11-29 · USD 3,360 · OVERDUE",
+    "3. select \"Invoice\" = M52-INV-0001 · vade 2026-12-06 · USD 3,360 · OVERDUE",
     "4. select \"Payment method\" = Nakit",
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1b|desktop.en": {
    "status": "PASS",
@@ -143,7 +155,9 @@
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1b|desktop.sw": {
    "status": "PASS",
@@ -160,7 +174,9 @@
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1b|desktop.tr": {
    "status": "PASS",
@@ -177,7 +193,9 @@
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1b|mobile.en": {
    "status": "PASS",
@@ -194,7 +212,9 @@
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1b|mobile.sw": {
    "status": "PASS",
@@ -211,7 +231,9 @@
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1b|mobile.tr": {
    "status": "PASS",
@@ -228,7 +250,9 @@
    "click_log": [
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1a|desktop.en": {
    "status": "PASS",
@@ -247,7 +271,9 @@
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Visited, no order"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1a|desktop.sw": {
    "status": "PASS",
@@ -266,7 +292,9 @@
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Imetembelewa, hakuna agizo"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1a|desktop.tr": {
    "status": "PASS",
@@ -285,7 +313,9 @@
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Ziyaret edildi, sipariş yok"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1a|mobile.en": {
    "status": "PASS",
@@ -304,7 +334,9 @@
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Visited, no order"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1a|mobile.sw": {
    "status": "PASS",
@@ -323,7 +355,9 @@
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Imetembelewa, hakuna agizo"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-1a|mobile.tr": {
    "status": "PASS",
@@ -342,7 +376,9 @@
     "2. open row \"Mama Njeri\"",
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Ziyaret edildi, sipariş yok"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "VS-SALE@field_van_seller|desktop.en": {
    "status": "PASS",
@@ -366,7 +402,9 @@
     "7. fill \"Unit Price\" = 250",
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "VS-SALE@field_van_seller|desktop.sw": {
    "status": "PASS",
@@ -390,7 +428,9 @@
     "7. fill \"Unit Price\" = 250",
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "VS-SALE@field_van_seller|desktop.tr": {
    "status": "PASS",
@@ -414,7 +454,9 @@
     "7. fill \"Unit Price\" = 250",
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "VS-SALE@field_van_seller|mobile.en": {
    "status": "PASS",
@@ -438,7 +480,9 @@
     "7. fill \"Unit Price\" = 250",
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "VS-SALE@field_van_seller|mobile.sw": {
    "status": "PASS",
@@ -462,7 +506,9 @@
     "7. fill \"Unit Price\" = 250",
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "VS-SALE@field_van_seller|mobile.tr": {
    "status": "PASS",
@@ -486,7 +532,9 @@
     "7. fill \"Unit Price\" = 250",
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-2|desktop.en": {
    "status": "PASS",
@@ -503,7 +551,9 @@
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-2|desktop.sw": {
    "status": "PASS",
@@ -520,7 +570,9 @@
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-2|desktop.tr": {
    "status": "PASS",
@@ -537,7 +589,9 @@
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-2|mobile.en": {
    "status": "PASS",
@@ -554,7 +608,9 @@
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-2|mobile.sw": {
    "status": "PASS",
@@ -571,7 +627,9 @@
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LG-2|mobile.tr": {
    "status": "PASS",
@@ -588,7 +646,9 @@
    "click_log": [
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   }
  }
 }

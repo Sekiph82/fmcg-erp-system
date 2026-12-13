@@ -1,6 +1,6 @@
 {
  "category": "4.19 Localization / mobile",
- "updated": "2026-12-10T10:58:59.204Z",
+ "updated": "2026-12-13T23:12:26.785Z",
  "cells": {
   "LM-1|desktop.en": {
    "status": "PASS",
@@ -24,7 +24,9 @@
     "10. open /dashboard/helpdesk, axe + contrast",
     "11. open /dashboard/admin, axe + contrast",
     "12. open /dashboard/field, axe + contrast"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-3|desktop.en": {
    "status": "PASS",
@@ -42,7 +44,9 @@
     "1. open /dashboard/hr/attendance-reader",
     "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Entry)",
     "3. click \"testid barcode-scan-button\" (opens UI, no write)"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-1|desktop.sw": {
    "status": "PASS",
@@ -66,7 +70,9 @@
     "10. open /dashboard/helpdesk, axe + contrast",
     "11. open /dashboard/admin, axe + contrast",
     "12. open /dashboard/field, axe + contrast"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-3|desktop.sw": {
    "status": "PASS",
@@ -84,7 +90,9 @@
     "1. open /dashboard/hr/attendance-reader",
     "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Kuingia)",
     "3. click \"testid barcode-scan-button\" (opens UI, no write)"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-1|desktop.tr": {
    "status": "PASS",
@@ -108,7 +116,9 @@
     "10. open /dashboard/helpdesk, axe + contrast",
     "11. open /dashboard/admin, axe + contrast",
     "12. open /dashboard/field, axe + contrast"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-3|desktop.tr": {
    "status": "PASS",
@@ -126,7 +136,9 @@
     "1. open /dashboard/hr/attendance-reader",
     "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Giriş)",
     "3. click \"testid barcode-scan-button\" (opens UI, no write)"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-1|mobile.en": {
    "status": "PASS",
@@ -150,7 +162,9 @@
     "10. open /dashboard/helpdesk, axe + contrast",
     "11. open /dashboard/admin, axe + contrast",
     "12. open /dashboard/field, axe + contrast"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-3|mobile.en": {
    "status": "PASS",
@@ -168,7 +182,9 @@
     "1. open /dashboard/hr/attendance-reader",
     "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Entry)",
     "3. click \"testid barcode-scan-button\" (opens UI, no write)"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-1|mobile.sw": {
    "status": "PASS",
@@ -192,7 +208,9 @@
     "10. open /dashboard/helpdesk, axe + contrast",
     "11. open /dashboard/admin, axe + contrast",
     "12. open /dashboard/field, axe + contrast"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-3|mobile.sw": {
    "status": "PASS",
@@ -210,7 +228,9 @@
     "1. open /dashboard/hr/attendance-reader",
     "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Kuingia)",
     "3. click \"testid barcode-scan-button\" (opens UI, no write)"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-1|mobile.tr": {
    "status": "PASS",
@@ -234,7 +254,9 @@
     "10. open /dashboard/helpdesk, axe + contrast",
     "11. open /dashboard/admin, axe + contrast",
     "12. open /dashboard/field, axe + contrast"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "LM-3|mobile.tr": {
    "status": "PASS",
@@ -252,7 +274,9 @@
     "1. open /dashboard/hr/attendance-reader",
     "2. select \"This reader\" = M52 POVU Nairobi depot gate · M52 gate reader (entry) (Giriş)",
     "3. click \"testid barcode-scan-button\" (opens UI, no write)"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   }
  }
 }

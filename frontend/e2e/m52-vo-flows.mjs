@@ -43,7 +43,7 @@ export function addVoFlows(flow, C = {}) {
   flow("VO-ER", "data", "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED", [
     ["apiRow", "/api/v1/esign/providers/envelopes", "id", "{k:env}", { status: "SENT" }],
     ...ES_TAB, ["expectText", "M52-Q-ES-{u}"],
-    ["fixtureKeep", ["tk", "m52_fixture_esign.py", "tick"]],   // the provider completes the envelope after the page listed it as open: the click reads that back
+    ["fixtureKeep", ["tk", "m52_fixture_esign.py", "tick", "M52-Q-ES-{u}"]],   // the provider completes the envelope after the page listed it as open: the click reads that back
     ["clickRow", "M52-Q-ES-{u}", "Refresh / reconcile", { expect: "POST /api/v1/esign/providers/envelopes/[^/]+/reconcile" }],
     ["expectLast", "{k:env}"], ["apiRow", "/api/v1/esign/providers/envelopes", "id", "{k:env}", { status: "COMPLETED" }],
   ], { personas: ["owner", "admin", "cto"], setup: ES_SETUP });
@@ -54,13 +54,14 @@ export function addVoFlows(flow, C = {}) {
   ], { personas: ["owner", "admin", "cto"], setup: ES_SETUP });
 
   // ------------------------------------------------------------ documents: template approval (four eyes: not the drafter)
+  // approving a SALES_INVOICE/en layout retires the one approved before it, so cells take turns: approve, then read back APPROVED
   const DT_SETUP = [["apiKeep", "tpl", "POST /api/v1/document-templates", { doc_type: "SALES_INVOICE", locale: "en", name: "M52 {u} POVU invoice layout", template_json: { basePdf: { width: 210, height: 297, padding: [10, 10, 10, 10] }, schemas: [[]] } }]];
   const DT_STEPS = [
     ["goto", "/dashboard/documents/templates"], ["clickRow", "M52 {u} POVU invoice layout", "Approve", { expect: "POST /api/v1/document-templates/[^/]+/approve" }],
     ["apiRow", "/api/v1/document-templates", "id", "{k:tpl}", { status: "APPROVED" }],
   ];
-  flow("VO-DT", "data", "Document template drafted by someone else approved on the templates page", DT_STEPS, { personas: ["admin"], setup: DT_SETUP });
-  flow("VO-DT", "data", "Document template drafted by someone else approved on the templates page", DT_STEPS, { personas: ["owner"], setup: DT_SETUP, setupAs: "admin" });
+  flow("VO-DT", "data", "Document template drafted by someone else approved on the templates page", DT_STEPS, { personas: ["admin"], setup: DT_SETUP, lock: "dt-approve" });
+  flow("VO-DT", "data", "Document template drafted by someone else approved on the templates page", DT_STEPS, { personas: ["owner"], setup: DT_SETUP, setupAs: "admin", lock: "dt-approve" });
 
   // ------------------------------------------------------------ stock: receive / issue / transfer from the three forms (owner)
   const PRODWH = [["apiFind", "prod", "/api/v1/products?limit=200", "M52-DS-750"], ["apiFind", "wh", "/api/v1/warehouses?limit=200", "M52-WH-1"]];

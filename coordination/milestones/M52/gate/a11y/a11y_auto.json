@@ -1,6 +1,6 @@
 {
  "category": "4.3 Sales automation",
- "updated": "2026-12-10T10:58:59.198Z",
+ "updated": "2026-12-13T23:12:26.782Z",
  "cells": {
   "SA-1@cmo|desktop.en": {
    "status": "PASS",
@@ -17,11 +17,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 avjjxn4 Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi avjjxn4",
-    "5. fill \"Email\" = seq-avjjxn4@example.com",
+    "3. fill \"Company Name\" = M52 e8cmgbj Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi e8cmgbj",
+    "5. fill \"Email\" = seq-e8cmgbj@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2@cmo|desktop.en": {
    "status": "PASS",
@@ -37,8 +39,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 avnahv3"
-   ]
+    "2. fill \"New workflow name\" = M52 e8fr0c1"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3@cmo|desktop.en": {
    "status": "PASS",
@@ -54,10 +58,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 avptg6w round robin",
+    "2. fill \"Rule name\" = M52 e8iku1l round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1@cmo|desktop.sw": {
    "status": "PASS",
@@ -74,11 +80,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 avptnz6 Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi avptnz6",
-    "5. fill \"Email\" = seq-avptnz6@example.com",
+    "3. fill \"Company Name\" = M52 eckvl2z Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi eckvl2z",
+    "5. fill \"Email\" = seq-eckvl2z@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2@cmo|desktop.sw": {
    "status": "PASS",
@@ -94,8 +102,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 avu3u74"
-   ]
+    "2. fill \"New workflow name\" = M52 ecouini"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3@cmo|desktop.sw": {
    "status": "PASS",
@@ -111,10 +121,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 avwmsec round robin",
+    "2. fill \"Rule name\" = M52 ecreclt round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1@cmo|desktop.tr": {
    "status": "PASS",
@@ -131,11 +143,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 axqn2r7 Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi axqn2r7",
-    "5. fill \"Email\" = seq-axqn2r7@example.com",
+    "3. fill \"Company Name\" = M52 egyzfcz Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi egyzfcz",
+    "5. fill \"Email\" = seq-egyzfcz@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2@cmo|desktop.tr": {
    "status": "PASS",
@@ -151,8 +165,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 axv94dc"
-   ]
+    "2. fill \"New workflow name\" = M52 eh39k14"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3@cmo|desktop.tr": {
    "status": "PASS",
@@ -168,10 +184,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 axxs8ju round robin",
+    "2. fill \"Rule name\" = M52 ehaohf3 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1@cmo|mobile.en": {
    "status": "PASS",
@@ -188,11 +206,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 axptv2e Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi axptv2e",
-    "5. fill \"Email\" = seq-axptv2e@example.com",
+    "3. fill \"Company Name\" = M52 ekimf6g Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi ekimf6g",
+    "5. fill \"Email\" = seq-ekimf6g@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2@cmo|mobile.en": {
    "status": "PASS",
@@ -208,8 +228,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 axtjom0"
-   ]
+    "2. fill \"New workflow name\" = M52 ekm0425"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3@cmo|mobile.en": {
    "status": "PASS",
@@ -225,10 +247,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 axw39rt round robin",
+    "2. fill \"Rule name\" = M52 ekoli06 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1@cmo|mobile.sw": {
    "status": "PASS",
@@ -245,11 +269,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 azs5zvm Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi azs5zvm",
-    "5. fill \"Email\" = seq-azs5zvm@example.com",
+    "3. fill \"Company Name\" = M52 enwc7wy Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi enwc7wy",
+    "5. fill \"Email\" = seq-enwc7wy@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2@cmo|mobile.sw": {
    "status": "PASS",
@@ -265,8 +291,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 azw0dsp"
-   ]
+    "2. fill \"New workflow name\" = M52 enzqs05"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3@cmo|mobile.sw": {
    "status": "PASS",
@@ -282,10 +310,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 azz5pwb round robin",
+    "2. fill \"Rule name\" = M52 eo1nd9x round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1@cmo|mobile.tr": {
    "status": "PASS",
@@ -302,11 +332,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 azw6qot Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi azw6qot",
-    "5. fill \"Email\" = seq-azw6qot@example.com",
+    "3. fill \"Company Name\" = M52 er9t6nv Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi er9t6nv",
+    "5. fill \"Email\" = seq-er9t6nv@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2@cmo|mobile.tr": {
    "status": "PASS",
@@ -322,8 +354,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 b00gbla"
-   ]
+    "2. fill \"New workflow name\" = M52 erdtlxt"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3@cmo|mobile.tr": {
    "status": "PASS",
@@ -339,10 +373,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 b02uu2p round robin",
+    "2. fill \"Rule name\" = M52 erg44q9 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1|desktop.en": {
    "status": "PASS",
@@ -359,11 +395,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 3co8ooo Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi 3co8ooo",
-    "5. fill \"Email\" = seq-3co8ooo@example.com",
+    "3. fill \"Company Name\" = M52 e6pdoo0 Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi e6pdoo0",
+    "5. fill \"Email\" = seq-e6pdoo0@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2|desktop.en": {
    "status": "PASS",
@@ -379,8 +417,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 3cqtllw"
-   ]
+    "2. fill \"New workflow name\" = M52 e6sn4r8"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3|desktop.en": {
    "status": "PASS",
@@ -396,10 +436,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 3cssde4 round robin",
+    "2. fill \"Rule name\" = M52 e6v4pnz round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1|desktop.sw": {
    "status": "PASS",
@@ -416,11 +458,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 3jdwxnt Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi 3jdwxnt",
-    "5. fill \"Email\" = seq-3jdwxnt@example.com",
+    "3. fill \"Company Name\" = M52 ejb23fb Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi ejb23fb",
+    "5. fill \"Email\" = seq-ejb23fb@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2|desktop.sw": {
    "status": "PASS",
@@ -436,8 +480,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 3jhqd7s"
-   ]
+    "2. fill \"New workflow name\" = M52 ejgd4ef"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3|desktop.sw": {
    "status": "PASS",
@@ -453,10 +499,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 3jju3xa round robin",
+    "2. fill \"Rule name\" = M52 ejj4bwg round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1|desktop.tr": {
    "status": "PASS",
@@ -473,11 +521,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 3re43t0 Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi 3re43t0",
-    "5. fill \"Email\" = seq-3re43t0@example.com",
+    "3. fill \"Company Name\" = M52 ev4zdxj Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi ev4zdxj",
+    "5. fill \"Email\" = seq-ev4zdxj@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2|desktop.tr": {
    "status": "PASS",
@@ -493,8 +543,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 3ri5e0z"
-   ]
+    "2. fill \"New workflow name\" = M52 ev92z55"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3|desktop.tr": {
    "status": "PASS",
@@ -510,10 +562,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 3rkct9p round robin",
+    "2. fill \"Rule name\" = M52 evbcpgr round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1|mobile.en": {
    "status": "PASS",
@@ -530,11 +584,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 3evuggc Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi 3evuggc",
-    "5. fill \"Email\" = seq-3evuggc@example.com",
+    "3. fill \"Company Name\" = M52 f78izrz Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi f78izrz",
+    "5. fill \"Email\" = seq-f78izrz@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2|mobile.en": {
    "status": "PASS",
@@ -550,8 +606,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 3ey7wtz"
-   ]
+    "2. fill \"New workflow name\" = M52 f7bwar9"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3|mobile.en": {
    "status": "PASS",
@@ -567,10 +625,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 3f03g3g round robin",
+    "2. fill \"Rule name\" = M52 f7dvid5 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1|mobile.sw": {
    "status": "PASS",
@@ -587,11 +647,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 3ma0g0v Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi 3ma0g0v",
-    "5. fill \"Email\" = seq-3ma0g0v@example.com",
+    "3. fill \"Company Name\" = M52 fhyh9cg Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi fhyh9cg",
+    "5. fill \"Email\" = seq-fhyh9cg@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2|mobile.sw": {
    "status": "PASS",
@@ -607,8 +669,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 3mdwcfs"
-   ]
+    "2. fill \"New workflow name\" = M52 fi2l07h"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3|mobile.sw": {
    "status": "PASS",
@@ -624,10 +688,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 3mgbi3m round robin",
+    "2. fill \"Rule name\" = M52 fi4ynzz round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-1|mobile.tr": {
    "status": "PASS",
@@ -644,11 +710,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 3u78i1x Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi 3u78i1x",
-    "5. fill \"Email\" = seq-3u78i1x@example.com",
+    "3. fill \"Company Name\" = M52 frwnnfu Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi frwnnfu",
+    "5. fill \"Email\" = seq-frwnnfu@example.com",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-2|mobile.tr": {
    "status": "PASS",
@@ -664,8 +732,10 @@
    },
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 3ub0hrv"
-   ]
+    "2. fill \"New workflow name\" = M52 fs047po"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SA-3|mobile.tr": {
    "status": "PASS",
@@ -681,10 +751,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 3uddvop round robin",
+    "2. fill \"Rule name\" = M52 fs215e3 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   }
  }
 }

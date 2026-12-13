@@ -1,6 +1,6 @@
 {
  "category": "4.8 Service",
- "updated": "2026-12-10T10:58:59.202Z",
+ "updated": "2026-12-13T23:12:26.784Z",
  "cells": {
   "SV-1@crm_manager|desktop.en": {
    "status": "PASS",
@@ -17,11 +17,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 btovwpl leaking pump bottle",
+    "3. fill \"Subject\" = M52 fegarmo leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = LOW",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1@crm_manager|desktop.sw": {
    "status": "PASS",
@@ -38,11 +40,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 btvh6az leaking pump bottle",
+    "3. fill \"Subject\" = M52 fes49b8 leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Chini",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1@crm_manager|desktop.tr": {
    "status": "PASS",
@@ -59,11 +63,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 bu52kvw leaking pump bottle",
+    "3. fill \"Subject\" = M52 ff3wn1j leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Düşük",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1@crm_manager|mobile.en": {
    "status": "PASS",
@@ -80,11 +86,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 buab1uo leaking pump bottle",
+    "3. fill \"Subject\" = M52 ffelelo leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = LOW",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1@crm_manager|mobile.sw": {
    "status": "PASS",
@@ -101,11 +109,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 bum4teh leaking pump bottle",
+    "3. fill \"Subject\" = M52 ffzfftm leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Chini",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1@crm_manager|mobile.tr": {
    "status": "PASS",
@@ -122,11 +132,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 buqrrkq leaking pump bottle",
+    "3. fill \"Subject\" = M52 fgd7spc leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Düşük",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2@cto|desktop.en": {
    "status": "PASS",
@@ -143,9 +155,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 b1mdoqs refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap b1mdoqs"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 e81412q refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap e81412q"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2@cto|desktop.sw": {
    "status": "PASS",
@@ -162,9 +176,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 b20zee0 refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap b20zee0"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 e9kiq8b refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap e9kiq8b"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2@cto|desktop.tr": {
    "status": "PASS",
@@ -181,9 +197,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 b3a77bf refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap b3a77bf"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 eb13d7k refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap eb13d7k"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2@cto|mobile.en": {
    "status": "PASS",
@@ -200,9 +218,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 b3oidwl refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap b3oidwl"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 eckiwd6 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap eckiwd6"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2@cto|mobile.sw": {
    "status": "PASS",
@@ -219,9 +239,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 b4ywrlf refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap b4ywrlf"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 ee33gb5 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap ee33gb5"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2@cto|mobile.tr": {
    "status": "PASS",
@@ -238,9 +260,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 b5gif7a refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap b5gif7a"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 efn0u8l refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap efn0u8l"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1|desktop.en": {
    "status": "PASS",
@@ -257,11 +281,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 3d25tcv leaking pump bottle",
+    "3. fill \"Subject\" = M52 e7pfv24 leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = LOW",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2|desktop.en": {
    "status": "PASS",
@@ -278,9 +304,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 3d4jnsj refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap 3d4jnsj"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 e7x0mvg refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap e7x0mvg"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-3|desktop.en": {
    "status": "PASS",
@@ -300,16 +328,28 @@
    },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-A1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Public website chat widget (signed out)",
    "url": "/chat",
+   "click_log": [
+    "1. signed out; open /chat",
+    "2. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-A1/desktop-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1|desktop.sw": {
    "status": "PASS",
@@ -326,11 +366,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 3jvr5bx leaking pump bottle",
+    "3. fill \"Subject\" = M52 ekbfacy leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Chini",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2|desktop.sw": {
    "status": "PASS",
@@ -347,9 +389,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 3jyr1sl refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap 3jyr1sl"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 ekedlv5 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap ekedlv5"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-3|desktop.sw": {
    "status": "PASS",
@@ -369,16 +413,28 @@
    },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-A1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Public website chat widget (signed out)",
    "url": "/chat",
+   "click_log": [
+    "1. signed out; open /chat",
+    "2. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-A1/desktop-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1|desktop.tr": {
    "status": "PASS",
@@ -395,11 +451,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 3rws3nf leaking pump bottle",
+    "3. fill \"Subject\" = M52 evyvjtz leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Düşük",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2|desktop.tr": {
    "status": "PASS",
@@ -416,9 +474,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 3rzudzi refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap 3rzudzi"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 ew1wk3c refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap ew1wk3c"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-3|desktop.tr": {
    "status": "PASS",
@@ -438,16 +498,28 @@
    },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-A1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Public website chat widget (signed out)",
    "url": "/chat",
+   "click_log": [
+    "1. signed out; open /chat",
+    "2. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-A1/desktop-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1|mobile.en": {
    "status": "PASS",
@@ -464,11 +536,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 3f8z05t leaking pump bottle",
+    "3. fill \"Subject\" = M52 f80cark leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = LOW",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2|mobile.en": {
    "status": "PASS",
@@ -485,9 +559,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 3fb9d98 refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap 3fb9d98"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 f834a3n refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap f834a3n"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-3|mobile.en": {
    "status": "PASS",
@@ -507,16 +583,28 @@
    },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-A1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Public website chat widget (signed out)",
    "url": "/chat",
+   "click_log": [
+    "1. signed out; open /chat",
+    "2. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-A1/mobile-en-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1|mobile.sw": {
    "status": "PASS",
@@ -533,11 +621,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 3msu0tz leaking pump bottle",
+    "3. fill \"Subject\" = M52 fit5oqt leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Chini",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2|mobile.sw": {
    "status": "PASS",
@@ -554,9 +644,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 3mvwsqt refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap 3mvwsqt"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 fiw6qdn refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap fiw6qdn"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-3|mobile.sw": {
    "status": "PASS",
@@ -576,16 +668,28 @@
    },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-A1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Public website chat widget (signed out)",
    "url": "/chat",
+   "click_log": [
+    "1. signed out; open /chat",
+    "2. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-A1/mobile-sw-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-1|mobile.tr": {
    "status": "PASS",
@@ -602,11 +706,13 @@
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 3up51by leaking pump bottle",
+    "3. fill \"Subject\" = M52 fsluw0r leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Düşük",
     "6. fill 0 required field(s) with synthetic values"
-   ]
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-2|mobile.tr": {
    "status": "PASS",
@@ -623,9 +729,11 @@
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 3urzhwo refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap 3urzhwo"
-   ]
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 fso6qko refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap fso6qko"
+   ],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-3|mobile.tr": {
    "status": "PASS",
@@ -645,16 +753,28 @@
    },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "SV-A1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "anonymous",
+   "flow": "Public website chat widget (signed out)",
    "url": "/chat",
+   "click_log": [
+    "1. signed out; open /chat",
+    "2. axe + contrast on /chat"
+   ],
+   "shots": {
+    "a11y": "shots/SV-A1/mobile-tr-a11y.jpg"
+   },
    "axe_serious_critical": [],
    "axe_minor_moderate": [],
-   "contrast_manual": []
+   "contrast_manual": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   }
  }
 }

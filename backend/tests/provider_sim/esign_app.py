@@ -110,13 +110,15 @@ def create_esign_app() -> FastAPI:
         except RuntimeError:
             pass
 
-    def tick(force: bool = False) -> None:
+    def tick(force: bool = False, only: Optional[str] = None) -> None:
+        # only: force just the envelopes/agreements whose subject/name contains it (parallel walkers keep their own open)
         now = time.time()
         for e in st["envelopes"].values():
-            if e["status"] in ("sent",) and (force or now >= e["sent_at"] + e["delay"] / 2):
+            force_e = force and (not only or only in e["subject"])
+            if e["status"] in ("sent",) and (force_e or now >= e["sent_at"] + e["delay"] / 2):
                 e["status"] = "delivered"
                 callback("DOCUSIGN", e, "envelope-delivered")
-            if e["status"] == "delivered" and (force or now >= e["sent_at"] + e["delay"]):
+            if e["status"] == "delivered" and (force_e or now >= e["sent_at"] + e["delay"]):
                 if e["outcome"] == "complete":
                     e["status"] = "completed"
                 elif e["outcome"] == "decline":
@@ -125,7 +127,7 @@ def create_esign_app() -> FastAPI:
                     e["status"], e["voidedReason"] = "voided", "Envelope has expired."
                 callback("DOCUSIGN", e, {"completed": "envelope-completed", "declined": "envelope-declined"}.get(e["status"], "envelope-voided"))
         for a in st["agreements"].values():
-            if a["status"] == "OUT_FOR_SIGNATURE" and (force or now >= a["sent_at"] + a["delay"]):
+            if a["status"] == "OUT_FOR_SIGNATURE" and ((force and (not only or only in a["name"])) or now >= a["sent_at"] + a["delay"]):
                 if a["outcome"] == "complete":
                     a["status"], ev, typ = "SIGNED", "AGREEMENT_WORKFLOW_COMPLETED", "ESIGNED"
                 elif a["outcome"] == "decline":
@@ -153,8 +155,8 @@ def create_esign_app() -> FastAPI:
         return {"ok": True}
 
     @app.post("/_control/tick")
-    async def control_tick(force: bool = True):
-        tick(force)
+    async def control_tick(force: bool = True, only: Optional[str] = None):
+        tick(force, only)
         return {"ok": True}
 
     @app.get("/_control/outbox")

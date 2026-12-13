@@ -10,11 +10,13 @@ Request/response shapes follow the vendors' public API references:
 Errors use each vendor's envelope (Anthropic {type "error", error {type, message}}, OpenAI {error {message, type, code}}, Gemini {error {code, message, status}}).
 
 Fault injection: POST /_control/mode {"mode": "ok" | "rate_limit" | "timeout" | "malformed" | "server_error"} (sticky), POST /_control/reset.
+POST /_control/reply {"text": ..., "when": "M52 x"} answers only requests whose body contains "M52 x" (without when: every request).
 rate_limit answers 429 with Retry-After: 7. timeout sleeps `timeout_s` (default 2) so a client with a shorter timeout fails. Synthetic data only.
 """
 from __future__ import annotations
 
 import asyncio
+import json
 
 from fastapi import FastAPI, Header, Request
 from fastapi.responses import JSONResponse, Response
@@ -30,7 +32,7 @@ def sim_settings(base: str) -> dict:
 
 def make_app() -> FastAPI:
     app = FastAPI()
-    state = {"mode": "ok", "timeout_s": 2.0, "reply": None}
+    state = {"mode": "ok", "timeout_s": 2.0, "reply": None, "keyed": {}}
     calls: list[dict] = []
 
     async def _fault(envelope: dict):
@@ -54,12 +56,19 @@ def make_app() -> FastAPI:
     @app.post("/_control/reply")
     async def set_reply(body: dict):
         """Sticky scripted answer text (e.g. the JSON a prompt asks for); null restores the echo answer."""
-        state["reply"] = body.get("text")
+        if body.get("when"):   # only for requests whose body contains `when`: parallel callers keep their own answer
+            state["keyed"][body["when"]] = body.get("text")
+        else:
+            state["reply"] = body.get("text")
         return {"ok": True}
+
+    def _reply(b: dict):
+        raw = json.dumps(b, ensure_ascii=False)
+        return next((t for w, t in reversed(list(state["keyed"].items())) if w in raw), None) or state["reply"]
 
     @app.post("/_control/reset")
     async def reset():
-        state.update(mode="ok", timeout_s=2.0, reply=None)
+        state.update(mode="ok", timeout_s=2.0, reply=None, keyed={})
         calls.clear()
         return {"ok": True}
 
@@ -78,7 +87,7 @@ def make_app() -> FastAPI:
         f = await _fault({"type": "error", "error": {"type": "rate_limit_error", "message": "rate limited"}})
         if f is not None:
             return f
-        text = state["reply"] or "[sim-anthropic] " + str(b["messages"][-1]["content"])[:60]
+        text = _reply(b) or "[sim-anthropic] " + str(b["messages"][-1]["content"])[:60]
         return {"id": "msg_sim01", "type": "message", "role": "assistant", "model": b["model"], "stop_reason": "end_turn", "stop_sequence": None,
                 "content": [{"type": "text", "text": text}], "usage": {"input_tokens": 12, "output_tokens": 9}}
 
@@ -93,7 +102,7 @@ def make_app() -> FastAPI:
         f = await _fault({"error": {"message": "Rate limit reached", "type": "requests", "code": "rate_limit_exceeded"}})
         if f is not None:
             return f
-        text = state["reply"] or "[sim-openai] " + str(b["messages"][-1]["content"])[:60]
+        text = _reply(b) or "[sim-openai] " + str(b["messages"][-1]["content"])[:60]
         return {"id": "chatcmpl-sim01", "object": "chat.completion", "created": 1790000000, "model": b["model"],
                 "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": "stop"}],
                 "usage": {"prompt_tokens": 11, "completion_tokens": 8, "total_tokens": 19}}
@@ -111,7 +120,7 @@ def make_app() -> FastAPI:
         f = await _fault({"error": {"code": 429, "message": "Resource has been exhausted", "status": "RESOURCE_EXHAUSTED"}})
         if f is not None:
             return f
-        text = state["reply"] or "[sim-gemini] " + str(b["contents"][-1]["parts"][0]["text"])[:60]
+        text = _reply(b) or "[sim-gemini] " + str(b["contents"][-1]["parts"][0]["text"])[:60]
         return {"candidates": [{"content": {"role": "model", "parts": [{"text": text}]}, "finishReason": "STOP", "index": 0}],
                 "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 7, "totalTokenCount": 17}}
 

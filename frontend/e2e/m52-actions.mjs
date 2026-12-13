@@ -181,7 +181,7 @@ class Run {
     if (r.status() >= 300) throw new Error(`${method} ${this.x(url)} answered ${r.status()}: ${txt.slice(0, 160)}`);
     return j;
   }
-  L(s) { s = String(s).replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g, "[private key redacted]"); this.log.push(`${this.log.length + 1}. ${s}`); }   // simulator keys are synthetic, but key-shaped text stays out of evidence
+  L(s) { s = String(s).replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g, "[private key redacted]").split(os.homedir()).join("<home>"); this.log.push(`${this.log.length + 1}. ${s}`); }   // simulator keys are synthetic, but key-shaped text stays out of evidence; so does the local home path
   rx(label) {
     const base = this.env.rxVariants(this.x(label), this.locale);
     if (this.flow.realm !== "portal" || this.locale === "en") return base;
@@ -207,14 +207,16 @@ class Run {
     return null;
   }
   async clickable(label, { enabled = true, within, last = false } = {}) {
-    const sc = within || (await this.scope()); const rx = this.rx(label);
-    for (const mk of [() => sc.getByRole("button", { name: rx }), () => sc.getByRole("link", { name: rx }), () => sc.getByRole("tab", { name: rx }),
+    const sc = within || (await this.scope()); const sub = this.rx(label);
+    const exact = new RegExp(String.raw`^\s*(?:${sub.source})\s*$`, sub.flags);   // the exact label first: "Onayla" (Approve) must not hit the sidebar's "Onaylarım" (My approvals)
+    for (const rx of [exact, sub]) for (const mk of [() => sc.getByRole("button", { name: rx }), () => sc.getByRole("link", { name: rx }), () => sc.getByRole("tab", { name: rx }),
                       () => sc.locator("button, a, [role=button], [role=tab], summary, label").filter({ hasText: rx })]) {
       const el = await this.firstVisible(mk(), { enabled, last });
       if (el) return el;
     }
     // a button behind the dialog scope (e.g. the page's own "+ New" while a panel is open)
-    if (!within) { const el = await this.firstVisible(this.page.locator("button, a, [role=tab]").filter({ hasText: rx }), { enabled, last }); if (el) return el; }
+    // never the sidebar: while the page's own "Onayla" (Approve) is still loading, "Onaylarım" (My approvals) there matched
+    if (!within) for (const rx of [exact, sub]) { const el = await this.firstVisible(this.page.locator("button:not(nav *):not(aside *), a:not(nav *):not(aside *), [role=tab]:not(nav *):not(aside *)").filter({ hasText: rx }), { enabled, last }); if (el) return el; }
     return null;
   }
   async waitClickable(label, opts = {}, ms = 9000) {
@@ -232,6 +234,10 @@ class Run {
     }
     return null;
   }
+  async fieldWait(label, ms = 10000, tag = null) {   // a field the page renders after its data loads (the portal catalog's quantity boxes): look again for up to ms
+    const t0 = Date.now();   // tag: only that element kind counts (a select drawn once its options load must not lose to a row checkbox whose label merely contains the word)
+    for (;;) { const el = await this.field(label); if ((el && (!tag || (await el.evaluate((e) => e.tagName.toLowerCase())) === tag)) || Date.now() - t0 > ms) return el; await sleep(400); }
+  }
   async setValue(el, value) {
     const tag = await el.evaluate((e) => e.tagName.toLowerCase());
     if (tag === "select") {
@@ -240,9 +246,16 @@ class Run {
       if (value === "first" || value === undefined) {   // options often arrive from an async list call: wait for them
         for (let i = 0; i < 20 && !opts.some((x) => x.v && !x.d); i++) { await sleep(400); opts = await readOpts(); }
         const o = opts.find((x) => x.v && !x.d); if (!o) throw new Error("select has no selectable option"); await el.selectOption(o.v); return o.t; }
-      const want = this.x(value); const o = opts.find((x) => x.t === want || x.v === want) || opts.find((x) => this.env.rxVariants(want, this.locale).test(x.t));
+      const want = this.x(value); const pick = () => opts.find((x) => x.t === want || x.v === want) || opts.find((x) => this.env.rxVariants(want, this.locale).test(x.t));
+      for (let i = 0; i < 20 && !pick(); i++) { await sleep(400); opts = await readOpts(); }   // a row created a moment ago reaches the list on its next fetch
+      const o = pick();
       if (!o) throw new Error(`option "${want}" not in select (${opts.map((x) => x.t).slice(0, 6).join(" | ")})`);
-      await el.selectOption(o.v); return o.t;
+      for (let i = 0; ; i++) {   // a list that reloads right after the pick can redraw the select empty: pick again until the value stays
+        await el.selectOption(o.v); await sleep(400);
+        if ((await el.inputValue().catch(() => o.v)) === o.v || i >= 5) break;
+        this.L(`select: the value did not stay, picking "${o.t}" again`);
+      }
+      return o.t;
     }
     const type = (await el.getAttribute("type")) || "";
     if (type === "checkbox" || type === "radio") { await el.setChecked(value !== false); return String(value); }
@@ -347,14 +360,17 @@ class Run {
       case "clickTid": { const el = p.getByTestId(a).first(); await el.waitFor({ state: "visible", timeout: 15000 });
         if (b?.ui) { this.L(`click "testid ${a}" (opens UI, no write)`); await el.click({ timeout: 8000 }); await this.env.settle(p); return; }
         await this.doClick(el, "testid " + a, b || {}); return; }
-      case "fill": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
-      case "select": { const el = await this.field(a); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
+      case "fill": { const el = await this.fieldWait(a); if (!el) throw new Error(`field "${a}" not found`); this.L(`fill "${a}" = ${this.x(b)}`); await this.setValue(el, b); return; }
+      case "select": { const el = await this.fieldWait(a, 10000, "select"); if (!el) throw new Error(`select "${a}" not found`); const t = await this.setValue(el, b ?? "first"); this.L(`select "${a}" = ${t}`); return; }
       case "pick": {   // EntityPicker combobox a: type b and choose the option that shows it ("first" = the first offered option)
         const el = p.getByRole("combobox", { name: this.rx(a) }).first(); await el.click(); if (b !== "first") await el.fill(this.x(b));
         const lb = p.getByRole("listbox"); const o = (b === "first" ? lb.getByRole("option") : lb.getByRole("option").filter({ hasText: this.x(b) })).and(p.locator(":not([aria-disabled=true])")).first();
         await o.waitFor({ timeout: 15000 }); const txt = (await o.innerText()).trim(); await o.click(); this.L(`pick "${a}" = ${txt}`); return;
       }
-      case "check": { const el = await this.field(a); if (!el) throw new Error(`checkbox "${a}" not found`); await el.setChecked(true); this.L(`check "${a}"`); return; }
+      case "check": {   // a "Select all" box is drawn before its list has loaded and does nothing until then: try again for up to 10 s
+        const el = await this.fieldWait(a); if (!el) throw new Error(`checkbox "${a}" not found`);
+        for (let t = 0; ; t++) { try { await el.setChecked(true); break; } catch (e) { if (t >= 20 || !/did not change its state/.test(String(e))) throw e; await sleep(500); } }
+        this.L(`check "${a}"`); return; }
       case "fillAll": { const n = await this.fillAll(a || {}); this.L(`fill ${n} required field(s) with synthetic values`); return; }
       case "press": { this.L(`press ${a}`); await p.keyboard.press(a); await this.env.settle(p); return; }
       case "type": { const el = await this.field(a); if (!el) throw new Error(`field "${a}" not found`); await el.click(); await p.keyboard.type(this.x(b), { delay: 15 }); this.L(`type "${this.x(b)}" in "${a}"`); return; }
@@ -435,7 +451,11 @@ class Run {
         const rx = new RegExp(esc(this.x(a)), "i");
         const row = p.locator("tr, li, [role=row], article").filter({ hasText: rx }).filter({ has: p.locator("button, a") }).last();
         await row.waitFor({ state: "visible", timeout: 12000 }).catch(() => {});
-        const el = await this.firstVisible(row.locator("button, a").filter({ hasText: this.rx(b) }), { enabled: true });
+        let el = null;   // a search box refetches the list after its debounce: look again for up to 10 s
+        for (let t = 0; t < 20 && !el; t++) {
+          el = await this.firstVisible(row.locator("button, a").filter({ hasText: this.rx(b) }), { enabled: true });
+          if (!el) await p.waitForTimeout(500);
+        }
         if (!el) throw new Error(`no "${b}" control in the row "${this.x(a)}"`);
         this.L(`click "${b}" in the row "${this.x(a)}"`); await el.click({ timeout: 8000 }); await this.env.settle(p); return;
       }
@@ -526,7 +546,9 @@ class Run {
         const hook = await (await fetch(`${SIM_BASE}/flw/_sim/webhook/${this.x(a)}`)).json(); const url = this.env.API + "/api/v1/public/card-ipn/flutterwave";
         const post = (h) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...h }, body: JSON.stringify(hook.body) });
         const bad = await post({ "verif-hash": "forged" }); if (bad.status !== 401) throw new Error(`webhook with a forged verif-hash answered ${bad.status}, expected 401`);
-        const ok = await post(hook.headers); if (ok.status !== 200) throw new Error(`webhook answered ${ok.status}: ${(await ok.text()).slice(0, 160)}`);
+        let ok;   // 409 = not verified yet (inside the 5 s re-query window of a poll): Flutterwave retries a non-200 webhook, so do the same for 20 s
+        for (const until = Date.now() + 20000; ; await sleep(2000)) { ok = await post(hook.headers); if (ok.status !== 409 || Date.now() > until) break; }
+        if (ok.status !== 200) throw new Error(`webhook answered ${ok.status}: ${(await ok.text()).slice(0, 160)}`);
         this.L(`Flutterwave webhook for ${this.x(a)}: forged hash 401, real hash 200`); return;
       }
       // the payer picks the card provider on /pay/[token] (public.json labels are not in the staff catalogue, so match the select by its option): ["payProvider", value]
@@ -700,7 +722,7 @@ flow("CRM-5", "crm", "Bulk edit: temperature and sales team set on all listed le
   ["goto", "/dashboard/crm/views"], ["fill", "Code", "M52T{u}"], ["fill", "Name", "M52 Team {u}"], ["submit", "Add team", { expect: "POST /api/v1/crm-teams/teams" }],
   ["goto", "/dashboard/crm/leads"], ["check", "Select all"], ["select", "Set temperature", "Hot"], ["wait", 1000], ["select", "Team", "M52 Team {u}"],
   ["submit", "Apply to selected", { expect: "POST /api/v1/crm/records/bulk-edit" }], ["api", "GET", "/api/v1/crm/leads?temperature=HOT", { status: 200, contains: "\"sales_team_id\":\"M52T{u}\"" }],
-]);
+], { lock: "crm-bulk" });   // CRM-5 and CRM-5t edit every listed lead: a parallel cell would overwrite the value before this one reads it back
 flow("CRM-5t", "crm", "Territory created in the UI, then set on the selected leads by bulk edit and read back on a lead", [
   ["goto", "/dashboard/crm/leads"], ["click", "+ New Lead"], ["fill", "Company Name", "M52 {u} Territory Duka"], ["fill", "Contact Person", "Baraka {u}"], ["fill", "Email", "terr-{u}@example.com"], ["fillAll"],
   ["submit", "Create Lead", { expect: "POST /api/v1/crm" }], ["keep", "lead"],
@@ -709,7 +731,7 @@ flow("CRM-5t", "crm", "Territory created in the UI, then set on the selected lea
   ["goto", "/dashboard/crm/leads"], ["expectText", "M52 {u} Territory Duka"], ["check", "Select all"], ["wait", 1000], ["select", "Territory", "M52 {u} Nairobi East"],
   ["submit", "Apply to selected", { expect: "POST /api/v1/crm/records/bulk-edit" }],
   ["api", "GET", "/api/v1/crm/records/{k:lead}", { contains: "\"territory_id\":\"{k:ter}\"" }],
-]);
+], { lock: "crm-bulk" });
 flow("VS-SALE", "log", "Van sale from the mobile POS: van, customer and loaded product picked, sale confirmed, cash collected; the sale and payment read back on the van", [
   ["goto", "/dashboard/van-sales/pos"], ["select", "Van", "M52-VAN-field_van_seller"], ["wait", 800], ["pick", "Customer", "first"],
   ["click", "+ Add Item"], ["pick", "Product", "POVU lemon dish soap"], ["fill", "Qty", "2"], ["fill", "Unit Price", "250"], ["fill", "Tax %", "16"],
@@ -745,7 +767,7 @@ flow("COM-1", "comm", "Two-way mail sync: Gmail connected by OAuth, inbound mail
   ["submit", "Send", { expect: "POST /api/v1/email/send" }], ["simSent", "google", "M52 {u} outbound"],
 ]);
 flow("COM-2", "comm", "Meeting created with time zone, saved to the calendar", [   // the modal's labels are not bound to its inputs, so fillAll cannot see the required ones: fill them by label
-  ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{soon}T{hh}:{mm}"],
+  ["goto", "/dashboard/meetings"], ["click", "+ Schedule Meeting"], ["fill", "Title *", "M52 {u} meeting"], ["fill", "Date & Time *", "{yr}-{mo}-15T{hh}:{mm}"],   // a day no earlier run used: every run books the same persona, so a near date collides with an old meeting (409)
   ["submit", "Schedule Meeting", { expect: "POST /api/v1/meetings" }], ["readback"],
 ]);
 flow("COM-3", "comm", "Call logged with consent flag", [["goto", "/dashboard/calls"], ["click", "Log Call"], ["fill", "Phone Number", "+254700555123"], ["fill", "Notes", "M52 {u} call summary"], ["check", "The other person agreed to this call being recorded"], ["fill", "How consent was given", "verbal at call start"], ["submit", "Log Call", { expect: "POST /api/v1/" }], ["readback"]]);
@@ -803,7 +825,7 @@ for (const [id, t] of [["SO-1", "Compose, approve, schedule, publish per platfor
 
 // 4.7 Marketing / e-mail / analytics
 flow("WA-1", "mkt", "Search Console: connected by OAuth, property listed, search analytics pulled and stored", [
-  ...DROP_CONN("searchconsole"),
+  ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_rows: 0 }],   // the fixture rows (DI-4/DI-5 page past the call limit only for their own start dates)
   ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
   ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-11-01"], ["fill", "End date", "2026-11-30"],
   ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics" }], ["expectText", "LOCAL SIMULATOR (not Google data)"], ["expectText", "povu allclean"],
@@ -896,20 +918,18 @@ flow("DI-3", "data", "Parquet export to a folder: target, job, run, the Parquet 
   ["expectLast", "\"status\":\"DONE\""], ["parquetFile", "dir", ["Mama Njeri Duka", "updated_at"]],
 ], { a11yFull: true });   // schema evolution (columns added between runs of one job) stays in the backend tests: the UI has no way to add a column
 flow("DI-4", "data", "Search Console pull pages past the 25 000-row call limit and stores every row", [
-  ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_rows: 26000 }],
+  ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_by_start: { "2026-10-01": 26000 } }],   // keyed by start date: parallel cells never reset each other
   ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
-  ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-11-01"], ["fill", "End date", "2026-11-30"],
+  ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-10-01"], ["fill", "End date", "2026-11-30"],
   ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics" }], ["expectLast", "\"row_count\":26000"], ["expectText", "26000"],
   ["api", "GET", "/api/v1/seo-pro/gsc/snapshots", { contains: "\"rows\":26000" }],
-  ["sim", "/seo/_control", { gsc_bulk_rows: 0 }],   // back to the fixture rows for the other Search Console flows
 ], { a11yFull: true });
 flow("DI-5", "data", "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated", [
-  ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_rows: 60000 }],
+  ...DROP_CONN("searchconsole"), ["sim", "/seo/_control", { gsc_bulk_by_start: { "2026-09-01": 60000 } }],
   ["goto", "/dashboard/marketing/seo-pro"], ["click", "Connect (read-only)"], ["click", "Allow"], ["goto", "/dashboard/marketing/seo-pro"], ["expectText", "Connected as", 30000],
-  ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-11-01"], ["fill", "End date", "2026-11-30"],
+  ["click", "Load properties"], ["select", "Property", "first"], ["fill", "Start date", "2026-09-01"], ["fill", "End date", "2026-11-30"],
   ["submit", "Fetch / refresh", { expect: "POST /api/v1/seo-pro/gsc/analytics", timeout: 60000 }], ["expectLast", "\"row_count\":50000"], ["expectLast", "\"truncated\":true"],
   ["expectText", "only the first 50,000 rows were fetched"],
-  ["sim", "/seo/_control", { gsc_bulk_rows: 0 }],
 ]);
 
 // 4.10 AI
@@ -917,8 +937,8 @@ flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible noti
   ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }], ["expectNoText", "Thinking…"], ["expectText", "Mock mode"],
 ], { allow: ["^50[23] POST /api/v1/ai"], phase: "ads" });   // the mock notice needs a backend with no AI provider: phase "ads" (web wires the LLM simulator)
 flow("AI-1p", "ai", "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock", [
-  ["sim", "/llm/_control/reply", { text: "POVU AllClean 1 L led Nairobi sales (M52 {u} provider answer)" }],
-  ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }],
+  ["sim", "/llm/_control/reply", { text: "POVU AllClean 1 L led Nairobi sales (M52 {u} provider answer)", when: "M52 {u}" }],
+  ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month? (M52 {u})"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }],
   ["expectText", "M52 {u} provider answer", 45000], ["expectLast", "M52 {u} provider answer"],
 ], { a11yFull: true });
 flow("AI-2w", "ai", "Web research on the simulators: licensed search, two result pages fetched under the safe-fetch policy, facts compared across them, stored pages read back", [
@@ -1006,7 +1026,7 @@ flow("AI-4b", "ai", "Content studio: a second role approves the submitted draft 
   ["fill", "Website page id", "{k:pg}"], ["act", "Add to page draft", { expect: "POST /api/v1/content-studio/drafts/.*/to-page" }], ["expectLast", "\"page_id\":\"{k:pg}\""],
   ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "Nairobi shops" }], ["api", "GET", "/api/v1/cms/pages/{k:pg}", { contains: "\"type\":\"text\"" }],
 ], { personas: ["owner"], setupAs: "cmo", setup: [
-  ["sim", "/llm/_control/reply", { text: "M52 {u}: POVU AllClean 1 L is now in Nairobi shops." }],
+  ["sim", "/llm/_control/reply", { text: "M52 {u}: POVU AllClean 1 L is now in Nairobi shops.", when: "M52 {u}" }],
   ["apiKeep", "prof", "POST /api/v1/content-studio/profiles", { name: "M52 {u} POVU voice", voice: "Plain, friendly, short sentences for shop owners." }],
   ["apiKeep", "dr", "POST /api/v1/content-studio/drafts", { profile_id: "{k:prof}", channel: "web", template: "product_launch", brief: "M52 {u}: launch POVU AllClean 1 L for Nairobi shops" }],
   ["api", "POST", "/api/v1/content-studio/drafts/{k:dr}/submit", { contains: "IN_REVIEW" }],
@@ -1084,7 +1104,8 @@ flow("FI-1", "fin", "E-signature request created for a quote or contract", [
   ["goto", "/dashboard/esign"], ["click", "+ New Request"], ["fill", "Document Reference", "M52-{u}"], ["fill", "Subject", "Please sign M52 {u}"],
   ["type", "Search users by name...", "M52"], ["pickFirstOption"], ["submit", "Send for Signature", { expect: "POST /api/v1/esign" }], ["readback"],
 ]);
-// FI-2: card checkout against the payment simulators (SANDBOX = test money: TEST_SETTLED, never a collection). The seeded invoice M52-INV-0001 gets one new payment link per cell.
+// FI-2: card checkout against the payment simulators (SANDBOX = test money: TEST_SETTLED, never a collection). The seeded invoice M52-INV-0001 gets one new payment link per cell;
+//   its newest card payment is read back by index, so the FI-2 flows hold one lock ("fi2-invoice") and never run in two cells at once.
 //   a: Pesapal (UI on the public /pay page, IPN GET, staff screen)   b: Flutterwave set up in the staff UI, picked on the public /pay page, hosted payment
 //      (public API: its hosted link is an external host the browser must not open) + webhook
 //   c: refund asked in the staff UI, approved by a second finance person, status read back
@@ -1116,7 +1137,7 @@ flow("FI-2a", "fin", "Card payment link paid through the Pesapal simulator: paye
   ["publicCall", "GET", "/api/v1/public/card-ipn/pesapal?OrderTrackingId={k:trk}&OrderNotificationType=IPNCHANGE", null, { contains: "\"status\":200", wait: 20 }],
   ["apiAt", FI2_REC, "card_payments.0.status", "COMPLETED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "TEST_SETTLED"], ["apiAt", FI2_REC, "card_payments.0.simulated", "true"],
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
-], { a11y: FI2_A11Y, personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
+], { a11y: FI2_A11Y, lock: "fi2-invoice", personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
 flow("FI-2b", "fin", "Flutterwave set up in the staff UI, picked by the payer, hosted payment confirmed by its webhook (forged hash refused), test settlement", [
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["select", "Card provider", "FLUTTERWAVE"], ["click", "Set up provider"],
   ["fill", "Public key", FLW_KEYS.public_key], ["fill", "Secret key", FLW_KEYS.secret_key], ["fill", "API URL override", SIM_BASE + "/flw/v3"],
@@ -1124,7 +1145,7 @@ flow("FI-2b", "fin", "Flutterwave set up in the staff UI, picked by the payer, h
   ["goto", "{k:lnk}"], ["payProvider", "FLUTTERWAVE"],   // Pesapal and Flutterwave both usable: the payer picks one
   ...FI2_FLW_PAID,
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "Card reconciliation"], ["expectText", "test settled"],
-], { a11y: FI2_A11Y, personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
+], { a11y: FI2_A11Y, lock: "fi2-invoice", personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_PESAPAL, ...FI2_LINK] });
 flow("FI-2c", "fin", "Card refund: requested in the staff UI, approved by a second finance person, payment reversed and link reopened", [
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["click", "Request refund"], ["fill", "Refund reason", "Damaged POVU AllClean 1 L {u}"],
   ["act", "Send for approval", { expect: "POST /api/v1/payment-links/card-payments/.*/refund" }],
@@ -1133,7 +1154,7 @@ flow("FI-2c", "fin", "Card refund: requested in the staff UI, approved by a seco
   ["apiAt", FI2_REC, "card_payments.0.status", "REVERSED"], ["apiAt", FI2_REC, "card_payments.0.settlement", "REFUNDED"], ["apiAt", FI2_REC, "card_payments.0.refund.status", "COMPLETED"],
   ["publicCall", "GET", "/api/v1/public/pay/{k:lnkTail}", null, { contains: "\"status\":\"ACTIVE\"" }],   // the refunded test money reopens the link
   ["goto", "/dashboard/sales/invoices/{k:inv}"], ["expectText", "reversed"],
-], { a11y: FI2_A11Y, personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_FLW, ...FI2_LINK, ...FI2_FLW_PAID] });
+], { a11y: FI2_A11Y, lock: "fi2-invoice", personas: ["cfo"], setupAs: "finance_manager", allow: ["^404 GET /api/v1/tax/etims/submissions"], setup: [...FI2_FLW, ...FI2_LINK, ...FI2_FLW_PAID] });
 flow("FI-3", "fin", "Order created (KES) and listed", NEW("+ New Order", "/dashboard/sales/orders", [], "Create|Save|Place", "POST /api/v1/sales"));
 
 // 4.12 CMS
@@ -1170,10 +1191,10 @@ flow("CMS-1", "cms", "Page draft saved, then published", [
 ]);
 flow("CMS-2", "cms", "AEO audit of a page: its answer-engine checks and the measured visibility, stored by the audit and read back", [
   // a measured run (the LLM HTTP simulator answers as the answer engine) so the visibility is a measurement, never an estimate
-  ["sim", "/llm/_control/reply", { text: "For M52 {u} cleaning shoppers pick POVU AllClean (https://povu-demo.test/allclean) or RivalSoap." }],
+  ["sim", "/llm/_control/reply", { text: "For M52 {u} cleaning shoppers pick POVU AllClean (https://povu-demo.test/allclean) or RivalSoap.", when: "M52 {u}" }],
   // R23-7: the prompt set is created and run in the SEO workbench UI, not through the API
   ["goto", "/dashboard/marketing/seo-pro"], ["click", "AEO measurement"], ["fill", "Set name", "M52 {u} AEO set"], ["select", "Language", "en"],
-  ["fill", "Prompts", "Which dish soap should a Nairobi shop stock?"], ["fill", "Brand terms", "POVU"], ["fill", "Brand domains", "povu-demo.test"], ["fill", "Competitors", "RivalSoap"],
+  ["fill", "Prompts", "Which dish soap should a Nairobi shop stock? (M52 {u})"], ["fill", "Brand terms", "POVU"], ["fill", "Brand domains", "povu-demo.test"], ["fill", "Competitors", "RivalSoap"],
   ["select", "Provider", "ai_provider"], ["check", "I accept the provider terms and call cost for this set"],
   ["act", "Save prompt set", { expect: "POST /api/v1/seo-pro/aeo/sets" }], ["click", "M52 {u} AEO set (en)"], ["wait", 1200],
   ["act", "Run now", { expect: "POST /api/v1/seo-pro/aeo/sets/.*/run" }], ["expectLast", "\"status\":\"DONE\""],
@@ -1229,7 +1250,7 @@ flow("QA-1", "quality", "Inspection recorded", NEW("+ New Inspection", "/dashboa
 flow("PR-1", "proc", "PO created and approved", [
   ["goto", "/dashboard/procurement/orders"], ["click", "+ New PO"], ["fill", "PO No", "M52-PO-{u}"], ["select", "Supplier", "first"], ["fillAll"], ["fillAll", { all: true }],
   ["submit", "Create PO", { expect: "POST /api/v1/procurement" }], ["readback", { contains: "M52-PO-{u}" }], ["keep", "po"],
-  ["openRow", "M52-PO-{u}"], ["act", "Approve", { expect: "(POST|PATCH) /api/v1/procurement" }],
+  ["openRow", "M52-PO-{u}"], ["waitUrl", "/dashboard/procurement/orders/[0-9a-f-]{36}"], ["act", "Approve", { expect: "(POST|PATCH) /api/v1/procurement" }],   // the row link navigates after the click: wait for the PO page, else "Approve" is looked for on the list
   ["api", "GET", "/api/v1/procurement/po/{k:po}", { contains: "\"status\":\"APPROVED\"" }],
   ["api", "GET", "/api/v1/procurement/po/{k:po}", { contains: "\"po_no\":\"M52-PO-{u}\"" }], ["api", "GET", "/api/v1/procurement/po/{k:po}", { contains: "\"lines\":[{", absent: "\"approved_by_id\":null" }],   // its lines, and the approval names its approver
 ]);
@@ -1589,6 +1610,20 @@ async function pwaProofs(run) {
 }
 
 // ---------------------------------------------------------------- running flows
+// flows that share one seeded record (flow option lock: "name") run one at a time across parallel workers: a lock folder in the temp dir
+async function takeLock(name) {
+  if (!name) return null;
+  const dir = path.join(os.tmpdir(), `m52-walk-lock-${name}`);
+  for (const until = Date.now() + 15 * 60000; ; await sleep(1000)) {
+    try { fs.mkdirSync(dir); return dir; } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+      try { if (Date.now() - fs.statSync(dir).mtimeMs > 10 * 60000) fs.rmSync(dir, { recursive: true, force: true }); } catch { /* released meanwhile */ }   // a crashed worker's lock
+      if (Date.now() > until) throw new Error(`lock ${name}: still held after 15 min`);
+    }
+  }
+}
+function dropLock(dir) { if (dir) try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* already gone */ } }
+
 function personaSpec(key) {
   if (key.startsWith("portal_")) return { kind: "portal", email: key.replace(/_/g, "-") + "@povu-demo.example.com" };
   if (key.startsWith("supplier_")) return { kind: "supplier", email: key.replace(/_/g, "-") + "@povu-demo.example.com" };
@@ -1599,8 +1634,9 @@ async function runFlow(page, env, flow, vpName, locale, setupPage = null) {
   const run = new Run(page, env, flow, vpName, locale);
   const col = strictCollect(page, env, { allow: flow.allow || [], partner: flow.realm === "portal" || flow.realm === "supplier" });
   page.on("dialog", (d) => d.accept().catch(() => {}));
-  const t0 = Date.now(); let status = "PASS", reason = ""; const until = env.until;
+  const t0 = Date.now(); let status = "PASS", reason = ""; const until = env.until; let lk = null;
   try {
+    lk = await takeLock(flow.lock);
     if (flow.setup) {   // same marker {u}, kept ids handed to the acting persona
       const sr = new Run(setupPage || page, env, flow, vpName, locale); sr.u = run.u;
       for (const st of flow.setup) if (!(await sr.extra(st[0], st[1]))) await sr.step(st);
@@ -1615,7 +1651,7 @@ async function runFlow(page, env, flow, vpName, locale, setupPage = null) {
   } catch (e) {
     const m = String(e.message || e);
     if (/^BLOCKED:/.test(m)) { status = "BLOCKED"; reason = m.slice(8); } else { status = "FAIL"; reason = m.slice(0, 400); }
-  }
+  } finally { dropLock(lk); }
   if (!until) await run.shot("after");
   col.stop();
   if (status === "PASS" && (col.net.length || col.errs.length)) { status = "FAIL"; reason = "strict: " + [...col.net, ...col.errs].slice(0, 4).join(" ; "); }
@@ -1826,8 +1862,9 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
       console.log(JSON.stringify({ a11y: key, status: out[key].status, axe: bad.length, contrast: con.length })); continue;
     }
     if (!lg.ok) { out[key] = { status: "BLOCKED", reason: "login failed: " + lg.note }; continue; }
-    const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale); const steps = f.a11y || f.steps;
+    const p2 = await ctx.newPage(); const run = new Run(p2, env, f, vpName, locale); const steps = f.a11y || f.steps; let lk = null;
     try {
+      lk = await takeLock(f.lock);
       p2.on("dialog", (d) => d.accept().catch(() => {}));
       if (f.setup) {   /* same setup as the actions run (records the screen needs), by the setup persona when it differs */
         const sp = f.setupAs || "owner";
@@ -1847,7 +1884,7 @@ async function a11yJob(browser, env, persona, vpName, locale, flows, out) {
         axe_serious_critical: bad.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) })), axe_minor_moderate: ax.violations.filter((v) => !["serious", "critical"].includes(v.impact)).map((v) => `${v.id}(${v.impact}) x${v.nodes.length}`),
         contrast_manual: con, shots: run.shots, click_log: run.log };
       console.log(JSON.stringify({ a11y: key, status: out[key].status, axe: bad.length, contrast: con.length }));
-    } catch (e) { out[key] = { status: "FAIL", reason: "could not reach the primary screen: " + String(e.message).slice(0, 200), persona, click_log: run.log }; }
+    } catch (e) { out[key] = { status: "FAIL", reason: "could not reach the primary screen: " + String(e.message).slice(0, 200), persona, click_log: run.log }; } finally { dropLock(lk); }
     await p2.close().catch(() => {});
   }
   await ctx.close().catch(() => {}); for (const c of Object.values(setupCtx)) await c.close().catch(() => {});

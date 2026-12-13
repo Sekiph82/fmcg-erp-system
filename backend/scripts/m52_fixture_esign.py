@@ -7,7 +7,7 @@
                                                                   (simulated mode, the matching private key, sealed like the UI does) and makes one
                                                                   SENT quotation with a line; prints the quotation id. The flow then sends it for
                                                                   signature through the real API.
-    python backend/scripts/m52_fixture_esign.py tick             the simulator advances every open envelope to its outcome (completed); prints a
+    python backend/scripts/m52_fixture_esign.py tick [Q-no]      the simulator advances the open envelopes (only the one of quote Q-no if given) to completed; prints a
                                                                   fixed id (the flow runner keeps a fixture's printed id)
 
 The simulator holds the envelopes in memory and starts with a long delay, so an envelope stays "sent" until `tick`. Disposable DATABASE_URL
@@ -21,6 +21,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+from urllib.parse import quote
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -127,10 +128,11 @@ def main() -> int:
                 time.sleep(3)
     if mode == "tick":
         ensure_sim()
-        call("/_control/tick?force=true", {})
+        only = sys.argv[2] if len(sys.argv) > 2 else ""   # a quote number: only that envelope advances
+        call("/_control/tick?force=true" + (f"&only={quote(only)}" if only else ""), {})
         print(NIL)
         return 0
-    print("usage: m52_fixture_esign.py setup <marker> | tick", file=sys.stderr)
+    print("usage: m52_fixture_esign.py setup <marker> | tick [quote-number]", file=sys.stderr)
     return 2
 
 

@@ -1,6 +1,25 @@
 {
  "mode": "a11y",
- "at": "2026-12-10T10:58:59.209Z",
+ "at": "2026-12-13T23:12:26.788Z",
+ "code_state_start": {
+  "sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+  "tree_dirty": true,
+  "dirty_paths": [
+   "M frontend/e2e/m52-actions.mjs",
+   " M frontend/e2e/m52-vo-flows.mjs"
+  ]
+ },
+ "code_state_end": {
+  "sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+  "tree_dirty": true,
+  "dirty_paths": [
+   "M frontend/e2e/m52-actions.mjs",
+   " M frontend/e2e/m52-vo-flows.mjs"
+  ]
+ },
+ "cells_by_code_sha": {
+  "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f+dirty": 1278
+ },
  "viewports": {
   "desktop": {
    "width": 1440,
@@ -17,7 +36,7 @@
   "tr"
  ],
  "cell_status": {
-  "PASS": 1284
+  "PASS": 1278
  },
  "flows_scripted": [
   "CRM-1",
@@ -134,11 +153,14 @@
   "VO-WL@coo",
   "VO-WL@production_supervisor",
   "VO-RI@owner",
+  "VO-RI@admin",
   "VO-RO@owner",
   "VO-RO@coo",
   "VO-RO@production_manager",
+  "VO-RO@admin",
   "VO-BA@owner",
   "VO-BA@coo",
+  "VO-BA@admin",
   "VO-BAI@owner",
   "VO-BAI@coo",
   "VO-BAI@admin",
@@ -251,44 +273,39 @@
  "delegated_results": {
   "ads": {
    "desktop.en": {
-    "PASS": 433,
-    "FAIL": 8,
-    "BLOCKED": 0
-   },
-   "mobile.en": {
-    "PASS": 335,
-    "FAIL": 6,
+    "PASS": 128,
+    "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 268,
-    "FAIL": 10,
+    "PASS": 128,
+    "FAIL": 0,
     "BLOCKED": 0
    },
    "desktop.sw": {
-    "PASS": 14,
+    "PASS": 128,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 128,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.tr": {
-    "PASS": 172,
-    "FAIL": 8,
+    "PASS": 128,
+    "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.sw": {
-    "PASS": 14,
+    "PASS": 128,
     "FAIL": 0,
     "BLOCKED": 0
    }
   },
   "audience": {
    "desktop.en": {
-    "PASS": 136,
-    "FAIL": 2,
-    "BLOCKED": 0
-   },
-   "mobile.en": {
-    "PASS": 122,
+    "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
    },
@@ -297,7 +314,22 @@
     "FAIL": 0,
     "BLOCKED": 0
    },
+   "mobile.en": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
    "mobile.tr": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "desktop.sw": {
+    "PASS": 61,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
     "PASS": 61,
     "FAIL": 0,
     "BLOCKED": 0
@@ -305,44 +337,39 @@
   },
   "social": {
    "desktop.en": {
-    "PASS": 1284,
-    "FAIL": 19,
-    "BLOCKED": 38
-   },
-   "mobile.en": {
-    "PASS": 1565,
-    "FAIL": 21,
-    "BLOCKED": 50
-   },
-   "desktop.sw": {
-    "PASS": 533,
-    "FAIL": 5,
-    "BLOCKED": 4
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
    },
    "desktop.tr": {
-    "PASS": 1122,
-    "FAIL": 25,
-    "BLOCKED": 20
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
    },
-   "mobile.sw": {
-    "PASS": 533,
-    "FAIL": 5,
-    "BLOCKED": 4
-   },
-   "mobile.tr": {
-    "PASS": 1119,
-    "FAIL": 25,
-    "BLOCKED": 22
-   }
-  },
-  "studio": {
-   "desktop.en": {
-    "PASS": 14,
+   "desktop.sw": {
+    "PASS": 359,
     "FAIL": 0,
     "BLOCKED": 0
    },
    "mobile.en": {
-    "PASS": 14,
+    "PASS": 349,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.tr": {
+    "PASS": 475,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
+    "PASS": 475,
+    "FAIL": 0,
+    "BLOCKED": 0
+   }
+  },
+  "studio": {
+   "desktop.en": {
+    "PASS": 7,
     "FAIL": 0,
     "BLOCKED": 0
    },
@@ -351,7 +378,22 @@
     "FAIL": 0,
     "BLOCKED": 0
    },
+   "desktop.sw": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.en": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
    "mobile.tr": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0
+   },
+   "mobile.sw": {
     "PASS": 7,
     "FAIL": 0,
     "BLOCKED": 0

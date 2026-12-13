@@ -1,0 +1,39 @@
+code: 98cfa62b166e0f4f6985afe36c3828fbbfefbb7f tree_dirty=true
+{"flow":"AI-3|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-5t|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-3|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-3|desktop.tr","status":"PASS","reason":""}
+{"flow":"CRM-5t|desktop.sw","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.en","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.en","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.sw","status":"PASS","reason":""}
+{"flow":"CRM-5t|desktop.tr","status":"PASS","reason":""}
+{"flow":"AI-3|mobile.tr","status":"PASS","reason":""}
+{"flow":"CRM-5t|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-5t|mobile.sw","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.sw","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|desktop.en","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|desktop.en","status":"PASS","reason":""}
+{"flow":"CRM-5t|mobile.tr","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|desktop.sw","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|desktop.sw","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|desktop.sw","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|desktop.tr","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|desktop.tr","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|desktop.tr","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|desktop.tr","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|mobile.en","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|mobile.sw","status":"PASS","reason":""}
+{"flow":"FI-2a@cfo|mobile.tr","status":"PASS","reason":""}
+{"flow":"MK-2@cmo|mobile.tr","status":"PASS","reason":""}
+{"flow":"FI-2b@cfo|mobile.tr","status":"PASS","reason":""}
+{"flow":"FI-2c@cfo|mobile.tr","status":"PASS","reason":""}
+TOTAL {"PASS":343}
+exit 0

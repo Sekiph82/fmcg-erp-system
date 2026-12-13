@@ -1,19 +1,19 @@
 {
  "category": "4.15 Quality",
- "updated": "2026-12-10T14:15:14.297Z",
+ "updated": "2026-12-13T23:11:40.186Z",
  "cells": {
   "QA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3971,
+   "ms": 3106,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"lkh725o\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"ch9wyvy\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -22,27 +22,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "lkh725o",
-    "bytes": 55990
+    "contains": "ch9wyvy",
+    "bytes": 22562
    },
    "shots": {
     "before": "shots/QA-1/desktop-en-before.jpg",
     "after": "shots/QA-1/desktop-en-after.jpg"
    },
-   "notes": []
+   "notes": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "QA-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 4562,
+   "ms": 3574,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"lrwofs0\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"ct9u26t\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -51,27 +53,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "lrwofs0",
-    "bytes": 56830
+    "contains": "ct9u26t",
+    "bytes": 23402
    },
    "shots": {
     "before": "shots/QA-1/desktop-sw-before.jpg",
     "after": "shots/QA-1/desktop-sw-after.jpg"
    },
-   "notes": []
+   "notes": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "QA-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3783,
+   "ms": 4477,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"lz9xipa\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"d4i7yvc\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -80,27 +84,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "lz9xipa",
-    "bytes": 57662
+    "contains": "d4i7yvc",
+    "bytes": 24234
    },
    "shots": {
     "before": "shots/QA-1/desktop-tr-before.jpg",
     "after": "shots/QA-1/desktop-tr-after.jpg"
    },
-   "notes": []
+   "notes": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "QA-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3520,
+   "ms": 2759,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"m6sp4ro\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"dgw0853\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -109,27 +115,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "m6sp4ro",
-    "bytes": 58497
+    "contains": "dgw0853",
+    "bytes": 25069
    },
    "shots": {
     "before": "shots/QA-1/mobile-en-before.jpg",
     "after": "shots/QA-1/mobile-en-after.jpg"
    },
-   "notes": []
+   "notes": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "QA-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3406,
+   "ms": 2611,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"md23747\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"ds952m5\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -138,27 +146,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "md23747",
-    "bytes": 59337
+    "contains": "ds952m5",
+    "bytes": 25909
    },
    "shots": {
     "before": "shots/QA-1/mobile-sw-before.jpg",
     "after": "shots/QA-1/mobile-sw-after.jpg"
    },
-   "notes": []
+   "notes": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   },
   "QA-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Inspection recorded",
-   "ms": 3277,
+   "ms": 2584,
    "click_log": [
     "1. open /dashboard/quality",
     "2. click \"+ New Inspection\"",
     "3. fill 2 required field(s) with synthetic values",
     "4. click \"Create Inspection\"",
-    "5. backend readback GET /api/v1/quality/inspections contains \"mj0cqh3\""
+    "5. backend readback GET /api/v1/quality/inspections contains \"e1skz49\""
    ],
    "xhr": [
     "201 POST /api/v1/quality/inspections/"
@@ -167,14 +177,16 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/quality/inspections",
-    "contains": "mj0cqh3",
-    "bytes": 60169
+    "contains": "e1skz49",
+    "bytes": 26741
    },
    "shots": {
     "before": "shots/QA-1/mobile-tr-before.jpg",
     "after": "shots/QA-1/mobile-tr-after.jpg"
    },
-   "notes": []
+   "notes": [],
+   "code_sha": "98cfa62b166e0f4f6985afe36c3828fbbfefbb7f",
+   "tree_dirty": true
   }
  }
 }
