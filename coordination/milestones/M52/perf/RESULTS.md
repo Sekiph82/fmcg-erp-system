@@ -861,3 +861,27 @@ Same layout as runs 18-20. Started 5 minutes after the worker, back to back. Hos
   The 25-user verdict is therefore "8 of 8 most of the time, never below 7 of 8", not a stable 8 of 8.
 - Integrity after runs 21-22: 28 of 28 checks (522 driver writes, none lost): integrity_after_runs_21_22.json.
 - Not done: production-class server measurement (owner); 100-user budgets on two web workers.
+
+## Run 23 (2026-12-13, code_sha e21eabb4, tree_dirty false): SHA-stamped repeat of run 18 after the 24 re-score fixes
+
+Same layout as runs 18-22: web `uvicorn --workers 2` with `RUN_BACKGROUND_JOBS_IN_WEB=false`, separate `python -m app.worker` settled
+5 min first, heavy endpoints included, restricted application role `m52perf_app`, 45 s per phase. DB `m52_perf` migrated
+20270101_0144 -> 20270102_0145 (sales order line backorder) before the run. Procedure: `run_23_procedure.sh`.
+Host: the persona walk stack and the test service containers were stopped; the owner's own containers (povu-connect, fmcg-erp-system-*)
+kept running, `ram_used_pct_at_start` 92.1%.
+
+| run | 25 users: classes inside budget | recovery: classes inside budget | 25-user / recovery errors | 100 users classes inside | errors 100 / 250 users |
+|---|---|---|---|---|---|
+| 23 | **8 of 8** | 5 of 8 (list, dashboard, write: p99 only, 10.9-11.4 s) | 0 / 0 | 3 of 8 | 1 / 6 |
+
+- 25 users: 8 of 8, 0 errors in 1530 requests. Runs 18-23 together: 8 of 8 in 4 of 6 runs, 7 of 8 in 2.
+- Recovery: p50 and p95 inside budget for every class (list p95 179 ms, write p95 650 ms); three p99 values of about 11 s equal the
+  stress-phase latencies (p95 10-12 s) — requests queued during stress that finish at the start of recovery. The backlog probe reported
+  the queue drained after 3.3 s; the 45 s recovery window still counts those late completions. Not a steady-state regression.
+- 100 users: 3 of 8 (dashboard, report, warehouse inside), 1 error in 2837; both web workers at 100% CPU (203% process CPU). Same limit
+  as runs 16-22: two web processes, not the host.
+- 250 users: 6 errors in 2215 (0.27%), budget <= 5%.
+- Integrity after run 23: 28 of 28 checks (291 driver writes, none lost): integrity_after_run_23.json.
+- Full tables: run_23_head_shipped_web_plus_worker.md.
+
+Not done: production-class server measurement (owner); 100-user budgets on two web workers.
