@@ -109,10 +109,10 @@ def _me(user: PortalUser, customer=None) -> dict:
             "customer_name": customer.name if customer else None, "currency": customer.currency if customer else a.default_currency}
 
 
-async def _price(db: AsyncSession, product, customer, distributor_id, quantity: Decimal):
+async def _price(db: AsyncSession, product, customer, distributor_id, quantity: Decimal, cache: Optional[dict] = None):
     from app.services.customer_pricing import unit_price
 
-    return await unit_price(db, product, customer, distributor_id, quantity)
+    return await unit_price(db, product, customer, distributor_id, quantity, cache=cache)
 
 
 # ── sign-in ───────────────────────────────────────────────────────────────────
@@ -365,6 +365,9 @@ async def dashboard(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSe
     return await svc.get_portal_dashboard(db, user.account)
 
 
+CATALOG_SCAN = 5000   # active products looked at per catalogue call (priced first, then paged)
+
+
 @router.get("/catalog")
 async def catalog(search: Optional[str] = Query(None, max_length=100), page: int = Query(1, ge=1, le=500),
                   user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
@@ -375,17 +378,21 @@ async def catalog(search: Optional[str] = Query(None, max_length=100), page: int
     if search:
         like = f"%{search.strip()}%"
         q = q.where(or_(Product.name.ilike(like), Product.sku.ilike(like)))
-    rows = (await db.execute(q.order_by(Product.name).offset((page - 1) * 50).limit(50))).scalars().all()
     dist = _distributor_id(user)
     from app.services import atp_service
 
+    # page over the orderable products: a product without a price is skipped BEFORE paging, so unpriced products that sort
+    # first can no longer fill page 1 and show the customer an empty catalogue
+    priced, cache = [], {}
+    for p in (await db.execute(q.order_by(Product.name).limit(CATALOG_SCAN))).scalars():
+        price = await _price(db, p, customer, dist, Decimal("1"), cache=cache)
+        if price is not None:
+            priced.append((p, price))
+    rows = priced[(page - 1) * 50:page * 50]
     # coarse availability only (no stock figures): in stock now, or on backorder with the next planned supply date
-    avail = await atp_service.availability_flags(db, [p.id for p in rows])
+    avail = await atp_service.availability_flags(db, [p.id for p, _ in rows])
     items = []
-    for p in rows:
-        price = await _price(db, p, customer, dist, Decimal("1"))
-        if price is None:
-            continue  # not orderable without a price
+    for p, price in rows:
         a = avail.get(str(p.id), {"status": "on_backorder", "next_supply_date": None})
         items.append({"product_id": str(p.id), "sku": p.sku, "name": p.name, "uom": p.uom.value,
                       "units_per_carton": p.units_per_carton,
@@ -394,7 +401,7 @@ async def catalog(search: Optional[str] = Query(None, max_length=100), page: int
     if page == 1 and not search:   # M47.S01.T008: a catalogue visit is a product-usage signal for customer health
         await svc._log_activity(db, str(user.id), str(user.portal_account_id), PortalActivityType.OTHER, "catalog_view")
         await db.commit()
-    return {"currency": customer.currency, "page": page, "items": items, "has_more": len(rows) == 50}
+    return {"currency": customer.currency, "page": page, "items": items, "has_more": len(priced) > page * 50}
 
 
 VAN_LIVE_MINUTES = 15   # a van that has not reported for this long is off the map

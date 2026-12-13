@@ -1,0 +1,5 @@
+code: 6670c577666779d722c35bf00f190468c8962313 tree_dirty=true
+{"flow":"PR-1|desktop.en","status":"PASS","reason":""}
+{"flow":"LG-2|desktop.en","status":"PASS","reason":""}
+TOTAL {"PASS":2}
+exit 0
