@@ -190,7 +190,8 @@ class Run {
   }
   /** the open dialog (last one), else main, else body */
   async scope() {
-    const dlg = this.page.locator("[role=dialog]:visible, [aria-modal=true]:visible, .fixed.inset-0:visible").last();
+    // an overlay counts only when it holds controls: the Modal's backdrop is itself a .fixed.inset-0 sibling of the form panel
+    const dlg = this.page.locator("[role=dialog]:visible, [aria-modal=true]:visible, .fixed.inset-0:visible").filter({ has: this.page.locator("input, select, textarea, button") }).last();
     if (await dlg.count()) return dlg;
     const m = this.page.locator("main, [role=main]").first();
     return (await m.count()) ? m : this.page.locator("body");
@@ -914,7 +915,7 @@ flow("DI-5", "data", "Search Console pull larger than the 50 000-row cap: stops 
 // 4.10 AI
 flow("AI-1", "ai", "AI chat answers (mock provider fallback) with a visible notice", [
   ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }], ["expectNoText", "Thinking…"], ["expectText", "Mock mode"],
-], { allow: ["^50[23] POST /api/v1/ai"] });
+], { allow: ["^50[23] POST /api/v1/ai"], phase: "ads" });   // the mock notice needs a backend with no AI provider: phase "ads" (web wires the LLM simulator)
 flow("AI-1p", "ai", "AI chat answered by the configured provider (LLM HTTP simulator, backend phase web), not the mock", [
   ["sim", "/llm/_control/reply", { text: "POVU AllClean 1 L led Nairobi sales (M52 {u} provider answer)" }],
   ["goto", "/dashboard/ai?tab=chat"], ["type", "Ask about sales, inventory, orders, suppliers...", "Which POVU product sold most in Nairobi last month?"], ["act", "Send", { expect: "POST /api/v1/ai/chat", timeout: 45000 }],
@@ -951,6 +952,7 @@ flow("AI-3", "ai", "Agent builder: create an agent from a template, edit, valida
 // the CTO publishes it in the UI; the owner runs it; the CTO (not the runner) approves the parked step in the UI; the next
 // worker tick finishes the run and its trace shows the approved branch.
 flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the approval gate in the UI, run finishes on the approved path", [
+  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (200/day by default) this flow needs
   // four eyes, three people: cto builds the agent and asks for publication, m52_owner (own browser session) publishes it in the UI
   ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} approval agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
     { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
@@ -969,6 +971,7 @@ flow("AB-1", "ai", "Agent builder: publish by a second person, run, decide the a
   ["api", "GET", "/api/v1/ai-agents/gates", { absent: "M52 {u}: send the POVU weekly stock note?" }],   // the decided gate is no longer waiting
 ], { personas: ["cto"], setup: [] });
 flow("AB-2", "ai", "Agent builder: publish by a second person, run, DENY the approval gate in the UI, run finishes on the denial path", [
+  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (200/day by default) this flow needs
   // four eyes, three people: cto builds the agent and asks for publication, m52_owner (own browser session) publishes it in the UI
   ["apiKeep", "ag", "POST /api/v1/ai-agents", { name: "M52 {u} denial agent", definition: { trigger: { type: "manual" }, tools: [], steps: [
     { id: "s1", type: "approval", message: "M52 {u}: send the POVU weekly stock note?", next: "s2", on_deny: "s3" },
@@ -1017,6 +1020,7 @@ flow("AI-5", "ai", "AI governance and cost: budget/usage dashboard shows spend, 
 // AI-5b: a published agent's run reserves and spends budget (AGENT counter), then a per-user cap below one run's reservation
 // makes the next run BLOCKED with the budget reason; the cap is put back to its default (2).
 flow("AI-5b", "ai", "AI governance: a run spends budget, a lowered per-user cap refuses the next run, limit restored", [
+  ["fixture", "m52_age_ai_runs.py"],   // earlier walks today must not use up the per-user manual-run cap (200/day by default) this flow needs
   ["goto", "/dashboard/ai/agents"], ["click", "M52 {u} budget agent"], ["expectText", "pending"],
   ["clickRow", "pending", "Approve", { expect: "POST /api/v1/ai-agents/.*/versions/1/approve" }],
   ["act", "Run published v", { expect: "POST /api/v1/ai-agents/.*/run" }], ["expectLast", "\"status\":\"DONE\""],
@@ -1193,7 +1197,7 @@ flow("BL-1", "cms", "Blog post written with author and meta tags, published, ser
 // 4.13 Manufacturing
 flow("MF-1", "mfg", "Work order created", [
   ["goto", "/dashboard/production/work-orders"], ["click", "+ New Order"], ["fill", "Order No *", "M52-WO-{u}"], ["select", "Product *", "M52-DS-750"], ["select", "Recipe (Approved) *", "first"], ["select", "FG Target Warehouse *", "first"],
-  ["fill", "Scheduled Start *", "{yr}-03-04T08:00"], ["fill", "Scheduled End *", "{yr}-03-04T17:00"],
+  ["fill", "Scheduled Start *", "{soon}T08:00"], ["fill", "Scheduled End *", "{soon}T17:00"],
   ["submit", "Create Order", { expect: "POST /api/v1/production" }], ["readback", { contains: "M52-WO-{u}" }],
 ]);
 flow("MF-2", "mfg", "MRP run completes and its suggestions are listed for that run", [
@@ -1235,7 +1239,8 @@ flow("LG-1a", "log", "Rep day: check in at a stop and save the visit (GPS)", [
   ["goto", "/dashboard/field"], ["openRow", "Mama Njeri"], ["click", "Check in"], ["select", "Visit result", "first"], ["submit", "Save visit", { expect: "POST /api/v1/field/visits" }], ["readback", { url: "/api/v1/field/today", contains: "$id" }],
 ], { persona: "field_rep_foot", geo: true });
 flow("LG-1b", "log", "Driver: start trip and prove delivery (signature, GPS)", [
-  ["fixture", "m52_reset_driver_trip.py"], ["goto", "/dashboard/field"], ["act", "Start trip", { expect: "POST /api/v1/field/trips/.*/start" }], ["openRow", "Mama Njeri"],
+  ["fixture", "m52_reset_driver_trip.py"], ["goto", "/dashboard/field"], ["act", "Start trip", { expect: "POST /api/v1/field/trips/.*/start" }],
+  ["openRow", "M52-SHP-delivery_driver ·"],   // the driver has 12 seeded trips (one per parallel cell): open the stop of the first one, the trip just started
   ["fill", "Received by", "Wanjiku {u}"], ["draw"], ["submit", "Confirm delivery", { expect: "POST /api/v1/field/trip-orders/.*/deliver" }], ["readback", { url: "/api/v1/field/trips", contains: "DELIVERED" }],
 ], { persona: "delivery_driver", geo: true });
 flow("LG-1c", "log", "Collector: record a collection against an open invoice", [
@@ -1677,15 +1682,21 @@ export async function runMode(mode, env) {
     const only = env.opt("flow", "").split(",").filter(Boolean);
     const cats = env.opt("category", "").split(",").filter(Boolean);
     let flows = FLOWS.filter((f) => (!only.length || only.some((o) => f.id === o || f.id.startsWith(o))) && (!cats.length || cats.includes(f.cat)));
-    const scripted = flows.filter((f) => !f.status && (mode === "a11y" || f.steps[0][0] !== "authPage"));
+    // each flow names the m52_walk_sims.py backend phase it needs (default "web"); M52_BACKEND_PHASE = the phase now running
+    const phaseNow = process.env.M52_BACKEND_PHASE || "web"; const otherPhase = flows.filter((f) => !f.status && (f.phase || "web") !== phaseNow).map((f) => f.id);
+    if (otherPhase.length) console.log(`backend phase ${phaseNow}: skipping ${otherPhase.length} flow(s) of another phase: ${otherPhase.join(",")}`);
+    const scripted = flows.filter((f) => !f.status && (f.phase || "web") === phaseNow && (mode === "a11y" || f.steps[0][0] !== "authPage"));
     env.until = mode === "a11y" ? true : false;
     const jobs = []; const byPersona = {};
     for (const f of scripted) (byPersona[f.persona] ||= []).push(f);
     for (const [persona, fl] of Object.entries(byPersona)) for (const v of env.VIEWPORTS) for (const l of env.LOCALES) jobs.push([persona, v, l, fl]);
-    const results = {}; let next = 0;
-    const worker = async () => { while (next < jobs.length) { const [pe, v, l, fl] = jobs[next++]; const out = {}; try { if (mode === "a11y") await a11yJob(browser, env, pe, v, l, fl, out); else await actionsJob(browser, env, pe, v, l, fl, out); } catch (e) { for (const f of fl) out[`${f.id}|${v}.${l}`] = { status: "BLOCKED", reason: "job failed: " + String(e.message).slice(0, 200), persona: pe }; } Object.assign(results, out); fs.mkdirSync(path.join(outDir, "runs"), { recursive: true }); const rf = path.join(outDir, "runs", `${mode}-${safe(pe)}-${v}-${l}.json`); let prev = {}; if (only.length || cats.length) { try { prev = JSON.parse(fs.readFileSync(rf, "utf8")); } catch { prev = {}; } }   // a --flow/--cat subset run replaces only its own cells; a full run rewrites the file
+    const results = {};
+    // one job per persona at a time: cells of one login share its session, fixtures (driver trip reset, chat aging) and records
+    const busy = new Set(); const taken = new Array(jobs.length).fill(false);
+    const pick = async () => { for (;;) { const i = taken.findIndex((t, k) => !t && !busy.has(jobs[k][0])); if (i >= 0) { taken[i] = true; busy.add(jobs[i][0]); return jobs[i]; } if (taken.every(Boolean)) return null; await new Promise((r) => setTimeout(r, 500)); } };
+    const worker = async () => { for (let job; (job = await pick());) { const [pe, v, l, fl] = job; const out = {}; try { if (mode === "a11y") await a11yJob(browser, env, pe, v, l, fl, out); else await actionsJob(browser, env, pe, v, l, fl, out); } catch (e) { for (const f of fl) out[`${f.id}|${v}.${l}`] = { status: "BLOCKED", reason: "job failed: " + String(e.message).slice(0, 200), persona: pe }; } Object.assign(results, out); fs.mkdirSync(path.join(outDir, "runs"), { recursive: true }); const rf = path.join(outDir, "runs", `${mode}-${safe(pe)}-${v}-${l}.json`); let prev = {}; if (only.length || cats.length) { try { prev = JSON.parse(fs.readFileSync(rf, "utf8")); } catch { prev = {}; } }   // a --flow/--cat subset run replaces only its own cells; a full run rewrites the file
       for (const c of Object.values(out)) { c.code_sha = code0.sha; c.tree_dirty = code0.tree_dirty; }
-      fs.writeFileSync(rf, JSON.stringify({ ...prev, ...out })); } };
+      fs.writeFileSync(rf, JSON.stringify({ ...prev, ...out })); busy.delete(pe); } };
     await Promise.all(Array.from({ length: Math.max(1, env.WORKERS) }, worker));
     fs.mkdirSync(path.join(outDir, "runs"), { recursive: true });
     // merge every run file of this mode into one file per category (a re-run of a subset replaces only its own cells)

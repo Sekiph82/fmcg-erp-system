@@ -44,7 +44,7 @@ from app.models.ai_hub import AIAgent, AIAgentJob, AIAgentVersion
 from app.services.ai_provider import ProviderError as _ProviderErr
 
 DEFAULT_SETTINGS = {"kill_switch": False, "use_provider": False, "rate_input_per_1k": 0.003, "rate_output_per_1k": 0.015,
-                    "company_cost_per_day": 5.0, "user_manual_runs_per_day": 50,
+                    "company_cost_per_day": 5.0, "user_manual_runs_per_day": 200,
                     "user_cost_per_day": 2.0, "reserve_tokens": 4000}
 DEFAULT_BUDGETS = {"max_runs_per_day": 24, "max_tokens_per_run": 20000, "max_cost_per_day": 1.0}
 MAX_ATTEMPTS = 3

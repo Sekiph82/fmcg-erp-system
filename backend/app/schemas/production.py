@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional, List
 from decimal import Decimal
 from datetime import datetime
@@ -79,6 +79,14 @@ class ProductionOrderCreate(BaseModel):
     scheduled_start: datetime
     scheduled_end: datetime
     notes: Optional[str] = None
+
+    @field_validator("scheduled_start", "scheduled_end")
+    @classmethod
+    def _plausible_year(cls, v: datetime) -> datetime:
+        # a mistyped year (e.g. 4706) must be a 422 the planner can correct, not a 500 from the date conversion
+        if not 2000 <= v.year <= 2100:
+            raise ValueError("Scheduled dates must be between the years 2000 and 2100.")
+        return v
 
 
 class ProductionOrderRead(BaseModel):
