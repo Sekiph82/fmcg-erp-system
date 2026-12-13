@@ -1,14 +1,12 @@
 {
- "at": "2026-12-03T20:09:27.120Z",
- "applicable_cells": 66474,
- "with_result": 66474,
+ "at": "2026-12-13T05:02:59.513Z",
+ "applicable_cells": 70494,
+ "with_result": 70494,
  "without_result": 0,
  "orphan_result_keys": 0,
  "orphans_pruned": false,
  "status_of_covered": {
-  "PASS": 64963,
-  "BLOCKED": 1445,
-  "ACTION_VISIBLE_ONLY": 66
+  "PASS": 70494
  },
  "personas_with_missing": 0,
  "missing_by_persona_and_screen": {},
