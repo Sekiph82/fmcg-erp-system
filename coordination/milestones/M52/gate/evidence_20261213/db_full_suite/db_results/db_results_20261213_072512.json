@@ -1,0 +1,60 @@
+{
+  "sha": "53b212ff4a8ec03789e865805d246e51e9e7a1f8",
+  "template": "m62_tmpl",
+  "s3_service": "moto_server SigV4-enforcing 127.0.0.1:9011",
+  "totals": {
+    "PASS": 2
+  },
+  "results": [
+    {
+      "file": "test_m38_clamav_scan_db.py",
+      "flags": [
+        "M38_AV_DISPOSABLE_TEST_DATABASE"
+      ],
+      "legacy_flags": [
+        "M38_AV_DISPOSABLE_TEST_DATABASE"
+      ],
+      "db_name": "fmcg_m38_av_9b0fe86c01f55384ee255fa8",
+      "needs_db2": false,
+      "prep": false,
+      "services": [
+        "CLAMAV_TEST_HOST"
+      ],
+      "class": "SERVICE_REQUIRED",
+      "note": "CLAMAV_TEST_HOST: ClamAV clamd, e.g. 127.0.0.1:53310",
+      "name_rule": {
+        "regexes": [
+          "fmcg_m38_av_[a-f0-9]{24}"
+        ],
+        "startswith": []
+      },
+      "summary": "2 passed, 78 warnings in 16.68s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "file": "test_m45_s01_t007_service_agent.py",
+      "flags": [
+        "M45_DB"
+      ],
+      "legacy_flags": [],
+      "db_name": "m48r_883e2731cc9a519c7a78",
+      "needs_db2": false,
+      "prep": false,
+      "services": [],
+      "class": "RUN",
+      "note": "",
+      "summary": "2 passed, 2 warnings in 5.19s",
+      "counts": {
+        "passed": 2
+      },
+      "rc": 0,
+      "skip_reasons": [],
+      "status": "PASS"
+    }
+  ]
+}
