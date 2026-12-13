@@ -1,0 +1,30 @@
+{
+ "steps": [
+  {
+   "step": "online route",
+   "cached_lists": 10
+  },
+  {
+   "step": "offline reload",
+   "ok": true
+  },
+  {
+   "step": "visit queued",
+   "ok": true
+  },
+  {
+   "step": "order queued",
+   "ok": true
+  },
+  {
+   "step": "collection queued",
+   "receipt_code": "R-2D5EF-49A22"
+  },
+  {
+   "step": "queue survives reload",
+   "ok": true
+  }
+ ],
+ "ok": false,
+ "error": "server refused queued work"
+}

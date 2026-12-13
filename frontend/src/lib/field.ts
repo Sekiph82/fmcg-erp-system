@@ -1,6 +1,7 @@
 // Field app client (staff session): rep "my day", orders, collections, driver trips, outlet audits, supervision.
 import { useEffect } from "react";
 import { apiFetch } from "@/lib/api";
+import { enqueue, flushQueue, readQueue, setQueueUser, type Queued, type QueuedKind } from "@/lib/field_outbox";
 
 export class FieldError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -20,6 +21,70 @@ export const fpost = <T,>(path: string, data: unknown) => fx<T>(path, { method: 
 
 /** A fresh idempotency key; keep it until the server answered, so a resend after a dropped connection is not a duplicate. */
 export const newRef = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+
+// ── offline (owner 2026-12-13) ────────────────────────────────────────────────
+
+let fieldUser = "anon";
+/** Whose phone data this is: the saved copies and the queue are kept per user. */
+export function setFieldUser(userId?: string | number | null) { fieldUser = userId ? String(userId) : "anon"; setQueueUser(userId); }
+
+/** Try again later? No network, the server down or busy, or a sign-in needed. Any other answer from the server is final. */
+export const retryable = (e: unknown) => !(e instanceof FieldError) || e.status >= 500 || [401, 408, 429].includes(e.status);
+
+const CACHE = "povu.field.cache.";
+/** GET that keeps the last good answer on this phone; without network it returns that copy and when it was saved. */
+export async function fxCached<T>(path: string): Promise<{ data: T; savedAt: string | null }> {
+  const key = `${CACHE}${fieldUser}.${path}`;
+  try {
+    const data = await fx<T>(path);
+    try { localStorage.setItem(key, JSON.stringify({ at: new Date().toISOString(), data })); } catch { /* storage full: still online */ }
+    return { data, savedAt: null };
+  } catch (e) {
+    const saved = retryable(e) ? localStorage.getItem(key) : null;
+    if (!saved) throw e;
+    const { at, data } = JSON.parse(saved) as { at: string; data: T };
+    return { data, savedAt: at };
+  }
+}
+
+/** Sign-out: drop the saved copies (customers, invoices, prices). Unsent work in the queue stays for that user. */
+export function clearFieldCache() {
+  if (typeof localStorage === "undefined") return;
+  for (const k of Object.keys(localStorage)) if (k.startsWith(CACHE)) localStorage.removeItem(k);
+}
+
+export const OUTBOX_EVENT = "povu-field-outbox";
+const changed = () => { if (typeof window !== "undefined") window.dispatchEvent(new Event(OUTBOX_EVENT)); };
+
+/** Send now, or keep it on the phone when there is no network (or earlier work is still waiting, so the order is kept).
+ *  captured_at = now, so the server dates it by when the rep did it. */
+export async function sendOrQueue<T>(kind: QueuedKind, path: string, body: Record<string, unknown>, label: string, customerId: string)
+  : Promise<{ queued: true } | { queued: false; result: T }> {
+  const b = { ...body, captured_at: new Date().toISOString() };
+  const item: Queued = { ref: String(body.client_ref), kind, path, body: b, label, customer_id: customerId, at: b.captured_at };
+  const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+  if (offline || readQueue().length) { enqueue(item); changed(); return { queued: true }; }
+  try {
+    return { queued: false, result: await fpost<T>(path, b) };
+  } catch (e) {
+    if (!retryable(e)) throw e;
+    enqueue(item); changed();
+    return { queued: true };
+  }
+}
+
+/** Send what waits on this phone (front to back); returns how many went and how many the server refused. */
+export async function syncQueue() {
+  const r = await flushQueue((path, body) => fpost(path, body), retryable);
+  if (r.sent || r.rejected) changed();
+  return r;
+}
+
+/** The receipt code shown to the customer for a collection; same rule as the server (field_app.receipt_code). */
+export function receiptCode(clientRef: string) {
+  const k = clientRef.replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 10);
+  return `R-${k.slice(0, 5)}-${k.slice(5)}`;
+}
 
 /** A GPS fix with its accuracy radius (metres), or why there is none ("denied" = the user/browser blocked location). */
 export type Fix = { lat: number; lng: number; accuracy: number; at: number } | { error: "denied" | "unavailable" };   // at = fix time (ms)

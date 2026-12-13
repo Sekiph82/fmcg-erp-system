@@ -16377,7 +16377,20 @@
   "cancelled": "cancelled",
   "deleted": "deleted",
   "Search quote no. or customer": "Search quote no. or customer",
-  "Search quotes": "Search quotes"
+  "Search quotes": "Search quotes",
+  "{count} saved on this phone, waiting for network. They are sent by themselves; do not clear the browser data.": "{count} saved on this phone, waiting for network. They are sent by themselves; do not clear the browser data.",
+  "The server refused work saved on this phone; it was not recorded:": "The server refused work saved on this phone; it was not recorded:",
+  "I have noted these": "I have noted these",
+  "No network: showing the copy saved on this phone at {time}.": "No network: showing the copy saved on this phone at {time}.",
+  "saved on phone": "saved on phone",
+  "Visit to {name}": "Visit to {name}",
+  "Visit to {name} saved on this phone; it is sent when there is network.": "Visit to {name} saved on this phone; it is sent when there is network.",
+  "The photo needs network: add it again later.": "The photo needs network: add it again later.",
+  "Order for {name} · {kes}": "Order for {name} · {kes}",
+  "Order for {name} saved on this phone; it is sent when there is network, and the server confirms the prices then.": "Order for {name} saved on this phone; it is sent when there is network, and the server confirms the prices then.",
+  "Collection {code} from {name} · {amount}": "Collection {code} from {name} · {amount}",
+  "Receipt {code} · {amount} saved on this phone. Give the customer this code: they see it in their POVU account once this phone has network.": "Receipt {code} · {amount} saved on this phone. Give the customer this code: they see it in their POVU account once this phone has network.",
+  "Receipt {code} · collection {collection_no} recorded. Give the customer this code: they see it in their POVU account. Finance confirms it.": "Receipt {code} · collection {collection_no} recorded. Give the customer this code: they see it in their POVU account. Finance confirms it."
  },
  "sw": {
   " (ERP + {provider} calendar)": " (ERP + kalenda ya {provider})",
@@ -32757,7 +32770,20 @@
   "cancelled": "imeghairiwa",
   "deleted": "imefutwa",
   "Search quote no. or customer": "Tafuta nambari ya nukuu au mteja",
-  "Search quotes": "Tafuta nukuu"
+  "Search quotes": "Tafuta nukuu",
+  "{count} saved on this phone, waiting for network. They are sent by themselves; do not clear the browser data.": "{count} zimehifadhiwa kwenye simu hii, zinasubiri mtandao. Zitatumwa zenyewe; usifute data ya kivinjari.",
+  "The server refused work saved on this phone; it was not recorded:": "Seva imekataa kazi iliyohifadhiwa kwenye simu hii; haijarekodiwa:",
+  "I have noted these": "Nimezinukuu",
+  "No network: showing the copy saved on this phone at {time}.": "Hakuna mtandao: inaonyesha nakala iliyohifadhiwa kwenye simu hii saa {time}.",
+  "saved on phone": "imehifadhiwa kwenye simu",
+  "Visit to {name}": "Ziara kwa {name}",
+  "Visit to {name} saved on this phone; it is sent when there is network.": "Ziara kwa {name} imehifadhiwa kwenye simu hii; itatumwa mtandao ukipatikana.",
+  "The photo needs network: add it again later.": "Picha inahitaji mtandao: iongeze tena baadaye.",
+  "Order for {name} · {kes}": "Oda ya {name} · {kes}",
+  "Order for {name} saved on this phone; it is sent when there is network, and the server confirms the prices then.": "Oda ya {name} imehifadhiwa kwenye simu hii; itatumwa mtandao ukipatikana, na seva itathibitisha bei wakati huo.",
+  "Collection {code} from {name} · {amount}": "Malipo {code} kutoka {name} · {amount}",
+  "Receipt {code} · {amount} saved on this phone. Give the customer this code: they see it in their POVU account once this phone has network.": "Risiti {code} · {amount} imehifadhiwa kwenye simu hii. Mpe mteja namba hii: ataiona kwenye akaunti yake ya POVU simu hii ikipata mtandao.",
+  "Receipt {code} · collection {collection_no} recorded. Give the customer this code: they see it in their POVU account. Finance confirms it.": "Risiti {code} · malipo {collection_no} yamerekodiwa. Mpe mteja namba hii: ataiona kwenye akaunti yake ya POVU. Fedha watathibitisha."
  },
  "tr": {
   " (ERP + {provider} calendar)": " (ERP + {provider} takvimi)",
@@ -49137,6 +49163,19 @@
   "cancelled": "iptal edildi",
   "deleted": "silindi",
   "Search quote no. or customer": "Teklif no. veya müşteri ara",
-  "Search quotes": "Teklif ara"
+  "Search quotes": "Teklif ara",
+  "{count} saved on this phone, waiting for network. They are sent by themselves; do not clear the browser data.": "{count} işlem bu telefonda kayıtlı, ağ bekleniyor. Kendiliğinden gönderilecek; tarayıcı verilerini silmeyin.",
+  "The server refused work saved on this phone; it was not recorded:": "Sunucu bu telefonda kayıtlı bazı işlemleri reddetti; kaydedilmedi:",
+  "I have noted these": "Not aldım",
+  "No network: showing the copy saved on this phone at {time}.": "Ağ yok: bu telefonda {time} tarihinde kaydedilen kopya gösteriliyor.",
+  "saved on phone": "telefonda kayıtlı",
+  "Visit to {name}": "{name} ziyareti",
+  "Visit to {name} saved on this phone; it is sent when there is network.": "{name} ziyareti bu telefona kaydedildi; ağ gelince gönderilecek.",
+  "The photo needs network: add it again later.": "Fotoğraf için ağ gerekiyor: sonra tekrar ekleyin.",
+  "Order for {name} · {kes}": "{name} siparişi · {kes}",
+  "Order for {name} saved on this phone; it is sent when there is network, and the server confirms the prices then.": "{name} siparişi bu telefona kaydedildi; ağ gelince gönderilecek, fiyatları o zaman sunucu onaylayacak.",
+  "Collection {code} from {name} · {amount}": "{name} tahsilatı {code} · {amount}",
+  "Receipt {code} · {amount} saved on this phone. Give the customer this code: they see it in their POVU account once this phone has network.": "Makbuz {code} · {amount} bu telefona kaydedildi. Müşteriye bu kodu verin: telefon ağa bağlanınca kodu POVU hesabında görecek.",
+  "Receipt {code} · collection {collection_no} recorded. Give the customer this code: they see it in their POVU account. Finance confirms it.": "Makbuz {code} · tahsilat {collection_no} kaydedildi. Müşteriye bu kodu verin: POVU hesabında görecek. Finans onaylar."
  }
 }

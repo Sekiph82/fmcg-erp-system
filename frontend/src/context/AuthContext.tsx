@@ -4,6 +4,14 @@ import { createContext, useContext, useEffect, useState, useCallback, useMemo } 
 import { useRouter } from "next/navigation";
 import { getMe, login as apiLogin, logout as apiLogout, User } from "@/lib/auth";
 import { setAppRouter } from "@/lib/api";
+import { clearFieldCache } from "@/lib/field";
+
+// Last signed-in user on this device, used only while the network is down so the field app still opens offline
+// (owner 2026-12-13). It only drives the screens; every API call still checks the real session. Removed on sign-out.
+const OFFLINE_ME = "povu.auth.offline_me";
+const keepOfflineMe = (me: User | null) => {
+  try { if (me) localStorage.setItem(OFFLINE_ME, JSON.stringify(me)); else localStorage.removeItem(OFFLINE_ME); } catch { /* private mode */ }
+};
 
 // modules whose APIs take only the plain right; finance and MPS are partly scope-aware, so their tabs use `exact` instead
 const UNSCOPED_MODULES = new Set(["hr", "employees", "payroll", "payroll_ke", "maintenance", "utilities"]);
@@ -38,8 +46,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const me = await getMe();
       setUser(me);
-    } catch {
-      setUser(null);
+      keepOfflineMe(me);
+    } catch (e) {
+      // no answer at all (no network): the last user on this device; any answer from the server (401 …) means signed out
+      const saved = !(e as { response?: unknown })?.response ? localStorage.getItem(OFFLINE_ME) : null;
+      setUser(saved ? (JSON.parse(saved) as User) : null);
     } finally {
       setLoading(false);
     }
@@ -47,7 +58,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshUser = useCallback(async () => {
     const me = await getMe();
-    setUser(me);
+    setUser(me); keepOfflineMe(me);
     return me;
   }, []);
 
@@ -68,7 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     const me = await getMe();
-    setUser(me);
+    setUser(me); keepOfflineMe(me);
     router.push(res.must_change_password || me.must_change_password ? "/auth/change-password" : "/dashboard");
   };
 
@@ -76,7 +87,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     sessionStorage.removeItem("2fa_session_token");
     sessionStorage.removeItem("2fa_method");
     const me = await getMe();
-    setUser(me);
+    setUser(me); keepOfflineMe(me);
     router.push(me.must_change_password ? "/auth/change-password" : "/dashboard");
   };
 
@@ -87,6 +98,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Local cleanup still matters if the server session is already gone.
     }
     setUser(null);
+    keepOfflineMe(null);
+    clearFieldCache();
     router.push("/login");
   };
 

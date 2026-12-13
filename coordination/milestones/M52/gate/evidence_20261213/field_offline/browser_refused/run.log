@@ -1,0 +1,8 @@
+2026-12-13T11:13:51.908Z online: route shown, 10 lists kept on the phone
+2026-12-13T11:13:52.580Z offline reload: field page and route served from the phone
+2026-12-13T11:13:52.857Z visit saved on the phone
+2026-12-13T11:13:53.371Z order saved on the phone
+2026-12-13T11:13:53.545Z collection saved on the phone, receipt R-2D5EF-49A22
+2026-12-13T11:13:54.141Z offline reload: 3 still waiting
+2026-12-13T11:13:54.669Z online: sent [{"url":"/api/v1/field/visits","status":201},{"url":"/api/v1/field/orders","status":201},{"url":"/api/v1/field/collections","status":422}] in 528 ms, rejected 1
+2026-12-13T11:13:54.669Z FAIL server refused queued work

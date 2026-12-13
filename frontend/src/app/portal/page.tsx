@@ -309,7 +309,30 @@ function StatementTab({ me, fail }: { me: PortalMe; fail: (e: unknown) => void }
         </table>
         {st.invoices.length === 0 && <p className="p-3 text-sm text-gray-500">{t("portal.st.empty")}</p>}
       </div>
+      <FieldReceipts fail={fail} />
     </div>
+  );
+}
+
+interface FieldReceipt { date: string; receipt_code: string | null; collection_no: string; invoice_no: string | null; method: string; amount: number; currency: string; status: string }
+
+/** Owner 2026-12-13: payments handed to our field staff, with the receipt code the rep's phone showed (also when it was offline). */
+function FieldReceipts({ fail }: { fail: (e: unknown) => void }) {
+  const { t, f } = useI18n();
+  const [rows, setRows] = useState<FieldReceipt[] | null>(null);
+  useEffect(() => { ps<FieldReceipt[]>("/field-receipts").then(setRows).catch(fail); }, [fail]);
+  if (!rows) return null;
+  return (
+    <section className="bg-white rounded-xl border overflow-x-auto">
+      <h2 className="p-2 font-semibold text-sm">{t("portal.fr.title")}</h2>
+      <p className="px-2 pb-2 text-xs text-gray-600">{t("portal.fr.hint")}</p>
+      <table className="w-full text-sm"><thead><tr className="text-left text-xs text-gray-500"><th className="p-2">{t("portal.fr.col.code")}</th><th>{t("common.date")}</th><th>{t("portal.st.col.invoice")}</th><th>{t("portal.fr.col.method")}</th><th>{t("common.total")}</th><th>{t("portal.fr.col.status")}</th></tr></thead>
+        <tbody>{rows.map((r) => <tr key={r.collection_no} className="border-t"><td className="p-2 font-mono">{r.receipt_code ?? r.collection_no}</td><td>{f.date(r.date)}</td><td>{r.invoice_no ?? "—"}</td>
+          <td>{t(`portal.fr.method.${r.method}`)}</td><td>{f.money(r.amount, r.currency)}</td>
+          <td className={r.status === "CANCELLED" || r.status === "BOUNCED" ? "text-red-700" : r.status === "CONFIRMED" ? "text-emerald-700" : ""}>{t(`portal.fr.status.${r.status}`)}</td></tr>)}</tbody>
+      </table>
+      {rows.length === 0 && <p className="p-3 text-sm text-gray-500">{t("portal.fr.empty")}</p>}
+    </section>
   );
 }
 

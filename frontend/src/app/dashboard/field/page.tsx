@@ -3,10 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  fx, fpost, newRef, currentPosition, kes, mapsLink, useLiveReport,
+  fx, fpost, newRef, currentPosition, kes, mapsLink, useLiveReport, fxCached, sendOrQueue, syncQueue, setFieldUser, receiptCode,
+  OUTBOX_EVENT,
   type FieldMe, type Today, type Stop, type CatalogItem, type OpenInvoice, type Trip, type TripStop, type AuditRow, type CollectorAccount,
 } from "@/lib/field";
 import { tx, lx } from "@/lib/i18n/core";
+import { useAuth } from "@/context/AuthContext";
+import { readQueue, readRejected, dismissRejected, queuedVisitRef } from "@/lib/field_outbox";
 
 type Tab = "route" | "collect" | "trips" | "audits";
 const OUTCOMES: [string, string][] = lx(() => [["NO_ORDER", tx("Visited, no order")], ["ORDERED", tx("Ordered")], ["CUSTOMER_CLOSED", tx("Shop closed")], ["CREDIT_HOLD", tx("Credit hold")], ["NOT_FOUND", tx("Could not find shop")]]);
@@ -15,6 +18,8 @@ const btn = "px-3 py-2 rounded-lg text-sm font-medium disabled:opacity-50";
 const input = "border rounded-lg px-2 py-2 text-sm w-full";
 
 export default function FieldApp() {
+  const { user } = useAuth();
+  setFieldUser(user?.id);
   const [me, setMe] = useState<FieldMe | null>(null);
   const [tab, setTab] = useState<Tab | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -22,7 +27,7 @@ export default function FieldApp() {
   const fail = useCallback((e: unknown) => say(false, (e as Error).message), [say]);
 
   useEffect(() => {
-    fx<FieldMe>("/field/me").then((m) => { setMe(m); setTab(m.rep ? "route" : m.is_collector ? "collect" : m.is_driver ? "trips" : m.can_audit ? "audits" : null); }).catch(fail);
+    fxCached<FieldMe>("/field/me").then(({ data: m }) => { setMe(m); setTab(m.rep ? "route" : m.is_collector ? "collect" : m.is_driver ? "trips" : m.can_audit ? "audits" : null); }).catch(fail);
   }, [fail]);
 
   if (!me) return <main className="p-4 text-sm text-gray-500">{msg?.text ?? tx("Loading…")}</main>;
@@ -44,6 +49,7 @@ export default function FieldApp() {
             className={`flex-1 basis-1/3 md:flex-none px-2 md:px-4 py-3 leading-tight md:whitespace-nowrap ${tab === k ? "border-b-2 border-indigo-600 font-semibold text-indigo-700" : "text-gray-600"}`}>{l}</button>)}
         </nav>)}
       <div className="max-w-2xl mx-auto p-3 space-y-3">
+        <OutboxBar />
         {msg && <p role={msg.ok ? "status" : "alert"} className={`rounded-lg p-3 text-sm border ${msg.ok ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-red-50 border-red-200 text-red-700"}`}>{msg.text}</p>}
         {tab === null && <p className={box + " text-sm text-gray-600"}>{tx("Your login is not set up for field work yet (sales rep, collector, driver or field controller). Ask your manager.")}{me.can_supervise ? tx(" You can open the Team view.") : ""}</p>}
         {tab === "route" && <RouteTab say={say} fail={fail} />}
@@ -57,6 +63,43 @@ export default function FieldApp() {
 }
 
 type Say = { say: (ok: boolean, t: string) => void; fail: (e: unknown) => void };
+
+/** Work saved on this phone while there was no network: how much waits, Send now, and what the server refused. Sends by
+ *  itself when the network comes back and every 30 s while something waits. */
+function OutboxBar() {
+  const [waiting, setWaiting] = useState(0);
+  const [rejected, setRejected] = useState(readRejected);
+  const [busy, setBusy] = useState(false);
+  const refresh = useCallback(() => { setWaiting(readQueue().length); setRejected(readRejected()); }, []);
+  const send = useCallback(async () => {
+    if (!readQueue().length || (typeof navigator !== "undefined" && navigator.onLine === false)) return refresh();
+    setBusy(true);
+    try { await syncQueue(); } finally { setBusy(false); refresh(); }
+  }, [refresh]);
+  useEffect(() => {
+    refresh(); send();
+    window.addEventListener(OUTBOX_EVENT, refresh);
+    window.addEventListener("online", send);
+    const t = setInterval(send, 30_000);
+    return () => { window.removeEventListener(OUTBOX_EVENT, refresh); window.removeEventListener("online", send); clearInterval(t); };
+  }, [refresh, send]);
+  if (!waiting && !rejected.length) return null;
+  return <div className="space-y-2">
+    {waiting > 0 && <p role="status" className="rounded-lg p-3 text-sm border bg-amber-50 border-amber-200 text-amber-900 flex items-center justify-between gap-2">
+      <span>{tx("{count} saved on this phone, waiting for network. They are sent by themselves; do not clear the browser data.", { count: waiting })}</span>
+      <button onClick={send} disabled={busy} className={`${btn} bg-amber-600 text-white shrink-0`}>{busy ? tx("Sending…") : tx("Send now")}</button>
+    </p>}
+    {rejected.length > 0 && <div role="alert" className="rounded-lg p-3 text-sm border bg-red-50 border-red-200 text-red-800">
+      <p className="font-medium">{tx("The server refused work saved on this phone; it was not recorded:")}</p>
+      <ul className="list-disc ml-5">{rejected.map((r, i) => <li key={i}>{r.label}: {r.message}</li>)}</ul>
+      <button onClick={() => { dismissRejected(); refresh(); }} className="mt-1 underline">{tx("I have noted these")}</button>
+    </div>}
+  </div>;
+}
+
+/** "No network: showing the copy saved at …" over a list that came from this phone's copy. */
+const SavedNote = ({ at }: { at: string | null }) => at
+  ? <p className="text-xs text-amber-800">{tx("No network: showing the copy saved on this phone at {time}.", { time: new Date(at).toLocaleString() })}</p> : null;
 
 /** Up to `max` photos, added one or several at a time (camera or library), shown as a count with Clear. */
 function PhotosInput({ label, files, onChange, max = 10 }: { label: string; files: File[]; onChange: (f: File[]) => void; max?: number }) {
@@ -80,13 +123,31 @@ function PhotoInput({ label, onFile }: { label: string; onFile: (f: File | null)
 
 function RouteTab({ say, fail }: Say) {
   const [day, setDay] = useState<Today | null>(null);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [, setTick] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback(() => fx<Today>("/field/today").then(setDay).catch(fail), [fail]);
+  const load = useCallback(() => fxCached<Today>("/field/today").then((r) => { setDay(r.data); setSavedAt(r.savedAt); }).catch(fail), [fail]);
   useEffect(() => { load(); }, [load]);
+  const primed = useRef(false);
+  useEffect(() => {   // with network, keep every stop's prices and open invoices on the phone once, so an order or a collection works later without network
+    if (!day || savedAt || primed.current) return;
+    primed.current = true;
+    (async () => { for (const s of day.stops) {
+      await fxCached(`/field/catalog?customer_id=${s.customer_id}&search=`).catch(() => {});
+      await fxCached(`/field/customers/${s.customer_id}/invoices`).catch(() => {});
+    } })();
+  }, [day, savedAt]);
+  useEffect(() => {   // queued work went out (or was added): redraw the "saved on phone" marks, reload once all is sent
+    const on = () => { setTick((n) => n + 1); if (!readQueue().length) load(); };
+    window.addEventListener(OUTBOX_EVENT, on);
+    return () => window.removeEventListener(OUTBOX_EVENT, on);
+  }, [load]);
+  const pending = new Set(readQueue().filter((x) => x.kind === "visit").map((x) => x.customer_id));
   if (!day) return <p className="text-sm text-gray-500">{tx("Loading…")}</p>;
   const pct = day.target_amount ? Math.min(100, Math.round((100 * day.sold_today) / day.target_amount)) : null;
   return (
     <div className="space-y-2">
+      <SavedNote at={savedAt} />
       <div className={box + " grid grid-cols-3 text-center text-sm"}>
         <div><p className="text-xs text-gray-500">{tx("Visited")}</p><p className="font-semibold">{day.visited}/{day.stops.length}</p></div>
         <div><p className="text-xs text-gray-500">{tx("Sold today")}</p><p className="font-semibold">{kes(day.sold_today)}</p></div>
@@ -97,7 +158,8 @@ function RouteTab({ say, fail }: Say) {
         <div key={s.customer_id} className={box}>
           <button className="w-full text-left flex justify-between gap-2" aria-expanded={open === s.customer_id} onClick={() => setOpen(open === s.customer_id ? null : s.customer_id)}>
             <span className="min-w-0"><span className="font-medium block truncate">{s.sequence}. {s.name}</span><span className="text-xs text-gray-500 block truncate">{s.route}{s.address ? ` · ${s.address}` : ""}</span></span>
-            <span className="text-right text-xs shrink-0">{s.visit ? <span className="text-emerald-700">✓ {s.visit.outcome.replace(/_/g, " ").toLowerCase()}</span> : <span className="text-amber-700">{tx("to visit")}</span>}
+            <span className="text-right text-xs shrink-0">{s.visit ? <span className="text-emerald-700">✓ {s.visit.outcome.replace(/_/g, " ").toLowerCase()}</span>
+                : pending.has(s.customer_id) ? <span className="text-emerald-700">✓ {tx("saved on phone")}</span> : <span className="text-amber-700">{tx("to visit")}</span>}
               {s.open_balance > 0 && <span className="block text-red-700">{tx("owes")} {kes(s.open_balance, s.currency)}</span>}</span>
           </button>
           {open === s.customer_id && <StopPanel stop={s} say={say} fail={fail} reload={load} />}
@@ -138,9 +200,14 @@ function VisitForm({ stop, say, fail, reload }: Say & { stop: Stop; reload: () =
     setBusy(true);
     try {
       const gps = await currentPosition();
-      const v = await fpost<{ id: string }>("/field/visits", { client_ref: ref.current, customer_id: stop.customer_id, outcome, notes: notes || null, lat: gps?.lat, lng: gps?.lng });
-      if (photo) { const fd = new FormData(); fd.append("file", photo); await fpost(`/field/visits/${v.id}/photo`, fd); }
+      const r = await sendOrQueue<{ id: string }>("visit", "/field/visits", { client_ref: ref.current, customer_id: stop.customer_id, outcome, notes: notes || null, lat: gps?.lat, lng: gps?.lng },
+        tx("Visit to {name}", { name: stop.name }), stop.customer_id);
       ref.current = newRef();
+      if (r.queued) {
+        say(true, tx("Visit to {name} saved on this phone; it is sent when there is network.", { name: stop.name }) + (photo ? " " + tx("The photo needs network: add it again later.") : ""));
+        return;
+      }
+      if (photo) { const fd = new FormData(); fd.append("file", photo); await fpost(`/field/visits/${r.result.id}/photo`, fd); }
       say(true, `Visit to ${stop.name} saved${gps ? " with location" : " (location not available)"}.`);
       reload();
     } catch (e) { fail(e); } finally { setBusy(false); }
@@ -163,8 +230,16 @@ function OrderForm({ stop, say, fail, reload }: Say & { stop: Stop; reload: () =
   const [when, setWhen] = useState(new Date(Date.now() + 86400000).toISOString().slice(0, 10));
   const [busy, setBusy] = useState(false);
   const ref = useRef(newRef());
-  useEffect(() => {
-    const t = setTimeout(() => fx<{ items: CatalogItem[] }>(`/field/catalog?customer_id=${stop.customer_id}&search=${encodeURIComponent(search)}`).then((r) => setItems(r.items)).catch(fail), 250);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  useEffect(() => {   // the full list is kept on the phone; a search without network filters that copy
+    const base = `/field/catalog?customer_id=${stop.customer_id}&search=`;
+    const t = setTimeout(() => {
+      const q = search.trim().toLowerCase();
+      const viaCopy = () => fxCached<{ items: CatalogItem[] }>(base).then((r) => { setSavedAt(r.savedAt);
+        setItems(q ? r.data.items.filter((i) => `${i.name} ${i.sku}`.toLowerCase().includes(q)) : r.data.items); });
+      (q ? fx<{ items: CatalogItem[] }>(base + encodeURIComponent(search)).then((r) => { setItems(r.items); setSavedAt(null); }) : viaCopy())
+        .catch(() => viaCopy()).catch(fail);
+    }, 250);
     return () => clearTimeout(t);
   }, [search, stop.customer_id, fail]);
   const lines = items.filter((i) => (qty[i.product_id] ?? 0) > 0);
@@ -172,14 +247,19 @@ function OrderForm({ stop, say, fail, reload }: Say & { stop: Stop; reload: () =
   async function place() {
     setBusy(true);
     try {
-      const r = await fpost<{ order_no: string }>("/field/orders", { client_ref: ref.current, customer_id: stop.customer_id, requested_delivery_date: when, payment_method: pay,
-        visit_id: stop.visit?.id ?? null, lines: lines.map((i) => ({ product_id: i.product_id, quantity: String(qty[i.product_id]) })) });
+      const queuedVisit = queuedVisitRef(stop.customer_id);   // a visit still on the phone is newer than the one the server knows: the order belongs to it
+      const r = await sendOrQueue<{ order_no: string }>("order", "/field/orders", { client_ref: ref.current, customer_id: stop.customer_id, requested_delivery_date: when, payment_method: pay,
+        visit_id: queuedVisit ? null : stop.visit?.id ?? null, visit_ref: queuedVisit,
+        lines: lines.map((i) => ({ product_id: i.product_id, quantity: String(qty[i.product_id]) })) },
+        tx("Order for {name} · {kes}", { name: stop.name, kes: kes(total, stop.currency) }), stop.customer_id);
       ref.current = newRef(); setQty({});
-      say(true, `Order ${r.order_no} sent for ${stop.name}.`); reload();
+      if (r.queued) { say(true, tx("Order for {name} saved on this phone; it is sent when there is network, and the server confirms the prices then.", { name: stop.name })); return; }
+      say(true, `Order ${r.result.order_no} sent for ${stop.name}.`); reload();
     } catch (e) { fail(e); } finally { setBusy(false); }
   }
   return (
     <div className="space-y-2">
+      <SavedNote at={savedAt} />
       <input aria-label={tx("Search products")} placeholder={tx("Search product…")} value={search} onChange={(e) => setSearch(e.target.value)} className={input} />
       <ul className="divide-y max-h-72 overflow-y-auto">{items.map((i) => (
         <li key={i.product_id} className="py-1.5 flex items-center gap-2 text-sm">
@@ -200,12 +280,14 @@ function OrderForm({ stop, say, fail, reload }: Say & { stop: Stop; reload: () =
 
 function CollectorTab({ say, fail }: Say) {
   const [rows, setRows] = useState<CollectorAccount[] | null>(null);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const load = useCallback(() => fx<CollectorAccount[]>("/field/collector/accounts").then(setRows).catch(fail), [fail]);
+  const load = useCallback(() => fxCached<CollectorAccount[]>("/field/collector/accounts").then((r) => { setRows(r.data); setSavedAt(r.savedAt); }).catch(fail), [fail]);
   useEffect(() => { load(); }, [load]);
   if (!rows) return <p className="text-sm text-gray-500">{tx("Loading…")}</p>;
   return (
     <div className="space-y-2">
+      <SavedNote at={savedAt} />
       {rows.length === 0 && <p className={box + " text-sm text-gray-500"}>{tx("No accounts to collect from.")}</p>}
       {rows.map((a) => {
         const maps = mapsLink(a.lat, a.lng, a.address);
@@ -233,16 +315,23 @@ function CollectForm({ stop, say, fail, reload }: Say & { stop: Pick<Stop, "cust
   const [form, setForm] = useState({ invoice_id: "", method: "CASH", amount: "", mpesa_code: "", mpesa_phone: stop.phone ?? "", reference: "" });
   const [busy, setBusy] = useState(false);
   const ref = useRef(newRef());
-  useEffect(() => { fx<OpenInvoice[]>(`/field/customers/${stop.customer_id}/invoices`).then(setInvoices).catch(fail); }, [stop.customer_id, fail]);
+  useEffect(() => { fxCached<OpenInvoice[]>(`/field/customers/${stop.customer_id}/invoices`).then((r) => setInvoices(r.data)).catch(fail); }, [stop.customer_id, fail]);
   async function save() {
     setBusy(true);
     try {
       const gps = await currentPosition();
-      const r = await fpost<{ collection_no: string }>("/field/collections", { client_ref: ref.current, customer_id: stop.customer_id, invoice_id: form.invoice_id || null,
+      const code = receiptCode(ref.current);
+      const amount = kes(Number(form.amount), invoices.find((i) => i.id === form.invoice_id)?.currency);
+      const r = await sendOrQueue<{ collection_no: string; receipt_code: string }>("collection", "/field/collections", { client_ref: ref.current, customer_id: stop.customer_id, invoice_id: form.invoice_id || null,
         method: form.method, amount: form.amount, mpesa_code: form.method === "MPESA" ? form.mpesa_code.toUpperCase() : null,
-        mpesa_phone: form.method === "MPESA" && form.mpesa_phone ? form.mpesa_phone : null, reference: form.reference || null, lat: gps?.lat, lng: gps?.lng });
+        mpesa_phone: form.method === "MPESA" && form.mpesa_phone ? form.mpesa_phone : null, reference: form.reference || null, lat: gps?.lat, lng: gps?.lng },
+        tx("Collection {code} from {name} · {amount}", { code, name: stop.name, amount }), stop.customer_id);
       ref.current = newRef();
-      say(true, tx("Collection {collection_no} recorded — give the customer this number as the receipt. Finance confirms it.", { collection_no: r.collection_no })); reload();
+      if (r.queued) {
+        say(true, tx("Receipt {code} · {amount} saved on this phone. Give the customer this code: they see it in their POVU account once this phone has network.", { code, amount }));
+        return;
+      }
+      say(true, tx("Receipt {code} · collection {collection_no} recorded. Give the customer this code: they see it in their POVU account. Finance confirms it.", { code: r.result.receipt_code, collection_no: r.result.collection_no })); reload();
     } catch (e) { fail(e); } finally { setBusy(false); }
   }
   async function stk() {

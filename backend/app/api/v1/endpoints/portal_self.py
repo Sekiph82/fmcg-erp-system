@@ -672,6 +672,26 @@ async def statement(from_date: Optional[date] = None, to_date: Optional[date] = 
     return await svc.get_portal_statement(db, user.account, from_date=from_date, to_date=to_date)
 
 
+@router.get("/field-receipts")
+async def field_receipts(user: PortalUser = Depends(ext.get_portal_user), db: AsyncSession = Depends(get_db)):
+    """Payments the customer handed to our field staff (last 90 days), with the receipt code the rep's phone showed them.
+    A code the customer was given that is missing here a day later is a payment to report (owner 2026-12-13)."""
+    from app.api.v1.endpoints.field_app import receipt_code
+    from app.models.field_ops import CashCollection
+    from app.models.sales import Invoice
+    customer = await _customer(db, user)
+    rows = (await db.execute(select(CashCollection, Invoice.invoice_no).outerjoin(Invoice, Invoice.id == CashCollection.invoice_id)
+                             .where(CashCollection.customer_id == customer.id,
+                                    CashCollection.collection_date >= date.today() - timedelta(days=90))
+                             .order_by(CashCollection.collection_date.desc(), CashCollection.created_at.desc()).limit(200))).all()
+    return [{"date": str(c.collection_date), "receipt_code": receipt_code(c.client_ref), "collection_no": c.collection_no,
+             "invoice_no": inv_no, "method": c.method, "amount": float(c.amount), "currency": c.currency,
+             # a cancelled one stays visible: the customer must see when a payment they handed over was taken back out
+             "status": "CONFIRMED" if c.status in ("CONFIRMED", "RECONCILED") else c.status if c.status in ("BOUNCED", "CANCELLED")
+             else "RECEIVED"}
+            for c, inv_no in rows]
+
+
 @router.get("/shipments")
 async def shipments(page: int = Query(1, ge=1, le=500), user: PortalUser = Depends(ext.get_portal_user),
                     db: AsyncSession = Depends(get_db)):

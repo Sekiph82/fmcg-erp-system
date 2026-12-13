@@ -190,7 +190,21 @@
     "portal.catalog.inStock": "In stock",
     "portal.catalog.backorder": "On backorder",
     "portal.catalog.nextSupply": "On backorder · next supply {date}",
-    "portal.cart.backorderNote": "Items on backorder are confirmed by our team and delivered when stock arrives."
+    "portal.cart.backorderNote": "Items on backorder are confirmed by our team and delivered when stock arrives.",
+    "portal.fr.title": "Payments you handed to our field staff",
+    "portal.fr.hint": "Each payment shows the receipt code our rep's phone gave you. If a code you were given is not here a day later, contact us.",
+    "portal.fr.col.code": "Receipt",
+    "portal.fr.col.method": "Paid by",
+    "portal.fr.col.status": "Status",
+    "portal.fr.empty": "No payments to field staff in the last 90 days.",
+    "portal.fr.status.RECEIVED": "Received, being checked",
+    "portal.fr.status.CONFIRMED": "Confirmed",
+    "portal.fr.status.BOUNCED": "Bounced",
+    "portal.fr.status.CANCELLED": "Cancelled — contact us",
+    "portal.fr.method.CASH": "Cash",
+    "portal.fr.method.MPESA": "M-Pesa",
+    "portal.fr.method.CHEQUE": "Cheque",
+    "portal.fr.method.BANK_TRANSFER": "Bank transfer"
   },
   "sw": {
     "portal.nav.label": "Sehemu za lango",
@@ -383,7 +397,21 @@
     "portal.catalog.inStock": "Ipo stoo",
     "portal.catalog.backorder": "Inasubiri stoo",
     "portal.catalog.nextSupply": "Inasubiri stoo · mzigo ujao {date}",
-    "portal.cart.backorderNote": "Bidhaa zinazosubiri stoo zinathibitishwa na timu yetu na kuletwa stoo ikifika."
+    "portal.cart.backorderNote": "Bidhaa zinazosubiri stoo zinathibitishwa na timu yetu na kuletwa stoo ikifika.",
+    "portal.fr.title": "Malipo uliyomkabidhi mfanyakazi wetu wa nyanjani",
+    "portal.fr.hint": "Kila malipo yanaonyesha namba ya risiti uliyopewa kwenye simu ya mwakilishi wetu. Kama namba uliyopewa haipo hapa baada ya siku moja, wasiliana nasi.",
+    "portal.fr.col.code": "Risiti",
+    "portal.fr.col.method": "Njia ya malipo",
+    "portal.fr.col.status": "Hali",
+    "portal.fr.empty": "Hakuna malipo kwa wafanyakazi wa nyanjani katika siku 90 zilizopita.",
+    "portal.fr.status.RECEIVED": "Imepokelewa, inakaguliwa",
+    "portal.fr.status.CONFIRMED": "Imethibitishwa",
+    "portal.fr.status.BOUNCED": "Imerudishwa na benki",
+    "portal.fr.status.CANCELLED": "Imeghairiwa — wasiliana nasi",
+    "portal.fr.method.CASH": "Pesa taslimu",
+    "portal.fr.method.MPESA": "M-Pesa",
+    "portal.fr.method.CHEQUE": "Hundi",
+    "portal.fr.method.BANK_TRANSFER": "Uhamisho wa benki"
   },
   "tr": {
     "portal.nav.label": "Portal bölümleri",
@@ -576,6 +604,20 @@
     "portal.catalog.inStock": "Stokta var",
     "portal.catalog.backorder": "Beklemede (stok yok)",
     "portal.catalog.nextSupply": "Beklemede · sonraki giriş {date}",
-    "portal.cart.backorderNote": "Stokta olmayan ürünler ekibimizce onaylanır, stok gelince teslim edilir."
+    "portal.cart.backorderNote": "Stokta olmayan ürünler ekibimizce onaylanır, stok gelince teslim edilir.",
+    "portal.fr.title": "Saha ekibimize verdiğiniz ödemeler",
+    "portal.fr.hint": "Her ödemede temsilcimizin telefonunun size verdiği makbuz kodu görünür. Size verilen bir kod bir gün sonra burada yoksa bize bildirin.",
+    "portal.fr.col.code": "Makbuz",
+    "portal.fr.col.method": "Ödeme şekli",
+    "portal.fr.col.status": "Durum",
+    "portal.fr.empty": "Son 90 günde saha ekibine ödeme yok.",
+    "portal.fr.status.RECEIVED": "Alındı, kontrol ediliyor",
+    "portal.fr.status.CONFIRMED": "Onaylandı",
+    "portal.fr.status.BOUNCED": "Karşılıksız çıktı",
+    "portal.fr.status.CANCELLED": "İptal edildi — bize bildirin",
+    "portal.fr.method.CASH": "Nakit",
+    "portal.fr.method.MPESA": "M-Pesa",
+    "portal.fr.method.CHEQUE": "Çek",
+    "portal.fr.method.BANK_TRANSFER": "Banka havalesi"
   }
 }

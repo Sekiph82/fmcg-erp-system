@@ -1,5 +1,6 @@
 // M37: the service worker must never intercept API, non-GET or cross-origin requests,
-// must not cache navigations (authenticated HTML), and only caches hashed build assets.
+// must not cache navigations (authenticated HTML), and only caches hashed build assets. The one page kept is the field app
+// shell (owner 2026-12-13: open it without network; its HTML holds no user data).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -10,7 +11,7 @@ const source = readFileSync(new URL("../../public/sw.js", import.meta.url), "utf
 function loadWorker({ networkFails = false } = {}) {
   const listeners = {};
   const stored = [];
-  const cache = { addAll: async () => {}, put: async (req) => stored.push(new URL(req.url).pathname) };
+  const cache = { addAll: async () => {}, put: async (req) => stored.push(new URL(typeof req === "string" ? req : req.url).pathname) };
   const ctx = {
     URL,
     Promise,
@@ -55,4 +56,15 @@ test("hashed build assets are cached", async () => {
   await dispatch("https://erp.example.test/_next/static/chunks/app.js");
   await new Promise((r) => setTimeout(r, 0));
   assert.deepEqual(stored, ["/_next/static/chunks/app.js"]);
+});
+
+test("the field app shell is kept, and opens from the copy without network", async () => {
+  const online = loadWorker();
+  const res = await online.dispatch("https://erp.example.test/dashboard/field", { mode: "navigate" });
+  assert.equal(res.ok, true);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.deepEqual(online.stored, ["/dashboard/field"]);
+  const offline = loadWorker({ networkFails: true });
+  assert.equal(await offline.dispatch("https://erp.example.test/dashboard/field", { mode: "navigate" }), "cached:https://erp.example.test/dashboard/field");
+  assert.equal(await offline.dispatch("https://erp.example.test/dashboard/field/supervisor", { mode: "navigate" }), "cached:/offline.html");
 });

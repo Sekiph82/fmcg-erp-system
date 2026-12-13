@@ -1,0 +1,64 @@
+(node:50444) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/src/lib/api.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\sekip\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated 2FA settings refresh after an expired access token (374.4575ms)
+✔ 2FA login challenge failures do not attempt refresh or redirect (6.4218ms)
+✔ a wrong step-up code or a missing step-up keeps the session (no refresh, no sign-out) (7.3559ms)
+(node:51264) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/src/lib/crm_bulk.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\sekip\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only the fields that were set are sent (4.4577ms)
+✔ a refusal names how many records blocked it, and never reads as a partial save (0.8742ms)
+✔ row selection: toggle one, select all, clear all (0.5777ms)
+(node:47960) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/src/lib/csv.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\sekip\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ quotes commas, quotes and line breaks; keeps numbers (2.7714ms)
+✔ formula-like text gets a leading apostrophe (0.493ms)
+✔ no rows gives an empty string (0.3068ms)
+(node:43600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/src/lib/field_outbox.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\sekip\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ queue is per user and the same ref is not queued twice (5.8433ms)
+✔ sends in the order made; no network stops and keeps the rest (1.7607ms)
+✔ a refusal is recorded with the server's message and the next item still goes; server down is retried (2.9598ms)
+✔ two flushes at once send each item once (22.1858ms)
+✔ missing-key report is empty for customer screens (4736.9473ms)
+✔ number, money and date formats follow the locale (39.2362ms)
+✔ no <option> without value carries tx() text, and no data attribute is translated (3397.4684ms)
+✔ the option scanner flags the unsafe patterns (3.1236ms)
+✔ the codemod is idempotent and leaves option text alone (3862.2788ms)
+✔ logistics arrivals: the create testid is only on the control gated by logistics.create (5.9919ms)
+(node:54568) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/src/lib/pwa_install.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\sekip\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Android/Chromium: the browser event becomes our Install button, used once (3.0788ms)
+✔ a declined dialog leaves the app not installed and the button gone until the browser offers again (1.1901ms)
+✔ appinstalled (installed from the browser menu) hides the offer; stop listening removes the handlers (3.2725ms)
+✔ iOS: Safari gets the manual steps (iPadOS too); other iOS browsers and desktop Safari get nothing (0.6353ms)
+✔ 'Not now' hides the hint for 14 days, and blocked storage never throws (2.6935ms)
+✔ ignores non-GET, cross-origin API and unlisted same-origin requests (7.2226ms)
+✔ navigation is network-only and never stored (6.9206ms)
+✔ navigation falls back to the static offline page when the network fails (2.0233ms)
+✔ hashed build assets are cached (14.6257ms)
+✔ the field app shell is kept, and opens from the copy without network (8.5585ms)
+(node:48068) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/sekip/Desktop/fmcg-erp-system/frontend/src/lib/van_outbox.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\sekip\Desktop\fmcg-erp-system\frontend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ two users on one device and one van keep separate queues (3.839ms)
+✔ one user's vans are separate, and syncing one queue leaves the others (0.7361ms)
+✔ signed out falls back to a shared 'anon' queue and damaged storage reads as empty (0.9018ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12751.574

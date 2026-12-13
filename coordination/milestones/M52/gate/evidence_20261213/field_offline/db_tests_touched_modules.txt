@@ -1,0 +1,20 @@
+code: 0c440ccddf2f0174cff935396353730a866393a1 tree_dirty=True
+[1/15] PASS             test_m36_s04_t004_portal_ticket_files_db.py: 1 passed, 1 warning in 9.29s
+[2/15] PASS             test_m38_s01_distributor_portal_db.py: 6 passed, 128 warnings in 39.72s
+[3/15] PASS             test_m38_s02_field_app_db.py: 1 passed, 96 warnings in 24.40s
+[4/15] PASS             test_m40_s02_t001_approval_inbox_db.py: 6 passed, 94 warnings in 35.35s
+[5/15] PASS             test_m46_s01_content_hub.py: 7 passed, 94 warnings in 50.23s
+[6/15] PASS             test_m47_s01_t002_integrated_flow.py: 5 passed, 106 warnings in 31.78s
+[7/15] PASS             test_m47_s01_t005_review_fixes.py: 12 passed, 82 warnings in 33.00s
+[8/15] PASS             test_m48_s01_t024_field_persona.py: 4 passed, 87 warnings in 19.34s
+[9/15] PASS             test_m52_field_offline_db.py: 2 passed, 77 warnings in 22.06s
+[10/15] PASS             test_m52_rf_sv1_portal_reply_reopens.py: 1 passed, 1 warning in 6.53s
+[11/15] PASS             test_m52_s01_t017_tenancy_db.py: 46 passed, 131 warnings in 232.95s (0:03:52)
+[12/15] PASS             test_m54_connect_live_delivery_db.py: 1 passed, 77 warnings in 21.71s
+[13/15] PASS             test_m54_connect_orders_db.py: 1 passed, 81 warnings in 18.59s
+[14/15] PASS             test_m54_connect_van_map_db.py: 1 passed, 77 warnings in 19.99s
+[15/15] PASS             test_m56_crates_db.py: 4 passed, 87 warnings in 31.05s
+TOTAL files=15 PASS=15
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_110218.md
+
+[exited with code 0]

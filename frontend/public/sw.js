@@ -1,9 +1,12 @@
 /* POVU ERP service worker (M37).
  * Security rule: never cache API responses, authenticated HTML or any non-GET request.
  * Only same-origin, content-hashed build assets and icons are cached; navigations are
- * network-only with a static offline page. ERP writes are never queued offline. */
+ * network-only with a static offline page. ERP writes are never queued here (the field app keeps its own queue in the page).
+ * One exception (owner 2026-12-13): the field app's page shell, so a rep can open it without network. That HTML is the same
+ * for every user (no server-side personal data: sign-in and all data are loaded by the page), so keeping it exposes nothing. */
 const VERSION = "povu-pwa-v2";   // v2: POVU Brand Vault icons (old caches are evicted on activate)
 const OFFLINE_URL = "/offline.html";
+const FIELD_SHELL = "/dashboard/field";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll([OFFLINE_URL])).then(() => self.skipWaiting()));
@@ -28,6 +31,17 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return; // API (separate origin) is never touched
 
   if (request.mode === "navigate") {
+    if (url.pathname === FIELD_SHELL) {
+      const key = self.location.origin + FIELD_SHELL;
+      event.respondWith(fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(VERSION).then((cache) => cache.put(key, copy));
+        }
+        return response;
+      }).catch(() => caches.match(key).then((hit) => hit || caches.match(OFFLINE_URL))));
+      return;
+    }
     event.respondWith(fetch(request).catch(() => caches.match(OFFLINE_URL)));
     return;
   }

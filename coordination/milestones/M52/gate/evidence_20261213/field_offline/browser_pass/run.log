@@ -1,0 +1,9 @@
+2026-12-13T11:14:22.428Z online: route shown, 10 lists kept on the phone
+2026-12-13T11:14:23.061Z offline reload: field page and route served from the phone
+2026-12-13T11:14:23.339Z visit saved on the phone
+2026-12-13T11:14:23.855Z order saved on the phone
+2026-12-13T11:14:24.437Z collection saved on the phone, receipt R-26CDA-CC877
+2026-12-13T11:14:25.032Z offline reload: 3 still waiting
+2026-12-13T11:14:25.560Z online: sent [{"url":"/api/v1/field/visits","status":201},{"url":"/api/v1/field/orders","status":201},{"url":"/api/v1/field/collections","status":201}] in 528 ms, rejected 0
+2026-12-13T11:14:27.177Z server collections: 200, has R-26CDA-CC877: true
+2026-12-13T11:14:30.831Z portal: customer sees receipt R-26CDA-CC877

@@ -11,6 +11,12 @@
 * Supervisor (permission field.supervise): compliance per rep (coverage, orders, collections, audit scores).
 
 Every action that the device may retry carries a client_ref, so a resend never creates a second record.
+
+Offline (owner 2026-12-13): the phone queues visits, orders and collections while there is no network and sends them later.
+Each carries captured_at (when the rep did it); the record is dated by that, within MAX_OFFLINE_AGE. An order may name its
+visit by the visit's client_ref (visit_ref) when the visit itself was still queued. A collection's receipt code is derived
+from its client_ref (receipt_code), so the phone can show it to the customer at once, offline; the customer finds the same
+code under their own portal account once the phone has synced.
 """
 from __future__ import annotations
 
@@ -51,7 +57,15 @@ class GPS(BaseModel):
     lng: Optional[Decimal] = Field(default=None, ge=-180, le=180)
 
 
-class VisitIn(GPS):
+MAX_OFFLINE_AGE = timedelta(days=7)        # a queued action older than this is refused (the supervisor records it)
+CLOCK_SKEW = timedelta(minutes=5)          # phone clocks run a little ahead
+
+
+class Captured(BaseModel):
+    captured_at: Optional[datetime] = None     # when the rep did it on the phone; blank = now
+
+
+class VisitIn(GPS, Captured):
     client_ref: str = Field(min_length=8, max_length=64, pattern=r"^[A-Za-z0-9-]+$")
     customer_id: uuid.UUID
     outcome: str = Field(pattern=r"^(ORDERED|NO_ORDER|CUSTOMER_CLOSED|CREDIT_HOLD|NOT_FOUND)$")
@@ -63,17 +77,18 @@ class LineIn(BaseModel):
     quantity: Decimal = Field(gt=0, le=Decimal("1000000"))
 
 
-class OrderIn(BaseModel):
+class OrderIn(Captured):
     client_ref: str = Field(min_length=8, max_length=64, pattern=r"^[A-Za-z0-9-]+$")
     customer_id: uuid.UUID
     requested_delivery_date: date
     payment_method: str = Field(default="cash", pattern=r"^(cash|mpesa|credit|bank_transfer)$")
     visit_id: Optional[uuid.UUID] = None
+    visit_ref: Optional[str] = Field(default=None, min_length=8, max_length=64, pattern=r"^[A-Za-z0-9-]+$")  # the visit's client_ref
     notes: Optional[str] = Field(default=None, max_length=1000)
     lines: List[LineIn] = Field(min_length=1, max_length=200)
 
 
-class CollectionIn(GPS):
+class CollectionIn(GPS, Captured):
     client_ref: str = Field(min_length=8, max_length=64, pattern=r"^[A-Za-z0-9-]+$")
     customer_id: uuid.UUID
     invoice_id: uuid.UUID          # v1: every collection settles an invoice (on-account credit is not booked yet)
@@ -189,6 +204,29 @@ async def open_to_collect(db: AsyncSession, inv) -> Decimal:
     pending = (await db.execute(select(func.coalesce(func.sum(CashCollection.amount), 0)).where(
         CashCollection.invoice_id == inv.id, CashCollection.status.in_(("PENDING", "DEPOSITED"))))).scalar_one()
     return Decimal(inv.total_amount) - Decimal(inv.paid_amount) - Decimal(pending)
+
+
+def _when(body) -> datetime:
+    """When the action happened: the phone's captured_at (offline queue), else now. Future or too old is refused."""
+    now = datetime.now(timezone.utc)
+    at = getattr(body, "captured_at", None)
+    if at is None:
+        return now
+    if at.tzinfo is None:
+        raise HTTPException(422, "captured_at needs a time zone.")
+    if at > now + CLOCK_SKEW:
+        raise HTTPException(422, "The phone's clock is ahead of the server; set the phone's date and time, then send again.")
+    if at < now - MAX_OFFLINE_AGE:
+        raise HTTPException(422, "This was saved on the phone more than 7 days ago and can no longer be sent; tell your supervisor.")
+    return min(at, now)
+
+
+def receipt_code(client_ref: Optional[str]) -> Optional[str]:
+    """The receipt code the phone shows the customer for a collection: same rule on the phone (lib/field.ts receiptCode)."""
+    if not client_ref:
+        return None
+    k = "".join(ch for ch in client_ref if ch.isalnum()).upper()[:10]
+    return f"R-{k[:5]}-{k[5:]}"
 
 
 def _no(prefix: str) -> str:
@@ -316,8 +354,9 @@ async def log_visit(body: VisitIn, db: AsyncSession = Depends(get_db), user=Depe
         return {"id": str(existing.id), "duplicate": True}
     _, route_id = await _my_customer(db, rep, body.customer_id)
     lat, lng = _gps(body)
-    v = VisitLog(rep_id=rep.id, customer_id=body.customer_id, route_id=route_id, visit_date=date.today(),
-                 visited_at=datetime.now(timezone.utc), outcome=VisitOutcome(body.outcome), gps_lat=lat, gps_lng=lng,
+    at = _when(body)
+    v = VisitLog(rep_id=rep.id, customer_id=body.customer_id, route_id=route_id, visit_date=at.astimezone().date(),
+                 visited_at=at, outcome=VisitOutcome(body.outcome), gps_lat=lat, gps_lng=lng,
                  notes=body.notes, client_ref=body.client_ref)
     db.add(v)
     try:
@@ -377,6 +416,7 @@ async def place_order(body: OrderIn, db: AsyncSession = Depends(get_db), user=De
             raise HTTPException(409, "Duplicate reference.")
         return {"id": str(existing.id), "order_no": existing.order_no, "duplicate": True}
     customer, route_id = await _my_customer(db, rep, body.customer_id)
+    at = _when(body)
     if body.requested_delivery_date < date.today():
         raise HTTPException(422, "The delivery date cannot be in the past.")
     if len({l.product_id for l in body.lines}) != len(body.lines):
@@ -390,7 +430,7 @@ async def place_order(body: OrderIn, db: AsyncSession = Depends(get_db), user=De
         if price is None:
             raise HTTPException(422, f"{product.name} has no price for this customer.")
         priced.append((product, line.quantity, price))
-    so = SalesOrder(order_no=_no("FS"), customer_id=customer.id, order_date=date.today(),
+    so = SalesOrder(order_no=_no("FS"), customer_id=customer.id, order_date=at.astimezone().date(),
                     requested_delivery_date=body.requested_delivery_date, status=SOStatus.DRAFT, currency=customer.currency,
                     payment_method=PaymentMethod(body.payment_method), source=OrderSource.FIELD_SALES, sales_rep_id=rep.id,
                     route_id=route_id, offline_id=offline_id, offline_synced_at=datetime.now(timezone.utc),
@@ -414,10 +454,10 @@ async def place_order(body: OrderIn, db: AsyncSession = Depends(get_db), user=De
 
     promotions = await apply_to_order(db, so, customer)
     order_total = sum((l.ordered_quantity * l.unit_price * (1 - l.discount_pct) for l in so_lines), Decimal("0"))  # before commit expires the lines
-    if body.visit_id:
-        v = await db.get(VisitLog, body.visit_id)
-        if v is not None and v.rep_id == rep.id and v.customer_id == customer.id:
-            v.order_id, v.outcome = so.id, VisitOutcome.ORDERED
+    v = await db.get(VisitLog, body.visit_id) if body.visit_id else (
+        await _existing(db, VisitLog, body.visit_ref) if body.visit_ref else None)
+    if v is not None and v.rep_id == rep.id and v.customer_id == customer.id:
+        v.order_id, v.outcome = so.id, VisitOutcome.ORDERED
     await db.commit()
     from app.services.notifications_service import notify_new_order
     await notify_new_order(db, so, customer.name, "field")
@@ -446,7 +486,8 @@ async def record_collection(body: CollectionIn, db: AsyncSession = Depends(get_d
     if (existing := await _existing(db, CashCollection, body.client_ref)) is not None:
         if existing.collected_by_id != user.id:
             raise HTTPException(409, "Duplicate reference.")
-        return {"id": str(existing.id), "collection_no": existing.collection_no, "duplicate": True}
+        return {"id": str(existing.id), "collection_no": existing.collection_no, "receipt_code": receipt_code(existing.client_ref),
+                "duplicate": True}
     customer, rep = await _collect_scope(db, user, body.customer_id)
     if body.method == "MPESA" and not body.mpesa_code:
         raise HTTPException(422, "Enter the M-Pesa confirmation code from the customer's message.")
@@ -457,8 +498,9 @@ async def record_collection(body: CollectionIn, db: AsyncSession = Depends(get_d
         raise HTTPException(422, "The amount is more than the invoice's open balance (including collections awaiting confirmation).")
     so_id = inv.so_id
     lat, lng = _gps(body)
+    at = _when(body)
     c = CashCollection(collection_no=_no("COL"), customer_id=customer.id, invoice_id=body.invoice_id, sales_order_id=so_id,
-                       rep_id=rep.id if rep else None, collected_by_id=user.id, collection_date=date.today(), method=body.method,
+                       rep_id=rep.id if rep else None, collected_by_id=user.id, collection_date=at.astimezone().date(), method=body.method,
                        amount=body.amount, currency=inv.currency, reference=body.reference, mpesa_code=body.mpesa_code,
                        mpesa_phone=body.mpesa_phone, gps_lat=lat, gps_lng=lng, status="PENDING", client_ref=body.client_ref,
                        notes=body.notes)
@@ -469,9 +511,11 @@ async def record_collection(body: CollectionIn, db: AsyncSession = Depends(get_d
         await db.rollback()
         existing = await _existing(db, CashCollection, body.client_ref)
         if existing is not None and existing.collected_by_id == user.id:
-            return {"id": str(existing.id), "collection_no": existing.collection_no, "duplicate": True}
+            return {"id": str(existing.id), "collection_no": existing.collection_no, "receipt_code": receipt_code(existing.client_ref),
+                    "duplicate": True}
         raise HTTPException(409, "This M-Pesa code was already recorded.")
-    return {"id": str(c.id), "collection_no": c.collection_no, "status": c.status, "duplicate": False}
+    return {"id": str(c.id), "collection_no": c.collection_no, "receipt_code": receipt_code(c.client_ref), "status": c.status,
+            "duplicate": False}
 
 
 @router.get("/collections")
@@ -484,7 +528,8 @@ async def my_collections(day: Optional[date] = None, db: AsyncSession = Depends(
                                     CashCollection.collection_date == (day or date.today()))
                              .order_by(CashCollection.created_at.desc()))).all()
     return [{"id": str(c.id), "collection_no": c.collection_no, "customer": name, "method": c.method,
-             "amount": float(c.amount), "currency": c.currency, "status": c.status, "mpesa_code": c.mpesa_code}
+             "amount": float(c.amount), "currency": c.currency, "status": c.status, "mpesa_code": c.mpesa_code,
+             "receipt_code": receipt_code(c.client_ref)}
             for c, name in rows]
 
 
