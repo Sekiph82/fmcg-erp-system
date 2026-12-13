@@ -639,6 +639,7 @@ const ROW_OPEN = {
   "nav:logistics#arrivals::logistics.create": { pickFirst: "#arrival-shipment-selector", clicks: ["Customs Clearance (KRA)"] },
   "nav:logistics#shipments::logistics.create": { clicks: ["View POs & containers"] },
   "nav:procurement#suppliers::quality.view|quality.view_all": { clicks: ["CAPA"] },   // the CAPA history section lives in the dialog opened by the row's CAPA button
+  "nav:marketing#studio::campaigns.approve": { pickFirst: "main header select" },   // the approve button shows once a campaign is picked (newest first)
   "nav:maintenance#predictive::maintenance.create": { select: ["REVIEWED"] }, "nav:maintenance#predictive::maintenance.review_prediction": { select: ["REVIEWED"] },
 };
 async function openRow(page, rowId, locale) {   // reads only: writes are aborted while the opening clicks run
@@ -647,7 +648,9 @@ async function openRow(page, rowId, locale) {   // reads only: writes are aborte
   await page.route(`${API}/**`, guard);
   try {
     for (const v of o.select || []) { await page.locator("main select").evaluateAll((els, val) => { const el = els.find((e) => [...e.options].some((x) => x.value === val)); if (el) el.dataset.m52pick = "1"; }, v); await page.locator("main select[data-m52pick]").first().selectOption(v).catch(() => {}); await sleep(900); }
-    if (o.pickFirst) { const sel = page.locator(o.pickFirst).first(); await sel.waitFor({ timeout: 15000 }).catch(() => {}); const v = await sel.evaluate((e) => [...e.options].find((x) => x.value && !x.disabled)?.value || "").catch(() => ""); if (v) await sel.selectOption(v).catch(() => {}); await sleep(900); }
+    if (o.pickFirst) { const sel = page.locator(o.pickFirst).first(); await sel.waitFor({ timeout: 15000 }).catch(() => {}); let v = "";
+      for (let i = 0; i < 30 && !v; i++) { v = await sel.evaluate((e) => [...e.options].find((x) => x.value && !x.disabled)?.value || "").catch(() => ""); if (!v) await sleep(500); }   // under load the options arrive after the select
+      if (v) await sel.selectOption(v).catch(() => {}); await sleep(900); }
     if (o.rowClick) {
       // a list that shows only its newest rows: find an older record through the page's own search box
       const box = page.locator('main input[type="search"]').first();

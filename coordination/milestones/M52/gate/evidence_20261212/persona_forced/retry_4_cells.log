@@ -1,0 +1,22 @@
+b87180e5ebecc8bd2ecef537524b985b48325dc5
+{"pid":"S.owner","locale":"en","vpName":"mobile","ran":0}
+{"pid":"S.owner","locale":"sw","vpName":"desktop","ran":0}
+{"pid":"S.owner","locale":"sw","vpName":"mobile","ran":0}
+{"pid":"S.owner","locale":"tr","vpName":"desktop","ran":0}
+{"pid":"S.owner","locale":"tr","vpName":"mobile","ran":0}
+{"pid":"S.cmo","locale":"en","vpName":"desktop","ran":0}
+{"pid":"S.cmo","locale":"en","vpName":"mobile","ran":0}
+{"pid":"S.cmo","locale":"sw","vpName":"mobile","ran":0}
+{"pid":"S.owner","locale":"en","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.cmo","locale":"tr","vpName":"mobile","ran":0}
+{"pid":"S.maintenance_technician","locale":"en","vpName":"desktop","ran":0}
+{"pid":"S.maintenance_technician","locale":"en","vpName":"mobile","ran":0}
+{"pid":"S.maintenance_technician","locale":"sw","vpName":"desktop","ran":0}
+{"pid":"S.maintenance_technician","locale":"sw","vpName":"mobile","ran":0}
+{"pid":"S.maintenance_technician","locale":"tr","vpName":"desktop","ran":0}
+{"pid":"S.cmo","locale":"sw","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.cmo","locale":"tr","vpName":"desktop","ran":1,"PASS":1}
+{"pid":"S.maintenance_technician","locale":"tr","vpName":"mobile","ran":1,"PASS":1}
+TOTAL {"PASS":4}
+matrix.json updated
+exit 0
