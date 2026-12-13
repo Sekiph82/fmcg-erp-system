@@ -15,9 +15,9 @@ router = APIRouter()
 
 
 @router.get("/", response_model=List[MaterialRead])
-async def list_materials(skip: int = 0, limit: int = 50, include_inactive: bool = Query(False), db: AsyncSession = Depends(get_db),
-                         _=Depends(get_current_user)):
-    return await crud.list_materials(db, skip=skip, limit=limit, include_inactive=include_inactive)
+async def list_materials(skip: int = 0, limit: int = 50, include_inactive: bool = Query(False), search: str | None = Query(None, max_length=100),
+                         db: AsyncSession = Depends(get_db), _=Depends(get_current_user)):
+    return await crud.list_materials(db, skip=skip, limit=limit, include_inactive=include_inactive, search=search)
 
 
 @router.post("/", response_model=MaterialRead, status_code=201)

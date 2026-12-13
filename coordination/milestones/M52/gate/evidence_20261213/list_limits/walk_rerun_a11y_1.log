@@ -1,0 +1,33 @@
+code: 5a4e5996d4536a55d6907d1a646934f30330bbed tree_dirty=true
+{"a11y":"VO-MA@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-MA@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@owner|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@finance_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@hr_manager|mobile.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|desktop.tr","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.en","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.sw","status":"PASS","axe":0,"contrast":0}
+{"a11y":"VO-PX@payroll_officer|mobile.tr","status":"PASS","axe":0,"contrast":0}
+TOTAL {"PASS":30}
+exit 0

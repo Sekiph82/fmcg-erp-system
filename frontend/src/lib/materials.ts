@@ -32,9 +32,9 @@ export interface MaterialCreate {
 }
 
 export const materialsApi = {
-  async list(skip = 0, limit = 50): Promise<Material[]> {
+  async list(skip = 0, limit = 50, search = ""): Promise<Material[]> {
     const res = await apiClient.get<Material[]>("/api/v1/materials/", {
-      params: { skip, limit },
+      params: search ? { skip, limit, search } : { skip, limit },
     });
     return res.data;
   },

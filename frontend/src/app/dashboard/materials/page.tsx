@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { ModuleWorkspace } from "@/components/workspace";
 import { useState } from "react";
+import { useDebounce } from "@/hooks/useDebounce";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { materialsApi, Material, MaterialCreate, MaterialType, UnitOfMeasure } from "@/lib/materials";
 import { ImportModal } from "@/components/import/ImportModal";
@@ -133,9 +134,10 @@ function MaterialsContent() {
   const [editing, setEditing] = useState<Material | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const { data: materials = [], isLoading } = useQuery({
-    queryKey: ["materials"],
-    queryFn: () => materialsApi.list(0, 500),
+  const term = useDebounce(search.trim(), 300);
+  const { data: materials = [], isLoading } = useQuery({   // the search runs on the server: past 500 materials the loaded page does not hold them all
+    queryKey: ["materials", term],
+    queryFn: () => materialsApi.list(0, 500, term),
   });
 
   const createMutation = useMutation({

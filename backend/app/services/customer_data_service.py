@@ -234,7 +234,9 @@ async def research(db: AsyncSession, customer_id: uuid.UUID) -> dict:
     if norm_tax(c.tax_id):
         keys.append(ProspectRecord.tax_id == norm_tax(c.tax_id))
     rows = (await db.execute(select(ProspectRecord, DataSource).join(DataSource, DataSource.id == ProspectRecord.source_id)
-                             .where(or_(*keys), DataSource.expires_at > _now()).limit(50))).all()
+                             .where(or_(*keys), DataSource.expires_at > _now())
+                             # newest import first: past 50 matching rows an unordered pick could skip the list just imported
+                             .order_by(DataSource.imported_at.desc(), ProspectRecord.row_no, ProspectRecord.id).limit(50))).all()
     existing = {(f.field, f.value, f.source_id) for f in (await db.execute(select(ResearchFact).where(
         ResearchFact.subject_type == "customer", ResearchFact.subject_id == customer_id))).scalars()}
     for p, src in rows:

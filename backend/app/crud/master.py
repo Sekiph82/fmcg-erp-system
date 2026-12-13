@@ -102,8 +102,16 @@ async def update_product(db: AsyncSession, obj: Product, data: ProductUpdate) ->
 async def get_material(db: AsyncSession, material_id: uuid.UUID) -> Optional[Material]:
     return await _get(db, Material, material_id)
 
-async def list_materials(db: AsyncSession, skip=0, limit=50, include_inactive=False) -> List[Material]:
-    return await _list(db, Material, skip, limit, include_inactive)
+async def list_materials(db: AsyncSession, skip=0, limit=50, include_inactive=False, search: Optional[str] = None) -> List[Material]:
+    if not search:
+        return await _list(db, Material, skip, limit, include_inactive)
+    # the page loads one page of rows: a search over more materials than that must run here, not on the loaded page
+    like = f"%{search.strip()}%"
+    query = select(Material).where(or_(Material.code.ilike(like), Material.name.ilike(like)))
+    if not include_inactive:
+        query = query.where(Material.is_active.is_(True))
+    result = await db.execute(query.order_by(Material.code, Material.id).offset(skip).limit(limit))
+    return list(result.scalars().all())
 
 async def create_material(db: AsyncSession, data: MaterialCreate) -> Material:
     values = data.model_dump()
