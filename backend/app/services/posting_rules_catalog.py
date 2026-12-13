@@ -11,7 +11,7 @@ import logging
 from typing import Optional
 
 from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 log = logging.getLogger(__name__)
 MANDATORY_KEY = "finance.posting_rules_mandatory"
@@ -180,6 +180,8 @@ async def approve(db, user_id) -> int:
     from app.models.finance import AccountingPostingRule
     from app.models.utilities import ConfigCategory, SystemConfig
 
+    # two approvals at once would both create the mandatory-posting setting; the second waits and then finds it
+    await db.execute(func.pg_advisory_xact_lock(func.hashtext("posting_rules_approve")).select())
     rows = (await db.execute(select(AccountingPostingRule).where(AccountingPostingRule.is_active.is_(False),
                                                                  AccountingPostingRule.notes.like(f"{PROPOSED_NOTE}%")))).scalars().all()
     needed = {(m, e): {f for f, code in (("debit", d), ("credit", c), ("tax", t), ("clearing", k)) if code}

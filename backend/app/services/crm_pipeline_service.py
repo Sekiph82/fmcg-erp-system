@@ -104,6 +104,8 @@ async def _next_code(db: AsyncSession, column, prefix: str) -> str:
     # highest existing number, not a row count: converted leads keep their LD- code, so counting
     # LEAD rows would hand out a code that is already taken
     # numeric order: longer code first, so LD-100000 ranks above LD-99999
+    # one writer per prefix until commit: two leads saved at once would both read the same highest code
+    await db.execute(func.pg_advisory_xact_lock(func.hashtext(f"crm_code:{prefix}")).select())
     last = (await db.execute(select(column).where(column.like(f"{prefix}-%"))
                              .order_by(func.length(column).desc(), column.desc()).limit(1))).scalar()
     try:
