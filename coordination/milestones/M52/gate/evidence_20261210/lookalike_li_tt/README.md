@@ -15,7 +15,7 @@ Date: 2026-12-10. Base commit when run: f22390e2 (+ the changes in this commit).
   (https://business-api.tiktok.com/portal/docs/create-a-lookalike-audience/v1.3; the page body is JS-rendered and unreadable here, so
   field names come from the official SDK https://github.com/tiktok/tiktok-business-api-sdk): advertiser_id, custom_audience_name (<=128),
   lookalike_spec {source_audience_id (>=100 members, not a lookalike), audience_size NARROW|BALANCED|BROAD, include_source, location_ids,
-  mobile_os, placements}. UNVERIFIED: response data.custom_audience_id (assumed same as audience create).
+  mobile_os, placements}. Response data.custom_audience_id VERIFIED 2026-12-13 against the SDK's endpoint definition yml_files/dmp_custom_audience_lookalike_create.yml (repo commit f809c396, response_rule `custom_audience_id: $.rpc.output.custom_audience_id`): tiktok_sdk_lookalike_create_response_rule.txt.
 - Nothing was sent to any real provider; simulator only.
 
 ## Changes

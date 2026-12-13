@@ -3,3 +3,11 @@
 - Test: test_local_transcription_survives_telephone_band_noisy_audio in backend/tests/test_m52_re21_local_whisper.py (faster-whisper small, real model, not skipped).
 - Host: pytest_host.txt (5 passed). Docker: `docker build -f backend/Dockerfile.prod --build-arg INSTALL_LOCAL_STT=true -t m52-stt-test backend` (log tail docker_build_tail.txt; arg value is "true", Dockerfile.prod carries the arg), then run the test file in the container with the host HF model cache mounted read-only offline: pytest_in_docker.txt (5 passed, transcript identical to the clean fixture). Image and container removed afterwards.
 - nodb_suite.txt: whisper + transcription test files.
+
+## The 11 skips in nodb_suite.txt (added 2026-12-13 after re-score 24)
+
+All 11 are `backend/tests/test_m49_s01_t005_transcription.py`, gated by `pytestmark skipif(M49_DB != "1", reason="requires the disposable PostgreSQL")`
+(`pytest -rs`: lines 69, 85 x3, 100, 113, 124 ... all "requires the disposable PostgreSQL"). They are not skipped where they belong:
+the full DB suite at the frozen SHA ran the file on its own disposable database, **11 passed**
+(`../../evidence_20261213/db_full_suite/logs/part1_366_files.log` line 237, report `db_results_20261213_072355.json`).
+So the transcription tests have 0 skips overall: 5 no-DB (whisper) + 11 DB.

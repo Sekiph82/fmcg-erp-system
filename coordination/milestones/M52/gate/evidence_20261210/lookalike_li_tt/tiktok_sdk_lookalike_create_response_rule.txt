@@ -1,0 +1,27 @@
+# tiktok/tiktok-business-api-sdk yml_files/dmp_custom_audience_lookalike_create.yml
+# repo commit f809c396520df2d7b201a9ccc5378d822b728ed3, blob ad6e30238e0d52f3b4b73b665bf4049b528d0a8e, fetched 2026-12-13 via gh api (public repo). Excerpt: request mapping + response_rule.
+            type: object
+        plugins:
+          after_response: []
+          before_request: []
+        request_query_rule: null
+        request_rule:
+          advertiser_id: $.http.body.advertiser_id
+          context_info:
+            app_id: $.context.app_id
+            core_user_id: $.context.core_user_id
+            developer_id: $.context.developer_id
+          custom_audience_name: $.http.body.custom_audience_name
+          lookalike_spec:
+            app_names: $.http.body.lookalike_spec.placements[]
+            country_ids: $.http.body.lookalike_spec.location_ids[]
+            is_contain_seed: $.http.body.lookalike_spec.include_source
+            lookalike_num: $.http.body.lookalike_spec.audience_size
+            platform: $.http.body.lookalike_spec.mobile_os
+            seed_id: $.http.body.lookalike_spec.source_audience_id
+        response_cookie: []
+        response_header: []
+        response_rule:
+          custom_audience_id: $.rpc.output.custom_audience_id
+      x-open-scene-labels: []
+      x-open-settings:

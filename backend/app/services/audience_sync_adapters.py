@@ -33,7 +33,8 @@ Official contracts (checked 2026-11-26):
    JS-rendered; field names taken from the official SDK https://github.com/tiktok/tiktok-business-api-sdk):
    POST /open_api/v1.3/dmp/custom_audience/lookalike/create/ {advertiser_id, custom_audience_name (<=128), lookalike_spec:
    {source_audience_id (>=100 members, not itself a lookalike), audience_size NARROW|BALANCED|BROAD, include_source,
-   location_ids, mobile_os, placements}}. UNVERIFIED: that the response data carries custom_audience_id (as audience create does).
+   location_ids, mobile_os, placements}}. Response data carries custom_audience_id: SDK yml_files/dmp_custom_audience_lookalike_create.yml
+   response_rule "custom_audience_id: $.rpc.output.custom_audience_id" (checked 2026-12-13, repo commit f809c396).
 """
 from __future__ import annotations
 
