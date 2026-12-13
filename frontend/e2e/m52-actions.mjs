@@ -1658,8 +1658,16 @@ function ingestDelegates(env) {
   return sum;
 }
 
+/** HEAD and whether the code under test (app, UI, harness) differs from it: stamped on every cell and the summary */
+export function codeState(root) {
+  const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8" }).trim(); } catch { return ""; } };
+  const dirty = git("status", "--porcelain", "--", "backend/app", "frontend/src", "frontend/e2e").split(/\r?\n/).filter(Boolean);
+  return { sha: git("rev-parse", "HEAD"), tree_dirty: dirty.length > 0, dirty_paths: dirty.slice(0, 50) };
+}
+
 export async function runMode(mode, env) {
   const { chromium } = env;
+  const code0 = codeState(env.ROOT); console.log(`code: ${code0.sha} tree_dirty=${code0.tree_dirty}`);
   const outDir = process.env.M52_GATE_OUT ? path.resolve(process.env.M52_GATE_OUT) : path.join(env.ROOT, "coordination", "milestones", "M52", "gate", mode === "a11y" ? "a11y" : mode === "layout" ? "layout" : "actions");   // M52_GATE_OUT: a scratch result dir for development runs (the gate dir is rewritten by a merge, so parallel runs must not share it)
   fs.mkdirSync(outDir, { recursive: true }); env.OUT = outDir;
   const ig = path.join(outDir, ".gitignore"); if (!fs.existsSync(ig)) fs.writeFileSync(ig, "shots/\nfixtures/\nruns/\n");   // screenshots and per-run scratch are not committed
@@ -1676,6 +1684,7 @@ export async function runMode(mode, env) {
     for (const [persona, fl] of Object.entries(byPersona)) for (const v of env.VIEWPORTS) for (const l of env.LOCALES) jobs.push([persona, v, l, fl]);
     const results = {}; let next = 0;
     const worker = async () => { while (next < jobs.length) { const [pe, v, l, fl] = jobs[next++]; const out = {}; try { if (mode === "a11y") await a11yJob(browser, env, pe, v, l, fl, out); else await actionsJob(browser, env, pe, v, l, fl, out); } catch (e) { for (const f of fl) out[`${f.id}|${v}.${l}`] = { status: "BLOCKED", reason: "job failed: " + String(e.message).slice(0, 200), persona: pe }; } Object.assign(results, out); fs.mkdirSync(path.join(outDir, "runs"), { recursive: true }); const rf = path.join(outDir, "runs", `${mode}-${safe(pe)}-${v}-${l}.json`); let prev = {}; if (only.length || cats.length) { try { prev = JSON.parse(fs.readFileSync(rf, "utf8")); } catch { prev = {}; } }   // a --flow/--cat subset run replaces only its own cells; a full run rewrites the file
+      for (const c of Object.values(out)) { c.code_sha = code0.sha; c.tree_dirty = code0.tree_dirty; }
       fs.writeFileSync(rf, JSON.stringify({ ...prev, ...out })); } };
     await Promise.all(Array.from({ length: Math.max(1, env.WORKERS) }, worker));
     fs.mkdirSync(path.join(outDir, "runs"), { recursive: true });
@@ -1688,7 +1697,8 @@ export async function runMode(mode, env) {
     for (const f of FLOWS) if (f.status === "delegate") (byCat[f.cat] ||= {})[`${f.id}|*`] = { status: "DELEGATED", reason: `driven by social-ads-matrix.mjs --domain ${f.domain} against the provider simulators (its cells are in results/social_ads); not run by this mode`, flow: f.title };
     for (const [c, cells] of Object.entries(byCat)) fs.writeFileSync(path.join(outDir, `${mode === "a11y" ? "a11y_" : ""}${c}.json`), JSON.stringify({ category: CAT_NAMES[c] || c, updated: new Date().toISOString(), cells }, null, 1));
     const tally = {}; for (const v of Object.values(byCat).flatMap((c) => Object.values(c)).filter((x) => !["NOT_SCRIPTED", "DELEGATED"].includes(x.status))) tally[v.status] = (tally[v.status] || 0) + 1;
-    const summary = { mode, at: new Date().toISOString(), viewports: Object.fromEntries(env.VIEWPORTS.map((v) => [v, VPA[v]])), locales: env.LOCALES, cell_status: tally,
+    const shas = {}; for (const v of Object.values(byCat).flatMap((c) => Object.values(c)).filter((x) => !["NOT_SCRIPTED", "DELEGATED"].includes(x.status))) { const k = `${v.code_sha || "unstamped"}${v.tree_dirty ? "+dirty" : ""}`; shas[k] = (shas[k] || 0) + 1; }
+    const summary = { mode, at: new Date().toISOString(), code_state_start: code0, code_state_end: codeState(env.ROOT), cells_by_code_sha: shas, viewports: Object.fromEntries(env.VIEWPORTS.map((v) => [v, VPA[v]])), locales: env.LOCALES, cell_status: tally,
       flows_scripted: FLOWS.filter((f) => !f.status).map((f) => f.id), flows_delegated: FLOWS.filter((f) => f.status === "delegate").map((f) => f.id), flows_not_scripted: FLOWS.filter((f) => f.status === "ns").map((f) => ({ id: f.id, reason: f.reason })),
       delegated_results: ingestDelegates(env) };
     fs.writeFileSync(path.join(outDir, mode === "a11y" ? "A11Y_SUMMARY.json" : "ACTIONS_SUMMARY.json"), JSON.stringify(summary, null, 1));

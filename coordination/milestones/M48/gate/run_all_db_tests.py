@@ -304,17 +304,26 @@ def run_one(plan: dict, template: str, timeout: int) -> dict:
     return res
 
 
-def write_report(results: list[dict], template: str) -> Path:
+def code_state() -> dict:
+    """HEAD and whether the code under test differs from it (read at start and end: a report is only as good as an unchanged tree)."""
+    git = lambda *a: subprocess.run(["git", *a], cwd=REPO, capture_output=True, text=True).stdout.strip()
+    dirty = git("status", "--porcelain", "--", "backend/app", "backend/tests", "backend/alembic").splitlines()
+    return {"sha": git("rev-parse", "HEAD"), "tree_dirty": bool(dirty), "dirty_paths": dirty[:50]}
+
+
+def write_report(results: list[dict], template: str, start: dict) -> Path:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
-    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
+    end = code_state()
+    sha = start["sha"]
     totals: dict[str, int] = {}
     for r in results:
         totals[r["status"]] = totals.get(r["status"], 0) + 1
     tot_line = f"TOTAL files={len(results)} " + " ".join(f"{k}={v}" for k, v in sorted(totals.items()))
     (OUT_DIR / f"db_results_{stamp}.json").write_text(
-        json.dumps({"sha": sha, "template": template, "s3_service": os.environ.get("GATE_S3_SERVICE", ""), "totals": totals, "results": results}, indent=2), encoding="utf-8")
-    md = [f"# DB-gated test run {stamp}", "", f"SHA `{sha}`, template `{template}`, container `{CONTAINER}`" + (f", S3 service `{os.environ['GATE_S3_SERVICE']}`" if os.environ.get("GATE_S3_SERVICE") else ""), "",
+        json.dumps({"sha": sha, "code_state_start": start, "code_state_end": end, "env_var_names": sorted(os.environ),   # names only, never values
+                    "template": template, "s3_service": os.environ.get("GATE_S3_SERVICE", ""), "totals": totals, "results": results}, indent=2), encoding="utf-8")
+    md = [f"# DB-gated test run {stamp}", "", f"SHA `{sha}` (end `{end['sha']}`), tree_dirty start {start['tree_dirty']} / end {end['tree_dirty']}, template `{template}`, container `{CONTAINER}`" + (f", S3 service `{os.environ['GATE_S3_SERVICE']}`" if os.environ.get("GATE_S3_SERVICE") else ""), "",
           "| file | flags | db name | status | summary / reason |", "|---|---|---|---|---|"]
     for r in results:
         why = r.get("summary") or r.get("note", "")
@@ -341,12 +350,14 @@ def main() -> int:
             print(f"{p['class']:16} {p['file']:60} {' '.join(p['flags']):45} {p['db_name']} {p['note']}")
         print(f"{len(plans)} files")
         return 0
+    start = code_state()
+    print(f"code: {start['sha']} tree_dirty={start['tree_dirty']}", flush=True)
     results = []
     for i, p in enumerate(plans, 1):
         r = run_one(p, a.template, a.timeout)
         print(f"[{i}/{len(plans)}] {r['status']:16} {p['file']}: {r.get('summary') or r.get('note', '')}", flush=True)
         results.append(r)
-    print("report:", write_report(results, a.template))
+    print("report:", write_report(results, a.template, start))
     return 0 if all(r["status"] == "PASS" for r in results) else 1
 
 

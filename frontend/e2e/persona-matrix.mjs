@@ -24,7 +24,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { strictCollect, makeVariants, runMode, notificationsRow, globalSearchRow, changePasswordRow } from "./m52-actions.mjs";
+import { strictCollect, makeVariants, runMode, notificationsRow, globalSearchRow, changePasswordRow, codeState } from "./m52-actions.mjs";
 
 // M52 gate modes (see m52-actions.mjs and coordination/milestones/M52/personas/run_stack.md):
 //   --actions  every W action of every rubric category as a scripted UI flow that submits and reads the backend state back -> gate/actions/
@@ -487,6 +487,7 @@ async function partnerRow(page, spec, row, ctx) {
 // ---------------------------------------------------------------- catalogs, ids, tokens, action evidence (shared across workers)
 const CAT = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "frontend", "src", "lib", "i18n", "messages", "staff_ui.json"), "utf8")); } catch { return {}; } })();
 const tr = (locale, s) => (CAT[locale] && CAT[locale][s]) || s;
+const CODE0 = codeState(ROOT);   // HEAD and tree state at start: stamped on every cell this run writes
 ENV.rxVariants = makeVariants(CAT); ENV.RESULTS = RESULTS; ENV.ROOT = ROOT; ENV.matrix = matrix; ENV.opt = opt; ENV.chromium = chromium; ENV.flag = flag;
 const PCAT = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "frontend", "src", "lib", "i18n", "messages", "portal.json"), "utf8")); } catch { return {}; } })();   // portal.* keys (customer portal)
 const ptr = (locale, key) => (PCAT[locale] && PCAT[locale][key]) || (PCAT.en && PCAT.en[key]) || key;
@@ -1255,7 +1256,7 @@ async function runJob(browser, pid, locale, vpName, results) {
   if (!rows.length) return { pid, locale, vpName, ran: 0 };
   const stats = {};
   const bump = (s) => { stats[s] = (stats[s] || 0) + 1; };
-  const save = (r, res, extra = {}) => { store.cells[`${r.id}|${cellKey}`] = { status: res.status, reason: res.why?.join(" | ") || "", ms: res.ms, ...(res.tolerated?.length ? { tolerated: res.tolerated.slice(0, 5) } : {}), ...(res.whitelisted?.length ? { whitelisted_4xx: res.whitelisted.slice(0, 5) } : {}), ...(res.clicks ? { click_log: res.clicks } : {}), ...extra }; bump(res.status); };
+  const save = (r, res, extra = {}) => { store.cells[`${r.id}|${cellKey}`] = { status: res.status, reason: res.why?.join(" | ") || "", ms: res.ms, code_sha: CODE0.sha, ...(CODE0.tree_dirty ? { tree_dirty: true } : {}), ...(res.tolerated?.length ? { tolerated: res.tolerated.slice(0, 5) } : {}), ...(res.whitelisted?.length ? { whitelisted_4xx: res.whitelisted.slice(0, 5) } : {}), ...(res.clicks ? { click_log: res.clicks } : {}), ...extra }; bump(res.status); };
   let ctx = await browser.newContext({ viewport: VP[vpName], isMobile: vpName === "mobile", hasTouch: vpName === "mobile", deviceScaleFactor: 1, permissions: ["geolocation"], geolocation: { latitude: -1.286389, longitude: 36.817223 } });
   await ctx.addInitScript((l) => { try { if (!localStorage.getItem("povu.lang")) localStorage.setItem("povu.lang", l); } catch (e) {} try { localStorage.setItem("povu_consent_v1", JSON.stringify({ necessary: true })); } catch (e) {} }, locale);
   let page = await ctx.newPage(); page.setDefaultTimeout(20000);
@@ -1592,6 +1593,7 @@ async function main() {
     }
     await b.close(); return;
   }
+  console.log(`code: ${CODE0.sha} tree_dirty=${CODE0.tree_dirty}${CODE0.tree_dirty ? " " + CODE0.dirty_paths.join(",") : ""}`);
   const ids = personaIds().sort((a, b) => (b === "S.owner") - (a === "S.owner"));   // the owner first: every DENY action row needs an ALLOW sighting of its label
   if (!ids.length) { console.error("no persona matches", FILTER); process.exit(2); }
   const browser = await chromium.launch();
