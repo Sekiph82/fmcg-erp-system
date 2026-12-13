@@ -1,0 +1,8 @@
+code: 0ba85f06a105b94ac84e177a4b37f465237756ce tree_dirty=True
+[1/5] PASS             test_m36_s01_t003_inbox_db.py: 1 passed, 1 warning in 12.22s
+[2/5] PASS             test_m36_s03_t005_live_chat_db.py: 1 passed, 1 warning in 13.15s
+[3/5] PASS             test_m36_s04_t004_portal_ticket_files_db.py: 1 passed, 1 warning in 12.35s
+[4/5] PASS             test_m44_s01_t013_messaging.py: 4 passed, 76 warnings in 34.51s
+[5/5] PASS             test_m56_textback_db.py: 6 passed, 103 warnings in 40.56s
+TOTAL files=5 PASS=5
+report: C:\Users\sekip\Desktop\fmcg-erp-system\coordination\milestones\M48\gate\db_results\db_results_20261213_204523.md

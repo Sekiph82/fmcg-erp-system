@@ -1,0 +1,13 @@
+# inbox_timing.py against the walk backend (m52_walk, 662 conversations), persona m52_sales_manager
+## before the fix (per-row upsert)
+login 200
+seq 200 4.69 100
+seq 200 4.8 100
+seq 200 4.69 100
+7 concurrent [(200, 4.89), (200, 24.46), (200, 9.44), (200, 29.21), (200, 33.86), (200, 19.72), (200, 14.23)] wall 33.87
+## after the fix (batched upsert, unchanged rows not rewritten), backend restarted
+login 200
+seq 200 0.91 100
+seq 200 0.86 100
+seq 200 0.77 100
+7 concurrent [(200, 0.59), (200, 1.13), (200, 2.16), (200, 2.72), (200, 3.27), (200, 3.81), (200, 1.6)] wall 3.81

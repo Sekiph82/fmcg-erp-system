@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 from uuid import UUID
 
-from sqlalchemy import String, and_, case, cast, delete, false, func, literal, or_, select, true
+from sqlalchemy import String, and_, case, cast, delete, false, func, or_, select, true
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -44,27 +44,33 @@ def _sla(last_in: Optional[datetime], last_out: Optional[datetime], hours: int) 
 async def _upsert(db: AsyncSession, rows: list[dict[str, Any]]) -> None:
     """Insert new conversations; refresh activity fields of existing ones. Inbox-owned state
     (assignee, status) is kept, except a closed e-mail/WhatsApp conversation reopens on a new
-    customer message, and ticket status/assignee follow the ticket."""
-    for row in rows:
-        if row.get("company_id") is None:   # M52.S01.T017: no explicit NULL: the row belongs to the active company
-            row = {k: v for k, v in row.items() if k != "company_id"}
-        stmt = pg_insert(CRMConversation).values(**row)
-        ex = stmt.excluded
-        reopened = and_(CRMConversation.status == "CLOSED", ex.last_inbound_at.is_not(None),
-                        or_(CRMConversation.closed_at.is_(None), ex.last_inbound_at > CRMConversation.closed_at))
-        is_ticket = literal(row["channel"] == "TICKET")
-        source_status = literal(row["channel"] in ("TICKET", "CHAT"))  # open/closed follow the ticket or the chat
-        update = {
-            "subject": ex.subject, "contact": ex.contact, "customer_id": ex.customer_id,
-            "company_id": ex.company_id, "mailbox_owner_id": ex.mailbox_owner_id,
-            "last_inbound_at": ex.last_inbound_at, "last_outbound_at": ex.last_outbound_at,
-            "last_message_at": ex.last_message_at, "sla_due_at": ex.sla_due_at,
-            "status": case((source_status, ex.status), (reopened, "OPEN"), else_=CRMConversation.status),
-            "closed_at": case((source_status, ex.closed_at), (reopened, None), else_=CRMConversation.closed_at),
-            "assignee_id": case((is_ticket, ex.assignee_id), else_=CRMConversation.assignee_id),
-            "updated_at": func.now(),
-        }
-        await db.execute(stmt.on_conflict_do_update(constraint="uq_crm_conversation_source", set_=update))
+    customer message, and ticket status/assignee follow the ticket.
+    Rows go in batches (one statement per batch, not per row: a per-row upsert made every inbox load
+    take seconds once there were hundreds of conversations), and a row whose fields did not change is
+    not rewritten."""
+    with_co = [r for r in rows if r.get("company_id") is not None]
+    # M52.S01.T017: no explicit NULL: such a row belongs to the active company (the column default)
+    without_co = [{k: v for k, v in r.items() if k != "company_id"} for r in rows if r.get("company_id") is None]
+    for group in (with_co, without_co):
+        for i in range(0, len(group), 500):
+            stmt = pg_insert(CRMConversation).values(group[i:i + 500])
+            ex = stmt.excluded
+            reopened = and_(CRMConversation.status == "CLOSED", ex.last_inbound_at.is_not(None),
+                            or_(CRMConversation.closed_at.is_(None), ex.last_inbound_at > CRMConversation.closed_at))
+            is_ticket = ex.channel == "TICKET"
+            source_status = ex.channel.in_(("TICKET", "CHAT"))  # open/closed follow the ticket or the chat
+            update = {
+                "subject": ex.subject, "contact": ex.contact, "customer_id": ex.customer_id,
+                "company_id": ex.company_id, "mailbox_owner_id": ex.mailbox_owner_id,
+                "last_inbound_at": ex.last_inbound_at, "last_outbound_at": ex.last_outbound_at,
+                "last_message_at": ex.last_message_at, "sla_due_at": ex.sla_due_at,
+                "status": case((source_status, ex.status), (reopened, "OPEN"), else_=CRMConversation.status),
+                "closed_at": case((source_status, ex.closed_at), (reopened, None), else_=CRMConversation.closed_at),
+                "assignee_id": case((is_ticket, ex.assignee_id), else_=CRMConversation.assignee_id),
+                "updated_at": func.now(),
+            }
+            changed = or_(*[getattr(CRMConversation, k).is_distinct_from(v) for k, v in update.items() if k != "updated_at"])
+            await db.execute(stmt.on_conflict_do_update(constraint="uq_crm_conversation_source", set_=update, where=changed))
 
 
 async def _customer_company(db: AsyncSession, ids: set) -> dict:
