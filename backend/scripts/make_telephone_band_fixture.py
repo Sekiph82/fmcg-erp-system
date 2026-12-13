@@ -1,6 +1,7 @@
 """Deterministically derive tests/fixtures/audio/call_en_order_telephone.wav from call_en_order.wav:
 8 kHz mono, band-limited to 300-3400 Hz, plus white noise at ~20 dB SNR (seeded). Needs numpy + scipy (dev only).
-Run: python backend/scripts/make_telephone_band_fixture.py"""
+Run: python backend/scripts/make_telephone_band_fixture.py [SRC.wav OUT.wav]   (names relative to tests/fixtures/audio)"""
+import sys
 import wave
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import numpy as np
 from scipy import signal
 
 D = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "audio"
-SRC, OUT = D / "call_en_order.wav", D / "call_en_order_telephone.wav"
+SRC, OUT = (D / sys.argv[1], D / sys.argv[2]) if len(sys.argv) == 3 else (D / "call_en_order.wav", D / "call_en_order_telephone.wav")
 
 with wave.open(str(SRC), "rb") as w:
     rate, ch = w.getframerate(), w.getnchannels()

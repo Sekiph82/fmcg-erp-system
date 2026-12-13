@@ -87,3 +87,33 @@ def test_local_transcription_survives_telephone_band_noisy_audio():
     said = re.sub(r"[^a-z ]+", " ", " ".join(s["text"] for s in out["segments"]).lower().replace("20", "twenty")).split()
     print(f"telephone transcript={' '.join(said)!r}")
     assert {"deliver", "cartons", "washing", "powder", "monday", "address"} <= set(said), said
+
+
+# Recorded human speech (re-score 24: the fixtures above are a synthetic voice). John F. Kennedy, inaugural address, 20 January 1961:
+# a US government work in the public domain. File: openai/whisper tests/jfk.flac (repo commit 86098128, git blob e44b7c13),
+# converted with ffmpeg to 16 kHz mono 16-bit; the telephone copy comes from scripts/make_telephone_band_fixture.py. See fixtures/audio/README.md.
+RECORDED = Path(__file__).parent / "fixtures" / "audio" / "recorded_en_jfk_1961.wav"
+RECORDED_TEL = Path(__file__).parent / "fixtures" / "audio" / "recorded_en_jfk_1961_telephone.wav"
+RECORDED_SAID = "and so my fellow americans ask not what your country can do for you ask what you can do for your country"
+
+
+def _wer(said: list[str], ref: list[str]) -> float:
+    d = list(range(len(said) + 1))
+    for i, r in enumerate(ref, 1):
+        prev, d[0] = d[0], i
+        for j, h in enumerate(said, 1):
+            prev, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, prev + (r != h))
+    return d[-1] / len(ref)
+
+
+@pytest.mark.parametrize("fixture, max_wer", [(RECORDED, 0.10), (RECORDED_TEL, 0.20)], ids=["recorded_clean", "recorded_telephone_band"])
+def test_local_transcription_of_recorded_human_speech(fixture, max_wer):
+    try:
+        out = tp._local_run(fixture.read_bytes(), "en")
+    except (OSError, ConnectionError) as e:
+        pytest.skip(f"Whisper model not available offline: {e}")
+    said = re.sub(r"[^a-z ]+", " ", " ".join(s["text"] for s in out["segments"]).lower()).split()
+    wer = _wer(said, RECORDED_SAID.split())
+    print(f"{fixture.name} transcript={' '.join(said)!r} wer={wer:.3f}")
+    assert wer <= max_wer, (wer, said)
+    assert {"country", "americans", "ask"} <= set(said), said
