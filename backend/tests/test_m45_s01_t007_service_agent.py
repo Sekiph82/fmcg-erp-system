@@ -94,7 +94,8 @@ async def test_grounded_answers_isolation_and_refusals():
         r = await sa.respond(db, portal, f"Is INV-SO-{s}-1 paid?", HANDOFF)
         assert r.kind == "invoice" and "partially paid" in r.text and "KES 1,440.00" in r.text and "balance 1,000.00" in r.text
         r = await sa.respond(db, portal, f"Is INV-SO-{s}-2 paid?", HANDOFF)       # another customer's invoice
-        assert r.kind == "refused" and "couldn't find" in r.text and "99" not in r.text
+        # the reply echoes the asked number, whose random hex part can itself contain "99": check the amount outside it
+        assert r.kind == "refused" and "couldn't find" in r.text and "99" not in r.text.replace(f"INV-SO-{s}-2", "")
         r = await sa.respond(db, portal, "Show my unpaid invoices", HANDOFF)
         assert r.kind == "invoice" and f"INV-SO-{s}-1" in r.text and f"INV-SO-{s}-2" not in r.text, r.text
         r = await sa.respond(db, portal, "How many loyalty points do I have?", HANDOFF)
