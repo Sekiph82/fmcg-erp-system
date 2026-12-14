@@ -1,87 +1,87 @@
 {
  "category": "4.3 Sales automation",
- "updated": "2026-12-14T09:33:45.273Z",
+ "updated": "2026-12-14T16:36:20.695Z",
  "cells": {
   "SA-1@cmo|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 19650,
+   "ms": 29757,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 xleq4io Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi xleq4io",
-    "5. fill \"Email\" = seq-xleq4io@example.com",
+    "3. fill \"Company Name\" = M52 5t2ek4c Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 5t2ek4c",
+    "5. fill \"Email\" = seq-5t2ek4c@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-xleq4io@example.com",
+    "9. fill \"E-mail address\" = seq-5t2ek4c@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 xleq4io",
+    "13. fill \"Sequence name\" = M52 5t2ek4c",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"xleq4io\"",
-    "18. click \"M52 xleq4io\"",
-    "19. select \"Record to enroll\" = M52 xleq4io Seq Duka — seq-xleq4io@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"5t2ek4c\"",
+    "18. click \"M52 5t2ek4c\"",
+    "19. select \"Record to enroll\" = M52 5t2ek4c Seq Duka — seq-5t2ek4c@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/202a0393-7aaa-47ff-89bc-dd7c7b27e86e/enrollments -> 200 contains \"\"id\":\"8549ccac-1e8d-4143-89a4-8aafca6fb62b\"\"",
+    "21. API GET /api/v1/crm/sequences/c8cfe2d4-52b5-45f9-9ea4-99723e5cba83/enrollments -> 200 contains \"\"id\":\"0f0b36a1-ab7d-4308-a9ae-c0901892a7ca\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/202a0393-7aaa-47ff-89bc-dd7c7b27e86e/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/c8cfe2d4-52b5-45f9-9ea4-99723e5cba83/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/202a0393-7aaa-47ff-89bc-dd7c7b27e86e/enroll?record_id=d555302b-12ab-4238-8863-96b973a94316",
-    "200 POST /api/v1/crm/sequence-enrollments/8549ccac-1e8d-4143-89a4-8aafca6fb62b/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/c8cfe2d4-52b5-45f9-9ea4-99723e5cba83/enroll?record_id=fb85bd18-eba8-40a5-ae6e-c11b2fc58adb",
+    "200 POST /api/v1/crm/sequence-enrollments/0f0b36a1-ab7d-4308-a9ae-c0901892a7ca/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "xleq4io",
-    "bytes": 39118
+    "contains": "5t2ek4c",
+    "bytes": 43550
    },
    "shots": {
     "before": "shots/SA-1_cmo/desktop-en-before.jpg",
     "after": "shots/SA-1_cmo/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2@cmo|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Workflow created, validated, published",
-   "ms": 4036,
+   "ms": 12898,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 xltxzjy",
+    "2. fill \"New workflow name\" = M52 5tpeyvy",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/dba5c6c6-9256-4608-8206-c1401db190f2 contains \"xltxzjy\"",
+    "4. backend readback GET /api/v1/crm-workflows/0c00636f-97d4-48cf-a8fb-440a596d6e74 contains \"5tpeyvy\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/dba5c6c6-9256-4608-8206-c1401db190f2 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/0c00636f-97d4-48cf-a8fb-440a596d6e74 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/dba5c6c6-9256-4608-8206-c1401db190f2/versions",
-    "200 POST /api/v1/crm-workflows/versions/d5fe8b51-c35c-4c61-89f7-484be475301f/publish"
+    "201 POST /api/v1/crm-workflows/0c00636f-97d4-48cf-a8fb-440a596d6e74/versions",
+    "200 POST /api/v1/crm-workflows/versions/f4c5053a-cd07-4877-bea5-1c32f92c2582/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/dba5c6c6-9256-4608-8206-c1401db190f2",
-    "contains": "xltxzjy",
+    "url": "/api/v1/crm-workflows/0c00636f-97d4-48cf-a8fb-440a596d6e74",
+    "contains": "5tpeyvy",
     "bytes": 126
    },
    "shots": {
@@ -89,22 +89,22 @@
     "after": "shots/SA-2_cmo/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3@cmo|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Round-robin routing rule added",
-   "ms": 3793,
+   "ms": 3212,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 xlx4rax round robin",
+    "2. fill \"Rule name\" = M52 5tzerk2 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"xlx4rax\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"5tzerk2\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -113,97 +113,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "xlx4rax",
-    "bytes": 27031
+    "contains": "5tzerk2",
+    "bytes": 30091
    },
    "shots": {
     "before": "shots/SA-3_cmo/desktop-en-before.jpg",
     "after": "shots/SA-3_cmo/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1@cmo|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 16953,
+   "ms": 19765,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 xtoorbm Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi xtoorbm",
-    "5. fill \"Email\" = seq-xtoorbm@example.com",
+    "3. fill \"Company Name\" = M52 5zdn6vk Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 5zdn6vk",
+    "5. fill \"Email\" = seq-5zdn6vk@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-xtoorbm@example.com",
+    "9. fill \"E-mail address\" = seq-5zdn6vk@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 xtoorbm",
+    "13. fill \"Sequence name\" = M52 5zdn6vk",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"xtoorbm\"",
-    "18. click \"M52 xtoorbm\"",
-    "19. select \"Record to enroll\" = M52 xtoorbm Seq Duka — seq-xtoorbm@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"5zdn6vk\"",
+    "18. click \"M52 5zdn6vk\"",
+    "19. select \"Record to enroll\" = M52 5zdn6vk Seq Duka — seq-5zdn6vk@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/f316481f-92bc-4597-8808-6ef19f915305/enrollments -> 200 contains \"\"id\":\"cd2dfb07-ffd6-4edb-8f0a-a03a0a2b6320\"\"",
+    "21. API GET /api/v1/crm/sequences/4875aac2-342b-41aa-9757-54d3ad7e8f25/enrollments -> 200 contains \"\"id\":\"bcf51f1b-bb7f-4d46-b7f8-d3510c64d528\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/f316481f-92bc-4597-8808-6ef19f915305/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/4875aac2-342b-41aa-9757-54d3ad7e8f25/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/f316481f-92bc-4597-8808-6ef19f915305/enroll?record_id=2a8ba9f2-546f-4e56-b519-04c8ebac1d5f",
-    "200 POST /api/v1/crm/sequence-enrollments/cd2dfb07-ffd6-4edb-8f0a-a03a0a2b6320/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/4875aac2-342b-41aa-9757-54d3ad7e8f25/enroll?record_id=01ff8fa5-9c5b-4167-91b0-47e065a9f5aa",
+    "200 POST /api/v1/crm/sequence-enrollments/bcf51f1b-bb7f-4d46-b7f8-d3510c64d528/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "xtoorbm",
-    "bytes": 39494
+    "contains": "5zdn6vk",
+    "bytes": 43926
    },
    "shots": {
     "before": "shots/SA-1_cmo/desktop-sw-before.jpg",
     "after": "shots/SA-1_cmo/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2@cmo|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Workflow created, validated, published",
-   "ms": 3233,
+   "ms": 4088,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 xu1sxa0",
+    "2. fill \"New workflow name\" = M52 5zsylgl",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/26bfc10b-ab76-4b93-bc6f-2008cde81f6b contains \"xu1sxa0\"",
+    "4. backend readback GET /api/v1/crm-workflows/0966c244-6f45-4692-bbed-2cded7af006d contains \"5zsylgl\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/26bfc10b-ab76-4b93-bc6f-2008cde81f6b -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/0966c244-6f45-4692-bbed-2cded7af006d -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/26bfc10b-ab76-4b93-bc6f-2008cde81f6b/versions",
-    "200 POST /api/v1/crm-workflows/versions/b2993b86-3640-4cd4-bd57-3bb580a339cf/publish"
+    "201 POST /api/v1/crm-workflows/0966c244-6f45-4692-bbed-2cded7af006d/versions",
+    "200 POST /api/v1/crm-workflows/versions/aa8eb241-2993-4a49-b70a-1934ee0b5021/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/26bfc10b-ab76-4b93-bc6f-2008cde81f6b",
-    "contains": "xu1sxa0",
+    "url": "/api/v1/crm-workflows/0966c244-6f45-4692-bbed-2cded7af006d",
+    "contains": "5zsylgl",
     "bytes": 126
    },
    "shots": {
@@ -211,22 +211,22 @@
     "after": "shots/SA-2_cmo/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3@cmo|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Round-robin routing rule added",
-   "ms": 2347,
+   "ms": 3444,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 xu4bsq1 round robin",
+    "2. fill \"Rule name\" = M52 5zw60qd round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"xu4bsq1\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"5zw60qd\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -235,97 +235,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "xu4bsq1",
-    "bytes": 27286
+    "contains": "5zw60qd",
+    "bytes": 30346
    },
    "shots": {
     "before": "shots/SA-3_cmo/desktop-sw-before.jpg",
     "after": "shots/SA-3_cmo/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1@cmo|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 15402,
+   "ms": 22865,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 xysewa8 Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi xysewa8",
-    "5. fill \"Email\" = seq-xysewa8@example.com",
+    "3. fill \"Company Name\" = M52 669aiha Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 669aiha",
+    "5. fill \"Email\" = seq-669aiha@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-xysewa8@example.com",
+    "9. fill \"E-mail address\" = seq-669aiha@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 xysewa8",
+    "13. fill \"Sequence name\" = M52 669aiha",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"xysewa8\"",
-    "18. click \"M52 xysewa8\"",
-    "19. select \"Record to enroll\" = M52 xysewa8 Seq Duka — seq-xysewa8@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"669aiha\"",
+    "18. click \"M52 669aiha\"",
+    "19. select \"Record to enroll\" = M52 669aiha Seq Duka — seq-669aiha@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/a9cb7f0f-6a2d-4635-8b49-90e21a923c99/enrollments -> 200 contains \"\"id\":\"7ec622ba-462b-469a-a0ce-fea5cd79a27b\"\"",
+    "21. API GET /api/v1/crm/sequences/5ba94a55-a1fe-4f73-bdd6-7aad74cdab9b/enrollments -> 200 contains \"\"id\":\"1b3ded1e-be90-4df6-935e-1a58dbc21e16\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/a9cb7f0f-6a2d-4635-8b49-90e21a923c99/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/5ba94a55-a1fe-4f73-bdd6-7aad74cdab9b/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/a9cb7f0f-6a2d-4635-8b49-90e21a923c99/enroll?record_id=58531d9b-b0b4-435f-aadc-b02c5033a3f0",
-    "200 POST /api/v1/crm/sequence-enrollments/7ec622ba-462b-469a-a0ce-fea5cd79a27b/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/5ba94a55-a1fe-4f73-bdd6-7aad74cdab9b/enroll?record_id=dcbaae45-004e-4855-8c57-06af3dbfd8e0",
+    "200 POST /api/v1/crm/sequence-enrollments/1b3ded1e-be90-4df6-935e-1a58dbc21e16/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "xysewa8",
-    "bytes": 39862
+    "contains": "669aiha",
+    "bytes": 44294
    },
    "shots": {
     "before": "shots/SA-1_cmo/desktop-tr-before.jpg",
     "after": "shots/SA-1_cmo/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2@cmo|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Workflow created, validated, published",
-   "ms": 3018,
+   "ms": 5949,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 xz4cc0f",
+    "2. fill \"New workflow name\" = M52 66qzwpj",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/0464e031-a0da-446d-8fbb-cbdeec203a06 contains \"xz4cc0f\"",
+    "4. backend readback GET /api/v1/crm-workflows/f40bca23-b78d-4410-9143-1e258944556b contains \"66qzwpj\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/0464e031-a0da-446d-8fbb-cbdeec203a06 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/f40bca23-b78d-4410-9143-1e258944556b -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/0464e031-a0da-446d-8fbb-cbdeec203a06/versions",
-    "200 POST /api/v1/crm-workflows/versions/63e0504d-f372-454d-9875-09ce66d695f5/publish"
+    "201 POST /api/v1/crm-workflows/f40bca23-b78d-4410-9143-1e258944556b/versions",
+    "200 POST /api/v1/crm-workflows/versions/04627efa-b587-47a9-b056-8ef536d58d69/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/0464e031-a0da-446d-8fbb-cbdeec203a06",
-    "contains": "xz4cc0f",
+    "url": "/api/v1/crm-workflows/f40bca23-b78d-4410-9143-1e258944556b",
+    "contains": "66qzwpj",
     "bytes": 126
    },
    "shots": {
@@ -333,22 +333,22 @@
     "after": "shots/SA-2_cmo/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3@cmo|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Round-robin routing rule added",
-   "ms": 2363,
+   "ms": 5696,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 xz6pdbi round robin",
+    "2. fill \"Rule name\" = M52 66voijb round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"xz6pdbi\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"66voijb\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -357,97 +357,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "xz6pdbi",
-    "bytes": 27541
+    "contains": "66voijb",
+    "bytes": 30601
    },
    "shots": {
     "before": "shots/SA-3_cmo/desktop-tr-before.jpg",
     "after": "shots/SA-3_cmo/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1@cmo|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 15370,
+   "ms": 23074,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 y35ag2l Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi y35ag2l",
-    "5. fill \"Email\" = seq-y35ag2l@example.com",
+    "3. fill \"Company Name\" = M52 6cziv7n Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 6cziv7n",
+    "5. fill \"Email\" = seq-6cziv7n@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-y35ag2l@example.com",
+    "9. fill \"E-mail address\" = seq-6cziv7n@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 y35ag2l",
+    "13. fill \"Sequence name\" = M52 6cziv7n",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"y35ag2l\"",
-    "18. click \"M52 y35ag2l\"",
-    "19. select \"Record to enroll\" = M52 y35ag2l Seq Duka — seq-y35ag2l@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"6cziv7n\"",
+    "18. click \"M52 6cziv7n\"",
+    "19. select \"Record to enroll\" = M52 6cziv7n Seq Duka — seq-6cziv7n@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/153f508c-7af8-495d-a165-0385590f5a1a/enrollments -> 200 contains \"\"id\":\"44697f05-9dc4-4593-9dc8-368fb6099356\"\"",
+    "21. API GET /api/v1/crm/sequences/01985b18-16b4-417e-a58d-a7f06cb8050f/enrollments -> 200 contains \"\"id\":\"06331849-c19f-429e-aebc-a4a0fda9f36d\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/153f508c-7af8-495d-a165-0385590f5a1a/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/01985b18-16b4-417e-a58d-a7f06cb8050f/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/153f508c-7af8-495d-a165-0385590f5a1a/enroll?record_id=57649968-2b96-4413-a5d9-82b8a493afd5",
-    "200 POST /api/v1/crm/sequence-enrollments/44697f05-9dc4-4593-9dc8-368fb6099356/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/01985b18-16b4-417e-a58d-a7f06cb8050f/enroll?record_id=4a8c5cf5-ebde-40b0-a74d-83a5f6337684",
+    "200 POST /api/v1/crm/sequence-enrollments/06331849-c19f-429e-aebc-a4a0fda9f36d/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "y35ag2l",
-    "bytes": 40602
+    "contains": "6cziv7n",
+    "bytes": 45034
    },
    "shots": {
     "before": "shots/SA-1_cmo/mobile-en-before.jpg",
     "after": "shots/SA-1_cmo/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2@cmo|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Workflow created, validated, published",
-   "ms": 3658,
+   "ms": 4358,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 y3h6zql",
+    "2. fill \"New workflow name\" = M52 6dheckg",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/dae89a5a-5b0b-4278-a2bd-8354d3161478 contains \"y3h6zql\"",
+    "4. backend readback GET /api/v1/crm-workflows/d4c084fc-412b-4895-83a6-3e4ffac8be40 contains \"6dheckg\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/dae89a5a-5b0b-4278-a2bd-8354d3161478 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/d4c084fc-412b-4895-83a6-3e4ffac8be40 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/dae89a5a-5b0b-4278-a2bd-8354d3161478/versions",
-    "200 POST /api/v1/crm-workflows/versions/4d0044d2-6755-445c-a474-b92e54d4d29b/publish"
+    "201 POST /api/v1/crm-workflows/d4c084fc-412b-4895-83a6-3e4ffac8be40/versions",
+    "200 POST /api/v1/crm-workflows/versions/f585c44c-70a5-4d5b-a5e3-2adb2db3bfc1/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/dae89a5a-5b0b-4278-a2bd-8354d3161478",
-    "contains": "y3h6zql",
+    "url": "/api/v1/crm-workflows/d4c084fc-412b-4895-83a6-3e4ffac8be40",
+    "contains": "6dheckg",
     "bytes": 126
    },
    "shots": {
@@ -455,22 +455,22 @@
     "after": "shots/SA-2_cmo/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3@cmo|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Round-robin routing rule added",
-   "ms": 4591,
+   "ms": 4965,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 y3k1t95 round robin",
+    "2. fill \"Rule name\" = M52 6dkto3e round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"y3k1t95\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"6dkto3e\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -479,97 +479,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "y3k1t95",
-    "bytes": 28051
+    "contains": "6dkto3e",
+    "bytes": 31111
    },
    "shots": {
     "before": "shots/SA-3_cmo/mobile-en-before.jpg",
     "after": "shots/SA-3_cmo/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1@cmo|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 20935,
+   "ms": 19498,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 y73ewlb Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi y73ewlb",
-    "5. fill \"Email\" = seq-y73ewlb@example.com",
+    "3. fill \"Company Name\" = M52 6jq3zui Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 6jq3zui",
+    "5. fill \"Email\" = seq-6jq3zui@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-y73ewlb@example.com",
+    "9. fill \"E-mail address\" = seq-6jq3zui@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 y73ewlb",
+    "13. fill \"Sequence name\" = M52 6jq3zui",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"y73ewlb\"",
-    "18. click \"M52 y73ewlb\"",
-    "19. select \"Record to enroll\" = M52 y73ewlb Seq Duka — seq-y73ewlb@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"6jq3zui\"",
+    "18. click \"M52 6jq3zui\"",
+    "19. select \"Record to enroll\" = M52 6jq3zui Seq Duka — seq-6jq3zui@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/ab8c2c28-747a-4d15-a9a6-2117d1143cfb/enrollments -> 200 contains \"\"id\":\"4357e0a7-e318-4586-a96e-a4cf59016ba1\"\"",
+    "21. API GET /api/v1/crm/sequences/ea5bbf97-69e2-41c6-b5aa-df60b2277460/enrollments -> 200 contains \"\"id\":\"7f6a67f8-d71c-4f73-a181-9c942fbacbe2\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/ab8c2c28-747a-4d15-a9a6-2117d1143cfb/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/ea5bbf97-69e2-41c6-b5aa-df60b2277460/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/ab8c2c28-747a-4d15-a9a6-2117d1143cfb/enroll?record_id=ca2df94b-655c-46ea-a6fe-744617a7e59c",
-    "200 POST /api/v1/crm/sequence-enrollments/4357e0a7-e318-4586-a96e-a4cf59016ba1/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/ea5bbf97-69e2-41c6-b5aa-df60b2277460/enroll?record_id=93df8112-15d1-42db-a37a-2ff80132335f",
+    "200 POST /api/v1/crm/sequence-enrollments/7f6a67f8-d71c-4f73-a181-9c942fbacbe2/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "y73ewlb",
-    "bytes": 40978
+    "contains": "6jq3zui",
+    "bytes": 45410
    },
    "shots": {
     "before": "shots/SA-1_cmo/mobile-sw-before.jpg",
     "after": "shots/SA-1_cmo/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2@cmo|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Workflow created, validated, published",
-   "ms": 3303,
+   "ms": 4853,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 y7jlt79",
+    "2. fill \"New workflow name\" = M52 6k57cjj",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/7afb7d9d-a204-4b33-9a2c-6d2b7f6cd5b9 contains \"y7jlt79\"",
+    "4. backend readback GET /api/v1/crm-workflows/e2593933-a7cf-4ea0-bcb2-92e6cfc32582 contains \"6k57cjj\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/7afb7d9d-a204-4b33-9a2c-6d2b7f6cd5b9 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/e2593933-a7cf-4ea0-bcb2-92e6cfc32582 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/7afb7d9d-a204-4b33-9a2c-6d2b7f6cd5b9/versions",
-    "200 POST /api/v1/crm-workflows/versions/356f7540-e889-46f0-af9f-8a70250081b8/publish"
+    "201 POST /api/v1/crm-workflows/e2593933-a7cf-4ea0-bcb2-92e6cfc32582/versions",
+    "200 POST /api/v1/crm-workflows/versions/2188913c-93e8-47ca-8117-f4600dcd64cd/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/7afb7d9d-a204-4b33-9a2c-6d2b7f6cd5b9",
-    "contains": "y7jlt79",
+    "url": "/api/v1/crm-workflows/e2593933-a7cf-4ea0-bcb2-92e6cfc32582",
+    "contains": "6k57cjj",
     "bytes": 126
    },
    "shots": {
@@ -577,22 +577,22 @@
     "after": "shots/SA-2_cmo/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3@cmo|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Round-robin routing rule added",
-   "ms": 2420,
+   "ms": 6914,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 y7m6r1l round robin",
+    "2. fill \"Rule name\" = M52 6k901si round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"y7m6r1l\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"6k901si\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -601,97 +601,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "y7m6r1l",
-    "bytes": 28306
+    "contains": "6k901si",
+    "bytes": 31366
    },
    "shots": {
     "before": "shots/SA-3_cmo/mobile-sw-before.jpg",
     "after": "shots/SA-3_cmo/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1@cmo|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 17969,
+   "ms": 25649,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 ybv38xd Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi ybv38xd",
-    "5. fill \"Email\" = seq-ybv38xd@example.com",
+    "3. fill \"Company Name\" = M52 6q6digo Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 6q6digo",
+    "5. fill \"Email\" = seq-6q6digo@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-ybv38xd@example.com",
+    "9. fill \"E-mail address\" = seq-6q6digo@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 ybv38xd",
+    "13. fill \"Sequence name\" = M52 6q6digo",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"ybv38xd\"",
-    "18. click \"M52 ybv38xd\"",
-    "19. select \"Record to enroll\" = M52 ybv38xd Seq Duka — seq-ybv38xd@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"6q6digo\"",
+    "18. click \"M52 6q6digo\"",
+    "19. select \"Record to enroll\" = M52 6q6digo Seq Duka — seq-6q6digo@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/9b2aae0a-aaba-415d-96da-04f8bec52218/enrollments -> 200 contains \"\"id\":\"361cf576-5888-4b64-b5fe-ee45b77d83e6\"\"",
+    "21. API GET /api/v1/crm/sequences/c9ffcbc9-0d3f-413b-849e-25bc5555e6a2/enrollments -> 200 contains \"\"id\":\"b6a47cf5-01b2-4951-844c-970b478cf224\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/9b2aae0a-aaba-415d-96da-04f8bec52218/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/c9ffcbc9-0d3f-413b-849e-25bc5555e6a2/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/9b2aae0a-aaba-415d-96da-04f8bec52218/enroll?record_id=ce67049b-577c-4cb9-8224-681c578936c0",
-    "200 POST /api/v1/crm/sequence-enrollments/361cf576-5888-4b64-b5fe-ee45b77d83e6/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/c9ffcbc9-0d3f-413b-849e-25bc5555e6a2/enroll?record_id=e8a1cf04-1f76-4776-a9c5-fc23db5d90bb",
+    "200 POST /api/v1/crm/sequence-enrollments/b6a47cf5-01b2-4951-844c-970b478cf224/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "ybv38xd",
-    "bytes": 41346
+    "contains": "6q6digo",
+    "bytes": 46146
    },
    "shots": {
     "before": "shots/SA-1_cmo/mobile-tr-before.jpg",
     "after": "shots/SA-1_cmo/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2@cmo|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Workflow created, validated, published",
-   "ms": 4189,
+   "ms": 6142,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 yc8zkx1",
+    "2. fill \"New workflow name\" = M52 6qq86qu",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/8c12776b-b867-421f-b70f-56d25ea40bae contains \"yc8zkx1\"",
+    "4. backend readback GET /api/v1/crm-workflows/0e7f37dc-298a-41cf-9038-7fb8069208dd contains \"6qq86qu\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/8c12776b-b867-421f-b70f-56d25ea40bae -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/0e7f37dc-298a-41cf-9038-7fb8069208dd -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/8c12776b-b867-421f-b70f-56d25ea40bae/versions",
-    "200 POST /api/v1/crm-workflows/versions/35cc206b-2bac-46a5-aa97-77d93ba6f831/publish"
+    "201 POST /api/v1/crm-workflows/0e7f37dc-298a-41cf-9038-7fb8069208dd/versions",
+    "200 POST /api/v1/crm-workflows/versions/886f3a10-2378-4264-ae75-272a02e615bd/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/8c12776b-b867-421f-b70f-56d25ea40bae",
-    "contains": "yc8zkx1",
+    "url": "/api/v1/crm-workflows/0e7f37dc-298a-41cf-9038-7fb8069208dd",
+    "contains": "6qq86qu",
     "bytes": 126
    },
    "shots": {
@@ -699,22 +699,22 @@
     "after": "shots/SA-2_cmo/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3@cmo|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Round-robin routing rule added",
-   "ms": 2558,
+   "ms": 3762,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 ycc9164 round robin",
+    "2. fill \"Rule name\" = M52 6qv0rxd round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"ycc9164\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"6qv0rxd\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -723,97 +723,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "ycc9164",
-    "bytes": 28561
+    "contains": "6qv0rxd",
+    "bytes": 31876
    },
    "shots": {
     "before": "shots/SA-3_cmo/mobile-tr-before.jpg",
     "after": "shots/SA-3_cmo/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 40079,
+   "ms": 23927,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 xjmbfaq Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi xjmbfaq",
-    "5. fill \"Email\" = seq-xjmbfaq@example.com",
+    "3. fill \"Company Name\" = M52 5q21ctc Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 5q21ctc",
+    "5. fill \"Email\" = seq-5q21ctc@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-xjmbfaq@example.com",
+    "9. fill \"E-mail address\" = seq-5q21ctc@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 xjmbfaq",
+    "13. fill \"Sequence name\" = M52 5q21ctc",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"xjmbfaq\"",
-    "18. click \"M52 xjmbfaq\"",
-    "19. select \"Record to enroll\" = M52 xjmbfaq Seq Duka — seq-xjmbfaq@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"5q21ctc\"",
+    "18. click \"M52 5q21ctc\"",
+    "19. select \"Record to enroll\" = M52 5q21ctc Seq Duka — seq-5q21ctc@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/a7612e6e-27a3-4179-8894-7721b284e2a8/enrollments -> 200 contains \"\"id\":\"371dfbbe-505b-4787-a030-a37ae5d9e5e0\"\"",
+    "21. API GET /api/v1/crm/sequences/8dfe66a5-c5ba-4f25-91df-163641539a36/enrollments -> 200 contains \"\"id\":\"c05395ba-0c6e-4527-a259-83c62b4adf9a\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/a7612e6e-27a3-4179-8894-7721b284e2a8/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/8dfe66a5-c5ba-4f25-91df-163641539a36/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/a7612e6e-27a3-4179-8894-7721b284e2a8/enroll?record_id=ebf6c3c3-a37b-41be-be09-1c2930f45ae6",
-    "200 POST /api/v1/crm/sequence-enrollments/371dfbbe-505b-4787-a030-a37ae5d9e5e0/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/8dfe66a5-c5ba-4f25-91df-163641539a36/enroll?record_id=59437d9f-e0d1-4d69-bc4c-3913df8a6ebd",
+    "200 POST /api/v1/crm/sequence-enrollments/c05395ba-0c6e-4527-a259-83c62b4adf9a/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "xjmbfaq",
-    "bytes": 38754
+    "contains": "5q21ctc",
+    "bytes": 43186
    },
    "shots": {
     "before": "shots/SA-1/desktop-en-before.jpg",
     "after": "shots/SA-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 5022,
+   "ms": 4159,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 xkhar6l",
+    "2. fill \"New workflow name\" = M52 5qkjz30",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/8be2934c-1e7c-4270-8a32-758fd088b7d0 contains \"xkhar6l\"",
+    "4. backend readback GET /api/v1/crm-workflows/c3197495-4cbb-4120-aac8-b8c98791bd1c contains \"5qkjz30\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/8be2934c-1e7c-4270-8a32-758fd088b7d0 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/c3197495-4cbb-4120-aac8-b8c98791bd1c -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/8be2934c-1e7c-4270-8a32-758fd088b7d0/versions",
-    "200 POST /api/v1/crm-workflows/versions/31a390bd-82ac-47f5-b7a3-3ac64c8cd1a1/publish"
+    "201 POST /api/v1/crm-workflows/c3197495-4cbb-4120-aac8-b8c98791bd1c/versions",
+    "200 POST /api/v1/crm-workflows/versions/3d8ff2d4-3994-437e-9d0b-8c3ae73761fd/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/8be2934c-1e7c-4270-8a32-758fd088b7d0",
-    "contains": "xkhar6l",
+    "url": "/api/v1/crm-workflows/c3197495-4cbb-4120-aac8-b8c98791bd1c",
+    "contains": "5qkjz30",
     "bytes": 126
    },
    "shots": {
@@ -821,22 +821,22 @@
     "after": "shots/SA-2/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 15390,
+   "ms": 14608,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 xkl81n6 round robin",
+    "2. fill \"Rule name\" = M52 5qntag1 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"xkl81n6\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"5qntag1\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -845,97 +845,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "xkl81n6",
-    "bytes": 26776
+    "contains": "5qntag1",
+    "bytes": 29836
    },
    "shots": {
     "before": "shots/SA-3/desktop-en-before.jpg",
     "after": "shots/SA-3/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 20568,
+   "ms": 25497,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 y0kjzdx Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi y0kjzdx",
-    "5. fill \"Email\" = seq-y0kjzdx@example.com",
+    "3. fill \"Company Name\" = M52 66ohtvg Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 66ohtvg",
+    "5. fill \"Email\" = seq-66ohtvg@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-y0kjzdx@example.com",
+    "9. fill \"E-mail address\" = seq-66ohtvg@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 y0kjzdx",
+    "13. fill \"Sequence name\" = M52 66ohtvg",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"y0kjzdx\"",
-    "18. click \"M52 y0kjzdx\"",
-    "19. select \"Record to enroll\" = M52 y0kjzdx Seq Duka — seq-y0kjzdx@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"66ohtvg\"",
+    "18. click \"M52 66ohtvg\"",
+    "19. select \"Record to enroll\" = M52 66ohtvg Seq Duka — seq-66ohtvg@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/8a899bbe-9191-4b48-aa4d-8e81081c9ccd/enrollments -> 200 contains \"\"id\":\"cec8c3ea-9d84-486f-8967-aa5c697038b2\"\"",
+    "21. API GET /api/v1/crm/sequences/6f7a0815-53bf-452e-92fa-2e7ca9ecf050/enrollments -> 200 contains \"\"id\":\"18099702-b29a-44b1-93cc-7deb1ed77c03\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/8a899bbe-9191-4b48-aa4d-8e81081c9ccd/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/6f7a0815-53bf-452e-92fa-2e7ca9ecf050/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/8a899bbe-9191-4b48-aa4d-8e81081c9ccd/enroll?record_id=09363cb5-0678-476d-abd1-5ba5be5cdc25",
-    "200 POST /api/v1/crm/sequence-enrollments/cec8c3ea-9d84-486f-8967-aa5c697038b2/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/6f7a0815-53bf-452e-92fa-2e7ca9ecf050/enroll?record_id=263ab702-c0aa-4439-bf7d-7d9ccd88cecc",
+    "200 POST /api/v1/crm/sequence-enrollments/18099702-b29a-44b1-93cc-7deb1ed77c03/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "y0kjzdx",
-    "bytes": 40238
+    "contains": "66ohtvg",
+    "bytes": 44670
    },
    "shots": {
     "before": "shots/SA-1/desktop-sw-before.jpg",
     "after": "shots/SA-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 4204,
+   "ms": 4650,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 y10gk7l",
+    "2. fill \"New workflow name\" = M52 67894db",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/9fbc1d12-ccdf-4c34-8917-2d722d5209f9 contains \"y10gk7l\"",
+    "4. backend readback GET /api/v1/crm-workflows/8c830d3d-bfa4-46fc-b738-885d50130e37 contains \"67894db\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/9fbc1d12-ccdf-4c34-8917-2d722d5209f9 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/8c830d3d-bfa4-46fc-b738-885d50130e37 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/9fbc1d12-ccdf-4c34-8917-2d722d5209f9/versions",
-    "200 POST /api/v1/crm-workflows/versions/72b52338-d37e-4442-9738-d51f5f0644ae/publish"
+    "201 POST /api/v1/crm-workflows/8c830d3d-bfa4-46fc-b738-885d50130e37/versions",
+    "200 POST /api/v1/crm-workflows/versions/44a91aba-b380-4435-8a59-9f4a583d10a7/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/9fbc1d12-ccdf-4c34-8917-2d722d5209f9",
-    "contains": "y10gk7l",
+    "url": "/api/v1/crm-workflows/8c830d3d-bfa4-46fc-b738-885d50130e37",
+    "contains": "67894db",
     "bytes": 126
    },
    "shots": {
@@ -943,22 +943,22 @@
     "after": "shots/SA-2/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 2561,
+   "ms": 3765,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 y13qh3d round robin",
+    "2. fill \"Rule name\" = M52 67bwf53 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"y13qh3d\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"67bwf53\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -967,97 +967,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "y13qh3d",
-    "bytes": 27796
+    "contains": "67bwf53",
+    "bytes": 30856
    },
    "shots": {
     "before": "shots/SA-3/desktop-sw-before.jpg",
     "after": "shots/SA-3/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 19036,
+   "ms": 28706,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 ybw6hpb Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi ybw6hpb",
-    "5. fill \"Email\" = seq-ybw6hpb@example.com",
+    "3. fill \"Company Name\" = M52 6n7o7ig Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 6n7o7ig",
+    "5. fill \"Email\" = seq-6n7o7ig@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-ybw6hpb@example.com",
+    "9. fill \"E-mail address\" = seq-6n7o7ig@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 ybw6hpb",
+    "13. fill \"Sequence name\" = M52 6n7o7ig",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"ybw6hpb\"",
-    "18. click \"M52 ybw6hpb\"",
-    "19. select \"Record to enroll\" = M52 ybw6hpb Seq Duka — seq-ybw6hpb@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"6n7o7ig\"",
+    "18. click \"M52 6n7o7ig\"",
+    "19. select \"Record to enroll\" = M52 6n7o7ig Seq Duka — seq-6n7o7ig@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/40c53803-16c1-4e35-9738-593bbc0dcd70/enrollments -> 200 contains \"\"id\":\"17fed050-b75f-4865-a6d8-19e607e1f28a\"\"",
+    "21. API GET /api/v1/crm/sequences/d26b1c5a-9254-4ee8-8168-84c4d47d88df/enrollments -> 200 contains \"\"id\":\"bc76fda1-9b67-41f9-bafc-3c97bc644b0e\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/40c53803-16c1-4e35-9738-593bbc0dcd70/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/d26b1c5a-9254-4ee8-8168-84c4d47d88df/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/40c53803-16c1-4e35-9738-593bbc0dcd70/enroll?record_id=751a5c59-1295-48e3-b38b-50e934461938",
-    "200 POST /api/v1/crm/sequence-enrollments/17fed050-b75f-4865-a6d8-19e607e1f28a/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/d26b1c5a-9254-4ee8-8168-84c4d47d88df/enroll?record_id=32997dd3-6ad1-4515-b68f-6fd1c0829a8c",
+    "200 POST /api/v1/crm/sequence-enrollments/bc76fda1-9b67-41f9-bafc-3c97bc644b0e/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "ybw6hpb",
-    "bytes": 41703
+    "contains": "6n7o7ig",
+    "bytes": 45778
    },
    "shots": {
     "before": "shots/SA-1/desktop-tr-before.jpg",
     "after": "shots/SA-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 3388,
+   "ms": 3934,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 ycawh2p",
+    "2. fill \"New workflow name\" = M52 6ntve7b",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/bf2beca3-c130-4d76-8cb7-3539986b9348 contains \"ycawh2p\"",
+    "4. backend readback GET /api/v1/crm-workflows/a5d7cf15-2cc0-4766-8e2a-8385ae55b793 contains \"6ntve7b\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/bf2beca3-c130-4d76-8cb7-3539986b9348 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/a5d7cf15-2cc0-4766-8e2a-8385ae55b793 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/bf2beca3-c130-4d76-8cb7-3539986b9348/versions",
-    "200 POST /api/v1/crm-workflows/versions/a4bfd305-2b77-4d87-a3fa-6ef3f5711923/publish"
+    "201 POST /api/v1/crm-workflows/a5d7cf15-2cc0-4766-8e2a-8385ae55b793/versions",
+    "200 POST /api/v1/crm-workflows/versions/9879c6ed-1ce1-4f80-9f00-fa2cf63c59f3/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/bf2beca3-c130-4d76-8cb7-3539986b9348",
-    "contains": "ycawh2p",
+    "url": "/api/v1/crm-workflows/a5d7cf15-2cc0-4766-8e2a-8385ae55b793",
+    "contains": "6ntve7b",
     "bytes": 126
    },
    "shots": {
@@ -1065,22 +1065,22 @@
     "after": "shots/SA-2/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 2437,
+   "ms": 4091,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 ycdjwzq round robin",
+    "2. fill \"Rule name\" = M52 6nwy7rr round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"ycdjwzq\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"6nwy7rr\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -1089,97 +1089,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "ycdjwzq",
-    "bytes": 28816
+    "contains": "6nwy7rr",
+    "bytes": 31621
    },
    "shots": {
     "before": "shots/SA-3/desktop-tr-before.jpg",
     "after": "shots/SA-3/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 18560,
+   "ms": 22423,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 yoxhjzy Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi yoxhjzy",
-    "5. fill \"Email\" = seq-yoxhjzy@example.com",
+    "3. fill \"Company Name\" = M52 749vl47 Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 749vl47",
+    "5. fill \"Email\" = seq-749vl47@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-yoxhjzy@example.com",
+    "9. fill \"E-mail address\" = seq-749vl47@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 yoxhjzy",
+    "13. fill \"Sequence name\" = M52 749vl47",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"yoxhjzy\"",
-    "18. click \"M52 yoxhjzy\"",
-    "19. select \"Record to enroll\" = M52 yoxhjzy Seq Duka — seq-yoxhjzy@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"749vl47\"",
+    "18. click \"M52 749vl47\"",
+    "19. select \"Record to enroll\" = M52 749vl47 Seq Duka — seq-749vl47@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/6b0d2252-8c90-46d6-bc21-628743cfe392/enrollments -> 200 contains \"\"id\":\"477b353d-1320-4530-8609-f42ba610f6aa\"\"",
+    "21. API GET /api/v1/crm/sequences/610bc790-7ad6-4361-b0ab-885547d245c7/enrollments -> 200 contains \"\"id\":\"fd13e17a-fc24-4d92-9043-87411ca96d0f\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/6b0d2252-8c90-46d6-bc21-628743cfe392/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/610bc790-7ad6-4361-b0ab-885547d245c7/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/6b0d2252-8c90-46d6-bc21-628743cfe392/enroll?record_id=78158420-e7ec-4488-b0e3-a004c24fa3d0",
-    "200 POST /api/v1/crm/sequence-enrollments/477b353d-1320-4530-8609-f42ba610f6aa/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/610bc790-7ad6-4361-b0ab-885547d245c7/enroll?record_id=a0d4774a-5dd1-47ea-9ddf-e42cc31b8f74",
+    "200 POST /api/v1/crm/sequence-enrollments/fd13e17a-fc24-4d92-9043-87411ca96d0f/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "yoxhjzy",
-    "bytes": 42078
+    "contains": "749vl47",
+    "bytes": 46510
    },
    "shots": {
     "before": "shots/SA-1/mobile-en-before.jpg",
     "after": "shots/SA-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 3554,
+   "ms": 3689,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 ypbun5m",
+    "2. fill \"New workflow name\" = M52 74r8hf9",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/f292cd7d-04ee-44bb-b1ed-d70f6b466fa0 contains \"ypbun5m\"",
+    "4. backend readback GET /api/v1/crm-workflows/8412b044-bc30-4aa4-9f10-dc6f278015a4 contains \"74r8hf9\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/f292cd7d-04ee-44bb-b1ed-d70f6b466fa0 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/8412b044-bc30-4aa4-9f10-dc6f278015a4 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/f292cd7d-04ee-44bb-b1ed-d70f6b466fa0/versions",
-    "200 POST /api/v1/crm-workflows/versions/fca7a6db-1813-4d8b-b20e-94a0fbbbaf06/publish"
+    "201 POST /api/v1/crm-workflows/8412b044-bc30-4aa4-9f10-dc6f278015a4/versions",
+    "200 POST /api/v1/crm-workflows/versions/57bdece5-4cc1-4a3d-8c18-6ab387bbee4f/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/f292cd7d-04ee-44bb-b1ed-d70f6b466fa0",
-    "contains": "ypbun5m",
+    "url": "/api/v1/crm-workflows/8412b044-bc30-4aa4-9f10-dc6f278015a4",
+    "contains": "74r8hf9",
     "bytes": 126
    },
    "shots": {
@@ -1187,22 +1187,22 @@
     "after": "shots/SA-2/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 2527,
+   "ms": 3322,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 ypeml81 round robin",
+    "2. fill \"Rule name\" = M52 74u56hb round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"ypeml81\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"74u56hb\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -1211,97 +1211,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "ypeml81",
-    "bytes": 29071
+    "contains": "74u56hb",
+    "bytes": 32131
    },
    "shots": {
     "before": "shots/SA-3/mobile-en-before.jpg",
     "after": "shots/SA-3/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 17797,
+   "ms": 31414,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 z09rgm2 Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi z09rgm2",
-    "5. fill \"Email\" = seq-z09rgm2@example.com",
+    "3. fill \"Company Name\" = M52 7jijsdq Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 7jijsdq",
+    "5. fill \"Email\" = seq-7jijsdq@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-z09rgm2@example.com",
+    "9. fill \"E-mail address\" = seq-7jijsdq@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 z09rgm2",
+    "13. fill \"Sequence name\" = M52 7jijsdq",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"z09rgm2\"",
-    "18. click \"M52 z09rgm2\"",
-    "19. select \"Record to enroll\" = M52 z09rgm2 Seq Duka — seq-z09rgm2@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"7jijsdq\"",
+    "18. click \"M52 7jijsdq\"",
+    "19. select \"Record to enroll\" = M52 7jijsdq Seq Duka — seq-7jijsdq@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/533672d4-46a2-445c-a2a4-7989fc9063ec/enrollments -> 200 contains \"\"id\":\"18a2d8e5-123a-48ad-9209-6d869286fd78\"\"",
+    "21. API GET /api/v1/crm/sequences/291592b9-48e4-4a34-a10a-bc671c026d1d/enrollments -> 200 contains \"\"id\":\"396f3a51-2388-41e7-8dc6-952bccd6f2f2\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/533672d4-46a2-445c-a2a4-7989fc9063ec/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/291592b9-48e4-4a34-a10a-bc671c026d1d/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/533672d4-46a2-445c-a2a4-7989fc9063ec/enroll?record_id=37220feb-fa47-4722-a7d3-1f422bc0d1e7",
-    "200 POST /api/v1/crm/sequence-enrollments/18a2d8e5-123a-48ad-9209-6d869286fd78/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/291592b9-48e4-4a34-a10a-bc671c026d1d/enroll?record_id=b4412c67-c408-4905-aa19-8a47852d44d2",
+    "200 POST /api/v1/crm/sequence-enrollments/396f3a51-2388-41e7-8dc6-952bccd6f2f2/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "z09rgm2",
-    "bytes": 42454
+    "contains": "7jijsdq",
+    "bytes": 46886
    },
    "shots": {
     "before": "shots/SA-1/mobile-sw-before.jpg",
     "after": "shots/SA-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 3015,
+   "ms": 5503,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 z0nj875",
+    "2. fill \"New workflow name\" = M52 7k6uls0",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/1e833ad8-bb11-4883-89b7-73fd7cf95b4c contains \"z0nj875\"",
+    "4. backend readback GET /api/v1/crm-workflows/98f60160-4503-448f-af09-1d6d50341773 contains \"7k6uls0\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/1e833ad8-bb11-4883-89b7-73fd7cf95b4c -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/98f60160-4503-448f-af09-1d6d50341773 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/1e833ad8-bb11-4883-89b7-73fd7cf95b4c/versions",
-    "200 POST /api/v1/crm-workflows/versions/755178a6-a572-4fc7-8acc-3efb2565e129/publish"
+    "201 POST /api/v1/crm-workflows/98f60160-4503-448f-af09-1d6d50341773/versions",
+    "200 POST /api/v1/crm-workflows/versions/a5452d62-fb9b-4ee5-b6cd-30210dff7907/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/1e833ad8-bb11-4883-89b7-73fd7cf95b4c",
-    "contains": "z0nj875",
+    "url": "/api/v1/crm-workflows/98f60160-4503-448f-af09-1d6d50341773",
+    "contains": "7k6uls0",
     "bytes": 126
    },
    "shots": {
@@ -1309,22 +1309,22 @@
     "after": "shots/SA-2/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 2948,
+   "ms": 6867,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 z0pwdb6 round robin",
+    "2. fill \"Rule name\" = M52 7kb5u8g round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"z0pwdb6\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"7kb5u8g\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -1333,97 +1333,97 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "z0pwdb6",
-    "bytes": 29326
+    "contains": "7kb5u8g",
+    "bytes": 32386
    },
    "shots": {
     "before": "shots/SA-3/mobile-sw-before.jpg",
     "after": "shots/SA-3/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sequence created, record enrolled, reply stops it",
-   "ms": 15793,
+   "ms": 21433,
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 za23pqd Seq Duka",
-    "4. fill \"Contact Person\" = Zawadi za23pqd",
-    "5. fill \"Email\" = seq-za23pqd@example.com",
+    "3. fill \"Company Name\" = M52 7x371jx Seq Duka",
+    "4. fill \"Contact Person\" = Zawadi 7x371jx",
+    "5. fill \"Email\" = seq-7x371jx@example.com",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Lead\"",
     "8. open /dashboard/crm/outbox",
-    "9. fill \"E-mail address\" = seq-za23pqd@example.com",
+    "9. fill \"E-mail address\" = seq-7x371jx@example.com",
     "10. select \"Consent status\" = SUBSCRIBED",
     "11. click \"Record\"",
     "12. open /dashboard/crm/sequences",
-    "13. fill \"Sequence name\" = M52 za23pqd",
+    "13. fill \"Sequence name\" = M52 7x371jx",
     "14. click \"Add step\"",
     "15. fill 4 required field(s) with synthetic values",
     "16. click \"Create sequence\"",
-    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"za23pqd\"",
-    "18. click \"M52 za23pqd\"",
-    "19. select \"Record to enroll\" = M52 za23pqd Seq Duka — seq-za23pqd@example.com",
+    "17. backend readback GET /api/v1/crm/sequences?limit=200 contains \"7x371jx\"",
+    "18. click \"M52 7x371jx\"",
+    "19. select \"Record to enroll\" = M52 7x371jx Seq Duka — seq-7x371jx@example.com",
     "20. click \"Enroll\"",
-    "21. API GET /api/v1/crm/sequences/96d8812b-6195-4539-b7da-238d36702d59/enrollments -> 200 contains \"\"id\":\"dfbbfd39-9cb4-4159-b139-e5ad47931e6b\"\"",
+    "21. API GET /api/v1/crm/sequences/e0353deb-50b4-463d-83c7-ed635a038913/enrollments -> 200 contains \"\"id\":\"948aaf2a-0a71-4373-b0b1-8b390a1e9cc5\"\"",
     "22. click \"Mark replied\"",
-    "23. API GET /api/v1/crm/sequences/96d8812b-6195-4539-b7da-238d36702d59/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
+    "23. API GET /api/v1/crm/sequences/e0353deb-50b4-463d-83c7-ed635a038913/enrollments -> 200 contains \"\"status\":\"STOPPED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/leads",
     "200 POST /api/v1/crm/consents",
     "201 POST /api/v1/crm/sequences",
-    "201 POST /api/v1/crm/sequences/96d8812b-6195-4539-b7da-238d36702d59/enroll?record_id=ef8d45ed-24ce-4956-8005-701b937f5f27",
-    "200 POST /api/v1/crm/sequence-enrollments/dfbbfd39-9cb4-4159-b139-e5ad47931e6b/stop?reason=contact+replied+(logged+by+rep)"
+    "201 POST /api/v1/crm/sequences/e0353deb-50b4-463d-83c7-ed635a038913/enroll?record_id=4c0a79cc-82bb-46fe-bdbf-fc01bb347e5b",
+    "200 POST /api/v1/crm/sequence-enrollments/948aaf2a-0a71-4373-b0b1-8b390a1e9cc5/stop?reason=contact+replied+(logged+by+rep)"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm/sequences?limit=200",
-    "contains": "za23pqd",
-    "bytes": 42822
+    "contains": "7x371jx",
+    "bytes": 47254
    },
    "shots": {
     "before": "shots/SA-1/mobile-tr-before.jpg",
     "after": "shots/SA-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-2|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Workflow created, validated, published",
-   "ms": 4123,
+   "ms": 5426,
    "click_log": [
     "1. open /dashboard/crm/workflows",
-    "2. fill \"New workflow name\" = M52 zaebmp8",
+    "2. fill \"New workflow name\" = M52 7xju1wo",
     "3. click \"Create\"",
-    "4. backend readback GET /api/v1/crm-workflows/dea60b45-2e59-40f0-a11a-891ee37b50a8 contains \"zaebmp8\"",
+    "4. backend readback GET /api/v1/crm-workflows/a8d04d36-80b0-4bfc-9a64-c8e3e86be917 contains \"7xju1wo\"",
     "5. see text \"The workflow is valid\"",
     "6. click \"Save as new version\"",
     "7. last response has \"problems\":[]",
     "8. click \"Publish\"",
-    "9. API GET /api/v1/crm-workflows/dea60b45-2e59-40f0-a11a-891ee37b50a8 -> 200 contains \"\"status\":\"PUBLISHED\"\""
+    "9. API GET /api/v1/crm-workflows/a8d04d36-80b0-4bfc-9a64-c8e3e86be917 -> 200 contains \"\"status\":\"PUBLISHED\"\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-workflows",
-    "201 POST /api/v1/crm-workflows/dea60b45-2e59-40f0-a11a-891ee37b50a8/versions",
-    "200 POST /api/v1/crm-workflows/versions/cb247343-552a-4b1c-8d59-6be59aa2b381/publish"
+    "201 POST /api/v1/crm-workflows/a8d04d36-80b0-4bfc-9a64-c8e3e86be917/versions",
+    "200 POST /api/v1/crm-workflows/versions/9b10b27c-6042-4793-8e96-7833b2264e06/publish"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm-workflows/dea60b45-2e59-40f0-a11a-891ee37b50a8",
-    "contains": "zaebmp8",
+    "url": "/api/v1/crm-workflows/a8d04d36-80b0-4bfc-9a64-c8e3e86be917",
+    "contains": "7xju1wo",
     "bytes": 126
    },
    "shots": {
@@ -1431,22 +1431,22 @@
     "after": "shots/SA-2/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SA-3|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Round-robin routing rule added",
-   "ms": 2296,
+   "ms": 3344,
    "click_log": [
     "1. open /dashboard/crm/routing",
-    "2. fill \"Rule name\" = M52 zahj87f round robin",
+    "2. fill \"Rule name\" = M52 7xo2r49 round robin",
     "3. type \"M52\" in \"Add a person\"",
     "4. pick the first suggestion",
     "5. click \"Add rule\"",
-    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"zahj87f\""
+    "6. backend readback GET /api/v1/crm-routing/rules?limit=200 contains \"7xo2r49\""
    ],
    "xhr": [
     "201 POST /api/v1/crm-routing/rules"
@@ -1455,16 +1455,16 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/crm-routing/rules?limit=200",
-    "contains": "zahj87f",
-    "bytes": 29581
+    "contains": "7xo2r49",
+    "bytes": 32641
    },
    "shots": {
     "before": "shots/SA-3/mobile-tr-before.jpg",
     "after": "shots/SA-3/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }

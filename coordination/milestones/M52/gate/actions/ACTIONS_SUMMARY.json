@@ -1,68 +1,18 @@
 {
  "mode": "actions",
- "at": "2026-12-14T09:33:45.279Z",
+ "at": "2026-12-14T16:36:20.701Z",
  "code_state_start": {
-  "sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-  "tree_dirty": true,
-  "dirty_paths": [
-   "M backend/app/api/v1/endpoints/field_app.py",
-   " M backend/app/core/security_headers.py",
-   " M backend/app/models/__init__.py",
-   " M backend/app/models/field_ops.py",
-   " M backend/app/services/hub_tick.py",
-   " M frontend/e2e/m52-actions.mjs",
-   " M frontend/e2e/m52-field-offline.mjs",
-   " M frontend/e2e/m52-vo-flows.mjs",
-   " M frontend/src/app/dashboard/field/page.tsx",
-   " M frontend/src/app/dashboard/field/supervisor/page.tsx",
-   " M frontend/src/app/dashboard/finance/exchange-rates/page.tsx",
-   " M frontend/src/app/dashboard/suppliers/page.tsx",
-   " M frontend/src/app/login/page.tsx",
-   " M frontend/src/app/portal/page.tsx",
-   " M frontend/src/app/supplier/page.tsx",
-   " M frontend/src/components/DashboardShell.tsx",
-   " M frontend/src/lib/field.ts",
-   " M frontend/src/lib/i18n/core.ts",
-   " M frontend/src/lib/i18n/index.ts",
-   " M frontend/src/lib/i18n/messages/staff_ui.json",
-   "?? frontend/e2e/m52-field-offline-sw.mjs",
-   "?? frontend/e2e/m52-field-slownet.mjs",
-   "?? frontend/e2e/m52-field-timing.mjs",
-   "?? frontend/src/lib/field_timing.ts"
-  ]
+  "sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+  "tree_dirty": false,
+  "dirty_paths": []
  },
  "code_state_end": {
-  "sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-  "tree_dirty": true,
-  "dirty_paths": [
-   "M backend/app/api/v1/endpoints/field_app.py",
-   " M backend/app/core/security_headers.py",
-   " M backend/app/models/__init__.py",
-   " M backend/app/models/field_ops.py",
-   " M backend/app/services/hub_tick.py",
-   " M frontend/e2e/m52-actions.mjs",
-   " M frontend/e2e/m52-field-offline.mjs",
-   " M frontend/e2e/m52-vo-flows.mjs",
-   " M frontend/src/app/dashboard/field/page.tsx",
-   " M frontend/src/app/dashboard/field/supervisor/page.tsx",
-   " M frontend/src/app/dashboard/finance/exchange-rates/page.tsx",
-   " M frontend/src/app/dashboard/suppliers/page.tsx",
-   " M frontend/src/app/login/page.tsx",
-   " M frontend/src/app/portal/page.tsx",
-   " M frontend/src/app/supplier/page.tsx",
-   " M frontend/src/components/DashboardShell.tsx",
-   " M frontend/src/lib/field.ts",
-   " M frontend/src/lib/i18n/core.ts",
-   " M frontend/src/lib/i18n/index.ts",
-   " M frontend/src/lib/i18n/messages/staff_ui.json",
-   "?? frontend/e2e/m52-field-offline-sw.mjs",
-   "?? frontend/e2e/m52-field-slownet.mjs",
-   "?? frontend/e2e/m52-field-timing.mjs",
-   "?? frontend/src/lib/field_timing.ts"
-  ]
+  "sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+  "tree_dirty": false,
+  "dirty_paths": []
  },
  "cells_by_code_sha": {
-  "49156726ab6f139dc6f5870309e18373e1211c13+dirty": 1242
+  "8230a04416fa9b3359753e0a02cd4fd14bfbf252": 1242
  },
  "viewports": {
   "desktop": {

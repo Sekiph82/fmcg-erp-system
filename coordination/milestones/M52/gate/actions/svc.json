@@ -1,37 +1,37 @@
 {
  "category": "4.8 Service",
- "updated": "2026-12-14T09:33:45.275Z",
+ "updated": "2026-12-14T16:36:20.698Z",
  "cells": {
   "SV-1@crm_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "crm_manager",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 4963,
+   "ms": 4437,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 ysa65k3 leaking pump bottle",
+    "3. fill \"Subject\" = M52 7buxbts leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = LOW",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"ysa65k3\"",
-    "9. open row \"ysa65k3\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle ysa65k3",
+    "8. backend readback GET /api/v1/helpdesk contains \"7buxbts\"",
+    "9. open row \"7buxbts\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7buxbts",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/73b076fa-0389-4c54-88af-157f0ee63645 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/73b076fa-0389-4c54-88af-157f0ee63645 -> 200 contains \"Replaced the bottle ysa65k3\""
+    "12. API GET /api/v1/helpdesk/6f3e7b40-0b0c-4a41-8cf3-3510eb43c9ae -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/6f3e7b40-0b0c-4a41-8cf3-3510eb43c9ae -> 200 contains \"Replaced the bottle 7buxbts\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/73b076fa-0389-4c54-88af-157f0ee63645/resolve"
+    "200 POST /api/v1/helpdesk/6f3e7b40-0b0c-4a41-8cf3-3510eb43c9ae/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "ysa65k3",
+    "contains": "7buxbts",
     "bytes": 35381
    },
    "shots": {
@@ -39,39 +39,39 @@
     "after": "shots/SV-1_crm_manager/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-1@crm_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "crm_manager",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 3580,
+   "ms": 4965,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 ysiz74i leaking pump bottle",
+    "3. fill \"Subject\" = M52 7c31jxl leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Chini",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"ysiz74i\"",
-    "9. open row \"ysiz74i\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle ysiz74i",
+    "8. backend readback GET /api/v1/helpdesk contains \"7c31jxl\"",
+    "9. open row \"7c31jxl\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7c31jxl",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/c7a36035-f9a1-4266-8a6d-581970c13688 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/c7a36035-f9a1-4266-8a6d-581970c13688 -> 200 contains \"Replaced the bottle ysiz74i\""
+    "12. API GET /api/v1/helpdesk/35310651-b200-4da2-9c4b-7f65dd357b66 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/35310651-b200-4da2-9c4b-7f65dd357b66 -> 200 contains \"Replaced the bottle 7c31jxl\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/c7a36035-f9a1-4266-8a6d-581970c13688/resolve"
+    "200 POST /api/v1/helpdesk/35310651-b200-4da2-9c4b-7f65dd357b66/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "ysiz74i",
+    "contains": "7c31jxl",
     "bytes": 35381
    },
    "shots": {
@@ -79,39 +79,39 @@
     "after": "shots/SV-1_crm_manager/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-1@crm_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "crm_manager",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 4274,
+   "ms": 4865,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 ysuclgi leaking pump bottle",
+    "3. fill \"Subject\" = M52 7cc5ohx leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Düşük",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"ysuclgi\"",
-    "9. open row \"ysuclgi\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle ysuclgi",
+    "8. backend readback GET /api/v1/helpdesk contains \"7cc5ohx\"",
+    "9. open row \"7cc5ohx\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7cc5ohx",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/89f37a5f-18a4-420d-8cfe-31510d7eebf9 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/89f37a5f-18a4-420d-8cfe-31510d7eebf9 -> 200 contains \"Replaced the bottle ysuclgi\""
+    "12. API GET /api/v1/helpdesk/c55fa70c-d7f8-4f9f-a03f-50f10bee9035 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/c55fa70c-d7f8-4f9f-a03f-50f10bee9035 -> 200 contains \"Replaced the bottle 7cc5ohx\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/89f37a5f-18a4-420d-8cfe-31510d7eebf9/resolve"
+    "200 POST /api/v1/helpdesk/c55fa70c-d7f8-4f9f-a03f-50f10bee9035/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "ysuclgi",
+    "contains": "7cc5ohx",
     "bytes": 35381
    },
    "shots": {
@@ -119,39 +119,39 @@
     "after": "shots/SV-1_crm_manager/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-1@crm_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "crm_manager",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 3937,
+   "ms": 4862,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 yt5clis leaking pump bottle",
+    "3. fill \"Subject\" = M52 7clcc6p leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = LOW",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"yt5clis\"",
-    "9. open row \"yt5clis\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle yt5clis",
+    "8. backend readback GET /api/v1/helpdesk contains \"7clcc6p\"",
+    "9. open row \"7clcc6p\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7clcc6p",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/4e3f09ad-726d-4f22-9bf0-0f0f980e414a -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/4e3f09ad-726d-4f22-9bf0-0f0f980e414a -> 200 contains \"Replaced the bottle yt5clis\""
+    "12. API GET /api/v1/helpdesk/fc190b67-6349-466d-bce1-a7018fa7124a -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/fc190b67-6349-466d-bce1-a7018fa7124a -> 200 contains \"Replaced the bottle 7clcc6p\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/4e3f09ad-726d-4f22-9bf0-0f0f980e414a/resolve"
+    "200 POST /api/v1/helpdesk/fc190b67-6349-466d-bce1-a7018fa7124a/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "yt5clis",
+    "contains": "7clcc6p",
     "bytes": 35381
    },
    "shots": {
@@ -159,39 +159,39 @@
     "after": "shots/SV-1_crm_manager/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-1@crm_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "crm_manager",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 4239,
+   "ms": 4493,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 ytcbhu2 leaking pump bottle",
+    "3. fill \"Subject\" = M52 7cyzlvi leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Chini",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"ytcbhu2\"",
-    "9. open row \"ytcbhu2\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle ytcbhu2",
+    "8. backend readback GET /api/v1/helpdesk contains \"7cyzlvi\"",
+    "9. open row \"7cyzlvi\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7cyzlvi",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/064b3467-4318-4a20-9b9f-54a2d2c602c7 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/064b3467-4318-4a20-9b9f-54a2d2c602c7 -> 200 contains \"Replaced the bottle ytcbhu2\""
+    "12. API GET /api/v1/helpdesk/36a72faf-a34f-4589-a4c2-18fc28b4ac93 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/36a72faf-a34f-4589-a4c2-18fc28b4ac93 -> 200 contains \"Replaced the bottle 7cyzlvi\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/064b3467-4318-4a20-9b9f-54a2d2c602c7/resolve"
+    "200 POST /api/v1/helpdesk/36a72faf-a34f-4589-a4c2-18fc28b4ac93/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "ytcbhu2",
+    "contains": "7cyzlvi",
     "bytes": 35381
    },
    "shots": {
@@ -199,39 +199,39 @@
     "after": "shots/SV-1_crm_manager/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-1@crm_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "crm_manager",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 4276,
+   "ms": 3874,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 ytk1oi7 leaking pump bottle",
+    "3. fill \"Subject\" = M52 7d7b8zb leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Düşük",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"ytk1oi7\"",
-    "9. open row \"ytk1oi7\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle ytk1oi7",
+    "8. backend readback GET /api/v1/helpdesk contains \"7d7b8zb\"",
+    "9. open row \"7d7b8zb\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7d7b8zb",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/828ffe14-bac2-4e15-98ca-746074c94130 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/828ffe14-bac2-4e15-98ca-746074c94130 -> 200 contains \"Replaced the bottle ytk1oi7\""
+    "12. API GET /api/v1/helpdesk/a8d9e6c7-465f-4760-a601-d7b89ba023c2 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/a8d9e6c7-465f-4760-a601-d7b89ba023c2 -> 200 contains \"Replaced the bottle 7d7b8zb\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/828ffe14-bac2-4e15-98ca-746074c94130/resolve"
+    "200 POST /api/v1/helpdesk/a8d9e6c7-465f-4760-a601-d7b89ba023c2/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "ytk1oi7",
+    "contains": "7d7b8zb",
     "bytes": 35381
    },
    "shots": {
@@ -239,22 +239,22 @@
     "after": "shots/SV-1_crm_manager/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2@cto|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "Knowledge-base article drafted",
-   "ms": 6632,
+   "ms": 4742,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 xkxk0jk refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap xkxk0jk",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 5rrfgs4 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 5rrfgs4",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/ef6b1197-4c75-4881-aa6e-0e42bc837025 contains \"xkxk0jk\""
+    "6. backend readback GET /api/v1/kb/articles/eee46480-36ac-44f4-b277-66fe98b86041 contains \"5rrfgs4\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -262,8 +262,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/ef6b1197-4c75-4881-aa6e-0e42bc837025",
-    "contains": "xkxk0jk",
+    "url": "/api/v1/kb/articles/eee46480-36ac-44f4-b277-66fe98b86041",
+    "contains": "5rrfgs4",
     "bytes": 483
    },
    "shots": {
@@ -271,22 +271,22 @@
     "after": "shots/SV-2_cto/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2@cto|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "Knowledge-base article drafted",
-   "ms": 5035,
+   "ms": 5292,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 xnihyr3 refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap xnihyr3",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 5tzx07t refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 5tzx07t",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/40b3685e-82fd-4b75-838b-8e2c81fd2601 contains \"xnihyr3\""
+    "6. backend readback GET /api/v1/kb/articles/2fca8579-a9cf-4bba-a40e-42e4d27dbfbe contains \"5tzx07t\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -294,8 +294,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/40b3685e-82fd-4b75-838b-8e2c81fd2601",
-    "contains": "xnihyr3",
+    "url": "/api/v1/kb/articles/2fca8579-a9cf-4bba-a40e-42e4d27dbfbe",
+    "contains": "5tzx07t",
     "bytes": 483
    },
    "shots": {
@@ -303,22 +303,22 @@
     "after": "shots/SV-2_cto/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2@cto|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "Knowledge-base article drafted",
-   "ms": 11833,
+   "ms": 4274,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 xqh1duw refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap xqh1duw",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 5w8sfqi refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 5w8sfqi",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/dd25d9b5-694d-4342-b93a-23a3c5daab59 contains \"xqh1duw\""
+    "6. backend readback GET /api/v1/kb/articles/f36b72e0-6447-4ff0-aa74-b264bf5dfaaf contains \"5w8sfqi\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -326,8 +326,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/dd25d9b5-694d-4342-b93a-23a3c5daab59",
-    "contains": "xqh1duw",
+    "url": "/api/v1/kb/articles/f36b72e0-6447-4ff0-aa74-b264bf5dfaaf",
+    "contains": "5w8sfqi",
     "bytes": 483
    },
    "shots": {
@@ -335,22 +335,22 @@
     "after": "shots/SV-2_cto/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2@cto|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "Knowledge-base article drafted",
-   "ms": 4472,
+   "ms": 6299,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 xtqqg2z refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap xtqqg2z",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 5ylfb2x refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 5ylfb2x",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/cc6d7699-53eb-4dd3-8041-8a8f09e3c4a1 contains \"xtqqg2z\""
+    "6. backend readback GET /api/v1/kb/articles/bcd3ba24-0506-47a6-bf48-59c18751652c contains \"5ylfb2x\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -358,8 +358,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/cc6d7699-53eb-4dd3-8041-8a8f09e3c4a1",
-    "contains": "xtqqg2z",
+    "url": "/api/v1/kb/articles/bcd3ba24-0506-47a6-bf48-59c18751652c",
+    "contains": "5ylfb2x",
     "bytes": 483
    },
    "shots": {
@@ -367,22 +367,22 @@
     "after": "shots/SV-2_cto/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2@cto|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "Knowledge-base article drafted",
-   "ms": 3847,
+   "ms": 4134,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 xvm5i6m refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap xvm5i6m",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 61xugin refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 61xugin",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/f604f8c0-ff65-404c-a746-96d5d20c1e8e contains \"xvm5i6m\""
+    "6. backend readback GET /api/v1/kb/articles/a6e0df38-72d1-4264-aca8-b2ace08a4c91 contains \"61xugin\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -390,8 +390,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/f604f8c0-ff65-404c-a746-96d5d20c1e8e",
-    "contains": "xvm5i6m",
+    "url": "/api/v1/kb/articles/a6e0df38-72d1-4264-aca8-b2ace08a4c91",
+    "contains": "61xugin",
     "bytes": 483
    },
    "shots": {
@@ -399,22 +399,22 @@
     "after": "shots/SV-2_cto/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2@cto|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "Knowledge-base article drafted",
-   "ms": 9841,
+   "ms": 3231,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 xxu8rwk refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap xxu8rwk",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 64uy331 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 64uy331",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/f2e0698c-7090-46fe-b432-29fbd5f7b79a contains \"xxu8rwk\""
+    "6. backend readback GET /api/v1/kb/articles/09b5642c-2b6d-428b-8c75-11e7b41786a5 contains \"64uy331\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -422,8 +422,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/f2e0698c-7090-46fe-b432-29fbd5f7b79a",
-    "contains": "xxu8rwk",
+    "url": "/api/v1/kb/articles/09b5642c-2b6d-428b-8c75-11e7b41786a5",
+    "contains": "64uy331",
     "bytes": 483
    },
    "shots": {
@@ -431,39 +431,39 @@
     "after": "shots/SV-2_cto/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 6093,
+   "ms": 8736,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 xm10qjg leaking pump bottle",
+    "3. fill \"Subject\" = M52 5si0fky leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = LOW",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"xm10qjg\"",
-    "9. open row \"xm10qjg\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle xm10qjg",
+    "8. backend readback GET /api/v1/helpdesk contains \"5si0fky\"",
+    "9. open row \"5si0fky\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 5si0fky",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/e7e15961-b50d-44c7-9339-eb8744c2a568 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/e7e15961-b50d-44c7-9339-eb8744c2a568 -> 200 contains \"Replaced the bottle xm10qjg\""
+    "12. API GET /api/v1/helpdesk/4af1c2e6-6731-4280-820e-b4ea9ab4c2df -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/4af1c2e6-6731-4280-820e-b4ea9ab4c2df -> 200 contains \"Replaced the bottle 5si0fky\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/e7e15961-b50d-44c7-9339-eb8744c2a568/resolve"
+    "200 POST /api/v1/helpdesk/4af1c2e6-6731-4280-820e-b4ea9ab4c2df/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "xm10qjg",
+    "contains": "5si0fky",
     "bytes": 35381
    },
    "shots": {
@@ -471,22 +471,22 @@
     "after": "shots/SV-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Knowledge-base article drafted",
-   "ms": 4974,
+   "ms": 5428,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 xm5s3tk refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap xm5s3tk",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 5sotiiq refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 5sotiiq",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/bbe96862-6a3b-461e-a3d4-514dded520b8 contains \"xm5s3tk\""
+    "6. backend readback GET /api/v1/kb/articles/be4e88de-67e6-4301-894e-a959f4761609 contains \"5sotiiq\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -494,8 +494,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/bbe96862-6a3b-461e-a3d4-514dded520b8",
-    "contains": "xm5s3tk",
+    "url": "/api/v1/kb/articles/be4e88de-67e6-4301-894e-a959f4761609",
+    "contains": "5sotiiq",
     "bytes": 485
    },
    "shots": {
@@ -503,15 +503,15 @@
     "after": "shots/SV-2/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-3|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Website chat answers and hands off (public flow)",
-   "ms": 79,
+   "ms": 76,
    "click_log": [
     "1. public flow public_chat: PASS session 201, message 201"
    ],
@@ -524,39 +524,39 @@
     "after": "shots/SV-3/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 4626,
+   "ms": 7606,
    "click_log": [
     "1. open /dashboard/helpdesk/tickets",
     "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 y1x67yr leaking pump bottle",
+    "3. fill \"Subject\" = M52 68p07ov leaking pump bottle",
     "4. select \"Category\" = QUALITY",
     "5. select \"Priority\" = Chini",
     "6. fill 0 required field(s) with synthetic values",
     "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"y1x67yr\"",
-    "9. open row \"y1x67yr\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle y1x67yr",
+    "8. backend readback GET /api/v1/helpdesk contains \"68p07ov\"",
+    "9. open row \"68p07ov\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 68p07ov",
     "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/3fa4e986-78fa-47c4-8127-b8bb49952055 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/3fa4e986-78fa-47c4-8127-b8bb49952055 -> 200 contains \"Replaced the bottle y1x67yr\""
+    "12. API GET /api/v1/helpdesk/0f13eb9a-9de0-4114-b5ab-1d86e05e6528 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/0f13eb9a-9de0-4114-b5ab-1d86e05e6528 -> 200 contains \"Replaced the bottle 68p07ov\""
    ],
    "xhr": [
     "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/3fa4e986-78fa-47c4-8127-b8bb49952055/resolve"
+    "200 POST /api/v1/helpdesk/0f13eb9a-9de0-4114-b5ab-1d86e05e6528/resolve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/helpdesk",
-    "contains": "y1x67yr",
+    "contains": "68p07ov",
     "bytes": 35381
    },
    "shots": {
@@ -564,22 +564,22 @@
     "after": "shots/SV-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-2|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Knowledge-base article drafted",
-   "ms": 3456,
+   "ms": 6436,
    "click_log": [
     "1. open /dashboard/knowledge-base/articles",
     "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 y20rx3j refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap y20rx3j",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 68uxuic refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 68uxuic",
     "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/51a304f4-e8cf-4b0d-96cc-2303bea53f7a contains \"y20rx3j\""
+    "6. backend readback GET /api/v1/kb/articles/58273bd5-d17e-4536-a3f7-dc498731447b contains \"68uxuic\""
    ],
    "xhr": [
     "201 POST /api/v1/kb/articles"
@@ -587,8 +587,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/kb/articles/51a304f4-e8cf-4b0d-96cc-2303bea53f7a",
-    "contains": "y20rx3j",
+    "url": "/api/v1/kb/articles/58273bd5-d17e-4536-a3f7-dc498731447b",
+    "contains": "68uxuic",
     "bytes": 485
    },
    "shots": {
@@ -596,10 +596,382 @@
     "after": "shots/SV-2/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SV-3|desktop.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website chat answers and hands off (public flow)",
+   "ms": 87,
+   "click_log": [
+    "1. public flow public_chat: PASS session 201, message 201"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SV-3/desktop-sw-before.jpg",
+    "after": "shots/SV-3/desktop-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "ms": 7432,
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 6p9wbyu leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Düşük",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Ticket\"",
+    "8. backend readback GET /api/v1/helpdesk contains \"6p9wbyu\"",
+    "9. open row \"6p9wbyu\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 6p9wbyu",
+    "11. click \"Resolve\"",
+    "12. API GET /api/v1/helpdesk/55d58f4e-9b75-4db3-ad16-2439a685f7b7 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/55d58f4e-9b75-4db3-ad16-2439a685f7b7 -> 200 contains \"Replaced the bottle 6p9wbyu\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/helpdesk/",
+    "200 POST /api/v1/helpdesk/55d58f4e-9b75-4db3-ad16-2439a685f7b7/resolve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/helpdesk",
+    "contains": "6p9wbyu",
+    "bytes": 35381
+   },
+   "shots": {
+    "before": "shots/SV-1/desktop-tr-before.jpg",
+    "after": "shots/SV-1/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-2|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "ms": 7572,
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 6pfox35 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 6pfox35",
+    "5. click \"Save Draft\"",
+    "6. backend readback GET /api/v1/kb/articles/a87d891f-dc28-4f29-b7f9-0b04f758541c contains \"6pfox35\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/kb/articles"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/kb/articles/a87d891f-dc28-4f29-b7f9-0b04f758541c",
+    "contains": "6pfox35",
+    "bytes": 485
+   },
+   "shots": {
+    "before": "shots/SV-2/desktop-tr-before.jpg",
+    "after": "shots/SV-2/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-3|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website chat answers and hands off (public flow)",
+   "ms": 101,
+   "click_log": [
+    "1. public flow public_chat: PASS session 201, message 201"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SV-3/desktop-tr-before.jpg",
+    "after": "shots/SV-3/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "ms": 7325,
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 76f0stw leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = LOW",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Ticket\"",
+    "8. backend readback GET /api/v1/helpdesk contains \"76f0stw\"",
+    "9. open row \"76f0stw\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 76f0stw",
+    "11. click \"Resolve\"",
+    "12. API GET /api/v1/helpdesk/3b904f0a-da82-4162-8beb-99e9fffeff47 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/3b904f0a-da82-4162-8beb-99e9fffeff47 -> 200 contains \"Replaced the bottle 76f0stw\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/helpdesk/",
+    "200 POST /api/v1/helpdesk/3b904f0a-da82-4162-8beb-99e9fffeff47/resolve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/helpdesk",
+    "contains": "76f0stw",
+    "bytes": 35381
+   },
+   "shots": {
+    "before": "shots/SV-1/mobile-en-before.jpg",
+    "after": "shots/SV-1/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-2|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "ms": 5559,
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 76kqs99 refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 76kqs99",
+    "5. click \"Save Draft\"",
+    "6. backend readback GET /api/v1/kb/articles/1a6403ad-2c9b-4289-a089-86ced2f7ed9b contains \"76kqs99\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/kb/articles"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/kb/articles/1a6403ad-2c9b-4289-a089-86ced2f7ed9b",
+    "contains": "76kqs99",
+    "bytes": 485
+   },
+   "shots": {
+    "before": "shots/SV-2/mobile-en-before.jpg",
+    "after": "shots/SV-2/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-3|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website chat answers and hands off (public flow)",
+   "ms": 53,
+   "click_log": [
+    "1. public flow public_chat: PASS session 201, message 201"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SV-3/mobile-en-before.jpg",
+    "after": "shots/SV-3/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-1|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "ms": 10885,
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 7liy5hr leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Chini",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Ticket\"",
+    "8. backend readback GET /api/v1/helpdesk contains \"7liy5hr\"",
+    "9. open row \"7liy5hr\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7liy5hr",
+    "11. click \"Resolve\"",
+    "12. API GET /api/v1/helpdesk/6f064108-b95d-422b-959d-db466a6942e2 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/6f064108-b95d-422b-959d-db466a6942e2 -> 200 contains \"Replaced the bottle 7liy5hr\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/helpdesk/",
+    "200 POST /api/v1/helpdesk/6f064108-b95d-422b-959d-db466a6942e2/resolve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/helpdesk",
+    "contains": "7liy5hr",
+    "bytes": 35312
+   },
+   "shots": {
+    "before": "shots/SV-1/mobile-sw-before.jpg",
+    "after": "shots/SV-1/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-2|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "ms": 7709,
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 7lreoha refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 7lreoha",
+    "5. click \"Save Draft\"",
+    "6. backend readback GET /api/v1/kb/articles/8503ecfe-6481-4f4f-ae28-71c35f21d8a7 contains \"7lreoha\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/kb/articles"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/kb/articles/8503ecfe-6481-4f4f-ae28-71c35f21d8a7",
+    "contains": "7lreoha",
+    "bytes": 485
+   },
+   "shots": {
+    "before": "shots/SV-2/mobile-sw-before.jpg",
+    "after": "shots/SV-2/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-3|mobile.sw": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Website chat answers and hands off (public flow)",
+   "ms": 113,
+   "click_log": [
+    "1. public flow public_chat: PASS session 201, message 201"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SV-3/mobile-sw-before.jpg",
+    "after": "shots/SV-3/mobile-sw-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-1|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Ticket created, escalated or resolved with notes",
+   "ms": 6286,
+   "click_log": [
+    "1. open /dashboard/helpdesk/tickets",
+    "2. click \"New Ticket|New Support Ticket|+ New\"",
+    "3. fill \"Subject\" = M52 7yoo0m6 leaking pump bottle",
+    "4. select \"Category\" = QUALITY",
+    "5. select \"Priority\" = Düşük",
+    "6. fill 0 required field(s) with synthetic values",
+    "7. click \"Create Ticket\"",
+    "8. backend readback GET /api/v1/helpdesk contains \"7yoo0m6\"",
+    "9. open row \"7yoo0m6\"",
+    "10. fill \"Resolution notes\" = Replaced the bottle 7yoo0m6",
+    "11. click \"Resolve\"",
+    "12. API GET /api/v1/helpdesk/ed7eb90f-2c9b-44ae-aee0-c75e80950266 -> 200 contains \"\"status\":\"RESOLVED\"\"",
+    "13. API GET /api/v1/helpdesk/ed7eb90f-2c9b-44ae-aee0-c75e80950266 -> 200 contains \"Replaced the bottle 7yoo0m6\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/helpdesk/",
+    "200 POST /api/v1/helpdesk/ed7eb90f-2c9b-44ae-aee0-c75e80950266/resolve"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/helpdesk",
+    "contains": "7yoo0m6",
+    "bytes": 35312
+   },
+   "shots": {
+    "before": "shots/SV-1/mobile-tr-before.jpg",
+    "after": "shots/SV-1/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-2|mobile.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "Knowledge-base article drafted",
+   "ms": 3737,
+   "click_log": [
+    "1. open /dashboard/knowledge-base/articles",
+    "2. click \"+ New Article\"",
+    "3. fill \"e.g. How to create a Purchase Order\" = M52 7ytkr9y refill guide",
+    "4. fill \"Summary\" = How to refill POVU dish soap 7ytkr9y",
+    "5. click \"Save Draft\"",
+    "6. backend readback GET /api/v1/kb/articles/142e2a30-6296-4ec8-be10-88deb00fa7a4 contains \"7ytkr9y\""
+   ],
+   "xhr": [
+    "201 POST /api/v1/kb/articles"
+   ],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": {
+    "url": "/api/v1/kb/articles/142e2a30-6296-4ec8-be10-88deb00fa7a4",
+    "contains": "7ytkr9y",
+    "bytes": 485
+   },
+   "shots": {
+    "before": "shots/SV-2/mobile-tr-before.jpg",
+    "after": "shots/SV-2/mobile-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SV-3|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
@@ -613,384 +985,12 @@
    "tolerated": [],
    "readback": null,
    "shots": {
-    "before": "shots/SV-3/desktop-sw-before.jpg",
-    "after": "shots/SV-3/desktop-sw-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-1|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 4546,
-   "click_log": [
-    "1. open /dashboard/helpdesk/tickets",
-    "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 yd7bhnw leaking pump bottle",
-    "4. select \"Category\" = QUALITY",
-    "5. select \"Priority\" = Düşük",
-    "6. fill 0 required field(s) with synthetic values",
-    "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"yd7bhnw\"",
-    "9. open row \"yd7bhnw\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle yd7bhnw",
-    "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/ad0cfaa3-dda0-419e-a1e7-2ef57ea3606f -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/ad0cfaa3-dda0-419e-a1e7-2ef57ea3606f -> 200 contains \"Replaced the bottle yd7bhnw\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/ad0cfaa3-dda0-419e-a1e7-2ef57ea3606f/resolve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/helpdesk",
-    "contains": "yd7bhnw",
-    "bytes": 35381
-   },
-   "shots": {
-    "before": "shots/SV-1/desktop-tr-before.jpg",
-    "after": "shots/SV-1/desktop-tr-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-2|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Knowledge-base article drafted",
-   "ms": 3271,
-   "click_log": [
-    "1. open /dashboard/knowledge-base/articles",
-    "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 ydavbht refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap ydavbht",
-    "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/602817d9-3742-4831-920c-0d7bf2c4a2d5 contains \"ydavbht\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/kb/articles"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/kb/articles/602817d9-3742-4831-920c-0d7bf2c4a2d5",
-    "contains": "ydavbht",
-    "bytes": 485
-   },
-   "shots": {
-    "before": "shots/SV-2/desktop-tr-before.jpg",
-    "after": "shots/SV-2/desktop-tr-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-3|desktop.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Website chat answers and hands off (public flow)",
-   "ms": 80,
-   "click_log": [
-    "1. public flow public_chat: PASS session 201, message 201"
-   ],
-   "xhr": [],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/SV-3/desktop-tr-before.jpg",
-    "after": "shots/SV-3/desktop-tr-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-1|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 5259,
-   "click_log": [
-    "1. open /dashboard/helpdesk/tickets",
-    "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 yq9inoz leaking pump bottle",
-    "4. select \"Category\" = QUALITY",
-    "5. select \"Priority\" = LOW",
-    "6. fill 0 required field(s) with synthetic values",
-    "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"yq9inoz\"",
-    "9. open row \"yq9inoz\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle yq9inoz",
-    "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/eb78c226-c994-4189-8711-06f384481741 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/eb78c226-c994-4189-8711-06f384481741 -> 200 contains \"Replaced the bottle yq9inoz\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/eb78c226-c994-4189-8711-06f384481741/resolve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/helpdesk",
-    "contains": "yq9inoz",
-    "bytes": 35381
-   },
-   "shots": {
-    "before": "shots/SV-1/mobile-en-before.jpg",
-    "after": "shots/SV-1/mobile-en-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-2|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Knowledge-base article drafted",
-   "ms": 3601,
-   "click_log": [
-    "1. open /dashboard/knowledge-base/articles",
-    "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 yqdm1tb refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap yqdm1tb",
-    "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/1707c039-9b53-40b0-8ff4-36b5f9f63f02 contains \"yqdm1tb\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/kb/articles"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/kb/articles/1707c039-9b53-40b0-8ff4-36b5f9f63f02",
-    "contains": "yqdm1tb",
-    "bytes": 485
-   },
-   "shots": {
-    "before": "shots/SV-2/mobile-en-before.jpg",
-    "after": "shots/SV-2/mobile-en-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-3|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Website chat answers and hands off (public flow)",
-   "ms": 69,
-   "click_log": [
-    "1. public flow public_chat: PASS session 201, message 201"
-   ],
-   "xhr": [],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/SV-3/mobile-en-before.jpg",
-    "after": "shots/SV-3/mobile-en-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-1|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 4293,
-   "click_log": [
-    "1. open /dashboard/helpdesk/tickets",
-    "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 z1hes9m leaking pump bottle",
-    "4. select \"Category\" = QUALITY",
-    "5. select \"Priority\" = Chini",
-    "6. fill 0 required field(s) with synthetic values",
-    "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"z1hes9m\"",
-    "9. open row \"z1hes9m\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle z1hes9m",
-    "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/4f50dba4-2d78-4434-aea3-b00509b6c785 -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/4f50dba4-2d78-4434-aea3-b00509b6c785 -> 200 contains \"Replaced the bottle z1hes9m\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/4f50dba4-2d78-4434-aea3-b00509b6c785/resolve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/helpdesk",
-    "contains": "z1hes9m",
-    "bytes": 35381
-   },
-   "shots": {
-    "before": "shots/SV-1/mobile-sw-before.jpg",
-    "after": "shots/SV-1/mobile-sw-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-2|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Knowledge-base article drafted",
-   "ms": 2841,
-   "click_log": [
-    "1. open /dashboard/knowledge-base/articles",
-    "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 z1kr7v6 refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap z1kr7v6",
-    "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/3d685076-69fd-4750-85df-b4bb41aec7ff contains \"z1kr7v6\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/kb/articles"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/kb/articles/3d685076-69fd-4750-85df-b4bb41aec7ff",
-    "contains": "z1kr7v6",
-    "bytes": 485
-   },
-   "shots": {
-    "before": "shots/SV-2/mobile-sw-before.jpg",
-    "after": "shots/SV-2/mobile-sw-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-3|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Website chat answers and hands off (public flow)",
-   "ms": 59,
-   "click_log": [
-    "1. public flow public_chat: PASS session 201, message 201"
-   ],
-   "xhr": [],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/SV-3/mobile-sw-before.jpg",
-    "after": "shots/SV-3/mobile-sw-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-1|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Ticket created, escalated or resolved with notes",
-   "ms": 3664,
-   "click_log": [
-    "1. open /dashboard/helpdesk/tickets",
-    "2. click \"New Ticket|New Support Ticket|+ New\"",
-    "3. fill \"Subject\" = M52 zb68z8i leaking pump bottle",
-    "4. select \"Category\" = QUALITY",
-    "5. select \"Priority\" = Düşük",
-    "6. fill 0 required field(s) with synthetic values",
-    "7. click \"Create Ticket\"",
-    "8. backend readback GET /api/v1/helpdesk contains \"zb68z8i\"",
-    "9. open row \"zb68z8i\"",
-    "10. fill \"Resolution notes\" = Replaced the bottle zb68z8i",
-    "11. click \"Resolve\"",
-    "12. API GET /api/v1/helpdesk/35dda717-5de7-4342-83ae-48a71d4d54ab -> 200 contains \"\"status\":\"RESOLVED\"\"",
-    "13. API GET /api/v1/helpdesk/35dda717-5de7-4342-83ae-48a71d4d54ab -> 200 contains \"Replaced the bottle zb68z8i\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/helpdesk/",
-    "200 POST /api/v1/helpdesk/35dda717-5de7-4342-83ae-48a71d4d54ab/resolve"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/helpdesk",
-    "contains": "zb68z8i",
-    "bytes": 35381
-   },
-   "shots": {
-    "before": "shots/SV-1/mobile-tr-before.jpg",
-    "after": "shots/SV-1/mobile-tr-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-2|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Knowledge-base article drafted",
-   "ms": 2807,
-   "click_log": [
-    "1. open /dashboard/knowledge-base/articles",
-    "2. click \"+ New Article\"",
-    "3. fill \"e.g. How to create a Purchase Order\" = M52 zb93vke refill guide",
-    "4. fill \"Summary\" = How to refill POVU dish soap zb93vke",
-    "5. click \"Save Draft\"",
-    "6. backend readback GET /api/v1/kb/articles/109026e3-6596-4a30-903d-d782b4148528 contains \"zb93vke\""
-   ],
-   "xhr": [
-    "201 POST /api/v1/kb/articles"
-   ],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": {
-    "url": "/api/v1/kb/articles/109026e3-6596-4a30-903d-d782b4148528",
-    "contains": "zb93vke",
-    "bytes": 485
-   },
-   "shots": {
-    "before": "shots/SV-2/mobile-tr-before.jpg",
-    "after": "shots/SV-2/mobile-tr-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SV-3|mobile.tr": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "Website chat answers and hands off (public flow)",
-   "ms": 29,
-   "click_log": [
-    "1. public flow public_chat: PASS session 201, message 201"
-   ],
-   "xhr": [],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
     "before": "shots/SV-3/mobile-tr-before.jpg",
     "after": "shots/SV-3/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }

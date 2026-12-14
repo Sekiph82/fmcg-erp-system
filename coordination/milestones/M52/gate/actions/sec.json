@@ -1,13 +1,13 @@
 {
  "category": "4.20 Security",
- "updated": "2026-12-14T09:33:45.277Z",
+ "updated": "2026-12-14T16:36:20.699Z",
  "cells": {
   "SE-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 91,
+   "ms": 77,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -20,15 +20,15 @@
     "after": "shots/SE-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SE-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 61,
+   "ms": 114,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -41,10 +41,52 @@
     "after": "shots/SE-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SE-1|desktop.tr": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 105,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/desktop-tr-before.jpg",
+    "after": "shots/SE-1/desktop-tr-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SE-1|mobile.en": {
+   "status": "PASS",
+   "reason": "",
+   "persona": "owner",
+   "flow": "SAML sign-in against the simulator IdP (public flow)",
+   "ms": 64,
+   "click_log": [
+    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
+   ],
+   "xhr": [],
+   "whitelisted_4xx": [],
+   "tolerated": [],
+   "readback": null,
+   "shots": {
+    "before": "shots/SE-1/mobile-en-before.jpg",
+    "after": "shots/SE-1/mobile-en-after.jpg"
+   },
+   "notes": [],
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
+  },
+  "SE-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
@@ -58,61 +100,19 @@
    "tolerated": [],
    "readback": null,
    "shots": {
-    "before": "shots/SE-1/desktop-tr-before.jpg",
-    "after": "shots/SE-1/desktop-tr-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SE-1|mobile.en": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 40,
-   "click_log": [
-    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
-   ],
-   "xhr": [],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
-    "before": "shots/SE-1/mobile-en-before.jpg",
-    "after": "shots/SE-1/mobile-en-after.jpg"
-   },
-   "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
-  },
-  "SE-1|mobile.sw": {
-   "status": "PASS",
-   "reason": "",
-   "persona": "owner",
-   "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 61,
-   "click_log": [
-    "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
-   ],
-   "xhr": [],
-   "whitelisted_4xx": [],
-   "tolerated": [],
-   "readback": null,
-   "shots": {
     "before": "shots/SE-1/mobile-sw-before.jpg",
     "after": "shots/SE-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SE-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "SAML sign-in against the simulator IdP (public flow)",
-   "ms": 72,
+   "ms": 75,
    "click_log": [
     "1. public flow saml_sso_login: PASS signed in=true as m52_sso_user; http://localhost:3252/dashboard"
    ],
@@ -125,8 +125,8 @@
     "after": "shots/SE-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }

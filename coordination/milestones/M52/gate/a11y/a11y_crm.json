@@ -1,6 +1,6 @@
 {
  "category": "4.1 Core CRM",
- "updated": "2026-12-14T09:32:05.376Z",
+ "updated": "2026-12-14T16:32:46.468Z",
  "cells": {
   "CRM-6|desktop.en": {
    "status": "PASS",
@@ -16,11 +16,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zjfjafl POVU duka profile",
+    "2. fill \"Name\" = M52 8aiq3lx POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6n|desktop.en": {
    "status": "PASS",
@@ -36,11 +36,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zjhgo0s no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzzjhgo0snomatch"
+    "2. fill \"Name\" = M52 8arz40m no-match profile",
+    "3. fill \"Keywords, comma separated\" = zz8arz40mnomatch"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@cmo|desktop.en": {
    "status": "PASS",
@@ -56,12 +56,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
-    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1@cmo|desktop.en": {
    "status": "PASS",
@@ -78,13 +78,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zkhx57q Duka",
-    "4. fill \"Contact Person\" = Amina zkhx57q",
-    "5. fill \"Email\" = lead-zkhx57q@example.com",
+    "3. fill \"Company Name\" = M52 8bpechz Duka",
+    "4. fill \"Contact Person\" = Amina 8bpechz",
+    "5. fill \"Email\" = lead-8bpechz@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a@cmo|desktop.en": {
    "status": "PASS",
@@ -102,12 +102,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 zkl8ii0 field",
+    "4. fill \"Field Label\" = M52 8btqdxk field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b@cmo|desktop.en": {
    "status": "PASS",
@@ -124,13 +124,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52zkp2jax",
-    "4. fill \"Type label\" = M52 zkp2jax",
+    "3. fill \"Type key\" = m528bygltu",
+    "4. fill \"Type label\" = M52 8bygltu",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3@cmo|desktop.en": {
    "status": "PASS",
@@ -146,11 +146,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup zkraf88",
-    "3. fill \"E-mail\" = dup-zkraf88@example.com"
+    "2. fill \"Full name\" = M52 Dup 8c1uul5",
+    "3. fill \"E-mail\" = dup-8c1uul5@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5@cmo|desktop.en": {
    "status": "PASS",
@@ -166,11 +166,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tzktdxso",
-    "3. fill \"Name\" = M52 Team zktdxso"
+    "2. fill \"Code\" = M52T8c50xwh",
+    "3. fill \"Name\" = M52 Team 8c50xwh"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6|desktop.sw": {
    "status": "PASS",
@@ -186,11 +186,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 znnsd88 POVU duka profile",
+    "2. fill \"Name\" = M52 8g3lttm POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6n|desktop.sw": {
    "status": "PASS",
@@ -206,11 +206,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 znr3vvc no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzznr3vvcnomatch"
+    "2. fill \"Name\" = M52 8g7hn29 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zz8g7hn29nomatch"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@cmo|desktop.sw": {
    "status": "PASS",
@@ -230,8 +230,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1@cmo|desktop.sw": {
    "status": "PASS",
@@ -248,13 +248,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zoiijzy Duka",
-    "4. fill \"Contact Person\" = Amina zoiijzy",
-    "5. fill \"Email\" = lead-zoiijzy@example.com",
+    "3. fill \"Company Name\" = M52 8hiv7nx Duka",
+    "4. fill \"Contact Person\" = Amina 8hiv7nx",
+    "5. fill \"Email\" = lead-8hiv7nx@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a@cmo|desktop.sw": {
    "status": "PASS",
@@ -272,12 +272,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 zoqt8s3 field",
+    "4. fill \"Field Label\" = M52 8hnd63m field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b@cmo|desktop.sw": {
    "status": "PASS",
@@ -294,13 +294,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52zouths6",
-    "4. fill \"Type label\" = M52 zouths6",
+    "3. fill \"Type key\" = m528hsalvh",
+    "4. fill \"Type label\" = M52 8hsalvh",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3@cmo|desktop.sw": {
    "status": "PASS",
@@ -316,11 +316,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup zp1fxbs",
-    "3. fill \"E-mail\" = dup-zp1fxbs@example.com"
+    "2. fill \"Full name\" = M52 Dup 8hwavi3",
+    "3. fill \"E-mail\" = dup-8hwavi3@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5@cmo|desktop.sw": {
    "status": "PASS",
@@ -336,11 +336,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tzp3odf7",
-    "3. fill \"Name\" = M52 Team zp3odf7"
+    "2. fill \"Code\" = M52T8hz8gj1",
+    "3. fill \"Name\" = M52 Team 8hz8gj1"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6|desktop.tr": {
    "status": "PASS",
@@ -356,11 +356,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zs28ho6 POVU duka profile",
+    "2. fill \"Name\" = M52 8li1mvq POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6n|desktop.tr": {
    "status": "PASS",
@@ -376,11 +376,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zs4e358 no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzzs4e358nomatch"
+    "2. fill \"Name\" = M52 8llh7jz no-match profile",
+    "3. fill \"Keywords, comma separated\" = zz8llh7jznomatch"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@cmo|desktop.tr": {
    "status": "PASS",
@@ -400,8 +400,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1@cmo|desktop.tr": {
    "status": "PASS",
@@ -418,13 +418,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zsu1rdv Duka",
-    "4. fill \"Contact Person\" = Amina zsu1rdv",
-    "5. fill \"Email\" = lead-zsu1rdv@example.com",
+    "3. fill \"Company Name\" = M52 8mllvzi Duka",
+    "4. fill \"Contact Person\" = Amina 8mllvzi",
+    "5. fill \"Email\" = lead-8mllvzi@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a@cmo|desktop.tr": {
    "status": "PASS",
@@ -442,12 +442,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 zsx3o41 field",
+    "4. fill \"Field Label\" = M52 8mp6sis field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b@cmo|desktop.tr": {
    "status": "PASS",
@@ -464,13 +464,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52zt0f77c",
-    "4. fill \"Type label\" = M52 zt0f77c",
+    "3. fill \"Type key\" = m528mtij4e",
+    "4. fill \"Type label\" = M52 8mtij4e",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3@cmo|desktop.tr": {
    "status": "PASS",
@@ -486,11 +486,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup zt36quo",
-    "3. fill \"E-mail\" = dup-zt36quo@example.com"
+    "2. fill \"Full name\" = M52 Dup 8mxcdcp",
+    "3. fill \"E-mail\" = dup-8mxcdcp@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5@cmo|desktop.tr": {
    "status": "PASS",
@@ -506,11 +506,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tzt61r4g",
-    "3. fill \"Name\" = M52 Team zt61r4g"
+    "2. fill \"Code\" = M52T8n0xiqy",
+    "3. fill \"Name\" = M52 Team 8n0xiqy"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6|mobile.en": {
    "status": "PASS",
@@ -526,11 +526,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zvmm8cy POVU duka profile",
+    "2. fill \"Name\" = M52 8q55cow POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6n|mobile.en": {
    "status": "PASS",
@@ -546,11 +546,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zvpzlku no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzzvpzlkunomatch"
+    "2. fill \"Name\" = M52 8q81jch no-match profile",
+    "3. fill \"Keywords, comma separated\" = zz8q81jchnomatch"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@cmo|mobile.en": {
    "status": "PASS",
@@ -570,8 +570,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1@cmo|mobile.en": {
    "status": "PASS",
@@ -588,13 +588,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zwgdhr9 Duka",
-    "4. fill \"Contact Person\" = Amina zwgdhr9",
-    "5. fill \"Email\" = lead-zwgdhr9@example.com",
+    "3. fill \"Company Name\" = M52 8r2bmvx Duka",
+    "4. fill \"Contact Person\" = Amina 8r2bmvx",
+    "5. fill \"Email\" = lead-8r2bmvx@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a@cmo|mobile.en": {
    "status": "PASS",
@@ -612,12 +612,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 zwjw7e0 field",
+    "4. fill \"Field Label\" = M52 8r581zj field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b@cmo|mobile.en": {
    "status": "PASS",
@@ -634,13 +634,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52zwnxwao",
-    "4. fill \"Type label\" = M52 zwnxwao",
+    "3. fill \"Type key\" = m528rajt9n",
+    "4. fill \"Type label\" = M52 8rajt9n",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3@cmo|mobile.en": {
    "status": "PASS",
@@ -656,11 +656,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup zwqwxsk",
-    "3. fill \"E-mail\" = dup-zwqwxsk@example.com"
+    "2. fill \"Full name\" = M52 Dup 8rdqxc7",
+    "3. fill \"E-mail\" = dup-8rdqxc7@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5@cmo|mobile.en": {
    "status": "PASS",
@@ -676,11 +676,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tzwt6oue",
-    "3. fill \"Name\" = M52 Team zwt6oue"
+    "2. fill \"Code\" = M52T8rg4ww5",
+    "3. fill \"Name\" = M52 Team 8rg4ww5"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6|mobile.sw": {
    "status": "PASS",
@@ -696,11 +696,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zzhp1l5 POVU duka profile",
+    "2. fill \"Name\" = M52 8urb05u POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6n|mobile.sw": {
    "status": "PASS",
@@ -716,11 +716,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zzjhxhy no-match profile",
-    "3. fill \"Keywords, comma separated\" = zzzzjhxhynomatch"
+    "2. fill \"Name\" = M52 8uu16f3 no-match profile",
+    "3. fill \"Keywords, comma separated\" = zz8uu16f3nomatch"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@cmo|mobile.sw": {
    "status": "PASS",
@@ -740,8 +740,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1@cmo|mobile.sw": {
    "status": "PASS",
@@ -758,13 +758,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 00b8sl3 Duka",
-    "4. fill \"Contact Person\" = Amina 00b8sl3",
-    "5. fill \"Email\" = lead-00b8sl3@example.com",
+    "3. fill \"Company Name\" = M52 8vn1yta Duka",
+    "4. fill \"Contact Person\" = Amina 8vn1yta",
+    "5. fill \"Email\" = lead-8vn1yta@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a@cmo|mobile.sw": {
    "status": "PASS",
@@ -782,12 +782,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 00e39cj field",
+    "4. fill \"Field Label\" = M52 8vq2bcq field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b@cmo|mobile.sw": {
    "status": "PASS",
@@ -804,13 +804,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m5200hhv6b",
-    "4. fill \"Type label\" = M52 00hhv6b",
+    "3. fill \"Type key\" = m528vtjbz9",
+    "4. fill \"Type label\" = M52 8vtjbz9",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3@cmo|mobile.sw": {
    "status": "PASS",
@@ -826,11 +826,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup 00jz5aj",
-    "3. fill \"E-mail\" = dup-00jz5aj@example.com"
+    "2. fill \"Full name\" = M52 Dup 8vw6t8f",
+    "3. fill \"E-mail\" = dup-8vw6t8f@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5@cmo|mobile.sw": {
    "status": "PASS",
@@ -846,11 +846,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52T00m189h",
-    "3. fill \"Name\" = M52 Team 00m189h"
+    "2. fill \"Code\" = M52T8vywjpm",
+    "3. fill \"Name\" = M52 Team 8vywjpm"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6|mobile.tr": {
    "status": "PASS",
@@ -866,11 +866,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 02o8sqx POVU duka profile",
+    "2. fill \"Name\" = M52 8yqnjw9 POVU duka profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6n|mobile.tr": {
    "status": "PASS",
@@ -886,11 +886,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 02qjm6v no-match profile",
-    "3. fill \"Keywords, comma separated\" = zz02qjm6vnomatch"
+    "2. fill \"Name\" = M52 8ytfi2h no-match profile",
+    "3. fill \"Keywords, comma separated\" = zz8ytfi2hnomatch"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@cmo|mobile.tr": {
    "status": "PASS",
@@ -910,8 +910,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1@cmo|mobile.tr": {
    "status": "PASS",
@@ -928,13 +928,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 03kiq98 Duka",
-    "4. fill \"Contact Person\" = Amina 03kiq98",
-    "5. fill \"Email\" = lead-03kiq98@example.com",
+    "3. fill \"Company Name\" = M52 8zln6p1 Duka",
+    "4. fill \"Contact Person\" = Amina 8zln6p1",
+    "5. fill \"Email\" = lead-8zln6p1@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a@cmo|mobile.tr": {
    "status": "PASS",
@@ -952,12 +952,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 03nga5r field",
+    "4. fill \"Field Label\" = M52 8zsncbq field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b@cmo|mobile.tr": {
    "status": "PASS",
@@ -974,13 +974,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m5203qqx94",
-    "4. fill \"Type label\" = M52 03qqx94",
+    "3. fill \"Type key\" = m528zyh8c3",
+    "4. fill \"Type label\" = M52 8zyh8c3",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3@cmo|mobile.tr": {
    "status": "PASS",
@@ -996,11 +996,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup 03syi6r",
-    "3. fill \"E-mail\" = dup-03syi6r@example.com"
+    "2. fill \"Full name\" = M52 Dup 904s0s7",
+    "3. fill \"E-mail\" = dup-904s0s7@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5@cmo|mobile.tr": {
    "status": "PASS",
@@ -1016,11 +1016,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52T03uy2tk",
-    "3. fill \"Name\" = M52 Team 03uy2tk"
+    "2. fill \"Code\" = M52T90fp6p0",
+    "3. fill \"Name\" = M52 Team 90fp6p0"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@crm_manager|desktop.en": {
    "status": "PASS",
@@ -1040,8 +1040,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@crm_manager|desktop.sw": {
    "status": "PASS",
@@ -1061,8 +1061,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@crm_manager|desktop.tr": {
    "status": "PASS",
@@ -1082,8 +1082,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@crm_manager|mobile.en": {
    "status": "PASS",
@@ -1103,8 +1103,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@crm_manager|mobile.sw": {
    "status": "PASS",
@@ -1124,8 +1124,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@crm_manager|mobile.tr": {
    "status": "PASS",
@@ -1145,8 +1145,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|desktop.en": {
    "status": "PASS",
@@ -1162,12 +1162,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
-    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|desktop.sw": {
    "status": "PASS",
@@ -1187,8 +1187,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|desktop.tr": {
    "status": "PASS",
@@ -1204,12 +1204,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
-    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
+    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|mobile.en": {
    "status": "PASS",
@@ -1229,8 +1229,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|mobile.sw": {
    "status": "PASS",
@@ -1250,8 +1250,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@field_marketing_agent|mobile.tr": {
    "status": "PASS",
@@ -1271,8 +1271,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1|desktop.en": {
    "status": "PASS",
@@ -1289,13 +1289,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zi9jv11 Duka",
-    "4. fill \"Contact Person\" = Amina zi9jv11",
-    "5. fill \"Email\" = lead-zi9jv11@example.com",
+    "3. fill \"Company Name\" = M52 884h5ma Duka",
+    "4. fill \"Contact Person\" = Amina 884h5ma",
+    "5. fill \"Email\" = lead-884h5ma@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a|desktop.en": {
    "status": "PASS",
@@ -1313,12 +1313,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 zidcok2 field",
+    "4. fill \"Field Label\" = M52 889oxrg field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b|desktop.en": {
    "status": "PASS",
@@ -1335,13 +1335,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52zigtsg2",
-    "4. fill \"Type label\" = M52 zigtsg2",
+    "3. fill \"Type key\" = m5288eaw3y",
+    "4. fill \"Type label\" = M52 88eaw3y",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5|desktop.en": {
    "status": "PASS",
@@ -1357,11 +1357,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tzijnc5e",
-    "3. fill \"Name\" = M52 Team zijnc5e"
+    "2. fill \"Code\" = M52T88h9vf0",
+    "3. fill \"Name\" = M52 Team 88h9vf0"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5t|desktop.en": {
    "status": "PASS",
@@ -1378,13 +1378,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zilv6i3 Territory Duka",
-    "4. fill \"Contact Person\" = Baraka zilv6i3",
-    "5. fill \"Email\" = terr-zilv6i3@example.com",
+    "3. fill \"Company Name\" = M52 88kli07 Territory Duka",
+    "4. fill \"Contact Person\" = Baraka 88kli07",
+    "5. fill \"Email\" = terr-88kli07@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3|desktop.en": {
    "status": "PASS",
@@ -1400,11 +1400,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup zioxy87",
-    "3. fill \"E-mail\" = dup-zioxy87@example.com"
+    "2. fill \"Full name\" = M52 Dup 88ogsh0",
+    "3. fill \"E-mail\" = dup-88ogsh0@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@owner|desktop.en": {
    "status": "PASS",
@@ -1424,8 +1424,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1|desktop.sw": {
    "status": "PASS",
@@ -1442,13 +1442,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zv8reqi Duka",
-    "4. fill \"Contact Person\" = Amina zv8reqi",
-    "5. fill \"Email\" = lead-zv8reqi@example.com",
+    "3. fill \"Company Name\" = M52 8qtan40 Duka",
+    "4. fill \"Contact Person\" = Amina 8qtan40",
+    "5. fill \"Email\" = lead-8qtan40@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a|desktop.sw": {
    "status": "PASS",
@@ -1466,12 +1466,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 zvdb1wz field",
+    "4. fill \"Field Label\" = M52 8qxcj0q field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b|desktop.sw": {
    "status": "PASS",
@@ -1488,13 +1488,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m52zvhr26i",
-    "4. fill \"Type label\" = M52 zvhr26i",
+    "3. fill \"Type key\" = m528r1w5on",
+    "4. fill \"Type label\" = M52 8r1w5on",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5|desktop.sw": {
    "status": "PASS",
@@ -1510,11 +1510,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52Tzvk8fvh",
-    "3. fill \"Name\" = M52 Team zvk8fvh"
+    "2. fill \"Code\" = M52T8r4baep",
+    "3. fill \"Name\" = M52 Team 8r4baep"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5t|desktop.sw": {
    "status": "PASS",
@@ -1531,13 +1531,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 zvmmi4t Territory Duka",
-    "4. fill \"Contact Person\" = Baraka zvmmi4t",
-    "5. fill \"Email\" = terr-zvmmi4t@example.com",
+    "3. fill \"Company Name\" = M52 8r6sh0v Territory Duka",
+    "4. fill \"Contact Person\" = Baraka 8r6sh0v",
+    "5. fill \"Email\" = terr-8r6sh0v@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3|desktop.sw": {
    "status": "PASS",
@@ -1553,11 +1553,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup zvrc3ht",
-    "3. fill \"E-mail\" = dup-zvrc3ht@example.com"
+    "2. fill \"Full name\" = M52 Dup 8raxn17",
+    "3. fill \"E-mail\" = dup-8raxn17@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@owner|desktop.sw": {
    "status": "PASS",
@@ -1577,8 +1577,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1|desktop.tr": {
    "status": "PASS",
@@ -1595,13 +1595,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 06ca667 Duka",
-    "4. fill \"Contact Person\" = Amina 06ca667",
-    "5. fill \"Email\" = lead-06ca667@example.com",
+    "3. fill \"Company Name\" = M52 971g9x8 Duka",
+    "4. fill \"Contact Person\" = Amina 971g9x8",
+    "5. fill \"Email\" = lead-971g9x8@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a|desktop.tr": {
    "status": "PASS",
@@ -1619,12 +1619,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 06gcjk6 field",
+    "4. fill \"Field Label\" = M52 977emry field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b|desktop.tr": {
    "status": "PASS",
@@ -1641,13 +1641,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m5206kd6ky",
-    "4. fill \"Type label\" = M52 06kd6ky",
+    "3. fill \"Type key\" = m5297bzs5n",
+    "4. fill \"Type label\" = M52 97bzs5n",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5|desktop.tr": {
    "status": "PASS",
@@ -1663,11 +1663,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52T06mxjqp",
-    "3. fill \"Name\" = M52 Team 06mxjqp"
+    "2. fill \"Code\" = M52T97fh7oh",
+    "3. fill \"Name\" = M52 Team 97fh7oh"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5t|desktop.tr": {
    "status": "PASS",
@@ -1684,13 +1684,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 06p9y3f Territory Duka",
-    "4. fill \"Contact Person\" = Baraka 06p9y3f",
-    "5. fill \"Email\" = terr-06p9y3f@example.com",
+    "3. fill \"Company Name\" = M52 97ixo5y Territory Duka",
+    "4. fill \"Contact Person\" = Baraka 97ixo5y",
+    "5. fill \"Email\" = terr-97ixo5y@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3|desktop.tr": {
    "status": "PASS",
@@ -1706,11 +1706,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup 06syzni",
-    "3. fill \"E-mail\" = dup-06syzni@example.com"
+    "2. fill \"Full name\" = M52 Dup 97p67ey",
+    "3. fill \"E-mail\" = dup-97p67ey@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@owner|desktop.tr": {
    "status": "PASS",
@@ -1730,8 +1730,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1|mobile.en": {
    "status": "PASS",
@@ -1748,13 +1748,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 0imiuoy Duka",
-    "4. fill \"Contact Person\" = Amina 0imiuoy",
-    "5. fill \"Email\" = lead-0imiuoy@example.com",
+    "3. fill \"Company Name\" = M52 9qdqhxv Duka",
+    "4. fill \"Contact Person\" = Amina 9qdqhxv",
+    "5. fill \"Email\" = lead-9qdqhxv@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a|mobile.en": {
    "status": "PASS",
@@ -1772,12 +1772,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 0iqgogu field",
+    "4. fill \"Field Label\" = M52 9qi76tg field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b|mobile.en": {
    "status": "PASS",
@@ -1794,13 +1794,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m520iuo700",
-    "4. fill \"Type label\" = M52 0iuo700",
+    "3. fill \"Type key\" = m529qmz3vy",
+    "4. fill \"Type label\" = M52 9qmz3vy",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5|mobile.en": {
    "status": "PASS",
@@ -1816,11 +1816,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52T0ixa2f6",
-    "3. fill \"Name\" = M52 Team 0ixa2f6"
+    "2. fill \"Code\" = M52T9qpsyvv",
+    "3. fill \"Name\" = M52 Team 9qpsyvv"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5t|mobile.en": {
    "status": "PASS",
@@ -1837,13 +1837,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 0izg06x Territory Duka",
-    "4. fill \"Contact Person\" = Baraka 0izg06x",
-    "5. fill \"Email\" = terr-0izg06x@example.com",
+    "3. fill \"Company Name\" = M52 9qtfxq8 Territory Duka",
+    "4. fill \"Contact Person\" = Baraka 9qtfxq8",
+    "5. fill \"Email\" = terr-9qtfxq8@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3|mobile.en": {
    "status": "PASS",
@@ -1859,11 +1859,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup 0j2vdfs",
-    "3. fill \"E-mail\" = dup-0j2vdfs@example.com"
+    "2. fill \"Full name\" = M52 Dup 9qx05ro",
+    "3. fill \"E-mail\" = dup-9qx05ro@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@owner|mobile.en": {
    "status": "PASS",
@@ -1883,8 +1883,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1|mobile.sw": {
    "status": "PASS",
@@ -1901,13 +1901,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 0t702yr Duka",
-    "4. fill \"Contact Person\" = Amina 0t702yr",
-    "5. fill \"Email\" = lead-0t702yr@example.com",
+    "3. fill \"Company Name\" = M52 a5woeuh Duka",
+    "4. fill \"Contact Person\" = Amina a5woeuh",
+    "5. fill \"Email\" = lead-a5woeuh@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a|mobile.sw": {
    "status": "PASS",
@@ -1925,12 +1925,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 0tafxis field",
+    "4. fill \"Field Label\" = M52 a60jx6g field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b|mobile.sw": {
    "status": "PASS",
@@ -1947,13 +1947,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m520tdr8qs",
-    "4. fill \"Type label\" = M52 0tdr8qs",
+    "3. fill \"Type key\" = m52a649hi9",
+    "4. fill \"Type label\" = M52 a649hi9",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5|mobile.sw": {
    "status": "PASS",
@@ -1969,11 +1969,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52T0tgoysw",
-    "3. fill \"Name\" = M52 Team 0tgoysw"
+    "2. fill \"Code\" = M52Ta66fuf0",
+    "3. fill \"Name\" = M52 Team a66fuf0"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5t|mobile.sw": {
    "status": "PASS",
@@ -1990,13 +1990,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 0tj8xkj Territory Duka",
-    "4. fill \"Contact Person\" = Baraka 0tj8xkj",
-    "5. fill \"Email\" = terr-0tj8xkj@example.com",
+    "3. fill \"Company Name\" = M52 a68iqzb Territory Duka",
+    "4. fill \"Contact Person\" = Baraka a68iqzb",
+    "5. fill \"Email\" = terr-a68iqzb@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3|mobile.sw": {
    "status": "PASS",
@@ -2012,11 +2012,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup 0tmraaf",
-    "3. fill \"E-mail\" = dup-0tmraaf@example.com"
+    "2. fill \"Full name\" = M52 Dup a6bz0dr",
+    "3. fill \"E-mail\" = dup-a6bz0dr@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@owner|mobile.sw": {
    "status": "PASS",
@@ -2036,8 +2036,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-1|mobile.tr": {
    "status": "PASS",
@@ -2054,13 +2054,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 13lqtwq Duka",
-    "4. fill \"Contact Person\" = Amina 13lqtwq",
-    "5. fill \"Email\" = lead-13lqtwq@example.com",
+    "3. fill \"Company Name\" = M52 ahdl4sf Duka",
+    "4. fill \"Contact Person\" = Amina ahdl4sf",
+    "5. fill \"Email\" = lead-ahdl4sf@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2a|mobile.tr": {
    "status": "PASS",
@@ -2078,12 +2078,12 @@
     "1. open /dashboard/custom-fields",
     "2. click \"+ Create Field\"",
     "3. select \"Module / Entity Type\" = Customer",
-    "4. fill \"Field Label\" = M52 13p015y field",
+    "4. fill \"Field Label\" = M52 ahglsz3 field",
     "5. click \"Next\"",
     "6. click \"Next\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-2b|mobile.tr": {
    "status": "PASS",
@@ -2100,13 +2100,13 @@
    "click_log": [
     "1. open /dashboard/crm/objects",
     "2. click \"Define a new object type (CRM administrators)\"",
-    "3. fill \"Type key\" = m5213sd2xs",
-    "4. fill \"Type label\" = M52 13sd2xs",
+    "3. fill \"Type key\" = m52ahjz2q7",
+    "4. fill \"Type label\" = M52 ahjz2q7",
     "5. fill \"Field key\" = serial",
     "6. fill \"Field label\" = Serial"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5|mobile.tr": {
    "status": "PASS",
@@ -2122,11 +2122,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/views",
-    "2. fill \"Code\" = M52T13ugol1",
-    "3. fill \"Name\" = M52 Team 13ugol1"
+    "2. fill \"Code\" = M52Tahm4erk",
+    "3. fill \"Name\" = M52 Team ahm4erk"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-5t|mobile.tr": {
    "status": "PASS",
@@ -2143,13 +2143,13 @@
    "click_log": [
     "1. open /dashboard/crm/leads",
     "2. click \"+ New Lead\"",
-    "3. fill \"Company Name\" = M52 13wknvp Territory Duka",
-    "4. fill \"Contact Person\" = Baraka 13wknvp",
-    "5. fill \"Email\" = terr-13wknvp@example.com",
+    "3. fill \"Company Name\" = M52 aho6kzx Territory Duka",
+    "4. fill \"Contact Person\" = Baraka aho6kzx",
+    "5. fill \"Email\" = terr-aho6kzx@example.com",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-3|mobile.tr": {
    "status": "PASS",
@@ -2165,11 +2165,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/contacts",
-    "2. fill \"Full name\" = M52 Dup 14024wm",
-    "3. fill \"E-mail\" = dup-14024wm@example.com"
+    "2. fill \"Full name\" = M52 Dup ahroz5f",
+    "3. fill \"E-mail\" = dup-ahroz5f@example.com"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@owner|mobile.tr": {
    "status": "PASS",
@@ -2189,8 +2189,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|desktop.en": {
    "status": "PASS",
@@ -2210,8 +2210,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|desktop.sw": {
    "status": "PASS",
@@ -2231,8 +2231,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|desktop.tr": {
    "status": "PASS",
@@ -2252,8 +2252,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|mobile.en": {
    "status": "PASS",
@@ -2269,12 +2269,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
-    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|mobile.sw": {
    "status": "PASS",
@@ -2294,8 +2294,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@regional_sales_manager|mobile.tr": {
    "status": "PASS",
@@ -2315,8 +2315,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sales_manager|desktop.en": {
    "status": "PASS",
@@ -2332,12 +2332,12 @@
    },
    "click_log": [
     "1. open /dashboard/crm/inbox",
-    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786",
-    "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
-    "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
+    "2. select m52-crm-edit-crm-edit-all-crm-edit-own-region[0] = 57793d7d-f05d-4733-8ec8-464fc922f3ee",
+    "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
+    "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sales_manager|desktop.sw": {
    "status": "PASS",
@@ -2357,8 +2357,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sales_manager|desktop.tr": {
    "status": "PASS",
@@ -2378,8 +2378,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sales_manager|mobile.en": {
    "status": "PASS",
@@ -2399,8 +2399,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sales_manager|mobile.sw": {
    "status": "PASS",
@@ -2420,8 +2420,8 @@
     "3. last response has \"assignee_id\":\"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"b8bc07a2-07cd-4bf8-a3cc-c1c8a4723786\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sales_manager|mobile.tr": {
    "status": "PASS",
@@ -2441,8 +2441,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6r|desktop.en": {
    "status": "PASS",
@@ -2458,11 +2458,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zs8z6ql denied profile",
+    "2. fill \"Name\" = M52 8lsltqh denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6r|desktop.sw": {
    "status": "PASS",
@@ -2478,11 +2478,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zscqog4 denied profile",
+    "2. fill \"Name\" = M52 8lxe8gy denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6r|desktop.tr": {
    "status": "PASS",
@@ -2498,11 +2498,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zsh0cb1 denied profile",
+    "2. fill \"Name\" = M52 8m20q3b denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6r|mobile.en": {
    "status": "PASS",
@@ -2518,11 +2518,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zsp5mtv denied profile",
+    "2. fill \"Name\" = M52 8me4pvz denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6r|mobile.sw": {
    "status": "PASS",
@@ -2538,11 +2538,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zssbak3 denied profile",
+    "2. fill \"Name\" = M52 8mi8hr5 denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "CRM-6r|mobile.tr": {
    "status": "PASS",
@@ -2558,11 +2558,11 @@
    },
    "click_log": [
     "1. open /dashboard/crm/prospecting",
-    "2. fill \"Name\" = M52 zsvrjpp denied profile",
+    "2. fill \"Name\" = M52 8mmkg7t denied profile",
     "3. fill \"Keywords, comma separated\" = POVU"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sso_user|desktop.en": {
    "status": "PASS",
@@ -2582,8 +2582,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sso_user|desktop.sw": {
    "status": "PASS",
@@ -2603,8 +2603,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sso_user|desktop.tr": {
    "status": "PASS",
@@ -2624,8 +2624,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sso_user|mobile.en": {
    "status": "PASS",
@@ -2645,8 +2645,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sso_user|mobile.sw": {
    "status": "PASS",
@@ -2666,8 +2666,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-IN@sso_user|mobile.tr": {
    "status": "PASS",
@@ -2687,8 +2687,8 @@
     "3. last response has \"assignee_id\":\"57793d7d-f05d-4733-8ec8-464fc922f3ee\"",
     "4. API GET /api/v1/crm/inbox -> 200 contains \"57793d7d-f05d-4733-8ec8-464fc922f3ee\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }

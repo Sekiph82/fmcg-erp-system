@@ -1,6 +1,6 @@
 {
  "category": "4.16 Procurement",
- "updated": "2026-12-14T09:32:05.380Z",
+ "updated": "2026-12-14T16:32:46.472Z",
  "cells": {
   "PR-1|desktop.en": {
    "status": "PASS",
@@ -17,13 +17,13 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-zo5dl9e",
+    "3. fill \"PO No\" = M52-PO-8fuln3d",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-SU@owner|desktop.en": {
    "status": "PASS",
@@ -38,12 +38,12 @@
     "a11y": "shots/VO-SU_owner/desktop-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 28e3b6b6-36bf-4536-95e4-7288b18d9d05",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id f2a4ecd2-0543-47ab-b996-fdc0cb1ab25b",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"2jgihtk\""
+    "3. click \"Delete\" in the row \"8gfs1me\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PR-1|desktop.sw": {
    "status": "PASS",
@@ -60,13 +60,13 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-00msjm7",
+    "3. fill \"PO No\" = M52-PO-8x2zssv",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-SU@owner|desktop.sw": {
    "status": "PASS",
@@ -81,12 +81,12 @@
     "a11y": "shots/VO-SU_owner/desktop-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id acb0d5f5-ebe4-4520-b0cd-447f6f84dcae",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id a83abd40-46a7-4521-83be-0be755905a5e",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"2kbv2pz\""
+    "3. click \"Delete\" in the row \"8xj4uw1\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PR-1|desktop.tr": {
    "status": "PASS",
@@ -103,13 +103,13 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-0c6h8ns",
+    "3. fill \"PO No\" = M52-PO-9g14nws",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-SU@owner|desktop.tr": {
    "status": "PASS",
@@ -124,12 +124,12 @@
     "a11y": "shots/VO-SU_owner/desktop-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 30dc150f-979d-46e1-8cea-b9697e270736",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id c0048370-05c4-4208-85a0-008a390f1ee8",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"2len9jk\""
+    "3. click \"Delete\" in the row \"9gmi12q\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PR-1|mobile.en": {
    "status": "PASS",
@@ -146,13 +146,13 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-0np7lsz",
+    "3. fill \"PO No\" = M52-PO-9vyjlc8",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-SU@owner|mobile.en": {
    "status": "PASS",
@@ -167,12 +167,12 @@
     "a11y": "shots/VO-SU_owner/mobile-en-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id a6049ba4-07c4-46c4-9402-9f1394535256",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 6acc3c67-510a-4e20-9084-855a0991ec7a",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"2m3nljh\""
+    "3. click \"Delete\" in the row \"9wd9wyu\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PR-1|mobile.sw": {
    "status": "PASS",
@@ -189,13 +189,13 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-0ya19fw",
+    "3. fill \"PO No\" = M52-PO-aan7zyg",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-SU@owner|mobile.sw": {
    "status": "PASS",
@@ -210,12 +210,12 @@
     "a11y": "shots/VO-SU_owner/mobile-sw-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id d2e087c1-bdef-4b7a-ada2-2c18acc91926",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id de3a09c2-5536-469a-8aba-630d242b593d",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"2mpn3ed\""
+    "3. click \"Delete\" in the row \"aayf7oz\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PR-1|mobile.tr": {
    "status": "PASS",
@@ -232,13 +232,13 @@
    "click_log": [
     "1. open /dashboard/procurement/orders",
     "2. click \"+ New PO\"",
-    "3. fill \"PO No\" = M52-PO-17sk4xg",
+    "3. fill \"PO No\" = M52-PO-allevz9",
     "4. select \"Supplier\" = POVU Demo Audit Supplier",
     "5. fill 2 required field(s) with synthetic values",
     "6. fill 3 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-SU@owner|mobile.tr": {
    "status": "PASS",
@@ -253,12 +253,12 @@
     "a11y": "shots/VO-SU_owner/mobile-tr-a11y.jpg"
    },
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id 5095ed8d-d1cc-4774-817c-336ca108b32e",
+    "setup (m52_owner): 1. API POST /api/v1/suppliers -> id de471dd4-4937-4233-9f78-de321e20e36f",
     "2. open /dashboard/suppliers",
-    "3. click \"Delete\" in the row \"2ng6ob3\""
+    "3. click \"Delete\" in the row \"alx5x57\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }

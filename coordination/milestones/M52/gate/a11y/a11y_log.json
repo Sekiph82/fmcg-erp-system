@@ -1,6 +1,6 @@
 {
  "category": "4.17 Logistics / field",
- "updated": "2026-12-14T09:32:05.378Z",
+ "updated": "2026-12-14T16:32:46.470Z",
  "cells": {
   "LG-1c|desktop.en": {
    "status": "PASS",
@@ -22,8 +22,8 @@
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1c|desktop.sw": {
    "status": "PASS",
@@ -45,8 +45,8 @@
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1c|desktop.tr": {
    "status": "PASS",
@@ -68,8 +68,8 @@
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1c|mobile.en": {
    "status": "PASS",
@@ -91,8 +91,8 @@
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1c|mobile.sw": {
    "status": "PASS",
@@ -114,8 +114,8 @@
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1c|mobile.tr": {
    "status": "PASS",
@@ -137,8 +137,8 @@
     "5. fill \"Amount\" = 1",
     "6. fill 0 required field(s) with synthetic values"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1b|desktop.en": {
    "status": "PASS",
@@ -156,8 +156,8 @@
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1b|desktop.sw": {
    "status": "PASS",
@@ -175,8 +175,8 @@
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1b|desktop.tr": {
    "status": "PASS",
@@ -194,8 +194,8 @@
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1b|mobile.en": {
    "status": "PASS",
@@ -213,8 +213,8 @@
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1b|mobile.sw": {
    "status": "PASS",
@@ -232,8 +232,8 @@
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1b|mobile.tr": {
    "status": "PASS",
@@ -251,8 +251,8 @@
     "1. fixture reset: m52_reset_driver_trip.py",
     "2. open /dashboard/field"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1a|desktop.en": {
    "status": "PASS",
@@ -272,8 +272,8 @@
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Visited, no order"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1a|desktop.sw": {
    "status": "PASS",
@@ -293,8 +293,8 @@
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Imetembelewa, hakuna agizo"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1a|desktop.tr": {
    "status": "PASS",
@@ -314,8 +314,8 @@
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Ziyaret edildi, sipariş yok"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1a|mobile.en": {
    "status": "PASS",
@@ -335,8 +335,8 @@
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Visited, no order"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1a|mobile.sw": {
    "status": "PASS",
@@ -356,8 +356,8 @@
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Imetembelewa, hakuna agizo"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-1a|mobile.tr": {
    "status": "PASS",
@@ -377,8 +377,8 @@
     "3. click \"Check in\"",
     "4. select \"Visit result\" = Ziyaret edildi, sipariş yok"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VS-SALE@field_van_seller|desktop.en": {
    "status": "PASS",
@@ -403,8 +403,8 @@
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VS-SALE@field_van_seller|desktop.sw": {
    "status": "PASS",
@@ -429,8 +429,8 @@
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VS-SALE@field_van_seller|desktop.tr": {
    "status": "PASS",
@@ -455,8 +455,8 @@
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VS-SALE@field_van_seller|mobile.en": {
    "status": "PASS",
@@ -481,8 +481,8 @@
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VS-SALE@field_van_seller|mobile.sw": {
    "status": "PASS",
@@ -507,8 +507,8 @@
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VS-SALE@field_van_seller|mobile.tr": {
    "status": "PASS",
@@ -533,8 +533,8 @@
     "8. fill \"Tax %\" = 16",
     "9. see text \"580.00\""
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-2|desktop.en": {
    "status": "PASS",
@@ -552,8 +552,8 @@
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-2|desktop.sw": {
    "status": "PASS",
@@ -571,8 +571,8 @@
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-2|desktop.tr": {
    "status": "PASS",
@@ -590,8 +590,8 @@
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-2|mobile.en": {
    "status": "PASS",
@@ -609,8 +609,8 @@
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-2|mobile.sw": {
    "status": "PASS",
@@ -628,8 +628,8 @@
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "LG-2|mobile.tr": {
    "status": "PASS",
@@ -647,8 +647,8 @@
     "1. open /portal",
     "2. fill \"Quantity of\" = 2"
    ],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }

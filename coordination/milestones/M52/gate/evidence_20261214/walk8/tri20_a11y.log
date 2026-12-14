@@ -1,0 +1,9 @@
+code: 8230a04416fa9b3359753e0a02cd4fd14bfbf252 tree_dirty=false
+{"a11y":"SE-1|desktop.en","status":"FAIL"}
+{"a11y":"SE-1|desktop.sw","status":"FAIL"}
+{"a11y":"SE-1|desktop.tr","status":"FAIL"}
+{"a11y":"SE-1|mobile.en","status":"FAIL"}
+{"a11y":"SE-1|mobile.sw","status":"FAIL"}
+{"a11y":"SE-1|mobile.tr","status":"FAIL"}
+TOTAL {"FAIL":6}
+exit 0

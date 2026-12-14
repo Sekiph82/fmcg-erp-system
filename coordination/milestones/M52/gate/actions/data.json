@@ -1,27 +1,27 @@
 {
  "category": "4.9 Data / integration",
- "updated": "2026-12-14T09:33:45.269Z",
+ "updated": "2026-12-14T16:36:20.691Z",
  "cells": {
   "VO-ER@admin|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 10221,
+   "ms": 16273,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 8d0979cc-a5a3-460c-9fa9-13e77f17d1c1",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 727290cf-369a-4b07-ab8a-a44681000e30",
-    "3. API GET /api/v1/esign/providers/envelopes row id=727290cf-369a-4b07-ab8a-a44681000e30: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 20bf3e3a-ccb1-4814-8ff2-29984ca302cf",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f5db1c7b-090e-42a0-83cd-9cbf7373c34a",
+    "3. API GET /api/v1/esign/providers/envelopes row id=f5db1c7b-090e-42a0-83cd-9cbf7373c34a: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-yekvph8\"",
+    "6. see text \"M52-Q-ES-6tltbpe\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-yekvph8\"",
-    "9. last response has 727290cf-369a-4b07-ab8a-a44681000e30",
-    "10. API GET /api/v1/esign/providers/envelopes row id=727290cf-369a-4b07-ab8a-a44681000e30: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-6tltbpe\"",
+    "9. last response has f5db1c7b-090e-42a0-83cd-9cbf7373c34a",
+    "10. API GET /api/v1/esign/providers/envelopes row id=f5db1c7b-090e-42a0-83cd-9cbf7373c34a: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/727290cf-369a-4b07-ab8a-a44681000e30/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/f5db1c7b-090e-42a0-83cd-9cbf7373c34a/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -31,28 +31,28 @@
     "after": "shots/VO-ER_admin/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@admin|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 9700,
+   "ms": 18027,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 22b5cf4f-98be-4cef-a05d-124a5d76b38b",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 05c57ba4-8da3-4980-a535-06bff16e3144",
-    "3. API GET /api/v1/esign/providers/envelopes row id=05c57ba4-8da3-4980-a535-06bff16e3144: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q b21f4bd9-2508-4aab-ab6a-990f3aaf683a",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id fab63028-a04c-4f8e-bdb0-a31102622f8c",
+    "3. API GET /api/v1/esign/providers/envelopes row id=fab63028-a04c-4f8e-bdb0-a31102622f8c: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-yessyrn\" = M52 yessyrn POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-yessyrn\"",
-    "8. last response has 05c57ba4-8da3-4980-a535-06bff16e3144",
-    "9. API GET /api/v1/esign/providers/envelopes row id=05c57ba4-8da3-4980-a535-06bff16e3144: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-6tyfg65\" = M52 6tyfg65 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-6tyfg65\"",
+    "8. last response has fab63028-a04c-4f8e-bdb0-a31102622f8c",
+    "9. API GET /api/v1/esign/providers/envelopes row id=fab63028-a04c-4f8e-bdb0-a31102622f8c: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/05c57ba4-8da3-4980-a535-06bff16e3144/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/fab63028-a04c-4f8e-bdb0-a31102622f8c/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -62,23 +62,23 @@
     "after": "shots/VO-EC_admin/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@admin|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 3390,
+   "ms": 3624,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id f4112c88-5872-40d5-a51d-e87aa1c255e0",
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 1bd65855-04a4-494c-934f-357c1be8cf91",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 yf0bnki POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=f4112c88-5872-40d5-a51d-e87aa1c255e0: status=APPROVED"
+    "3. click \"Approve @ M52 6uceprc POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=1bd65855-04a4-494c-934f-357c1be8cf91: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/f4112c88-5872-40d5-a51d-e87aa1c255e0/approve"
+    "200 POST /api/v1/document-templates/1bd65855-04a4-494c-934f-357c1be8cf91/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -88,29 +88,29 @@
     "after": "shots/VO-DT_admin/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@admin|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 10731,
+   "ms": 20904,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q c5925622-e227-4218-92c6-1a14486e88de",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 7eebb9cb-1023-4e5d-a3db-21cb6e980321",
-    "3. API GET /api/v1/esign/providers/envelopes row id=7eebb9cb-1023-4e5d-a3db-21cb6e980321: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 8589e6e8-b14d-4190-8624-d4a2b817596b",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 8a41b1cc-d341-4e99-b8b0-2b55081e1e45",
+    "3. API GET /api/v1/esign/providers/envelopes row id=8a41b1cc-d341-4e99-b8b0-2b55081e1e45: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-yg5rf4w\"",
+    "6. see text \"M52-Q-ES-6vx3bza\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-yg5rf4w\"",
-    "9. last response has 7eebb9cb-1023-4e5d-a3db-21cb6e980321",
-    "10. API GET /api/v1/esign/providers/envelopes row id=7eebb9cb-1023-4e5d-a3db-21cb6e980321: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-6vx3bza\"",
+    "9. last response has 8a41b1cc-d341-4e99-b8b0-2b55081e1e45",
+    "10. API GET /api/v1/esign/providers/envelopes row id=8a41b1cc-d341-4e99-b8b0-2b55081e1e45: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/7eebb9cb-1023-4e5d-a3db-21cb6e980321/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/8a41b1cc-d341-4e99-b8b0-2b55081e1e45/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -120,28 +120,28 @@
     "after": "shots/VO-ER_admin/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@admin|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 10630,
+   "ms": 19665,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q f2e7cf7f-ae57-4c5f-9913-eb0c8d5bef6b",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 82835b12-e5de-4637-99cc-88e94859baab",
-    "3. API GET /api/v1/esign/providers/envelopes row id=82835b12-e5de-4637-99cc-88e94859baab: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 5763ee7a-3621-45b7-98ab-ba0c69325760",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 4f4f4a38-32f1-4f15-8c51-194d98f9f5b1",
+    "3. API GET /api/v1/esign/providers/envelopes row id=4f4f4a38-32f1-4f15-8c51-194d98f9f5b1: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-yge34ze\" = M52 yge34ze POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-yge34ze\"",
-    "8. last response has 82835b12-e5de-4637-99cc-88e94859baab",
-    "9. API GET /api/v1/esign/providers/envelopes row id=82835b12-e5de-4637-99cc-88e94859baab: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-6wdasw8\" = M52 6wdasw8 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-6wdasw8\"",
+    "8. last response has 4f4f4a38-32f1-4f15-8c51-194d98f9f5b1",
+    "9. API GET /api/v1/esign/providers/envelopes row id=4f4f4a38-32f1-4f15-8c51-194d98f9f5b1: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/82835b12-e5de-4637-99cc-88e94859baab/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/4f4f4a38-32f1-4f15-8c51-194d98f9f5b1/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -151,23 +151,23 @@
     "after": "shots/VO-EC_admin/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@admin|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2418,
+   "ms": 4424,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 05337398-acf5-4e59-b178-64c6b55b27cd",
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 997fca0b-2b6b-430f-8342-374317a42106",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 ygmbmpn POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=05337398-acf5-4e59-b178-64c6b55b27cd: status=APPROVED"
+    "3. click \"Approve @ M52 6wsj1pa POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=997fca0b-2b6b-430f-8342-374317a42106: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/05337398-acf5-4e59-b178-64c6b55b27cd/approve"
+    "200 POST /api/v1/document-templates/997fca0b-2b6b-430f-8342-374317a42106/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -177,29 +177,29 @@
     "after": "shots/VO-DT_admin/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@admin|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 10254,
+   "ms": 12340,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q a111d28e-1839-43e0-a525-5dbd3b1f046d",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id abbc1987-7b64-4685-9418-2bd8cb1b857d",
-    "3. API GET /api/v1/esign/providers/envelopes row id=abbc1987-7b64-4685-9418-2bd8cb1b857d: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q b457cd11-3184-4cba-9785-5387555cfe98",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 8b5a953c-59e4-4b41-8b0e-274fa67f35ef",
+    "3. API GET /api/v1/esign/providers/envelopes row id=8b5a953c-59e4-4b41-8b0e-274fa67f35ef: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-yhmpmpl\"",
+    "6. see text \"M52-Q-ES-6y7hjy3\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-yhmpmpl\"",
-    "9. last response has abbc1987-7b64-4685-9418-2bd8cb1b857d",
-    "10. API GET /api/v1/esign/providers/envelopes row id=abbc1987-7b64-4685-9418-2bd8cb1b857d: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-6y7hjy3\"",
+    "9. last response has 8b5a953c-59e4-4b41-8b0e-274fa67f35ef",
+    "10. API GET /api/v1/esign/providers/envelopes row id=8b5a953c-59e4-4b41-8b0e-274fa67f35ef: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/abbc1987-7b64-4685-9418-2bd8cb1b857d/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/8b5a953c-59e4-4b41-8b0e-274fa67f35ef/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -209,28 +209,28 @@
     "after": "shots/VO-ER_admin/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@admin|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 9794,
+   "ms": 10693,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 9ef8fe42-2c85-4e49-90fc-3c2f927c6359",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id e37c616e-761a-4e94-9489-7f893ec18a24",
-    "3. API GET /api/v1/esign/providers/envelopes row id=e37c616e-761a-4e94-9489-7f893ec18a24: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q f0cfbf90-bb09-427a-b6a0-ae4dfbb0c9ef",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 04b75192-5557-4326-9356-e00e86e9a100",
+    "3. API GET /api/v1/esign/providers/envelopes row id=04b75192-5557-4326-9356-e00e86e9a100: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-yhunlx8\" = M52 yhunlx8 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-yhunlx8\"",
-    "8. last response has e37c616e-761a-4e94-9489-7f893ec18a24",
-    "9. API GET /api/v1/esign/providers/envelopes row id=e37c616e-761a-4e94-9489-7f893ec18a24: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-6yh1grx\" = M52 6yh1grx POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-6yh1grx\"",
+    "8. last response has 04b75192-5557-4326-9356-e00e86e9a100",
+    "9. API GET /api/v1/esign/providers/envelopes row id=04b75192-5557-4326-9356-e00e86e9a100: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/e37c616e-761a-4e94-9489-7f893ec18a24/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/04b75192-5557-4326-9356-e00e86e9a100/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -240,23 +240,23 @@
     "after": "shots/VO-EC_admin/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@admin|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2602,
+   "ms": 3418,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id bd76e3f5-4fad-4d1f-8406-28945afe497e",
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 09d2f568-1b5f-412b-a717-dbe69e136dd0",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 yi28ta1 POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=bd76e3f5-4fad-4d1f-8406-28945afe497e: status=APPROVED"
+    "3. click \"Approve @ M52 6ypbzjp POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=09d2f568-1b5f-412b-a717-dbe69e136dd0: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/bd76e3f5-4fad-4d1f-8406-28945afe497e/approve"
+    "200 POST /api/v1/document-templates/09d2f568-1b5f-412b-a717-dbe69e136dd0/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -266,29 +266,29 @@
     "after": "shots/VO-DT_admin/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@admin|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 10940,
+   "ms": 16279,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q a010dc23-e084-4495-8495-036dca8a7dd8",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id a9d079a0-5d04-4a64-bf26-f850e58bbb1a",
-    "3. API GET /api/v1/esign/providers/envelopes row id=a9d079a0-5d04-4a64-bf26-f850e58bbb1a: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q d89a425c-0167-4647-b3a7-dc799f58ffc5",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 48d90d6b-b18b-40ef-8747-9428301fe708",
+    "3. API GET /api/v1/esign/providers/envelopes row id=48d90d6b-b18b-40ef-8747-9428301fe708: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-yj2jhda\"",
+    "6. see text \"M52-Q-ES-70osbur\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-yj2jhda\"",
-    "9. last response has a9d079a0-5d04-4a64-bf26-f850e58bbb1a",
-    "10. API GET /api/v1/esign/providers/envelopes row id=a9d079a0-5d04-4a64-bf26-f850e58bbb1a: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-70osbur\"",
+    "9. last response has 48d90d6b-b18b-40ef-8747-9428301fe708",
+    "10. API GET /api/v1/esign/providers/envelopes row id=48d90d6b-b18b-40ef-8747-9428301fe708: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/a9d079a0-5d04-4a64-bf26-f850e58bbb1a/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/48d90d6b-b18b-40ef-8747-9428301fe708/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -298,28 +298,28 @@
     "after": "shots/VO-ER_admin/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@admin|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 9875,
+   "ms": 16104,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 50288783-e319-4710-9014-fa735a525d94",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 49271383-fbcf-4dfb-9663-0d1550687ec9",
-    "3. API GET /api/v1/esign/providers/envelopes row id=49271383-fbcf-4dfb-9663-0d1550687ec9: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 8dddcbb4-d201-4df8-8d95-e96e8c9284f3",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id bcf7a637-f3b8-4236-ad60-542caa396d06",
+    "3. API GET /api/v1/esign/providers/envelopes row id=bcf7a637-f3b8-4236-ad60-542caa396d06: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-yjb0jvx\" = M52 yjb0jvx POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-yjb0jvx\"",
-    "8. last response has 49271383-fbcf-4dfb-9663-0d1550687ec9",
-    "9. API GET /api/v1/esign/providers/envelopes row id=49271383-fbcf-4dfb-9663-0d1550687ec9: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-711emei\" = M52 711emei POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-711emei\"",
+    "8. last response has bcf7a637-f3b8-4236-ad60-542caa396d06",
+    "9. API GET /api/v1/esign/providers/envelopes row id=bcf7a637-f3b8-4236-ad60-542caa396d06: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/49271383-fbcf-4dfb-9663-0d1550687ec9/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/bcf7a637-f3b8-4236-ad60-542caa396d06/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -329,23 +329,23 @@
     "after": "shots/VO-EC_admin/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@admin|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2692,
+   "ms": 2730,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 9e0c0cad-b737-4442-afd7-4c80495e5f28",
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id bea62cda-ad61-4986-b6bb-2a267a6e13a5",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 yjiogsb POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=9e0c0cad-b737-4442-afd7-4c80495e5f28: status=APPROVED"
+    "3. click \"Approve @ M52 71dvfhc POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=bea62cda-ad61-4986-b6bb-2a267a6e13a5: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/9e0c0cad-b737-4442-afd7-4c80495e5f28/approve"
+    "200 POST /api/v1/document-templates/bea62cda-ad61-4986-b6bb-2a267a6e13a5/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -355,29 +355,29 @@
     "after": "shots/VO-DT_admin/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@admin|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 12787,
+   "ms": 16482,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q bf40a99f-7111-4b9c-9881-26905cb522c5",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id a919f044-d264-45d0-ab36-92915e1f0371",
-    "3. API GET /api/v1/esign/providers/envelopes row id=a919f044-d264-45d0-ab36-92915e1f0371: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q c5d95506-f28a-4686-a2d4-2bed7b412f71",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id eea96dcb-40dd-41a7-a9a2-bbfd782903c2",
+    "3. API GET /api/v1/esign/providers/envelopes row id=eea96dcb-40dd-41a7-a9a2-bbfd782903c2: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-ykxhpjz\"",
+    "6. see text \"M52-Q-ES-735nq5i\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-ykxhpjz\"",
-    "9. last response has a919f044-d264-45d0-ab36-92915e1f0371",
-    "10. API GET /api/v1/esign/providers/envelopes row id=a919f044-d264-45d0-ab36-92915e1f0371: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-735nq5i\"",
+    "9. last response has eea96dcb-40dd-41a7-a9a2-bbfd782903c2",
+    "10. API GET /api/v1/esign/providers/envelopes row id=eea96dcb-40dd-41a7-a9a2-bbfd782903c2: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/a919f044-d264-45d0-ab36-92915e1f0371/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/eea96dcb-40dd-41a7-a9a2-bbfd782903c2/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -387,28 +387,28 @@
     "after": "shots/VO-ER_admin/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@admin|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 11923,
+   "ms": 14133,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 0b2aabaa-537a-4b7e-a172-3eb67422cc48",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 886c0bb1-022f-496a-a5be-2895a23fd732",
-    "3. API GET /api/v1/esign/providers/envelopes row id=886c0bb1-022f-496a-a5be-2895a23fd732: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q c30ee226-121b-4926-b82a-2513ca5f2b36",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 969e3932-c310-410f-8144-4de771b2aec4",
+    "3. API GET /api/v1/esign/providers/envelopes row id=969e3932-c310-410f-8144-4de771b2aec4: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-yl7e5wa\" = M52 yl7e5wa POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-yl7e5wa\"",
-    "8. last response has 886c0bb1-022f-496a-a5be-2895a23fd732",
-    "9. API GET /api/v1/esign/providers/envelopes row id=886c0bb1-022f-496a-a5be-2895a23fd732: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-73ifevo\" = M52 73ifevo POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-73ifevo\"",
+    "8. last response has 969e3932-c310-410f-8144-4de771b2aec4",
+    "9. API GET /api/v1/esign/providers/envelopes row id=969e3932-c310-410f-8144-4de771b2aec4: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/886c0bb1-022f-496a-a5be-2895a23fd732/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/969e3932-c310-410f-8144-4de771b2aec4/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -418,23 +418,23 @@
     "after": "shots/VO-EC_admin/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@admin|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2918,
+   "ms": 3592,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id a149b772-d3be-44c8-bcde-a3c5225f734c",
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 890d3996-90b5-4bfb-b0d6-bab3b18f521b",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 ylgoxug POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=a149b772-d3be-44c8-bcde-a3c5225f734c: status=APPROVED"
+    "3. click \"Approve @ M52 73tdx9t POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=890d3996-90b5-4bfb-b0d6-bab3b18f521b: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/a149b772-d3be-44c8-bcde-a3c5225f734c/approve"
+    "200 POST /api/v1/document-templates/890d3996-90b5-4bfb-b0d6-bab3b18f521b/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -444,29 +444,29 @@
     "after": "shots/VO-DT_admin/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@admin|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 9723,
+   "ms": 16427,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q cc2ec190-997e-4107-b949-c929e6693cf4",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 20c4b458-3853-47d4-9a25-889b25740f3f",
-    "3. API GET /api/v1/esign/providers/envelopes row id=20c4b458-3853-47d4-9a25-889b25740f3f: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 48b414ff-7f92-4cf6-a8ea-186c1ba2269f",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f5bf268e-ffa5-43eb-b68f-bd9904d7da67",
+    "3. API GET /api/v1/esign/providers/envelopes row id=f5bf268e-ffa5-43eb-b68f-bd9904d7da67: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-ymy49gz\"",
+    "6. see text \"M52-Q-ES-756iw5p\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-ymy49gz\"",
-    "9. last response has 20c4b458-3853-47d4-9a25-889b25740f3f",
-    "10. API GET /api/v1/esign/providers/envelopes row id=20c4b458-3853-47d4-9a25-889b25740f3f: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-756iw5p\"",
+    "9. last response has f5bf268e-ffa5-43eb-b68f-bd9904d7da67",
+    "10. API GET /api/v1/esign/providers/envelopes row id=f5bf268e-ffa5-43eb-b68f-bd9904d7da67: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/20c4b458-3853-47d4-9a25-889b25740f3f/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/f5bf268e-ffa5-43eb-b68f-bd9904d7da67/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -476,28 +476,28 @@
     "after": "shots/VO-ER_admin/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@admin|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 10829,
+   "ms": 18533,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q bb0248b9-796a-445c-8524-d384a9688f3d",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id b8d58b5f-79a4-4fc6-b28a-e3420bdfef23",
-    "3. API GET /api/v1/esign/providers/envelopes row id=b8d58b5f-79a4-4fc6-b28a-e3420bdfef23: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q aa43e1c2-5f74-4c04-86e5-cde90bf57098",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 3b99a5b4-cd10-41a6-a204-b75b701a0ccf",
+    "3. API GET /api/v1/esign/providers/envelopes row id=3b99a5b4-cd10-41a6-a204-b75b701a0ccf: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-yn5ng70\" = M52 yn5ng70 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-yn5ng70\"",
-    "8. last response has b8d58b5f-79a4-4fc6-b28a-e3420bdfef23",
-    "9. API GET /api/v1/esign/providers/envelopes row id=b8d58b5f-79a4-4fc6-b28a-e3420bdfef23: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-75ja18a\" = M52 75ja18a POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-75ja18a\"",
+    "8. last response has 3b99a5b4-cd10-41a6-a204-b75b701a0ccf",
+    "9. API GET /api/v1/esign/providers/envelopes row id=3b99a5b4-cd10-41a6-a204-b75b701a0ccf: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/b8d58b5f-79a4-4fc6-b28a-e3420bdfef23/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/3b99a5b4-cd10-41a6-a204-b75b701a0ccf/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -507,23 +507,23 @@
     "after": "shots/VO-EC_admin/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@admin|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "admin",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2833,
+   "ms": 3893,
    "click_log": [
-    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id cb89b53d-1d57-4814-8f83-d2f37b0572a8",
+    "setup (m52_owner): 1. API POST /api/v1/document-templates -> id 8d741f6d-4010-4816-9f49-3e05fcdefda2",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 yne1mro POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=cb89b53d-1d57-4814-8f83-d2f37b0572a8: status=APPROVED"
+    "3. click \"Approve @ M52 75xn9t9 POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=8d741f6d-4010-4816-9f49-3e05fcdefda2: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/cb89b53d-1d57-4814-8f83-d2f37b0572a8/approve"
+    "200 POST /api/v1/document-templates/8d741f6d-4010-4816-9f49-3e05fcdefda2/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -533,23 +533,23 @@
     "after": "shots/VO-DT_admin/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DE-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 37233,
+   "ms": 15063,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 xhgsmh8 trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list xhgsmh8, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52Rxhgsmh8,,,,axhgsmh8@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52Rxhgsmh8,,,,bxhgsmh8@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 5pvqggi trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 5pvqggi, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R5pvqggi,,,,a5pvqggi@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R5pvqggi,,,,b5pvqggi@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"xhgsmh8\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"5pvqggi\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
@@ -566,54 +566,54 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52Rxhgsmh8\"",
+    "24. click \"apply @ M52R5pvqggi\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52Rxhgsmh8\"\"",
-    "27. click \"Delete @ Synthetic POVU test list xhgsmh8\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R5pvqggi\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 5pvqggi\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/91fdca88-9acc-4348-bfce-920c98e2f021/apply",
+    "200 POST /api/v1/customer-data/facts/ec269e31-e9ae-42e3-8bea-5302e8693212/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/47d9c3d9-1400-4622-bf4d-023993695b11/apply",
-    "200 DELETE /api/v1/customer-data/sources/336bcb41-fbaa-4dc5-9cfe-74f4baa8e90a"
+    "409 POST /api/v1/customer-data/facts/87acaa54-a1fb-480c-a035-795eaffec2bd/apply",
+    "200 DELETE /api/v1/customer-data/sources/e7568ff3-6774-45cf-bead-3e4a3d7941a2"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
-    "409 POST /api/v1/customer-data/facts/47d9c3d9-1400-4622-bf4d-023993695b11/apply"
+    "409 POST /api/v1/customer-data/facts/87acaa54-a1fb-480c-a035-795eaffec2bd/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "xhgsmh8",
-    "bytes": 24160
+    "contains": "5pvqggi",
+    "bytes": 25978
    },
    "shots": {
     "before": "shots/DE-1/desktop-en-before.jpg",
     "after": "shots/DE-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DE-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 32165,
+   "ms": 16368,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 xp6li2f trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list xp6li2f, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52Rxp6li2f,,,,axp6li2f@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52Rxp6li2f,,,,bxp6li2f@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 5wb5hx6 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 5wb5hx6, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R5wb5hx6,,,,a5wb5hx6@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R5wb5hx6,,,,b5wb5hx6@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"xp6li2f\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"5wb5hx6\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
@@ -630,54 +630,54 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52Rxp6li2f\"",
+    "24. click \"apply @ M52R5wb5hx6\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52Rxp6li2f\"\"",
-    "27. click \"Delete @ Synthetic POVU test list xp6li2f\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R5wb5hx6\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 5wb5hx6\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/ed2cc5ae-598c-4e7a-8ed3-6824bbf21806/apply",
+    "200 POST /api/v1/customer-data/facts/d87c1193-7ce9-468e-89cc-d9dfbdaf85aa/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/a9fc17c3-35c6-4fce-98bf-81ccdb92e879/apply",
-    "200 DELETE /api/v1/customer-data/sources/2af6b3fc-3168-463c-966d-5a87088068dc"
+    "409 POST /api/v1/customer-data/facts/df3434c0-55ce-4019-bbb6-925a60e4beb0/apply",
+    "200 DELETE /api/v1/customer-data/sources/3c6156f4-fca2-49bb-8edf-1d8eba9f16b0"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
-    "409 POST /api/v1/customer-data/facts/a9fc17c3-35c6-4fce-98bf-81ccdb92e879/apply"
+    "409 POST /api/v1/customer-data/facts/df3434c0-55ce-4019-bbb6-925a60e4beb0/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "xp6li2f",
-    "bytes": 24463
+    "contains": "5wb5hx6",
+    "bytes": 26281
    },
    "shots": {
     "before": "shots/DE-1/desktop-sw-before.jpg",
     "after": "shots/DE-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DE-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 12781,
+   "ms": 14819,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 xw9nj42 trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list xw9nj42, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52Rxw9nj42,,,,axw9nj42@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52Rxw9nj42,,,,bxw9nj42@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 633znad trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 633znad, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R633znad,,,,a633znad@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R633znad,,,,b633znad@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"xw9nj42\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"633znad\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
@@ -694,54 +694,54 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52Rxw9nj42\"",
+    "24. click \"apply @ M52R633znad\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52Rxw9nj42\"\"",
-    "27. click \"Delete @ Synthetic POVU test list xw9nj42\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R633znad\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 633znad\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/22c15cbc-f231-4158-a737-975d550cbcf8/apply",
+    "200 POST /api/v1/customer-data/facts/415d363e-da3d-4325-8076-1aef8a55bf6c/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/32876d7d-465e-473f-9834-522b69efc923/apply",
-    "200 DELETE /api/v1/customer-data/sources/9f798cd7-134a-4d47-8c9b-fed390befda9"
+    "409 POST /api/v1/customer-data/facts/4be6a626-fc65-4a1a-af3d-5597fafa066c/apply",
+    "200 DELETE /api/v1/customer-data/sources/603dbe8b-4bd2-4b3c-97cf-e4c12bf18060"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
-    "409 POST /api/v1/customer-data/facts/32876d7d-465e-473f-9834-522b69efc923/apply"
+    "409 POST /api/v1/customer-data/facts/4be6a626-fc65-4a1a-af3d-5597fafa066c/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "xw9nj42",
-    "bytes": 24463
+    "contains": "633znad",
+    "bytes": 26281
    },
    "shots": {
     "before": "shots/DE-1/desktop-tr-before.jpg",
     "after": "shots/DE-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DE-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 12821,
+   "ms": 15157,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 y160vg9 trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list y160vg9, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52Ry160vg9,,,,ay160vg9@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52Ry160vg9,,,,by160vg9@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 69vulj3 trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 69vulj3, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R69vulj3,,,,a69vulj3@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R69vulj3,,,,b69vulj3@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"y160vg9\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"69vulj3\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
@@ -758,54 +758,54 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52Ry160vg9\"",
+    "24. click \"apply @ M52R69vulj3\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52Ry160vg9\"\"",
-    "27. click \"Delete @ Synthetic POVU test list y160vg9\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R69vulj3\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 69vulj3\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/a6f93dfe-f4c8-4aca-ab65-992cc5f61cb3/apply",
+    "200 POST /api/v1/customer-data/facts/2b096d0d-a7c6-4881-8eb3-adb7335eb0f1/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/fed0bccc-4a40-4121-b6ea-400a998896e7/apply",
-    "200 DELETE /api/v1/customer-data/sources/965cde6b-4d5e-468a-9540-4519f30af5f5"
+    "409 POST /api/v1/customer-data/facts/4ee28025-93fd-4180-9bea-711e1d76fe4f/apply",
+    "200 DELETE /api/v1/customer-data/sources/10a5b054-f8d9-47cf-95a9-e97f97b113db"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
-    "409 POST /api/v1/customer-data/facts/fed0bccc-4a40-4121-b6ea-400a998896e7/apply"
+    "409 POST /api/v1/customer-data/facts/4ee28025-93fd-4180-9bea-711e1d76fe4f/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "y160vg9",
-    "bytes": 24463
+    "contains": "69vulj3",
+    "bytes": 26281
    },
    "shots": {
     "before": "shots/DE-1/mobile-en-before.jpg",
     "after": "shots/DE-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DE-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 12813,
+   "ms": 24991,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 y580suc trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list y580suc, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52Ry580suc,,,,ay580suc@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52Ry580suc,,,,by580suc@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6ga75oq trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6ga75oq, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6ga75oq,,,,a6ga75oq@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6ga75oq,,,,b6ga75oq@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"y580suc\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6ga75oq\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
@@ -822,54 +822,54 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52Ry580suc\"",
+    "24. click \"apply @ M52R6ga75oq\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52Ry580suc\"\"",
-    "27. click \"Delete @ Synthetic POVU test list y580suc\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6ga75oq\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6ga75oq\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/2a3ec209-cc2e-4f6a-b621-8d7e52fae26b/apply",
+    "200 POST /api/v1/customer-data/facts/8e6cd222-f486-4d70-9d8b-6c9dcc97c525/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/a9e5503a-8b26-417f-ae13-9a9723ed7032/apply",
-    "200 DELETE /api/v1/customer-data/sources/4e1c83f3-2496-4d59-8e04-fb6fe1df9b1c"
+    "409 POST /api/v1/customer-data/facts/e3f334cc-1cce-4a35-9d2b-06158e5f7aed/apply",
+    "200 DELETE /api/v1/customer-data/sources/55102527-072d-47c6-a3e6-d635d27d2c10"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
-    "409 POST /api/v1/customer-data/facts/a9e5503a-8b26-417f-ae13-9a9723ed7032/apply"
+    "409 POST /api/v1/customer-data/facts/e3f334cc-1cce-4a35-9d2b-06158e5f7aed/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "y580suc",
-    "bytes": 24766
+    "contains": "6ga75oq",
+    "bytes": 26584
    },
    "shots": {
     "before": "shots/DE-1/mobile-sw-before.jpg",
     "after": "shots/DE-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DE-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Data enrichment: enrich a customer record, see sourced values and the conflict rule applied",
-   "ms": 14260,
+   "ms": 24542,
    "click_log": [
     "1. open /dashboard/crm/data-hub",
-    "2. fill \"Source name\" = M52 y9rekfr trade list",
-    "3. fill \"Licence note\" = Synthetic POVU test list y9rekfr, internal use",
-    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52Ry9rekfr,,,,ay9rekfr@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52Ry9rekfr,,,,by9rekfr@povu-demo.example.com,+254711000002\n",
+    "2. fill \"Source name\" = M52 6n7zw8d trade list",
+    "3. fill \"Licence note\" = Synthetic POVU test list 6n7zw8d, internal use",
+    "4. fill \"CSV\" = company_name,city,region,channel,segment,size,email,phone\nMama Njeri Duka,Nairobi,M52R6n7zw8d,,,,a6n7zw8d@povu-demo.example.com,+254711000001\nMama Njeri Duka,Nairobi,M52R6n7zw8d,,,,b6n7zw8d@povu-demo.example.com,+254711000002\n",
     "5. fill \"Column mapping\" = company_name=company_name, city=city, region=region, channel=channel, segment=segment, size_band=size, email=email, phone=phone",
     "6. click \"Import\"",
-    "7. backend readback GET /api/v1/customer-data/sources contains \"y9rekfr\"",
+    "7. backend readback GET /api/v1/customer-data/sources contains \"6n7zw8d\"",
     "8. fill \"Customer search\" = Mama Njeri",
     "9. press Tab",
     "10. press Enter",
@@ -886,60 +886,60 @@
     "21. see text \"is verified\"",
     "22. click \"unverify\"",
     "23. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"phone\",\"current\":\"+254711000001\",\"verified\":false\"",
-    "24. click \"apply @ M52Ry9rekfr\"",
+    "24. click \"apply @ M52R6n7zw8d\"",
     "25. see text \"Applied.\"",
-    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52Ry9rekfr\"\"",
-    "27. click \"Delete @ Synthetic POVU test list y9rekfr\""
+    "26. API POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46 -> 200 contains \"\"field\":\"region\",\"current\":\"M52R6n7zw8d\"\"",
+    "27. click \"Delete @ Synthetic POVU test list 6n7zw8d\""
    ],
    "xhr": [
     "201 POST /api/v1/customer-data/sources",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
     "200 POST /api/v1/customer-data/research/8b5a5b29-f079-46c7-96b6-6b59c67f5c46",
-    "200 POST /api/v1/customer-data/facts/72e84dfa-0381-4f6e-adc0-15313e74aacd/apply",
+    "200 POST /api/v1/customer-data/facts/538fd197-f98e-4c3b-be07-548a720c1b5e/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
     "200 PUT /api/v1/customer-data/customers/8b5a5b29-f079-46c7-96b6-6b59c67f5c46/verified/phone",
-    "409 POST /api/v1/customer-data/facts/f0e4cd10-a3dc-46c2-9c91-3dedc29f718f/apply",
-    "200 DELETE /api/v1/customer-data/sources/06242a60-9ae0-4d2f-99ad-3a688cedf5e4"
+    "409 POST /api/v1/customer-data/facts/cab337f5-ecbd-4f1f-b531-43e060170ce9/apply",
+    "200 DELETE /api/v1/customer-data/sources/4931dd13-66da-40f5-829e-deaac4db076a"
    ],
    "whitelisted_4xx": [
     "409 POST /api/v1/customer-data/facts/2d459155-e69b-4393-82c1-3afb98b5a3a0/apply",
-    "409 POST /api/v1/customer-data/facts/f0e4cd10-a3dc-46c2-9c91-3dedc29f718f/apply"
+    "409 POST /api/v1/customer-data/facts/cab337f5-ecbd-4f1f-b531-43e060170ce9/apply"
    ],
    "tolerated": [],
    "readback": {
     "url": "/api/v1/customer-data/sources",
-    "contains": "y9rekfr",
-    "bytes": 24766
+    "contains": "6n7zw8d",
+    "bytes": 26584
    },
    "shots": {
     "before": "shots/DE-1/mobile-tr-before.jpg",
     "after": "shots/DE-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@cto|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 17998,
+   "ms": 15930,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 2aa1db6d-c78d-458c-8d0d-ba6e451a59d1",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 4ccd259e-3629-45d7-8bec-1eb6db8c2285",
-    "3. API GET /api/v1/esign/providers/envelopes row id=4ccd259e-3629-45d7-8bec-1eb6db8c2285: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q e3e7262d-dcdd-4348-bdb2-e62f59b5ea81",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 74644b4d-f6f2-4569-a003-0f4e127cc78a",
+    "3. API GET /api/v1/esign/providers/envelopes row id=74644b4d-f6f2-4569-a003-0f4e127cc78a: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-xk7ti26\"",
+    "6. see text \"M52-Q-ES-5r096hg\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-xk7ti26\"",
-    "9. last response has 4ccd259e-3629-45d7-8bec-1eb6db8c2285",
-    "10. API GET /api/v1/esign/providers/envelopes row id=4ccd259e-3629-45d7-8bec-1eb6db8c2285: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-5r096hg\"",
+    "9. last response has 74644b4d-f6f2-4569-a003-0f4e127cc78a",
+    "10. API GET /api/v1/esign/providers/envelopes row id=74644b4d-f6f2-4569-a003-0f4e127cc78a: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/4ccd259e-3629-45d7-8bec-1eb6db8c2285/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/74644b4d-f6f2-4569-a003-0f4e127cc78a/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -949,28 +949,28 @@
     "after": "shots/VO-ER_cto/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@cto|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 15204,
+   "ms": 19127,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q c2c9cba0-d735-404c-aa44-95a8ab7ba254",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 4cdb82d0-c5d7-4afb-b160-20b591b8e00a",
-    "3. API GET /api/v1/esign/providers/envelopes row id=4cdb82d0-c5d7-4afb-b160-20b591b8e00a: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q a1e59534-f5f5-42ad-ba23-ac1cab42bacf",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f5845a08-adff-4238-b270-882f8b738702",
+    "3. API GET /api/v1/esign/providers/envelopes row id=f5845a08-adff-4238-b270-882f8b738702: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-xklrtx0\" = M52 xklrtx0 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-xklrtx0\"",
-    "8. last response has 4cdb82d0-c5d7-4afb-b160-20b591b8e00a",
-    "9. API GET /api/v1/esign/providers/envelopes row id=4cdb82d0-c5d7-4afb-b160-20b591b8e00a: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-5rcluc2\" = M52 5rcluc2 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-5rcluc2\"",
+    "8. last response has f5845a08-adff-4238-b270-882f8b738702",
+    "9. API GET /api/v1/esign/providers/envelopes row id=f5845a08-adff-4238-b270-882f8b738702: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/4cdb82d0-c5d7-4afb-b160-20b591b8e00a/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/f5845a08-adff-4238-b270-882f8b738702/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -980,29 +980,29 @@
     "after": "shots/VO-EC_cto/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@cto|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 17036,
+   "ms": 14402,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 747896bf-80eb-4f33-920e-1d07ff376c93",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id de234a70-b884-4dd6-9537-d1c8fe063c47",
-    "3. API GET /api/v1/esign/providers/envelopes row id=de234a70-b884-4dd6-9537-d1c8fe063c47: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q ea3bd66e-faf5-4746-981f-533bd6e8e63f",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id e7c6739a-cf43-4f5e-b4dd-ffd35f37ff5a",
+    "3. API GET /api/v1/esign/providers/envelopes row id=e7c6739a-cf43-4f5e-b4dd-ffd35f37ff5a: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-xmr1hl8\"",
+    "6. see text \"M52-Q-ES-5teius6\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-xmr1hl8\"",
-    "9. last response has de234a70-b884-4dd6-9537-d1c8fe063c47",
-    "10. API GET /api/v1/esign/providers/envelopes row id=de234a70-b884-4dd6-9537-d1c8fe063c47: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-5teius6\"",
+    "9. last response has e7c6739a-cf43-4f5e-b4dd-ffd35f37ff5a",
+    "10. API GET /api/v1/esign/providers/envelopes row id=e7c6739a-cf43-4f5e-b4dd-ffd35f37ff5a: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/de234a70-b884-4dd6-9537-d1c8fe063c47/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/e7c6739a-cf43-4f5e-b4dd-ffd35f37ff5a/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1012,28 +1012,28 @@
     "after": "shots/VO-ER_cto/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@cto|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 18412,
+   "ms": 13184,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 9745afe5-cc35-4092-be45-3428073de3ba",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 6827d4a8-1e44-40e4-aea1-edb564b55bd7",
-    "3. API GET /api/v1/esign/providers/envelopes row id=6827d4a8-1e44-40e4-aea1-edb564b55bd7: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 89c2f500-ae79-404d-8aaf-947840491545",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f9d48c93-0b35-4880-a278-ed4e493ba981",
+    "3. API GET /api/v1/esign/providers/envelopes row id=f9d48c93-0b35-4880-a278-ed4e493ba981: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-xn48w9n\" = M52 xn48w9n POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-xn48w9n\"",
-    "8. last response has 6827d4a8-1e44-40e4-aea1-edb564b55bd7",
-    "9. API GET /api/v1/esign/providers/envelopes row id=6827d4a8-1e44-40e4-aea1-edb564b55bd7: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-5tpp1ik\" = M52 5tpp1ik POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-5tpp1ik\"",
+    "8. last response has f9d48c93-0b35-4880-a278-ed4e493ba981",
+    "9. API GET /api/v1/esign/providers/envelopes row id=f9d48c93-0b35-4880-a278-ed4e493ba981: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/6827d4a8-1e44-40e4-aea1-edb564b55bd7/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/f9d48c93-0b35-4880-a278-ed4e493ba981/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1043,29 +1043,29 @@
     "after": "shots/VO-EC_cto/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@cto|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 16759,
+   "ms": 13330,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 3994e6cc-994e-4e93-af93-aeba11af4e63",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id e53f98b0-814a-4c6c-9f30-60048fc6ac82",
-    "3. API GET /api/v1/esign/providers/envelopes row id=e53f98b0-814a-4c6c-9f30-60048fc6ac82: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q ca93d3f2-1311-4e8a-9192-6b64df0dba29",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 18a8ed70-fc13-4431-903a-91eea7556d07",
+    "3. API GET /api/v1/esign/providers/envelopes row id=18a8ed70-fc13-4431-903a-91eea7556d07: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-xpiq2i4\"",
+    "6. see text \"M52-Q-ES-5vlcnjj\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-xpiq2i4\"",
-    "9. last response has e53f98b0-814a-4c6c-9f30-60048fc6ac82",
-    "10. API GET /api/v1/esign/providers/envelopes row id=e53f98b0-814a-4c6c-9f30-60048fc6ac82: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-5vlcnjj\"",
+    "9. last response has 18a8ed70-fc13-4431-903a-91eea7556d07",
+    "10. API GET /api/v1/esign/providers/envelopes row id=18a8ed70-fc13-4431-903a-91eea7556d07: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/e53f98b0-814a-4c6c-9f30-60048fc6ac82/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/18a8ed70-fc13-4431-903a-91eea7556d07/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1075,28 +1075,28 @@
     "after": "shots/VO-ER_cto/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@cto|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 27466,
+   "ms": 16903,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q b3305730-4dcf-412a-b494-0a76d92fd87d",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 81f33fb8-574b-4f59-9075-171ee5abcace",
-    "3. API GET /api/v1/esign/providers/envelopes row id=81f33fb8-574b-4f59-9075-171ee5abcace: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 3a0260d3-503f-4fe2-b1ff-cd16650cd03f",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 190f79b6-00a2-4e16-b43a-fdc2cd8b3d37",
+    "3. API GET /api/v1/esign/providers/envelopes row id=190f79b6-00a2-4e16-b43a-fdc2cd8b3d37: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-xpvpk68\" = M52 xpvpk68 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-xpvpk68\"",
-    "8. last response has 81f33fb8-574b-4f59-9075-171ee5abcace",
-    "9. API GET /api/v1/esign/providers/envelopes row id=81f33fb8-574b-4f59-9075-171ee5abcace: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-5vvowlo\" = M52 5vvowlo POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-5vvowlo\"",
+    "8. last response has 190f79b6-00a2-4e16-b43a-fdc2cd8b3d37",
+    "9. API GET /api/v1/esign/providers/envelopes row id=190f79b6-00a2-4e16-b43a-fdc2cd8b3d37: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/81f33fb8-574b-4f59-9075-171ee5abcace/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/190f79b6-00a2-4e16-b43a-fdc2cd8b3d37/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1106,29 +1106,29 @@
     "after": "shots/VO-EC_cto/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@cto|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 15599,
+   "ms": 13095,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q e87aec28-8a16-4846-be36-5d8fd4a8df65",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id cfe41b26-cfdb-4d38-a9d3-13a477f2d22b",
-    "3. API GET /api/v1/esign/providers/envelopes row id=cfe41b26-cfdb-4d38-a9d3-13a477f2d22b: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 6826b973-b30f-43ae-9458-2faeda9015ba",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 1f446841-5b97-4b30-b683-5dd9a42bbdca",
+    "3. API GET /api/v1/esign/providers/envelopes row id=1f446841-5b97-4b30-b683-5dd9a42bbdca: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-xt4rhk7\"",
+    "6. see text \"M52-Q-ES-5y1bvpb\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-xt4rhk7\"",
-    "9. last response has cfe41b26-cfdb-4d38-a9d3-13a477f2d22b",
-    "10. API GET /api/v1/esign/providers/envelopes row id=cfe41b26-cfdb-4d38-a9d3-13a477f2d22b: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-5y1bvpb\"",
+    "9. last response has 1f446841-5b97-4b30-b683-5dd9a42bbdca",
+    "10. API GET /api/v1/esign/providers/envelopes row id=1f446841-5b97-4b30-b683-5dd9a42bbdca: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/cfe41b26-cfdb-4d38-a9d3-13a477f2d22b/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/1f446841-5b97-4b30-b683-5dd9a42bbdca/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1138,28 +1138,28 @@
     "after": "shots/VO-ER_cto/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@cto|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 12718,
+   "ms": 12821,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q fa82b58f-d15e-487c-99ad-3e7cedd67b4d",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 62a7a7f4-b0b3-4f17-80de-cae1720458b2",
-    "3. API GET /api/v1/esign/providers/envelopes row id=62a7a7f4-b0b3-4f17-80de-cae1720458b2: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 6ded058a-7242-4a9b-b282-2407c4be6b44",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 7333a806-b6a3-4ab7-aa11-62b2f79fdf8b",
+    "3. API GET /api/v1/esign/providers/envelopes row id=7333a806-b6a3-4ab7-aa11-62b2f79fdf8b: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-xtgup63\" = M52 xtgup63 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-xtgup63\"",
-    "8. last response has 62a7a7f4-b0b3-4f17-80de-cae1720458b2",
-    "9. API GET /api/v1/esign/providers/envelopes row id=62a7a7f4-b0b3-4f17-80de-cae1720458b2: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-5ybgzx8\" = M52 5ybgzx8 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-5ybgzx8\"",
+    "8. last response has 7333a806-b6a3-4ab7-aa11-62b2f79fdf8b",
+    "9. API GET /api/v1/esign/providers/envelopes row id=7333a806-b6a3-4ab7-aa11-62b2f79fdf8b: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/62a7a7f4-b0b3-4f17-80de-cae1720458b2/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/7333a806-b6a3-4ab7-aa11-62b2f79fdf8b/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1169,29 +1169,29 @@
     "after": "shots/VO-EC_cto/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@cto|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 10844,
+   "ms": 15586,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q a3578984-9e69-464e-aaff-a8817d74628d",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 587efdfc-3ecd-4439-94c6-b7291859d7df",
-    "3. API GET /api/v1/esign/providers/envelopes row id=587efdfc-3ecd-4439-94c6-b7291859d7df: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 12e08076-47ab-40b5-9526-4d73b19d469b",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id c6d38cc6-4525-415b-bbc7-7fe5d7c38167",
+    "3. API GET /api/v1/esign/providers/envelopes row id=c6d38cc6-4525-415b-bbc7-7fe5d7c38167: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-xv50d6y\"",
+    "6. see text \"M52-Q-ES-61alnvz\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-xv50d6y\"",
-    "9. last response has 587efdfc-3ecd-4439-94c6-b7291859d7df",
-    "10. API GET /api/v1/esign/providers/envelopes row id=587efdfc-3ecd-4439-94c6-b7291859d7df: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-61alnvz\"",
+    "9. last response has c6d38cc6-4525-415b-bbc7-7fe5d7c38167",
+    "10. API GET /api/v1/esign/providers/envelopes row id=c6d38cc6-4525-415b-bbc7-7fe5d7c38167: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/587efdfc-3ecd-4439-94c6-b7291859d7df/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/c6d38cc6-4525-415b-bbc7-7fe5d7c38167/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1201,28 +1201,28 @@
     "after": "shots/VO-ER_cto/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@cto|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 11271,
+   "ms": 14442,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 805c6ff7-a05a-4e37-89c7-e57ffc2ec976",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 03a7f428-bc51-4be4-abd5-21b746477b9d",
-    "3. API GET /api/v1/esign/providers/envelopes row id=03a7f428-bc51-4be4-abd5-21b746477b9d: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 9f6ccf95-7c6a-4830-be37-1603c212ef48",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id c440a041-ebf8-4b51-9bc1-f27ca040c954",
+    "3. API GET /api/v1/esign/providers/envelopes row id=c440a041-ebf8-4b51-9bc1-f27ca040c954: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-xvdewo9\" = M52 xvdewo9 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-xvdewo9\"",
-    "8. last response has 03a7f428-bc51-4be4-abd5-21b746477b9d",
-    "9. API GET /api/v1/esign/providers/envelopes row id=03a7f428-bc51-4be4-abd5-21b746477b9d: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-61mo5qu\" = M52 61mo5qu POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-61mo5qu\"",
+    "8. last response has c440a041-ebf8-4b51-9bc1-f27ca040c954",
+    "9. API GET /api/v1/esign/providers/envelopes row id=c440a041-ebf8-4b51-9bc1-f27ca040c954: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/03a7f428-bc51-4be4-abd5-21b746477b9d/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/c440a041-ebf8-4b51-9bc1-f27ca040c954/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1232,29 +1232,29 @@
     "after": "shots/VO-EC_cto/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@cto|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 11158,
+   "ms": 13769,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 316e4ffd-e25b-45cc-b062-e4ed0438ecac",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f56b76e0-3b31-4bce-9237-f662d665de29",
-    "3. API GET /api/v1/esign/providers/envelopes row id=f56b76e0-3b31-4bce-9237-f662d665de29: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q f44c550c-e474-4f85-8737-e0b58b3bb1e7",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 6126dd5b-a288-4b8a-aed9-fe51bf1cfb64",
+    "3. API GET /api/v1/esign/providers/envelopes row id=6126dd5b-a288-4b8a-aed9-fe51bf1cfb64: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-xx92a37\"",
+    "6. see text \"M52-Q-ES-64awmhd\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-xx92a37\"",
-    "9. last response has f56b76e0-3b31-4bce-9237-f662d665de29",
-    "10. API GET /api/v1/esign/providers/envelopes row id=f56b76e0-3b31-4bce-9237-f662d665de29: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-64awmhd\"",
+    "9. last response has 6126dd5b-a288-4b8a-aed9-fe51bf1cfb64",
+    "10. API GET /api/v1/esign/providers/envelopes row id=6126dd5b-a288-4b8a-aed9-fe51bf1cfb64: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/f56b76e0-3b31-4bce-9237-f662d665de29/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/6126dd5b-a288-4b8a-aed9-fe51bf1cfb64/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1264,28 +1264,28 @@
     "after": "shots/VO-ER_cto/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@cto|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cto",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 16208,
+   "ms": 12090,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 35bd6f49-765c-4f98-9bf2-dbf5d146f79d",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id eb3a59d3-403c-48f5-99d3-2ff50e2634dd",
-    "3. API GET /api/v1/esign/providers/envelopes row id=eb3a59d3-403c-48f5-99d3-2ff50e2634dd: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q d9fd6556-0a93-46e0-b0ae-b8e604192674",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 9af8e3eb-ec05-401c-898d-35f842d99592",
+    "3. API GET /api/v1/esign/providers/envelopes row id=9af8e3eb-ec05-401c-898d-35f842d99592: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-xxhpex5\" = M52 xxhpex5 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-xxhpex5\"",
-    "8. last response has eb3a59d3-403c-48f5-99d3-2ff50e2634dd",
-    "9. API GET /api/v1/esign/providers/envelopes row id=eb3a59d3-403c-48f5-99d3-2ff50e2634dd: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-64lkqea\" = M52 64lkqea POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-64lkqea\"",
+    "8. last response has 9af8e3eb-ec05-401c-898d-35f842d99592",
+    "9. API GET /api/v1/esign/providers/envelopes row id=9af8e3eb-ec05-401c-898d-35f842d99592: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/eb3a59d3-403c-48f5-99d3-2ff50e2634dd/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/9af8e3eb-ec05-401c-898d-35f842d99592/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1295,42 +1295,42 @@
     "after": "shots/VO-EC_cto/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
-   "ms": 13793,
+   "ms": 7661,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 xm9sm5x snowflake",
+    "3. fill \"Target name\" = M52 5st55ci snowflake",
     "4. select \"Target kind\" = SNOWFLAKE",
     "5. fill \"Account identifier\" = POVU-DEMO",
     "6. fill \"Loader user\" = ERP_LOADER",
     "7. fill \"Role (least privilege)\" = ERP_LOADER",
     "8. fill \"Warehouse\" = LOAD_WH",
     "9. fill \"Database\" = POVU_DW",
-    "10. fill \"Schema\" = ERP_M52_xm9sm5x",
+    "10. fill \"Schema\" = ERP_M52_5st55ci",
     "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
     "12. fill \"Credential\" = [private key redacted]\n",
     "13. click \"Add\"",
     "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "15. select \"Job target\" = M52 xm9sm5x snowflake (SNOWFLAKE)",
+    "15. select \"Job target\" = M52 5st55ci snowflake (SNOWFLAKE)",
     "16. click \"Add job\"",
-    "17. click \"Sync now @ M52 xm9sm5x snowflake\"",
+    "17. click \"Sync now @ M52 5st55ci snowflake\"",
     "18. last response has \"status\":\"DONE\"",
     "19. last response has \"mode\":\"SIMULATED\"",
-    "20. simulator GET /wh/_control/state holds ERP_M52_xm9sm5x | Mama Njeri Duka",
-    "21. warehouse simulator table POVU_DW.ERP_M52_XM9SM5X.CUSTOMERS: 482 row(s), includes \"Mama Njeri Duka\""
+    "20. simulator GET /wh/_control/state holds ERP_M52_5st55ci | Mama Njeri Duka",
+    "21. warehouse simulator table POVU_DW.ERP_M52_5ST55CI.CUSTOMERS: 524 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/d7f72b08-d03a-449b-b605-f399b1c0fe6f/run"
+    "200 POST /api/v1/warehouse-exports/jobs/581d9231-1939-460c-830d-940f106a037b/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1340,40 +1340,40 @@
     "after": "shots/DI-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
-   "ms": 23292,
+   "ms": 8776,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 xmkhri7 bigquery",
+    "3. fill \"Target name\" = M52 5sz3jdx bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_xmkhri7",
+    "6. fill \"Dataset\" = erp_m52_5sz3jdx",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
     "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
     "11. click \"Add\"",
     "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "13. select \"Job target\" = M52 xmkhri7 bigquery (BIGQUERY)",
+    "13. select \"Job target\" = M52 5sz3jdx bigquery (BIGQUERY)",
     "14. click \"Add job\"",
-    "15. click \"Sync now @ M52 xmkhri7 bigquery\"",
+    "15. click \"Sync now @ M52 5sz3jdx bigquery\"",
     "16. last response has \"status\":\"DONE\"",
     "17. last response has \"mode\":\"SIMULATED\"",
-    "18. simulator GET /wh/_control/state holds erp_m52_xmkhri7 | Mama Njeri Duka",
-    "19. warehouse simulator table povu-demo-erp.erp_m52_xmkhri7.customers: 482 row(s), includes \"Mama Njeri Duka\""
+    "18. simulator GET /wh/_control/state holds erp_m52_5sz3jdx | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_5sz3jdx.customers: 524 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/99948de2-b325-4558-96aa-d5b073a96061/run"
+    "200 POST /api/v1/warehouse-exports/jobs/dbe3c85c-9b73-4e17-9679-768c563ae9f3/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1383,33 +1383,33 @@
     "after": "shots/DI-2/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-3|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
-   "ms": 20160,
+   "ms": 9805,
    "click_log": [
-    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-xn2je9h",
+    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-5t5xiqf",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 xn2je9h parquet",
+    "3. fill \"Target name\" = M52 5t5xiqf parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-xn2je9h",
+    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-5t5xiqf",
     "6. click \"Add\"",
-    "7. select \"Job target\" = M52 xn2je9h parquet (LOCAL_DIR)",
+    "7. select \"Job target\" = M52 5t5xiqf parquet (LOCAL_DIR)",
     "8. select \"Format\" = parquet",
     "9. click \"Add job\"",
-    "10. click \"Run now @ M52 xn2je9h parquet\"",
+    "10. click \"Run now @ M52 5t5xiqf parquet\"",
     "11. last response has \"status\":\"DONE\"",
-    "12. Parquet file customers\\20261214T071003-2f958206-part0000.parquet (26352 bytes) holds Mama Njeri Duka | updated_at"
+    "12. Parquet file customers\\20261214T105835-49eed36b-part0000.parquet (28279 bytes) holds Mama Njeri Duka | updated_at"
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/d2825b8d-93e1-440c-b7c6-f5945a4d5735/run"
+    "200 POST /api/v1/warehouse-exports/jobs/12f0f2fb-fb90-44dc-91ed-e648be477fc7/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1419,15 +1419,15 @@
     "after": "shots/DI-3/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-4|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
-   "ms": 11609,
+   "ms": 26181,
    "click_log": [
     "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -1456,15 +1456,15 @@
     "after": "shots/DI-4/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-5|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
-   "ms": 14133,
+   "ms": 9634,
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -1493,29 +1493,29 @@
     "after": "shots/DI-5/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@owner|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 9691,
+   "ms": 15576,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q bca9e2f3-7fea-49eb-9c84-675dd1bceac4",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id a06675cf-c761-43fc-a723-b0e80f64cd36",
-    "3. API GET /api/v1/esign/providers/envelopes row id=a06675cf-c761-43fc-a723-b0e80f64cd36: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q ca275bd3-c112-4ee9-9bcf-dfb3fe747660",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 69eae3cc-ba8a-4e7c-ab20-b0bbf8808a11",
+    "3. API GET /api/v1/esign/providers/envelopes row id=69eae3cc-ba8a-4e7c-ab20-b0bbf8808a11: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-xxogrls\"",
+    "6. see text \"M52-Q-ES-62itvig\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-xxogrls\"",
-    "9. last response has a06675cf-c761-43fc-a723-b0e80f64cd36",
-    "10. API GET /api/v1/esign/providers/envelopes row id=a06675cf-c761-43fc-a723-b0e80f64cd36: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-62itvig\"",
+    "9. last response has 69eae3cc-ba8a-4e7c-ab20-b0bbf8808a11",
+    "10. API GET /api/v1/esign/providers/envelopes row id=69eae3cc-ba8a-4e7c-ab20-b0bbf8808a11: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/a06675cf-c761-43fc-a723-b0e80f64cd36/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/69eae3cc-ba8a-4e7c-ab20-b0bbf8808a11/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1525,28 +1525,28 @@
     "after": "shots/VO-ER_owner/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@owner|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 10229,
+   "ms": 12816,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 307f2d49-f9b8-45f4-84a6-c565d948615e",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 7ed52aab-2fb3-40c4-a3c2-d71826e77495",
-    "3. API GET /api/v1/esign/providers/envelopes row id=7ed52aab-2fb3-40c4-a3c2-d71826e77495: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q bf807248-aaf1-474b-bb8d-bf3fa060a2fe",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 071cf41e-78f1-4bb8-a034-417855cd9232",
+    "3. API GET /api/v1/esign/providers/envelopes row id=071cf41e-78f1-4bb8-a034-417855cd9232: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-xxvz27w\" = M52 xxvz27w POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-xxvz27w\"",
-    "8. last response has 7ed52aab-2fb3-40c4-a3c2-d71826e77495",
-    "9. API GET /api/v1/esign/providers/envelopes row id=7ed52aab-2fb3-40c4-a3c2-d71826e77495: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-62uvzbu\" = M52 62uvzbu POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-62uvzbu\"",
+    "8. last response has 071cf41e-78f1-4bb8-a034-417855cd9232",
+    "9. API GET /api/v1/esign/providers/envelopes row id=071cf41e-78f1-4bb8-a034-417855cd9232: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/7ed52aab-2fb3-40c4-a3c2-d71826e77495/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/071cf41e-78f1-4bb8-a034-417855cd9232/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1556,23 +1556,23 @@
     "after": "shots/VO-EC_owner/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@owner|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2984,
+   "ms": 5027,
    "click_log": [
-    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id f10d3c46-0f0f-4a96-8960-ca7907483a70",
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 6f274d6d-7eac-4c77-9c24-938fac3da400",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 xy5tese POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=f10d3c46-0f0f-4a96-8960-ca7907483a70: status=APPROVED"
+    "3. click \"Approve @ M52 636veoh POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=6f274d6d-7eac-4c77-9c24-938fac3da400: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/f10d3c46-0f0f-4a96-8960-ca7907483a70/approve"
+    "200 POST /api/v1/document-templates/6f274d6d-7eac-4c77-9c24-938fac3da400/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1582,42 +1582,42 @@
     "after": "shots/VO-DT_owner/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
-   "ms": 8737,
+   "ms": 13527,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 y23jnat snowflake",
+    "3. fill \"Target name\" = M52 6903dpo snowflake",
     "4. select \"Target kind\" = SNOWFLAKE",
     "5. fill \"Account identifier\" = POVU-DEMO",
     "6. fill \"Loader user\" = ERP_LOADER",
     "7. fill \"Role (least privilege)\" = ERP_LOADER",
     "8. fill \"Warehouse\" = LOAD_WH",
     "9. fill \"Database\" = POVU_DW",
-    "10. fill \"Schema\" = ERP_M52_y23jnat",
+    "10. fill \"Schema\" = ERP_M52_6903dpo",
     "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
     "12. fill \"Credential\" = [private key redacted]\n",
     "13. click \"Add\"",
     "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "15. select \"Job target\" = M52 y23jnat snowflake (SNOWFLAKE)",
+    "15. select \"Job target\" = M52 6903dpo snowflake (SNOWFLAKE)",
     "16. click \"Add job\"",
-    "17. click \"Sync now @ M52 y23jnat snowflake\"",
+    "17. click \"Sync now @ M52 6903dpo snowflake\"",
     "18. last response has \"status\":\"DONE\"",
     "19. last response has \"mode\":\"SIMULATED\"",
-    "20. simulator GET /wh/_control/state holds ERP_M52_y23jnat | Mama Njeri Duka",
-    "21. warehouse simulator table POVU_DW.ERP_M52_Y23JNAT.CUSTOMERS: 491 row(s), includes \"Mama Njeri Duka\""
+    "20. simulator GET /wh/_control/state holds ERP_M52_6903dpo | Mama Njeri Duka",
+    "21. warehouse simulator table POVU_DW.ERP_M52_6903DPO.CUSTOMERS: 533 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/56d61982-3bd4-4a72-8cb2-93cb53443bcc/run"
+    "200 POST /api/v1/warehouse-exports/jobs/1d4d4123-dec0-4a72-bcad-77eaab509c4e/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1627,40 +1627,40 @@
     "after": "shots/DI-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-2|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
-   "ms": 7725,
+   "ms": 13019,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 y2abxr0 bigquery",
+    "3. fill \"Target name\" = M52 69am20g bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_y2abxr0",
+    "6. fill \"Dataset\" = erp_m52_69am20g",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
     "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
     "11. click \"Add\"",
     "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "13. select \"Job target\" = M52 y2abxr0 bigquery (BIGQUERY)",
+    "13. select \"Job target\" = M52 69am20g bigquery (BIGQUERY)",
     "14. click \"Add job\"",
-    "15. click \"Sync now @ M52 y2abxr0 bigquery\"",
+    "15. click \"Sync now @ M52 69am20g bigquery\"",
     "16. last response has \"status\":\"DONE\"",
     "17. last response has \"mode\":\"SIMULATED\"",
-    "18. simulator GET /wh/_control/state holds erp_m52_y2abxr0 | Mama Njeri Duka",
-    "19. warehouse simulator table povu-demo-erp.erp_m52_y2abxr0.customers: 491 row(s), includes \"Mama Njeri Duka\""
+    "18. simulator GET /wh/_control/state holds erp_m52_69am20g | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_69am20g.customers: 533 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/c20fa347-6ad6-4499-b86d-a8e88625e888/run"
+    "200 POST /api/v1/warehouse-exports/jobs/3b330bb1-9e29-4e7d-a7aa-51a2feb1c6e7/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1670,33 +1670,33 @@
     "after": "shots/DI-2/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-3|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
-   "ms": 6380,
+   "ms": 9403,
    "click_log": [
-    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-y2gbyt5",
+    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-69kq14p",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 y2gbyt5 parquet",
+    "3. fill \"Target name\" = M52 69kq14p parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-y2gbyt5",
+    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-69kq14p",
     "6. click \"Add\"",
-    "7. select \"Job target\" = M52 y2gbyt5 parquet (LOCAL_DIR)",
+    "7. select \"Job target\" = M52 69kq14p parquet (LOCAL_DIR)",
     "8. select \"Format\" = parquet",
     "9. click \"Add job\"",
-    "10. click \"Run now @ M52 y2gbyt5 parquet\"",
+    "10. click \"Run now @ M52 69kq14p parquet\"",
     "11. last response has \"status\":\"DONE\"",
-    "12. Parquet file customers\\20261214T072149-457624c1-part0000.parquet (26723 bytes) holds Mama Njeri Duka | updated_at"
+    "12. Parquet file customers\\20261214T111121-511aca62-part0000.parquet (28849 bytes) holds Mama Njeri Duka | updated_at"
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/9f1f94e9-6ab8-4eaa-91c8-67ee7824896d/run"
+    "200 POST /api/v1/warehouse-exports/jobs/a9550740-7f3e-4490-8504-4bb5fb5c2850/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1706,15 +1706,15 @@
     "after": "shots/DI-3/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-4|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
-   "ms": 7975,
+   "ms": 10404,
    "click_log": [
     "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -1743,15 +1743,15 @@
     "after": "shots/DI-4/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-5|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
-   "ms": 8505,
+   "ms": 10755,
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -1780,29 +1780,29 @@
     "after": "shots/DI-5/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@owner|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 11407,
+   "ms": 18810,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 025b6558-9025-4a2f-bbec-51e6bf1178d2",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 2fef2eb9-8ec6-41ac-b61c-3e6f1dd87c34",
-    "3. API GET /api/v1/esign/providers/envelopes row id=2fef2eb9-8ec6-41ac-b61c-3e6f1dd87c34: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q f6bc8921-c179-42cf-a0df-272791ca92e1",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id c1cdda4e-51c3-4106-9eea-6890b646a8ae",
+    "3. API GET /api/v1/esign/providers/envelopes row id=c1cdda4e-51c3-4106-9eea-6890b646a8ae: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-y8xurys\"",
+    "6. see text \"M52-Q-ES-6itm4ep\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-y8xurys\"",
-    "9. last response has 2fef2eb9-8ec6-41ac-b61c-3e6f1dd87c34",
-    "10. API GET /api/v1/esign/providers/envelopes row id=2fef2eb9-8ec6-41ac-b61c-3e6f1dd87c34: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-6itm4ep\"",
+    "9. last response has c1cdda4e-51c3-4106-9eea-6890b646a8ae",
+    "10. API GET /api/v1/esign/providers/envelopes row id=c1cdda4e-51c3-4106-9eea-6890b646a8ae: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/2fef2eb9-8ec6-41ac-b61c-3e6f1dd87c34/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/c1cdda4e-51c3-4106-9eea-6890b646a8ae/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1812,28 +1812,28 @@
     "after": "shots/VO-ER_owner/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@owner|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 10325,
+   "ms": 15828,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q da6103ea-0506-4f30-88da-a247190838a0",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id a940e782-55de-404b-be77-42440db58455",
-    "3. API GET /api/v1/esign/providers/envelopes row id=a940e782-55de-404b-be77-42440db58455: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q e2707f63-3fb6-4cb3-a932-3595d7c7844e",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 41fa3189-b224-44c3-80ad-934c3e111d44",
+    "3. API GET /api/v1/esign/providers/envelopes row id=41fa3189-b224-44c3-80ad-934c3e111d44: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-y96p4wo\" = M52 y96p4wo POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-y96p4wo\"",
-    "8. last response has a940e782-55de-404b-be77-42440db58455",
-    "9. API GET /api/v1/esign/providers/envelopes row id=a940e782-55de-404b-be77-42440db58455: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-6j863k2\" = M52 6j863k2 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-6j863k2\"",
+    "8. last response has 41fa3189-b224-44c3-80ad-934c3e111d44",
+    "9. API GET /api/v1/esign/providers/envelopes row id=41fa3189-b224-44c3-80ad-934c3e111d44: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/a940e782-55de-404b-be77-42440db58455/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/41fa3189-b224-44c3-80ad-934c3e111d44/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1843,23 +1843,23 @@
     "after": "shots/VO-EC_owner/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@owner|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2698,
+   "ms": 3961,
    "click_log": [
-    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 55e6b0fc-c377-4ddb-bbb7-596ed889d903",
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 11da81ed-6245-415b-bc23-9247c18077eb",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 y9gjfpd POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=55e6b0fc-c377-4ddb-bbb7-596ed889d903: status=APPROVED"
+    "3. click \"Approve @ M52 6jmi9or POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=11da81ed-6245-415b-bc23-9247c18077eb: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/55e6b0fc-c377-4ddb-bbb7-596ed889d903/approve"
+    "200 POST /api/v1/document-templates/11da81ed-6245-415b-bc23-9247c18077eb/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1869,42 +1869,42 @@
     "after": "shots/VO-DT_owner/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
-   "ms": 9116,
+   "ms": 12695,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 yddis9e snowflake",
+    "3. fill \"Target name\" = M52 6plrbu8 snowflake",
     "4. select \"Target kind\" = SNOWFLAKE",
     "5. fill \"Account identifier\" = POVU-DEMO",
     "6. fill \"Loader user\" = ERP_LOADER",
     "7. fill \"Role (least privilege)\" = ERP_LOADER",
     "8. fill \"Warehouse\" = LOAD_WH",
     "9. fill \"Database\" = POVU_DW",
-    "10. fill \"Schema\" = ERP_M52_yddis9e",
+    "10. fill \"Schema\" = ERP_M52_6plrbu8",
     "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
     "12. fill \"Credential\" = [private key redacted]\n",
     "13. click \"Add\"",
     "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "15. select \"Job target\" = M52 yddis9e snowflake (SNOWFLAKE)",
+    "15. select \"Job target\" = M52 6plrbu8 snowflake (SNOWFLAKE)",
     "16. click \"Add job\"",
-    "17. click \"Sync now @ M52 yddis9e snowflake\"",
+    "17. click \"Sync now @ M52 6plrbu8 snowflake\"",
     "18. last response has \"status\":\"DONE\"",
     "19. last response has \"mode\":\"SIMULATED\"",
-    "20. simulator GET /wh/_control/state holds ERP_M52_yddis9e | Mama Njeri Duka",
-    "21. warehouse simulator table POVU_DW.ERP_M52_YDDIS9E.CUSTOMERS: 499 row(s), includes \"Mama Njeri Duka\""
+    "20. simulator GET /wh/_control/state holds ERP_M52_6plrbu8 | Mama Njeri Duka",
+    "21. warehouse simulator table POVU_DW.ERP_M52_6PLRBU8.CUSTOMERS: 541 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/b729e90b-01a8-460c-bdfc-4cf89721336a/run"
+    "200 POST /api/v1/warehouse-exports/jobs/1902fe66-a4cb-48d1-9e02-36ffea60720d/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1914,40 +1914,40 @@
     "after": "shots/DI-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-2|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
-   "ms": 8351,
+   "ms": 11467,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 ydklpk7 bigquery",
+    "3. fill \"Target name\" = M52 6pvltll bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_ydklpk7",
+    "6. fill \"Dataset\" = erp_m52_6pvltll",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
     "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
     "11. click \"Add\"",
     "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "13. select \"Job target\" = M52 ydklpk7 bigquery (BIGQUERY)",
+    "13. select \"Job target\" = M52 6pvltll bigquery (BIGQUERY)",
     "14. click \"Add job\"",
-    "15. click \"Sync now @ M52 ydklpk7 bigquery\"",
+    "15. click \"Sync now @ M52 6pvltll bigquery\"",
     "16. last response has \"status\":\"DONE\"",
     "17. last response has \"mode\":\"SIMULATED\"",
-    "18. simulator GET /wh/_control/state holds erp_m52_ydklpk7 | Mama Njeri Duka",
-    "19. warehouse simulator table povu-demo-erp.erp_m52_ydklpk7.customers: 499 row(s), includes \"Mama Njeri Duka\""
+    "18. simulator GET /wh/_control/state holds erp_m52_6pvltll | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_6pvltll.customers: 541 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/c7941487-0db0-4d4f-b1a0-869ec195cc54/run"
+    "200 POST /api/v1/warehouse-exports/jobs/fac0b8e1-d805-4833-86b9-facd8a772334/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1957,33 +1957,33 @@
     "after": "shots/DI-2/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-3|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
-   "ms": 7405,
+   "ms": 11079,
    "click_log": [
-    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-ydr3gv1",
+    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-6q4ilpl",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 ydr3gv1 parquet",
+    "3. fill \"Target name\" = M52 6q4ilpl parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-ydr3gv1",
+    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-6q4ilpl",
     "6. click \"Add\"",
-    "7. select \"Job target\" = M52 ydr3gv1 parquet (LOCAL_DIR)",
+    "7. select \"Job target\" = M52 6q4ilpl parquet (LOCAL_DIR)",
     "8. select \"Format\" = parquet",
     "9. click \"Add job\"",
-    "10. click \"Run now @ M52 ydr3gv1 parquet\"",
+    "10. click \"Run now @ M52 6q4ilpl parquet\"",
     "11. last response has \"status\":\"DONE\"",
-    "12. Parquet file customers\\20261214T073036-06869470-part0000.parquet (27027 bytes) holds Mama Njeri Duka | updated_at"
+    "12. Parquet file customers\\20261214T112414-8ddf62f7-part0000.parquet (29192 bytes) holds Mama Njeri Duka | updated_at"
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/cbc11e24-fea1-4db6-a2da-d9ffe88d7747/run"
+    "200 POST /api/v1/warehouse-exports/jobs/639f5f39-aa33-4db2-8b00-3a5846ad21a0/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -1993,15 +1993,15 @@
     "after": "shots/DI-3/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-4|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
-   "ms": 9256,
+   "ms": 13671,
    "click_log": [
     "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2030,15 +2030,15 @@
     "after": "shots/DI-4/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-5|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
-   "ms": 6988,
+   "ms": 15217,
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2067,29 +2067,29 @@
     "after": "shots/DI-5/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@owner|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 11457,
+   "ms": 18381,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q fcb4df12-a7ce-4fba-a92f-9f5b104771a7",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 1f020317-0623-44ed-aeb1-eb1f0d57f21c",
-    "3. API GET /api/v1/esign/providers/envelopes row id=1f020317-0623-44ed-aeb1-eb1f0d57f21c: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 63f59d00-ab88-4e35-9c38-0c7a4659c019",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id ea6112a8-39ed-457d-9942-384d17fba9dc",
+    "3. API GET /api/v1/esign/providers/envelopes row id=ea6112a8-39ed-457d-9942-384d17fba9dc: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-ylo2s0l\"",
+    "6. see text \"M52-Q-ES-6zlzj2r\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-ylo2s0l\"",
-    "9. last response has 1f020317-0623-44ed-aeb1-eb1f0d57f21c",
-    "10. API GET /api/v1/esign/providers/envelopes row id=1f020317-0623-44ed-aeb1-eb1f0d57f21c: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-6zlzj2r\"",
+    "9. last response has ea6112a8-39ed-457d-9942-384d17fba9dc",
+    "10. API GET /api/v1/esign/providers/envelopes row id=ea6112a8-39ed-457d-9942-384d17fba9dc: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/1f020317-0623-44ed-aeb1-eb1f0d57f21c/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/ea6112a8-39ed-457d-9942-384d17fba9dc/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2099,28 +2099,28 @@
     "after": "shots/VO-ER_owner/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@owner|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 11391,
+   "ms": 17805,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q e40d618a-bfc2-4de4-adb5-fdd37a34c18a",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 9d291725-9eb2-45c5-a935-430ce38410f4",
-    "3. API GET /api/v1/esign/providers/envelopes row id=9d291725-9eb2-45c5-a935-430ce38410f4: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 039778d8-30d9-4356-b3f9-ff9c38683ec5",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 0d0ea779-da23-4bfd-af31-ab2d4afdae44",
+    "3. API GET /api/v1/esign/providers/envelopes row id=0d0ea779-da23-4bfd-af31-ab2d4afdae44: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-ylwy7ap\" = M52 ylwy7ap POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-ylwy7ap\"",
-    "8. last response has 9d291725-9eb2-45c5-a935-430ce38410f4",
-    "9. API GET /api/v1/esign/providers/envelopes row id=9d291725-9eb2-45c5-a935-430ce38410f4: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-7007xb3\" = M52 7007xb3 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-7007xb3\"",
+    "8. last response has 0d0ea779-da23-4bfd-af31-ab2d4afdae44",
+    "9. API GET /api/v1/esign/providers/envelopes row id=0d0ea779-da23-4bfd-af31-ab2d4afdae44: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/9d291725-9eb2-45c5-a935-430ce38410f4/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/0d0ea779-da23-4bfd-af31-ab2d4afdae44/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2130,23 +2130,23 @@
     "after": "shots/VO-EC_owner/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@owner|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 3240,
+   "ms": 5374,
    "click_log": [
-    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 69a419d8-0f69-47dd-96d0-7c02faeea822",
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id d6a93fc0-aebd-4753-957c-f7754c218bf2",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 ym7r86o POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=69a419d8-0f69-47dd-96d0-7c02faeea822: status=APPROVED"
+    "3. click \"Approve @ M52 70gmtb9 POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=d6a93fc0-aebd-4753-957c-f7754c218bf2: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/69a419d8-0f69-47dd-96d0-7c02faeea822/approve"
+    "200 POST /api/v1/document-templates/d6a93fc0-aebd-4753-957c-f7754c218bf2/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2156,42 +2156,42 @@
     "after": "shots/VO-DT_owner/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
-   "ms": 8749,
+   "ms": 12812,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 yqgibzz snowflake",
+    "3. fill \"Target name\" = M52 76p83gl snowflake",
     "4. select \"Target kind\" = SNOWFLAKE",
     "5. fill \"Account identifier\" = POVU-DEMO",
     "6. fill \"Loader user\" = ERP_LOADER",
     "7. fill \"Role (least privilege)\" = ERP_LOADER",
     "8. fill \"Warehouse\" = LOAD_WH",
     "9. fill \"Database\" = POVU_DW",
-    "10. fill \"Schema\" = ERP_M52_yqgibzz",
+    "10. fill \"Schema\" = ERP_M52_76p83gl",
     "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
     "12. fill \"Credential\" = [private key redacted]\n",
     "13. click \"Add\"",
     "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "15. select \"Job target\" = M52 yqgibzz snowflake (SNOWFLAKE)",
+    "15. select \"Job target\" = M52 76p83gl snowflake (SNOWFLAKE)",
     "16. click \"Add job\"",
-    "17. click \"Sync now @ M52 yqgibzz snowflake\"",
+    "17. click \"Sync now @ M52 76p83gl snowflake\"",
     "18. last response has \"status\":\"DONE\"",
     "19. last response has \"mode\":\"SIMULATED\"",
-    "20. simulator GET /wh/_control/state holds ERP_M52_yqgibzz | Mama Njeri Duka",
-    "21. warehouse simulator table POVU_DW.ERP_M52_YQGIBZZ.CUSTOMERS: 500 row(s), includes \"Mama Njeri Duka\""
+    "20. simulator GET /wh/_control/state holds ERP_M52_76p83gl | Mama Njeri Duka",
+    "21. warehouse simulator table POVU_DW.ERP_M52_76P83GL.CUSTOMERS: 542 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/4572c271-d638-4b4e-a8e3-3ad709f1d66a/run"
+    "200 POST /api/v1/warehouse-exports/jobs/e6069afb-fbfa-4bbe-8a1a-d1cc65e32da6/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2201,40 +2201,40 @@
     "after": "shots/DI-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-2|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
-   "ms": 8307,
+   "ms": 12217,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 yqnaipf bigquery",
+    "3. fill \"Target name\" = M52 76z5x7c bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_yqnaipf",
+    "6. fill \"Dataset\" = erp_m52_76z5x7c",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
     "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
     "11. click \"Add\"",
     "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "13. select \"Job target\" = M52 yqnaipf bigquery (BIGQUERY)",
+    "13. select \"Job target\" = M52 76z5x7c bigquery (BIGQUERY)",
     "14. click \"Add job\"",
-    "15. click \"Sync now @ M52 yqnaipf bigquery\"",
+    "15. click \"Sync now @ M52 76z5x7c bigquery\"",
     "16. last response has \"status\":\"DONE\"",
     "17. last response has \"mode\":\"SIMULATED\"",
-    "18. simulator GET /wh/_control/state holds erp_m52_yqnaipf | Mama Njeri Duka",
-    "19. warehouse simulator table povu-demo-erp.erp_m52_yqnaipf.customers: 500 row(s), includes \"Mama Njeri Duka\""
+    "18. simulator GET /wh/_control/state holds erp_m52_76z5x7c | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_76z5x7c.customers: 542 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/27d030b2-acbe-4c5a-a7dd-a5bd0475bd76/run"
+    "200 POST /api/v1/warehouse-exports/jobs/78666f7d-f9d0-4c9d-aacc-4fae203b3f81/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2244,33 +2244,33 @@
     "after": "shots/DI-2/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-3|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
-   "ms": 7726,
+   "ms": 11088,
    "click_log": [
-    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-yqtqerl",
+    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-778p6mr",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 yqtqerl parquet",
+    "3. fill \"Target name\" = M52 778p6mr parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-yqtqerl",
+    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-778p6mr",
     "6. click \"Add\"",
-    "7. select \"Job target\" = M52 yqtqerl parquet (LOCAL_DIR)",
+    "7. select \"Job target\" = M52 778p6mr parquet (LOCAL_DIR)",
     "8. select \"Format\" = parquet",
     "9. click \"Add job\"",
-    "10. click \"Run now @ M52 yqtqerl parquet\"",
+    "10. click \"Run now @ M52 778p6mr parquet\"",
     "11. last response has \"status\":\"DONE\"",
-    "12. Parquet file customers\\20261214T074047-b2db8c8e-part0000.parquet (27063 bytes) holds Mama Njeri Duka | updated_at"
+    "12. Parquet file customers\\20261214T113733-a7423ac2-part0000.parquet (29248 bytes) holds Mama Njeri Duka | updated_at"
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/8af93754-5920-4960-bf95-0b27ca79aed6/run"
+    "200 POST /api/v1/warehouse-exports/jobs/68892244-a553-4981-8548-d5e750a5df0e/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2280,15 +2280,15 @@
     "after": "shots/DI-3/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-4|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
-   "ms": 8844,
+   "ms": 12964,
    "click_log": [
     "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2317,15 +2317,15 @@
     "after": "shots/DI-4/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-5|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
-   "ms": 8303,
+   "ms": 10090,
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2354,29 +2354,29 @@
     "after": "shots/DI-5/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@owner|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 11200,
+   "ms": 22332,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 9ea1e95d-3dfc-499e-9f33-06f30284d648",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id d6408f45-857a-4fad-997e-a4880e03c4f5",
-    "3. API GET /api/v1/esign/providers/envelopes row id=d6408f45-857a-4fad-997e-a4880e03c4f5: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 2cf21ed9-6854-45bd-b48a-6c5759913d5a",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 881dd1ad-7838-43b0-882e-7c35f3e854d7",
+    "3. API GET /api/v1/esign/providers/envelopes row id=881dd1ad-7838-43b0-882e-7c35f3e854d7: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-yxcxxi0\"",
+    "6. see text \"M52-Q-ES-7enlsc9\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-yxcxxi0\"",
-    "9. last response has d6408f45-857a-4fad-997e-a4880e03c4f5",
-    "10. API GET /api/v1/esign/providers/envelopes row id=d6408f45-857a-4fad-997e-a4880e03c4f5: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-7enlsc9\"",
+    "9. last response has 881dd1ad-7838-43b0-882e-7c35f3e854d7",
+    "10. API GET /api/v1/esign/providers/envelopes row id=881dd1ad-7838-43b0-882e-7c35f3e854d7: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/d6408f45-857a-4fad-997e-a4880e03c4f5/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/881dd1ad-7838-43b0-882e-7c35f3e854d7/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2386,28 +2386,28 @@
     "after": "shots/VO-ER_owner/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@owner|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 10630,
+   "ms": 21282,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q c637fa75-c7c2-405d-8214-8717beb1261b",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 3d1f489a-5131-4573-8839-22826b70e5e7",
-    "3. API GET /api/v1/esign/providers/envelopes row id=3d1f489a-5131-4573-8839-22826b70e5e7: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 6924b48f-e980-4748-bc0e-60e88fffef14",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id a975484f-345a-4290-8078-73178e4a8331",
+    "3. API GET /api/v1/esign/providers/envelopes row id=a975484f-345a-4290-8078-73178e4a8331: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-yxlmir1\" = M52 yxlmir1 POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-yxlmir1\"",
-    "8. last response has 3d1f489a-5131-4573-8839-22826b70e5e7",
-    "9. API GET /api/v1/esign/providers/envelopes row id=3d1f489a-5131-4573-8839-22826b70e5e7: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-7f4w8o7\" = M52 7f4w8o7 POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-7f4w8o7\"",
+    "8. last response has a975484f-345a-4290-8078-73178e4a8331",
+    "9. API GET /api/v1/esign/providers/envelopes row id=a975484f-345a-4290-8078-73178e4a8331: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/3d1f489a-5131-4573-8839-22826b70e5e7/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/a975484f-345a-4290-8078-73178e4a8331/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2417,23 +2417,23 @@
     "after": "shots/VO-EC_owner/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@owner|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 3419,
+   "ms": 5415,
    "click_log": [
-    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 39183736-06ec-4ba2-9820-bbb71a07ef2f",
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 770e68f2-0eb9-418b-9adc-4945d8fd8630",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 yxvvr3u POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=39183736-06ec-4ba2-9820-bbb71a07ef2f: status=APPROVED"
+    "3. click \"Approve @ M52 7fnru18 POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=770e68f2-0eb9-418b-9adc-4945d8fd8630: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/39183736-06ec-4ba2-9820-bbb71a07ef2f/approve"
+    "200 POST /api/v1/document-templates/770e68f2-0eb9-418b-9adc-4945d8fd8630/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2443,42 +2443,42 @@
     "after": "shots/VO-DT_owner/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
-   "ms": 8377,
+   "ms": 22254,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 z1n1zuu snowflake",
+    "3. fill \"Target name\" = M52 7lxne0u snowflake",
     "4. select \"Target kind\" = SNOWFLAKE",
     "5. fill \"Account identifier\" = POVU-DEMO",
     "6. fill \"Loader user\" = ERP_LOADER",
     "7. fill \"Role (least privilege)\" = ERP_LOADER",
     "8. fill \"Warehouse\" = LOAD_WH",
     "9. fill \"Database\" = POVU_DW",
-    "10. fill \"Schema\" = ERP_M52_z1n1zuu",
+    "10. fill \"Schema\" = ERP_M52_7lxne0u",
     "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
     "12. fill \"Credential\" = [private key redacted]\n",
     "13. click \"Add\"",
     "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "15. select \"Job target\" = M52 z1n1zuu snowflake (SNOWFLAKE)",
+    "15. select \"Job target\" = M52 7lxne0u snowflake (SNOWFLAKE)",
     "16. click \"Add job\"",
-    "17. click \"Sync now @ M52 z1n1zuu snowflake\"",
+    "17. click \"Sync now @ M52 7lxne0u snowflake\"",
     "18. last response has \"status\":\"DONE\"",
     "19. last response has \"mode\":\"SIMULATED\"",
-    "20. simulator GET /wh/_control/state holds ERP_M52_z1n1zuu | Mama Njeri Duka",
-    "21. warehouse simulator table POVU_DW.ERP_M52_Z1N1ZUU.CUSTOMERS: 501 row(s), includes \"Mama Njeri Duka\""
+    "20. simulator GET /wh/_control/state holds ERP_M52_7lxne0u | Mama Njeri Duka",
+    "21. warehouse simulator table POVU_DW.ERP_M52_7LXNE0U.CUSTOMERS: 543 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/cb162b25-2887-4682-b5b4-38157c256dfb/run"
+    "200 POST /api/v1/warehouse-exports/jobs/ca976a3f-7c06-4fd3-80b2-871fc311d378/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2488,40 +2488,40 @@
     "after": "shots/DI-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-2|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
-   "ms": 6958,
+   "ms": 13371,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 z1tju6z bigquery",
+    "3. fill \"Target name\" = M52 7mexuux bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_z1tju6z",
+    "6. fill \"Dataset\" = erp_m52_7mexuux",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
     "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
     "11. click \"Add\"",
     "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "13. select \"Job target\" = M52 z1tju6z bigquery (BIGQUERY)",
+    "13. select \"Job target\" = M52 7mexuux bigquery (BIGQUERY)",
     "14. click \"Add job\"",
-    "15. click \"Sync now @ M52 z1tju6z bigquery\"",
+    "15. click \"Sync now @ M52 7mexuux bigquery\"",
     "16. last response has \"status\":\"DONE\"",
     "17. last response has \"mode\":\"SIMULATED\"",
-    "18. simulator GET /wh/_control/state holds erp_m52_z1tju6z | Mama Njeri Duka",
-    "19. warehouse simulator table povu-demo-erp.erp_m52_z1tju6z.customers: 501 row(s), includes \"Mama Njeri Duka\""
+    "18. simulator GET /wh/_control/state holds erp_m52_7mexuux | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_7mexuux.customers: 543 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/2e9dea8c-6d7a-49b1-b21a-5b22066098bd/run"
+    "200 POST /api/v1/warehouse-exports/jobs/d6a78073-ae8e-492a-8636-3cf882d90ef1/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2531,33 +2531,33 @@
     "after": "shots/DI-2/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-3|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
-   "ms": 5661,
+   "ms": 12644,
    "click_log": [
-    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-z1yy77q",
+    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-7mpbytw",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 z1yy77q parquet",
+    "3. fill \"Target name\" = M52 7mpbytw parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-z1yy77q",
+    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-7mpbytw",
     "6. click \"Add\"",
-    "7. select \"Job target\" = M52 z1yy77q parquet (LOCAL_DIR)",
+    "7. select \"Job target\" = M52 7mpbytw parquet (LOCAL_DIR)",
     "8. select \"Format\" = parquet",
     "9. click \"Add job\"",
-    "10. click \"Run now @ M52 z1yy77q parquet\"",
+    "10. click \"Run now @ M52 7mpbytw parquet\"",
     "11. last response has \"status\":\"DONE\"",
-    "12. Parquet file customers\\20261214T074925-88c2b02d-part0000.parquet (27109 bytes) holds Mama Njeri Duka | updated_at"
+    "12. Parquet file customers\\20261214T114936-9e2af846-part0000.parquet (29283 bytes) holds Mama Njeri Duka | updated_at"
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/26d4272f-0f82-47e1-b671-dd88a0de5889/run"
+    "200 POST /api/v1/warehouse-exports/jobs/a43026ac-199c-4853-b1ce-a6eff531d8de/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2567,15 +2567,15 @@
     "after": "shots/DI-3/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-4|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
-   "ms": 6862,
+   "ms": 12468,
    "click_log": [
     "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2604,15 +2604,15 @@
     "after": "shots/DI-4/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-5|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
-   "ms": 6857,
+   "ms": 11218,
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2641,29 +2641,29 @@
     "after": "shots/DI-5/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@owner|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 9759,
+   "ms": 17272,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q fc2da188-bc09-4837-a835-9a8cb7f9ca2c",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 932c0389-6001-4cec-8e81-5886b77067f9",
-    "3. API GET /api/v1/esign/providers/envelopes row id=932c0389-6001-4cec-8e81-5886b77067f9: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q e96b7238-2c7a-440f-8601-c84580418675",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 038e9274-c542-4937-b7c6-391b30edfac5",
+    "3. API GET /api/v1/esign/providers/envelopes row id=038e9274-c542-4937-b7c6-391b30edfac5: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-z7kx8ue\"",
+    "6. see text \"M52-Q-ES-7ti2071\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-z7kx8ue\"",
-    "9. last response has 932c0389-6001-4cec-8e81-5886b77067f9",
-    "10. API GET /api/v1/esign/providers/envelopes row id=932c0389-6001-4cec-8e81-5886b77067f9: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-7ti2071\"",
+    "9. last response has 038e9274-c542-4937-b7c6-391b30edfac5",
+    "10. API GET /api/v1/esign/providers/envelopes row id=038e9274-c542-4937-b7c6-391b30edfac5: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/932c0389-6001-4cec-8e81-5886b77067f9/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/038e9274-c542-4937-b7c6-391b30edfac5/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2673,28 +2673,28 @@
     "after": "shots/VO-ER_owner/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@owner|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 9344,
+   "ms": 14891,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 8ce0a665-5cfb-4aab-8401-38a5242e4e75",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f1b3b09b-35da-4d4e-b861-4616a9e2885d",
-    "3. API GET /api/v1/esign/providers/envelopes row id=f1b3b09b-35da-4d4e-b861-4616a9e2885d: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q db480450-501e-496a-9770-c802997ca881",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 5c2b95c5-8404-4132-bf17-412c8f0fed81",
+    "3. API GET /api/v1/esign/providers/envelopes row id=5c2b95c5-8404-4132-bf17-412c8f0fed81: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-z7shfzr\" = M52 z7shfzr POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-z7shfzr\"",
-    "8. last response has f1b3b09b-35da-4d4e-b861-4616a9e2885d",
-    "9. API GET /api/v1/esign/providers/envelopes row id=f1b3b09b-35da-4d4e-b861-4616a9e2885d: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-7tvfgwh\" = M52 7tvfgwh POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-7tvfgwh\"",
+    "8. last response has 5c2b95c5-8404-4132-bf17-412c8f0fed81",
+    "9. API GET /api/v1/esign/providers/envelopes row id=5c2b95c5-8404-4132-bf17-412c8f0fed81: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/f1b3b09b-35da-4d4e-b861-4616a9e2885d/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/5c2b95c5-8404-4132-bf17-412c8f0fed81/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2704,23 +2704,23 @@
     "after": "shots/VO-EC_owner/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@owner|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 3238,
+   "ms": 3382,
    "click_log": [
-    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 6ca9234b-c084-4ca2-a984-616cdfb1233e",
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id f84b7af3-a27b-44a2-83c3-dd042321066b",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 z81hn4r POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=6ca9234b-c084-4ca2-a984-616cdfb1233e: status=APPROVED"
+    "3. click \"Approve @ M52 7u95ofd POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=f84b7af3-a27b-44a2-83c3-dd042321066b: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/6ca9234b-c084-4ca2-a984-616cdfb1233e/approve"
+    "200 POST /api/v1/document-templates/f84b7af3-a27b-44a2-83c3-dd042321066b/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2730,42 +2730,42 @@
     "after": "shots/VO-DT_owner/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Snowflake writer through SQL API v2: target, credential, sync, rows in the warehouse",
-   "ms": 8201,
+   "ms": 10856,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept acct, usr, key",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 zbbcl7p snowflake",
+    "3. fill \"Target name\" = M52 7ywlkkj snowflake",
     "4. select \"Target kind\" = SNOWFLAKE",
     "5. fill \"Account identifier\" = POVU-DEMO",
     "6. fill \"Loader user\" = ERP_LOADER",
     "7. fill \"Role (least privilege)\" = ERP_LOADER",
     "8. fill \"Warehouse\" = LOAD_WH",
     "9. fill \"Database\" = POVU_DW",
-    "10. fill \"Schema\" = ERP_M52_zbbcl7p",
+    "10. fill \"Schema\" = ERP_M52_7ywlkkj",
     "11. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/snowflake",
     "12. fill \"Credential\" = [private key redacted]\n",
     "13. click \"Add\"",
     "14. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "15. select \"Job target\" = M52 zbbcl7p snowflake (SNOWFLAKE)",
+    "15. select \"Job target\" = M52 7ywlkkj snowflake (SNOWFLAKE)",
     "16. click \"Add job\"",
-    "17. click \"Sync now @ M52 zbbcl7p snowflake\"",
+    "17. click \"Sync now @ M52 7ywlkkj snowflake\"",
     "18. last response has \"status\":\"DONE\"",
     "19. last response has \"mode\":\"SIMULATED\"",
-    "20. simulator GET /wh/_control/state holds ERP_M52_zbbcl7p | Mama Njeri Duka",
-    "21. warehouse simulator table POVU_DW.ERP_M52_ZBBCL7P.CUSTOMERS: 502 row(s), includes \"Mama Njeri Duka\""
+    "20. simulator GET /wh/_control/state holds ERP_M52_7ywlkkj | Mama Njeri Duka",
+    "21. warehouse simulator table POVU_DW.ERP_M52_7YWLKKJ.CUSTOMERS: 544 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/81fedfba-61ed-4eed-981e-9e33c3f42183/run"
+    "200 POST /api/v1/warehouse-exports/jobs/8293fff8-d7a4-4f18-8f09-0f841f588e9c/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2775,40 +2775,40 @@
     "after": "shots/DI-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-2|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "BigQuery writer: target, service-account credential, load job, rows in the dataset",
-   "ms": 7376,
+   "ms": 11937,
    "click_log": [
     "1. simulator GET /wh/_control/demo-credentials: kept key, proj",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 zbhpina bigquery",
+    "3. fill \"Target name\" = M52 7z519el bigquery",
     "4. select \"Target kind\" = BIGQUERY",
     "5. fill \"Project id\" = povu-demo-erp",
-    "6. fill \"Dataset\" = erp_m52_zbhpina",
+    "6. fill \"Dataset\" = erp_m52_7z519el",
     "7. fill \"Location\" = US",
     "8. fill \"API URL override (optional)\" = http://127.0.0.1:8765/wh/bq",
     "9. fill \"Token URL override (optional)\" = http://127.0.0.1:8765/wh/oauth2/token",
     "10. fill \"Credential\" = {\"type\":\"service_account\",\"project_id\":\"povu-demo-erp\",\"private_key_id\":\"sim-key-1\",\"private_key\":\"[private key redacted]\\n\",\"client_email\":\"erp-loader@povu-demo-erp.iam.povu-demo.test\",\"token_uri\":\"http://127.0.0.1/oauth2/token\"}",
     "11. click \"Add\"",
     "12. API GET /api/v1/warehouse-exports -> 200 contains \"\"configured\":true\"",
-    "13. select \"Job target\" = M52 zbhpina bigquery (BIGQUERY)",
+    "13. select \"Job target\" = M52 7z519el bigquery (BIGQUERY)",
     "14. click \"Add job\"",
-    "15. click \"Sync now @ M52 zbhpina bigquery\"",
+    "15. click \"Sync now @ M52 7z519el bigquery\"",
     "16. last response has \"status\":\"DONE\"",
     "17. last response has \"mode\":\"SIMULATED\"",
-    "18. simulator GET /wh/_control/state holds erp_m52_zbhpina | Mama Njeri Duka",
-    "19. warehouse simulator table povu-demo-erp.erp_m52_zbhpina.customers: 502 row(s), includes \"Mama Njeri Duka\""
+    "18. simulator GET /wh/_control/state holds erp_m52_7z519el | Mama Njeri Duka",
+    "19. warehouse simulator table povu-demo-erp.erp_m52_7z519el.customers: 544 row(s), includes \"Mama Njeri Duka\""
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/b08aac04-84f2-4b70-ac59-82bf7b207e5e/run"
+    "200 POST /api/v1/warehouse-exports/jobs/fb9cdda2-d9be-422c-9392-7719234a4562/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2818,33 +2818,33 @@
     "after": "shots/DI-2/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-3|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Parquet export to a folder: target, job, run, the Parquet file read back",
-   "ms": 5563,
+   "ms": 8605,
    "click_log": [
-    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-zbnfjiv",
+    "1. folder <home>\\AppData\\Local\\Temp\\m52-dw-7zeb4yc",
     "2. open /dashboard/security/warehouse-exports",
-    "3. fill \"Target name\" = M52 zbnfjiv parquet",
+    "3. fill \"Target name\" = M52 7zeb4yc parquet",
     "4. select \"Target kind\" = LOCAL_DIR",
-    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-zbnfjiv",
+    "5. fill \"Folder\" = <home>\\AppData\\Local\\Temp\\m52-dw-7zeb4yc",
     "6. click \"Add\"",
-    "7. select \"Job target\" = M52 zbnfjiv parquet (LOCAL_DIR)",
+    "7. select \"Job target\" = M52 7zeb4yc parquet (LOCAL_DIR)",
     "8. select \"Format\" = parquet",
     "9. click \"Add job\"",
-    "10. click \"Run now @ M52 zbnfjiv parquet\"",
+    "10. click \"Run now @ M52 7zeb4yc parquet\"",
     "11. last response has \"status\":\"DONE\"",
-    "12. Parquet file customers\\20261214T075657-7c59bfb6-part0000.parquet (27162 bytes) holds Mama Njeri Duka | updated_at"
+    "12. Parquet file customers\\20261214T115924-75956c20-part0000.parquet (29319 bytes) holds Mama Njeri Duka | updated_at"
    ],
    "xhr": [
     "201 POST /api/v1/warehouse-exports/targets",
     "201 POST /api/v1/warehouse-exports/jobs",
-    "200 POST /api/v1/warehouse-exports/jobs/20b7bfe5-6dae-48b2-ad1b-f53b54a3b3aa/run"
+    "200 POST /api/v1/warehouse-exports/jobs/dfcfc06c-e295-4a9a-9830-9ee8a796709d/run"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2854,15 +2854,15 @@
     "after": "shots/DI-3/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-4|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull pages past the 25 000-row call limit and stores every row",
-   "ms": 6977,
+   "ms": 10876,
    "click_log": [
     "1. disconnected 0 of 0 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2891,15 +2891,15 @@
     "after": "shots/DI-4/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "DI-5|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Search Console pull larger than the 50 000-row cap: stops at the cap and the screen says the rows are truncated",
-   "ms": 6819,
+   "ms": 11279,
    "click_log": [
     "1. disconnected 1 of 1 active \"searchconsole\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /seo/_control gsc_bulk_by_start",
@@ -2928,29 +2928,29 @@
     "after": "shots/DI-5/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-ER@owner|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is reconciled from its card; the status read back from the (simulated) provider is COMPLETED",
-   "ms": 9927,
+   "ms": 19121,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q d864e660-e246-43c6-b4f5-36dd1abc55e4",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 41cf5f02-2333-43ef-b010-b28404b030bb",
-    "3. API GET /api/v1/esign/providers/envelopes row id=41cf5f02-2333-43ef-b010-b28404b030bb: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 4a82a4ef-34a7-4aa6-af0d-a40f499b7482",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id c8f98d36-41fe-4d62-a380-e6b4fe7bfb20",
+    "3. API GET /api/v1/esign/providers/envelopes row id=c8f98d36-41fe-4d62-a380-e6b4fe7bfb20: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. see text \"M52-Q-ES-zh8effk\"",
+    "6. see text \"M52-Q-ES-86nkt3y\"",
     "7. fixture m52_fixture_esign.py -> tk 00000000-0000-4000-8000-000000000000",
-    "8. click \"Refresh / reconcile @ M52-Q-ES-zh8effk\"",
-    "9. last response has 41cf5f02-2333-43ef-b010-b28404b030bb",
-    "10. API GET /api/v1/esign/providers/envelopes row id=41cf5f02-2333-43ef-b010-b28404b030bb: status=COMPLETED"
+    "8. click \"Refresh / reconcile @ M52-Q-ES-86nkt3y\"",
+    "9. last response has c8f98d36-41fe-4d62-a380-e6b4fe7bfb20",
+    "10. API GET /api/v1/esign/providers/envelopes row id=c8f98d36-41fe-4d62-a380-e6b4fe7bfb20: status=COMPLETED"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/41cf5f02-2333-43ef-b010-b28404b030bb/reconcile"
+    "200 POST /api/v1/esign/providers/envelopes/c8f98d36-41fe-4d62-a380-e6b4fe7bfb20/reconcile"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2960,28 +2960,28 @@
     "after": "shots/VO-ER_owner/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-EC@owner|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "E-signature: the open request is cancelled from its card with a reason; the envelope is VOIDED at the (simulated) provider",
-   "ms": 9226,
+   "ms": 18335,
    "click_log": [
-    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q baaba4ee-2063-4793-b70d-e355ce4a7739",
-    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id f0939025-a847-42eb-946c-7aafb903a6d6",
-    "3. API GET /api/v1/esign/providers/envelopes row id=f0939025-a847-42eb-946c-7aafb903a6d6: status=SENT",
+    "setup (m52_owner): 1. fixture m52_fixture_esign.py -> q 09c55b57-9a93-4181-9fe1-601b46cb35d9",
+    "setup (m52_owner): 2. API POST /api/v1/esign/providers/send -> id 97c482ed-6458-4fb3-87a9-e684ddc24378",
+    "3. API GET /api/v1/esign/providers/envelopes row id=97c482ed-6458-4fb3-87a9-e684ddc24378: status=SENT",
     "4. open /dashboard/documents?tab=esign",
     "5. click \"DocuSign / Adobe Sign\"",
-    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-zhg3a0v\" = M52 zhg3a0v POVU quote withdrawn",
-    "7. click \"Cancel request @ M52-Q-ES-zhg3a0v\"",
-    "8. last response has f0939025-a847-42eb-946c-7aafb903a6d6",
-    "9. API GET /api/v1/esign/providers/envelopes row id=f0939025-a847-42eb-946c-7aafb903a6d6: status=VOIDED, provider_status=voided"
+    "6. fill \"Cancel reason\" in the row \"M52-Q-ES-872e10n\" = M52 872e10n POVU quote withdrawn",
+    "7. click \"Cancel request @ M52-Q-ES-872e10n\"",
+    "8. last response has 97c482ed-6458-4fb3-87a9-e684ddc24378",
+    "9. API GET /api/v1/esign/providers/envelopes row id=97c482ed-6458-4fb3-87a9-e684ddc24378: status=VOIDED, provider_status=voided"
    ],
    "xhr": [
-    "200 POST /api/v1/esign/providers/envelopes/f0939025-a847-42eb-946c-7aafb903a6d6/cancel"
+    "200 POST /api/v1/esign/providers/envelopes/97c482ed-6458-4fb3-87a9-e684ddc24378/cancel"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -2991,23 +2991,23 @@
     "after": "shots/VO-EC_owner/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "VO-DT@owner|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Document template drafted by someone else approved on the templates page",
-   "ms": 2382,
+   "ms": 3969,
    "click_log": [
-    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 3719f25c-8f7e-4a4a-977c-7ec597553362",
+    "setup (m52_admin): 1. API POST /api/v1/document-templates -> id 23f62584-88e6-42e9-ac3d-f2e9ba531d54",
     "2. open /dashboard/documents/templates",
-    "3. click \"Approve @ M52 zhozyow POVU invoice layout\"",
-    "4. API GET /api/v1/document-templates row id=3719f25c-8f7e-4a4a-977c-7ec597553362: status=APPROVED"
+    "3. click \"Approve @ M52 87jjqrd POVU invoice layout\"",
+    "4. API GET /api/v1/document-templates row id=23f62584-88e6-42e9-ac3d-f2e9ba531d54: status=APPROVED"
    ],
    "xhr": [
-    "200 POST /api/v1/document-templates/3719f25c-8f7e-4a4a-977c-7ec597553362/approve"
+    "200 POST /api/v1/document-templates/23f62584-88e6-42e9-ac3d-f2e9ba531d54/approve"
    ],
    "whitelisted_4xx": [],
    "tolerated": [],
@@ -3017,8 +3017,8 @@
     "after": "shots/VO-DT_owner/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }

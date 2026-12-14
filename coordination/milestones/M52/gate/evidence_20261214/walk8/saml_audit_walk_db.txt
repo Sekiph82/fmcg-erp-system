@@ -1,0 +1,24 @@
+2026-12-14 08:10:36.682022+00|LOGIN_SUCCESS|
+2026-12-14 08:19:17.643727+00|LOGIN_SUCCESS|
+2026-12-14 08:28:40.054994+00|LOGIN_SUCCESS|
+2026-12-14 08:37:05.536258+00|LOGIN_SUCCESS|
+2026-12-14 08:45:18.523458+00|LOGIN_SUCCESS|
+2026-12-14 08:52:20.79976+00|LOGIN_SUCCESS|
+2026-12-14 12:17:13.202324+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 12:29:20.615421+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 12:44:49.748307+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 12:55:38.712024+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 13:06:32.672739+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 13:15:04.417173+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 16:14:15.057215+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 16:15:49.127901+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 16:17:24.078093+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 16:18:58.31486+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 16:20:32.623816+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 16:22:07.015977+00|LOGIN_FAILED|saml_rejected:invalid_response:Signature validation failed. SAML Response rejected
+2026-12-14 16:25:11.599211+00|LOGIN_SUCCESS|
+2026-12-14 16:25:43.74714+00|LOGIN_SUCCESS|
+2026-12-14 16:26:10.47273+00|LOGIN_SUCCESS|
+2026-12-14 16:26:42.041035+00|LOGIN_SUCCESS|
+2026-12-14 16:27:11.53065+00|LOGIN_SUCCESS|
+2026-12-14 16:27:44.538163+00|LOGIN_SUCCESS|

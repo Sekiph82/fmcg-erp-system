@@ -1,29 +1,29 @@
 {
  "category": "4.2 Sales / communication",
- "updated": "2026-12-14T09:33:45.272Z",
+ "updated": "2026-12-14T16:36:20.695Z",
  "cells": {
   "SM-1@cmo|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 11739,
+   "ms": 8656,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52xl5lhhi",
-    "5. fill \"Label\" = M52 xl5lhhi quota",
-    "6. fill \"From\" = 2502-01-01",
-    "7. fill \"To\" = 2502-12-31",
+    "4. fill \"Scope id\" = M525svo9zk",
+    "5. fill \"Label\" = M52 5svo9zk quota",
+    "6. fill \"From\" = 2992-01-01",
+    "7. fill \"To\" = 2992-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"21edb442-e1ae-49ed-b004-209c8acf07be\"",
-    "13. see text \"M52 xl5lhhi quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"4ba27605-09e1-4ef6-8e01-2050210419fb\"",
+    "13. see text \"M52 5svo9zk quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 xl5lhhi quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 5svo9zk quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -33,39 +33,39 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "21edb442-e1ae-49ed-b004-209c8acf07be",
-    "bytes": 66463
+    "contains": "4ba27605-09e1-4ef6-8e01-2050210419fb",
+    "bytes": 73987
    },
    "shots": {
     "before": "shots/SM-1_cmo/desktop-en-before.jpg",
     "after": "shots/SM-1_cmo/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1@cmo|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 27649,
+   "ms": 16817,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52xt3bem3",
-    "5. fill \"Label\" = M52 xt3bem3 quota",
-    "6. fill \"From\" = 8995-01-01",
-    "7. fill \"To\" = 8995-12-31",
+    "4. fill \"Scope id\" = M525z0l0bm",
+    "5. fill \"Label\" = M52 5z0l0bm quota",
+    "6. fill \"From\" = 6334-01-01",
+    "7. fill \"To\" = 6334-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"ee755cff-eee9-4607-989e-5b7e96022121\"",
-    "13. see text \"M52 xt3bem3 quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"52ccc20b-1f06-4370-9dc8-86ddd46b51c7\"",
+    "13. see text \"M52 5z0l0bm quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 xt3bem3 quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 5z0l0bm quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -75,39 +75,39 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "ee755cff-eee9-4607-989e-5b7e96022121",
-    "bytes": 67090
+    "contains": "52ccc20b-1f06-4370-9dc8-86ddd46b51c7",
+    "bytes": 74614
    },
    "shots": {
     "before": "shots/SM-1_cmo/desktop-sw-before.jpg",
     "after": "shots/SM-1_cmo/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1@cmo|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 9800,
+   "ms": 8986,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52xyktdxc",
-    "5. fill \"Label\" = M52 xyktdxc quota",
-    "6. fill \"From\" = 3364-01-01",
-    "7. fill \"To\" = 3364-12-31",
+    "4. fill \"Scope id\" = M52662bc9w",
+    "5. fill \"Label\" = M52 662bc9w quota",
+    "6. fill \"From\" = 4328-01-01",
+    "7. fill \"To\" = 4328-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"af5473d4-3bd3-4c55-9287-c812fc995994\"",
-    "13. see text \"M52 xyktdxc quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"5d8820a4-cea3-4057-a1fc-5ce7d64d5367\"",
+    "13. see text \"M52 662bc9w quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 xyktdxc quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 662bc9w quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -117,39 +117,39 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "af5473d4-3bd3-4c55-9287-c812fc995994",
-    "bytes": 67717
+    "contains": "5d8820a4-cea3-4057-a1fc-5ce7d64d5367",
+    "bytes": 75241
    },
    "shots": {
     "before": "shots/SM-1_cmo/desktop-tr-before.jpg",
     "after": "shots/SM-1_cmo/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1@cmo|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 6459,
+   "ms": 11431,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52y309ohc",
-    "5. fill \"Label\" = M52 y309ohc quota",
-    "6. fill \"From\" = 4584-01-01",
-    "7. fill \"To\" = 4584-12-31",
+    "4. fill \"Scope id\" = M526cqn5ek",
+    "5. fill \"Label\" = M52 6cqn5ek quota",
+    "6. fill \"From\" = 4736-01-01",
+    "7. fill \"To\" = 4736-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"1e8ded34-b448-41db-9010-08b39c549217\"",
-    "13. see text \"M52 y309ohc quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"f3bb8039-5603-404d-89f5-4eb4a97b4c78\"",
+    "13. see text \"M52 6cqn5ek quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 y309ohc quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 6cqn5ek quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -159,39 +159,39 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "1e8ded34-b448-41db-9010-08b39c549217",
-    "bytes": 68971
+    "contains": "f3bb8039-5603-404d-89f5-4eb4a97b4c78",
+    "bytes": 76495
    },
    "shots": {
     "before": "shots/SM-1_cmo/mobile-en-before.jpg",
     "after": "shots/SM-1_cmo/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1@cmo|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 6027,
+   "ms": 9096,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52y6yq7ld",
-    "5. fill \"Label\" = M52 y6yq7ld quota",
-    "6. fill \"From\" = 6121-01-01",
-    "7. fill \"To\" = 6121-12-31",
+    "4. fill \"Scope id\" = M526jj167i",
+    "5. fill \"Label\" = M52 6jj167i quota",
+    "6. fill \"From\" = 9166-01-01",
+    "7. fill \"To\" = 9166-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"50b05491-8a72-46d4-b9c4-5a56db2948e6\"",
-    "13. see text \"M52 y6yq7ld quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"59b2c0d0-024d-423d-95f0-345a0e450ece\"",
+    "13. see text \"M52 6jj167i quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 y6yq7ld quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 6jj167i quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -201,39 +201,39 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "50b05491-8a72-46d4-b9c4-5a56db2948e6",
-    "bytes": 69598
+    "contains": "59b2c0d0-024d-423d-95f0-345a0e450ece",
+    "bytes": 77122
    },
    "shots": {
     "before": "shots/SM-1_cmo/mobile-sw-before.jpg",
     "after": "shots/SM-1_cmo/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1@cmo|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "cmo",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 8087,
+   "ms": 10795,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52ybot9s9",
-    "5. fill \"Label\" = M52 ybot9s9 quota",
-    "6. fill \"From\" = 3849-01-01",
-    "7. fill \"To\" = 3849-12-31",
+    "4. fill \"Scope id\" = M526pxzh6l",
+    "5. fill \"Label\" = M52 6pxzh6l quota",
+    "6. fill \"From\" = 7673-01-01",
+    "7. fill \"To\" = 7673-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"1a4a66c6-032f-47e9-9fd2-59da75a6cefc\"",
-    "13. see text \"M52 ybot9s9 quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"05b57b43-c405-4ce8-b61e-e0b146c85363\"",
+    "13. see text \"M52 6pxzh6l quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 ybot9s9 quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 6pxzh6l quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -243,23 +243,23 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "1a4a66c6-032f-47e9-9fd2-59da75a6cefc",
-    "bytes": 70852
+    "contains": "05b57b43-c405-4ce8-b61e-e0b146c85363",
+    "bytes": 78376
    },
    "shots": {
     "before": "shots/SM-1_cmo/mobile-tr-before.jpg",
     "after": "shots/SM-1_cmo/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 11463,
+   "ms": 9643,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -267,18 +267,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-xia6b7q@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-5pb61z4@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 xia6b7q inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 xia6b7q inbound\"",
+    "11. see text \"M52 5pb61z4 inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 5pb61z4 inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-xia6b7q@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 xia6b7q outbound",
-    "16. fill \"Message\" = POVU price list xia6b7q",
+    "14. fill \"To\" = buyer-5pb61z4@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 5pb61z4 outbound",
+    "16. fill \"Message\" = POVU price list 5pb61z4",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 xia6b7q outbound\""
+    "18. simulator google received the message \"M52 5pb61z4 outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/f52c565f-1233-41ea-a455-73e0d289884d",
@@ -292,22 +292,22 @@
     "after": "shots/COM-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 6519,
+   "ms": 4050,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 xij37z3 meeting",
-    "4. fill \"Date & Time *\" = 9063-10-15T16:03",
+    "3. fill \"Title *\" = M52 5pio2tt meeting",
+    "4. fill \"Date & Time *\" = 3477-09-15T15:17",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"xij37z3\""
+    "6. backend readback GET /api/v1/meetings contains \"5pio2tt\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -316,32 +316,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "xij37z3",
-    "bytes": 67859
+    "contains": "5pio2tt",
+    "bytes": 67849
    },
    "shots": {
     "before": "shots/COM-2/desktop-en-before.jpg",
     "after": "shots/COM-2/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 5999,
+   "ms": 3346,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 xio74gx call summary",
+    "4. fill \"Notes\" = M52 5pluaq8 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"xio74gx\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"5pluaq8\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -350,35 +350,35 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "xio74gx",
-    "bytes": 133469
+    "contains": "5pluaq8",
+    "bytes": 133493
    },
    "shots": {
     "before": "shots/COM-3/desktop-en-before.jpg",
     "after": "shots/COM-3/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PH-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
-   "ms": 15550,
+   "ms": 5523,
    "click_log": [
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777",
     "3. click \"Save\"",
     "4. click \"Log Call\"",
-    "5. fill \"Phone Number\" = +25470068071",
-    "6. fill \"Notes\" = M52 xisvpfr call target",
+    "5. fill \"Phone Number\" = +25470056031",
+    "6. fill \"Notes\" = M52 5poh2jb call target",
     "7. click \"Log Call\"",
-    "8. click \"+25470068071\"",
+    "8. click \"+25470056031\"",
     "9. last response has \"provider\":\"twilio\"",
     "10. last response has \"dial\":null",
-    "11. API GET /api/v1/calls/logs?limit=100 row id=8d1faf16-1fb8-43a5-a90c-a124e322933f: phone_number=+25470068071, provider=twilio, direction=OUTBOUND, status=QUEUED",
+    "11. API GET /api/v1/calls/logs?limit=100 row id=0310caa3-25b7-47e7-a9b4-73ac86999af3: phone_number=+25470056031, provider=twilio, direction=OUTBOUND, status=QUEUED",
     "12. no text \"Could not start the call\""
    ],
    "xhr": [
@@ -394,31 +394,31 @@
     "after": "shots/PH-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 17220,
+   "ms": 8758,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52xj4yhg6",
-    "5. fill \"Label\" = M52 xj4yhg6 quota",
-    "6. fill \"From\" = 4614-01-01",
-    "7. fill \"To\" = 4614-12-31",
+    "4. fill \"Scope id\" = M525psrw9v",
+    "5. fill \"Label\" = M52 5psrw9v quota",
+    "6. fill \"From\" = 8567-01-01",
+    "7. fill \"To\" = 8567-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"53c605f2-2c54-4ca1-ae87-3b2cc93cc3d1\"",
-    "13. see text \"M52 xj4yhg6 quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"3b9d3a13-b17c-4586-b938-bef40edd5bee\"",
+    "13. see text \"M52 5psrw9v quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 xj4yhg6 quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 5psrw9v quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -428,29 +428,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "53c605f2-2c54-4ca1-ae87-3b2cc93cc3d1",
-    "bytes": 65836
+    "contains": "3b9d3a13-b17c-4586-b938-bef40edd5bee",
+    "bytes": 73360
    },
    "shots": {
     "before": "shots/SM-1/desktop-en-before.jpg",
     "after": "shots/SM-1/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 5102,
+   "ms": 3131,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 xjibfj3 forecast",
+    "2. fill \"Snapshot label\" = M52 5pzkn1c forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/4590d195-8904-4bba-9764-de8bd919e4d7 contains \"M52 xjibfj3 forecast\"",
-    "5. see text \"M52 xjibfj3 forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/0eba5139-2bb7-47f3-9385-7520fa08bd5c contains \"M52 5pzkn1c forecast\"",
+    "5. see text \"M52 5pzkn1c forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -458,8 +458,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/4590d195-8904-4bba-9764-de8bd919e4d7",
-    "contains": "M52 xjibfj3 forecast",
+    "url": "/api/v1/crm/forecast/snapshots/0eba5139-2bb7-47f3-9385-7520fa08bd5c",
+    "contains": "M52 5pzkn1c forecast",
     "bytes": 286
    },
    "shots": {
@@ -467,15 +467,15 @@
     "after": "shots/SM-2/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 8680,
+   "ms": 11931,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -483,18 +483,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-xzwvw6u@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-65smqwm@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 xzwvw6u inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 xzwvw6u inbound\"",
+    "11. see text \"M52 65smqwm inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 65smqwm inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-xzwvw6u@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 xzwvw6u outbound",
-    "16. fill \"Message\" = POVU price list xzwvw6u",
+    "14. fill \"To\" = buyer-65smqwm@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 65smqwm outbound",
+    "16. fill \"Message\" = POVU price list 65smqwm",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 xzwvw6u outbound\""
+    "18. simulator google received the message \"M52 65smqwm outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/f52c565f-1233-41ea-a455-73e0d289884d",
@@ -508,22 +508,22 @@
     "after": "shots/COM-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 4145,
+   "ms": 3832,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 y03m7n5 meeting",
-    "4. fill \"Date & Time *\" = 4609-08-15T18:29",
+    "3. fill \"Title *\" = M52 661vr9g meeting",
+    "4. fill \"Date & Time *\" = 4056-05-15T10:16",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"y03m7n5\""
+    "6. backend readback GET /api/v1/meetings contains \"661vr9g\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -532,32 +532,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "y03m7n5",
-    "bytes": 67851
+    "contains": "661vr9g",
+    "bytes": 67841
    },
    "shots": {
     "before": "shots/COM-2/desktop-sw-before.jpg",
     "after": "shots/COM-2/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 3778,
+   "ms": 3232,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 y06uu5b call summary",
+    "4. fill \"Notes\" = M52 664vf0i call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"y06uu5b\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"664vf0i\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -566,7 +566,7 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "y06uu5b",
+    "contains": "664vf0i",
     "bytes": 133493
    },
    "shots": {
@@ -574,27 +574,27 @@
     "after": "shots/COM-3/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PH-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
-   "ms": 4203,
+   "ms": 4852,
    "click_log": [
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777",
     "3. click \"Save\"",
     "4. click \"Log Call\"",
-    "5. fill \"Phone Number\" = +25470051971",
-    "6. fill \"Notes\" = M52 y09te79 call target",
+    "5. fill \"Phone Number\" = +25470027711",
+    "6. fill \"Notes\" = M52 667eilj call target",
     "7. click \"Log Call\"",
-    "8. click \"+25470051971\"",
+    "8. click \"+25470027711\"",
     "9. last response has \"provider\":\"twilio\"",
     "10. last response has \"dial\":null",
-    "11. API GET /api/v1/calls/logs?limit=100 row id=b4f60242-31c0-4c8e-82c3-b171ddaf884e: phone_number=+25470051971, provider=twilio, direction=OUTBOUND, status=QUEUED",
+    "11. API GET /api/v1/calls/logs?limit=100 row id=19f72110-25bc-46ff-98af-c4ce99ec8644: phone_number=+25470027711, provider=twilio, direction=OUTBOUND, status=QUEUED",
     "12. no text \"Could not start the call\""
    ],
    "xhr": [
@@ -610,31 +610,31 @@
     "after": "shots/PH-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 6136,
+   "ms": 13255,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52y0d3gtz",
-    "5. fill \"Label\" = M52 y0d3gtz quota",
-    "6. fill \"From\" = 7715-01-01",
-    "7. fill \"To\" = 7715-12-31",
+    "4. fill \"Scope id\" = M5266b7r64",
+    "5. fill \"Label\" = M52 66b7r64 quota",
+    "6. fill \"From\" = 6752-01-01",
+    "7. fill \"To\" = 6752-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"e1b20f3e-0210-4cc1-bd81-fab2877d9742\"",
-    "13. see text \"M52 y0d3gtz quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"f650cf0e-3815-43c4-9221-92b61c73bf5b\"",
+    "13. see text \"M52 66b7r64 quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 y0d3gtz quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 66b7r64 quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -644,29 +644,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "e1b20f3e-0210-4cc1-bd81-fab2877d9742",
-    "bytes": 68344
+    "contains": "f650cf0e-3815-43c4-9221-92b61c73bf5b",
+    "bytes": 75868
    },
    "shots": {
     "before": "shots/SM-1/desktop-sw-before.jpg",
     "after": "shots/SM-1/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 3437,
+   "ms": 3797,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 y0hv7no forecast",
+    "2. fill \"Snapshot label\" = M52 66lidi9 forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/61b1ec60-04e5-4fe0-b763-2e4ec4e119d6 contains \"M52 y0hv7no forecast\"",
-    "5. see text \"M52 y0hv7no forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/5e28dce2-9442-456c-8111-a8b2bd7ed50a contains \"M52 66lidi9 forecast\"",
+    "5. see text \"M52 66lidi9 forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -674,8 +674,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/61b1ec60-04e5-4fe0-b763-2e4ec4e119d6",
-    "contains": "M52 y0hv7no forecast",
+    "url": "/api/v1/crm/forecast/snapshots/5e28dce2-9442-456c-8111-a8b2bd7ed50a",
+    "contains": "M52 66lidi9 forecast",
     "bytes": 286
    },
    "shots": {
@@ -683,15 +683,15 @@
     "after": "shots/SM-2/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 6724,
+   "ms": 12937,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -699,18 +699,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-yb9eu30@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-6m915hg@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 yb9eu30 inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 yb9eu30 inbound\"",
+    "11. see text \"M52 6m915hg inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 6m915hg inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-yb9eu30@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 yb9eu30 outbound",
-    "16. fill \"Message\" = POVU price list yb9eu30",
+    "14. fill \"To\" = buyer-6m915hg@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 6m915hg outbound",
+    "16. fill \"Message\" = POVU price list 6m915hg",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 yb9eu30 outbound\""
+    "18. simulator google received the message \"M52 6m915hg outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/f52c565f-1233-41ea-a455-73e0d289884d",
@@ -724,22 +724,22 @@
     "after": "shots/COM-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 4344,
+   "ms": 4709,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yben61p meeting",
-    "4. fill \"Date & Time *\" = 2709-02-15T12:49",
+    "3. fill \"Title *\" = M52 6mj2sj6 meeting",
+    "4. fill \"Date & Time *\" = 4482-04-15T13:42",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yben61p\""
+    "6. backend readback GET /api/v1/meetings contains \"6mj2sj6\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -748,32 +748,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yben61p",
-    "bytes": 67849
+    "contains": "6mj2sj6",
+    "bytes": 67833
    },
    "shots": {
     "before": "shots/COM-2/desktop-tr-before.jpg",
     "after": "shots/COM-2/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 3500,
+   "ms": 4571,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 ybi17th call summary",
+    "4. fill \"Notes\" = M52 6mmrqjy call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"ybi17th\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"6mmrqjy\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -782,35 +782,35 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "ybi17th",
-    "bytes": 133452
+    "contains": "6mmrqjy",
+    "bytes": 133493
    },
    "shots": {
     "before": "shots/COM-3/desktop-tr-before.jpg",
     "after": "shots/COM-3/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PH-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
-   "ms": 4626,
+   "ms": 6736,
    "click_log": [
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777",
     "3. click \"Save\"",
     "4. click \"Log Call\"",
-    "5. fill \"Phone Number\" = +25470071101",
-    "6. fill \"Notes\" = M52 ybkrjx6 call target",
+    "5. fill \"Phone Number\" = +25470050491",
+    "6. fill \"Notes\" = M52 6mqcqzh call target",
     "7. click \"Log Call\"",
-    "8. click \"+25470071101\"",
+    "8. click \"+25470050491\"",
     "9. last response has \"provider\":\"twilio\"",
     "10. last response has \"dial\":null",
-    "11. API GET /api/v1/calls/logs?limit=100 row id=dc6d5e0c-ab48-4002-8845-8a56e164c408: phone_number=+25470071101, provider=twilio, direction=OUTBOUND, status=QUEUED",
+    "11. API GET /api/v1/calls/logs?limit=100 row id=f9104dfb-1c90-40a0-b156-f91f118a300b: phone_number=+25470050491, provider=twilio, direction=OUTBOUND, status=QUEUED",
     "12. no text \"Could not start the call\""
    ],
    "xhr": [
@@ -826,31 +826,31 @@
     "after": "shots/PH-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 7277,
+   "ms": 10523,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52ybod6jf",
-    "5. fill \"Label\" = M52 ybod6jf quota",
-    "6. fill \"From\" = 3647-01-01",
-    "7. fill \"To\" = 3647-12-31",
+    "4. fill \"Scope id\" = M526mvma72",
+    "5. fill \"Label\" = M52 6mvma72 quota",
+    "6. fill \"From\" = 7830-01-01",
+    "7. fill \"To\" = 7830-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"dedaed18-2799-4abd-8467-9c79f405d20d\"",
-    "13. see text \"M52 ybod6jf quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"147ce9f3-32ea-4f10-a3ce-3e45f27a972d\"",
+    "13. see text \"M52 6mvma72 quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 ybod6jf quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 6mvma72 quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -860,29 +860,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "dedaed18-2799-4abd-8467-9c79f405d20d",
-    "bytes": 70225
+    "contains": "147ce9f3-32ea-4f10-a3ce-3e45f27a972d",
+    "bytes": 77749
    },
    "shots": {
     "before": "shots/SM-1/desktop-tr-before.jpg",
     "after": "shots/SM-1/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2759,
+   "ms": 4921,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 ybu0h86 forecast",
+    "2. fill \"Snapshot label\" = M52 6n3sqz0 forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/6319a37f-9b94-4f47-b410-523c424e6096 contains \"M52 ybu0h86 forecast\"",
-    "5. see text \"M52 ybu0h86 forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/d77932ac-ed1f-43dd-b2f1-a4b4af5efc0f contains \"M52 6n3sqz0 forecast\"",
+    "5. see text \"M52 6n3sqz0 forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -890,8 +890,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/6319a37f-9b94-4f47-b410-523c424e6096",
-    "contains": "M52 ybu0h86 forecast",
+    "url": "/api/v1/crm/forecast/snapshots/d77932ac-ed1f-43dd-b2f1-a4b4af5efc0f",
+    "contains": "M52 6n3sqz0 forecast",
     "bytes": 286
    },
    "shots": {
@@ -899,15 +899,15 @@
     "after": "shots/SM-2/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 7820,
+   "ms": 26667,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -915,18 +915,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-yob9oxd@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-734gjhw@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 yob9oxd inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 yob9oxd inbound\"",
+    "11. see text \"M52 734gjhw inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 734gjhw inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-yob9oxd@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 yob9oxd outbound",
-    "16. fill \"Message\" = POVU price list yob9oxd",
+    "14. fill \"To\" = buyer-734gjhw@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 734gjhw outbound",
+    "16. fill \"Message\" = POVU price list 734gjhw",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 yob9oxd outbound\""
+    "18. simulator google received the message \"M52 734gjhw outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/f52c565f-1233-41ea-a455-73e0d289884d",
@@ -940,22 +940,22 @@
     "after": "shots/COM-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3020,
+   "ms": 5133,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yohcm2k meeting",
-    "4. fill \"Date & Time *\" = 8996-10-15T10:56",
+    "3. fill \"Title *\" = M52 73p2wz2 meeting",
+    "4. fill \"Date & Time *\" = 8226-09-15T18:26",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yohcm2k\""
+    "6. backend readback GET /api/v1/meetings contains \"73p2wz2\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -964,32 +964,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yohcm2k",
-    "bytes": 67848
+    "contains": "73p2wz2",
+    "bytes": 67834
    },
    "shots": {
     "before": "shots/COM-2/mobile-en-before.jpg",
     "after": "shots/COM-2/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 4321,
+   "ms": 3743,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 yojq2n9 call summary",
+    "4. fill \"Notes\" = M52 73t2rsg call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"yojq2n9\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"73t2rsg\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -998,35 +998,35 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "yojq2n9",
-    "bytes": 133411
+    "contains": "73t2rsg",
+    "bytes": 133469
    },
    "shots": {
     "before": "shots/COM-3/mobile-en-before.jpg",
     "after": "shots/COM-3/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PH-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
-   "ms": 3867,
+   "ms": 5316,
    "click_log": [
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777",
     "3. click \"Save\"",
     "4. click \"Log Call\"",
-    "5. fill \"Phone Number\" = +25470064531",
-    "6. fill \"Notes\" = M52 yon3t7x call target",
+    "5. fill \"Phone Number\" = +25470034621",
+    "6. fill \"Notes\" = M52 73w088e call target",
     "7. click \"Log Call\"",
-    "8. click \"+25470064531\"",
+    "8. click \"+25470034621\"",
     "9. last response has \"provider\":\"twilio\"",
     "10. last response has \"dial\":null",
-    "11. API GET /api/v1/calls/logs?limit=100 row id=d92c6d6a-baf7-432a-ac3b-897295478878: phone_number=+25470064531, provider=twilio, direction=OUTBOUND, status=QUEUED",
+    "11. API GET /api/v1/calls/logs?limit=100 row id=7b9b9d8a-640c-4081-b9fb-62a943e60ddf: phone_number=+25470034621, provider=twilio, direction=OUTBOUND, status=QUEUED",
     "12. no text \"Could not start the call\""
    ],
    "xhr": [
@@ -1042,31 +1042,31 @@
     "after": "shots/PH-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 6735,
+   "ms": 9074,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Company",
-    "4. fill \"Scope id\" = M52yoq4mi1",
-    "5. fill \"Label\" = M52 yoq4mi1 quota",
-    "6. fill \"From\" = 3549-01-01",
-    "7. fill \"To\" = 3549-12-31",
+    "4. fill \"Scope id\" = M527405dxu",
+    "5. fill \"Label\" = M52 7405dxu quota",
+    "6. fill \"From\" = 2702-01-01",
+    "7. fill \"To\" = 2702-12-31",
     "8. select \"Period\" = YEAR",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"88f7b2c3-4b3e-4d11-a368-4dfef579f2fa\"",
-    "13. see text \"M52 yoq4mi1 quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"d18532a2-b208-48ab-a77b-347ef30b5005\"",
+    "13. see text \"M52 7405dxu quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 yoq4mi1 quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 7405dxu quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -1076,29 +1076,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "88f7b2c3-4b3e-4d11-a368-4dfef579f2fa",
-    "bytes": 71479
+    "contains": "d18532a2-b208-48ab-a77b-347ef30b5005",
+    "bytes": 79003
    },
    "shots": {
     "before": "shots/SM-1/mobile-en-before.jpg",
     "after": "shots/SM-1/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2683,
+   "ms": 3440,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 yovdl1b forecast",
+    "2. fill \"Snapshot label\" = M52 7476plx forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/08907b15-f117-4b33-86ce-bd528f25985a contains \"M52 yovdl1b forecast\"",
-    "5. see text \"M52 yovdl1b forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/e96acaf6-58a1-44ce-9c51-3eef470ae0a1 contains \"M52 7476plx forecast\"",
+    "5. see text \"M52 7476plx forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -1106,8 +1106,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/08907b15-f117-4b33-86ce-bd528f25985a",
-    "contains": "M52 yovdl1b forecast",
+    "url": "/api/v1/crm/forecast/snapshots/e96acaf6-58a1-44ce-9c51-3eef470ae0a1",
+    "contains": "M52 7476plx forecast",
     "bytes": 286
    },
    "shots": {
@@ -1115,15 +1115,15 @@
     "after": "shots/SM-2/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 7666,
+   "ms": 14268,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -1131,18 +1131,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-yznyth7@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7iixyfv@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 yznyth7 inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 yznyth7 inbound\"",
+    "11. see text \"M52 7iixyfv inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7iixyfv inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-yznyth7@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 yznyth7 outbound",
-    "16. fill \"Message\" = POVU price list yznyth7",
+    "14. fill \"To\" = buyer-7iixyfv@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7iixyfv outbound",
+    "16. fill \"Message\" = POVU price list 7iixyfv",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 yznyth7 outbound\""
+    "18. simulator google received the message \"M52 7iixyfv outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/f52c565f-1233-41ea-a455-73e0d289884d",
@@ -1156,22 +1156,22 @@
     "after": "shots/COM-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3410,
+   "ms": 4374,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yztwwhz meeting",
-    "4. fill \"Date & Time *\" = 5459-07-15T12:59",
+    "3. fill \"Title *\" = M52 7iu0wxc meeting",
+    "4. fill \"Date & Time *\" = 3672-10-15T10:12",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yztwwhz\""
+    "6. backend readback GET /api/v1/meetings contains \"7iu0wxc\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -1180,32 +1180,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yztwwhz",
-    "bytes": 67857
+    "contains": "7iu0wxc",
+    "bytes": 67861
    },
    "shots": {
     "before": "shots/COM-2/mobile-sw-before.jpg",
     "after": "shots/COM-2/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 3041,
+   "ms": 5412,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 yzwliqs call summary",
+    "4. fill \"Notes\" = M52 7ixhjs3 call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"yzwliqs\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7ixhjs3\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -1214,35 +1214,35 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "yzwliqs",
-    "bytes": 133493
+    "contains": "7ixhjs3",
+    "bytes": 133551
    },
    "shots": {
     "before": "shots/COM-3/mobile-sw-before.jpg",
     "after": "shots/COM-3/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PH-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
-   "ms": 3780,
+   "ms": 6571,
    "click_log": [
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777",
     "3. click \"Save\"",
     "4. click \"Log Call\"",
-    "5. fill \"Phone Number\" = +25470080601",
-    "6. fill \"Notes\" = M52 yzyz5gg call target",
+    "5. fill \"Phone Number\" = +25470060191",
+    "6. fill \"Notes\" = M52 7j1qhjz call target",
     "7. click \"Log Call\"",
-    "8. click \"+25470080601\"",
+    "8. click \"+25470060191\"",
     "9. last response has \"provider\":\"twilio\"",
     "10. last response has \"dial\":null",
-    "11. API GET /api/v1/calls/logs?limit=100 row id=b2ca07be-dcba-45cb-a30f-e85c117466b6: phone_number=+25470080601, provider=twilio, direction=OUTBOUND, status=QUEUED",
+    "11. API GET /api/v1/calls/logs?limit=100 row id=206c447f-a535-4cbe-8fbc-0d31247b97a0: phone_number=+25470060191, provider=twilio, direction=OUTBOUND, status=QUEUED",
     "12. no text \"Could not start the call\""
    ],
    "xhr": [
@@ -1258,31 +1258,31 @@
     "after": "shots/PH-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 7375,
+   "ms": 11280,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Kampuni",
-    "4. fill \"Scope id\" = M52z01xmxj",
-    "5. fill \"Label\" = M52 z01xmxj quota",
-    "6. fill \"From\" = 7143-01-01",
-    "7. fill \"To\" = 7143-12-31",
+    "4. fill \"Scope id\" = M527j6wqwn",
+    "5. fill \"Label\" = M52 7j6wqwn quota",
+    "6. fill \"From\" = 6155-01-01",
+    "7. fill \"To\" = 6155-12-31",
     "8. select \"Period\" = Mwaka",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"9291d855-056b-4a47-b6ae-b4e910f68738\"",
-    "13. see text \"M52 z01xmxj quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"8f9ac464-eb53-4eda-81a4-8082ea56fc32\"",
+    "13. see text \"M52 7j6wqwn quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 z01xmxj quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 7j6wqwn quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -1292,29 +1292,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "9291d855-056b-4a47-b6ae-b4e910f68738",
-    "bytes": 72106
+    "contains": "8f9ac464-eb53-4eda-81a4-8082ea56fc32",
+    "bytes": 79630
    },
    "shots": {
     "before": "shots/SM-1/mobile-sw-before.jpg",
     "after": "shots/SM-1/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2673,
+   "ms": 3713,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 z07nrj2 forecast",
+    "2. fill \"Snapshot label\" = M52 7jfnigu forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/0953e6f6-b19b-4749-8a1d-604b7cd9af68 contains \"M52 z07nrj2 forecast\"",
-    "5. see text \"M52 z07nrj2 forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/740cf4f4-b8b2-48da-a9b4-35dff48c451d contains \"M52 7jfnigu forecast\"",
+    "5. see text \"M52 7jfnigu forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -1322,8 +1322,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/0953e6f6-b19b-4749-8a1d-604b7cd9af68",
-    "contains": "M52 z07nrj2 forecast",
+    "url": "/api/v1/crm/forecast/snapshots/740cf4f4-b8b2-48da-a9b4-35dff48c451d",
+    "contains": "M52 7jfnigu forecast",
     "bytes": 286
    },
    "shots": {
@@ -1331,15 +1331,15 @@
     "after": "shots/SM-2/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 6808,
+   "ms": 7894,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -1347,18 +1347,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-z9jnzmy@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7wf2q3v@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 z9jnzmy inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 z9jnzmy inbound\"",
+    "11. see text \"M52 7wf2q3v inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7wf2q3v inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-z9jnzmy@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 z9jnzmy outbound",
-    "16. fill \"Message\" = POVU price list z9jnzmy",
+    "14. fill \"To\" = buyer-7wf2q3v@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7wf2q3v outbound",
+    "16. fill \"Message\" = POVU price list 7wf2q3v",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 z9jnzmy outbound\""
+    "18. simulator google received the message \"M52 7wf2q3v outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/f52c565f-1233-41ea-a455-73e0d289884d",
@@ -1372,22 +1372,22 @@
     "after": "shots/COM-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2852,
+   "ms": 3450,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 z9oy6wa meeting",
-    "4. fill \"Date & Time *\" = 5670-11-15T07:10",
+    "3. fill \"Title *\" = M52 7wl7jq8 meeting",
+    "4. fill \"Date & Time *\" = 3180-03-15T08:20",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"z9oy6wa\""
+    "6. backend readback GET /api/v1/meetings contains \"7wl7jq8\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -1396,32 +1396,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "z9oy6wa",
-    "bytes": 67849
+    "contains": "7wl7jq8",
+    "bytes": 67861
    },
    "shots": {
     "before": "shots/COM-2/mobile-tr-before.jpg",
     "after": "shots/COM-2/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Call logged with consent flag",
-   "ms": 2771,
+   "ms": 4465,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 z9r6d58 call summary",
+    "4. fill \"Notes\" = M52 7wnx9bi call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"z9r6d58\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7wnx9bi\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -1430,35 +1430,35 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "z9r6d58",
-    "bytes": 133493
+    "contains": "7wnx9bi",
+    "bytes": 133534
    },
    "shots": {
     "before": "shots/COM-3/mobile-tr-before.jpg",
     "after": "shots/COM-3/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "PH-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Click-to-call through the Twilio simulator (backend phase web): the provider rings the rep, the call log names the provider",
-   "ms": 3442,
+   "ms": 4488,
    "click_log": [
     "1. open /dashboard/calls",
     "2. fill \"My answering phone\" = +254700555777",
     "3. click \"Save\"",
     "4. click \"Log Call\"",
-    "5. fill \"Phone Number\" = +25470060131",
-    "6. fill \"Notes\" = M52 z9tcimd call target",
+    "5. fill \"Phone Number\" = +25470079921",
+    "6. fill \"Notes\" = M52 7wrfhxg call target",
     "7. click \"Log Call\"",
-    "8. click \"+25470060131\"",
+    "8. click \"+25470079921\"",
     "9. last response has \"provider\":\"twilio\"",
     "10. last response has \"dial\":null",
-    "11. API GET /api/v1/calls/logs?limit=100 row id=044b0943-f253-4abd-8d01-5a4b65269b7e: phone_number=+25470060131, provider=twilio, direction=OUTBOUND, status=QUEUED",
+    "11. API GET /api/v1/calls/logs?limit=100 row id=ef11ebe6-45e6-4a9c-9ca2-02488fa00e6b: phone_number=+25470079921, provider=twilio, direction=OUTBOUND, status=QUEUED",
     "12. no text \"Could not start the call\""
    ],
    "xhr": [
@@ -1474,31 +1474,31 @@
     "after": "shots/PH-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-1|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Sales quota set, then shown against actual and forecast (projected, gap)",
-   "ms": 5340,
+   "ms": 7300,
    "click_log": [
     "1. open /dashboard/crm/quotas",
     "2. click \"+ Quota\"",
     "3. select \"Scope\" = Şirket",
-    "4. fill \"Scope id\" = M52z9w1apk",
-    "5. fill \"Label\" = M52 z9w1apk quota",
-    "6. fill \"From\" = 2592-01-01",
-    "7. fill \"To\" = 2592-12-31",
+    "4. fill \"Scope id\" = M527wuxtmu",
+    "5. fill \"Label\" = M52 7wuxtmu quota",
+    "6. fill \"From\" = 8418-01-01",
+    "7. fill \"To\" = 8418-12-31",
     "8. select \"Period\" = Yıl",
     "9. select \"Currency\" = KES",
     "10. fill \"Target\" = 1000000",
     "11. click \"Save\"",
-    "12. backend readback GET /api/v1/sales-quotas contains \"e1781995-58b0-4bf5-8508-1fd854562c92\"",
-    "13. see text \"M52 z9w1apk quota\"",
+    "12. backend readback GET /api/v1/sales-quotas contains \"15953ee2-1c18-4411-83b3-ac697a71783b\"",
+    "13. see text \"M52 7wuxtmu quota\"",
     "14. see text \"Gap to target\"",
-    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 z9w1apk quota\"\"",
+    "15. API GET /api/v1/sales-quotas?commit=0.8 -> 200 contains \"\"scope_label\":\"M52 7wuxtmu quota\"\"",
     "16. API GET /api/v1/sales-quotas -> 200 contains \"\"projected\"\""
    ],
    "xhr": [
@@ -1508,29 +1508,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/sales-quotas",
-    "contains": "e1781995-58b0-4bf5-8508-1fd854562c92",
-    "bytes": 72733
+    "contains": "15953ee2-1c18-4411-83b3-ac697a71783b",
+    "bytes": 80257
    },
    "shots": {
     "before": "shots/SM-1/mobile-tr-before.jpg",
     "after": "shots/SM-1/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "owner",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2441,
+   "ms": 3295,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 za06sq5 forecast",
+    "2. fill \"Snapshot label\" = M52 7x0lq1n forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/1e7e546f-9486-4911-a481-e33eda6c5ca8 contains \"M52 za06sq5 forecast\"",
-    "5. see text \"M52 za06sq5 forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/bce085e2-df48-45f0-8a8d-617da470d02a contains \"M52 7x0lq1n forecast\"",
+    "5. see text \"M52 7x0lq1n forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -1538,8 +1538,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/1e7e546f-9486-4911-a481-e33eda6c5ca8",
-    "contains": "M52 za06sq5 forecast",
+    "url": "/api/v1/crm/forecast/snapshots/bce085e2-df48-45f0-8a8d-617da470d02a",
+    "contains": "M52 7x0lq1n forecast",
     "bytes": 286
    },
    "shots": {
@@ -1547,21 +1547,21 @@
     "after": "shots/SM-2/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2@sales_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 1920,
+   "ms": 2184,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 ytsvqtf forecast",
+    "2. fill \"Snapshot label\" = M52 7ddy5aq forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/ee847e9d-7fea-46ad-bd0a-5abeb124b7a6 contains \"M52 ytsvqtf forecast\"",
-    "5. see text \"M52 ytsvqtf forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/d2077b7b-6d33-4fc7-9edb-8d77bf3f4f78 contains \"M52 7ddy5aq forecast\"",
+    "5. see text \"M52 7ddy5aq forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -1569,8 +1569,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/ee847e9d-7fea-46ad-bd0a-5abeb124b7a6",
-    "contains": "M52 ytsvqtf forecast",
+    "url": "/api/v1/crm/forecast/snapshots/d2077b7b-6d33-4fc7-9edb-8d77bf3f4f78",
+    "contains": "M52 7ddy5aq forecast",
     "bytes": 286
    },
    "shots": {
@@ -1578,15 +1578,15 @@
     "after": "shots/SM-2_sales_manager/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1@sales_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 7311,
+   "ms": 9712,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -1594,18 +1594,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-ytuef68@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7dfo1t2@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 ytuef68 inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 ytuef68 inbound\"",
+    "11. see text \"M52 7dfo1t2 inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7dfo1t2 inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-ytuef68@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 ytuef68 outbound",
-    "16. fill \"Message\" = POVU price list ytuef68",
+    "14. fill \"To\" = buyer-7dfo1t2@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7dfo1t2 outbound",
+    "16. fill \"Message\" = POVU price list 7dfo1t2",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 ytuef68 outbound\""
+    "18. simulator google received the message \"M52 7dfo1t2 outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/bee12bf8-cd9a-4204-a4a6-bd29d365ee3f",
@@ -1619,22 +1619,22 @@
     "after": "shots/COM-1_sales_manager/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2@sales_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3748,
+   "ms": 3656,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yu02s4n meeting",
-    "4. fill \"Date & Time *\" = 3071-10-15T12:11",
+    "3. fill \"Title *\" = M52 7dn7pm4 meeting",
+    "4. fill \"Date & Time *\" = 4796-12-15T08:16",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yu02s4n\""
+    "6. backend readback GET /api/v1/meetings contains \"7dn7pm4\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -1643,32 +1643,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yu02s4n",
-    "bytes": 67899
+    "contains": "7dn7pm4",
+    "bytes": 67887
    },
    "shots": {
     "before": "shots/COM-2_sales_manager/desktop-en-before.jpg",
     "after": "shots/COM-2_sales_manager/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3@sales_manager|desktop.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Call logged with consent flag",
-   "ms": 2702,
+   "ms": 5718,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 yu301pw call summary",
+    "4. fill \"Notes\" = M52 7dq3xkm call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"yu301pw\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7dq3xkm\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -1677,29 +1677,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "yu301pw",
-    "bytes": 133419
+    "contains": "7dq3xkm",
+    "bytes": 133477
    },
    "shots": {
     "before": "shots/COM-3_sales_manager/desktop-en-before.jpg",
     "after": "shots/COM-3_sales_manager/desktop-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2@sales_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2166,
+   "ms": 3616,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 yu96235 forecast",
+    "2. fill \"Snapshot label\" = M52 7e0zbgg forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/e7ca2d37-7029-4e86-bbed-a6d3ec395733 contains \"M52 yu96235 forecast\"",
-    "5. see text \"M52 yu96235 forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/14dbcfbe-d8ba-45c5-a54e-663ea01c31fd contains \"M52 7e0zbgg forecast\"",
+    "5. see text \"M52 7e0zbgg forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -1707,8 +1707,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/e7ca2d37-7029-4e86-bbed-a6d3ec395733",
-    "contains": "M52 yu96235 forecast",
+    "url": "/api/v1/crm/forecast/snapshots/14dbcfbe-d8ba-45c5-a54e-663ea01c31fd",
+    "contains": "M52 7e0zbgg forecast",
     "bytes": 286
    },
    "shots": {
@@ -1716,15 +1716,15 @@
     "after": "shots/SM-2_sales_manager/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1@sales_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 6097,
+   "ms": 11280,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -1732,18 +1732,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-yuavf2h@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7e3uxgc@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 yuavf2h inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 yuavf2h inbound\"",
+    "11. see text \"M52 7e3uxgc inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7e3uxgc inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-yuavf2h@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 yuavf2h outbound",
-    "16. fill \"Message\" = POVU price list yuavf2h",
+    "14. fill \"To\" = buyer-7e3uxgc@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7e3uxgc outbound",
+    "16. fill \"Message\" = POVU price list 7e3uxgc",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 yuavf2h outbound\""
+    "18. simulator google received the message \"M52 7e3uxgc outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/bee12bf8-cd9a-4204-a4a6-bd29d365ee3f",
@@ -1757,22 +1757,22 @@
     "after": "shots/COM-1_sales_manager/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2@sales_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2756,
+   "ms": 4700,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yufmal9 meeting",
-    "4. fill \"Date & Time *\" = 6101-02-15T17:21",
+    "3. fill \"Title *\" = M52 7ecmmop meeting",
+    "4. fill \"Date & Time *\" = 7541-03-15T17:01",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yufmal9\""
+    "6. backend readback GET /api/v1/meetings contains \"7ecmmop\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -1781,32 +1781,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yufmal9",
-    "bytes": 67905
+    "contains": "7ecmmop",
+    "bytes": 67896
    },
    "shots": {
     "before": "shots/COM-2_sales_manager/desktop-sw-before.jpg",
     "after": "shots/COM-2_sales_manager/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3@sales_manager|desktop.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Call logged with consent flag",
-   "ms": 3151,
+   "ms": 5852,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 yuhryzb call summary",
+    "4. fill \"Notes\" = M52 7egd12r call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"yuhryzb\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7egd12r\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -1815,29 +1815,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "yuhryzb",
-    "bytes": 133427
+    "contains": "7egd12r",
+    "bytes": 133501
    },
    "shots": {
     "before": "shots/COM-3_sales_manager/desktop-sw-before.jpg",
     "after": "shots/COM-3_sales_manager/desktop-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2@sales_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2255,
+   "ms": 4536,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 yuo5h1z forecast",
+    "2. fill \"Snapshot label\" = M52 7f122pq forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/b55a5a3d-f921-4db3-9a5f-304899eb9084 contains \"M52 yuo5h1z forecast\"",
-    "5. see text \"M52 yuo5h1z forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/99f32978-fa93-4b99-b2de-e801c6af8214 contains \"M52 7f122pq forecast\"",
+    "5. see text \"M52 7f122pq forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -1845,8 +1845,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/b55a5a3d-f921-4db3-9a5f-304899eb9084",
-    "contains": "M52 yuo5h1z forecast",
+    "url": "/api/v1/crm/forecast/snapshots/99f32978-fa93-4b99-b2de-e801c6af8214",
+    "contains": "M52 7f122pq forecast",
     "bytes": 286
    },
    "shots": {
@@ -1854,15 +1854,15 @@
     "after": "shots/SM-2_sales_manager/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1@sales_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 7798,
+   "ms": 24400,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -1870,18 +1870,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-yupx8uv@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7f4m2ey@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 yupx8uv inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 yupx8uv inbound\"",
+    "11. see text \"M52 7f4m2ey inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7f4m2ey inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-yupx8uv@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 yupx8uv outbound",
-    "16. fill \"Message\" = POVU price list yupx8uv",
+    "14. fill \"To\" = buyer-7f4m2ey@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7f4m2ey outbound",
+    "16. fill \"Message\" = POVU price list 7f4m2ey",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 yupx8uv outbound\""
+    "18. simulator google received the message \"M52 7f4m2ey outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/bee12bf8-cd9a-4204-a4a6-bd29d365ee3f",
@@ -1895,22 +1895,22 @@
     "after": "shots/COM-1_sales_manager/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2@sales_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2859,
+   "ms": 5309,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yuvzimu meeting",
-    "4. fill \"Date & Time *\" = 4910-02-15T13:30",
+    "3. fill \"Title *\" = M52 7fnikzh meeting",
+    "4. fill \"Date & Time *\" = 5565-12-15T09:05",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yuvzimu\""
+    "6. backend readback GET /api/v1/meetings contains \"7fnikzh\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -1919,32 +1919,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yuvzimu",
-    "bytes": 67905
+    "contains": "7fnikzh",
+    "bytes": 67896
    },
    "shots": {
     "before": "shots/COM-2_sales_manager/desktop-tr-before.jpg",
     "after": "shots/COM-2_sales_manager/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3@sales_manager|desktop.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Call logged with consent flag",
-   "ms": 2853,
+   "ms": 4683,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 yuy84yd call summary",
+    "4. fill \"Notes\" = M52 7froclh call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"yuy84yd\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7froclh\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -1953,29 +1953,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "yuy84yd",
-    "bytes": 133436
+    "contains": "7froclh",
+    "bytes": 133509
    },
    "shots": {
     "before": "shots/COM-3_sales_manager/desktop-tr-before.jpg",
     "after": "shots/COM-3_sales_manager/desktop-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2@sales_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2587,
+   "ms": 4609,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 yv64edn forecast",
+    "2. fill \"Snapshot label\" = M52 7g0nb7t forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/dd36fd5f-811a-466a-bffa-021273c07f99 contains \"M52 yv64edn forecast\"",
-    "5. see text \"M52 yv64edn forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/e5acf392-9984-443c-a394-01fa05a18bf5 contains \"M52 7g0nb7t forecast\"",
+    "5. see text \"M52 7g0nb7t forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -1983,8 +1983,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/dd36fd5f-811a-466a-bffa-021273c07f99",
-    "contains": "M52 yv64edn forecast",
+    "url": "/api/v1/crm/forecast/snapshots/e5acf392-9984-443c-a394-01fa05a18bf5",
+    "contains": "M52 7g0nb7t forecast",
     "bytes": 286
    },
    "shots": {
@@ -1992,15 +1992,15 @@
     "after": "shots/SM-2_sales_manager/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1@sales_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 6826,
+   "ms": 8497,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -2008,18 +2008,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-yv85g1b@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7g4a9ro@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 yv85g1b inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 yv85g1b inbound\"",
+    "11. see text \"M52 7g4a9ro inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7g4a9ro inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-yv85g1b@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 yv85g1b outbound",
-    "16. fill \"Message\" = POVU price list yv85g1b",
+    "14. fill \"To\" = buyer-7g4a9ro@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7g4a9ro outbound",
+    "16. fill \"Message\" = POVU price list 7g4a9ro",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 yv85g1b outbound\""
+    "18. simulator google received the message \"M52 7g4a9ro outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/bee12bf8-cd9a-4204-a4a6-bd29d365ee3f",
@@ -2033,22 +2033,22 @@
     "after": "shots/COM-1_sales_manager/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2@sales_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 2866,
+   "ms": 6457,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yvdgh4c meeting",
-    "4. fill \"Date & Time *\" = 8972-08-15T07:12",
+    "3. fill \"Title *\" = M52 7gax2uy meeting",
+    "4. fill \"Date & Time *\" = 2682-08-15T18:22",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yvdgh4c\""
+    "6. backend readback GET /api/v1/meetings contains \"7gax2uy\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -2057,32 +2057,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yvdgh4c",
-    "bytes": 67905
+    "contains": "7gax2uy",
+    "bytes": 67903
    },
    "shots": {
     "before": "shots/COM-2_sales_manager/mobile-en-before.jpg",
     "after": "shots/COM-2_sales_manager/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3@sales_manager|mobile.en": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Call logged with consent flag",
-   "ms": 3872,
+   "ms": 10439,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 yvfpaci call summary",
+    "4. fill \"Notes\" = M52 7gfzrak call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"yvfpaci\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7gfzrak\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -2091,29 +2091,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "yvfpaci",
-    "bytes": 133460
+    "contains": "7gfzrak",
+    "bytes": 133518
    },
    "shots": {
     "before": "shots/COM-3_sales_manager/mobile-en-before.jpg",
     "after": "shots/COM-3_sales_manager/mobile-en-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2@sales_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2534,
+   "ms": 3505,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 yvna4fv forecast",
+    "2. fill \"Snapshot label\" = M52 7gtyznh forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/1eb24f65-8ade-4df8-bf06-80971124f94c contains \"M52 yvna4fv forecast\"",
-    "5. see text \"M52 yvna4fv forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/bb363395-4ce5-4403-b752-b8dd83c961b6 contains \"M52 7gtyznh forecast\"",
+    "5. see text \"M52 7gtyznh forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -2121,8 +2121,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/1eb24f65-8ade-4df8-bf06-80971124f94c",
-    "contains": "M52 yvna4fv forecast",
+    "url": "/api/v1/crm/forecast/snapshots/bb363395-4ce5-4403-b752-b8dd83c961b6",
+    "contains": "M52 7gtyznh forecast",
     "bytes": 286
    },
    "shots": {
@@ -2130,15 +2130,15 @@
     "after": "shots/SM-2_sales_manager/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1@sales_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 12758,
+   "ms": 10099,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -2146,18 +2146,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-yvpa58l@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7gwrwwi@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 yvpa58l inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 yvpa58l inbound\"",
+    "11. see text \"M52 7gwrwwi inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7gwrwwi inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-yvpa58l@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 yvpa58l outbound",
-    "16. fill \"Message\" = POVU price list yvpa58l",
+    "14. fill \"To\" = buyer-7gwrwwi@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7gwrwwi outbound",
+    "16. fill \"Message\" = POVU price list 7gwrwwi",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 yvpa58l outbound\""
+    "18. simulator google received the message \"M52 7gwrwwi outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/bee12bf8-cd9a-4204-a4a6-bd29d365ee3f",
@@ -2171,22 +2171,22 @@
     "after": "shots/COM-1_sales_manager/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2@sales_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 4173,
+   "ms": 4160,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 yvz5or1 meeting",
-    "4. fill \"Date & Time *\" = 6597-02-15T13:37",
+    "3. fill \"Title *\" = M52 7h4nf7b meeting",
+    "4. fill \"Date & Time *\" = 4699-05-15T08:59",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"yvz5or1\""
+    "6. backend readback GET /api/v1/meetings contains \"7h4nf7b\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -2195,32 +2195,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "yvz5or1",
-    "bytes": 67905
+    "contains": "7h4nf7b",
+    "bytes": 67911
    },
    "shots": {
     "before": "shots/COM-2_sales_manager/mobile-sw-before.jpg",
     "after": "shots/COM-2_sales_manager/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3@sales_manager|mobile.sw": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Call logged with consent flag",
-   "ms": 2991,
+   "ms": 4991,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 yw2er0t call summary",
+    "4. fill \"Notes\" = M52 7h7xpdb call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"yw2er0t\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7h7xpdb\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -2229,29 +2229,29 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "yw2er0t",
-    "bytes": 133468
+    "contains": "7h7xpdb",
+    "bytes": 133542
    },
    "shots": {
     "before": "shots/COM-3_sales_manager/mobile-sw-before.jpg",
     "after": "shots/COM-3_sales_manager/mobile-sw-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "SM-2@sales_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Pipeline forecast viewed and a labelled snapshot saved, then read back",
-   "ms": 2321,
+   "ms": 7234,
    "click_log": [
     "1. open /dashboard/crm/forecast",
-    "2. fill \"Snapshot label\" = M52 yw9445l forecast",
+    "2. fill \"Snapshot label\" = M52 7hpd3dx forecast",
     "3. click \"Save snapshot\"",
-    "4. backend readback GET /api/v1/crm/forecast/snapshots/cdf012f3-3751-4ce2-84d7-87e06c669d76 contains \"M52 yw9445l forecast\"",
-    "5. see text \"M52 yw9445l forecast\""
+    "4. backend readback GET /api/v1/crm/forecast/snapshots/25b73989-a867-43e0-920c-be4df104dd58 contains \"M52 7hpd3dx forecast\"",
+    "5. see text \"M52 7hpd3dx forecast\""
    ],
    "xhr": [
     "201 POST /api/v1/crm/forecast/snapshots"
@@ -2259,8 +2259,8 @@
    "whitelisted_4xx": [],
    "tolerated": [],
    "readback": {
-    "url": "/api/v1/crm/forecast/snapshots/cdf012f3-3751-4ce2-84d7-87e06c669d76",
-    "contains": "M52 yw9445l forecast",
+    "url": "/api/v1/crm/forecast/snapshots/25b73989-a867-43e0-920c-be4df104dd58",
+    "contains": "M52 7hpd3dx forecast",
     "bytes": 286
    },
    "shots": {
@@ -2268,15 +2268,15 @@
     "after": "shots/SM-2_sales_manager/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-1@sales_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Two-way mail sync: Gmail connected by OAuth, inbound mail synced into a thread, reply sent through Gmail",
-   "ms": 7490,
+   "ms": 17077,
    "click_log": [
     "1. disconnected 1 of 1 active \"mail\" connection(s) (204 each); GET connections lists them as REVOKED",
     "2. simulator POST /_control email",
@@ -2284,18 +2284,18 @@
     "4. click \"Connect\"",
     "5. click \"Allow\"",
     "6. see text \"connected\"",
-    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-ywaxpld@povu-demo.test\"",
+    "7. API GET /api/v1/integrations/oauth/connections -> 200 contains \"m52-7hv0bup@povu-demo.test\"",
     "8. simulator POST /_control deliver",
     "9. click \"m52-\"",
     "10. click \"↻ Sync\"",
-    "11. see text \"M52 ywaxpld inbound\"",
-    "12. API GET /api/v1/email/threads -> 200 contains \"M52 ywaxpld inbound\"",
+    "11. see text \"M52 7hv0bup inbound\"",
+    "12. API GET /api/v1/email/threads -> 200 contains \"M52 7hv0bup inbound\"",
     "13. click \"Compose\"",
-    "14. fill \"To\" = buyer-ywaxpld@povu-demo.example.com",
-    "15. fill \"Subject\" = M52 ywaxpld outbound",
-    "16. fill \"Message\" = POVU price list ywaxpld",
+    "14. fill \"To\" = buyer-7hv0bup@povu-demo.example.com",
+    "15. fill \"Subject\" = M52 7hv0bup outbound",
+    "16. fill \"Message\" = POVU price list 7hv0bup",
     "17. click \"Send\"",
-    "18. simulator google received the message \"M52 ywaxpld outbound\""
+    "18. simulator google received the message \"M52 7hv0bup outbound\""
    ],
    "xhr": [
     "200 POST /api/v1/email/sync/bee12bf8-cd9a-4204-a4a6-bd29d365ee3f",
@@ -2309,22 +2309,22 @@
     "after": "shots/COM-1_sales_manager/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-2@sales_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Meeting created with time zone, saved to the calendar",
-   "ms": 3228,
+   "ms": 6401,
    "click_log": [
     "1. open /dashboard/meetings",
     "2. click \"+ Schedule Meeting\"",
-    "3. fill \"Title *\" = M52 ywgqxf6 meeting",
-    "4. fill \"Date & Time *\" = 5082-10-15T13:42",
+    "3. fill \"Title *\" = M52 7i89a01 meeting",
+    "4. fill \"Date & Time *\" = 3513-02-15T14:13",
     "5. click \"Schedule Meeting\"",
-    "6. backend readback GET /api/v1/meetings contains \"ywgqxf6\""
+    "6. backend readback GET /api/v1/meetings contains \"7i89a01\""
    ],
    "xhr": [
     "201 POST /api/v1/meetings/"
@@ -2333,32 +2333,32 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/meetings",
-    "contains": "ywgqxf6",
-    "bytes": 67913
+    "contains": "7i89a01",
+    "bytes": 67918
    },
    "shots": {
     "before": "shots/COM-2_sales_manager/mobile-tr-before.jpg",
     "after": "shots/COM-2_sales_manager/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   },
   "COM-3@sales_manager|mobile.tr": {
    "status": "PASS",
    "reason": "",
    "persona": "sales_manager",
    "flow": "Call logged with consent flag",
-   "ms": 3402,
+   "ms": 7225,
    "click_log": [
     "1. open /dashboard/calls",
     "2. click \"Log Call\"",
     "3. fill \"Phone Number\" = +254700555123",
-    "4. fill \"Notes\" = M52 ywj9t6q call summary",
+    "4. fill \"Notes\" = M52 7id9yel call summary",
     "5. check \"The other person agreed to this call being recorded\"",
     "6. fill \"How consent was given\" = verbal at call start",
     "7. click \"Log Call\"",
-    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"ywj9t6q\""
+    "8. backend readback GET /api/v1/calls/logs?limit=200 contains \"7id9yel\""
    ],
    "xhr": [
     "201 POST /api/v1/calls/logs"
@@ -2367,16 +2367,16 @@
    "tolerated": [],
    "readback": {
     "url": "/api/v1/calls/logs?limit=200",
-    "contains": "ywj9t6q",
-    "bytes": 133477
+    "contains": "7id9yel",
+    "bytes": 133550
    },
    "shots": {
     "before": "shots/COM-3_sales_manager/mobile-tr-before.jpg",
     "after": "shots/COM-3_sales_manager/mobile-tr-after.jpg"
    },
    "notes": [],
-   "code_sha": "49156726ab6f139dc6f5870309e18373e1211c13",
-   "tree_dirty": true
+   "code_sha": "8230a04416fa9b3359753e0a02cd4fd14bfbf252",
+   "tree_dirty": false
   }
  }
 }
